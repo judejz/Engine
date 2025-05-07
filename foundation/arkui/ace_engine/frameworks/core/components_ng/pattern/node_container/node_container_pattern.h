@@ -18,107 +18,92 @@
 
 #include "base/utils/noncopyable.h"
 #include "base/utils/utils.h"
-#include "core/components_ng/pattern/node_container/node_container_layout_algorithm.h"
 #include "core/components_ng/pattern/node_container/node_container_event_hub.h"
+#include "core/components_ng/pattern/node_container/node_container_layout_algorithm.h"
 #include "core/components_ng/pattern/pattern.h"
 #include "core/components_ng/pattern/stack/stack_layout_algorithm.h"
 #include "core/components_ng/pattern/stack/stack_layout_property.h"
 
 namespace OHOS::Ace::NG {
 class NodeContainerPattern : virtual public Pattern {
-    DECLARE_ACE_TYPE(NodeContainerPattern, Pattern);
+  DECLARE_ACE_TYPE(NodeContainerPattern, Pattern);
 
 public:
-    NodeContainerPattern() = default;
-    ~NodeContainerPattern() override = default;
+  NodeContainerPattern() = default;
+  ~NodeContainerPattern() override = default;
 
-    RefPtr<LayoutProperty> CreateLayoutProperty() override
-    {
-        return MakeRefPtr<StackLayoutProperty>();
-    }
+  RefPtr<LayoutProperty> CreateLayoutProperty() override {
+    return MakeRefPtr<StackLayoutProperty>();
+  }
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<NodeContainerLayoutAlgorithm>();
-    }
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<NodeContainerLayoutAlgorithm>();
+  }
 
-    RefPtr<EventHub> CreateEventHub() override
-    {
-        return MakeRefPtr<NodeContainerEventHub>();
-    }
+  RefPtr<EventHub> CreateEventHub() override {
+    return MakeRefPtr<NodeContainerEventHub>();
+  }
 
-    void RemakeNode();
+  void RemakeNode();
 
-    void CleanChild();
+  void CleanChild();
 
-    void BindController(std::function<void()>&& resetFunc)
-    {
-        resetFunc_ = std::move(resetFunc);
-    }
+  void BindController(std::function<void()> &&resetFunc) {
+    resetFunc_ = std::move(resetFunc);
+  }
 
-    void ResetController() const
-    {
-        CHECK_NULL_VOID(resetFunc_);
-        resetFunc_();
-    }
+  void ResetController() const {
+    CHECK_NULL_VOID(resetFunc_);
+    resetFunc_();
+  }
 
-    void SetMakeFunction(std::function<RefPtr<UINode>()>&& makeFunc)
-    {
-        makeFunc_ = std::move(makeFunc);
-    }
+  void SetMakeFunction(std::function<RefPtr<UINode>()> &&makeFunc) {
+    makeFunc_ = std::move(makeFunc);
+  }
 
-    RefPtr<UINode> FireMakeFunction() const
-    {
-        CHECK_NULL_RETURN(makeFunc_, nullptr);
-        return makeFunc_();
-    }
+  RefPtr<UINode> FireMakeFunction() const {
+    CHECK_NULL_RETURN(makeFunc_, nullptr);
+    return makeFunc_();
+  }
 
-    void SetOnResize(std::function<void(const SizeF& size)>&& resizeFunc)
-    {
-        resizeFunc_ = std::move(resizeFunc);
-    }
+  void SetOnResize(std::function<void(const SizeF &size)> &&resizeFunc) {
+    resizeFunc_ = std::move(resizeFunc);
+  }
 
-    void FireOnResize(const SizeF& size) const
-    {
-        CHECK_NULL_VOID(resizeFunc_);
-        resizeFunc_(size);
-    }
+  void FireOnResize(const SizeF &size) const {
+    CHECK_NULL_VOID(resizeFunc_);
+    resizeFunc_(size);
+  }
 
-    FocusPattern GetFocusPattern() const override
-    {
-        return { FocusType::SCOPE, true };
-    }
+  FocusPattern GetFocusPattern() const override {
+    return {FocusType::SCOPE, true};
+  }
 
-    bool IsAtomicNode() const override
-    {
-        return true;
-    }
+  bool IsAtomicNode() const override { return true; }
 
-    bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& config) override;
+  bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper> &dirty,
+                                const DirtySwapConfig &config) override;
 
-    void OnAddBaseNode();
+  void OnAddBaseNode();
 
-    RefPtr<FrameNode> GetExportTextureNode() const;
+  RefPtr<FrameNode> GetExportTextureNode() const;
 
-    uint64_t GetSurfaceId() const
-    {
-        return surfaceId_;
-    }
+  uint64_t GetSurfaceId() const { return surfaceId_; }
 
-    void ResetExportTextureInfo();
+  void ResetExportTextureInfo();
 
 private:
-    void OnDetachFromFrameNode(FrameNode* frameNode) override;
-    void OnMountToParentDone() override;
-    void SetExportTextureInfoIfNeeded();
-    bool HandleTextureExport(bool isStop);
-    std::function<void()> resetFunc_;
-    std::function<RefPtr<UINode>()> makeFunc_;
-    std::function<void(const SizeF& size)> resizeFunc_;
-    WeakPtr<UINode> exportTextureNode_;
-    uint64_t surfaceId_ = 0U;
+  void OnDetachFromFrameNode(FrameNode *frameNode) override;
+  void OnMountToParentDone() override;
+  void SetExportTextureInfoIfNeeded();
+  bool HandleTextureExport(bool isStop);
+  std::function<void()> resetFunc_;
+  std::function<RefPtr<UINode>()> makeFunc_;
+  std::function<void(const SizeF &size)> resizeFunc_;
+  WeakPtr<UINode> exportTextureNode_;
+  uint64_t surfaceId_ = 0U;
 
-    ACE_DISALLOW_COPY_AND_MOVE(NodeContainerPattern);
+  ACE_DISALLOW_COPY_AND_MOVE(NodeContainerPattern);
 };
 } // namespace OHOS::Ace::NG
 

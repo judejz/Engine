@@ -17,29 +17,22 @@
 
 namespace OHOS {
 namespace Rosen {
-std::unique_ptr<RSThreadLooper> RSThreadLooper::Create()
-{
-    return std::make_unique<RSThreadLooperGeneric>();
+std::unique_ptr<RSThreadLooper> RSThreadLooper::Create() {
+  return std::make_unique<RSThreadLooperGeneric>();
 }
 
-RSThreadLooperGeneric::RSThreadLooperGeneric()
-{
-    looper_ = ThreadLooperImpl::CreateThreadInstance();
+RSThreadLooperGeneric::RSThreadLooperGeneric() {
+  looper_ = ThreadLooperImpl::CreateThreadInstance();
 }
 
-void RSThreadLooperGeneric::ProcessOneMessage(int timeoutMillis)
-{
-    looper_->ProcessOneMessage(timeoutMillis);
+void RSThreadLooperGeneric::ProcessOneMessage(int timeoutMillis) {
+  looper_->ProcessOneMessage(timeoutMillis);
 }
 
-void RSThreadLooperGeneric::ProcessAllMessages(int timeoutMillis)
-{
-    looper_->ProcessAllMessages(timeoutMillis);
+void RSThreadLooperGeneric::ProcessAllMessages(int timeoutMillis) {
+  looper_->ProcessAllMessages(timeoutMillis);
 }
 
-void RSThreadLooperGeneric::WakeUp()
-{
-    looper_->WakeUp();
-}
+void RSThreadLooperGeneric::WakeUp() { looper_->WakeUp(); }
 } // namespace Rosen
 } // namespace OHOS

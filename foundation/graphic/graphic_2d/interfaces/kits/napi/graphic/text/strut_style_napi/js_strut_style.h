@@ -16,24 +16,24 @@
 #ifndef OHOS_ROSEN_JS_STRUT_STYLE_H
 #define OHOS_ROSEN_JS_STRUT_STYLE_H
 
-#include <native_engine/native_engine.h>
-#include <native_engine/native_value.h>
 #include "napi_common.h"
 #include "text_line_base.h"
-#include "typography_style.h"
 #include "typography.h"
+#include "typography_style.h"
+#include <native_engine/native_engine.h>
+#include <native_engine/native_value.h>
 
 namespace OHOS::Rosen {
 class JsStrutStyleManager final {
 public:
-    JsStrutStyleManager() = default;
-    ~JsStrutStyleManager() = default;
-    static void Destructor(napi_env env, void *data, void *hint);
-    static napi_value Init(napi_env env, napi_value exportObj);
-    static napi_value IsStrutStyleEqual(napi_env env, napi_callback_info info);
+  JsStrutStyleManager() = default;
+  ~JsStrutStyleManager() = default;
+  static void Destructor(napi_env env, void *data, void *hint);
+  static napi_value Init(napi_env env, napi_value exportObj);
+  static napi_value IsStrutStyleEqual(napi_env env, napi_callback_info info);
 
 private:
-    static thread_local napi_ref constructor_;
+  static thread_local napi_ref constructor_;
 };
 
 } // namespace OHOS::Rosen

@@ -22,7 +22,7 @@
 namespace OHOS::Ace {
 
 class SvgFeColorMatrixElement : public ComponentGroupElement {
-    DECLARE_ACE_TYPE(SvgFeColorMatrixElement, ComponentGroupElement);
+  DECLARE_ACE_TYPE(SvgFeColorMatrixElement, ComponentGroupElement);
 };
 
 } // namespace OHOS::Ace

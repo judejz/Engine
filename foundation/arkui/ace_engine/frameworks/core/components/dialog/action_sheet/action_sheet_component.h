@@ -21,15 +21,16 @@
 namespace OHOS::Ace {
 
 class ActionSheetComponent : public DialogComponent {
-    DECLARE_ACE_TYPE(ActionSheetComponent, DialogComponent);
+  DECLARE_ACE_TYPE(ActionSheetComponent, DialogComponent);
 
 public:
-    void BuildChild(const RefPtr<ThemeManager>& themeManager) override;
+  void BuildChild(const RefPtr<ThemeManager> &themeManager) override;
 
 private:
-    void BuildMenu(const RefPtr<ColumnComponent>& column) override;
-    void BuildContent(const RefPtr<ColumnComponent>& column) override;
-    void BuildActions(const RefPtr<ThemeManager>& themeManager, const RefPtr<ColumnComponent>& column) override;
+  void BuildMenu(const RefPtr<ColumnComponent> &column) override;
+  void BuildContent(const RefPtr<ColumnComponent> &column) override;
+  void BuildActions(const RefPtr<ThemeManager> &themeManager,
+                    const RefPtr<ColumnComponent> &column) override;
 };
 
 } // namespace OHOS::Ace

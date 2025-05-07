@@ -25,142 +25,92 @@
 namespace OHOS::Ace {
 
 class ACE_EXPORT SlidingPanelComponent : public SoleChildComponent {
-    DECLARE_ACE_TYPE(SlidingPanelComponent, SoleChildComponent);
+  DECLARE_ACE_TYPE(SlidingPanelComponent, SoleChildComponent);
 
 public:
-    static RefPtr<Component> Create(const RefPtr<PanelComponent>& component);
+  static RefPtr<Component> Create(const RefPtr<PanelComponent> &component);
 
-    RefPtr<Element> CreateElement() override;
+  RefPtr<Element> CreateElement() override;
 
-    RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
 
-    PanelMode GetMode() const
-    {
-        return mode_;
-    }
+  PanelMode GetMode() const { return mode_; }
 
-    void SetMode(PanelMode mode)
-    {
-        mode_ = mode;
-    }
+  void SetMode(PanelMode mode) { mode_ = mode; }
 
-    void SetHasBoxStyle(bool hasBoxStyle)
-    {
-        hasBoxStyle_ = hasBoxStyle;
-    }
+  void SetHasBoxStyle(bool hasBoxStyle) { hasBoxStyle_ = hasBoxStyle; }
 
-    bool HasBoxStyle() const
-    {
-        return hasBoxStyle_;
-    }
+  bool HasBoxStyle() const { return hasBoxStyle_; }
 
-    const EventMarker& GetOnSizeChanged() const
-    {
-        return onSizeChanged_;
-    }
+  const EventMarker &GetOnSizeChanged() const { return onSizeChanged_; }
 
-    void SetOnSizeChanged(const EventMarker& value)
-    {
-        onSizeChanged_ = value;
-    }
+  void SetOnSizeChanged(const EventMarker &value) { onSizeChanged_ = value; }
 
-    const std::pair<Dimension, bool>& GetMiniHeight() const
-    {
-        return miniHeight_;
-    }
+  const std::pair<Dimension, bool> &GetMiniHeight() const {
+    return miniHeight_;
+  }
 
-    void SetMiniHeight(const std::pair<Dimension, bool>& miniHeight)
-    {
-        miniHeight_ = miniHeight;
-    }
+  void SetMiniHeight(const std::pair<Dimension, bool> &miniHeight) {
+    miniHeight_ = miniHeight;
+  }
 
-    const std::pair<Dimension, bool>& GetHalfHeight() const
-    {
-        return halfHeight_;
-    }
+  const std::pair<Dimension, bool> &GetHalfHeight() const {
+    return halfHeight_;
+  }
 
-    void SetHalfHeight(const std::pair<Dimension, bool>& halfHeight)
-    {
-        halfHeight_ = halfHeight;
-    }
+  void SetHalfHeight(const std::pair<Dimension, bool> &halfHeight) {
+    halfHeight_ = halfHeight;
+  }
 
-    const std::pair<Dimension, bool>& GetFullHeight() const
-    {
-        return fullHeight_;
-    }
+  const std::pair<Dimension, bool> &GetFullHeight() const {
+    return fullHeight_;
+  }
 
-    void SetFullHeight(const std::pair<Dimension, bool>& fullHeight)
-    {
-        fullHeight_ = fullHeight;
-    }
+  void SetFullHeight(const std::pair<Dimension, bool> &fullHeight) {
+    fullHeight_ = fullHeight;
+  }
 
-    PanelType GetType() const
-    {
-        return type_;
-    }
+  PanelType GetType() const { return type_; }
 
-    void SetType(PanelType type)
-    {
-        type_ = type;
-    }
+  void SetType(PanelType type) { type_ = type; }
 
-    // used for inspector node in PC preview
-    int32_t GetPanelId() const
-    {
-        return panelId_;
-    }
+  // used for inspector node in PC preview
+  int32_t GetPanelId() const { return panelId_; }
 
-    void SetPanelId(int32_t panelId)
-    {
-        panelId_ = panelId;
-    }
+  void SetPanelId(int32_t panelId) { panelId_ = panelId; }
 
-    void SetHasDragBar(bool hasDrag)
-    {
-        hasDragBar_ = hasDrag;
-    }
+  void SetHasDragBar(bool hasDrag) { hasDragBar_ = hasDrag; }
 
-    bool HasDragBar() const
-    {
-        return hasDragBar_;
-    }
+  bool HasDragBar() const { return hasDragBar_; }
 
-    const std::function<void(int32_t)>& GetOnHeightChanged() const
-    {
-        return onHeightChanged_;
-    }
+  const std::function<void(int32_t)> &GetOnHeightChanged() const {
+    return onHeightChanged_;
+  }
 
-    void SetOnHeightChanged(const std::function<void(int32_t)>& func)
-    {
-        onHeightChanged_ = func;
-    }
+  void SetOnHeightChanged(const std::function<void(int32_t)> &func) {
+    onHeightChanged_ = func;
+  }
 
-    bool Visible() const
-    {
-        return visible_;
-    }
+  bool Visible() const { return visible_; }
 
-    void SetVisible(bool visible)
-    {
-        visible_ = visible;
-    }
-
+  void SetVisible(bool visible) { visible_ = visible; }
 
 protected:
-    void BuildInnerChild(const RefPtr<BoxComponent>& boxStyle, const RefPtr<PanelComponent>& panel);
+  void BuildInnerChild(const RefPtr<BoxComponent> &boxStyle,
+                       const RefPtr<PanelComponent> &panel);
 
-    PanelMode mode_ = PanelMode::HALF;
-    PanelType type_ = PanelType::FOLDABLE_BAR;
-    bool hasBoxStyle_ = false;
-    // used for inspector node in PC preview
-    int32_t panelId_ = -1;
-    EventMarker onSizeChanged_;
-    std::function<void(int32_t)> onHeightChanged_;
-    bool visible_ = false;
-    bool hasDragBar_ = false;
-    std::pair<Dimension, bool> miniHeight_ = { 0.0_vp, false };
-    std::pair<Dimension, bool> halfHeight_ = { 0.0_vp, false };
-    std::pair<Dimension, bool> fullHeight_ = { 0.0_vp, false };
+  PanelMode mode_ = PanelMode::HALF;
+  PanelType type_ = PanelType::FOLDABLE_BAR;
+  bool hasBoxStyle_ = false;
+  // used for inspector node in PC preview
+  int32_t panelId_ = -1;
+  EventMarker onSizeChanged_;
+  std::function<void(int32_t)> onHeightChanged_;
+  bool visible_ = false;
+  bool hasDragBar_ = false;
+  std::pair<Dimension, bool> miniHeight_ = {0.0_vp, false};
+  std::pair<Dimension, bool> halfHeight_ = {0.0_vp, false};
+  std::pair<Dimension, bool> fullHeight_ = {0.0_vp, false};
 };
 
 } // namespace OHOS::Ace

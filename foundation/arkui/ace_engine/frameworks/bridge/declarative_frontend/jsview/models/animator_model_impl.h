@@ -21,13 +21,14 @@
 namespace OHOS::Ace::Framework {
 class AnimatorModelImpl : public AnimatorModel {
 public:
-    AnimatorModelImpl() = default;
-    ~AnimatorModelImpl() override = default;
+  AnimatorModelImpl() = default;
+  ~AnimatorModelImpl() override = default;
 
-    void Create(const std::string& animatorId) override;
-    RefPtr<AnimatorInfo> GetAnimatorInfo(const std::string& animatorId) override;
-    void AddEventListener(
-        std::function<void()>&& callback, EventOperation operation, const std::string& animatorId) override;
+  void Create(const std::string &animatorId) override;
+  RefPtr<AnimatorInfo> GetAnimatorInfo(const std::string &animatorId) override;
+  void AddEventListener(std::function<void()> &&callback,
+                        EventOperation operation,
+                        const std::string &animatorId) override;
 };
 } // namespace OHOS::Ace::Framework
 

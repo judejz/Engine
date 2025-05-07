@@ -21,25 +21,25 @@
 #include "core/components_ng/property/safe_area_insets.h"
 namespace OHOS::Ace::NG {
 class ContentRootPattern : virtual public Pattern {
-    DECLARE_ACE_TYPE(ContentRootPattern, Pattern);
+  DECLARE_ACE_TYPE(ContentRootPattern, Pattern);
 
 public:
-    ContentRootPattern() = default;
-    ~ContentRootPattern() override = default;
+  ContentRootPattern() = default;
+  ~ContentRootPattern() override = default;
 
 protected:
-    // content roots need to apply SafeAreaInsets before layout
-    void BeforeCreateLayoutWrapper() override;
+  // content roots need to apply SafeAreaInsets before layout
+  void BeforeCreateLayoutWrapper() override;
 
-    virtual bool AvoidKeyboard() const = 0;
-    virtual bool AvoidTop() const = 0;
-    virtual bool AvoidBottom() const = 0;
-    virtual bool AvoidCutout() const = 0;
+  virtual bool AvoidKeyboard() const = 0;
+  virtual bool AvoidTop() const = 0;
+  virtual bool AvoidBottom() const = 0;
+  virtual bool AvoidCutout() const = 0;
 
 private:
-    SafeAreaInsets CreateSafeAreaInsets() const;
+  SafeAreaInsets CreateSafeAreaInsets() const;
 
-    ACE_DISALLOW_COPY_AND_MOVE(ContentRootPattern);
+  ACE_DISALLOW_COPY_AND_MOVE(ContentRootPattern);
 };
 } // namespace OHOS::Ace::NG
 

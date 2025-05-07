@@ -23,11 +23,11 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/base/observer_handler.h"
 #include "core/components_ng/base/ui_node.h"
-#include "core/components_ng/pattern/scroll/scroll_pattern.h"
 #include "core/components_ng/pattern/navigation/navigation_pattern.h"
 #include "core/components_ng/pattern/navrouter/navdestination_layout_property.h"
 #include "core/components_ng/pattern/navrouter/navdestination_model_ng.h"
 #include "core/components_ng/pattern/navrouter/navdestination_pattern.h"
+#include "core/components_ng/pattern/scroll/scroll_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "test/mock/core/common/mock_container.h"
 
@@ -38,40 +38,38 @@ namespace OHOS::Ace::NG {
 
 class ObserverTestNg : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
 };
 
-void ObserverTestNg::SetUpTestCase()
-{
-    MockContainer::SetUp();
-}
+void ObserverTestNg::SetUpTestCase() { MockContainer::SetUp(); }
 
-void ObserverTestNg::TearDownTestCase()
-{
-    MockContainer::TearDown();
-}
+void ObserverTestNg::TearDownTestCase() { MockContainer::TearDown(); }
 
 /**
  * @tc.name: ObserverTestNg001
  * @tc.desc: Test the operation of Observer
  * @tc.type: FUNC
  */
-HWTEST_F(ObserverTestNg, ObserverTestNg001, TestSize.Level1)
-{
-    auto navigation = NavigationGroupNode::GetOrCreateGroupNode(
-        "navigation", 11, []() { return AceType::MakeRefPtr<NavigationPattern>(); });
-    auto contentNode = NavDestinationGroupNode::GetOrCreateGroupNode(
-        V2::NAVDESTINATION_VIEW_ETS_TAG, 22, []() { return AceType::MakeRefPtr<NavDestinationPattern>(); });
-    auto pattern = contentNode->GetPattern<NavDestinationPattern>();
-    UIObserverHandler::GetInstance().NotifyNavigationStateChange(AceType::WeakClaim(Referenced::RawPtr(pattern)),
-                                                                 NavDestinationState::ON_SHOWN);
-    ASSERT_EQ(UIObserverHandler::GetInstance().navigationHandleFunc_, nullptr);
-    auto pattern1 = navigation->GetPattern<NavigationPattern>();
-    pattern1->navigationStack_ = AceType::MakeRefPtr<NavigationStack>();
-    UIObserverHandler::GetInstance().NotifyNavigationStateChange(AceType::WeakClaim(Referenced::RawPtr(pattern1)),
-                                                                 NavDestinationState::ON_SHOWN);
-    ASSERT_EQ(UIObserverHandler::GetInstance().navigationHandleFunc_, nullptr);
+HWTEST_F(ObserverTestNg, ObserverTestNg001, TestSize.Level1) {
+  auto navigation =
+      NavigationGroupNode::GetOrCreateGroupNode("navigation", 11, []() {
+        return AceType::MakeRefPtr<NavigationPattern>();
+      });
+  auto contentNode = NavDestinationGroupNode::GetOrCreateGroupNode(
+      V2::NAVDESTINATION_VIEW_ETS_TAG, 22,
+      []() { return AceType::MakeRefPtr<NavDestinationPattern>(); });
+  auto pattern = contentNode->GetPattern<NavDestinationPattern>();
+  UIObserverHandler::GetInstance().NotifyNavigationStateChange(
+      AceType::WeakClaim(Referenced::RawPtr(pattern)),
+      NavDestinationState::ON_SHOWN);
+  ASSERT_EQ(UIObserverHandler::GetInstance().navigationHandleFunc_, nullptr);
+  auto pattern1 = navigation->GetPattern<NavigationPattern>();
+  pattern1->navigationStack_ = AceType::MakeRefPtr<NavigationStack>();
+  UIObserverHandler::GetInstance().NotifyNavigationStateChange(
+      AceType::WeakClaim(Referenced::RawPtr(pattern1)),
+      NavDestinationState::ON_SHOWN);
+  ASSERT_EQ(UIObserverHandler::GetInstance().navigationHandleFunc_, nullptr);
 }
 
 /**
@@ -79,38 +77,41 @@ HWTEST_F(ObserverTestNg, ObserverTestNg001, TestSize.Level1)
  * @tc.desc: Test the operation of Observer
  * @tc.type: FUNC
  */
-HWTEST_F(ObserverTestNg, ObserverTestNg002, TestSize.Level1)
-{
-    auto navigation = NavigationGroupNode::GetOrCreateGroupNode(
-        "navigation", 11, []() { return AceType::MakeRefPtr<NavigationPattern>(); });
-    navigation->GetPattern<NavigationPattern>()->navigationStack_ = AceType::MakeRefPtr<NavigationStack>();
-    auto contentNode = NavDestinationGroupNode::GetOrCreateGroupNode(
-        V2::NAVDESTINATION_VIEW_ETS_TAG, 22, []() { return AceType::MakeRefPtr<NavDestinationPattern>(); });
-    auto pathInfo = AceType::MakeRefPtr<NavPathInfo>();
-    ASSERT_NE(pathInfo, nullptr);
-    auto context = AceType::MakeRefPtr<NavDestinationContext>();
-    ASSERT_NE(context, nullptr);
-    context->SetNavPathInfo(pathInfo);
+HWTEST_F(ObserverTestNg, ObserverTestNg002, TestSize.Level1) {
+  auto navigation =
+      NavigationGroupNode::GetOrCreateGroupNode("navigation", 11, []() {
+        return AceType::MakeRefPtr<NavigationPattern>();
+      });
+  navigation->GetPattern<NavigationPattern>()->navigationStack_ =
+      AceType::MakeRefPtr<NavigationStack>();
+  auto contentNode = NavDestinationGroupNode::GetOrCreateGroupNode(
+      V2::NAVDESTINATION_VIEW_ETS_TAG, 22,
+      []() { return AceType::MakeRefPtr<NavDestinationPattern>(); });
+  auto pathInfo = AceType::MakeRefPtr<NavPathInfo>();
+  ASSERT_NE(pathInfo, nullptr);
+  auto context = AceType::MakeRefPtr<NavDestinationContext>();
+  ASSERT_NE(context, nullptr);
+  context->SetNavPathInfo(pathInfo);
 
-    auto pattern = contentNode->GetPattern<NavDestinationPattern>();
-    pattern->SetNavDestinationContext(context);
-    pattern->name_ = "test_name";
-    pattern->isOnShow_ = true;
-    pattern->navigationNode_ = AceType::WeakClaim(Referenced::RawPtr(navigation));
+  auto pattern = contentNode->GetPattern<NavDestinationPattern>();
+  pattern->SetNavDestinationContext(context);
+  pattern->name_ = "test_name";
+  pattern->isOnShow_ = true;
+  pattern->navigationNode_ = AceType::WeakClaim(Referenced::RawPtr(navigation));
 
-    auto info = UIObserverHandler::GetInstance().GetNavigationState(nullptr);
-    ASSERT_EQ(info, nullptr);
+  auto info = UIObserverHandler::GetInstance().GetNavigationState(nullptr);
+  ASSERT_EQ(info, nullptr);
 
-    info = UIObserverHandler::GetInstance().GetNavigationState(navigation);
-    ASSERT_EQ(info, nullptr);
+  info = UIObserverHandler::GetInstance().GetNavigationState(navigation);
+  ASSERT_EQ(info, nullptr);
 
-    ASSERT_EQ(pattern->GetNavigationNode(), navigation);
+  ASSERT_EQ(pattern->GetNavigationNode(), navigation);
 
-    info = UIObserverHandler::GetInstance().GetNavigationState(contentNode);
-    ASSERT_NE(info, nullptr);
-    ASSERT_EQ(info->name, "test_name");
-    ASSERT_EQ(info->navigationId, "");
-    ASSERT_EQ(info->state, NavDestinationState::ON_SHOWN);
+  info = UIObserverHandler::GetInstance().GetNavigationState(contentNode);
+  ASSERT_NE(info, nullptr);
+  ASSERT_EQ(info->name, "test_name");
+  ASSERT_EQ(info->navigationId, "");
+  ASSERT_EQ(info->state, NavDestinationState::ON_SHOWN);
 }
 
 /**
@@ -118,14 +119,16 @@ HWTEST_F(ObserverTestNg, ObserverTestNg002, TestSize.Level1)
  * @tc.desc: Test the operation of Observer
  * @tc.type: FUNC
  */
-HWTEST_F(ObserverTestNg, ObserverTestNg003, TestSize.Level1)
-{
-    auto frameNode = FrameNode::GetOrCreateFrameNode(
-        V2::SCROLL_ETS_TAG, 12, []() { return AceType::MakeRefPtr<ScrollPattern>(); });
-    auto pattern = frameNode->GetPattern<ScrollablePattern>();
-    UIObserverHandler::GetInstance().NotifyScrollEventStateChange(AceType::WeakClaim(Referenced::RawPtr(pattern)),
-                                                                 ScrollEventType::SCROLL_START);
-    ASSERT_EQ(UIObserverHandler::GetInstance().scrollEventHandleFunc_, nullptr);
+HWTEST_F(ObserverTestNg, ObserverTestNg003, TestSize.Level1) {
+  auto frameNode =
+      FrameNode::GetOrCreateFrameNode(V2::SCROLL_ETS_TAG, 12, []() {
+        return AceType::MakeRefPtr<ScrollPattern>();
+      });
+  auto pattern = frameNode->GetPattern<ScrollablePattern>();
+  UIObserverHandler::GetInstance().NotifyScrollEventStateChange(
+      AceType::WeakClaim(Referenced::RawPtr(pattern)),
+      ScrollEventType::SCROLL_START);
+  ASSERT_EQ(UIObserverHandler::GetInstance().scrollEventHandleFunc_, nullptr);
 }
 
 /**
@@ -133,19 +136,20 @@ HWTEST_F(ObserverTestNg, ObserverTestNg003, TestSize.Level1)
  * @tc.desc: Test the operation of Observer
  * @tc.type: FUNC
  */
-HWTEST_F(ObserverTestNg, ObserverTestNg004, TestSize.Level1)
-{
-    auto frameNode = FrameNode::GetOrCreateFrameNode(
-        V2::SCROLL_ETS_TAG, 12, []() { return AceType::MakeRefPtr<ScrollPattern>(); });
-    auto pattern = frameNode->GetPattern<ScrollablePattern>();
-    double offset = 0.0f;
-    pattern->UpdateCurrentOffset(offset, SCROLL_FROM_AXIS);
+HWTEST_F(ObserverTestNg, ObserverTestNg004, TestSize.Level1) {
+  auto frameNode =
+      FrameNode::GetOrCreateFrameNode(V2::SCROLL_ETS_TAG, 12, []() {
+        return AceType::MakeRefPtr<ScrollPattern>();
+      });
+  auto pattern = frameNode->GetPattern<ScrollablePattern>();
+  double offset = 0.0f;
+  pattern->UpdateCurrentOffset(offset, SCROLL_FROM_AXIS);
 
-    auto info = UIObserverHandler::GetInstance().GetScrollEventState(frameNode);
-    ASSERT_EQ(info->id, frameNode->GetInspectorId().value_or(""));
-    ASSERT_EQ(info->uniqueId, frameNode->GetId());
-    ASSERT_EQ(info->scrollEvent, ScrollEventType::SCROLL_START);
-    ASSERT_EQ(info->offset, offset);
+  auto info = UIObserverHandler::GetInstance().GetScrollEventState(frameNode);
+  ASSERT_EQ(info->id, frameNode->GetInspectorId().value_or(""));
+  ASSERT_EQ(info->uniqueId, frameNode->GetId());
+  ASSERT_EQ(info->scrollEvent, ScrollEventType::SCROLL_START);
+  ASSERT_EQ(info->offset, offset);
 }
 
 /**
@@ -153,15 +157,16 @@ HWTEST_F(ObserverTestNg, ObserverTestNg004, TestSize.Level1)
  * @tc.desc: Test the operation of Observer
  * @tc.type: FUNC
  */
-HWTEST_F(ObserverTestNg, ObserverTestNg005, TestSize.Level1)
-{
-    double testDensity = 0.;
-    UIObserverHandler::DensityHandleFunc densityHandleFunc = [&testDensity](AbilityContextInfo& context,
-                                                                 double density) -> void { testDensity = density; };
-    UIObserverHandler::GetInstance().densityHandleFunc_ = densityHandleFunc;
-    double targetDensity = 3.5;
-    UIObserverHandler::GetInstance().NotifyDensityChange(targetDensity);
-    EXPECT_EQ(testDensity, targetDensity);
+HWTEST_F(ObserverTestNg, ObserverTestNg005, TestSize.Level1) {
+  double testDensity = 0.;
+  UIObserverHandler::DensityHandleFunc densityHandleFunc =
+      [&testDensity](AbilityContextInfo &context, double density) -> void {
+    testDensity = density;
+  };
+  UIObserverHandler::GetInstance().densityHandleFunc_ = densityHandleFunc;
+  double targetDensity = 3.5;
+  UIObserverHandler::GetInstance().NotifyDensityChange(targetDensity);
+  EXPECT_EQ(testDensity, targetDensity);
 }
 
 /**
@@ -169,17 +174,20 @@ HWTEST_F(ObserverTestNg, ObserverTestNg005, TestSize.Level1)
  * @tc.desc: Test the operation of Observer
  * @tc.type: FUNC
  */
-HWTEST_F(ObserverTestNg, ObserverTestNg006, TestSize.Level1)
-{
-    bool hasNotified = false;
-    std::optional<NavDestinationInfo> from;
-    std::optional<NavDestinationInfo> to;
-    NavigationOperation operation = NavigationOperation::PUSH;
-    UIObserverHandler::NavDestinationSwitchHandleFunc handleFunc =
-        [&hasNotified](const AbilityContextInfo&, NavDestinationSwitchInfo&) -> void { hasNotified = true; };
-    UIObserverHandler::GetInstance().navDestinationSwitchHandleFunc_ = handleFunc;
-    UIObserverHandler::GetInstance().NotifyNavDestinationSwitch(std::move(from), std::move(to), operation);
-    EXPECT_TRUE(hasNotified);
+HWTEST_F(ObserverTestNg, ObserverTestNg006, TestSize.Level1) {
+  bool hasNotified = false;
+  std::optional<NavDestinationInfo> from;
+  std::optional<NavDestinationInfo> to;
+  NavigationOperation operation = NavigationOperation::PUSH;
+  UIObserverHandler::NavDestinationSwitchHandleFunc handleFunc =
+      [&hasNotified](const AbilityContextInfo &,
+                     NavDestinationSwitchInfo &) -> void {
+    hasNotified = true;
+  };
+  UIObserverHandler::GetInstance().navDestinationSwitchHandleFunc_ = handleFunc;
+  UIObserverHandler::GetInstance().NotifyNavDestinationSwitch(
+      std::move(from), std::move(to), operation);
+  EXPECT_TRUE(hasNotified);
 }
 
 /**
@@ -187,14 +195,14 @@ HWTEST_F(ObserverTestNg, ObserverTestNg006, TestSize.Level1)
  * @tc.desc: Test the operation of Observer
  * @tc.type: FUNC
  */
-HWTEST_F(ObserverTestNg, ObserverTestNg007, TestSize.Level1)
-{
-    GestureEvent gestureEventInfo;
-    ClickInfo clickInfo = ClickInfo(0);
-    RefPtr<FrameNode> frameNode = nullptr;
+HWTEST_F(ObserverTestNg, ObserverTestNg007, TestSize.Level1) {
+  GestureEvent gestureEventInfo;
+  ClickInfo clickInfo = ClickInfo(0);
+  RefPtr<FrameNode> frameNode = nullptr;
 
-    UIObserverHandler::GetInstance().NotifyWillClick(gestureEventInfo, clickInfo, frameNode);
-    ASSERT_EQ(UIObserverHandler::GetInstance().willClickHandleFunc_, nullptr);
+  UIObserverHandler::GetInstance().NotifyWillClick(gestureEventInfo, clickInfo,
+                                                   frameNode);
+  ASSERT_EQ(UIObserverHandler::GetInstance().willClickHandleFunc_, nullptr);
 }
 
 /**
@@ -202,14 +210,14 @@ HWTEST_F(ObserverTestNg, ObserverTestNg007, TestSize.Level1)
  * @tc.desc: Test the operation of Observer
  * @tc.type: FUNC
  */
-HWTEST_F(ObserverTestNg, ObserverTestNg008, TestSize.Level1)
-{
-    GestureEvent gestureEventInfo;
-    ClickInfo clickInfo = ClickInfo(0);
-    RefPtr<FrameNode> frameNode = nullptr;
+HWTEST_F(ObserverTestNg, ObserverTestNg008, TestSize.Level1) {
+  GestureEvent gestureEventInfo;
+  ClickInfo clickInfo = ClickInfo(0);
+  RefPtr<FrameNode> frameNode = nullptr;
 
-    UIObserverHandler::GetInstance().NotifyDidClick(gestureEventInfo, clickInfo, frameNode);
-    ASSERT_EQ(UIObserverHandler::GetInstance().didClickHandleFunc_, nullptr);
+  UIObserverHandler::GetInstance().NotifyDidClick(gestureEventInfo, clickInfo,
+                                                  frameNode);
+  ASSERT_EQ(UIObserverHandler::GetInstance().didClickHandleFunc_, nullptr);
 }
 
 /**
@@ -217,16 +225,15 @@ HWTEST_F(ObserverTestNg, ObserverTestNg008, TestSize.Level1)
  * @tc.desc: Test the func of GetHandleNavDestinationSwitchFunc
  * @tc.type: FUNC
  */
-HWTEST_F(ObserverTestNg, ObserverTestNg009, TestSize.Level1)
-{
-    std::optional<NavDestinationInfo> from;
-    std::optional<NavDestinationInfo> to;
-    UIObserverHandler::NavDestinationSwitchHandleFunc handleFunc = [](const AbilityContextInfo&,
-                                                                       NavDestinationSwitchInfo&) -> void {};
-    UIObserverHandler::GetInstance().navDestinationSwitchHandleFunc_ = handleFunc;
-    UIObserverHandler::NavDestinationSwitchHandleFunc func =
-        UIObserverHandler::GetInstance().GetHandleNavDestinationSwitchFunc();
-    ASSERT_NE(handleFunc, nullptr);
-    ASSERT_NE(func, nullptr);
+HWTEST_F(ObserverTestNg, ObserverTestNg009, TestSize.Level1) {
+  std::optional<NavDestinationInfo> from;
+  std::optional<NavDestinationInfo> to;
+  UIObserverHandler::NavDestinationSwitchHandleFunc handleFunc =
+      [](const AbilityContextInfo &, NavDestinationSwitchInfo &) -> void {};
+  UIObserverHandler::GetInstance().navDestinationSwitchHandleFunc_ = handleFunc;
+  UIObserverHandler::NavDestinationSwitchHandleFunc func =
+      UIObserverHandler::GetInstance().GetHandleNavDestinationSwitchFunc();
+  ASSERT_NE(handleFunc, nullptr);
+  ASSERT_NE(func, nullptr);
 }
-}
+} // namespace OHOS::Ace::NG

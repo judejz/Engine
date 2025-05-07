@@ -31,19 +31,18 @@ namespace Rosen {
 namespace Drawing {
 class BitmapTest {
 public:
-    using TestFunc = std::function<void(Canvas&, uint32_t, uint32_t)>;
-    inline static BitmapTest& GetInstance()
-    {
-        static BitmapTest bitmapTestCase;
-        return bitmapTestCase;
-    }
+  using TestFunc = std::function<void(Canvas &, uint32_t, uint32_t)>;
+  inline static BitmapTest &GetInstance() {
+    static BitmapTest bitmapTestCase;
+    return bitmapTestCase;
+  }
 
-    static void TestDrawBitmap(Canvas& canvas, uint32_t width, uint32_t height);
-    std::vector<TestFunc> BitmapTestCase();
+  static void TestDrawBitmap(Canvas &canvas, uint32_t width, uint32_t height);
+  std::vector<TestFunc> BitmapTestCase();
 
 private:
-    BitmapTest() = default;
-    virtual ~BitmapTest() = default;
+  BitmapTest() = default;
+  virtual ~BitmapTest() = default;
 };
 } // namespace Drawing
 } // namespace Rosen

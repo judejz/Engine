@@ -21,20 +21,21 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT CommonViewLayoutAlgorithm : public BoxLayoutAlgorithm {
-    DECLARE_ACE_TYPE(CommonViewLayoutAlgorithm, BoxLayoutAlgorithm);
-public:
-    CommonViewLayoutAlgorithm() {}
+  DECLARE_ACE_TYPE(CommonViewLayoutAlgorithm, BoxLayoutAlgorithm);
 
-    void Measure(LayoutWrapper* layoutWrapper) override
-    {
-        auto child = layoutWrapper->GetChildByIndex(0);
-        BoxLayoutAlgorithm::Measure(layoutWrapper);
-        CHECK_NULL_VOID(child);
-        auto layoutNode = AceType::DynamicCast<CustomMeasureLayoutNode>(child->GetHostNode());
-        CHECK_NULL_VOID(layoutNode);
-        auto frameSize = child->GetGeometryNode()->GetFrameSize();
-        layoutWrapper->GetGeometryNode()->SetFrameSize(frameSize);
-    }
+public:
+  CommonViewLayoutAlgorithm() {}
+
+  void Measure(LayoutWrapper *layoutWrapper) override {
+    auto child = layoutWrapper->GetChildByIndex(0);
+    BoxLayoutAlgorithm::Measure(layoutWrapper);
+    CHECK_NULL_VOID(child);
+    auto layoutNode =
+        AceType::DynamicCast<CustomMeasureLayoutNode>(child->GetHostNode());
+    CHECK_NULL_VOID(layoutNode);
+    auto frameSize = child->GetGeometryNode()->GetFrameSize();
+    layoutWrapper->GetGeometryNode()->SetFrameSize(frameSize);
+  }
 };
 } // namespace OHOS::Ace::NG
 

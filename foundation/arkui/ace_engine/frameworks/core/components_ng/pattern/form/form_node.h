@@ -23,52 +23,59 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT FormNode : public FrameNode {
-    DECLARE_ACE_TYPE(FormNode, FrameNode);
+  DECLARE_ACE_TYPE(FormNode, FrameNode);
 
 public:
-    FormNode(const std::string& tag, int32_t nodeId, const RefPtr<Pattern>& pattern, bool isRoot = false)
-        : FrameNode(tag, nodeId, pattern, isRoot)
-    {}
-    ~FormNode() override;
+  FormNode(const std::string &tag, int32_t nodeId,
+           const RefPtr<Pattern> &pattern, bool isRoot = false)
+      : FrameNode(tag, nodeId, pattern, isRoot) {}
+  ~FormNode() override;
 
-    HitTestResult TouchTest(const PointF& globalPoint, const PointF& parentLocalPoint, const PointF& parentRevertPoint,
-        TouchRestrict& touchRestrict, TouchTestResult& result, int32_t touchId, ResponseLinkResult& responseLinkResult,
-        bool isDispatch = false) override;
+  HitTestResult TouchTest(const PointF &globalPoint,
+                          const PointF &parentLocalPoint,
+                          const PointF &parentRevertPoint,
+                          TouchRestrict &touchRestrict, TouchTestResult &result,
+                          int32_t touchId,
+                          ResponseLinkResult &responseLinkResult,
+                          bool isDispatch = false) override;
 
-    static RefPtr<FormNode> GetOrCreateFormNode(
-        const std::string& tag, int32_t nodeId, const std::function<RefPtr<Pattern>(void)>& patternCreator);
+  static RefPtr<FormNode> GetOrCreateFormNode(
+      const std::string &tag, int32_t nodeId,
+      const std::function<RefPtr<Pattern>(void)> &patternCreator);
 
-    void DispatchPointerEvent(const TouchEvent& touchEvent,
-        SerializedGesture& serializedGesture);
+  void DispatchPointerEvent(const TouchEvent &touchEvent,
+                            SerializedGesture &serializedGesture);
 
-    void OnDetachFromMainTree(bool) override;
+  void OnDetachFromMainTree(bool) override;
 
-    OffsetF GetFormOffset() const;
+  OffsetF GetFormOffset() const;
 
-    void InitializeFormAccessibility();
+  void InitializeFormAccessibility();
 
-    void OnAccessibilityChildTreeRegister(uint32_t windowId, int32_t treeId);
+  void OnAccessibilityChildTreeRegister(uint32_t windowId, int32_t treeId);
 
-    void OnAccessibilityChildTreeDeregister();
+  void OnAccessibilityChildTreeDeregister();
 
-    void OnSetAccessibilityChildTree(int32_t childWindowId, int32_t childTreeId);
+  void OnSetAccessibilityChildTree(int32_t childWindowId, int32_t childTreeId);
 
-    void OnAccessibilityDumpChildInfo(const std::vector<std::string>& params, std::vector<std::string>& info);
+  void OnAccessibilityDumpChildInfo(const std::vector<std::string> &params,
+                                    std::vector<std::string> &info);
 
-    void NotifyAccessibilityChildTreeRegister();
+  void NotifyAccessibilityChildTreeRegister();
 
-    int32_t GetImageId()
-    {
-        if (!imageId_.has_value()) {
-            imageId_ = ElementRegister::GetInstance()->MakeUniqueId();
-        }
-        return imageId_.value();
+  int32_t GetImageId() {
+    if (!imageId_.has_value()) {
+      imageId_ = ElementRegister::GetInstance()->MakeUniqueId();
     }
+    return imageId_.value();
+  }
 
-    void ClearAccessibilityChildTreeRegisterFlag();
+  void ClearAccessibilityChildTreeRegisterFlag();
+
 private:
-    std::optional<int32_t> imageId_;
-    std::shared_ptr<AccessibilityChildTreeCallback> accessibilityChildTreeCallback_;
+  std::optional<int32_t> imageId_;
+  std::shared_ptr<AccessibilityChildTreeCallback>
+      accessibilityChildTreeCallback_;
 };
 
 } // namespace OHOS::Ace::NG

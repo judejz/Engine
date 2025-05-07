@@ -23,21 +23,23 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT VideoFullScreenNode : public VideoNode {
-    DECLARE_ACE_TYPE(VideoFullScreenNode, VideoNode);
+  DECLARE_ACE_TYPE(VideoFullScreenNode, VideoNode);
 
 public:
-    VideoFullScreenNode(const std::string& tag, int32_t nodeId, const RefPtr<Pattern>& pattern, bool isRoot = false)
-        :VideoNode(tag, nodeId, pattern, isRoot) {}
-    
-    ~VideoFullScreenNode() override = default;
+  VideoFullScreenNode(const std::string &tag, int32_t nodeId,
+                      const RefPtr<Pattern> &pattern, bool isRoot = false)
+      : VideoNode(tag, nodeId, pattern, isRoot) {}
 
-    void InitVideoFullScreenNode(const RefPtr<VideoNode>& videoNode);
+  ~VideoFullScreenNode() override = default;
 
-    static RefPtr<VideoFullScreenNode> CreateFullScreenNode(const std::string& tag, int32_t nodeId,
-        const RefPtr<Pattern>& pattern);
+  void InitVideoFullScreenNode(const RefPtr<VideoNode> &videoNode);
+
+  static RefPtr<VideoFullScreenNode>
+  CreateFullScreenNode(const std::string &tag, int32_t nodeId,
+                       const RefPtr<Pattern> &pattern);
 
 private:
-    void InitVideoParam(const RefPtr<VideoNode>& video);
+  void InitVideoParam(const RefPtr<VideoNode> &video);
 };
-}
+} // namespace OHOS::Ace::NG
 #endif

@@ -30,20 +30,20 @@ namespace OHOS::Ace::Platform {
 
 class RSWindow final : public PlatformWindow {
 public:
-    void Destroy() override;
-    void RequestFrame() override;
-    void RegisterVsyncCallback(AceVsyncCallback&& callback) override;
-    void SetRootRenderNode(const RefPtr<RenderNode>& root) override;
-    void SetUiDvsyncSwitch(bool vsyncSwitch) override;
+  void Destroy() override;
+  void RequestFrame() override;
+  void RegisterVsyncCallback(AceVsyncCallback &&callback) override;
+  void SetRootRenderNode(const RefPtr<RenderNode> &root) override;
+  void SetUiDvsyncSwitch(bool vsyncSwitch) override;
 
 private:
-    void VsyncThreadMain();
+  void VsyncThreadMain();
 
-    std::vector<AceVsyncCallback> vsyncCallbacks_;
-    std::vector<AceVsyncCallback> pendingVsyncCallbacks_;
-    std::unique_ptr<std::thread> vsyncThread_ = nullptr;
-    SemQueue<bool> vsyncRequests_;
-    std::mutex mutex_;
+  std::vector<AceVsyncCallback> vsyncCallbacks_;
+  std::vector<AceVsyncCallback> pendingVsyncCallbacks_;
+  std::unique_ptr<std::thread> vsyncThread_ = nullptr;
+  SemQueue<bool> vsyncRequests_;
+  std::mutex mutex_;
 };
 
 } // namespace OHOS::Ace::Platform

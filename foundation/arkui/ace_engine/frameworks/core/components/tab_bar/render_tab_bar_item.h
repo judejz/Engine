@@ -26,56 +26,50 @@
 namespace OHOS::Ace {
 
 class RenderTabBarItem : public RenderBox {
-DECLARE_ACE_TYPE(RenderTabBarItem, RenderBox)
+  DECLARE_ACE_TYPE(RenderTabBarItem, RenderBox)
 
 public:
-    ~RenderTabBarItem() override = default;
-    static RefPtr<RenderNode> Create();
+  ~RenderTabBarItem() override = default;
+  static RefPtr<RenderNode> Create();
 
-    void SetTouching(bool isTouching)
-    {
-        touching_ = isTouching;
-    }
+  void SetTouching(bool isTouching) { touching_ = isTouching; }
 
-    bool IsTouching() const
-    {
-        return touching_;
-    }
+  bool IsTouching() const { return touching_; }
 
-    void SetEnableDebugBoundary(bool needEnable)
-    {
-        needPaintDebugBoundary_ = needEnable;
-    }
+  void SetEnableDebugBoundary(bool needEnable) {
+    needPaintDebugBoundary_ = needEnable;
+  }
 
 protected:
-    RenderTabBarItem();
-    void OnTouchTestHit(const Offset& coordinateOffset, const TouchRestrict& touchRestrict,
-        TouchTestResult& result) override;
-    void OnMouseHoverEnterTest() override;
-    void OnMouseHoverExitTest() override;
-    void PerformLayout() override;
+  RenderTabBarItem();
+  void OnTouchTestHit(const Offset &coordinateOffset,
+                      const TouchRestrict &touchRestrict,
+                      TouchTestResult &result) override;
+  void OnMouseHoverEnterTest() override;
+  void OnMouseHoverExitTest() override;
+  void PerformLayout() override;
 
-    bool onHover_ = false;
-    double hoverOpacity_ = 0.0;
-    bool needPaintDebugBoundary_ = false;
+  bool onHover_ = false;
+  double hoverOpacity_ = 0.0;
+  bool needPaintDebugBoundary_ = false;
 
 private:
-    void HandleTouchDown();
-    void HandleTouchUp();
-    void StartHoverAnimation(RefPtr<Animator> controller,
-        RefPtr<KeyframeAnimation<double>>& doubleAnimation);
-    void ResetController(RefPtr<Animator>& controller);
-    void CreateDoubleAnimation(RefPtr<KeyframeAnimation<double>>& doubleAnimation, double beginValue,
-        double endValue, bool hover);
-    void PlayPressAnimation(double endOpacityRatio);
+  void HandleTouchDown();
+  void HandleTouchUp();
+  void StartHoverAnimation(RefPtr<Animator> controller,
+                           RefPtr<KeyframeAnimation<double>> &doubleAnimation);
+  void ResetController(RefPtr<Animator> &controller);
+  void CreateDoubleAnimation(RefPtr<KeyframeAnimation<double>> &doubleAnimation,
+                             double beginValue, double endValue, bool hover);
+  void PlayPressAnimation(double endOpacityRatio);
 
-    bool touching_ = false; // whether the item is in touching
-    RefPtr<RawRecognizer> touchRecognizer_;
-    RefPtr<Animator> controllerEnter_;
-    RefPtr<Animator> controllerExit_;
-    RefPtr<Animator> controllerPress_;
-    RefPtr<KeyframeAnimation<double>> doubleAnimationEnter_;
-    RefPtr<KeyframeAnimation<double>> doubleAnimationExit_;
+  bool touching_ = false; // whether the item is in touching
+  RefPtr<RawRecognizer> touchRecognizer_;
+  RefPtr<Animator> controllerEnter_;
+  RefPtr<Animator> controllerExit_;
+  RefPtr<Animator> controllerPress_;
+  RefPtr<KeyframeAnimation<double>> doubleAnimationEnter_;
+  RefPtr<KeyframeAnimation<double>> doubleAnimationExit_;
 };
 
 } // namespace OHOS::Ace

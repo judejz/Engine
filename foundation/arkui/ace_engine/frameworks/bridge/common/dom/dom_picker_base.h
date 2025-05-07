@@ -31,73 +31,78 @@
 namespace OHOS::Ace::Framework {
 
 class DOMPickerBase : public DOMNode {
-    DECLARE_ACE_TYPE(DOMPickerBase, DOMNode);
+  DECLARE_ACE_TYPE(DOMPickerBase, DOMNode);
 
 public:
-    DOMPickerBase(NodeId nodeId, const std::string& nodeName, bool hasValue);
-    ~DOMPickerBase() override = default;
+  DOMPickerBase(NodeId nodeId, const std::string &nodeName, bool hasValue);
+  ~DOMPickerBase() override = default;
 
-    RefPtr<Component> GetSpecializedComponent() override;
+  RefPtr<Component> GetSpecializedComponent() override;
 
-    void InitializeStyle() override;
+  void InitializeStyle() override;
 
-    void ResetInitializedStyle() override;
+  void ResetInitializedStyle() override;
 
-    bool SetStart(const std::string& value);
-    bool SetEnd(const std::string& value);
-    bool SetSelected(const std::string& value);
-    bool SetHasSecond(const std::string& value);
-    bool SetRange(const std::string& value);
-    bool SetColumnCount(const std::string& value);
-    bool SetHour24(const std::string& value);
-    bool SetLunar(const std::string& value);
-    bool SetShowLunar(const std::string& value);
-    bool SetPrefix(const std::string& value);
-    bool SetSuffix(const std::string& value);
-    bool SetVibrate(const std::string& value);
+  bool SetStart(const std::string &value);
+  bool SetEnd(const std::string &value);
+  bool SetSelected(const std::string &value);
+  bool SetHasSecond(const std::string &value);
+  bool SetRange(const std::string &value);
+  bool SetColumnCount(const std::string &value);
+  bool SetHour24(const std::string &value);
+  bool SetLunar(const std::string &value);
+  bool SetShowLunar(const std::string &value);
+  bool SetPrefix(const std::string &value);
+  bool SetSuffix(const std::string &value);
+  bool SetVibrate(const std::string &value);
 
 protected:
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    bool AddSpecializedEvent(int32_t pageId, const std::string& event) override;
-    bool SetSpecializedStyle(const std::pair<std::string, std::string>& style) override;
-    void CallSpecializedMethod(const std::string& method, const std::string& args) override;
-    void CompositeComponents() override;
-    void PrepareSpecializedComponent() override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  bool AddSpecializedEvent(int32_t pageId, const std::string &event) override;
+  bool SetSpecializedStyle(
+      const std::pair<std::string, std::string> &style) override;
+  void CallSpecializedMethod(const std::string &method,
+                             const std::string &args) override;
+  void CompositeComponents() override;
+  void PrepareSpecializedComponent() override;
 
 private:
-    void HandleClickCallback() const;
+  void HandleClickCallback() const;
 
-    void ShowDialog() const;
+  void ShowDialog() const;
 
-    bool GetPickerDate(const std::string& strDate, PickerDate& outDate) const;
-    bool GetPickerTime(const std::string& strDate, PickerTime& outTime) const;
-    bool GetPickerDateTime(const std::string& strDate, PickerDateTime& outDateTime) const;
+  bool GetPickerDate(const std::string &strDate, PickerDate &outDate) const;
+  bool GetPickerTime(const std::string &strDate, PickerTime &outTime) const;
+  bool GetPickerDateTime(const std::string &strDate,
+                         PickerDateTime &outDateTime) const;
 
-    bool CreatePicker();
+  bool CreatePicker();
 
-    bool SetTextSelected(const std::string& value);
+  bool SetTextSelected(const std::string &value);
 
-    bool SetDateTimeSelected(const std::string& value);
+  bool SetDateTimeSelected(const std::string &value);
 
-    bool SetOptionStyleOperators(const std::pair<std::string, std::string>& style);
+  bool
+  SetOptionStyleOperators(const std::pair<std::string, std::string> &style);
 
-    bool SetTextStyleOperators(const std::pair<std::string, std::string>& style);
+  bool SetTextStyleOperators(const std::pair<std::string, std::string> &style);
 
-    bool SetTextBackgroundColor(const std::pair<std::string, std::string>& style);
-    bool SetColumnHeight(const std::pair<std::string, std::string>& style);
+  bool SetTextBackgroundColor(const std::pair<std::string, std::string> &style);
+  bool SetColumnHeight(const std::pair<std::string, std::string> &style);
 
-    bool hasValue_ = true;
-    // used for inspector node in PC preview
-    int32_t pickerId_ = -1;
-    std::string type_ { DOM_PICKER_TYPE_TEXT };
+  bool hasValue_ = true;
+  // used for inspector node in PC preview
+  int32_t pickerId_ = -1;
+  std::string type_{DOM_PICKER_TYPE_TEXT};
 
-    std::list<std::pair<std::string, std::string>> storeAttributes_;
-    std::list<std::pair<int32_t, std::string>> storeEvents_;
-    std::list<std::pair<std::string, std::string>> storeStyles_;
+  std::list<std::pair<std::string, std::string>> storeAttributes_;
+  std::list<std::pair<int32_t, std::string>> storeEvents_;
+  std::list<std::pair<std::string, std::string>> storeStyles_;
 
-    RefPtr<PickerTheme> theme_;
-    RefPtr<PickerBaseComponent> basePickerChild_;
-    RefPtr<PickerValueComponent> valuePickerChild_;
+  RefPtr<PickerTheme> theme_;
+  RefPtr<PickerBaseComponent> basePickerChild_;
+  RefPtr<PickerValueComponent> valuePickerChild_;
 };
 
 } // namespace OHOS::Ace::Framework

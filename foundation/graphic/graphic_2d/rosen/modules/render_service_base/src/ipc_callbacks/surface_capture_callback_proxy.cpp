@@ -14,34 +14,34 @@
  */
 
 #include "surface_capture_callback_proxy.h"
+#include "platform/common/rs_log.h"
 #include <message_option.h>
 #include <message_parcel.h>
-#include "platform/common/rs_log.h"
 
 namespace OHOS {
 namespace Rosen {
-RSSurfaceCaptureCallbackProxy::RSSurfaceCaptureCallbackProxy(const sptr<IRemoteObject>& impl)
-    : IRemoteProxy<RSISurfaceCaptureCallback>(impl)
-{
-}
+RSSurfaceCaptureCallbackProxy::RSSurfaceCaptureCallbackProxy(
+    const sptr<IRemoteObject> &impl)
+    : IRemoteProxy<RSISurfaceCaptureCallback>(impl) {}
 
-void RSSurfaceCaptureCallbackProxy::OnSurfaceCapture(NodeId id, Media::PixelMap* pixelmap)
-{
-    MessageParcel data;
-    MessageParcel reply;
-    MessageOption option;
-    if (!data.WriteInterfaceToken(RSISurfaceCaptureCallback::GetDescriptor())) {
-        ROSEN_LOGE("SurfaceCaptureCallbackProxy: data.WriteInterfaceToken error");
-        return;
-    }
-    data.WriteUint64(id);
-    data.WriteParcelable(pixelmap);
-    option.SetFlags(MessageOption::TF_ASYNC);
-    uint32_t code = static_cast<uint32_t>(RSISurfaceCaptureCallbackInterfaceCode::ON_SURFACE_CAPTURE);
-    int32_t err = Remote()->SendRequest(code, data, reply, option);
-    if (err != NO_ERROR) {
-        ROSEN_LOGE("SurfaceCaptureCallbackProxy: Remote()->SendRequest() error");
-    }
+void RSSurfaceCaptureCallbackProxy::OnSurfaceCapture(
+    NodeId id, Media::PixelMap *pixelmap) {
+  MessageParcel data;
+  MessageParcel reply;
+  MessageOption option;
+  if (!data.WriteInterfaceToken(RSISurfaceCaptureCallback::GetDescriptor())) {
+    ROSEN_LOGE("SurfaceCaptureCallbackProxy: data.WriteInterfaceToken error");
+    return;
+  }
+  data.WriteUint64(id);
+  data.WriteParcelable(pixelmap);
+  option.SetFlags(MessageOption::TF_ASYNC);
+  uint32_t code = static_cast<uint32_t>(
+      RSISurfaceCaptureCallbackInterfaceCode::ON_SURFACE_CAPTURE);
+  int32_t err = Remote()->SendRequest(code, data, reply, option);
+  if (err != NO_ERROR) {
+    ROSEN_LOGE("SurfaceCaptureCallbackProxy: Remote()->SendRequest() error");
+  }
 }
 } // namespace Rosen
 } // namespace OHOS

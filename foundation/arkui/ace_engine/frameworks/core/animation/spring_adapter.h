@@ -23,68 +23,61 @@ namespace OHOS::Ace {
 class SpringNode;
 
 class SpringAdapter : public AceType {
-    DECLARE_ACE_TYPE(SpringAdapter, AceType);
+  DECLARE_ACE_TYPE(SpringAdapter, AceType);
 
 public:
-    class AdapterObserve : public AceType {
-        DECLARE_ACE_TYPE(AdapterObserve, AceType);
+  class AdapterObserve : public AceType {
+    DECLARE_ACE_TYPE(AdapterObserve, AceType);
 
-    public:
-        virtual void OnControlNodeChange() = 0;
-        virtual void OnNodeAdd(RefPtr<SpringNode>& node) = 0;
-        virtual void OnNodeDelete(RefPtr<SpringNode>& node) = 0;
-    };
+  public:
+    virtual void OnControlNodeChange() = 0;
+    virtual void OnNodeAdd(RefPtr<SpringNode> &node) = 0;
+    virtual void OnNodeDelete(RefPtr<SpringNode> &node) = 0;
+  };
 
-    void SetObserve(WeakPtr<AdapterObserve> observe)
-    {
-        observe_ = observe;
+  void SetObserve(WeakPtr<AdapterObserve> observe) { observe_ = observe; }
+
+  virtual RefPtr<SpringNode> GetNext(const RefPtr<SpringNode> &node) = 0;
+
+  virtual int32_t GetSize() const = 0;
+
+  virtual RefPtr<SpringNode> GetControlNode() const = 0;
+
+  virtual int32_t GetControlIndex() const = 0;
+
+  virtual RefPtr<SpringNode> GetNode(int32_t index) const = 0;
+
+  void NotifyControlIndexChange() {
+    if (observe_.Upgrade()) {
+      observe_.Upgrade()->OnControlNodeChange();
     }
+  }
 
-    virtual RefPtr<SpringNode> GetNext(const RefPtr<SpringNode>& node) = 0;
-
-    virtual int32_t GetSize() const = 0;
-
-    virtual RefPtr<SpringNode> GetControlNode() const = 0;
-
-    virtual int32_t GetControlIndex() const = 0;
-
-    virtual RefPtr<SpringNode> GetNode(int32_t index) const = 0;
-
-    void NotifyControlIndexChange()
-    {
-        if (observe_.Upgrade()) {
-            observe_.Upgrade()->OnControlNodeChange();
-        }
+  void NotifyNodeAdd(RefPtr<SpringNode> &node) {
+    if (observe_.Upgrade()) {
+      observe_.Upgrade()->OnNodeAdd(node);
     }
+  }
 
-    void NotifyNodeAdd(RefPtr<SpringNode>& node)
-    {
-        if (observe_.Upgrade()) {
-            observe_.Upgrade()->OnNodeAdd(node);
-        }
+  void NotifyNodeDelete(RefPtr<SpringNode> &node) {
+    if (observe_.Upgrade()) {
+      observe_.Upgrade()->OnNodeDelete(node);
     }
+  }
 
-    void NotifyNodeDelete(RefPtr<SpringNode>& node)
-    {
-        if (observe_.Upgrade()) {
-            observe_.Upgrade()->OnNodeDelete(node);
-        }
+  virtual void FlushAnimation() = 0;
+
+  void TickAnimation(uint64_t timestamp) {
+    if (timestamp_ == timestamp) {
+      return;
     }
-
-    virtual void FlushAnimation() = 0;
-
-    void TickAnimation(uint64_t timestamp)
-    {
-        if (timestamp_ == timestamp) {
-            return;
-        }
-        FlushAnimation();
-        timestamp_ = timestamp;
-    }
+    FlushAnimation();
+    timestamp_ = timestamp;
+  }
 
 private:
-    WeakPtr<AdapterObserve> observe_;
-    uint64_t timestamp_ = 0;
+  WeakPtr<AdapterObserve> observe_;
+  uint64_t timestamp_ = 0;
 };
 
 } // namespace OHOS::Ace

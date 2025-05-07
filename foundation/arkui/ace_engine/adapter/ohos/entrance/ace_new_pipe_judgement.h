@@ -21,33 +21,40 @@
 
 namespace OHOS::Ace {
 enum class AceNewPipeEnabledType {
-    ACE_NEW_PIPE_DISABLED = 0,
-    ACE_NEW_PIPE_ENABLED_FOR_ALL,
-    ACE_NEW_PIPE_PARTIALLY_ENABLED,
+  ACE_NEW_PIPE_DISABLED = 0,
+  ACE_NEW_PIPE_ENABLED_FOR_ALL,
+  ACE_NEW_PIPE_PARTIALLY_ENABLED,
 };
 
 class AceNewPipeJudgement final {
 public:
-    ~AceNewPipeJudgement() = default;
+  ~AceNewPipeJudgement() = default;
 
-    // Decide if it's a new framework
-    static bool QueryAceNewPipeEnabledFA(const std::string& packagename, uint32_t apiCompatibleVersion,
-        uint32_t apiTargetVersion, const std::string& apiReleaseType);
-    static bool QueryAceNewPipeEnabledStage(const std::string& packagename, uint32_t apiCompatibleVersion,
-        uint32_t apiTargetVersion, const std::string& apiReleaseType, bool closeArkTSPartialUpdate);
-    // Load acenewpipe.config
-    static void InitAceNewPipeConfig();
+  // Decide if it's a new framework
+  static bool QueryAceNewPipeEnabledFA(const std::string &packagename,
+                                       uint32_t apiCompatibleVersion,
+                                       uint32_t apiTargetVersion,
+                                       const std::string &apiReleaseType);
+  static bool QueryAceNewPipeEnabledStage(const std::string &packagename,
+                                          uint32_t apiCompatibleVersion,
+                                          uint32_t apiTargetVersion,
+                                          const std::string &apiReleaseType,
+                                          bool closeArkTSPartialUpdate);
+  // Load acenewpipe.config
+  static void InitAceNewPipeConfig();
 
 private:
-    AceNewPipeJudgement() = default;
+  AceNewPipeJudgement() = default;
 
-    // Dealing with Windows type end of line "\r"
-    static std::ifstream& SafeGetLine(std::ifstream& configFile, std::string& line);
-    static void InitAceNewPipeWithConfigFile();
+  // Dealing with Windows type end of line "\r"
+  static std::ifstream &SafeGetLine(std::ifstream &configFile,
+                                    std::string &line);
+  static void InitAceNewPipeWithConfigFile();
 
-    static inline AceNewPipeEnabledType aceNewPipeEnabledType_ = AceNewPipeEnabledType::ACE_NEW_PIPE_DISABLED;
-    static inline std::set<std::string> aceNewPipeEnabledList_ {};
-    static inline bool InitedAceNewPipeConfig_ = false;
+  static inline AceNewPipeEnabledType aceNewPipeEnabledType_ =
+      AceNewPipeEnabledType::ACE_NEW_PIPE_DISABLED;
+  static inline std::set<std::string> aceNewPipeEnabledList_{};
+  static inline bool InitedAceNewPipeConfig_ = false;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_CPP_ACE_NEWPIPE_JUDJEMENT_H

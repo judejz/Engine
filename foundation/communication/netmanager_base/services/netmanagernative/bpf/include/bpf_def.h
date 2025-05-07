@@ -12,9 +12,11 @@
 #include <linux/bpf.h>
 
 #define GET_IP_SEGMENT(ip, seg) (((ip) >> (((seg)-1) * 8)) & 0xFF)
-#define IS_MATCHED_IP(ip, target) \
-    GET_IP_SEGMENT(ip, 1) == (target)[0] && GET_IP_SEGMENT(ip, 2) == (target)[1] && \
-    GET_IP_SEGMENT(ip, 3) == (target)[2] && GET_IP_SEGMENT(ip, 4) == (target)[3]    \
+#define IS_MATCHED_IP(ip, target)                                              \
+  GET_IP_SEGMENT(ip, 1) == (target)[0] &&                                      \
+      GET_IP_SEGMENT(ip, 2) == (target)[1] &&                                  \
+      GET_IP_SEGMENT(ip, 3) == (target)[2] &&                                  \
+      GET_IP_SEGMENT(ip, 4) == (target)[3]
 
 static const uint32_t WLAN_IPv4[] = {172, 17, 1, 2};
 static const uint32_t CELLULAR_IPv4[] = {172, 17, 0, 2};
@@ -31,51 +33,53 @@ static const uint64_t SOCK_COOKIE_ID_NULL = UINT64_MAX;
 static const int32_t SIM_UID_MAX = 20000;
 static const int32_t SIM_UID_MIN = 10000;
 static const uint64_t DEFAULT_BROKER_UID_KEY = 65536;
-static const uint32_t VLAN_HEADER_LENGTH = 8;    // vlan header length
-static const uint32_t IPV4_HEADERS_LENGTH = 54; // transfer header:20, ip header:20, link header:14
-static const uint32_t IPV6_HEADERS_LENGTH = 74; // transfer header:20, ip header:40, link header:14
+static const uint32_t VLAN_HEADER_LENGTH = 8; // vlan header length
+static const uint32_t IPV4_HEADERS_LENGTH =
+    54; // transfer header:20, ip header:20, link header:14
+static const uint32_t IPV6_HEADERS_LENGTH =
+    74; // transfer header:20, ip header:40, link header:14
 enum { IFNAME_SIZE = 32 };
 enum { DEFAULT_NETWORK_BEARER_MAP_KEY = 0 };
 
 typedef struct {
-    enum bpf_map_type type;
-    __u32 key_size;
-    __u32 value_size;
-    __u32 max_entries;
-    __u32 map_flags;
-    __u32 inner_map_idx;
-    __u32 numa_node;
+  enum bpf_map_type type;
+  __u32 key_size;
+  __u32 value_size;
+  __u32 max_entries;
+  __u32 map_flags;
+  __u32 inner_map_idx;
+  __u32 numa_node;
 } bpf_map_def;
 
 typedef struct {
-    __u32 uId;
-    __u32 ifIndex;
-    __u32 ifType;
+  __u32 uId;
+  __u32 ifIndex;
+  __u32 ifType;
 } stats_key;
 
 typedef struct {
-    __u64 rxPackets;
-    __u64 rxBytes;
-    __u64 txPackets;
-    __u64 txBytes;
+  __u64 rxPackets;
+  __u64 rxBytes;
+  __u64 txPackets;
+  __u64 txBytes;
 } stats_value;
 
 typedef struct {
-    char name[IFNAME_SIZE];
+  char name[IFNAME_SIZE];
 } iface_name;
 
 typedef struct {
-    __u8 wifiPolicy;
-    __u8 cellularPolicy;
-    __u8 configSetFromFlag;
-    __u8 diagAckFlag;
-    __u32 netIfIndex;
+  __u8 wifiPolicy;
+  __u8 cellularPolicy;
+  __u8 configSetFromFlag;
+  __u8 diagAckFlag;
+  __u32 netIfIndex;
 } uid_access_policy_value;
 
 enum network_bearer_type {
-    NETWORK_BEARER_TYPE_INITIAL = 0,
-    NETWORK_BEARER_TYPE_CELLULAR,
-    NETWORK_BEARER_TYPE_WIFI,
+  NETWORK_BEARER_TYPE_INITIAL = 0,
+  NETWORK_BEARER_TYPE_CELLULAR,
+  NETWORK_BEARER_TYPE_WIFI,
 };
 
 // network stats begin

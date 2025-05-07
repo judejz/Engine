@@ -22,11 +22,12 @@
 extern "C" {
 #endif
 
-typedef void* (*GetNextLayerAddr)(void*, const char*);
-extern __eglMustCastToProperFunctionPointerType DebugLayerInitialize(const void *funcTbl,
-    GetNextLayerAddr getAddr);
-extern __eglMustCastToProperFunctionPointerType DebugLayerGetProcAddr(const char *name,
-    __eglMustCastToProperFunctionPointerType next);
+typedef void *(*GetNextLayerAddr)(void *, const char *);
+extern __eglMustCastToProperFunctionPointerType
+DebugLayerInitialize(const void *funcTbl, GetNextLayerAddr getAddr);
+extern __eglMustCastToProperFunctionPointerType
+DebugLayerGetProcAddr(const char *name,
+                      __eglMustCastToProperFunctionPointerType next);
 
 #ifdef __cplusplus
 };

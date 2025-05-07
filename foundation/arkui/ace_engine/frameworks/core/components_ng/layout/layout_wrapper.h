@@ -44,234 +44,191 @@ class FrameNode;
 
 class RecursiveLock {
 public:
-    virtual void Lock() {}
-    virtual void Unlock() {}
+  virtual void Lock() {}
+  virtual void Unlock() {}
 };
 
 class RecursionGuard final {
 public:
-    RecursionGuard(RecursiveLock& lock) : lock_(lock)
-    {
-        lock_.Lock();
-    }
-    ~RecursionGuard()
-    {
-        lock_.Unlock();
-    }
-    RecursionGuard(const RecursionGuard& rhs) : lock_(rhs.lock_)
-    {
-        lock_.Lock();
-    }
+  RecursionGuard(RecursiveLock &lock) : lock_(lock) { lock_.Lock(); }
+  ~RecursionGuard() { lock_.Unlock(); }
+  RecursionGuard(const RecursionGuard &rhs) : lock_(rhs.lock_) { lock_.Lock(); }
 
 private:
-    RecursiveLock& lock_;
+  RecursiveLock &lock_;
 };
 
 class ChildrenListWithGuard final {
 public:
-    ChildrenListWithGuard(const std::list<RefPtr<LayoutWrapper>>& children, RecursiveLock& lock)
-        : children_(children), guard_(lock)
-    {}
-    auto begin() const
-    {
-        return children_.begin();
-    }
-    auto end() const
-    {
-        return children_.end();
-    }
-    auto rbegin() const
-    {
-        return children_.rbegin();
-    }
-    auto rend() const
-    {
-        return children_.rend();
-    }
-    auto empty() const
-    {
-        return children_.empty();
-    }
-    auto size() const
-    {
-        return children_.size();
-    }
-    auto& front() const
-    {
-        return children_.front();
-    }
-    auto& back() const
-    {
-        return children_.back();
-    }
-    operator std::list<RefPtr<LayoutWrapper>>() const
-    {
-        return children_;
-    }
+  ChildrenListWithGuard(const std::list<RefPtr<LayoutWrapper>> &children,
+                        RecursiveLock &lock)
+      : children_(children), guard_(lock) {}
+  auto begin() const { return children_.begin(); }
+  auto end() const { return children_.end(); }
+  auto rbegin() const { return children_.rbegin(); }
+  auto rend() const { return children_.rend(); }
+  auto empty() const { return children_.empty(); }
+  auto size() const { return children_.size(); }
+  auto &front() const { return children_.front(); }
+  auto &back() const { return children_.back(); }
+  operator std::list<RefPtr<LayoutWrapper>>() const { return children_; }
 
 private:
-    const std::list<RefPtr<LayoutWrapper>>& children_;
-    RecursionGuard guard_;
+  const std::list<RefPtr<LayoutWrapper>> &children_;
+  RecursionGuard guard_;
 };
 
 struct ActiveChildRange {
-    int32_t start = -1;
-    int32_t end = -1;
-    int32_t cacheStart = 0;
-    int32_t cacheEnd = 0;
+  int32_t start = -1;
+  int32_t end = -1;
+  int32_t cacheStart = 0;
+  int32_t cacheEnd = 0;
 };
 
 struct ActiveChildSets {
-    std::set<int32_t> activeItems;
-    std::set<int32_t> cachedItems;
+  std::set<int32_t> activeItems;
+  std::set<int32_t> cachedItems;
 };
 
 class ACE_FORCE_EXPORT LayoutWrapper : public virtual AceType {
-    DECLARE_ACE_TYPE(LayoutWrapper, AceType)
+  DECLARE_ACE_TYPE(LayoutWrapper, AceType)
 public:
-    LayoutWrapper(WeakPtr<FrameNode> hostNode) : hostNode_(std::move(hostNode)) {}
-    ~LayoutWrapper() override = default;
+  LayoutWrapper(WeakPtr<FrameNode> hostNode) : hostNode_(std::move(hostNode)) {}
+  ~LayoutWrapper() override = default;
 
-    virtual const RefPtr<LayoutAlgorithmWrapper>& GetLayoutAlgorithm(bool needReset = false) = 0;
-    // This will call child and self measure process.
-    virtual void Measure(const std::optional<LayoutConstraintF>& parentConstraint) = 0;
+  virtual const RefPtr<LayoutAlgorithmWrapper> &
+  GetLayoutAlgorithm(bool needReset = false) = 0;
+  // This will call child and self measure process.
+  virtual void
+  Measure(const std::optional<LayoutConstraintF> &parentConstraint) = 0;
 
-    // Called to perform layout children.
-    virtual void Layout() = 0;
+  // Called to perform layout children.
+  virtual void Layout() = 0;
 
-    virtual int32_t GetTotalChildCount() const = 0;
-    virtual const RefPtr<GeometryNode>& GetGeometryNode() const = 0;
-    virtual const RefPtr<LayoutProperty>& GetLayoutProperty() const = 0;
+  virtual int32_t GetTotalChildCount() const = 0;
+  virtual const RefPtr<GeometryNode> &GetGeometryNode() const = 0;
+  virtual const RefPtr<LayoutProperty> &GetLayoutProperty() const = 0;
 
-    virtual RefPtr<LayoutWrapper> GetOrCreateChildByIndex(
-        uint32_t index, bool addToRenderTree = true, bool isCache = false) = 0;
-    virtual RefPtr<LayoutWrapper> GetChildByIndex(uint32_t index, bool isCache = false) = 0;
-    virtual ChildrenListWithGuard GetAllChildrenWithBuild(bool addToRenderTree = true) = 0;
-    virtual void RemoveChildInRenderTree(uint32_t index) = 0;
-    virtual void RemoveAllChildInRenderTree() = 0;
-    virtual void SetActiveChildRange(int32_t start, int32_t end, int32_t cacheStart = 0, int32_t cacheEnd = 0) = 0;
-    virtual void SetActiveChildRange(const std::optional<ActiveChildSets>& activeChildSets,
-        const std::optional<ActiveChildRange>& activeChildRange = std::nullopt)
-    {}
-    virtual void RecycleItemsByIndex(int32_t start, int32_t end) = 0;
+  virtual RefPtr<LayoutWrapper>
+  GetOrCreateChildByIndex(uint32_t index, bool addToRenderTree = true,
+                          bool isCache = false) = 0;
+  virtual RefPtr<LayoutWrapper> GetChildByIndex(uint32_t index,
+                                                bool isCache = false) = 0;
+  virtual ChildrenListWithGuard
+  GetAllChildrenWithBuild(bool addToRenderTree = true) = 0;
+  virtual void RemoveChildInRenderTree(uint32_t index) = 0;
+  virtual void RemoveAllChildInRenderTree() = 0;
+  virtual void SetActiveChildRange(int32_t start, int32_t end,
+                                   int32_t cacheStart = 0,
+                                   int32_t cacheEnd = 0) = 0;
+  virtual void SetActiveChildRange(
+      const std::optional<ActiveChildSets> &activeChildSets,
+      const std::optional<ActiveChildRange> &activeChildRange = std::nullopt) {}
+  virtual void RecycleItemsByIndex(int32_t start, int32_t end) = 0;
 
-    virtual void SetActiveChildRange(const std::set<int32_t>& activeIndexes, const std::set<int32_t>& cachedIndexes) {}
-    virtual void RecycleItemsByIndex(const std::set<int32_t>& indexes) {}
+  virtual void SetActiveChildRange(const std::set<int32_t> &activeIndexes,
+                                   const std::set<int32_t> &cachedIndexes) {}
+  virtual void RecycleItemsByIndex(const std::set<int32_t> &indexes) {}
 
-    RefPtr<FrameNode> GetHostNode() const;
-    virtual const std::string& GetHostTag() const = 0;
-    virtual bool IsActive() const = 0;
-    virtual void SetActive(bool active = true, bool needRebuildRenderContext = false) = 0;
+  RefPtr<FrameNode> GetHostNode() const;
+  virtual const std::string &GetHostTag() const = 0;
+  virtual bool IsActive() const = 0;
+  virtual void SetActive(bool active = true,
+                         bool needRebuildRenderContext = false) = 0;
 
-    bool IsRootMeasureNode() const
-    {
-        return isRootNode_;
-    }
+  bool IsRootMeasureNode() const { return isRootNode_; }
 
-    void SetRootMeasureNode(bool isRoot = true)
-    {
-        isRootNode_ = isRoot;
-    }
+  void SetRootMeasureNode(bool isRoot = true) { isRootNode_ = isRoot; }
 
-    virtual bool IsOutOfLayout() const
-    {
-        return false;
-    }
+  virtual bool IsOutOfLayout() const { return false; }
 
-    OffsetF GetParentGlobalOffsetWithSafeArea(bool checkBoundary = false, bool checkPosition = false) const;
+  OffsetF GetParentGlobalOffsetWithSafeArea(bool checkBoundary = false,
+                                            bool checkPosition = false) const;
 
-    virtual bool SkipMeasureContent() const;
+  virtual bool SkipMeasureContent() const;
 
-    virtual void SetCacheCount(
-        int32_t cacheCount = 0, const std::optional<LayoutConstraintF>& itemConstraint = std::nullopt) = 0;
-    virtual float GetBaselineDistance() const = 0;
-    virtual bool CheckShouldRunOnMain()
-    {
-        return true;
-    }
+  virtual void SetCacheCount(int32_t cacheCount = 0,
+                             const std::optional<LayoutConstraintF>
+                                 &itemConstraint = std::nullopt) = 0;
+  virtual float GetBaselineDistance() const = 0;
+  virtual bool CheckShouldRunOnMain() { return true; }
 
-    virtual bool CheckNeedForceMeasureAndLayout() = 0;
+  virtual bool CheckNeedForceMeasureAndLayout() = 0;
 
-    void SetIsOverlayNode(bool isOverlayNode)
-    {
-        isOverlayNode_ = isOverlayNode;
-    }
+  void SetIsOverlayNode(bool isOverlayNode) { isOverlayNode_ = isOverlayNode; }
 
-    // ------------------------------------------------------------------------
-    // performance check
-    void AddNodeFlexLayouts();
-    void AddNodeLayoutTime(int64_t time);
-    // ------------------------------------------------------------------------
+  // ------------------------------------------------------------------------
+  // performance check
+  void AddNodeFlexLayouts();
+  void AddNodeLayoutTime(int64_t time);
+  // ------------------------------------------------------------------------
 
-    virtual void BuildLazyItem() {}
+  virtual void BuildLazyItem() {}
 
-    bool IsConstraintNoChanged() const
-    {
-        return isConstraintNotChanged_;
-    }
-    const ConstraintFlags& GetConstraintChanges() const
-    {
-        return constraintChanges_;
-    }
-    const ConstraintFlags& GetContentChanges() const
-    {
-        return contentConstraintChanges_;
-    }
+  bool IsConstraintNoChanged() const { return isConstraintNotChanged_; }
+  const ConstraintFlags &GetConstraintChanges() const {
+    return constraintChanges_;
+  }
+  const ConstraintFlags &GetContentChanges() const {
+    return contentConstraintChanges_;
+  }
 
-    virtual void SetLongPredictTask() {}
+  virtual void SetLongPredictTask() {}
 
-    static void ApplySafeArea(const SafeAreaInsets& insets, LayoutConstraintF& constraint);
+  static void ApplySafeArea(const SafeAreaInsets &insets,
+                            LayoutConstraintF &constraint);
 
-    // apply keyboard avoidance on content rootNodes
-    bool AvoidKeyboard(bool isFocusOnPage = true);
-    // expand the SafeArea of expansive nodes, which are previously recorded during Layout traversal
-    void ExpandSafeArea();
-    void AdjustNotExpandNode();
-    void AdjustFixedSizeNode(RectF& frame);
-    void ExpandHelper(const std::unique_ptr<SafeAreaExpandOpts>& opts, RectF& frame);
+  // apply keyboard avoidance on content rootNodes
+  bool AvoidKeyboard(bool isFocusOnPage = true);
+  // expand the SafeArea of expansive nodes, which are previously recorded
+  // during Layout traversal
+  void ExpandSafeArea();
+  void AdjustNotExpandNode();
+  void AdjustFixedSizeNode(RectF &frame);
+  void ExpandHelper(const std::unique_ptr<SafeAreaExpandOpts> &opts,
+                    RectF &frame);
 
-    bool SkipSyncGeometryNode() const
-    {
-        return needSkipSyncGeometryNode_;
-    }
+  bool SkipSyncGeometryNode() const { return needSkipSyncGeometryNode_; }
 
-    void SetSkipSyncGeometryNode(bool needSkip = true)
-    {
-        needSkipSyncGeometryNode_ = needSkip;
-    }
+  void SetSkipSyncGeometryNode(bool needSkip = true) {
+    needSkipSyncGeometryNode_ = needSkip;
+  }
 
-    RectF GetFrameRectWithoutSafeArea() const;
-    RectF GetFrameRectWithSafeArea(bool checkPosition = false) const;
-    void AddChildToExpandListIfNeeded(const WeakPtr<FrameNode>& node);
-    void ApplyConstraintWithoutMeasure(const std::optional<LayoutConstraintF>& constraint);
+  RectF GetFrameRectWithoutSafeArea() const;
+  RectF GetFrameRectWithSafeArea(bool checkPosition = false) const;
+  void AddChildToExpandListIfNeeded(const WeakPtr<FrameNode> &node);
+  void ApplyConstraintWithoutMeasure(
+      const std::optional<LayoutConstraintF> &constraint);
 
 protected:
-    void CreateRootConstraint();
-    void ApplyConstraint(LayoutConstraintF constraint);
+  void CreateRootConstraint();
+  void ApplyConstraint(LayoutConstraintF constraint);
 
-    void OffsetNodeToSafeArea();
-    // keyboard avoidance is done by offsetting, to expand into keyboard area, reverse the offset.
-    OffsetF ExpandIntoKeyboard();
-    bool CheckValidSafeArea();
-    float GetPageCurrentOffset();
+  void OffsetNodeToSafeArea();
+  // keyboard avoidance is done by offsetting, to expand into keyboard area,
+  // reverse the offset.
+  OffsetF ExpandIntoKeyboard();
+  bool CheckValidSafeArea();
+  float GetPageCurrentOffset();
 
-    WeakPtr<FrameNode> hostNode_;
+  WeakPtr<FrameNode> hostNode_;
 
-    ConstraintFlags constraintChanges_;
-    ConstraintFlags contentConstraintChanges_;
+  ConstraintFlags constraintChanges_;
+  ConstraintFlags contentConstraintChanges_;
 
-    bool isConstraintNotChanged_ = false;
-    bool isRootNode_ = false;
-    bool isOverlayNode_ = false;
-    bool needSkipSyncGeometryNode_ = false;
-    std::optional<bool> skipMeasureContent_;
-    std::optional<bool> needForceMeasureAndLayout_;
+  bool isConstraintNotChanged_ = false;
+  bool isRootNode_ = false;
+  bool isOverlayNode_ = false;
+  bool needSkipSyncGeometryNode_ = false;
+  std::optional<bool> skipMeasureContent_;
+  std::optional<bool> needForceMeasureAndLayout_;
 
 private:
-    void AdjustChildren(const OffsetF& offset, bool parentScrollable);
-    void AdjustChild(RefPtr<UINode> node, const OffsetF& offset, bool parentScrollable);
+  void AdjustChildren(const OffsetF &offset, bool parentScrollable);
+  void AdjustChild(RefPtr<UINode> node, const OffsetF &offset,
+                   bool parentScrollable);
 
-    ACE_DISALLOW_COPY_AND_MOVE(LayoutWrapper);
+  ACE_DISALLOW_COPY_AND_MOVE(LayoutWrapper);
 };
 } // namespace OHOS::Ace::NG
 

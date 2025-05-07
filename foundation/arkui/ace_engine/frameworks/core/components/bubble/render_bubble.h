@@ -43,99 +43,108 @@ constexpr Dimension BEZIER_VERTICAL_OFFSET_THIRD = 8.0_vp;
 } // namespace
 
 class RenderBubble : public RenderNode {
-    DECLARE_ACE_TYPE(RenderBubble, RenderNode);
+  DECLARE_ACE_TYPE(RenderBubble, RenderNode);
 
 public:
-    ~RenderBubble() override = default;
+  ~RenderBubble() override = default;
 
-    static RefPtr<RenderNode> Create();
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
-    bool PopBubble();
-    void FirePopEvent();
-    bool HandleMouseEvent(const MouseEvent& event) override;
-    double GetArrowOffset(const Placement& placement);
-    void OnPaintFinish() override;
+  static RefPtr<RenderNode> Create();
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
+  bool PopBubble();
+  void FirePopEvent();
+  bool HandleMouseEvent(const MouseEvent &event) override;
+  double GetArrowOffset(const Placement &placement);
+  void OnPaintFinish() override;
 
 protected:
-    enum class ErrorPositionType {
-        NORMAL = 0,
-        TOP_LEFT_ERROR,
-        BOTTOM_RIGHT_ERROR,
-    };
+  enum class ErrorPositionType {
+    NORMAL = 0,
+    TOP_LEFT_ERROR,
+    BOTTOM_RIGHT_ERROR,
+  };
 
-    RenderBubble();
+  RenderBubble();
 
-    void OnHiddenChanged(bool hidden) override;
-    void OnTouchTestHit(
-        const Offset& coordinateOffset, const TouchRestrict& touchRestrict, TouchTestResult& result) override;
+  void OnHiddenChanged(bool hidden) override;
+  void OnTouchTestHit(const Offset &coordinateOffset,
+                      const TouchRestrict &touchRestrict,
+                      TouchTestResult &result) override;
 
-    void HandleTouch(const Offset& clickPosition);
-    Offset GetChildPosition(const Size& childSize);
-    Offset GetPositionWithPlacement(const Size& childSize, const Offset& topPosition, const Offset& bottomPosition,
-        const Offset& topArrowPosition, const Offset& bottomArrowPosition);
-    Offset FitToScreen(const Offset& fitPosition, const Size& childSize);
-    ErrorPositionType GetErrorPositionType(const Offset& childOffset, const Size& childSize);
-    void UpdateAccessibilityInfo(Size size, Offset offset);
-    void InitAccessibilityEventListener();
+  void HandleTouch(const Offset &clickPosition);
+  Offset GetChildPosition(const Size &childSize);
+  Offset GetPositionWithPlacement(const Size &childSize,
+                                  const Offset &topPosition,
+                                  const Offset &bottomPosition,
+                                  const Offset &topArrowPosition,
+                                  const Offset &bottomArrowPosition);
+  Offset FitToScreen(const Offset &fitPosition, const Size &childSize);
+  ErrorPositionType GetErrorPositionType(const Offset &childOffset,
+                                         const Size &childSize);
+  void UpdateAccessibilityInfo(Size size, Offset offset);
+  void InitAccessibilityEventListener();
 #ifndef USE_ROSEN_DRAWING
-    void BuildCornerPath(SkPath& path, Placement placement, double radius);
-    void BuildTopLinePath(SkPath& path, double arrowOffset, double radius);
-    void BuildRightLinePath(SkPath& path, double arrowOffset, double radius);
-    void BuildBottomLinePath(SkPath& path, double arrowOffset, double radius);
-    void BuildLeftLinePath(SkPath& path, double arrowOffset, double radius);
-    void BuildCompletePath(SkPath& path);
+  void BuildCornerPath(SkPath &path, Placement placement, double radius);
+  void BuildTopLinePath(SkPath &path, double arrowOffset, double radius);
+  void BuildRightLinePath(SkPath &path, double arrowOffset, double radius);
+  void BuildBottomLinePath(SkPath &path, double arrowOffset, double radius);
+  void BuildLeftLinePath(SkPath &path, double arrowOffset, double radius);
+  void BuildCompletePath(SkPath &path);
 #else
-    void BuildCornerPath(RSPath& path, Placement placement, double radius);
-    void BuildTopLinePath(RSPath& path, double arrowOffset, double radius);
-    void BuildRightLinePath(RSPath& path, double arrowOffset, double radius);
-    void BuildBottomLinePath(RSPath& path, double arrowOffset, double radius);
-    void BuildLeftLinePath(RSPath& path, double arrowOffset, double radius);
-    void BuildCompletePath(RSPath& path);
+  void BuildCornerPath(RSPath &path, Placement placement, double radius);
+  void BuildTopLinePath(RSPath &path, double arrowOffset, double radius);
+  void BuildRightLinePath(RSPath &path, double arrowOffset, double radius);
+  void BuildBottomLinePath(RSPath &path, double arrowOffset, double radius);
+  void BuildLeftLinePath(RSPath &path, double arrowOffset, double radius);
+  void BuildCompletePath(RSPath &path);
 #endif
 
-    static const Dimension BUBBLE_SPACING;
+  static const Dimension BUBBLE_SPACING;
 
-    bool isShow_ = true;
-    bool enableArrow_ = true;
-    // Is there has enough space for showing arrow.
-    bool showTopArrow_ = true;
-    bool showBottomArrow_ = true;
-    bool showCustomArrow_ = false;
-    bool useCustom_ = false;
-    bool isShowInSubWindow_ = false;
-    Edge padding_;
-    Edge margin_;
-    Border border_;
-    Size childSize_;
-    Size targetSize_;
-    Offset childOffset_;
-    Offset targetOffset_;
-    Offset arrowPosition_;
-    Dimension arrowOffset_;
-    Color maskColor_;
-    Color backgroundColor_;
-    Placement placement_ = Placement::BOTTOM;
-    Placement arrowPlacement_ = Placement::TOP;
-    ComposeId targetId_;
-    std::function<void(const std::string&)> onVisibilityChange_;
-    RefPtr<RawRecognizer> rawDetector_;
-    RefPtr<BubbleComponent> bubbleComponent_;
-    WeakPtr<StackElement> weakStack_;
-    Dimension targetSpace_;
+  bool isShow_ = true;
+  bool enableArrow_ = true;
+  // Is there has enough space for showing arrow.
+  bool showTopArrow_ = true;
+  bool showBottomArrow_ = true;
+  bool showCustomArrow_ = false;
+  bool useCustom_ = false;
+  bool isShowInSubWindow_ = false;
+  Edge padding_;
+  Edge margin_;
+  Border border_;
+  Size childSize_;
+  Size targetSize_;
+  Offset childOffset_;
+  Offset targetOffset_;
+  Offset arrowPosition_;
+  Dimension arrowOffset_;
+  Color maskColor_;
+  Color backgroundColor_;
+  Placement placement_ = Placement::BOTTOM;
+  Placement arrowPlacement_ = Placement::TOP;
+  ComposeId targetId_;
+  std::function<void(const std::string &)> onVisibilityChange_;
+  RefPtr<RawRecognizer> rawDetector_;
+  RefPtr<BubbleComponent> bubbleComponent_;
+  WeakPtr<StackElement> weakStack_;
+  Dimension targetSpace_;
 
 private:
-    void InitArrowState();
-    // Get size and position of target by targetId.
-    void InitTargetSizeAndPosition();
-    void UpdateCustomChildPosition();
-    void GenerateChildPosition(const Size& childSize);
-    void UpdateTouchRegion();
-    void InitEdgeSize(Edge& edge);
-    void InitArrowTopAndBottomPosition(Offset& topArrowPosition, Offset& bottomArrowPosition, Offset& topPosition,
-        Offset& bottomPosition, const Size& childSize);
-    void UpdateArrowOffset(const RefPtr<BubbleComponent>& bubble, const Placement& placement);
-    TouchRegion touchRegion_;
+  void InitArrowState();
+  // Get size and position of target by targetId.
+  void InitTargetSizeAndPosition();
+  void UpdateCustomChildPosition();
+  void GenerateChildPosition(const Size &childSize);
+  void UpdateTouchRegion();
+  void InitEdgeSize(Edge &edge);
+  void InitArrowTopAndBottomPosition(Offset &topArrowPosition,
+                                     Offset &bottomArrowPosition,
+                                     Offset &topPosition,
+                                     Offset &bottomPosition,
+                                     const Size &childSize);
+  void UpdateArrowOffset(const RefPtr<BubbleComponent> &bubble,
+                         const Placement &placement);
+  TouchRegion touchRegion_;
 };
 
 } // namespace OHOS::Ace

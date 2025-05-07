@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
 #include <gmock/gmock.h>
+#include <gtest/gtest.h>
 
 #include "texgine_font_metrics.h"
 
@@ -24,23 +24,22 @@ using namespace testing::ext;
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-class TexgineFontMetricsTest : public testing::Test {
-};
+class TexgineFontMetricsTest : public testing::Test {};
 
 /**
  * @tc.name:SetFontMetrics
  * @tc.desc: Verify the SetFontMetrics
  * @tc.type:FUNC
  */
-HWTEST_F(TexgineFontMetricsTest, SetFontMetrics, TestSize.Level1)
-{
-    std::shared_ptr<TexgineFontMetrics> tfm = std::make_shared<TexgineFontMetrics>();
-    std::shared_ptr<RSFontMetrics> sfm = std::make_shared<RSFontMetrics>();
-    EXPECT_NO_THROW({
-        tfm->SetFontMetrics(nullptr);
-        tfm->SetFontMetrics(sfm);
-        EXPECT_EQ(tfm->GetFontMetrics(), sfm);
-    });
+HWTEST_F(TexgineFontMetricsTest, SetFontMetrics, TestSize.Level1) {
+  std::shared_ptr<TexgineFontMetrics> tfm =
+      std::make_shared<TexgineFontMetrics>();
+  std::shared_ptr<RSFontMetrics> sfm = std::make_shared<RSFontMetrics>();
+  EXPECT_NO_THROW({
+    tfm->SetFontMetrics(nullptr);
+    tfm->SetFontMetrics(sfm);
+    EXPECT_EQ(tfm->GetFontMetrics(), sfm);
+  });
 }
 } // namespace TextEngine
 } // namespace Rosen

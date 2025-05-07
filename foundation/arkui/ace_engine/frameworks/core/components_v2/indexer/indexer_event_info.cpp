@@ -16,10 +16,9 @@
 #include "core/components_v2/indexer/indexer_event_info.h"
 
 namespace OHOS::Ace::V2 {
-std::string IndexerEventInfo::ToJSONString() const
-{
-    return std::string("\"indexer\",{\"selectedIndex\":")
-                .append(std::to_string(selectedIndex_))
-                .append("},null");
+std::string IndexerEventInfo::ToJSONString() const {
+  return std::string("\"indexer\",{\"selectedIndex\":")
+      .append(std::to_string(selectedIndex_))
+      .append("},null");
 }
 } // namespace OHOS::Ace::V2

@@ -23,21 +23,22 @@
 #endif
 
 namespace OHOS::Ace {
-RefPtr<OffscreenCanvas> RenderOffscreenCanvas::Create(
-    const WeakPtr<PipelineBase>& context, int32_t width, int32_t height)
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<OffscreenCanvas>
+RenderOffscreenCanvas::Create(const WeakPtr<PipelineBase> &context,
+                              int32_t width, int32_t height) {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderOffscreenCanvas>(context, width, height);
+    return AceType::MakeRefPtr<RosenRenderOffscreenCanvas>(context, width,
+                                                           height);
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
+  } else {
 #ifndef NG_BUILD
-        return nullptr;
+    return nullptr;
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    }
+  }
 }
 } // namespace OHOS::Ace

@@ -26,21 +26,23 @@ namespace OHOS {
 namespace Rosen {
 class RSB_EXPORT RSMaskColorShaderFilter : public RSShaderFilter {
 public:
-    RSMaskColorShaderFilter(int colorMode, RSColor maskColor);
-    RSMaskColorShaderFilter(const RSMaskColorShaderFilter&) = delete;
-    RSMaskColorShaderFilter operator=(const RSMaskColorShaderFilter&) = delete;
-    ~RSMaskColorShaderFilter() override;
+  RSMaskColorShaderFilter(int colorMode, RSColor maskColor);
+  RSMaskColorShaderFilter(const RSMaskColorShaderFilter &) = delete;
+  RSMaskColorShaderFilter operator=(const RSMaskColorShaderFilter &) = delete;
+  ~RSMaskColorShaderFilter() override;
 
-    int GetColorMode() const;
-    RSColor GetMaskColor() const;
-    void CaclMaskColor(std::shared_ptr<Drawing::Image>& image);
-    virtual void PreProcess(std::shared_ptr<Drawing::Image>& image) override;
-    virtual void PostProcess(Drawing::Canvas& canvas) override;
-    static Drawing::ColorQuad CalcAverageColor(std::shared_ptr<Drawing::Image> image);
+  int GetColorMode() const;
+  RSColor GetMaskColor() const;
+  void CaclMaskColor(std::shared_ptr<Drawing::Image> &image);
+  virtual void PreProcess(std::shared_ptr<Drawing::Image> &image) override;
+  virtual void PostProcess(Drawing::Canvas &canvas) override;
+  static Drawing::ColorQuad
+  CalcAverageColor(std::shared_ptr<Drawing::Image> image);
+
 private:
-    int colorMode_;
-    RSColor maskColor_ = RSColor();
-    friend class RSMarshallingHelper;
+  int colorMode_;
+  RSColor maskColor_ = RSColor();
+  friend class RSMarshallingHelper;
 };
 } // namespace Rosen
 } // namespace OHOS

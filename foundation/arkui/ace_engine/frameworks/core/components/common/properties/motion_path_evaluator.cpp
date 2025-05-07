@@ -26,106 +26,113 @@ const char START_Y[] = "start.y";
 const char END_X[] = "end.x";
 const char END_Y[] = "end.y";
 
-std::string ReplaceAll(std::string str, const std::string& from, const std::string& to)
-{
-    size_t startPos = 0;
-    size_t fromLength = from.length();
-    size_t toLength = to.length();
-    while ((startPos = str.find(from, startPos)) != std::string::npos) {
-        str.replace(startPos, fromLength, to);
-        startPos += toLength;
-    }
-    return str;
+std::string ReplaceAll(std::string str, const std::string &from,
+                       const std::string &to) {
+  size_t startPos = 0;
+  size_t fromLength = from.length();
+  size_t toLength = to.length();
+  while ((startPos = str.find(from, startPos)) != std::string::npos) {
+    str.replace(startPos, fromLength, to);
+    startPos += toLength;
+  }
+  return str;
 }
 
-std::string Preprocess(std::string path, const Offset& start, const Offset& end)
-{
-    path = ReplaceAll(path, START_X, std::to_string(start.GetX()));
-    path = ReplaceAll(path, START_Y, std::to_string(start.GetY()));
-    path = ReplaceAll(path, END_X, std::to_string(end.GetX()));
-    path = ReplaceAll(path, END_Y, std::to_string(end.GetY()));
-    return path;
+std::string Preprocess(std::string path, const Offset &start,
+                       const Offset &end) {
+  path = ReplaceAll(path, START_X, std::to_string(start.GetX()));
+  path = ReplaceAll(path, START_Y, std::to_string(start.GetY()));
+  path = ReplaceAll(path, END_X, std::to_string(end.GetX()));
+  path = ReplaceAll(path, END_Y, std::to_string(end.GetY()));
+  return path;
 }
 
 } // namespace
 
-MotionPathEvaluator::MotionPathEvaluator(
-    const MotionPathOption& option, const Offset& start, const Offset& end, PositionType type)
-    : motionPathOption_(option), startPoint_(start), endPoint_(end), positionType_(type)
-{
-    auto path = Preprocess(motionPathOption_.GetPath(), startPoint_, endPoint_);
-    motionPathOption_.SetPath(path);
+MotionPathEvaluator::MotionPathEvaluator(const MotionPathOption &option,
+                                         const Offset &start, const Offset &end,
+                                         PositionType type)
+    : motionPathOption_(option), startPoint_(start), endPoint_(end),
+      positionType_(type) {
+  auto path = Preprocess(motionPathOption_.GetPath(), startPoint_, endPoint_);
+  motionPathOption_.SetPath(path);
 }
 
-MotionPathPosition MotionPathEvaluator::Evaluate(float fraction)
-{
-    if (NearEqual(fraction, 1.0f)) {
-        fraction = 1.0f;
-    }
-    if (!motionPathOption_.IsValid()) {
-        return MotionPathPosition { .offset = startPoint_ * (1.0f - fraction) + endPoint_ * fraction, .rotate = 0.0f };
-    }
-    auto progress = motionPathOption_.GetBegin() * (1.0f - fraction) + motionPathOption_.GetEnd() * fraction;
+MotionPathPosition MotionPathEvaluator::Evaluate(float fraction) {
+  if (NearEqual(fraction, 1.0f)) {
+    fraction = 1.0f;
+  }
+  if (!motionPathOption_.IsValid()) {
+    return MotionPathPosition{.offset = startPoint_ * (1.0f - fraction) +
+                                        endPoint_ * fraction,
+                              .rotate = 0.0f};
+  }
+  auto progress = motionPathOption_.GetBegin() * (1.0f - fraction) +
+                  motionPathOption_.GetEnd() * fraction;
 #ifndef FLUTTER_2_5
-    MotionPathPosition position;
+  MotionPathPosition position;
 
-    if (RosenSvgPainter::GetMotionPathPosition(motionPathOption_.GetPath(), progress, position)) {
-        if (positionType_ == PositionType::PTOFFSET) {
-            position.offset += startPoint_;
-        }
-        return position;
+  if (RosenSvgPainter::GetMotionPathPosition(motionPathOption_.GetPath(),
+                                             progress, position)) {
+    if (positionType_ == PositionType::PTOFFSET) {
+      position.offset += startPoint_;
     }
+    return position;
+  }
 #endif
-    return MotionPathPosition { .offset = Offset(), .rotate = 0.0f };
+  return MotionPathPosition{.offset = Offset(), .rotate = 0.0f};
 }
 
-double DoubleEvaluator::Evaluate(const double& start, const double& end, float fraction)
-{
-    if (motionPathEvaluator_) {
-        auto position = motionPathEvaluator_->Evaluate(fraction);
+double DoubleEvaluator::Evaluate(const double &start, const double &end,
+                                 float fraction) {
+  if (motionPathEvaluator_) {
+    auto position = motionPathEvaluator_->Evaluate(fraction);
 
-        if (isXAxis_) {
-            return position.offset.GetX();
-        } else {
-            return position.offset.GetY();
-        }
+    if (isXAxis_) {
+      return position.offset.GetX();
+    } else {
+      return position.offset.GetY();
     }
-    return 0.0;
+  }
+  return 0.0;
 }
 
-DimensionOffset DimensionOffsetEvaluator::Evaluate(
-    const DimensionOffset& start, const DimensionOffset& end, float fraction)
-{
-    if (motionPathEvaluator_) {
-        auto position = motionPathEvaluator_->Evaluate(fraction);
+DimensionOffset DimensionOffsetEvaluator::Evaluate(const DimensionOffset &start,
+                                                   const DimensionOffset &end,
+                                                   float fraction) {
+  if (motionPathEvaluator_) {
+    auto position = motionPathEvaluator_->Evaluate(fraction);
 
-        return DimensionOffset(Dimension(position.offset.GetX()), Dimension(position.offset.GetY()));
-    }
+    return DimensionOffset(Dimension(position.offset.GetX()),
+                           Dimension(position.offset.GetY()));
+  }
 
-    return DimensionOffset();
+  return DimensionOffset();
 }
 
-float RotateEvaluator::Evaluate(const float& start, const float& end, float fraction)
-{
-    if (motionPathEvaluator_) {
-        auto position = motionPathEvaluator_->Evaluate(fraction);
-        return position.rotate;
-    }
-    return 0.0f;
+float RotateEvaluator::Evaluate(const float &start, const float &end,
+                                float fraction) {
+  if (motionPathEvaluator_) {
+    auto position = motionPathEvaluator_->Evaluate(fraction);
+    return position.rotate;
+  }
+  return 0.0f;
 }
 
-TransformOperations TransformOperationsEvaluator::Evaluate(
-    const TransformOperations& start, const TransformOperations& end, float fraction)
-{
-    TransformOperations result;
-    if (motionPathEvaluator_) {
-        auto position = motionPathEvaluator_->Evaluate(fraction);
-        TransformOperation rotation;
-        rotation.type_ = TransformOperationType::ROTATE;
-        rotation.rotateOperation_ = RotateOperation(0.0f, 0.0f, 1.0f, position.rotate);
-        result.GetOperations().push_back(rotation);
-    }
-    return result;
+TransformOperations
+TransformOperationsEvaluator::Evaluate(const TransformOperations &start,
+                                       const TransformOperations &end,
+                                       float fraction) {
+  TransformOperations result;
+  if (motionPathEvaluator_) {
+    auto position = motionPathEvaluator_->Evaluate(fraction);
+    TransformOperation rotation;
+    rotation.type_ = TransformOperationType::ROTATE;
+    rotation.rotateOperation_ =
+        RotateOperation(0.0f, 0.0f, 1.0f, position.rotate);
+    result.GetOperations().push_back(rotation);
+  }
+  return result;
 }
 
 } // namespace OHOS::Ace

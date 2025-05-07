@@ -22,52 +22,54 @@
 namespace OHOS {
 namespace Rosen {
 
-GEGreyShaderFilter::GEGreyShaderFilter(const Drawing::GEGreyShaderFilterParams& params)
-    : greyCoef1_(params.greyCoef1), greyCoef2_(params.greyCoef2)
-{
-    if (!InitGreyAdjustmentEffect()) {
-        LOGE("GEGreyShaderFilter::GEGreyShaderFilter failed to construct when initializing GreyAdjustmentEffect.");
-        return;
-    }
+GEGreyShaderFilter::GEGreyShaderFilter(
+    const Drawing::GEGreyShaderFilterParams &params)
+    : greyCoef1_(params.greyCoef1), greyCoef2_(params.greyCoef2) {
+  if (!InitGreyAdjustmentEffect()) {
+    LOGE("GEGreyShaderFilter::GEGreyShaderFilter failed to construct when "
+         "initializing GreyAdjustmentEffect.");
+    return;
+  }
 }
 
 static std::shared_ptr<Drawing::RuntimeEffect> g_greyAdjustEffect;
 
-std::shared_ptr<Drawing::Image> GEGreyShaderFilter::ProcessImage(Drawing::Canvas& canvas,
-    const std::shared_ptr<Drawing::Image> image, const Drawing::Rect& src, const Drawing::Rect& dst)
-{
-    if (!image) {
-        LOGE("GEGreyShaderFilter::input image is null");
-        return image;
-    }
+std::shared_ptr<Drawing::Image> GEGreyShaderFilter::ProcessImage(
+    Drawing::Canvas &canvas, const std::shared_ptr<Drawing::Image> image,
+    const Drawing::Rect &src, const Drawing::Rect &dst) {
+  if (!image) {
+    LOGE("GEGreyShaderFilter::input image is null");
+    return image;
+  }
 
-    if (!g_greyAdjustEffect) {
-        LOGE("GEGreyShaderFilter::DrawGreyAdjustment greyAdjustEffect is null");
-        return nullptr;
-    }
-    Drawing::RuntimeShaderBuilder builder(g_greyAdjustEffect);
-    Drawing::Matrix matrix;
-    auto imageShader = Drawing::ShaderEffect::CreateImageShader(*image, Drawing::TileMode::CLAMP,
-        Drawing::TileMode::CLAMP, Drawing::SamplingOptions(Drawing::FilterMode::LINEAR), matrix);
+  if (!g_greyAdjustEffect) {
+    LOGE("GEGreyShaderFilter::DrawGreyAdjustment greyAdjustEffect is null");
+    return nullptr;
+  }
+  Drawing::RuntimeShaderBuilder builder(g_greyAdjustEffect);
+  Drawing::Matrix matrix;
+  auto imageShader = Drawing::ShaderEffect::CreateImageShader(
+      *image, Drawing::TileMode::CLAMP, Drawing::TileMode::CLAMP,
+      Drawing::SamplingOptions(Drawing::FilterMode::LINEAR), matrix);
 
-    builder.SetChild("imageShader", imageShader);
-    builder.SetUniform("coefficient1", greyCoef1_);
-    builder.SetUniform("coefficient2", greyCoef2_);
-    auto greyImage = builder.MakeImage(canvas.GetGPUContext().get(), nullptr, image->GetImageInfo(), false);
-    if (greyImage == nullptr) {
-        LOGE("DrawGreyAdjustment successful");
-        return image;
-    }
-    return greyImage;
+  builder.SetChild("imageShader", imageShader);
+  builder.SetUniform("coefficient1", greyCoef1_);
+  builder.SetUniform("coefficient2", greyCoef2_);
+  auto greyImage = builder.MakeImage(canvas.GetGPUContext().get(), nullptr,
+                                     image->GetImageInfo(), false);
+  if (greyImage == nullptr) {
+    LOGE("DrawGreyAdjustment successful");
+    return image;
+  }
+  return greyImage;
 };
 
-bool GEGreyShaderFilter::InitGreyAdjustmentEffect()
-{
-    if (g_greyAdjustEffect != nullptr) {
-        return true;
-    }
-    
-    static std::string GreyGradationString(R"(
+bool GEGreyShaderFilter::InitGreyAdjustmentEffect() {
+  if (g_greyAdjustEffect != nullptr) {
+    return true;
+  }
+
+  static std::string GreyGradationString(R"(
         uniform shader imageShader;
         uniform float coefficient1;
         uniform float coefficient2;
@@ -110,13 +112,15 @@ bool GEGreyShaderFilter::InitGreyAdjustmentEffect()
             return vec4(color, 1.0);
         }
     )");
-    g_greyAdjustEffect = Drawing::RuntimeEffect::CreateForShader(GreyGradationString);
-    if (g_greyAdjustEffect == nullptr) {
-        LOGE("GEGreyShaderFilter::InitGreyAdjustmentEffect blurEffect create failed");
-        return false;
-    }
+  g_greyAdjustEffect =
+      Drawing::RuntimeEffect::CreateForShader(GreyGradationString);
+  if (g_greyAdjustEffect == nullptr) {
+    LOGE("GEGreyShaderFilter::InitGreyAdjustmentEffect blurEffect create "
+         "failed");
+    return false;
+  }
 
-    return true;
+  return true;
 }
 
 } // namespace Rosen

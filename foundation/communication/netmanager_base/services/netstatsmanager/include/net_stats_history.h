@@ -19,25 +19,29 @@
 #include <climits>
 #include <vector>
 
-#include "net_stats_info.h"
 #include "net_stats_data_handler.h"
+#include "net_stats_info.h"
 
 namespace OHOS {
 namespace NetManagerStandard {
 class NetStatsHistory {
 public:
-    NetStatsHistory() = default;
-    ~NetStatsHistory() = default;
-    int32_t GetHistory(std::vector<NetStatsInfo> &recv, uint64_t start = 0, uint64_t end = LONG_MAX);
-    int32_t GetHistory(std::vector<NetStatsInfo> &recv, uint32_t uid, uint64_t start = 0, uint64_t end = LONG_MAX);
-    int32_t GetHistory(std::vector<NetStatsInfo> &recv, const std::string &iface, uint64_t start = 0,
-                       uint64_t end = LONG_MAX);
-    int32_t GetHistory(std::vector<NetStatsInfo> &recv, const std::string &iface, uint32_t uid, uint64_t start = 0,
-                       uint64_t end = LONG_MAX);
-    int32_t GetHistoryByIdent(std::vector<NetStatsInfo> &recv, const std::string &ident, uint64_t start = 0,
-                              uint64_t end = LONG_MAX);
-    int32_t GetHistory(std::vector<NetStatsInfo> &recv, uint32_t uid, const std::string &ident, uint64_t start = 0,
-                              uint64_t end = LONG_MAX);
+  NetStatsHistory() = default;
+  ~NetStatsHistory() = default;
+  int32_t GetHistory(std::vector<NetStatsInfo> &recv, uint64_t start = 0,
+                     uint64_t end = LONG_MAX);
+  int32_t GetHistory(std::vector<NetStatsInfo> &recv, uint32_t uid,
+                     uint64_t start = 0, uint64_t end = LONG_MAX);
+  int32_t GetHistory(std::vector<NetStatsInfo> &recv, const std::string &iface,
+                     uint64_t start = 0, uint64_t end = LONG_MAX);
+  int32_t GetHistory(std::vector<NetStatsInfo> &recv, const std::string &iface,
+                     uint32_t uid, uint64_t start = 0, uint64_t end = LONG_MAX);
+  int32_t GetHistoryByIdent(std::vector<NetStatsInfo> &recv,
+                            const std::string &ident, uint64_t start = 0,
+                            uint64_t end = LONG_MAX);
+  int32_t GetHistory(std::vector<NetStatsInfo> &recv, uint32_t uid,
+                     const std::string &ident, uint64_t start = 0,
+                     uint64_t end = LONG_MAX);
 };
 
 } // namespace NetManagerStandard

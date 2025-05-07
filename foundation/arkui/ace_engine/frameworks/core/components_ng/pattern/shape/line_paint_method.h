@@ -20,49 +20,49 @@
 
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/shape/line_paint_property.h"
-#include "core/components_ng/pattern/shape/shape_paint_method.h"
 #include "core/components_ng/pattern/shape/shape_overlay_modifier.h"
+#include "core/components_ng/pattern/shape/shape_paint_method.h"
 #include "core/components_ng/render/line_painter.h"
 #include "core/components_ng/render/node_paint_method.h"
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT LinePaintMethod : public ShapePaintMethod {
-    DECLARE_ACE_TYPE(LinePaintMethod, ShapePaintMethod)
+  DECLARE_ACE_TYPE(LinePaintMethod, ShapePaintMethod)
 public:
-    LinePaintMethod() = default;
-    LinePaintMethod(
-        const RefPtr<ShapePaintProperty>& shapePaintProperty,
-        const RefPtr<ShapeOverlayModifier>& shapeOverlayModifier)
-        : ShapePaintMethod(shapePaintProperty, shapeOverlayModifier)
-    {}
-    ~LinePaintMethod() override = default;
-    CanvasDrawFunction GetContentDrawFunction(PaintWrapper* paintWrapper) override
-    {
-        CHECK_NULL_RETURN(paintWrapper, nullptr);
-        auto linePaintProperty = DynamicCast<LinePaintProperty>(paintWrapper->GetPaintProperty()->Clone());
-        CHECK_NULL_RETURN(linePaintProperty, nullptr);
+  LinePaintMethod() = default;
+  LinePaintMethod(const RefPtr<ShapePaintProperty> &shapePaintProperty,
+                  const RefPtr<ShapeOverlayModifier> &shapeOverlayModifier)
+      : ShapePaintMethod(shapePaintProperty, shapeOverlayModifier) {}
+  ~LinePaintMethod() override = default;
+  CanvasDrawFunction
+  GetContentDrawFunction(PaintWrapper *paintWrapper) override {
+    CHECK_NULL_RETURN(paintWrapper, nullptr);
+    auto linePaintProperty = DynamicCast<LinePaintProperty>(
+        paintWrapper->GetPaintProperty()->Clone());
+    CHECK_NULL_RETURN(linePaintProperty, nullptr);
 
-        if (propertiesFromAncestor_) {
-            linePaintProperty->UpdateShapeProperty(propertiesFromAncestor_);
-        }
-        if (!linePaintProperty->GetStartPoint() || !linePaintProperty->GetEndPoint()) {
-            return nullptr;
-        }
-        const auto& geometryNode = paintWrapper->GetGeometryNode();
-        const auto& contentSize = geometryNode->GetContentSize();
-        if (!contentSize.IsPositive()) {
-            return nullptr;
-        }
-        auto offset = paintWrapper->GetContentOffset();
-        return [linePaintProperty, offset, paintWrapper](RSCanvas& canvas) {
-                    LinePainter::DrawLine(canvas, *linePaintProperty, offset);
-                    if (paintWrapper) {
-                        paintWrapper->FlushOverlayModifier();
-                    }
-                };
+    if (propertiesFromAncestor_) {
+      linePaintProperty->UpdateShapeProperty(propertiesFromAncestor_);
     }
+    if (!linePaintProperty->GetStartPoint() ||
+        !linePaintProperty->GetEndPoint()) {
+      return nullptr;
+    }
+    const auto &geometryNode = paintWrapper->GetGeometryNode();
+    const auto &contentSize = geometryNode->GetContentSize();
+    if (!contentSize.IsPositive()) {
+      return nullptr;
+    }
+    auto offset = paintWrapper->GetContentOffset();
+    return [linePaintProperty, offset, paintWrapper](RSCanvas &canvas) {
+      LinePainter::DrawLine(canvas, *linePaintProperty, offset);
+      if (paintWrapper) {
+        paintWrapper->FlushOverlayModifier();
+      }
+    };
+  }
 
-    ACE_DISALLOW_COPY_AND_MOVE(LinePaintMethod);
+  ACE_DISALLOW_COPY_AND_MOVE(LinePaintMethod);
 };
 } // namespace OHOS::Ace::NG
 

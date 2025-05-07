@@ -20,57 +20,39 @@
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
-Pixmap::Pixmap()
-    : pixmapImplPtr_(ImplFactory::CreatePixmapImpl())
-{}
+Pixmap::Pixmap() : pixmapImplPtr_(ImplFactory::CreatePixmapImpl()) {}
 
-Pixmap::Pixmap(const ImageInfo& imageInfo, const void* addr, size_t rowBytes)
-    : pixmapImplPtr_(ImplFactory::CreatePixmapImpl(imageInfo, addr, rowBytes))
-{}
-
-std::shared_ptr<ColorSpace> Pixmap::GetColorSpace() const
-{
-    return pixmapImplPtr_->GetColorSpace();
+Pixmap::Pixmap(const ImageInfo &imageInfo, const void *addr, size_t rowBytes)
+    : pixmapImplPtr_(ImplFactory::CreatePixmapImpl(imageInfo, addr, rowBytes)) {
 }
 
-ColorType Pixmap::GetColorType() const
-{
-    return pixmapImplPtr_->GetColorType();
+std::shared_ptr<ColorSpace> Pixmap::GetColorSpace() const {
+  return pixmapImplPtr_->GetColorSpace();
 }
 
-AlphaType Pixmap::GetAlphaType() const
-{
-    return pixmapImplPtr_->GetAlphaType();
+ColorType Pixmap::GetColorType() const {
+  return pixmapImplPtr_->GetColorType();
 }
 
-ColorQuad Pixmap::GetColor(int x, int y) const
-{
-    return pixmapImplPtr_->GetColor(x, y);
+AlphaType Pixmap::GetAlphaType() const {
+  return pixmapImplPtr_->GetAlphaType();
 }
 
-size_t Pixmap::GetRowBytes() const
-{
-    return pixmapImplPtr_->GetRowBytes();
+ColorQuad Pixmap::GetColor(int x, int y) const {
+  return pixmapImplPtr_->GetColor(x, y);
 }
 
-const void* Pixmap::GetAddr() const
-{
-    return pixmapImplPtr_->GetAddr();
-}
+size_t Pixmap::GetRowBytes() const { return pixmapImplPtr_->GetRowBytes(); }
 
-int32_t Pixmap::GetWidth() const
-{
-    return pixmapImplPtr_->GetWidth();
-}
+const void *Pixmap::GetAddr() const { return pixmapImplPtr_->GetAddr(); }
 
-int32_t Pixmap::GetHeight() const
-{
-    return pixmapImplPtr_->GetHeight();
-}
+int32_t Pixmap::GetWidth() const { return pixmapImplPtr_->GetWidth(); }
 
-bool Pixmap::ScalePixels(const Pixmap& dst, const SamplingOptions& options) const
-{
-    return pixmapImplPtr_->ScalePixels(dst, options);
+int32_t Pixmap::GetHeight() const { return pixmapImplPtr_->GetHeight(); }
+
+bool Pixmap::ScalePixels(const Pixmap &dst,
+                         const SamplingOptions &options) const {
+  return pixmapImplPtr_->ScalePixels(dst, options);
 }
 
 Pixmap::~Pixmap() {}

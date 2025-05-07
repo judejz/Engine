@@ -27,11 +27,12 @@ namespace OHOS {
 namespace AudioStandard {
 class RemoteFastAudioCapturerSource : public IMmapAudioCapturerSource {
 public:
-    static IMmapAudioCapturerSource *GetInstance(const std::string &deviceNetworkId);
+  static IMmapAudioCapturerSource *
+  GetInstance(const std::string &deviceNetworkId);
 
-    RemoteFastAudioCapturerSource() = default;
-    ~RemoteFastAudioCapturerSource() = default;
+  RemoteFastAudioCapturerSource() = default;
+  ~RemoteFastAudioCapturerSource() = default;
 };
-}  // namespace AudioStandard
-}  // namespace OHOS
-#endif  // REMOTE_FAST_AUDIO_CAPTURER_SOURCE
+} // namespace AudioStandard
+} // namespace OHOS
+#endif // REMOTE_FAST_AUDIO_CAPTURER_SOURCE

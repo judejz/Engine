@@ -20,14 +20,16 @@
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
-SkiaMemoryStream::SkiaMemoryStream() : skMemoryStream_(std::make_unique<SkMemoryStream>()) {}
+SkiaMemoryStream::SkiaMemoryStream()
+    : skMemoryStream_(std::make_unique<SkMemoryStream>()) {}
 
-SkiaMemoryStream::SkiaMemoryStream(const void* data, size_t length, bool copyData)
-    : skMemoryStream_(std::make_unique<SkMemoryStream>(data, length, copyData)) {}
+SkiaMemoryStream::SkiaMemoryStream(const void *data, size_t length,
+                                   bool copyData)
+    : skMemoryStream_(
+          std::make_unique<SkMemoryStream>(data, length, copyData)) {}
 
-std::unique_ptr<SkMemoryStream> SkiaMemoryStream::GetSkMemoryStream()
-{
-    return std::move(skMemoryStream_);
+std::unique_ptr<SkMemoryStream> SkiaMemoryStream::GetSkMemoryStream() {
+  return std::move(skMemoryStream_);
 }
 } // namespace Drawing
 } // namespace Rosen

@@ -25,13 +25,14 @@ namespace Rosen {
 
 class RSRenderServiceProxy : public IRemoteProxy<RSIRenderService> {
 public:
-    explicit RSRenderServiceProxy(const sptr<IRemoteObject>& impl);
-    virtual ~RSRenderServiceProxy() noexcept = default;
+  explicit RSRenderServiceProxy(const sptr<IRemoteObject> &impl);
+  virtual ~RSRenderServiceProxy() noexcept = default;
 
-    sptr<RSIRenderServiceConnection> CreateConnection(const sptr<RSIConnectionToken>& token) override;
+  sptr<RSIRenderServiceConnection>
+  CreateConnection(const sptr<RSIConnectionToken> &token) override;
 
 private:
-    static inline BrokerDelegator<RSRenderServiceProxy> delegator_;
+  static inline BrokerDelegator<RSRenderServiceProxy> delegator_;
 };
 
 } // namespace Rosen

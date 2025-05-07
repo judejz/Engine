@@ -30,121 +30,111 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT AbilityComponentPattern : public WindowPattern {
-    DECLARE_ACE_TYPE(AbilityComponentPattern, WindowPattern);
+  DECLARE_ACE_TYPE(AbilityComponentPattern, WindowPattern);
 
 public:
-    AbilityComponentPattern(const std::string& bundleName, const std::string& abilityName);
+  AbilityComponentPattern(const std::string &bundleName,
+                          const std::string &abilityName);
 
-    ~AbilityComponentPattern() override
-    {
-        if (adapter_) {
-            adapter_->RemoveExtension();
-        }
+  ~AbilityComponentPattern() override {
+    if (adapter_) {
+      adapter_->RemoveExtension();
     }
+  }
 
-    bool HasStartingPage() override
-    {
-        return false;
-    }
+  bool HasStartingPage() override { return false; }
 
-    RefPtr<PaintProperty> CreatePaintProperty() override
-    {
-        return MakeRefPtr<AbilityComponentRenderProperty>();
-    }
+  RefPtr<PaintProperty> CreatePaintProperty() override {
+    return MakeRefPtr<AbilityComponentRenderProperty>();
+  }
 
-    RefPtr<EventHub> CreateEventHub() override
-    {
-        return MakeRefPtr<AbilityComponentEventHub>();
-    }
+  RefPtr<EventHub> CreateEventHub() override {
+    return MakeRefPtr<AbilityComponentEventHub>();
+  }
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<AbilityComponentLayoutAlgorithm>();
-    }
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<AbilityComponentLayoutAlgorithm>();
+  }
 
-    FocusPattern GetFocusPattern() const override;
-    void FireConnect();
-    void FireDisConnect();
-    bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& config) override;
-    void OnAreaChangedInner() override;
+  FocusPattern GetFocusPattern() const override;
+  void FireConnect();
+  void FireDisConnect();
+  bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper> &dirty,
+                                const DirtySwapConfig &config) override;
+  void OnAreaChangedInner() override;
 
 private:
-    void OnModifyDone() override;
+  void OnModifyDone() override;
 
-    void InitTouchEvent(const RefPtr<GestureEventHub>& gestureHub);
-    void InitMouseEvent(const RefPtr<InputEventHub>& inputHub);
-    void HandleTouchEvent(const TouchEventInfo& info);
-    void HandleMouseEvent(const MouseInfo& info);
-    void InitOnKeyEvent(const RefPtr<FocusHub>& focusHub);
-    bool OnKeyEvent(const KeyEvent& event);
-    void HandleFocusEvent();
-    void HandleBlurEvent();
-    bool KeyEventConsumed(const KeyEvent& event);
+  void InitTouchEvent(const RefPtr<GestureEventHub> &gestureHub);
+  void InitMouseEvent(const RefPtr<InputEventHub> &inputHub);
+  void HandleTouchEvent(const TouchEventInfo &info);
+  void HandleMouseEvent(const MouseInfo &info);
+  void InitOnKeyEvent(const RefPtr<FocusHub> &focusHub);
+  bool OnKeyEvent(const KeyEvent &event);
+  void HandleFocusEvent();
+  void HandleBlurEvent();
+  bool KeyEventConsumed(const KeyEvent &event);
 
-    void OnVisibleChange(bool visible) override
-    {
-        if (!adapter_) {
-            return;
-        }
-        if (visible && !isActive_) {
-            adapter_->Show();
-            isActive_ = true;
-        } else if (!visible && isActive_) {
-            adapter_->Hide();
-            isActive_ = false;
-        }
+  void OnVisibleChange(bool visible) override {
+    if (!adapter_) {
+      return;
     }
-
-    void OnActive() override
-    {
-        if (!isActive_) {
-            if (adapter_) {
-                adapter_->Show();
-            }
-            isActive_ = true;
-        }
+    if (visible && !isActive_) {
+      adapter_->Show();
+      isActive_ = true;
+    } else if (!visible && isActive_) {
+      adapter_->Hide();
+      isActive_ = false;
     }
+  }
 
-    void OnInActive() override
-    {
-        if (isActive_) {
-            if (adapter_) {
-                adapter_->Hide();
-            }
-            isActive_ = false;
-        }
+  void OnActive() override {
+    if (!isActive_) {
+      if (adapter_) {
+        adapter_->Show();
+      }
+      isActive_ = true;
     }
+  }
 
-    void OnWindowShow() override
-    {
-        if (!isActive_) {
-            if (adapter_) {
-                adapter_->Show();
-            }
-            isActive_ = true;
-        }
+  void OnInActive() override {
+    if (isActive_) {
+      if (adapter_) {
+        adapter_->Hide();
+      }
+      isActive_ = false;
     }
+  }
 
-    void OnWindowHide() override
-    {
-        if (isActive_) {
-            if (adapter_) {
-                adapter_->Hide();
-            }
-            isActive_ = false;
-        }
+  void OnWindowShow() override {
+    if (!isActive_) {
+      if (adapter_) {
+        adapter_->Show();
+      }
+      isActive_ = true;
     }
+  }
 
-    void UpdateWindowRect();
-    bool IsCurrentFocus() const;
+  void OnWindowHide() override {
+    if (isActive_) {
+      if (adapter_) {
+        adapter_->Hide();
+      }
+      isActive_ = false;
+    }
+  }
 
-    bool isActive_ = false;
-    bool hasConnectionToAbility_ = false;
-    Rect lastRect_;
-    RefPtr<TouchEventImpl> touchEvent_;
-    RefPtr<InputEvent> mouseEvent_;
-    RefPtr<WindowExtensionConnectionAdapterNG> adapter_;
-    ACE_DISALLOW_COPY_AND_MOVE(AbilityComponentPattern);
+  void UpdateWindowRect();
+  bool IsCurrentFocus() const;
+
+  bool isActive_ = false;
+  bool hasConnectionToAbility_ = false;
+  Rect lastRect_;
+  RefPtr<TouchEventImpl> touchEvent_;
+  RefPtr<InputEvent> mouseEvent_;
+  RefPtr<WindowExtensionConnectionAdapterNG> adapter_;
+  ACE_DISALLOW_COPY_AND_MOVE(AbilityComponentPattern);
 };
 
 } // namespace OHOS::Ace::NG

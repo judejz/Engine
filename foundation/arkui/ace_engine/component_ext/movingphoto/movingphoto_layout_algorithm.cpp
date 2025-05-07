@@ -21,49 +21,53 @@
 
 namespace OHOS::Ace::NG {
 
-void MovingPhotoLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
-{
-    BoxLayoutAlgorithm::PerformLayout(layoutWrapper);
-    auto contentOffset = layoutWrapper->GetGeometryNode()->GetContentOffset();
-    auto host = layoutWrapper->GetHostNode();
-    CHECK_NULL_VOID(host);
-    auto pattern = DynamicCast<MovingPhotoPattern>(host->GetPattern());
-    CHECK_NULL_VOID(pattern);
-    for (auto&& child : layoutWrapper->GetAllChildrenWithBuild()) {
-        if (child->GetHostTag() == V2::IMAGE_ETS_TAG || child->GetHostTag() == V2::COLUMN_ETS_TAG) {
-            child->GetGeometryNode()->SetMarginFrameOffset({ contentOffset.GetX(), contentOffset.GetY() });
-        }
-        child->Layout();
+void MovingPhotoLayoutAlgorithm::Layout(LayoutWrapper *layoutWrapper) {
+  BoxLayoutAlgorithm::PerformLayout(layoutWrapper);
+  auto contentOffset = layoutWrapper->GetGeometryNode()->GetContentOffset();
+  auto host = layoutWrapper->GetHostNode();
+  CHECK_NULL_VOID(host);
+  auto pattern = DynamicCast<MovingPhotoPattern>(host->GetPattern());
+  CHECK_NULL_VOID(pattern);
+  for (auto &&child : layoutWrapper->GetAllChildrenWithBuild()) {
+    if (child->GetHostTag() == V2::IMAGE_ETS_TAG ||
+        child->GetHostTag() == V2::COLUMN_ETS_TAG) {
+      child->GetGeometryNode()->SetMarginFrameOffset(
+          {contentOffset.GetX(), contentOffset.GetY()});
     }
+    child->Layout();
+  }
 }
 
-void MovingPhotoLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
-{
-    auto layoutConstraint = layoutWrapper->GetLayoutProperty()->CreateChildConstraint();
-    auto contentSize = layoutWrapper->GetGeometryNode()->GetContentSize();
-    auto layoutProperty = DynamicCast<MovingPhotoLayoutProperty>(layoutWrapper->GetLayoutProperty());
-    auto host = layoutWrapper->GetHostNode();
-    CHECK_NULL_VOID(host);
-    auto pattern = DynamicCast<MovingPhotoPattern>(host->GetPattern());
-    CHECK_NULL_VOID(pattern);
-    for (auto&& child : layoutWrapper->GetAllChildrenWithBuild()) {
-        if (child->GetHostTag() == V2::IMAGE_ETS_TAG || child->GetHostTag() == V2::COLUMN_ETS_TAG) {
-            auto layoutConstraintForImage = layoutConstraint;
-            layoutConstraintForImage.UpdateSelfMarginSizeWithCheck(OptionalSizeF(contentSize));
-            layoutConstraintForImage.UpdateMaxSizeWithCheck(contentSize);
-            layoutConstraintForImage.UpdateMinSizeWithCheck(contentSize);
-            child->Measure(layoutConstraintForImage);
-        }
+void MovingPhotoLayoutAlgorithm::Measure(LayoutWrapper *layoutWrapper) {
+  auto layoutConstraint =
+      layoutWrapper->GetLayoutProperty()->CreateChildConstraint();
+  auto contentSize = layoutWrapper->GetGeometryNode()->GetContentSize();
+  auto layoutProperty = DynamicCast<MovingPhotoLayoutProperty>(
+      layoutWrapper->GetLayoutProperty());
+  auto host = layoutWrapper->GetHostNode();
+  CHECK_NULL_VOID(host);
+  auto pattern = DynamicCast<MovingPhotoPattern>(host->GetPattern());
+  CHECK_NULL_VOID(pattern);
+  for (auto &&child : layoutWrapper->GetAllChildrenWithBuild()) {
+    if (child->GetHostTag() == V2::IMAGE_ETS_TAG ||
+        child->GetHostTag() == V2::COLUMN_ETS_TAG) {
+      auto layoutConstraintForImage = layoutConstraint;
+      layoutConstraintForImage.UpdateSelfMarginSizeWithCheck(
+          OptionalSizeF(contentSize));
+      layoutConstraintForImage.UpdateMaxSizeWithCheck(contentSize);
+      layoutConstraintForImage.UpdateMinSizeWithCheck(contentSize);
+      child->Measure(layoutConstraintForImage);
     }
-    PerformMeasureSelf(layoutWrapper);
+  }
+  PerformMeasureSelf(layoutWrapper);
 }
 
 std::optional<SizeF> MovingPhotoLayoutAlgorithm::MeasureContent(
-    const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper)
-{
-    auto layoutSize = contentConstraint.selfIdealSize.IsValid() ? contentConstraint.selfIdealSize.ConvertToSizeT()
-                                                                : contentConstraint.maxSize;
-    return layoutSize;
+    const LayoutConstraintF &contentConstraint, LayoutWrapper *layoutWrapper) {
+  auto layoutSize = contentConstraint.selfIdealSize.IsValid()
+                        ? contentConstraint.selfIdealSize.ConvertToSizeT()
+                        : contentConstraint.maxSize;
+  return layoutSize;
 }
 
 } // namespace OHOS::Ace::NG

@@ -21,12 +21,12 @@
 
 namespace OHOS::Ace {
 class SystemBarStyle : public AceType {
-    DECLARE_ACE_TYPE(SystemBarStyle, AceType)
+  DECLARE_ACE_TYPE(SystemBarStyle, AceType)
 public:
-    SystemBarStyle() = default;
-    ~SystemBarStyle() = default;
+  SystemBarStyle() = default;
+  ~SystemBarStyle() = default;
 
-    static RefPtr<SystemBarStyle> CreateStyleFromJsObj(void* env, void* value);
+  static RefPtr<SystemBarStyle> CreateStyleFromJsObj(void *env, void *value);
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_SYSTEM_BAR_SYSTEM_BAR_STYLE_H

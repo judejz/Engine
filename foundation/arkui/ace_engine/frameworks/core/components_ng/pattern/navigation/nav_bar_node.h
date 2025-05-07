@@ -31,166 +31,118 @@ namespace OHOS::Ace::NG {
 class InspectorFilter;
 
 class ACE_EXPORT NavBarNode : public GroupNode {
-    DECLARE_ACE_TYPE(NavBarNode, GroupNode)
+  DECLARE_ACE_TYPE(NavBarNode, GroupNode)
 public:
-    NavBarNode(const std::string& tag, int32_t nodeId, const RefPtr<Pattern>& pattern) : GroupNode(tag, nodeId, pattern)
-    {}
-    ~NavBarNode() override = default;
-    void AddChildToGroup(const RefPtr<UINode>& child, int32_t slot = DEFAULT_NODE_SLOT) override;
-    static RefPtr<NavBarNode> GetOrCreateNavBarNode(
-        const std::string& tag, int32_t nodeId, const std::function<RefPtr<Pattern>(void)>& patternCreator);
+  NavBarNode(const std::string &tag, int32_t nodeId,
+             const RefPtr<Pattern> &pattern)
+      : GroupNode(tag, nodeId, pattern) {}
+  ~NavBarNode() override = default;
+  void AddChildToGroup(const RefPtr<UINode> &child,
+                       int32_t slot = DEFAULT_NODE_SLOT) override;
+  static RefPtr<NavBarNode> GetOrCreateNavBarNode(
+      const std::string &tag, int32_t nodeId,
+      const std::function<RefPtr<Pattern>(void)> &patternCreator);
 
-    bool IsAtomicNode() const override
-    {
-        return false;
-    }
+  bool IsAtomicNode() const override { return false; }
 
-    void SetMenu(const RefPtr<UINode>& menu)
-    {
-        menu_ = menu;
-    }
+  void SetMenu(const RefPtr<UINode> &menu) { menu_ = menu; }
 
-    const RefPtr<UINode>& GetMenu() const
-    {
-        return menu_;
-    }
+  const RefPtr<UINode> &GetMenu() const { return menu_; }
 
-    void SetToolbarContainer(const RefPtr<UINode>& menu)
-    {
-        toolbarMenu_ = menu;
-    }
+  void SetToolbarContainer(const RefPtr<UINode> &menu) { toolbarMenu_ = menu; }
 
-    const RefPtr<UINode>& GetToolbarContainer() const
-    {
-        return toolbarMenu_;
-    }
+  const RefPtr<UINode> &GetToolbarContainer() const { return toolbarMenu_; }
 
-    void SetMenuNode(const RefPtr<UINode>& menuNode)
-    {
-        moreMenuNode_ = menuNode;
-    }
+  void SetMenuNode(const RefPtr<UINode> &menuNode) { moreMenuNode_ = menuNode; }
 
-    void SetToolbarMenuNode(const RefPtr<UINode>& menuNode)
-    {
-        toolbarMoreMenuNode_ = menuNode;
-    }
+  void SetToolbarMenuNode(const RefPtr<UINode> &menuNode) {
+    toolbarMoreMenuNode_ = menuNode;
+  }
 
-    void SetLandscapeMenuNode(const RefPtr<UINode>& moreLandscapeMenuNode)
-    {
-        moreLandscapeMenuNode_ = moreLandscapeMenuNode;
-    }
+  void SetLandscapeMenuNode(const RefPtr<UINode> &moreLandscapeMenuNode) {
+    moreLandscapeMenuNode_ = moreLandscapeMenuNode;
+  }
 
-    void SetLandscapeMenu(const RefPtr<UINode>& menu)
-    {
-        landscapeMenu_ = menu;
-    }
+  void SetLandscapeMenu(const RefPtr<UINode> &menu) { landscapeMenu_ = menu; }
 
-    const RefPtr<UINode>& GetLandscapeMenu() const
-    {
-        return landscapeMenu_;
-    }
+  const RefPtr<UINode> &GetLandscapeMenu() const { return landscapeMenu_; }
 
-    void SetTitleBarNode(const RefPtr<UINode>& title)
-    {
-        titleBarNode_ = title;
-    }
+  void SetTitleBarNode(const RefPtr<UINode> &title) { titleBarNode_ = title; }
 
-    const RefPtr<UINode>& GetTitleBarNode() const
-    {
-        return titleBarNode_;
-    }
+  const RefPtr<UINode> &GetTitleBarNode() const { return titleBarNode_; }
 
-    void SetNavBarContentNode(const RefPtr<UINode>& navBarContentNode)
-    {
-        navBarContentNode_ = navBarContentNode;
-    }
+  void SetNavBarContentNode(const RefPtr<UINode> &navBarContentNode) {
+    navBarContentNode_ = navBarContentNode;
+  }
 
-    const RefPtr<UINode>& GetNavBarContentNode() const
-    {
-        return navBarContentNode_;
-    }
+  const RefPtr<UINode> &GetNavBarContentNode() const {
+    return navBarContentNode_;
+  }
 
-    void SetToolBarNode(const RefPtr<UINode>& toolBarNode)
-    {
-        toolBarNode_ = toolBarNode;
-    }
+  void SetToolBarNode(const RefPtr<UINode> &toolBarNode) {
+    toolBarNode_ = toolBarNode;
+  }
 
-    const RefPtr<UINode>& GetToolBarNode() const
-    {
-        return toolBarNode_;
-    }
+  const RefPtr<UINode> &GetToolBarNode() const { return toolBarNode_; }
 
-    void SetPreToolBarNode(const RefPtr<UINode>& preToolBarNode)
-    {
-        preToolBarNode_ = preToolBarNode;
-    }
+  void SetPreToolBarNode(const RefPtr<UINode> &preToolBarNode) {
+    preToolBarNode_ = preToolBarNode;
+  }
 
-    const RefPtr<UINode>& GetPreToolBarNode() const
-    {
-        return preToolBarNode_;
-    }
+  const RefPtr<UINode> &GetPreToolBarNode() const { return preToolBarNode_; }
 
-    void SetToolBarDividerNode(const RefPtr<UINode>& toolBarDividerNode)
-    {
-        toolBarDividerNode_ = toolBarDividerNode;
-    }
+  void SetToolBarDividerNode(const RefPtr<UINode> &toolBarDividerNode) {
+    toolBarDividerNode_ = toolBarDividerNode;
+  }
 
-    const RefPtr<UINode>& GetToolBarDividerNode() const
-    {
-        return toolBarDividerNode_;
-    }
+  const RefPtr<UINode> &GetToolBarDividerNode() const {
+    return toolBarDividerNode_;
+  }
 
-    void SetNarBarUseToolbarConfiguration(bool isNewToolbar)
-    {
-        isNewToolbar_ = isNewToolbar;
-    }
+  void SetNarBarUseToolbarConfiguration(bool isNewToolbar) {
+    isNewToolbar_ = isNewToolbar;
+  }
 
-    bool IsNavbarUseToolbarConfiguration() const
-    {
-        return isNewToolbar_;
-    }
+  bool IsNavbarUseToolbarConfiguration() const { return isNewToolbar_; }
 
-    std::string GetBarItemsString(bool isMenu) const;
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override;
+  std::string GetBarItemsString(bool isMenu) const;
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override;
 
-    // custom node checking
-    ACE_DEFINE_PROPERTY_ITEM_FUNC_WITHOUT_GROUP(PrevTitleIsCustom, bool);
-    void OnPrevTitleIsCustomUpdate(bool value) {}
-    ACE_DEFINE_PROPERTY_ITEM_FUNC_WITHOUT_GROUP(PrevMenuIsCustom, bool);
-    void OnPrevMenuIsCustomUpdate(bool value) {}
-    ACE_DEFINE_PROPERTY_ITEM_FUNC_WITHOUT_GROUP(PrevToolBarIsCustom, bool);
-    void OnPrevToolBarIsCustomUpdate(bool value) {}
+  // custom node checking
+  ACE_DEFINE_PROPERTY_ITEM_FUNC_WITHOUT_GROUP(PrevTitleIsCustom, bool);
+  void OnPrevTitleIsCustomUpdate(bool value) {}
+  ACE_DEFINE_PROPERTY_ITEM_FUNC_WITHOUT_GROUP(PrevMenuIsCustom, bool);
+  void OnPrevMenuIsCustomUpdate(bool value) {}
+  ACE_DEFINE_PROPERTY_ITEM_FUNC_WITHOUT_GROUP(PrevToolBarIsCustom, bool);
+  void OnPrevToolBarIsCustomUpdate(bool value) {}
 
-    // node operation related
-    ACE_DEFINE_PROPERTY_ITEM_FUNC_WITHOUT_GROUP(MenuNodeOperation, ChildNodeOperation);
-    void OnMenuNodeOperationUpdate(ChildNodeOperation value) {}
-    ACE_DEFINE_PROPERTY_ITEM_FUNC_WITHOUT_GROUP(ToolBarNodeOperation, ChildNodeOperation);
-    void OnToolBarNodeOperationUpdate(ChildNodeOperation value) {}
+  // node operation related
+  ACE_DEFINE_PROPERTY_ITEM_FUNC_WITHOUT_GROUP(MenuNodeOperation,
+                                              ChildNodeOperation);
+  void OnMenuNodeOperationUpdate(ChildNodeOperation value) {}
+  ACE_DEFINE_PROPERTY_ITEM_FUNC_WITHOUT_GROUP(ToolBarNodeOperation,
+                                              ChildNodeOperation);
+  void OnToolBarNodeOperationUpdate(ChildNodeOperation value) {}
 
-    void SetTransitionType(PageTransitionType type)
-    {
-        transitionType_ = type;
-    }
+  void SetTransitionType(PageTransitionType type) { transitionType_ = type; }
 
-    PageTransitionType GetTransitionType() const
-    {
-        return transitionType_;
-    }
+  PageTransitionType GetTransitionType() const { return transitionType_; }
 
 private:
-    RefPtr<UINode> menu_;
-    RefPtr<UINode> toolbarMenu_;
-    RefPtr<UINode> landscapeMenu_;
-    RefPtr<UINode> moreMenuNode_;
-    RefPtr<UINode> toolbarMoreMenuNode_;
-    RefPtr<UINode> moreLandscapeMenuNode_;
-    RefPtr<UINode> titleBarNode_;
-    RefPtr<UINode> navBarContentNode_;
-    RefPtr<UINode> toolBarNode_;
-    RefPtr<UINode> preToolBarNode_;
-    RefPtr<UINode> toolBarDividerNode_;
-    bool isNewToolbar_ = false;
-    PageTransitionType transitionType_ = PageTransitionType::NONE;
+  RefPtr<UINode> menu_;
+  RefPtr<UINode> toolbarMenu_;
+  RefPtr<UINode> landscapeMenu_;
+  RefPtr<UINode> moreMenuNode_;
+  RefPtr<UINode> toolbarMoreMenuNode_;
+  RefPtr<UINode> moreLandscapeMenuNode_;
+  RefPtr<UINode> titleBarNode_;
+  RefPtr<UINode> navBarContentNode_;
+  RefPtr<UINode> toolBarNode_;
+  RefPtr<UINode> preToolBarNode_;
+  RefPtr<UINode> toolBarDividerNode_;
+  bool isNewToolbar_ = false;
+  PageTransitionType transitionType_ = PageTransitionType::NONE;
 };
 
 } // namespace OHOS::Ace::NG

@@ -25,82 +25,80 @@ namespace OHOS::Ace {
 std::unique_ptr<BlankModel> BlankModel::instance_ = nullptr;
 std::mutex BlankModel::mutex_;
 
-BlankModel* BlankModel::GetInstance()
-{
+BlankModel *BlankModel::GetInstance() {
+  if (!instance_) {
+    std::lock_guard<std::mutex> lock(mutex_);
     if (!instance_) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (!instance_) {
 #ifdef NG_BUILD
-            instance_.reset(new NG::BlankModelNG());
+      instance_.reset(new NG::BlankModelNG());
 #else
-            if (Container::IsCurrentUseNewPipeline()) {
-                instance_.reset(new NG::BlankModelNG());
-            } else {
-                instance_.reset(new Framework::BlankModelImpl());
-            }
+      if (Container::IsCurrentUseNewPipeline()) {
+        instance_.reset(new NG::BlankModelNG());
+      } else {
+        instance_.reset(new Framework::BlankModelImpl());
+      }
 #endif
-        }
     }
-    return instance_.get();
+  }
+  return instance_.get();
 }
 } // namespace OHOS::Ace
 
 namespace OHOS::Ace::Framework {
-void JSBlank::Create(const JSCallbackInfo& info)
-{
-    CalcDimension blankMin(0.0, DimensionUnit::VP);
-    BlankModel::GetInstance()->Create();
-    if (info[0]->IsUndefined()) {
-        BlankModel::GetInstance()->SetBlankMin(blankMin);
-        return;
+void JSBlank::Create(const JSCallbackInfo &info) {
+  CalcDimension blankMin(0.0, DimensionUnit::VP);
+  BlankModel::GetInstance()->Create();
+  if (info[0]->IsUndefined()) {
+    BlankModel::GetInstance()->SetBlankMin(blankMin);
+    return;
+  }
+  if (ParseJsDimensionVp(info[0], blankMin)) {
+    if (blankMin.IsNegative() || blankMin.Unit() == DimensionUnit::PERCENT) {
+      blankMin.SetValue(0.0);
     }
-    if (ParseJsDimensionVp(info[0], blankMin)) {
-        if (blankMin.IsNegative() || blankMin.Unit() == DimensionUnit::PERCENT) {
-            blankMin.SetValue(0.0);
-        }
-        BlankModel::GetInstance()->SetBlankMin(blankMin);
-    }
+    BlankModel::GetInstance()->SetBlankMin(blankMin);
+  }
 }
 
-void JSBlank::Height(const JSCallbackInfo& info)
-{
-    JSViewAbstract::JsHeight(info);
-    CalcDimension value;
-    if (!ParseJsDimensionVp(info[0], value)) {
-        return;
-    }
+void JSBlank::Height(const JSCallbackInfo &info) {
+  JSViewAbstract::JsHeight(info);
+  CalcDimension value;
+  if (!ParseJsDimensionVp(info[0], value)) {
+    return;
+  }
 
-    BlankModel::GetInstance()->SetHeight(value);
+  BlankModel::GetInstance()->SetHeight(value);
 }
 
-void JSBlank::Color(const JSCallbackInfo& info)
-{
-    class Color value;
-    if (!ParseJsColor(info[0], value)) {
-        BlankModel::GetInstance()->SetColor(Color::TRANSPARENT);
-        return;
-    }
-    BlankModel::GetInstance()->SetColor(value);
+void JSBlank::Color(const JSCallbackInfo &info) {
+  class Color value;
+  if (!ParseJsColor(info[0], value)) {
+    BlankModel::GetInstance()->SetColor(Color::TRANSPARENT);
+    return;
+  }
+  BlankModel::GetInstance()->SetColor(value);
 }
 
-void JSBlank::JSBind(BindingTarget globalObj)
-{
-    JSClass<JSBlank>::Declare("Blank");
-    MethodOptions opt = MethodOptions::NONE;
-    JSClass<JSBlank>::StaticMethod("create", &JSBlank::Create, opt);
-    JSClass<JSBlank>::StaticMethod("height", &JSBlank::Height, opt);
-    JSClass<JSBlank>::StaticMethod("color", &JSBlank::Color, opt);
-    JSClass<JSBlank>::StaticMethod("onAttach", &JSInteractableView::JsOnAttach);
-    JSClass<JSBlank>::StaticMethod("onAppear", &JSInteractableView::JsOnAppear);
-    JSClass<JSBlank>::StaticMethod("onDetach", &JSInteractableView::JsOnDetach);
-    JSClass<JSBlank>::StaticMethod("onDisAppear", &JSInteractableView::JsOnDisAppear);
-    JSClass<JSBlank>::StaticMethod("onTouch", &JSInteractableView::JsOnTouch);
-    JSClass<JSBlank>::StaticMethod("onHover", &JSInteractableView::JsOnHover);
-    JSClass<JSBlank>::StaticMethod("onKeyEvent", &JSInteractableView::JsOnKey);
-    JSClass<JSBlank>::StaticMethod("onDeleteEvent", &JSInteractableView::JsOnDelete);
-    JSClass<JSBlank>::StaticMethod("onClick", &JSInteractableView::JsOnClick);
-    JSClass<JSBlank>::StaticMethod("remoteMessage", &JSInteractableView::JsCommonRemoteMessage);
+void JSBlank::JSBind(BindingTarget globalObj) {
+  JSClass<JSBlank>::Declare("Blank");
+  MethodOptions opt = MethodOptions::NONE;
+  JSClass<JSBlank>::StaticMethod("create", &JSBlank::Create, opt);
+  JSClass<JSBlank>::StaticMethod("height", &JSBlank::Height, opt);
+  JSClass<JSBlank>::StaticMethod("color", &JSBlank::Color, opt);
+  JSClass<JSBlank>::StaticMethod("onAttach", &JSInteractableView::JsOnAttach);
+  JSClass<JSBlank>::StaticMethod("onAppear", &JSInteractableView::JsOnAppear);
+  JSClass<JSBlank>::StaticMethod("onDetach", &JSInteractableView::JsOnDetach);
+  JSClass<JSBlank>::StaticMethod("onDisAppear",
+                                 &JSInteractableView::JsOnDisAppear);
+  JSClass<JSBlank>::StaticMethod("onTouch", &JSInteractableView::JsOnTouch);
+  JSClass<JSBlank>::StaticMethod("onHover", &JSInteractableView::JsOnHover);
+  JSClass<JSBlank>::StaticMethod("onKeyEvent", &JSInteractableView::JsOnKey);
+  JSClass<JSBlank>::StaticMethod("onDeleteEvent",
+                                 &JSInteractableView::JsOnDelete);
+  JSClass<JSBlank>::StaticMethod("onClick", &JSInteractableView::JsOnClick);
+  JSClass<JSBlank>::StaticMethod("remoteMessage",
+                                 &JSInteractableView::JsCommonRemoteMessage);
 
-    JSClass<JSBlank>::InheritAndBind<JSViewAbstract>(globalObj);
+  JSClass<JSBlank>::InheritAndBind<JSViewAbstract>(globalObj);
 }
 } // namespace OHOS::Ace::Framework

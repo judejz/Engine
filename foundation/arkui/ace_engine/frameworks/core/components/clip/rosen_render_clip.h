@@ -21,22 +21,19 @@
 namespace OHOS::Ace {
 
 class RosenRenderClip : public RenderClip {
-    DECLARE_ACE_TYPE(RosenRenderClip, RenderClip);
+  DECLARE_ACE_TYPE(RosenRenderClip, RenderClip);
 
 public:
-    RosenRenderClip() = default;
-    ~RosenRenderClip() override = default;
+  RosenRenderClip() = default;
+  ~RosenRenderClip() override = default;
 
-    bool HasGeometryProperties() const override
-    {
-        return true;
-    }
-    void SyncGeometryProperties() override;
+  bool HasGeometryProperties() const override { return true; }
+  void SyncGeometryProperties() override;
 
-    void SetOffsetX(double offsetX) override;
-    void SetOffsetY(double offsetY) override;
-    void SetWidth(double width) override;
-    void SetHeight(double height) override;
+  void SetOffsetX(double offsetX) override;
+  void SetOffsetY(double offsetY) override;
+  void SetWidth(double width) override;
+  void SetHeight(double height) override;
 };
 
 } // namespace OHOS::Ace

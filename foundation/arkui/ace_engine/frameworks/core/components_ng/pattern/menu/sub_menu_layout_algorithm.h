@@ -20,32 +20,38 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT SubMenuLayoutAlgorithm : public MenuLayoutAlgorithm {
-    DECLARE_ACE_TYPE(SubMenuLayoutAlgorithm, MenuLayoutAlgorithm)
+  DECLARE_ACE_TYPE(SubMenuLayoutAlgorithm, MenuLayoutAlgorithm)
 public:
-    SubMenuLayoutAlgorithm() = default;
-    ~SubMenuLayoutAlgorithm() override = default;
+  SubMenuLayoutAlgorithm() = default;
+  ~SubMenuLayoutAlgorithm() override = default;
 
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
 private:
-    OffsetF GetSubMenuPosition(const RefPtr<FrameNode>& parentMenuItem, bool stacked);
-    float VerticalLayoutSubMenu(const SizeF& size, float position, const SizeF& menuItemSize);
-    float HorizontalLayoutSubMenu(const SizeF& size, float position, const SizeF& menuItemSize);
-    OffsetF MenuLayoutAvoidAlgorithm(const RefPtr<FrameNode>& parentMenuItem, const SizeF& size, bool stacked);
-    float VerticalLayoutSubMenuHalfScreen(const SizeF& size, float position, const SizeF& menuItemSize);
-    OffsetF GetSubMenuLayoutOffset(LayoutWrapper* layoutWrapper, const RefPtr<FrameNode>& parentMenuItem,
-        const SizeF& size, bool stacked);
-    void ModifySubMenuWrapper(LayoutWrapper* layoutWrapper);
-    void CheckMenuPadding(LayoutWrapper* layoutWrapper);
-    void InitializePadding(LayoutWrapper* layoutWrapper);
-    void InitializePaddingAPI12(LayoutWrapper* layoutWrapper);
-    float margin_ = 0.0f;
-    float paddingStart_ = 0.0f;
-    float paddingEnd_ = 0.0f;
-    float paddingTop_ = 0.0f;
-    float paddingBottom_ = 0.0f;
+  OffsetF GetSubMenuPosition(const RefPtr<FrameNode> &parentMenuItem,
+                             bool stacked);
+  float VerticalLayoutSubMenu(const SizeF &size, float position,
+                              const SizeF &menuItemSize);
+  float HorizontalLayoutSubMenu(const SizeF &size, float position,
+                                const SizeF &menuItemSize);
+  OffsetF MenuLayoutAvoidAlgorithm(const RefPtr<FrameNode> &parentMenuItem,
+                                   const SizeF &size, bool stacked);
+  float VerticalLayoutSubMenuHalfScreen(const SizeF &size, float position,
+                                        const SizeF &menuItemSize);
+  OffsetF GetSubMenuLayoutOffset(LayoutWrapper *layoutWrapper,
+                                 const RefPtr<FrameNode> &parentMenuItem,
+                                 const SizeF &size, bool stacked);
+  void ModifySubMenuWrapper(LayoutWrapper *layoutWrapper);
+  void CheckMenuPadding(LayoutWrapper *layoutWrapper);
+  void InitializePadding(LayoutWrapper *layoutWrapper);
+  void InitializePaddingAPI12(LayoutWrapper *layoutWrapper);
+  float margin_ = 0.0f;
+  float paddingStart_ = 0.0f;
+  float paddingEnd_ = 0.0f;
+  float paddingTop_ = 0.0f;
+  float paddingBottom_ = 0.0f;
 
-    ACE_DISALLOW_COPY_AND_MOVE(SubMenuLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(SubMenuLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 

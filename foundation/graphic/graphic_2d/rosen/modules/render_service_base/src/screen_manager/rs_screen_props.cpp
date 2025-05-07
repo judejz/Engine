@@ -17,71 +17,52 @@
 
 namespace OHOS {
 namespace Rosen {
-RSScreenProps::RSScreenProps(std::string propName, uint32_t propId, uint64_t value)
-    : propName_(propName), propId_(propId), value_(value)
-{
+RSScreenProps::RSScreenProps(std::string propName, uint32_t propId,
+                             uint64_t value)
+    : propName_(propName), propId_(propId), value_(value) {}
+
+void RSScreenProps::SetPropertyName(const std::string &propName) {
+  propName_ = propName;
 }
 
-void RSScreenProps::SetPropertyName(const std::string& propName)
-{
-    propName_ = propName;
+void RSScreenProps::SetPropId(uint32_t propId) { propId_ = propId; }
+
+void RSScreenProps::SetValue(uint64_t value) { value_ = value; }
+
+const std::string &RSScreenProps::GetPropertyName() const { return propName_; }
+
+uint32_t RSScreenProps::GetPropId() const { return propId_; }
+
+uint64_t RSScreenProps::GetValue() const { return value_; }
+
+bool RSScreenProps::Marshalling(Parcel &parcel) const {
+  if (!parcel.WriteString(propName_)) {
+    return false;
+  }
+  if (!parcel.WriteUint32(propId_)) {
+    return false;
+  }
+  if (!parcel.WriteUint64(value_)) {
+    return false;
+  }
+  return true;
 }
 
-void RSScreenProps::SetPropId(uint32_t propId)
-{
-    propId_ = propId;
+RSScreenProps *RSScreenProps::Unmarshalling(Parcel &parcel) {
+  std::string propName;
+  uint32_t propId;
+  uint64_t value;
+  if (!parcel.ReadString(propName)) {
+    return nullptr;
+  }
+  if (!parcel.ReadUint32(propId)) {
+    return nullptr;
+  }
+  if (!parcel.ReadUint64(value)) {
+    return nullptr;
+  }
+  RSScreenProps *screenProps = new RSScreenProps(propName, propId, value);
+  return screenProps;
 }
-
-void RSScreenProps::SetValue(uint64_t value)
-{
-    value_ = value;
-}
-
-const std::string& RSScreenProps::GetPropertyName() const
-{
-    return propName_;
-}
-
-uint32_t RSScreenProps::GetPropId() const
-{
-    return propId_;
-}
-
-uint64_t RSScreenProps::GetValue() const
-{
-    return value_;
-}
-
-bool RSScreenProps::Marshalling(Parcel &parcel) const
-{
-    if (!parcel.WriteString(propName_)) {
-        return false;
-    }
-    if (!parcel.WriteUint32(propId_)) {
-        return false;
-    }
-    if (!parcel.WriteUint64(value_)) {
-        return false;
-    }
-    return true;
-}
-
-RSScreenProps* RSScreenProps::Unmarshalling(Parcel &parcel)
-{
-    std::string propName;
-    uint32_t propId;
-    uint64_t value;
-    if (!parcel.ReadString(propName)) {
-        return nullptr;
-    }
-    if (!parcel.ReadUint32(propId)) {
-        return nullptr;
-    }
-    if (!parcel.ReadUint64(value)) {
-        return nullptr;
-    }
-    RSScreenProps* screenProps = new RSScreenProps(propName, propId, value);
-    return screenProps;
-}
-}
-}
+} // namespace Rosen
+} // namespace OHOS

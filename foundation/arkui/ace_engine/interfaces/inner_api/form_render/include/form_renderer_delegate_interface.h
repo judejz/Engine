@@ -33,82 +33,83 @@ namespace Ace {
  */
 class ACE_EXPORT IFormRendererDelegate : public OHOS::IRemoteBroker {
 public:
-    DECLARE_INTERFACE_DESCRIPTOR(u"ohos.ace.FormRendererDelegate")
+  DECLARE_INTERFACE_DESCRIPTOR(u"ohos.ace.FormRendererDelegate")
 
-    IFormRendererDelegate() = default;
-    ~IFormRendererDelegate() override = default;
-    /**
-     * @brief OnSurfaceCreate.
-     * @param surfaceNode The surfaceNode.
-     * @param formJsInfo The formJsInfo.
-     * @param want The want.
-     */
-    virtual int32_t OnSurfaceCreate(const std::shared_ptr<Rosen::RSSurfaceNode>& surfaceNode,
-        const OHOS::AppExecFwk::FormJsInfo& formJsInfo, const AAFwk::Want& want) = 0;
-    /**
-     * @brief OnSurfaceReuse.
-     * @param surfaceId The surfaceNode ID.
-     * @param formJsInfo The formJsInfo.
-     * @param want The want.
-     */
-    virtual int32_t OnSurfaceReuse(
-        uint64_t surfaceId, const OHOS::AppExecFwk::FormJsInfo& formJsInfo, const AAFwk::Want& want)
-    {
-        return ERR_OK;
-    }
-    /**
-     * @brief OnSurfaceRelease.
-     * @param surfaceId The surfaceNode ID.
-     */
-    virtual int32_t OnSurfaceRelease(uint64_t surfaceId)
-    {
-        return ERR_OK;
-    }
-    /**
-     * @brief OnActionEvent.
-     * @param action The action.
-     */
-    virtual int32_t OnActionEvent(const std::string& action) = 0;
-    /**
-     * @brief OnError.
-     * @param code The code.
-     * @param msg The msg.
-     */
-    virtual int32_t OnError(const std::string& code, const std::string& msg) = 0;
-    /**
-     * @brief OnSurfaceChange.
-     * @param width
-     * @param height
-     */
-    virtual int32_t OnSurfaceChange(float width, float height, float borderWidth = 0.0) = 0;
-    /**
-     * @brief OnSurfaceDetach.
-     * @param surfaceId The surfaceNode ID.
-     */
-    virtual int32_t OnSurfaceDetach(uint64_t surfaceId) = 0;
-    /**
-     * @brief OnFormLinkInfoUpdate.
-     * @param formLinkInfos
-     */
-    virtual int32_t OnFormLinkInfoUpdate(const std::vector<std::string>& formLinkInfos) = 0;
+  IFormRendererDelegate() = default;
+  ~IFormRendererDelegate() override = default;
+  /**
+   * @brief OnSurfaceCreate.
+   * @param surfaceNode The surfaceNode.
+   * @param formJsInfo The formJsInfo.
+   * @param want The want.
+   */
+  virtual int32_t
+  OnSurfaceCreate(const std::shared_ptr<Rosen::RSSurfaceNode> &surfaceNode,
+                  const OHOS::AppExecFwk::FormJsInfo &formJsInfo,
+                  const AAFwk::Want &want) = 0;
+  /**
+   * @brief OnSurfaceReuse.
+   * @param surfaceId The surfaceNode ID.
+   * @param formJsInfo The formJsInfo.
+   * @param want The want.
+   */
+  virtual int32_t OnSurfaceReuse(uint64_t surfaceId,
+                                 const OHOS::AppExecFwk::FormJsInfo &formJsInfo,
+                                 const AAFwk::Want &want) {
+    return ERR_OK;
+  }
+  /**
+   * @brief OnSurfaceRelease.
+   * @param surfaceId The surfaceNode ID.
+   */
+  virtual int32_t OnSurfaceRelease(uint64_t surfaceId) { return ERR_OK; }
+  /**
+   * @brief OnActionEvent.
+   * @param action The action.
+   */
+  virtual int32_t OnActionEvent(const std::string &action) = 0;
+  /**
+   * @brief OnError.
+   * @param code The code.
+   * @param msg The msg.
+   */
+  virtual int32_t OnError(const std::string &code, const std::string &msg) = 0;
+  /**
+   * @brief OnSurfaceChange.
+   * @param width
+   * @param height
+   */
+  virtual int32_t OnSurfaceChange(float width, float height,
+                                  float borderWidth = 0.0) = 0;
+  /**
+   * @brief OnSurfaceDetach.
+   * @param surfaceId The surfaceNode ID.
+   */
+  virtual int32_t OnSurfaceDetach(uint64_t surfaceId) = 0;
+  /**
+   * @brief OnFormLinkInfoUpdate.
+   * @param formLinkInfos
+   */
+  virtual int32_t
+  OnFormLinkInfoUpdate(const std::vector<std::string> &formLinkInfos) = 0;
 
-    /**
-     * @brief OnGetRectRelativeToWindow.
-     * @param rectF
-     */
-    virtual int32_t OnGetRectRelativeToWindow(int32_t &top, int32_t &left) = 0;
+  /**
+   * @brief OnGetRectRelativeToWindow.
+   * @param rectF
+   */
+  virtual int32_t OnGetRectRelativeToWindow(int32_t &top, int32_t &left) = 0;
 
-    enum Message : uint32_t {
-        ON_SURFACE_CREATE = 1,
-        ON_SURFACE_REUSE,
-        ON_SURFACE_RELEASE,
-        ON_ACTION_CREATE,
-        ON_ERROR,
-        ON_SURFACE_CHANGE,
-        ON_FORM_LINK_INFO_UPDATE,
-        ON_FORMSURFACE_DETACH,
-        ON_GET_RECT_RELATIVE_TO_WINDOW,
-    };
+  enum Message : uint32_t {
+    ON_SURFACE_CREATE = 1,
+    ON_SURFACE_REUSE,
+    ON_SURFACE_RELEASE,
+    ON_ACTION_CREATE,
+    ON_ERROR,
+    ON_SURFACE_CHANGE,
+    ON_FORM_LINK_INFO_UPDATE,
+    ON_FORMSURFACE_DETACH,
+    ON_GET_RECT_RELATIVE_TO_WINDOW,
+  };
 };
 } // namespace Ace
 } // namespace OHOS

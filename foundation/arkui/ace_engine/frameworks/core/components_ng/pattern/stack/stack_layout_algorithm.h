@@ -22,20 +22,21 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT StackLayoutAlgorithm : public BoxLayoutAlgorithm {
-    DECLARE_ACE_TYPE(StackLayoutAlgorithm, BoxLayoutAlgorithm);
+  DECLARE_ACE_TYPE(StackLayoutAlgorithm, BoxLayoutAlgorithm);
 
 public:
-    StackLayoutAlgorithm();
-    ~StackLayoutAlgorithm() override = default;
+  StackLayoutAlgorithm();
+  ~StackLayoutAlgorithm() override = default;
 
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
 private:
-    // calculate stack alignment
-    static NG::OffsetF CalculateStackAlignment(
-        const NG::SizeF& parentSize, const NG::SizeF& childSize, const Alignment& alignment);
-    static void PerformLayout(LayoutWrapper* layoutWrapper);
-    ACE_DISALLOW_COPY_AND_MOVE(StackLayoutAlgorithm);
+  // calculate stack alignment
+  static NG::OffsetF CalculateStackAlignment(const NG::SizeF &parentSize,
+                                             const NG::SizeF &childSize,
+                                             const Alignment &alignment);
+  static void PerformLayout(LayoutWrapper *layoutWrapper);
+  ACE_DISALLOW_COPY_AND_MOVE(StackLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_STACK_STACK_LAYOUT_ALGORITHM_H

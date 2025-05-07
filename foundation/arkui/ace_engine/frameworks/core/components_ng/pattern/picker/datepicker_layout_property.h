@@ -25,26 +25,23 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT DataPickerLayoutProperty : public LinearLayoutProperty {
-    DECLARE_ACE_TYPE(DataPickerLayoutProperty, LinearLayoutProperty);
+  DECLARE_ACE_TYPE(DataPickerLayoutProperty, LinearLayoutProperty);
 
 public:
-    DataPickerLayoutProperty() : LinearLayoutProperty(true) {};
-    ~DataPickerLayoutProperty() override = default;
+  DataPickerLayoutProperty() : LinearLayoutProperty(true){};
+  ~DataPickerLayoutProperty() override = default;
 
-    RefPtr<LayoutProperty> Clone() const override
-    {
-        auto value = MakeRefPtr<DataPickerLayoutProperty>();
-        value->LayoutProperty::UpdateLayoutProperty(DynamicCast<LayoutProperty>(this));
-        return value;
-    }
+  RefPtr<LayoutProperty> Clone() const override {
+    auto value = MakeRefPtr<DataPickerLayoutProperty>();
+    value->LayoutProperty::UpdateLayoutProperty(
+        DynamicCast<LayoutProperty>(this));
+    return value;
+  }
 
-    void Reset() override
-    {
-        LinearLayoutProperty::Reset();
-    }
+  void Reset() override { LinearLayoutProperty::Reset(); }
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(DataPickerLayoutProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(DataPickerLayoutProperty);
 };
 } // namespace OHOS::Ace::NG
 

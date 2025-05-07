@@ -24,113 +24,105 @@
 
 class ColorFilterCreateBlendMode : public TestBase {
 public:
-    explicit ColorFilterCreateBlendMode(int type) : TestBase(type)
-    {
-        fileName_ = "ColorFilterCreateBlendMode";
-    };
-    ~ColorFilterCreateBlendMode() override {};
+  explicit ColorFilterCreateBlendMode(int type) : TestBase(type) {
+    fileName_ = "ColorFilterCreateBlendMode";
+  };
+  ~ColorFilterCreateBlendMode() override{};
 
 protected:
-    int rectWidth_ = 0;
-    int rectHeight_ = 0;
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+  int rectWidth_ = 0;
+  int rectHeight_ = 0;
+  void OnTestPerformance(OH_Drawing_Canvas *canvas) override;
 };
 
 class ColorFilterCreateCompose : public TestBase {
 public:
-    explicit ColorFilterCreateCompose(int type) : TestBase(type)
-    {
-        fileName_ = "ColorFilterCreateCompose";
-    };
-    ~ColorFilterCreateCompose() override {};
+  explicit ColorFilterCreateCompose(int type) : TestBase(type) {
+    fileName_ = "ColorFilterCreateCompose";
+  };
+  ~ColorFilterCreateCompose() override{};
 
 protected:
-    int rectWidth_ = 0;
-    int rectHeight_ = 0;
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+  int rectWidth_ = 0;
+  int rectHeight_ = 0;
+  void OnTestPerformance(OH_Drawing_Canvas *canvas) override;
 };
 
 class ColorFilterCreateMatrix : public TestBase {
 public:
-    explicit ColorFilterCreateMatrix(int type) : TestBase(type)
-    {
-        fileName_ = "ColorFilterCreateMatrix";
-    };
-    ~ColorFilterCreateMatrix() override {};
+  explicit ColorFilterCreateMatrix(int type) : TestBase(type) {
+    fileName_ = "ColorFilterCreateMatrix";
+  };
+  ~ColorFilterCreateMatrix() override{};
 
 protected:
-    int rectWidth_ = 0;
-    int rectHeight_ = 0;
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+  int rectWidth_ = 0;
+  int rectHeight_ = 0;
+  void OnTestPerformance(OH_Drawing_Canvas *canvas) override;
 };
 
 class ColorFilterCreateLinearToSrgbGamma : public TestBase {
 public:
-    explicit ColorFilterCreateLinearToSrgbGamma(int type) : TestBase(type)
-    {
-        fileName_ = "ColorFilterCreateLinearToSrgbGamma";
-    };
-    ~ColorFilterCreateLinearToSrgbGamma() override {};
+  explicit ColorFilterCreateLinearToSrgbGamma(int type) : TestBase(type) {
+    fileName_ = "ColorFilterCreateLinearToSrgbGamma";
+  };
+  ~ColorFilterCreateLinearToSrgbGamma() override{};
 
 protected:
-    int rectWidth_ = 0;
-    int rectHeight_ = 0;
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+  int rectWidth_ = 0;
+  int rectHeight_ = 0;
+  void OnTestPerformance(OH_Drawing_Canvas *canvas) override;
 };
 
 class ColorFilterCreateSrgbGammaToLinear : public TestBase {
 public:
-    explicit ColorFilterCreateSrgbGammaToLinear(int type) : TestBase(type)
-    {
-        fileName_ = "ColorFilterCreateSrgbGammaToLinear";
-    };
-    ~ColorFilterCreateSrgbGammaToLinear() override {};
+  explicit ColorFilterCreateSrgbGammaToLinear(int type) : TestBase(type) {
+    fileName_ = "ColorFilterCreateSrgbGammaToLinear";
+  };
+  ~ColorFilterCreateSrgbGammaToLinear() override{};
 
 protected:
-    int rectWidth_ = 0;
-    int rectHeight_ = 0;
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+  int rectWidth_ = 0;
+  int rectHeight_ = 0;
+  void OnTestPerformance(OH_Drawing_Canvas *canvas) override;
 };
 
 class ColorFilterCreateLuma : public TestBase {
 public:
-    explicit ColorFilterCreateLuma(int type) : TestBase(type)
-    {
-        fileName_ = "ColorFilterCreateLuma";
-    };
-    ~ColorFilterCreateLuma() override {};
+  explicit ColorFilterCreateLuma(int type) : TestBase(type) {
+    fileName_ = "ColorFilterCreateLuma";
+  };
+  ~ColorFilterCreateLuma() override{};
 
 protected:
-    int rectWidth_ = 0;
-    int rectHeight_ = 0;
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+  int rectWidth_ = 0;
+  int rectHeight_ = 0;
+  void OnTestPerformance(OH_Drawing_Canvas *canvas) override;
 };
 
 class ColorSpaceCreateSrgb : public TestBase {
 public:
-    explicit ColorSpaceCreateSrgb(int type) : TestBase(type)
-    {
-        fileName_ = "ColorSpaceCreateSrgb";
-    };
-    ~ColorSpaceCreateSrgb() override {};
+  explicit ColorSpaceCreateSrgb(int type) : TestBase(type) {
+    fileName_ = "ColorSpaceCreateSrgb";
+  };
+  ~ColorSpaceCreateSrgb() override{};
 
 protected:
-    int rectWidth_ = 0;
-    int rectHeight_ = 0;
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+  int rectWidth_ = 0;
+  int rectHeight_ = 0;
+  void OnTestPerformance(OH_Drawing_Canvas *canvas) override;
 };
 
 class ColorSpaceCreateSrgbLinear : public TestBase {
 public:
-    explicit ColorSpaceCreateSrgbLinear(int type) : TestBase(type)
-    {
-        fileName_ = "ColorSpaceCreateSrgbLinear";
-    };
-    ~ColorSpaceCreateSrgbLinear() override {};
+  explicit ColorSpaceCreateSrgbLinear(int type) : TestBase(type) {
+    fileName_ = "ColorSpaceCreateSrgbLinear";
+  };
+  ~ColorSpaceCreateSrgbLinear() override{};
 
 protected:
-    int rectWidth_ = 0;
-    int rectHeight_ = 0;
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+  int rectWidth_ = 0;
+  int rectHeight_ = 0;
+  void OnTestPerformance(OH_Drawing_Canvas *canvas) override;
 };
 #endif // INTERFACE_COLOR_TEST_H

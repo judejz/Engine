@@ -30,180 +30,172 @@
 
 namespace OHOS::Ace::NG {
 
-enum class MarqueeState {
-    IDLE, RUNNING, PAUSED, STOPPED
-};
+enum class MarqueeState { IDLE, RUNNING, PAUSED, STOPPED };
 
 class TextContentModifier : public ContentModifier {
-    DECLARE_ACE_TYPE(TextContentModifier, ContentModifier)
+  DECLARE_ACE_TYPE(TextContentModifier, ContentModifier)
 
 public:
-    explicit TextContentModifier(const std::optional<TextStyle>& textStyle, const WeakPtr<Pattern>& pattern = nullptr);
-    ~TextContentModifier() override = default;
+  explicit TextContentModifier(const std::optional<TextStyle> &textStyle,
+                               const WeakPtr<Pattern> &pattern = nullptr);
+  ~TextContentModifier() override = default;
 
-    void onDraw(DrawingContext& drawingContext) override;
+  void onDraw(DrawingContext &drawingContext) override;
 
-    void SetFontFamilies(const std::vector<std::string>& value);
-    void SetFontSize(const Dimension& value, TextStyle& textStyle);
-    void SetAdaptMinFontSize(const Dimension& value, TextStyle& textStyle);
-    void SetAdaptMaxFontSize(const Dimension& value, TextStyle& textStyle);
-    void SetFontWeight(const FontWeight& value);
-    void SetTextColor(const Color& value);
-    void SetTextShadow(const std::vector<Shadow>& value);
-    void SetTextDecoration(const TextDecoration& value);
-    void SetTextDecorationStyle(const TextDecorationStyle value);
-    void SetTextDecorationColor(const Color& value);
-    void SetBaselineOffset(const Dimension& value, const TextStyle& textStyle, bool isReset = false);
-    void SetContentOffset(OffsetF& value);
-    void SetContentSize(SizeF& value);
+  void SetFontFamilies(const std::vector<std::string> &value);
+  void SetFontSize(const Dimension &value, TextStyle &textStyle);
+  void SetAdaptMinFontSize(const Dimension &value, TextStyle &textStyle);
+  void SetAdaptMaxFontSize(const Dimension &value, TextStyle &textStyle);
+  void SetFontWeight(const FontWeight &value);
+  void SetTextColor(const Color &value);
+  void SetTextShadow(const std::vector<Shadow> &value);
+  void SetTextDecoration(const TextDecoration &value);
+  void SetTextDecorationStyle(const TextDecorationStyle value);
+  void SetTextDecorationColor(const Color &value);
+  void SetBaselineOffset(const Dimension &value, const TextStyle &textStyle,
+                         bool isReset = false);
+  void SetContentOffset(OffsetF &value);
+  void SetContentSize(SizeF &value);
 
-    void ContentChange();
+  void ContentChange();
 
-    void ModifyTextStyle(TextStyle& textStyle);
+  void ModifyTextStyle(TextStyle &textStyle);
 
-    void StartTextRace();
-    void StopTextRace();
-    void ResumeAnimation();
-    void PauseAnimation();
+  void StartTextRace();
+  void StopTextRace();
+  void ResumeAnimation();
+  void PauseAnimation();
 
-    void SetPrintOffset(const OffsetF& paintOffset)
-    {
-        paintOffset_ = paintOffset;
-    }
+  void SetPrintOffset(const OffsetF &paintOffset) {
+    paintOffset_ = paintOffset;
+  }
 
-    void SetObscured(const std::vector<ObscuredReasons>& reasons)
-    {
-        obscuredReasons_ = reasons;
-    }
+  void SetObscured(const std::vector<ObscuredReasons> &reasons) {
+    obscuredReasons_ = reasons;
+  }
 
-    void SetIfHaveSpanItemChildren(bool value)
-    {
-        ifHaveSpanItemChildren_ = value;
-    }
+  void SetIfHaveSpanItemChildren(bool value) {
+    ifHaveSpanItemChildren_ = value;
+  }
 
-    void SetDrawObscuredRects(const std::vector<RectF>& drawObscuredRects)
-    {
-        drawObscuredRects_ = drawObscuredRects;
-    }
+  void SetDrawObscuredRects(const std::vector<RectF> &drawObscuredRects) {
+    drawObscuredRects_ = drawObscuredRects;
+  }
 
-    bool NeedMeasureUpdate(PropertyChangeFlag& flag);
+  bool NeedMeasureUpdate(PropertyChangeFlag &flag);
 
-    void SetClip(bool clip);
+  void SetClip(bool clip);
 
-    void SetFontReady(bool value);
-    void ChangeDragStatus();
+  void SetFontReady(bool value);
+  void ChangeDragStatus();
 
-    void SetImageSpanNodeList(std::vector<WeakPtr<FrameNode>> imageNodeList)
-    {
-        imageNodeList_ = imageNodeList;
-    }
+  void SetImageSpanNodeList(std::vector<WeakPtr<FrameNode>> imageNodeList) {
+    imageNodeList_ = imageNodeList;
+  }
+
 protected:
-    OffsetF GetPaintOffset() const
-    {
-        return paintOffset_;
-    }
+  OffsetF GetPaintOffset() const { return paintOffset_; }
+
 private:
-    double NormalizeToPx(const Dimension& dimension);
-    void SetDefaultAnimatablePropertyValue(const TextStyle& textStyle);
-    void SetDefaultFontSize(const TextStyle& textStyle);
-    void SetDefaultAdaptMinFontSize(const TextStyle& textStyle);
-    void SetDefaultAdaptMaxFontSize(const TextStyle& textStyle);
-    void SetDefaultFontWeight(const TextStyle& textStyle);
-    void SetDefaultTextColor(const TextStyle& textStyle);
-    void SetDefaultTextShadow(const TextStyle& textStyle);
-    void AddShadow(const Shadow& shadow);
-    void AddDefaultShadow();
-    void SetDefaultTextDecoration(const TextStyle& textStyle);
-    void SetDefaultBaselineOffset(const TextStyle& textStyle);
+  double NormalizeToPx(const Dimension &dimension);
+  void SetDefaultAnimatablePropertyValue(const TextStyle &textStyle);
+  void SetDefaultFontSize(const TextStyle &textStyle);
+  void SetDefaultAdaptMinFontSize(const TextStyle &textStyle);
+  void SetDefaultAdaptMaxFontSize(const TextStyle &textStyle);
+  void SetDefaultFontWeight(const TextStyle &textStyle);
+  void SetDefaultTextColor(const TextStyle &textStyle);
+  void SetDefaultTextShadow(const TextStyle &textStyle);
+  void AddShadow(const Shadow &shadow);
+  void AddDefaultShadow();
+  void SetDefaultTextDecoration(const TextStyle &textStyle);
+  void SetDefaultBaselineOffset(const TextStyle &textStyle);
 
-    float GetTextRacePercent();
-    TextDirection GetTextRaceDirection() const;
+  float GetTextRacePercent();
+  TextDirection GetTextRaceDirection() const;
 
-    void ModifyFontSizeInTextStyle(TextStyle& textStyle);
-    void ModifyAdaptMinFontSizeInTextStyle(TextStyle& textStyle);
-    void ModifyAdaptMaxFontSizeInTextStyle(TextStyle& textStyle);
-    void ModifyFontWeightInTextStyle(TextStyle& textStyle);
-    void ModifyTextColorInTextStyle(TextStyle& textStyle);
-    void ModifyTextShadowsInTextStyle(TextStyle& textStyle);
-    void ModifyDecorationInTextStyle(TextStyle& textStyle);
-    void ModifyBaselineOffsetInTextStyle(TextStyle& textStyle);
+  void ModifyFontSizeInTextStyle(TextStyle &textStyle);
+  void ModifyAdaptMinFontSizeInTextStyle(TextStyle &textStyle);
+  void ModifyAdaptMaxFontSizeInTextStyle(TextStyle &textStyle);
+  void ModifyFontWeightInTextStyle(TextStyle &textStyle);
+  void ModifyTextColorInTextStyle(TextStyle &textStyle);
+  void ModifyTextShadowsInTextStyle(TextStyle &textStyle);
+  void ModifyDecorationInTextStyle(TextStyle &textStyle);
+  void ModifyBaselineOffsetInTextStyle(TextStyle &textStyle);
 
-    void UpdateFontSizeMeasureFlag(PropertyChangeFlag& flag);
-    void UpdateAdaptMinFontSizeMeasureFlag(PropertyChangeFlag& flag);
-    void UpdateAdaptMaxFontSizeMeasureFlag(PropertyChangeFlag& flag);
-    void UpdateFontWeightMeasureFlag(PropertyChangeFlag& flag);
-    void UpdateTextColorMeasureFlag(PropertyChangeFlag& flag);
-    void UpdateTextShadowMeasureFlag(PropertyChangeFlag& flag);
-    void UpdateTextDecorationMeasureFlag(PropertyChangeFlag& flag);
-    void UpdateBaselineOffsetMeasureFlag(PropertyChangeFlag& flag);
+  void UpdateFontSizeMeasureFlag(PropertyChangeFlag &flag);
+  void UpdateAdaptMinFontSizeMeasureFlag(PropertyChangeFlag &flag);
+  void UpdateAdaptMaxFontSizeMeasureFlag(PropertyChangeFlag &flag);
+  void UpdateFontWeightMeasureFlag(PropertyChangeFlag &flag);
+  void UpdateTextColorMeasureFlag(PropertyChangeFlag &flag);
+  void UpdateTextShadowMeasureFlag(PropertyChangeFlag &flag);
+  void UpdateTextDecorationMeasureFlag(PropertyChangeFlag &flag);
+  void UpdateBaselineOffsetMeasureFlag(PropertyChangeFlag &flag);
 
-    void DrawObscuration(DrawingContext& drawingContext);
-    void UpdateImageNodeVisible(const VisibleType visible);
-    void PaintImage(RSCanvas& canvas, float x, float y);
-    bool DrawImage(const RefPtr<FrameNode>& imageNode, RSCanvas& canvas, float x, float y, const RectF& rect);
-    void PaintCustomSpan(DrawingContext& drawingContext);
-    void DrawTextRacing(DrawingContext& drawingContext);
-    void SetMarqueeState(MarqueeState state);
-    bool CheckMarqueeState(MarqueeState state)
-    {
-        return marqueeState_ == state;
-    }
+  void DrawObscuration(DrawingContext &drawingContext);
+  void UpdateImageNodeVisible(const VisibleType visible);
+  void PaintImage(RSCanvas &canvas, float x, float y);
+  bool DrawImage(const RefPtr<FrameNode> &imageNode, RSCanvas &canvas, float x,
+                 float y, const RectF &rect);
+  void PaintCustomSpan(DrawingContext &drawingContext);
+  void DrawTextRacing(DrawingContext &drawingContext);
+  void SetMarqueeState(MarqueeState state);
+  bool CheckMarqueeState(MarqueeState state) { return marqueeState_ == state; }
 
-    std::optional<Dimension> fontSize_;
-    float lastFontSize_ = 0.0f;
-    RefPtr<AnimatablePropertyFloat> fontSizeFloat_;
+  std::optional<Dimension> fontSize_;
+  float lastFontSize_ = 0.0f;
+  RefPtr<AnimatablePropertyFloat> fontSizeFloat_;
 
-    std::optional<Dimension> adaptMinFontSize_;
-    RefPtr<AnimatablePropertyFloat> adaptMinFontSizeFloat_;
+  std::optional<Dimension> adaptMinFontSize_;
+  RefPtr<AnimatablePropertyFloat> adaptMinFontSizeFloat_;
 
-    std::optional<Dimension> adaptMaxFontSize_;
-    RefPtr<AnimatablePropertyFloat> adaptMaxFontSizeFloat_;
+  std::optional<Dimension> adaptMaxFontSize_;
+  RefPtr<AnimatablePropertyFloat> adaptMaxFontSizeFloat_;
 
-    std::optional<FontWeight> fontWeight_;
-    RefPtr<AnimatablePropertyFloat> fontWeightFloat_;
+  std::optional<FontWeight> fontWeight_;
+  RefPtr<AnimatablePropertyFloat> fontWeightFloat_;
 
-    std::optional<Color> textColor_;
-    RefPtr<AnimatablePropertyColor> animatableTextColor_;
+  std::optional<Color> textColor_;
+  RefPtr<AnimatablePropertyColor> animatableTextColor_;
 
-    struct ShadowProp {
-        Shadow shadow; // final shadow configuration of the animation
-        RefPtr<AnimatablePropertyFloat> blurRadius;
-        RefPtr<AnimatablePropertyFloat> offsetX;
-        RefPtr<AnimatablePropertyFloat> offsetY;
-        RefPtr<AnimatablePropertyColor> color;
-    };
-    std::vector<ShadowProp> shadows_;
+  struct ShadowProp {
+    Shadow shadow; // final shadow configuration of the animation
+    RefPtr<AnimatablePropertyFloat> blurRadius;
+    RefPtr<AnimatablePropertyFloat> offsetX;
+    RefPtr<AnimatablePropertyFloat> offsetY;
+    RefPtr<AnimatablePropertyColor> color;
+  };
+  std::vector<ShadowProp> shadows_;
 
-    float oldColorAlpha_ { 0.0f };
-    std::optional<TextDecoration> textDecoration_;
-    std::optional<TextDecorationStyle> textDecorationStyle_;
-    std::optional<Color> textDecorationColor_;
-    RefPtr<AnimatablePropertyFloat> textDecorationColorAlpha_;
-    bool textDecorationAnimatable_ { false };
+  float oldColorAlpha_{0.0f};
+  std::optional<TextDecoration> textDecoration_;
+  std::optional<TextDecorationStyle> textDecorationStyle_;
+  std::optional<Color> textDecorationColor_;
+  RefPtr<AnimatablePropertyFloat> textDecorationColorAlpha_;
+  bool textDecorationAnimatable_{false};
 
-    std::optional<Dimension> baselineOffset_;
-    RefPtr<AnimatablePropertyFloat> baselineOffsetFloat_;
+  std::optional<Dimension> baselineOffset_;
+  RefPtr<AnimatablePropertyFloat> baselineOffsetFloat_;
 
-    WeakPtr<Pattern> pattern_;
-    RefPtr<AnimatablePropertyFloat> racePercentFloat_;
-    std::shared_ptr<AnimationUtils::Animation> raceAnimation_;
+  WeakPtr<Pattern> pattern_;
+  RefPtr<AnimatablePropertyFloat> racePercentFloat_;
+  std::shared_ptr<AnimationUtils::Animation> raceAnimation_;
 
-    RefPtr<PropertyOffsetF> contentOffset_;
-    RefPtr<PropertySizeF> contentSize_;
-    RefPtr<PropertyInt> contentChange_;
-    RefPtr<PropertyBool> clip_;
-    RefPtr<PropertyString> fontFamilyString_;
-    RefPtr<PropertyBool> fontReady_;
-    RefPtr<PropertyBool> dragStatus_;
-    OffsetF paintOffset_;
-    float textRaceSpaceWidth_ = 0;
+  RefPtr<PropertyOffsetF> contentOffset_;
+  RefPtr<PropertySizeF> contentSize_;
+  RefPtr<PropertyInt> contentChange_;
+  RefPtr<PropertyBool> clip_;
+  RefPtr<PropertyString> fontFamilyString_;
+  RefPtr<PropertyBool> fontReady_;
+  RefPtr<PropertyBool> dragStatus_;
+  OffsetF paintOffset_;
+  float textRaceSpaceWidth_ = 0;
 
-    std::vector<ObscuredReasons> obscuredReasons_;
-    bool ifHaveSpanItemChildren_ = false;
-    std::vector<RectF> drawObscuredRects_;
-    std::vector<WeakPtr<FrameNode>> imageNodeList_;
-    MarqueeState marqueeState_ = MarqueeState::IDLE;
-    ACE_DISALLOW_COPY_AND_MOVE(TextContentModifier);
+  std::vector<ObscuredReasons> obscuredReasons_;
+  bool ifHaveSpanItemChildren_ = false;
+  std::vector<RectF> drawObscuredRects_;
+  std::vector<WeakPtr<FrameNode>> imageNodeList_;
+  MarqueeState marqueeState_ = MarqueeState::IDLE;
+  ACE_DISALLOW_COPY_AND_MOVE(TextContentModifier);
 };
 } // namespace OHOS::Ace::NG
 

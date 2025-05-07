@@ -35,259 +35,222 @@
 namespace OHOS::Ace::NG {
 
 enum class TransitionStatus {
-    INVISIABLE,
-    ENTERING,
-    NORMAL,
-    EXITING,
+  INVISIABLE,
+  ENTERING,
+  NORMAL,
+  EXITING,
 };
 
 enum class DismissReason {
-    BACK_PRESSED = 0,
-    TOUCH_OUTSIDE,
-    CLOSE_BUTTON,
+  BACK_PRESSED = 0,
+  TOUCH_OUTSIDE,
+  CLOSE_BUTTON,
 };
 class BubblePattern : public PopupBasePattern, public FocusView {
-    DECLARE_ACE_TYPE(BubblePattern, PopupBasePattern, FocusView);
+  DECLARE_ACE_TYPE(BubblePattern, PopupBasePattern, FocusView);
 
 public:
-    BubblePattern() = default;
-    BubblePattern(int32_t id, const std::string& tag) : targetNodeId_(id), targetTag_(tag) {}
-    ~BubblePattern() override = default;
+  BubblePattern() = default;
+  BubblePattern(int32_t id, const std::string &tag)
+      : targetNodeId_(id), targetTag_(tag) {}
+  ~BubblePattern() override = default;
 
-    bool IsAtomicNode() const override
-    {
-        return false;
-    }
+  bool IsAtomicNode() const override { return false; }
 
-    RefPtr<NodePaintMethod> CreateNodePaintMethod() override
-    {
-        auto bubbleMethod = AceType::MakeRefPtr<BubblePaintMethod>();
-        bubbleMethod->SetArrowPosition(arrowPosition_);
-        bubbleMethod->SetChildOffset(childOffset_);
-        bubbleMethod->SetChildSize(childSize_);
-        bubbleMethod->SetShowArrow(showArrow_);
-        bubbleMethod->SetClipPath(clipPath_);
-        bubbleMethod->SetClipFrameNode(clipFrameNode_);
-        bubbleMethod->SetArrowOffsetsFromClip(arrowOffsetsFromClip_);
-        bubbleMethod->SetArrowWidth(arrowWidth_);
-        bubbleMethod->SetArrowHeight(arrowHeight_);
-        bubbleMethod->SetBorder(border_);
-        return bubbleMethod;
-    }
+  RefPtr<NodePaintMethod> CreateNodePaintMethod() override {
+    auto bubbleMethod = AceType::MakeRefPtr<BubblePaintMethod>();
+    bubbleMethod->SetArrowPosition(arrowPosition_);
+    bubbleMethod->SetChildOffset(childOffset_);
+    bubbleMethod->SetChildSize(childSize_);
+    bubbleMethod->SetShowArrow(showArrow_);
+    bubbleMethod->SetClipPath(clipPath_);
+    bubbleMethod->SetClipFrameNode(clipFrameNode_);
+    bubbleMethod->SetArrowOffsetsFromClip(arrowOffsetsFromClip_);
+    bubbleMethod->SetArrowWidth(arrowWidth_);
+    bubbleMethod->SetArrowHeight(arrowHeight_);
+    bubbleMethod->SetBorder(border_);
+    return bubbleMethod;
+  }
 
-    RefPtr<LayoutProperty> CreateLayoutProperty() override
-    {
-        auto bubbleProp = AceType::MakeRefPtr<BubbleLayoutProperty>();
-        bubbleProp->UpdatePropertyChangeFlag(PROPERTY_UPDATE_MEASURE);
-        return bubbleProp;
-    }
+  RefPtr<LayoutProperty> CreateLayoutProperty() override {
+    auto bubbleProp = AceType::MakeRefPtr<BubbleLayoutProperty>();
+    bubbleProp->UpdatePropertyChangeFlag(PROPERTY_UPDATE_MEASURE);
+    return bubbleProp;
+  }
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<BubbleLayoutAlgorithm>(targetNodeId_, targetTag_, targetOffset_, targetSize_);
-    }
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<BubbleLayoutAlgorithm>(targetNodeId_, targetTag_,
+                                             targetOffset_, targetSize_);
+  }
 
-    RefPtr<PaintProperty> CreatePaintProperty() override
-    {
-        return MakeRefPtr<BubbleRenderProperty>();
-    }
+  RefPtr<PaintProperty> CreatePaintProperty() override {
+    return MakeRefPtr<BubbleRenderProperty>();
+  }
 
-    RefPtr<EventHub> CreateEventHub() override
-    {
-        return MakeRefPtr<BubbleEventHub>();
-    }
+  RefPtr<EventHub> CreateEventHub() override {
+    return MakeRefPtr<BubbleEventHub>();
+  }
 
-    OffsetF GetChildOffset()
-    {
-        return childOffset_;
-    }
+  OffsetF GetChildOffset() { return childOffset_; }
 
-    SizeF GetChildSize()
-    {
-        return childSize_;
-    }
+  SizeF GetChildSize() { return childSize_; }
 
-    FocusPattern GetFocusPattern() const override
-    {
-        return { FocusType::SCOPE, true };
-    }
+  FocusPattern GetFocusPattern() const override {
+    return {FocusType::SCOPE, true};
+  }
 
-    std::list<int32_t> GetRouteOfFirstScope() override
-    {
-        return { 0, 0, 0 };
-    }
+  std::list<int32_t> GetRouteOfFirstScope() override { return {0, 0, 0}; }
 
-    void OnWindowHide() override;
-    void OnWindowSizeChanged(int32_t width, int32_t height, WindowSizeChangeReason type) override;
-    void StartEnteringTransitionEffects(const RefPtr<FrameNode>& popupNode, const std::function<void()>& finish);
-    void StartExitingTransitionEffects(const RefPtr<FrameNode>& popupNode, const std::function<void()>& finish);
-    void StartEnteringAnimation(std::function<void()> finish);
-    void StartExitingAnimation(std::function<void()> finish);
-    bool IsOnShow();
-    bool IsExiting();
-    void OnColorConfigurationUpdate() override;
-    void UpdateBubbleText();
-    void UpdateText(const RefPtr<UINode>& node, const RefPtr<PopupTheme>& popupTheme);
-    void AddPipelineCallBack();
-    void UpdateAgingTextSize();
+  void OnWindowHide() override;
+  void OnWindowSizeChanged(int32_t width, int32_t height,
+                           WindowSizeChangeReason type) override;
+  void StartEnteringTransitionEffects(const RefPtr<FrameNode> &popupNode,
+                                      const std::function<void()> &finish);
+  void StartExitingTransitionEffects(const RefPtr<FrameNode> &popupNode,
+                                     const std::function<void()> &finish);
+  void StartEnteringAnimation(std::function<void()> finish);
+  void StartExitingAnimation(std::function<void()> finish);
+  bool IsOnShow();
+  bool IsExiting();
+  void OnColorConfigurationUpdate() override;
+  void UpdateBubbleText();
+  void UpdateText(const RefPtr<UINode> &node,
+                  const RefPtr<PopupTheme> &popupTheme);
+  void AddPipelineCallBack();
+  void UpdateAgingTextSize();
 
-    void SetMessageColor(bool isSetMessageColor)
-    {
-        isSetMessageColor_ = isSetMessageColor;
-    }
+  void SetMessageColor(bool isSetMessageColor) {
+    isSetMessageColor_ = isSetMessageColor;
+  }
 
-    void SetMessageNode(RefPtr<FrameNode> messageNode)
-    {
-        messageNode_ = messageNode;
-    }
+  void SetMessageNode(RefPtr<FrameNode> messageNode) {
+    messageNode_ = messageNode;
+  }
 
-    void SetCustomPopupTag(bool isCustomPopup)
-    {
-        isCustomPopup_ = isCustomPopup;
-    }
+  void SetCustomPopupTag(bool isCustomPopup) { isCustomPopup_ = isCustomPopup; }
 
-    void SetTransitionStatus(TransitionStatus transitionStatus)
-    {
-        transitionStatus_ = transitionStatus;
-    }
+  void SetTransitionStatus(TransitionStatus transitionStatus) {
+    transitionStatus_ = transitionStatus;
+  }
 
-    TransitionStatus GetTransitionStatus() const
-    {
-        return transitionStatus_;
-    }
+  TransitionStatus GetTransitionStatus() const { return transitionStatus_; }
 
-    void SetInteractiveDismiss(bool interactiveDismiss)
-    {
-        interactiveDismiss_ = interactiveDismiss;
-    }
+  void SetInteractiveDismiss(bool interactiveDismiss) {
+    interactiveDismiss_ = interactiveDismiss;
+  }
 
-    bool GetInteractiveDismiss()
-    {
-        if (interactiveDismiss_) {
-            return true;
-        }
-        return false;
+  bool GetInteractiveDismiss() {
+    if (interactiveDismiss_) {
+      return true;
     }
+    return false;
+  }
 
-    void UpdateOnWillDismiss(const std::function<void(int32_t)>&& onWillDismiss)
-    {
-        onWillDismiss_ = std::move(onWillDismiss);
-    }
+  void UpdateOnWillDismiss(const std::function<void(int32_t)> &&onWillDismiss) {
+    onWillDismiss_ = std::move(onWillDismiss);
+  }
 
-    bool HasOnWillDismiss()
-    {
-        if (onWillDismiss_) {
-            return true;
-        }
-        return false;
+  bool HasOnWillDismiss() {
+    if (onWillDismiss_) {
+      return true;
     }
+    return false;
+  }
 
-    void CallOnWillDismiss(int32_t reason)
-    {
-        if (onWillDismiss_) {
-            onWillDismiss_(reason);
-        }
+  void CallOnWillDismiss(int32_t reason) {
+    if (onWillDismiss_) {
+      onWillDismiss_(reason);
     }
-    void SetHasTransition(bool hasTransition)
-    {
-        hasTransition_ = hasTransition;
-    }
+  }
+  void SetHasTransition(bool hasTransition) { hasTransition_ = hasTransition; }
 
-    bool GetHasTransition() const
-    {
-        return hasTransition_;
-    }
+  bool GetHasTransition() const { return hasTransition_; }
 
-    void ResetFocusState()
-    {
-        SetIsDefaultHasBeFocused(false);
-        SetIsViewRootScopeFocused(true);
-        SetIsViewHasFocused(false);
-    }
+  void ResetFocusState() {
+    SetIsDefaultHasBeFocused(false);
+    SetIsViewRootScopeFocused(true);
+    SetIsViewHasFocused(false);
+  }
 
 protected:
-    void OnDetachFromFrameNode(FrameNode* frameNode) override;
+  void OnDetachFromFrameNode(FrameNode *frameNode) override;
 
-    bool AvoidKeyboard() const override
-    {
-        return false;
-    }
+  bool AvoidKeyboard() const override { return false; }
 
-    bool AvoidBottom() const override
-    {
-        return false;
-    }
+  bool AvoidBottom() const override { return false; }
 
 private:
-    void OnModifyDone() override;
-    void OnAttachToFrameNode() override;
-    bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, bool skipMeasure, bool skipLayout) override;
+  void OnModifyDone() override;
+  void OnAttachToFrameNode() override;
+  bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper> &dirty,
+                                bool skipMeasure, bool skipLayout) override;
 
-    RefPtr<FrameNode> GetButtonRowNode();
-    RefPtr<PopupTheme> GetPopupTheme();
-    void InitTouchEvent();
-    void HandleTouchEvent(const TouchEventInfo& info);
-    void HandleTouchDown(const Offset& clickPosition);
-    void RegisterButtonOnHover();
-    void RegisterButtonOnTouch();
-    void ButtonOnHover(bool isHover, const RefPtr<NG::FrameNode>& buttonNode);
-    void ButtonOnPress(const TouchEventInfo& info, const RefPtr<NG::FrameNode>& buttonNode);
-    void PopBubble();
-    void Animation(
-        RefPtr<RenderContext>& renderContext, const Color& endColor, int32_t duration, const RefPtr<Curve>& curve);
+  RefPtr<FrameNode> GetButtonRowNode();
+  RefPtr<PopupTheme> GetPopupTheme();
+  void InitTouchEvent();
+  void HandleTouchEvent(const TouchEventInfo &info);
+  void HandleTouchDown(const Offset &clickPosition);
+  void RegisterButtonOnHover();
+  void RegisterButtonOnTouch();
+  void ButtonOnHover(bool isHover, const RefPtr<NG::FrameNode> &buttonNode);
+  void ButtonOnPress(const TouchEventInfo &info,
+                     const RefPtr<NG::FrameNode> &buttonNode);
+  void PopBubble();
+  void Animation(RefPtr<RenderContext> &renderContext, const Color &endColor,
+                 int32_t duration, const RefPtr<Curve> &curve);
 
-    OffsetT<Dimension> GetInvisibleOffset();
-    RefPtr<RenderContext> GetRenderContext();
-    void ResetToInvisible();
-    bool PostTask(const TaskExecutor::Task& task, const std::string& name);
-    void StartOffsetEnteringAnimation();
-    void StartAlphaEnteringAnimation(std::function<void()> finish);
-    void StartOffsetExitingAnimation();
-    void StartAlphaExitingAnimation(std::function<void()> finish);
+  OffsetT<Dimension> GetInvisibleOffset();
+  RefPtr<RenderContext> GetRenderContext();
+  void ResetToInvisible();
+  bool PostTask(const TaskExecutor::Task &task, const std::string &name);
+  void StartOffsetEnteringAnimation();
+  void StartAlphaEnteringAnimation(std::function<void()> finish);
+  void StartOffsetExitingAnimation();
+  void StartAlphaExitingAnimation(std::function<void()> finish);
 
-    int32_t targetNodeId_ = -1;
-    std::string targetTag_;
+  int32_t targetNodeId_ = -1;
+  std::string targetTag_;
 
-    RefPtr<TouchEventImpl> touchEvent_;
-    bool mouseEventInitFlag_ = false;
-    bool touchEventInitFlag_ = false;
-    bool isHover_ = false;
-    bool interactiveDismiss_ = true;
-    std::function<void(int32_t)> onWillDismiss_;
-    OffsetF childOffset_;
-    OffsetF arrowPosition_;
-    SizeF childSize_;
-    RectF touchRegion_;
-    // top right bottom left
-    std::vector<float> arrowOffsetByClips_ = { 0.0f, 0.0f, 0.0f, 0.0f };
-    std::optional<Placement> arrowPlacement_;
-    std::vector<std::vector<float>> arrowOffsetsFromClip_
-        = { {0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f} };
-    float arrowWidth_ = Dimension(16.0_vp).ConvertToPx();
-    float arrowHeight_ = Dimension(8.0_vp).ConvertToPx();
+  RefPtr<TouchEventImpl> touchEvent_;
+  bool mouseEventInitFlag_ = false;
+  bool touchEventInitFlag_ = false;
+  bool isHover_ = false;
+  bool interactiveDismiss_ = true;
+  std::function<void(int32_t)> onWillDismiss_;
+  OffsetF childOffset_;
+  OffsetF arrowPosition_;
+  SizeF childSize_;
+  RectF touchRegion_;
+  // top right bottom left
+  std::vector<float> arrowOffsetByClips_ = {0.0f, 0.0f, 0.0f, 0.0f};
+  std::optional<Placement> arrowPlacement_;
+  std::vector<std::vector<float>> arrowOffsetsFromClip_ = {
+      {0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}};
+  float arrowWidth_ = Dimension(16.0_vp).ConvertToPx();
+  float arrowHeight_ = Dimension(8.0_vp).ConvertToPx();
 
-    bool showArrow_ = false;
-    ColorMode colorMode_ = ColorMode::COLOR_MODE_UNDEFINED;
-    bool isSetMessageColor_ = false;
-    Border border_;
+  bool showArrow_ = false;
+  ColorMode colorMode_ = ColorMode::COLOR_MODE_UNDEFINED;
+  bool isSetMessageColor_ = false;
+  Border border_;
 
-    TransitionStatus transitionStatus_ = TransitionStatus::INVISIABLE;
+  TransitionStatus transitionStatus_ = TransitionStatus::INVISIABLE;
 
-    bool delayShow_ = false;
-    std::function<void()> finish_;
+  bool delayShow_ = false;
+  std::function<void()> finish_;
 
-    std::optional<OffsetF> targetOffset_;
-    std::optional<SizeF> targetSize_;
+  std::optional<OffsetF> targetOffset_;
+  std::optional<SizeF> targetSize_;
 
-    bool isCustomPopup_ = false;
-    RefPtr<FrameNode> messageNode_;
+  bool isCustomPopup_ = false;
+  RefPtr<FrameNode> messageNode_;
 
-    std::string clipPath_;
-    RefPtr<FrameNode> clipFrameNode_;
-    ACE_DISALLOW_COPY_AND_MOVE(BubblePattern);
+  std::string clipPath_;
+  RefPtr<FrameNode> clipFrameNode_;
+  ACE_DISALLOW_COPY_AND_MOVE(BubblePattern);
 
-    bool hasTransition_ = false;
-    bool hasOnAreaChange_ = false;
+  bool hasTransition_ = false;
+  bool hasOnAreaChange_ = false;
 };
 } // namespace OHOS::Ace::NG
 

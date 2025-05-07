@@ -18,35 +18,33 @@
 #include "base/image/pixel_map.h"
 
 namespace OHOS::Ace {
-RefPtr<ImagePacker> ImagePacker::Create()
-{
-    return MakeRefPtr<ImagePackerOhos>();
+RefPtr<ImagePacker> ImagePacker::Create() {
+  return MakeRefPtr<ImagePackerOhos>();
 }
 
-ImagePackerOhos::ImagePackerOhos()
-{
-    imagePacker_ = std::make_unique<Media::ImagePacker>();
+ImagePackerOhos::ImagePackerOhos() {
+  imagePacker_ = std::make_unique<Media::ImagePacker>();
 }
 
-uint32_t ImagePackerOhos::AddImage(PixelMap& pixelMap)
-{
-    return imagePacker_->AddImage(*(pixelMap.GetPixelMapSharedPtr()));
+uint32_t ImagePackerOhos::AddImage(PixelMap &pixelMap) {
+  return imagePacker_->AddImage(*(pixelMap.GetPixelMapSharedPtr()));
 }
 
-uint32_t ImagePackerOhos::StartPacking(uint8_t* data, uint32_t maxSize, const PackOption& option)
-{
-    Media::PackOption packOption {option.format, option.quality, option.numberHint};
-    return imagePacker_->StartPacking(data, maxSize, packOption);
+uint32_t ImagePackerOhos::StartPacking(uint8_t *data, uint32_t maxSize,
+                                       const PackOption &option) {
+  Media::PackOption packOption{option.format, option.quality,
+                               option.numberHint};
+  return imagePacker_->StartPacking(data, maxSize, packOption);
 }
 
-uint32_t ImagePackerOhos::StartPacking(const std::string& filePath, const PackOption& option)
-{
-    Media::PackOption packOption {option.format, option.quality, option.numberHint};
-    return imagePacker_->StartPacking(filePath, packOption);
+uint32_t ImagePackerOhos::StartPacking(const std::string &filePath,
+                                       const PackOption &option) {
+  Media::PackOption packOption{option.format, option.quality,
+                               option.numberHint};
+  return imagePacker_->StartPacking(filePath, packOption);
 }
 
-uint32_t ImagePackerOhos::FinalizePacking(int64_t& packedSize)
-{
-    return imagePacker_->FinalizePacking(packedSize);
+uint32_t ImagePackerOhos::FinalizePacking(int64_t &packedSize) {
+  return imagePacker_->FinalizePacking(packedSize);
 }
 } // namespace OHOS::Ace

@@ -16,31 +16,35 @@
 #ifndef RECORDERPROFILES_PARCEL_H
 #define RECORDERPROFILES_PARCEL_H
 
-#include <vector>
-#include "message_parcel.h"
 #include "i_recorder_profiles_service.h"
+#include "message_parcel.h"
+#include <vector>
 
 namespace OHOS {
 namespace Media {
 class RecorderProfilesParcel {
 public:
-    RecorderProfilesParcel() = delete;
-    ~RecorderProfilesParcel() = delete;
+  RecorderProfilesParcel() = delete;
+  ~RecorderProfilesParcel() = delete;
 
-    static bool Marshalling(
-        MessageParcel &parcel, const std::vector<RecorderProfilesData> &profileCapabilityDataArray);
-    static bool Marshalling(MessageParcel &parcel, const RecorderProfilesData &profileCapabilityData);
+  static bool Marshalling(
+      MessageParcel &parcel,
+      const std::vector<RecorderProfilesData> &profileCapabilityDataArray);
+  static bool Marshalling(MessageParcel &parcel,
+                          const RecorderProfilesData &profileCapabilityData);
 
-    static bool Unmarshalling(
-        MessageParcel &parcel, std::vector<RecorderProfilesData> &profileCapabilityDataArray);
-    static bool Unmarshalling(MessageParcel &parcel, RecorderProfilesData &profileCapabilityData);
+  static bool
+  Unmarshalling(MessageParcel &parcel,
+                std::vector<RecorderProfilesData> &profileCapabilityDataArray);
+  static bool Unmarshalling(MessageParcel &parcel,
+                            RecorderProfilesData &profileCapabilityData);
 
 private:
-    static void MarshallingRecorderProfilesData(
-        MessageParcel &parcel,  const RecorderProfilesData &profileCapabilityData);
-    static void UnmarshallingRecorderProfilesData(
-        MessageParcel &parcel,  RecorderProfilesData &profileCapabilityData);
+  static void MarshallingRecorderProfilesData(
+      MessageParcel &parcel, const RecorderProfilesData &profileCapabilityData);
+  static void UnmarshallingRecorderProfilesData(
+      MessageParcel &parcel, RecorderProfilesData &profileCapabilityData);
 };
-}  // namespace Media
-}  // namespace OHOS
-#endif  // RECORDERPROFILES_PARCEL_H
+} // namespace Media
+} // namespace OHOS
+#endif // RECORDERPROFILES_PARCEL_H

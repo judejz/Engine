@@ -21,14 +21,14 @@
 namespace OHOS {
 class LocalSemaphore {
 public:
-    LocalSemaphore(int count = 0);
-    ~LocalSemaphore();
+  LocalSemaphore(int count = 0);
+  ~LocalSemaphore();
 
-    void Inc();
-    void Dec();
+  void Inc();
+  void Dec();
 
 private:
-    sem_t sem;
+  sem_t sem;
 };
 } // namespace OHOS
 

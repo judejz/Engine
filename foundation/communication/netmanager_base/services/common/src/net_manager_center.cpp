@@ -20,175 +20,169 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-NetManagerCenter &NetManagerCenter::GetInstance()
-{
-    static NetManagerCenter gInstance;
-    return gInstance;
+NetManagerCenter &NetManagerCenter::GetInstance() {
+  static NetManagerCenter gInstance;
+  return gInstance;
 }
 
-int32_t NetManagerCenter::GetIfaceNames(NetBearType bearerType, std::list<std::string> &ifaceNames)
-{
-    if (connService_ == nullptr) {
-        return NETMANAGER_ERROR;
-    }
-    return connService_->GetIfaceNames(bearerType, ifaceNames);
+int32_t NetManagerCenter::GetIfaceNames(NetBearType bearerType,
+                                        std::list<std::string> &ifaceNames) {
+  if (connService_ == nullptr) {
+    return NETMANAGER_ERROR;
+  }
+  return connService_->GetIfaceNames(bearerType, ifaceNames);
 }
 
-int32_t NetManagerCenter::GetIfaceNameByType(NetBearType bearerType, const std::string &ident, std::string &ifaceName)
-{
-    if (connService_ == nullptr) {
-        return NETMANAGER_ERROR;
-    }
-    return connService_->GetIfaceNameByType(bearerType, ident, ifaceName);
+int32_t NetManagerCenter::GetIfaceNameByType(NetBearType bearerType,
+                                             const std::string &ident,
+                                             std::string &ifaceName) {
+  if (connService_ == nullptr) {
+    return NETMANAGER_ERROR;
+  }
+  return connService_->GetIfaceNameByType(bearerType, ident, ifaceName);
 }
 
-int32_t NetManagerCenter::RegisterNetSupplier(NetBearType bearerType, const std::string &ident,
-                                              const std::set<NetCap> &netCaps, uint32_t &supplierId)
-{
-    if (connService_ == nullptr) {
-        return NETMANAGER_ERROR;
-    }
-    return connService_->RegisterNetSupplier(bearerType, ident, netCaps, supplierId);
+int32_t NetManagerCenter::RegisterNetSupplier(NetBearType bearerType,
+                                              const std::string &ident,
+                                              const std::set<NetCap> &netCaps,
+                                              uint32_t &supplierId) {
+  if (connService_ == nullptr) {
+    return NETMANAGER_ERROR;
+  }
+  return connService_->RegisterNetSupplier(bearerType, ident, netCaps,
+                                           supplierId);
 }
 
-int32_t NetManagerCenter::UnregisterNetSupplier(uint32_t supplierId)
-{
-    if (connService_ == nullptr) {
-        return NETMANAGER_ERROR;
-    }
-    return connService_->UnregisterNetSupplier(supplierId);
+int32_t NetManagerCenter::UnregisterNetSupplier(uint32_t supplierId) {
+  if (connService_ == nullptr) {
+    return NETMANAGER_ERROR;
+  }
+  return connService_->UnregisterNetSupplier(supplierId);
 }
 
-int32_t NetManagerCenter::UpdateNetLinkInfo(uint32_t supplierId, const sptr<NetLinkInfo> &netLinkInfo)
-{
-    if (connService_ == nullptr) {
-        return NETMANAGER_ERROR;
-    }
-    return connService_->UpdateNetLinkInfo(supplierId, netLinkInfo);
+int32_t
+NetManagerCenter::UpdateNetLinkInfo(uint32_t supplierId,
+                                    const sptr<NetLinkInfo> &netLinkInfo) {
+  if (connService_ == nullptr) {
+    return NETMANAGER_ERROR;
+  }
+  return connService_->UpdateNetLinkInfo(supplierId, netLinkInfo);
 }
 
-int32_t NetManagerCenter::UpdateNetSupplierInfo(uint32_t supplierId, const sptr<NetSupplierInfo> &netSupplierInfo)
-{
-    if (connService_ == nullptr) {
-        return NETMANAGER_ERROR;
-    }
-    return connService_->UpdateNetSupplierInfo(supplierId, netSupplierInfo);
+int32_t NetManagerCenter::UpdateNetSupplierInfo(
+    uint32_t supplierId, const sptr<NetSupplierInfo> &netSupplierInfo) {
+  if (connService_ == nullptr) {
+    return NETMANAGER_ERROR;
+  }
+  return connService_->UpdateNetSupplierInfo(supplierId, netSupplierInfo);
 }
 
-int32_t NetManagerCenter::RegisterNetConnCallback(const sptr<INetConnCallback> &callback)
-{
-    if (connService_ == nullptr) {
-        return NETMANAGER_ERROR;
-    }
-    return connService_->RegisterNetConnCallback(callback);
+int32_t NetManagerCenter::RegisterNetConnCallback(
+    const sptr<INetConnCallback> &callback) {
+  if (connService_ == nullptr) {
+    return NETMANAGER_ERROR;
+  }
+  return connService_->RegisterNetConnCallback(callback);
 }
 
-void NetManagerCenter::RegisterConnService(const sptr<NetConnBaseService> &service)
-{
-    connService_ = service;
+void NetManagerCenter::RegisterConnService(
+    const sptr<NetConnBaseService> &service) {
+  connService_ = service;
 }
 
-int32_t NetManagerCenter::GetIfaceStatsDetail(const std::string &iface, uint64_t start, uint64_t end,
-                                              NetStatsInfo &info)
-{
-    if (statsService_ == nullptr) {
-        return NETMANAGER_ERROR;
-    }
-    return statsService_->GetIfaceStatsDetail(iface, start, end, info);
+int32_t NetManagerCenter::GetIfaceStatsDetail(const std::string &iface,
+                                              uint64_t start, uint64_t end,
+                                              NetStatsInfo &info) {
+  if (statsService_ == nullptr) {
+    return NETMANAGER_ERROR;
+  }
+  return statsService_->GetIfaceStatsDetail(iface, start, end, info);
 }
 
-int32_t NetManagerCenter::ResetStatsFactory()
-{
-    if (statsService_ == nullptr) {
-        return NETMANAGER_ERROR;
-    }
-    return statsService_->ResetStatsFactory();
+int32_t NetManagerCenter::ResetStatsFactory() {
+  if (statsService_ == nullptr) {
+    return NETMANAGER_ERROR;
+  }
+  return statsService_->ResetStatsFactory();
 }
 
-void NetManagerCenter::RegisterStatsService(const sptr<NetStatsBaseService> &service)
-{
-    statsService_ = service;
+void NetManagerCenter::RegisterStatsService(
+    const sptr<NetStatsBaseService> &service) {
+  statsService_ = service;
 }
 
-int32_t NetManagerCenter::ResetPolicyFactory()
-{
-    if (policyService_ == nullptr) {
-        return NETMANAGER_ERROR;
-    }
-    return ResetPolicies();
+int32_t NetManagerCenter::ResetPolicyFactory() {
+  if (policyService_ == nullptr) {
+    return NETMANAGER_ERROR;
+  }
+  return ResetPolicies();
 }
 
-int32_t NetManagerCenter::ResetPolicies()
-{
-    if (policyService_ == nullptr) {
-        return NETMANAGER_ERROR;
-    }
-    return policyService_->ResetPolicies();
+int32_t NetManagerCenter::ResetPolicies() {
+  if (policyService_ == nullptr) {
+    return NETMANAGER_ERROR;
+  }
+  return policyService_->ResetPolicies();
 }
 
-void NetManagerCenter::RegisterPolicyService(const sptr<NetPolicyBaseService> &service)
-{
-    policyService_ = service;
+void NetManagerCenter::RegisterPolicyService(
+    const sptr<NetPolicyBaseService> &service) {
+  policyService_ = service;
 }
 
-int32_t NetManagerCenter::ResetEthernetFactory()
-{
-    if (ethernetService_ == nullptr) {
-        return NETMANAGER_ERROR;
-    }
-    return ethernetService_->ResetEthernetFactory();
+int32_t NetManagerCenter::ResetEthernetFactory() {
+  if (ethernetService_ == nullptr) {
+    return NETMANAGER_ERROR;
+  }
+  return ethernetService_->ResetEthernetFactory();
 }
 
-void NetManagerCenter::RegisterEthernetService(const sptr<NetEthernetBaseService> &service)
-{
-    ethernetService_ = service;
+void NetManagerCenter::RegisterEthernetService(
+    const sptr<NetEthernetBaseService> &service) {
+  ethernetService_ = service;
 }
 
-int32_t NetManagerCenter::GetAddressesByName(const std::string &hostName, int32_t netId,
-                                             std::vector<INetAddr> &addrInfo)
-{
-    if (dnsService_ == nullptr) {
-        return NETMANAGER_ERROR;
-    }
-    return dnsService_->GetAddressesByName(hostName, netId, addrInfo);
+int32_t NetManagerCenter::GetAddressesByName(const std::string &hostName,
+                                             int32_t netId,
+                                             std::vector<INetAddr> &addrInfo) {
+  if (dnsService_ == nullptr) {
+    return NETMANAGER_ERROR;
+  }
+  return dnsService_->GetAddressesByName(hostName, netId, addrInfo);
 }
 
-void NetManagerCenter::RegisterDnsService(const sptr<DnsBaseService> &service)
-{
-    dnsService_ = service;
+void NetManagerCenter::RegisterDnsService(const sptr<DnsBaseService> &service) {
+  dnsService_ = service;
 }
 
-int32_t NetManagerCenter::RestrictBackgroundChanged(bool isRestrictBackground)
-{
-    if (connService_ == nullptr) {
-        return NETMANAGER_ERROR;
-    }
-    return connService_->RestrictBackgroundChanged(isRestrictBackground);
+int32_t NetManagerCenter::RestrictBackgroundChanged(bool isRestrictBackground) {
+  if (connService_ == nullptr) {
+    return NETMANAGER_ERROR;
+  }
+  return connService_->RestrictBackgroundChanged(isRestrictBackground);
 }
 
-bool NetManagerCenter::IsUidNetAccess(uint32_t uid, bool metered)
-{
-    if (policyService_ == nullptr) {
-        return NETMANAGER_ERROR;
-    }
-    return IsUidNetAllowed(uid, metered);
+bool NetManagerCenter::IsUidNetAccess(uint32_t uid, bool metered) {
+  if (policyService_ == nullptr) {
+    return NETMANAGER_ERROR;
+  }
+  return IsUidNetAllowed(uid, metered);
 }
 
-bool NetManagerCenter::IsUidNetAllowed(uint32_t uid, bool metered)
-{
-    if (policyService_ == nullptr) {
-        return NETMANAGER_ERROR;
-    }
-    return policyService_->IsUidNetAllowed(uid, metered);
+bool NetManagerCenter::IsUidNetAllowed(uint32_t uid, bool metered) {
+  if (policyService_ == nullptr) {
+    return NETMANAGER_ERROR;
+  }
+  return policyService_->IsUidNetAllowed(uid, metered);
 }
 
-int32_t NetManagerCenter::RegisterNetFactoryResetCallback(const sptr<INetFactoryResetCallback> &callback)
-{
-    if (connService_ == nullptr) {
-        return NETMANAGER_ERROR;
-    }
-    NETMGR_LOG_I("NetManagerCenter RegisterNetFactoryResetCallback");
-    return connService_->RegisterNetFactoryResetCallback(callback);
+int32_t NetManagerCenter::RegisterNetFactoryResetCallback(
+    const sptr<INetFactoryResetCallback> &callback) {
+  if (connService_ == nullptr) {
+    return NETMANAGER_ERROR;
+  }
+  NETMGR_LOG_I("NetManagerCenter RegisterNetFactoryResetCallback");
+  return connService_->RegisterNetFactoryResetCallback(callback);
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

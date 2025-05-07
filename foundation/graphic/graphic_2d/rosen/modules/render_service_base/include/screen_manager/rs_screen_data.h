@@ -32,30 +32,33 @@ namespace OHOS {
 namespace Rosen {
 class RSB_EXPORT RSScreenData : public Parcelable {
 public:
-    RSScreenData() = default;
-    RSScreenData(RSScreenCapability capability, RSScreenModeInfo activityModeInfo,
-        const std::vector<RSScreenModeInfo>& supportModeInfo, ScreenPowerStatus powerStatus);
-    ~RSScreenData() = default;
-    [[nodiscard]] static RSScreenData* Unmarshalling(Parcel &parcel);
-    bool Marshalling(Parcel &parcel) const override;
+  RSScreenData() = default;
+  RSScreenData(RSScreenCapability capability, RSScreenModeInfo activityModeInfo,
+               const std::vector<RSScreenModeInfo> &supportModeInfo,
+               ScreenPowerStatus powerStatus);
+  ~RSScreenData() = default;
+  [[nodiscard]] static RSScreenData *Unmarshalling(Parcel &parcel);
+  bool Marshalling(Parcel &parcel) const override;
 
-    void SetCapability(const RSScreenCapability& capability);
-    void SetActivityModeInfo(const RSScreenModeInfo& activityModeInfo);
-    void SetSupportModeInfo(const std::vector<RSScreenModeInfo>& supportModeInfo);
-    void SetPowerStatus(ScreenPowerStatus powerStatus);
+  void SetCapability(const RSScreenCapability &capability);
+  void SetActivityModeInfo(const RSScreenModeInfo &activityModeInfo);
+  void SetSupportModeInfo(const std::vector<RSScreenModeInfo> &supportModeInfo);
+  void SetPowerStatus(ScreenPowerStatus powerStatus);
 
-    RSScreenCapability GetCapability() const;
-    RSScreenModeInfo GetActivityModeInfo() const;
-    const std::vector<RSScreenModeInfo>& GetSupportModeInfo() const;
-    ScreenPowerStatus GetPowerStatus() const;
+  RSScreenCapability GetCapability() const;
+  RSScreenModeInfo GetActivityModeInfo() const;
+  const std::vector<RSScreenModeInfo> &GetSupportModeInfo() const;
+  ScreenPowerStatus GetPowerStatus() const;
 
 private:
-    bool WriteVector(const std::vector<RSScreenModeInfo> &supportModes, Parcel &parcel) const;
-    static bool ReadVector(std::vector<RSScreenModeInfo> &unmarsupportModes, uint32_t unmarModeCount, Parcel &parcel);
-    RSScreenCapability capability_;
-    RSScreenModeInfo activityModeInfo_;
-    std::vector<RSScreenModeInfo> supportModeInfo_;
-    ScreenPowerStatus powerStatus_ = INVALID_POWER_STATUS;
+  bool WriteVector(const std::vector<RSScreenModeInfo> &supportModes,
+                   Parcel &parcel) const;
+  static bool ReadVector(std::vector<RSScreenModeInfo> &unmarsupportModes,
+                         uint32_t unmarModeCount, Parcel &parcel);
+  RSScreenCapability capability_;
+  RSScreenModeInfo activityModeInfo_;
+  std::vector<RSScreenModeInfo> supportModeInfo_;
+  ScreenPowerStatus powerStatus_ = INVALID_POWER_STATUS;
 };
 } // namespace Rosen
 } // namespace OHOS

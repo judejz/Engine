@@ -23,138 +23,138 @@
 
 namespace OHOS::Ace::NG {
 
-void SetOptionBuilder(FrameNode* frameNode, ArkUIListItemSwipeActionItemHandle item, bool isStart)
-{
-    if (item) {
-        CalcDimension length { item->actionAreaDistance, DimensionUnit::VP };
-        auto onAction = [item]() {
-            if (item->onAction) {
-                using FuncType = void (*)(void*);
-                FuncType func = reinterpret_cast<FuncType>(item->onAction);
-                func(item->onActionUserData);
-            }
-        };
-        auto onEnterActionArea = [item]() {
-            if (item->onExitActionArea) {
-                using FuncType = void (*)(void*);
-                FuncType func = reinterpret_cast<FuncType>(item->onEnterActionArea);
-                func(item->onEnterActionAreaUserData);
-            }
-        };
-        auto onExitActionArea = [item]() {
-            if (item->onExitActionArea) {
-                using FuncType = void (*)(void*);
-                FuncType func = reinterpret_cast<FuncType>(item->onExitActionArea);
-                func(item->onExitActionAreaUserData);
-            }
-        };
-        auto onStateChange = [item](OHOS::Ace::SwipeActionState swipeActionState) {
-            if (item->onStateChange) {
-                using FuncType = float (*)(int32_t, void*);
-                FuncType func = reinterpret_cast<FuncType>(item->onStateChange);
-                func(static_cast<int32_t>(swipeActionState), item->onStateChangeUserData);
-            }
-        };
-        ListItemModelNG::SetDeleteArea(frameNode, reinterpret_cast<FrameNode*>(item->node), onAction,
-            onEnterActionArea, onExitActionArea, onStateChange, length, isStart);
-    } else {
-        CalcDimension length;
-        ListItemModelNG::SetDeleteArea(frameNode, nullptr, nullptr, nullptr, nullptr, nullptr, length, isStart);
-    }
-}
-
-void SetListItemSwiperAction(ArkUINodeHandle node, ArkUIListItemSwipeActionOptionHandle option)
-{
-    CHECK_NULL_VOID(option);
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    SetOptionBuilder(frameNode, option->start, true);
-    SetOptionBuilder(frameNode, option->end, false);
-
-    auto onOffsetChange = [option](int32_t offset) {
-        if (option->onOffsetChange) {
-            using FuncType = float (*)(float, void*);
-            FuncType func = reinterpret_cast<FuncType>(option->onOffsetChange);
-            func(static_cast<float>(offset), option->userData);
-        }
+void SetOptionBuilder(FrameNode *frameNode,
+                      ArkUIListItemSwipeActionItemHandle item, bool isStart) {
+  if (item) {
+    CalcDimension length{item->actionAreaDistance, DimensionUnit::VP};
+    auto onAction = [item]() {
+      if (item->onAction) {
+        using FuncType = void (*)(void *);
+        FuncType func = reinterpret_cast<FuncType>(item->onAction);
+        func(item->onActionUserData);
+      }
     };
-    auto edgeEffect = static_cast<V2::SwipeEdgeEffect>(option->edgeEffect);
-    ListItemModelNG::SetSwiperAction(frameNode, nullptr, nullptr, onOffsetChange, edgeEffect);
-}
-
-void ResetListItemSwiperAction(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
+    auto onEnterActionArea = [item]() {
+      if (item->onExitActionArea) {
+        using FuncType = void (*)(void *);
+        FuncType func = reinterpret_cast<FuncType>(item->onEnterActionArea);
+        func(item->onEnterActionAreaUserData);
+      }
+    };
+    auto onExitActionArea = [item]() {
+      if (item->onExitActionArea) {
+        using FuncType = void (*)(void *);
+        FuncType func = reinterpret_cast<FuncType>(item->onExitActionArea);
+        func(item->onExitActionAreaUserData);
+      }
+    };
+    auto onStateChange = [item](OHOS::Ace::SwipeActionState swipeActionState) {
+      if (item->onStateChange) {
+        using FuncType = float (*)(int32_t, void *);
+        FuncType func = reinterpret_cast<FuncType>(item->onStateChange);
+        func(static_cast<int32_t>(swipeActionState),
+             item->onStateChangeUserData);
+      }
+    };
+    ListItemModelNG::SetDeleteArea(
+        frameNode, reinterpret_cast<FrameNode *>(item->node), onAction,
+        onEnterActionArea, onExitActionArea, onStateChange, length, isStart);
+  } else {
     CalcDimension length;
-    ListItemModelNG::SetDeleteArea(frameNode, nullptr, nullptr, nullptr, nullptr, nullptr, length, true);
-    ListItemModelNG::SetDeleteArea(frameNode, nullptr, nullptr, nullptr, nullptr, nullptr, length, false);
-    ListItemModelNG::SetSwiperAction(frameNode, nullptr, nullptr, nullptr, V2::SwipeEdgeEffect::None);
+    ListItemModelNG::SetDeleteArea(frameNode, nullptr, nullptr, nullptr,
+                                   nullptr, nullptr, length, isStart);
+  }
 }
 
-void SetListItemSelected(ArkUINodeHandle node, ArkUI_Bool selected)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ListItemModelNG::SetSelected(frameNode, selected);
+void SetListItemSwiperAction(ArkUINodeHandle node,
+                             ArkUIListItemSwipeActionOptionHandle option) {
+  CHECK_NULL_VOID(option);
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  SetOptionBuilder(frameNode, option->start, true);
+  SetOptionBuilder(frameNode, option->end, false);
+
+  auto onOffsetChange = [option](int32_t offset) {
+    if (option->onOffsetChange) {
+      using FuncType = float (*)(float, void *);
+      FuncType func = reinterpret_cast<FuncType>(option->onOffsetChange);
+      func(static_cast<float>(offset), option->userData);
+    }
+  };
+  auto edgeEffect = static_cast<V2::SwipeEdgeEffect>(option->edgeEffect);
+  ListItemModelNG::SetSwiperAction(frameNode, nullptr, nullptr, onOffsetChange,
+                                   edgeEffect);
 }
 
-void ResetListItemSelected(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ListItemModelNG::SetSelected(frameNode, false);
+void ResetListItemSwiperAction(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  CalcDimension length;
+  ListItemModelNG::SetDeleteArea(frameNode, nullptr, nullptr, nullptr, nullptr,
+                                 nullptr, length, true);
+  ListItemModelNG::SetDeleteArea(frameNode, nullptr, nullptr, nullptr, nullptr,
+                                 nullptr, length, false);
+  ListItemModelNG::SetSwiperAction(frameNode, nullptr, nullptr, nullptr,
+                                   V2::SwipeEdgeEffect::None);
 }
 
-void SetSelectable(ArkUINodeHandle node, ArkUI_Bool selectable)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ListItemModelNG::SetSelectable(frameNode, selectable);
+void SetListItemSelected(ArkUINodeHandle node, ArkUI_Bool selected) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ListItemModelNG::SetSelected(frameNode, selected);
 }
 
-void ResetSelectable(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ListItemModelNG::SetSelectable(frameNode, true);
+void ResetListItemSelected(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ListItemModelNG::SetSelected(frameNode, false);
+}
+
+void SetSelectable(ArkUINodeHandle node, ArkUI_Bool selectable) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ListItemModelNG::SetSelectable(frameNode, selectable);
+}
+
+void ResetSelectable(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ListItemModelNG::SetSelectable(frameNode, true);
 }
 
 namespace NodeModifier {
-const ArkUIListItemModifier* GetListItemModifier()
-{
-    static const ArkUIListItemModifier modifier = { SetListItemSelected, ResetListItemSelected, SetSelectable,
-        ResetSelectable, SetListItemSwiperAction, ResetListItemSwiperAction };
-    return &modifier;
+const ArkUIListItemModifier *GetListItemModifier() {
+  static const ArkUIListItemModifier modifier = {
+      SetListItemSelected, ResetListItemSelected,   SetSelectable,
+      ResetSelectable,     SetListItemSwiperAction, ResetListItemSwiperAction};
+  return &modifier;
 }
 
-const CJUIListItemModifier* GetCJUIListItemModifier()
-{
-    static const CJUIListItemModifier modifier = { SetListItemSelected, ResetListItemSelected, SetSelectable,
-        ResetSelectable, SetListItemSwiperAction, ResetListItemSwiperAction };
-    return &modifier;
+const CJUIListItemModifier *GetCJUIListItemModifier() {
+  static const CJUIListItemModifier modifier = {
+      SetListItemSelected, ResetListItemSelected,   SetSelectable,
+      ResetSelectable,     SetListItemSwiperAction, ResetListItemSwiperAction};
+  return &modifier;
 }
 
-void SetListItemOnSelect(ArkUINodeHandle node, void* extraParam)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    auto onEvent = [node, extraParam](bool isSelected) {
-        ArkUINodeEvent event;
-        event.kind = COMPONENT_ASYNC_EVENT;
-        event.extraParam = reinterpret_cast<intptr_t>(extraParam);
-        event.componentAsyncEvent.subKind = ON_LIST_ITEM_SELECTED;
-        event.componentAsyncEvent.data[0].i32 = static_cast<int32_t>(isSelected);
-        SendArkUIAsyncEvent(&event);
-    };
-    ListItemModelNG::SetSelectCallback(frameNode, std::move(onEvent));
+void SetListItemOnSelect(ArkUINodeHandle node, void *extraParam) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  auto onEvent = [node, extraParam](bool isSelected) {
+    ArkUINodeEvent event;
+    event.kind = COMPONENT_ASYNC_EVENT;
+    event.extraParam = reinterpret_cast<intptr_t>(extraParam);
+    event.componentAsyncEvent.subKind = ON_LIST_ITEM_SELECTED;
+    event.componentAsyncEvent.data[0].i32 = static_cast<int32_t>(isSelected);
+    SendArkUIAsyncEvent(&event);
+  };
+  ListItemModelNG::SetSelectCallback(frameNode, std::move(onEvent));
 }
 
-void ResetListItemOnSelect(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ListItemModelNG::SetSelectCallback(frameNode, nullptr);
+void ResetListItemOnSelect(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ListItemModelNG::SetSelectCallback(frameNode, nullptr);
 }
 } // namespace NodeModifier
 } // namespace OHOS::Ace::NG

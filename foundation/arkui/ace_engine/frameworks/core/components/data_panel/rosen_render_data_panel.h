@@ -25,38 +25,41 @@
 namespace OHOS::Ace {
 
 class RosenRenderProgressDataPanel : public RenderProgressDataPanel {
-    DECLARE_ACE_TYPE(RosenRenderProgressDataPanel, RenderProgressDataPanel);
+  DECLARE_ACE_TYPE(RosenRenderProgressDataPanel, RenderProgressDataPanel);
 
 public:
-    void Paint(RenderContext& context, const Offset& offset) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
 
-    void PaintLoadingProgress(RenderContext& context, const Offset& offset);
-    void PaintEffectedLoadingProgress(RenderContext& context, const Offset& offset);
-    void PaintRingProgress(RenderContext& context, const Offset& offset);
+  void PaintLoadingProgress(RenderContext &context, const Offset &offset);
+  void PaintEffectedLoadingProgress(RenderContext &context,
+                                    const Offset &offset);
+  void PaintRingProgress(RenderContext &context, const Offset &offset);
 
-    bool IsRepaintBoundary() const override
-    {
-        return RenderNode::IsRepaintBoundary();
-    }
+  bool IsRepaintBoundary() const override {
+    return RenderNode::IsRepaintBoundary();
+  }
 
 private:
 };
 
 class RosenRenderPercentageDataPanel : public RenderPercentageDataPanel {
-    DECLARE_ACE_TYPE(RosenRenderPercentageDataPanel, RenderPercentageDataPanel);
+  DECLARE_ACE_TYPE(RosenRenderPercentageDataPanel, RenderPercentageDataPanel);
 
 public:
-    void Paint(RenderContext& context, const Offset& offset) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
 
-    bool IsRepaintBoundary() const override
-    {
-        return RenderNode::IsRepaintBoundary();
-    }
-    void PaintLinearProgress(RenderContext& context, const Offset& offset);
-    void PaintColorSegment(RenderContext& context, const Offset& leftTop, double segmentValue, double xSegment,
-        double height, const Color segmentStartColor, const Color segmentEndColor);
-    void PaintBackground(RenderContext& context, const Offset& leftTop, double totalWidth, double height);
-    void PaintSpace(RenderContext& context, const Offset& leftTop, double spaceWidth, double xSpace, double height);
+  bool IsRepaintBoundary() const override {
+    return RenderNode::IsRepaintBoundary();
+  }
+  void PaintLinearProgress(RenderContext &context, const Offset &offset);
+  void PaintColorSegment(RenderContext &context, const Offset &leftTop,
+                         double segmentValue, double xSegment, double height,
+                         const Color segmentStartColor,
+                         const Color segmentEndColor);
+  void PaintBackground(RenderContext &context, const Offset &leftTop,
+                       double totalWidth, double height);
+  void PaintSpace(RenderContext &context, const Offset &leftTop,
+                  double spaceWidth, double xSpace, double height);
 };
 
 } // namespace OHOS::Ace

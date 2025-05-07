@@ -16,10 +16,8 @@
 #include "core/components_ng/pattern/ui_extension/ui_extension_manager.h"
 
 namespace OHOS::Ace::NG {
-void UIExtensionManager::RegisterUIExtensionInFocus(const WeakPtr<UIExtensionPattern>& uiExtensionFocused) {}
+void UIExtensionManager::RegisterUIExtensionInFocus(
+    const WeakPtr<UIExtensionPattern> &uiExtensionFocused) {}
 
-bool UIExtensionManager::OnBackPressed()
-{
-    return false;
-}
+bool UIExtensionManager::OnBackPressed() { return false; }
 } // namespace OHOS::Ace::NG

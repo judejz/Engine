@@ -28,10 +28,10 @@ using namespace FRAME_TRACE;
 
 class RenderFrameTraceImplTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RenderFrameTraceImplTest::SetUpTestCase() {}
@@ -45,10 +45,9 @@ void RenderFrameTraceImplTest::TearDown() {}
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RenderFrameTraceImplTest, AccessFrameTrace, TestSize.Level1)
-{
-    bool ret = RenderFrameTraceImpl::instance_->AccessFrameTrace();
-    EXPECT_NE(ret, 0);
+HWTEST_F(RenderFrameTraceImplTest, AccessFrameTrace, TestSize.Level1) {
+  bool ret = RenderFrameTraceImpl::instance_->AccessFrameTrace();
+  EXPECT_NE(ret, 0);
 }
 
 /**
@@ -57,13 +56,12 @@ HWTEST_F(RenderFrameTraceImplTest, AccessFrameTrace, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RenderFrameTraceImplTest, RenderFrameTraceOpen, TestSize.Level1)
-{
-    RenderFrameTraceImpl::instance_->RenderFrameTraceClose();
-    RenderFrameTraceImpl::instance_->RenderFrameTraceOpen();
-    RenderFrameTraceImpl::instance_->RenderFrameTraceClose();
-    bool ret = RenderFrameTraceImpl::instance_->RenderFrameTraceIsOpen();
-    EXPECT_EQ(ret, 0);
+HWTEST_F(RenderFrameTraceImplTest, RenderFrameTraceOpen, TestSize.Level1) {
+  RenderFrameTraceImpl::instance_->RenderFrameTraceClose();
+  RenderFrameTraceImpl::instance_->RenderFrameTraceOpen();
+  RenderFrameTraceImpl::instance_->RenderFrameTraceClose();
+  bool ret = RenderFrameTraceImpl::instance_->RenderFrameTraceIsOpen();
+  EXPECT_EQ(ret, 0);
 }
 
 /**
@@ -72,11 +70,10 @@ HWTEST_F(RenderFrameTraceImplTest, RenderFrameTraceOpen, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RenderFrameTraceImplTest, RenderFrameTraceIsOpen, TestSize.Level1)
-{
-    RenderFrameTraceImpl::instance_->RenderFrameTraceClose();
-    bool ret = RenderFrameTraceImpl::instance_->RenderFrameTraceIsOpen();
-    EXPECT_EQ(ret, 0);
+HWTEST_F(RenderFrameTraceImplTest, RenderFrameTraceIsOpen, TestSize.Level1) {
+  RenderFrameTraceImpl::instance_->RenderFrameTraceClose();
+  bool ret = RenderFrameTraceImpl::instance_->RenderFrameTraceIsOpen();
+  EXPECT_EQ(ret, 0);
 }
 
 /**
@@ -85,11 +82,10 @@ HWTEST_F(RenderFrameTraceImplTest, RenderFrameTraceIsOpen, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RenderFrameTraceImplTest, RenderFrameTraceClose, TestSize.Level1)
-{
-    RenderFrameTraceImpl::instance_->RenderFrameTraceClose();
-    bool ret = RenderFrameTraceImpl::instance_->RenderFrameTraceIsOpen();
-    EXPECT_EQ(ret, 0);
+HWTEST_F(RenderFrameTraceImplTest, RenderFrameTraceClose, TestSize.Level1) {
+  RenderFrameTraceImpl::instance_->RenderFrameTraceClose();
+  bool ret = RenderFrameTraceImpl::instance_->RenderFrameTraceIsOpen();
+  EXPECT_EQ(ret, 0);
 }
 
 /**
@@ -98,11 +94,10 @@ HWTEST_F(RenderFrameTraceImplTest, RenderFrameTraceClose, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RenderFrameTraceImplTest, ui, TestSize.Level1)
-{
-    const std::string traceTag = "ui";
-    RenderFrameTraceImpl::instance_->RenderStartFrameTrace(traceTag);
-    RenderFrameTraceImpl::instance_->RenderEndFrameTrace(traceTag);
+HWTEST_F(RenderFrameTraceImplTest, ui, TestSize.Level1) {
+  const std::string traceTag = "ui";
+  RenderFrameTraceImpl::instance_->RenderStartFrameTrace(traceTag);
+  RenderFrameTraceImpl::instance_->RenderEndFrameTrace(traceTag);
 }
 
 /**
@@ -111,11 +106,10 @@ HWTEST_F(RenderFrameTraceImplTest, ui, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RenderFrameTraceImplTest, renderthread, TestSize.Level1)
-{
-    const std::string traceTag = "renderthread";
-    RenderFrameTraceImpl::instance_->RenderStartFrameTrace(traceTag);
-    RenderFrameTraceImpl::instance_->RenderEndFrameTrace(traceTag);
+HWTEST_F(RenderFrameTraceImplTest, renderthread, TestSize.Level1) {
+  const std::string traceTag = "renderthread";
+  RenderFrameTraceImpl::instance_->RenderStartFrameTrace(traceTag);
+  RenderFrameTraceImpl::instance_->RenderEndFrameTrace(traceTag);
 }
 
 /**
@@ -124,11 +118,10 @@ HWTEST_F(RenderFrameTraceImplTest, renderthread, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RenderFrameTraceImplTest, renderservice, TestSize.Level1)
-{
-    const std::string traceTag = "renderservice";
-    RenderFrameTraceImpl::instance_->RenderStartFrameTrace(traceTag);
-    RenderFrameTraceImpl::instance_->RenderEndFrameTrace(traceTag);
+HWTEST_F(RenderFrameTraceImplTest, renderservice, TestSize.Level1) {
+  const std::string traceTag = "renderservice";
+  RenderFrameTraceImpl::instance_->RenderStartFrameTrace(traceTag);
+  RenderFrameTraceImpl::instance_->RenderEndFrameTrace(traceTag);
 }
 
 /**
@@ -137,11 +130,10 @@ HWTEST_F(RenderFrameTraceImplTest, renderservice, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RenderFrameTraceImplTest, test, TestSize.Level1)
-{
-    const std::string traceTag = "test";
-    RenderFrameTraceImpl::instance_->RenderStartFrameTrace(traceTag);
-    RenderFrameTraceImpl::instance_->RenderEndFrameTrace(traceTag);
+HWTEST_F(RenderFrameTraceImplTest, test, TestSize.Level1) {
+  const std::string traceTag = "test";
+  RenderFrameTraceImpl::instance_->RenderStartFrameTrace(traceTag);
+  RenderFrameTraceImpl::instance_->RenderEndFrameTrace(traceTag);
 }
 } // namespace Rosen
 } // namespace OHOS

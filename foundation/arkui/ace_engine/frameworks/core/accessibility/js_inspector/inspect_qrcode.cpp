@@ -18,18 +18,17 @@
 #include "frameworks/bridge/common/utils/utils.h"
 
 namespace OHOS::Ace::Framework {
-InspectQRcode::InspectQRcode(NodeId nodeId, const std::string& nodeName) : InspectNode(nodeId, nodeName) {
-}
+InspectQRcode::InspectQRcode(NodeId nodeId, const std::string &nodeName)
+    : InspectNode(nodeId, nodeName) {}
 
-void InspectQRcode::PackAttrAndStyle()
-{
-    // add for the attrs
-    attrs_.insert(std::make_pair("type", "rect"));
-    attrs_.insert(std::make_pair("disabled", "false"));
-    attrs_.insert(std::make_pair("focusable", "false"));
+void InspectQRcode::PackAttrAndStyle() {
+  // add for the attrs
+  attrs_.insert(std::make_pair("type", "rect"));
+  attrs_.insert(std::make_pair("disabled", "false"));
+  attrs_.insert(std::make_pair("focusable", "false"));
 
-    // add for the styles
-    styles_.insert(std::make_pair("color", "#000000"));
-    styles_.insert(std::make_pair("background-color", "#ffffff"));
+  // add for the styles
+  styles_.insert(std::make_pair("color", "#000000"));
+  styles_.insert(std::make_pair("background-color", "#ffffff"));
 }
 } // namespace OHOS::Ace::Framework

@@ -24,21 +24,23 @@
 
 namespace OHOS::Ace::Framework {
 class JSLocalStorage : public AceType {
-    DECLARE_ACE_TYPE(JSLocalStorage, AceType);
+  DECLARE_ACE_TYPE(JSLocalStorage, AceType);
+
 public:
-    JSLocalStorage();
-    ~JSLocalStorage();
+  JSLocalStorage();
+  ~JSLocalStorage();
 
-    static void JSBind(BindingTarget globalObj);
-    static void GetShared(const JSCallbackInfo& info);
+  static void JSBind(BindingTarget globalObj);
+  static void GetShared(const JSCallbackInfo &info);
 
-    static void ConstructorCallback(const JSCallbackInfo& args);
-    static void DestructorCallback(JSLocalStorage* instance);
+  static void ConstructorCallback(const JSCallbackInfo &args);
+  static void DestructorCallback(JSLocalStorage *instance);
 
-    static void AddStorage(int32_t key, const JSRef<JSObject>& value);
-    static void RemoveStorage(int32_t key);
+  static void AddStorage(int32_t key, const JSRef<JSObject> &value);
+  static void RemoveStorage(int32_t key);
+
 private:
-    static thread_local std::unordered_map<int32_t, JSRef<JSObject>> storages_;
+  static thread_local std::unordered_map<int32_t, JSRef<JSObject>> storages_;
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_LOCAL_STORAGE_H

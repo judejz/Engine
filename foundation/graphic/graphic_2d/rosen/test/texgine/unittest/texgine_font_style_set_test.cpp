@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
 #include <gmock/gmock.h>
+#include <gtest/gtest.h>
 
 #include "texgine_font_style_set.h"
 
@@ -24,25 +24,23 @@ using namespace testing::ext;
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-class TexgineFontStyleSetTest : public testing::Test {
-};
+class TexgineFontStyleSetTest : public testing::Test {};
 
 /**
  * @tc.name:Count
  * @tc.desc: Verify the Count
  * @tc.type:FUNC
  */
-HWTEST_F(TexgineFontStyleSetTest, Count, TestSize.Level1)
-{
-    EXPECT_NO_THROW({
-        std::shared_ptr<TexgineFontStyleSet> tfss1 =
-            std::make_shared<TexgineFontStyleSet>(nullptr);
-        tfss1->Count();
+HWTEST_F(TexgineFontStyleSetTest, Count, TestSize.Level1) {
+  EXPECT_NO_THROW({
+    std::shared_ptr<TexgineFontStyleSet> tfss1 =
+        std::make_shared<TexgineFontStyleSet>(nullptr);
+    tfss1->Count();
 
-        std::shared_ptr<TexgineFontStyleSet> tfss2 =
-            std::make_shared<TexgineFontStyleSet>(RSFontStyleSet::CreateEmpty());
-        tfss2->Count();
-    });
+    std::shared_ptr<TexgineFontStyleSet> tfss2 =
+        std::make_shared<TexgineFontStyleSet>(RSFontStyleSet::CreateEmpty());
+    tfss2->Count();
+  });
 }
 
 /**
@@ -50,27 +48,26 @@ HWTEST_F(TexgineFontStyleSetTest, Count, TestSize.Level1)
  * @tc.desc: Verify the GetStyle
  * @tc.type:FUNC
  */
-HWTEST_F(TexgineFontStyleSetTest, GetStyle, TestSize.Level1)
-{
-    std::shared_ptr<TexgineFontStyle> tfs = std::make_shared<TexgineFontStyle>();
-    std::shared_ptr<TexgineString> name = std::make_shared<TexgineString>();
-    EXPECT_NO_THROW({
-        std::shared_ptr<TexgineFontStyleSet> tfss1 =
-            std::make_shared<TexgineFontStyleSet>(nullptr);
-        tfss1->GetStyle(0, tfs, name);
+HWTEST_F(TexgineFontStyleSetTest, GetStyle, TestSize.Level1) {
+  std::shared_ptr<TexgineFontStyle> tfs = std::make_shared<TexgineFontStyle>();
+  std::shared_ptr<TexgineString> name = std::make_shared<TexgineString>();
+  EXPECT_NO_THROW({
+    std::shared_ptr<TexgineFontStyleSet> tfss1 =
+        std::make_shared<TexgineFontStyleSet>(nullptr);
+    tfss1->GetStyle(0, tfs, name);
 
-        std::shared_ptr<TexgineFontStyleSet> tfss2 =
-            std::make_shared<TexgineFontStyleSet>(RSFontStyleSet::CreateEmpty());
-        tfss2->GetStyle(0, nullptr, name);
+    std::shared_ptr<TexgineFontStyleSet> tfss2 =
+        std::make_shared<TexgineFontStyleSet>(RSFontStyleSet::CreateEmpty());
+    tfss2->GetStyle(0, nullptr, name);
 
-        std::shared_ptr<TexgineFontStyleSet> tfss3 =
-            std::make_shared<TexgineFontStyleSet>(RSFontStyleSet::CreateEmpty());
-        tfss3->GetStyle(0, tfs, nullptr);
+    std::shared_ptr<TexgineFontStyleSet> tfss3 =
+        std::make_shared<TexgineFontStyleSet>(RSFontStyleSet::CreateEmpty());
+    tfss3->GetStyle(0, tfs, nullptr);
 
-        std::shared_ptr<TexgineFontStyleSet> tfss4 =
-            std::make_shared<TexgineFontStyleSet>(RSFontStyleSet::CreateEmpty());
-        tfss4->GetStyle(0, tfs, name);
-    });
+    std::shared_ptr<TexgineFontStyleSet> tfss4 =
+        std::make_shared<TexgineFontStyleSet>(RSFontStyleSet::CreateEmpty());
+    tfss4->GetStyle(0, tfs, name);
+  });
 }
 
 /**
@@ -78,17 +75,16 @@ HWTEST_F(TexgineFontStyleSetTest, GetStyle, TestSize.Level1)
  * @tc.desc: Verify the CreateTypeface
  * @tc.type:FUNC
  */
-HWTEST_F(TexgineFontStyleSetTest, CreateTypeface, TestSize.Level1)
-{
-    EXPECT_NO_THROW({
-        std::shared_ptr<TexgineFontStyleSet> tfss1 =
-            std::make_shared<TexgineFontStyleSet>(nullptr);
-        tfss1->CreateTypeface(0);
+HWTEST_F(TexgineFontStyleSetTest, CreateTypeface, TestSize.Level1) {
+  EXPECT_NO_THROW({
+    std::shared_ptr<TexgineFontStyleSet> tfss1 =
+        std::make_shared<TexgineFontStyleSet>(nullptr);
+    tfss1->CreateTypeface(0);
 
-        std::shared_ptr<TexgineFontStyleSet> tfss2 =
-            std::make_shared<TexgineFontStyleSet>(RSFontStyleSet::CreateEmpty());
-        tfss2->CreateTypeface(0);
-    });
+    std::shared_ptr<TexgineFontStyleSet> tfss2 =
+        std::make_shared<TexgineFontStyleSet>(RSFontStyleSet::CreateEmpty());
+    tfss2->CreateTypeface(0);
+  });
 }
 
 /**
@@ -96,27 +92,26 @@ HWTEST_F(TexgineFontStyleSetTest, CreateTypeface, TestSize.Level1)
  * @tc.desc: Verify the MatchStyle
  * @tc.type:FUNC
  */
-HWTEST_F(TexgineFontStyleSetTest, MatchStyle, TestSize.Level1)
-{
-    std::shared_ptr<TexgineFontStyle> tfs = std::make_shared<TexgineFontStyle>();
-    EXPECT_NO_THROW({
-        std::shared_ptr<TexgineFontStyleSet> tfss1 =
-            std::make_shared<TexgineFontStyleSet>(nullptr);
-        tfss1->MatchStyle(tfs);
+HWTEST_F(TexgineFontStyleSetTest, MatchStyle, TestSize.Level1) {
+  std::shared_ptr<TexgineFontStyle> tfs = std::make_shared<TexgineFontStyle>();
+  EXPECT_NO_THROW({
+    std::shared_ptr<TexgineFontStyleSet> tfss1 =
+        std::make_shared<TexgineFontStyleSet>(nullptr);
+    tfss1->MatchStyle(tfs);
 
-        std::shared_ptr<TexgineFontStyleSet> tfss2 =
-            std::make_shared<TexgineFontStyleSet>(RSFontStyleSet::CreateEmpty());
-        tfss2->MatchStyle(nullptr);
+    std::shared_ptr<TexgineFontStyleSet> tfss2 =
+        std::make_shared<TexgineFontStyleSet>(RSFontStyleSet::CreateEmpty());
+    tfss2->MatchStyle(nullptr);
 
-        std::shared_ptr<TexgineFontStyleSet> tfss3 =
-            std::make_shared<TexgineFontStyleSet>(RSFontStyleSet::CreateEmpty());
-        tfss3->MatchStyle(tfs);
+    std::shared_ptr<TexgineFontStyleSet> tfss3 =
+        std::make_shared<TexgineFontStyleSet>(RSFontStyleSet::CreateEmpty());
+    tfss3->MatchStyle(tfs);
 
-        tfs->SetFontStyle(nullptr);
-        std::shared_ptr<TexgineFontStyleSet> tfss4 =
-            std::make_shared<TexgineFontStyleSet>(RSFontStyleSet::CreateEmpty());
-        tfss4->MatchStyle(tfs);
-    });
+    tfs->SetFontStyle(nullptr);
+    std::shared_ptr<TexgineFontStyleSet> tfss4 =
+        std::make_shared<TexgineFontStyleSet>(RSFontStyleSet::CreateEmpty());
+    tfss4->MatchStyle(tfs);
+  });
 }
 } // namespace TextEngine
 } // namespace Rosen

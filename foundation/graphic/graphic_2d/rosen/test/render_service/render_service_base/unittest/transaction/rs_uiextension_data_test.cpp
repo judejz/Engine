@@ -30,10 +30,10 @@ constexpr uint32_t DEFAULT_UIEXTENSION_PID = 2;
 
 class RSUIExtensionDataTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSUIExtensionDataTest::SetUpTestCase() {}
@@ -47,37 +47,38 @@ void RSUIExtensionDataTest::TearDown() {}
  * @tc.type:FUNC
  * @tc.require: issueIAAOIJ
  */
-HWTEST_F(RSUIExtensionDataTest, MarshallingOneNodeTest, TestSize.Level1)
-{
-    Parcel parcel;
-    RSUIExtensionData uiExtensionData;
-    auto& secData = uiExtensionData.secData_;
-    NodeId id = 1;
-    secData.insert(std::make_pair(id, std::vector<SecSurfaceInfo>()));
-    SecSurfaceInfo surfaceInfo;
-    secData[id].push_back(surfaceInfo);
-    secData[id][0].uiExtensionRectInfo.relativeCoords.SetAll(0, 0, DEFAULT_WIDTH, DEFAULT_HEIGHT);
-    secData[id][0].hostPid = DEFAULT_HOST_PID;
-    secData[id][0].uiExtensionPid = DEFAULT_UIEXTENSION_PID;
+HWTEST_F(RSUIExtensionDataTest, MarshallingOneNodeTest, TestSize.Level1) {
+  Parcel parcel;
+  RSUIExtensionData uiExtensionData;
+  auto &secData = uiExtensionData.secData_;
+  NodeId id = 1;
+  secData.insert(std::make_pair(id, std::vector<SecSurfaceInfo>()));
+  SecSurfaceInfo surfaceInfo;
+  secData[id].push_back(surfaceInfo);
+  secData[id][0].uiExtensionRectInfo.relativeCoords.SetAll(0, 0, DEFAULT_WIDTH,
+                                                           DEFAULT_HEIGHT);
+  secData[id][0].hostPid = DEFAULT_HOST_PID;
+  secData[id][0].uiExtensionPid = DEFAULT_UIEXTENSION_PID;
 
-    SecRectInfo rectInfo;
-    rectInfo.relativeCoords.SetAll(0, 0, DEFAULT_WIDTH, DEFAULT_HEIGHT);
-    secData[id][0].upperNodes.push_back(rectInfo);
+  SecRectInfo rectInfo;
+  rectInfo.relativeCoords.SetAll(0, 0, DEFAULT_WIDTH, DEFAULT_HEIGHT);
+  secData[id][0].upperNodes.push_back(rectInfo);
 
-    uiExtensionData.Marshalling(parcel);
-    auto result = RSUIExtensionData::Unmarshalling(parcel);
-    auto resultData = result->GetSecData();
+  uiExtensionData.Marshalling(parcel);
+  auto result = RSUIExtensionData::Unmarshalling(parcel);
+  auto resultData = result->GetSecData();
 
-    ASSERT_EQ(secData.size(), resultData.size());
-    ASSERT_EQ(secData[id].size(), resultData[id].size());
-    ASSERT_EQ(secData[id][0].uiExtensionRectInfo.relativeCoords.GetWidth(),
-        resultData[id][0].uiExtensionRectInfo.relativeCoords.GetWidth());
-    ASSERT_EQ(secData[id][0].hostPid, resultData[id][0].hostPid);
-    ASSERT_EQ(secData[id][0].uiExtensionPid, resultData[id][0].uiExtensionPid);
+  ASSERT_EQ(secData.size(), resultData.size());
+  ASSERT_EQ(secData[id].size(), resultData[id].size());
+  ASSERT_EQ(secData[id][0].uiExtensionRectInfo.relativeCoords.GetWidth(),
+            resultData[id][0].uiExtensionRectInfo.relativeCoords.GetWidth());
+  ASSERT_EQ(secData[id][0].hostPid, resultData[id][0].hostPid);
+  ASSERT_EQ(secData[id][0].uiExtensionPid, resultData[id][0].uiExtensionPid);
 
-    ASSERT_EQ(secData[id][0].upperNodes.size(), resultData[id][0].upperNodes.size());
-    ASSERT_EQ(secData[id][0].upperNodes[0].relativeCoords.GetWidth(),
-        resultData[id][0].upperNodes[0].relativeCoords.GetWidth());
+  ASSERT_EQ(secData[id][0].upperNodes.size(),
+            resultData[id][0].upperNodes.size());
+  ASSERT_EQ(secData[id][0].upperNodes[0].relativeCoords.GetWidth(),
+            resultData[id][0].upperNodes[0].relativeCoords.GetWidth());
 }
 
 /**
@@ -86,49 +87,50 @@ HWTEST_F(RSUIExtensionDataTest, MarshallingOneNodeTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueIAAOIJ
  */
-HWTEST_F(RSUIExtensionDataTest, MarshallingMultipleNodesTest, TestSize.Level1)
-{
-    Parcel parcel;
-    RSUIExtensionData uiExtensionData;
-    auto& secData = uiExtensionData.secData_;
-    NodeId id1 = 1;
-    NodeId id2 = 2;
-    secData.insert(std::make_pair(id1, std::vector<SecSurfaceInfo>()));
-    SecSurfaceInfo surfaceInfo1;
-    secData[id1].push_back(surfaceInfo1);
-    secData[id1][0].uiExtensionRectInfo.relativeCoords.SetAll(0, 0, 0, 0);
-    secData[id1][0].hostPid = 0;
-    secData[id1][0].uiExtensionPid = 0;
+HWTEST_F(RSUIExtensionDataTest, MarshallingMultipleNodesTest, TestSize.Level1) {
+  Parcel parcel;
+  RSUIExtensionData uiExtensionData;
+  auto &secData = uiExtensionData.secData_;
+  NodeId id1 = 1;
+  NodeId id2 = 2;
+  secData.insert(std::make_pair(id1, std::vector<SecSurfaceInfo>()));
+  SecSurfaceInfo surfaceInfo1;
+  secData[id1].push_back(surfaceInfo1);
+  secData[id1][0].uiExtensionRectInfo.relativeCoords.SetAll(0, 0, 0, 0);
+  secData[id1][0].hostPid = 0;
+  secData[id1][0].uiExtensionPid = 0;
 
-    secData.insert(std::make_pair(id2, std::vector<SecSurfaceInfo>()));
-    SecSurfaceInfo surfaceInfo2;
-    secData[id2].push_back(surfaceInfo2);
-    secData[id2][0].uiExtensionRectInfo.relativeCoords.SetAll(0, 0, DEFAULT_WIDTH, DEFAULT_HEIGHT);
-    secData[id2][0].hostPid = DEFAULT_HOST_PID;
-    secData[id2][0].uiExtensionPid = DEFAULT_UIEXTENSION_PID;
+  secData.insert(std::make_pair(id2, std::vector<SecSurfaceInfo>()));
+  SecSurfaceInfo surfaceInfo2;
+  secData[id2].push_back(surfaceInfo2);
+  secData[id2][0].uiExtensionRectInfo.relativeCoords.SetAll(0, 0, DEFAULT_WIDTH,
+                                                            DEFAULT_HEIGHT);
+  secData[id2][0].hostPid = DEFAULT_HOST_PID;
+  secData[id2][0].uiExtensionPid = DEFAULT_UIEXTENSION_PID;
 
-    SecRectInfo rectInfo;
-    rectInfo.relativeCoords.SetAll(0, 0, DEFAULT_WIDTH, DEFAULT_HEIGHT);
-    secData[id2][0].upperNodes.push_back(rectInfo);
+  SecRectInfo rectInfo;
+  rectInfo.relativeCoords.SetAll(0, 0, DEFAULT_WIDTH, DEFAULT_HEIGHT);
+  secData[id2][0].upperNodes.push_back(rectInfo);
 
-    uiExtensionData.Marshalling(parcel);
-    auto result = RSUIExtensionData::Unmarshalling(parcel);
-    ASSERT_NE(result, nullptr);
+  uiExtensionData.Marshalling(parcel);
+  auto result = RSUIExtensionData::Unmarshalling(parcel);
+  ASSERT_NE(result, nullptr);
 
-    auto resultData = result->GetSecData();
+  auto resultData = result->GetSecData();
 
-    ASSERT_EQ(secData.size(), resultData.size());
+  ASSERT_EQ(secData.size(), resultData.size());
 
-    ASSERT_EQ(secData[id1].size(), resultData[id1].size());
-    ASSERT_EQ(secData[id1][0].uiExtensionRectInfo.relativeCoords.GetWidth(),
-        resultData[id1][0].uiExtensionRectInfo.relativeCoords.GetWidth());
-    ASSERT_EQ(secData[id1][0].hostPid, resultData[id1][0].hostPid);
-    ASSERT_EQ(secData[id1][0].uiExtensionPid, resultData[id1][0].uiExtensionPid);
+  ASSERT_EQ(secData[id1].size(), resultData[id1].size());
+  ASSERT_EQ(secData[id1][0].uiExtensionRectInfo.relativeCoords.GetWidth(),
+            resultData[id1][0].uiExtensionRectInfo.relativeCoords.GetWidth());
+  ASSERT_EQ(secData[id1][0].hostPid, resultData[id1][0].hostPid);
+  ASSERT_EQ(secData[id1][0].uiExtensionPid, resultData[id1][0].uiExtensionPid);
 
-    ASSERT_EQ(secData[id2].size(), resultData[id2].size());
-    ASSERT_EQ(secData[id2][0].upperNodes.size(), resultData[id2][0].upperNodes.size());
-    ASSERT_EQ(secData[id2][0].upperNodes[0].relativeCoords.GetWidth(),
-        resultData[id2][0].upperNodes[0].relativeCoords.GetWidth());
+  ASSERT_EQ(secData[id2].size(), resultData[id2].size());
+  ASSERT_EQ(secData[id2][0].upperNodes.size(),
+            resultData[id2][0].upperNodes.size());
+  ASSERT_EQ(secData[id2][0].upperNodes[0].relativeCoords.GetWidth(),
+            resultData[id2][0].upperNodes[0].relativeCoords.GetWidth());
 }
 } // namespace Rosen
 } // namespace OHOS

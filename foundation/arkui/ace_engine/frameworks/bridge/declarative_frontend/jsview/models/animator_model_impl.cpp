@@ -25,87 +25,94 @@
 
 namespace OHOS::Ace::Framework {
 namespace {
-RefPtr<JsAcePage> GetCurrentPage()
-{
+RefPtr<JsAcePage> GetCurrentPage() {
 #ifdef USE_ARK_ENGINE
-    auto page = JsiDeclarativeEngineInstance::GetStagingPage(Container::CurrentId());
-    return page;
+  auto page =
+      JsiDeclarativeEngineInstance::GetStagingPage(Container::CurrentId());
+  return page;
 #endif
-    return nullptr;
+  return nullptr;
 }
 } // namespace
 
-void AnimatorModelImpl::Create(const std::string& animatorId)
-{
-    auto page = GetCurrentPage();
-    CHECK_NULL_VOID(page);
-    auto animatorInfo = page->GetAnimatorInfo(animatorId);
-    if (!animatorInfo) {
-        animatorInfo = AceType::MakeRefPtr<AnimatorInfo>();
-        auto animator = CREATE_ANIMATOR();
-        animatorInfo->SetAnimator(animator);
-        page->AddAnimatorInfo(animatorId, animatorInfo);
-    }
+void AnimatorModelImpl::Create(const std::string &animatorId) {
+  auto page = GetCurrentPage();
+  CHECK_NULL_VOID(page);
+  auto animatorInfo = page->GetAnimatorInfo(animatorId);
+  if (!animatorInfo) {
+    animatorInfo = AceType::MakeRefPtr<AnimatorInfo>();
+    auto animator = CREATE_ANIMATOR();
+    animatorInfo->SetAnimator(animator);
+    page->AddAnimatorInfo(animatorId, animatorInfo);
+  }
 }
 
-RefPtr<AnimatorInfo> AnimatorModelImpl::GetAnimatorInfo(const std::string& animatorId)
-{
-    auto page = GetCurrentPage();
-    CHECK_NULL_RETURN(page, nullptr);
-    auto animatorInfo = page->GetAnimatorInfo(animatorId);
-    return animatorInfo;
+RefPtr<AnimatorInfo>
+AnimatorModelImpl::GetAnimatorInfo(const std::string &animatorId) {
+  auto page = GetCurrentPage();
+  CHECK_NULL_RETURN(page, nullptr);
+  auto animatorInfo = page->GetAnimatorInfo(animatorId);
+  return animatorInfo;
 }
 
-void AnimatorModelImpl::AddEventListener(
-    std::function<void()>&& callback, EventOperation operation, const std::string& animatorId)
-{
-    auto animatorInfo = GetAnimatorInfo(animatorId);
-    CHECK_NULL_VOID(animatorInfo);
-    auto animator = animatorInfo->GetAnimator();
-    CHECK_NULL_VOID(animatorInfo);
-    auto pipelineContext = AceType::DynamicCast<PipelineContext>(PipelineBase::GetCurrentContext());
-    CHECK_NULL_VOID(pipelineContext);
-    WeakPtr<PipelineContext> weakContext = WeakPtr<PipelineContext>(pipelineContext);
-    auto eventMarker = callback ? EventMarker(std::move(callback)) : EventMarker();
-    switch (operation) {
-        case EventOperation::START:
-            animator->ClearStartListeners();
-            if (!eventMarker.IsEmpty()) {
-                animator->AddStartListener(
-                    [eventMarker, weakContext] { AceAsyncEvent<void()>::Create(eventMarker, weakContext)(); });
-            }
-            break;
-        case EventOperation::PAUSE:
-            animator->ClearPauseListeners();
-            if (!eventMarker.IsEmpty()) {
-                animator->AddPauseListener(
-                    [eventMarker, weakContext] { AceAsyncEvent<void()>::Create(eventMarker, weakContext)(); });
-            }
-            break;
-        case EventOperation::REPEAT:
-            animator->ClearRepeatListeners();
-            if (!eventMarker.IsEmpty()) {
-                animator->AddRepeatListener(
-                    [eventMarker, weakContext] { AceAsyncEvent<void()>::Create(eventMarker, weakContext)(); });
-            }
-            break;
-        case EventOperation::CANCEL:
-            animator->ClearIdleListeners();
-            if (!eventMarker.IsEmpty()) {
-                animator->AddIdleListener(
-                    [eventMarker, weakContext] { AceAsyncEvent<void()>::Create(eventMarker, weakContext)(); });
-            }
-            break;
-        case EventOperation::FINISH:
-            animator->ClearStopListeners();
-            if (!eventMarker.IsEmpty()) {
-                animator->AddStopListener(
-                    [eventMarker, weakContext] { AceAsyncEvent<void()>::Create(eventMarker, weakContext)(); });
-            }
-            break;
-        case EventOperation::NONE:
-        default:
-            break;
+void AnimatorModelImpl::AddEventListener(std::function<void()> &&callback,
+                                         EventOperation operation,
+                                         const std::string &animatorId) {
+  auto animatorInfo = GetAnimatorInfo(animatorId);
+  CHECK_NULL_VOID(animatorInfo);
+  auto animator = animatorInfo->GetAnimator();
+  CHECK_NULL_VOID(animatorInfo);
+  auto pipelineContext =
+      AceType::DynamicCast<PipelineContext>(PipelineBase::GetCurrentContext());
+  CHECK_NULL_VOID(pipelineContext);
+  WeakPtr<PipelineContext> weakContext =
+      WeakPtr<PipelineContext>(pipelineContext);
+  auto eventMarker =
+      callback ? EventMarker(std::move(callback)) : EventMarker();
+  switch (operation) {
+  case EventOperation::START:
+    animator->ClearStartListeners();
+    if (!eventMarker.IsEmpty()) {
+      animator->AddStartListener([eventMarker, weakContext] {
+        AceAsyncEvent<void()>::Create(eventMarker, weakContext)();
+      });
     }
+    break;
+  case EventOperation::PAUSE:
+    animator->ClearPauseListeners();
+    if (!eventMarker.IsEmpty()) {
+      animator->AddPauseListener([eventMarker, weakContext] {
+        AceAsyncEvent<void()>::Create(eventMarker, weakContext)();
+      });
+    }
+    break;
+  case EventOperation::REPEAT:
+    animator->ClearRepeatListeners();
+    if (!eventMarker.IsEmpty()) {
+      animator->AddRepeatListener([eventMarker, weakContext] {
+        AceAsyncEvent<void()>::Create(eventMarker, weakContext)();
+      });
+    }
+    break;
+  case EventOperation::CANCEL:
+    animator->ClearIdleListeners();
+    if (!eventMarker.IsEmpty()) {
+      animator->AddIdleListener([eventMarker, weakContext] {
+        AceAsyncEvent<void()>::Create(eventMarker, weakContext)();
+      });
+    }
+    break;
+  case EventOperation::FINISH:
+    animator->ClearStopListeners();
+    if (!eventMarker.IsEmpty()) {
+      animator->AddStopListener([eventMarker, weakContext] {
+        AceAsyncEvent<void()>::Create(eventMarker, weakContext)();
+      });
+    }
+    break;
+  case EventOperation::NONE:
+  default:
+    break;
+  }
 }
 } // namespace OHOS::Ace::Framework

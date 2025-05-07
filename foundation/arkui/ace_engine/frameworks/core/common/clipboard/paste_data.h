@@ -20,11 +20,11 @@
 
 namespace OHOS::Ace {
 class PasteDataMix : public AceType {
-    DECLARE_ACE_TYPE(PasteDataMix, AceType);
+  DECLARE_ACE_TYPE(PasteDataMix, AceType);
 
 public:
-    PasteDataMix() = default;
-    ~PasteDataMix() = default;
+  PasteDataMix() = default;
+  ~PasteDataMix() = default;
 };
 } // namespace OHOS::Ace
 #endif

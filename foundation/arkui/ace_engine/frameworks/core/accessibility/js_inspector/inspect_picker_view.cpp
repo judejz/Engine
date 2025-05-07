@@ -18,35 +18,34 @@
 #include "frameworks/bridge/common/utils/utils.h"
 
 namespace OHOS::Ace::Framework {
-InspectPickerView::InspectPickerView(NodeId nodeId, const std::string& nodeName) : InspectNode(nodeId, nodeName) {
-}
+InspectPickerView::InspectPickerView(NodeId nodeId, const std::string &nodeName)
+    : InspectNode(nodeId, nodeName) {}
 
-void InspectPickerView::PackAttrAndStyle()
-{
-    // add for the attrs
-    attrs_.insert(std::make_pair("type", "text"));
-    attrs_.insert(std::make_pair("disabled", "false"));
-    attrs_.insert(std::make_pair("focusable", "true"));
-    // type is text
-    attrs_.insert(std::make_pair("selected", "0"));
-    // type is date
-    attrs_.insert(std::make_pair("start", "1970-1-1"));
-    attrs_.insert(std::make_pair("end", "2100-12-31"));
-    attrs_.insert(std::make_pair("lunar", "false"));
-    attrs_.insert(std::make_pair("lunarswitch", "false"));
-    // type is time
-    attrs_.insert(std::make_pair("containsecond", "false"));
-    attrs_.insert(std::make_pair("hours", "24"));
+void InspectPickerView::PackAttrAndStyle() {
+  // add for the attrs
+  attrs_.insert(std::make_pair("type", "text"));
+  attrs_.insert(std::make_pair("disabled", "false"));
+  attrs_.insert(std::make_pair("focusable", "true"));
+  // type is text
+  attrs_.insert(std::make_pair("selected", "0"));
+  // type is date
+  attrs_.insert(std::make_pair("start", "1970-1-1"));
+  attrs_.insert(std::make_pair("end", "2100-12-31"));
+  attrs_.insert(std::make_pair("lunar", "false"));
+  attrs_.insert(std::make_pair("lunarswitch", "false"));
+  // type is time
+  attrs_.insert(std::make_pair("containsecond", "false"));
+  attrs_.insert(std::make_pair("hours", "24"));
 
-    // add for the styles
-    styles_.insert(std::make_pair("color", "#808080"));
-    styles_.insert(std::make_pair("font-size", "30px"));
-    styles_.insert(std::make_pair("selected-color", "#ffffff"));
-    styles_.insert(std::make_pair("selected-font-size", "38px"));
-    styles_.insert(std::make_pair("focus-color", "#ffffff"));
-    styles_.insert(std::make_pair("focus-font-size", "38px"));
-    styles_.insert(std::make_pair("disappear-color", "#ffffff"));
-    styles_.insert(std::make_pair("disappear-font-size", "14px"));
-    styles_.insert(std::make_pair("font-family", "sans-serif"));
+  // add for the styles
+  styles_.insert(std::make_pair("color", "#808080"));
+  styles_.insert(std::make_pair("font-size", "30px"));
+  styles_.insert(std::make_pair("selected-color", "#ffffff"));
+  styles_.insert(std::make_pair("selected-font-size", "38px"));
+  styles_.insert(std::make_pair("focus-color", "#ffffff"));
+  styles_.insert(std::make_pair("focus-font-size", "38px"));
+  styles_.insert(std::make_pair("disappear-color", "#ffffff"));
+  styles_.insert(std::make_pair("disappear-font-size", "14px"));
+  styles_.insert(std::make_pair("font-family", "sans-serif"));
 }
 } // namespace OHOS::Ace::Framework

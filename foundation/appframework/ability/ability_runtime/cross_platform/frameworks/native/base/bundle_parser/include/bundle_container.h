@@ -30,22 +30,26 @@ namespace OHOS {
 namespace AppExecFwk {
 class BundleContainer {
 public:
-    BundleContainer();
-    virtual ~BundleContainer();
+  BundleContainer();
+  virtual ~BundleContainer();
 
 public:
-    void LoadBundleInfos(const std::list<std::vector<uint8_t>>& bufList);
-    std::shared_ptr<ApplicationInfo> GetApplicationInfo() const;
-    std::shared_ptr<BundleInfo> GetBundleInfo() const;
-    std::shared_ptr<HapModuleInfo> GetHapModuleInfo(const std::string& modulePackage) const;
-    std::shared_ptr<AbilityInfo> GetAbilityInfo(const std::string& moduleName, const std::string& abilityName) const;
-    std::vector<std::shared_ptr<AbilityInfo>> GetAbilityInfos() const;
-    void dump(const std::string& pathName);
-    void SetAppCodePath(const std::string& codePath);
-    void SetPidAndUid(int32_t pid, int32_t uid);
-    std::string GetBundleName() const;
+  void LoadBundleInfos(const std::list<std::vector<uint8_t>> &bufList);
+  std::shared_ptr<ApplicationInfo> GetApplicationInfo() const;
+  std::shared_ptr<BundleInfo> GetBundleInfo() const;
+  std::shared_ptr<HapModuleInfo>
+  GetHapModuleInfo(const std::string &modulePackage) const;
+  std::shared_ptr<AbilityInfo>
+  GetAbilityInfo(const std::string &moduleName,
+                 const std::string &abilityName) const;
+  std::vector<std::shared_ptr<AbilityInfo>> GetAbilityInfos() const;
+  void dump(const std::string &pathName);
+  void SetAppCodePath(const std::string &codePath);
+  void SetPidAndUid(int32_t pid, int32_t uid);
+  std::string GetBundleName() const;
+
 private:
-    std::shared_ptr<InnerBundleInfo> bundleInfo_ = nullptr;
+  std::shared_ptr<InnerBundleInfo> bundleInfo_ = nullptr;
 };
 } // namespace AppExecFwk
 } // namespace OHOS

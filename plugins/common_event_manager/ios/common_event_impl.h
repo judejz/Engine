@@ -22,12 +22,15 @@ namespace OHOS {
 namespace Plugin {
 class CommonEventImpl final : public CommonEventInterface {
 public:
-    CommonEventImpl() = default;
-    ~CommonEventImpl() override = default;
-    void PublishCommonEvent(
-        const std::string& event, const std::string& commonEventPublishData, AsyncCallbackInfo* ptr) override;
-    void SubscribeCommonEvent(const std::string& key, const std::vector<std::string>& events) override;
-    void UnSubscribeCommonEvent(const std::string& key, AsyncCallbackInfo* ptr) override;
+  CommonEventImpl() = default;
+  ~CommonEventImpl() override = default;
+  void PublishCommonEvent(const std::string &event,
+                          const std::string &commonEventPublishData,
+                          AsyncCallbackInfo *ptr) override;
+  void SubscribeCommonEvent(const std::string &key,
+                            const std::vector<std::string> &events) override;
+  void UnSubscribeCommonEvent(const std::string &key,
+                              AsyncCallbackInfo *ptr) override;
 };
 } // namespace Plugin
 } // namespace OHOS

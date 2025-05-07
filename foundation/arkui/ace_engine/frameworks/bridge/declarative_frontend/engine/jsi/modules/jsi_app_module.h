@@ -23,7 +23,8 @@
 
 namespace OHOS::Ace::Framework {
 
-void InitAppModule(const shared_ptr<JsRuntime>& runtime, shared_ptr<JsValue>& moduleObj);
+void InitAppModule(const shared_ptr<JsRuntime> &runtime,
+                   shared_ptr<JsValue> &moduleObj);
 
 } // namespace OHOS::Ace::Framework
 

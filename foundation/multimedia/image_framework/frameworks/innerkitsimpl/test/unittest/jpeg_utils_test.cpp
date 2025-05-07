@@ -12,19 +12,19 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-#include "gtest/gtest.h"
-#include "jpeg_utils.h"
 #include "buffer_source_stream.h"
 #include "image_packer.h"
 #include "jpeg_decoder.h"
+#include "jpeg_utils.h"
+#include "gtest/gtest.h"
 
 using namespace testing::ext;
 namespace OHOS {
 namespace ImagePlugin {
 class JpegUtilsTest : public testing::Test {
 public:
-    JpegUtilsTest() {}
-    ~JpegUtilsTest() {}
+  JpegUtilsTest() {}
+  ~JpegUtilsTest() {}
 };
 
 /**
@@ -32,13 +32,12 @@ public:
  * @tc.desc: Test of FillInputBuffer
  * @tc.type: FUNC
  */
-HWTEST_F(JpegUtilsTest, FillInputBufferTest001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "JpegUtilsTest: FillInputBufferTest001 start";
-    j_decompress_ptr dinfo = nullptr;
-    boolean ret = ImagePlugin::FillInputBuffer(dinfo);
-    EXPECT_EQ(ret, FALSE);
-    GTEST_LOG_(INFO) << "JpegUtilsTest: FillInputBufferTest001 end";
+HWTEST_F(JpegUtilsTest, FillInputBufferTest001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "JpegUtilsTest: FillInputBufferTest001 start";
+  j_decompress_ptr dinfo = nullptr;
+  boolean ret = ImagePlugin::FillInputBuffer(dinfo);
+  EXPECT_EQ(ret, FALSE);
+  GTEST_LOG_(INFO) << "JpegUtilsTest: FillInputBufferTest001 end";
 }
 
 /**
@@ -46,13 +45,12 @@ HWTEST_F(JpegUtilsTest, FillInputBufferTest001, TestSize.Level3)
  * @tc.desc: Test of SkipInputData
  * @tc.type: FUNC
  */
-HWTEST_F(JpegUtilsTest, SkipInputDataTest001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "JpegUtilsTest: SkipInputDataTest001 start";
-    j_decompress_ptr dinfo = nullptr;
-    long numBytes = 0;
-    ImagePlugin::SkipInputData(dinfo, numBytes);
-    GTEST_LOG_(INFO) << "JpegUtilsTest: SkipInputDataTest001 end";
+HWTEST_F(JpegUtilsTest, SkipInputDataTest001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "JpegUtilsTest: SkipInputDataTest001 start";
+  j_decompress_ptr dinfo = nullptr;
+  long numBytes = 0;
+  ImagePlugin::SkipInputData(dinfo, numBytes);
+  GTEST_LOG_(INFO) << "JpegUtilsTest: SkipInputDataTest001 end";
 }
 
 /**
@@ -60,12 +58,11 @@ HWTEST_F(JpegUtilsTest, SkipInputDataTest001, TestSize.Level3)
  * @tc.desc: Test of TermSrcStream
  * @tc.type: FUNC
  */
-HWTEST_F(JpegUtilsTest, TermSrcStreamTest001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "JpegUtilsTest: TermSrcStreamTest001 start";
-    j_decompress_ptr dinfo = nullptr;
-    ImagePlugin::TermSrcStream(dinfo);
-    GTEST_LOG_(INFO) << "JpegUtilsTest: TermSrcStreamTest001 end";
+HWTEST_F(JpegUtilsTest, TermSrcStreamTest001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "JpegUtilsTest: TermSrcStreamTest001 start";
+  j_decompress_ptr dinfo = nullptr;
+  ImagePlugin::TermSrcStream(dinfo);
+  GTEST_LOG_(INFO) << "JpegUtilsTest: TermSrcStreamTest001 end";
 }
 
 /**
@@ -73,12 +70,11 @@ HWTEST_F(JpegUtilsTest, TermSrcStreamTest001, TestSize.Level3)
  * @tc.desc: Test of InitDstStream
  * @tc.type: FUNC
  */
-HWTEST_F(JpegUtilsTest, InitDstStreamTest001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "JpegUtilsTest: InitDstStreamTest001 start";
-    j_compress_ptr cinfo = nullptr;
-    ImagePlugin::InitDstStream(cinfo);
-    GTEST_LOG_(INFO) << "JpegUtilsTest: InitDstStreamTest001 end";
+HWTEST_F(JpegUtilsTest, InitDstStreamTest001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "JpegUtilsTest: InitDstStreamTest001 start";
+  j_compress_ptr cinfo = nullptr;
+  ImagePlugin::InitDstStream(cinfo);
+  GTEST_LOG_(INFO) << "JpegUtilsTest: InitDstStreamTest001 end";
 }
 
 /**
@@ -86,13 +82,12 @@ HWTEST_F(JpegUtilsTest, InitDstStreamTest001, TestSize.Level3)
  * @tc.desc: Test of EmptyOutputBuffer
  * @tc.type: FUNC
  */
-HWTEST_F(JpegUtilsTest, EmptyOutputBufferTest001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "JpegUtilsTest: EmptyOutputBufferTest001 start";
-    j_compress_ptr cinfo = nullptr;
-    boolean ret = ImagePlugin::EmptyOutputBuffer(cinfo);
-    ASSERT_EQ(ret, FALSE);
-    GTEST_LOG_(INFO) << "JpegUtilsTest: EmptyOutputBufferTest001 end";
+HWTEST_F(JpegUtilsTest, EmptyOutputBufferTest001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "JpegUtilsTest: EmptyOutputBufferTest001 start";
+  j_compress_ptr cinfo = nullptr;
+  boolean ret = ImagePlugin::EmptyOutputBuffer(cinfo);
+  ASSERT_EQ(ret, FALSE);
+  GTEST_LOG_(INFO) << "JpegUtilsTest: EmptyOutputBufferTest001 end";
 }
 
 /**
@@ -100,12 +95,11 @@ HWTEST_F(JpegUtilsTest, EmptyOutputBufferTest001, TestSize.Level3)
  * @tc.desc: Test of TermDstStream
  * @tc.type: FUNC
  */
-HWTEST_F(JpegUtilsTest, TermDstStreamTest001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "JpegUtilsTest: TermDstStreamTest001 start";
-    j_compress_ptr cinfo = nullptr;
-    ImagePlugin::TermDstStream(cinfo);
-    GTEST_LOG_(INFO) << "JpegUtilsTest: TermDstStreamTest001 end";
+HWTEST_F(JpegUtilsTest, TermDstStreamTest001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "JpegUtilsTest: TermDstStreamTest001 start";
+  j_compress_ptr cinfo = nullptr;
+  ImagePlugin::TermDstStream(cinfo);
+  GTEST_LOG_(INFO) << "JpegUtilsTest: TermDstStreamTest001 end";
 }
 
 /**
@@ -113,13 +107,12 @@ HWTEST_F(JpegUtilsTest, TermDstStreamTest001, TestSize.Level3)
  * @tc.desc: Test of DoubleToString
  * @tc.type: FUNC
  */
-HWTEST_F(JpegUtilsTest, DoubleToStringTest001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "JpegUtilsTest: DoubleToStringTest001 start";
-    double num = 128;
-    std::string result = ImagePlugin::DoubleToString(num);
-    EXPECT_EQ(result, "128.000000");
-    GTEST_LOG_(INFO) << "JpegUtilsTest: DoubleToStringTest001 end";
+HWTEST_F(JpegUtilsTest, DoubleToStringTest001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "JpegUtilsTest: DoubleToStringTest001 start";
+  double num = 128;
+  std::string result = ImagePlugin::DoubleToString(num);
+  EXPECT_EQ(result, "128.000000");
+  GTEST_LOG_(INFO) << "JpegUtilsTest: DoubleToStringTest001 end";
 }
 
 /**
@@ -127,13 +120,12 @@ HWTEST_F(JpegUtilsTest, DoubleToStringTest001, TestSize.Level3)
  * @tc.desc: Test of ErrorExit
  * @tc.type: FUNC
  */
-HWTEST_F(JpegUtilsTest, ErrorExitTest001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "JpegUtilsTest: ErrorExitTest001 start";
-    j_common_ptr dinfo = nullptr;
-    ImagePlugin::ErrorExit(dinfo);
-    EXPECT_EQ(dinfo, nullptr);
-    GTEST_LOG_(INFO) << "JpegUtilsTest: ErrorExitTest001 end";
+HWTEST_F(JpegUtilsTest, ErrorExitTest001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "JpegUtilsTest: ErrorExitTest001 start";
+  j_common_ptr dinfo = nullptr;
+  ImagePlugin::ErrorExit(dinfo);
+  EXPECT_EQ(dinfo, nullptr);
+  GTEST_LOG_(INFO) << "JpegUtilsTest: ErrorExitTest001 end";
 }
 
 /**
@@ -141,13 +133,12 @@ HWTEST_F(JpegUtilsTest, ErrorExitTest001, TestSize.Level3)
  * @tc.desc: Test of OutputErrorMessage
  * @tc.type: FUNC
  */
-HWTEST_F(JpegUtilsTest, OutputErrorMessageTest001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "JpegUtilsTest: OutputErrorMessageTest001 start";
-    j_common_ptr dinfo = nullptr;
-    ImagePlugin::OutputErrorMessage(dinfo);
-    EXPECT_EQ(dinfo, nullptr);
-    GTEST_LOG_(INFO) << "JpegUtilsTest: OutputErrorMessageTest001 end";
+HWTEST_F(JpegUtilsTest, OutputErrorMessageTest001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "JpegUtilsTest: OutputErrorMessageTest001 start";
+  j_common_ptr dinfo = nullptr;
+  ImagePlugin::OutputErrorMessage(dinfo);
+  EXPECT_EQ(dinfo, nullptr);
+  GTEST_LOG_(INFO) << "JpegUtilsTest: OutputErrorMessageTest001 end";
 }
 
 /**
@@ -155,13 +146,12 @@ HWTEST_F(JpegUtilsTest, OutputErrorMessageTest001, TestSize.Level3)
  * @tc.desc: Test of InitSrcStream
  * @tc.type: FUNC
  */
-HWTEST_F(JpegUtilsTest, InitSrcStreamTest001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "JpegUtilsTest: InitSrcStreamTest001 start";
-    j_decompress_ptr dinfo = nullptr;
-    ImagePlugin::InitSrcStream(dinfo);
-    EXPECT_EQ(dinfo, nullptr);
-    GTEST_LOG_(INFO) << "JpegUtilsTest: InitSrcStreamTest001 end";
+HWTEST_F(JpegUtilsTest, InitSrcStreamTest001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "JpegUtilsTest: InitSrcStreamTest001 start";
+  j_decompress_ptr dinfo = nullptr;
+  ImagePlugin::InitSrcStream(dinfo);
+  EXPECT_EQ(dinfo, nullptr);
+  GTEST_LOG_(INFO) << "JpegUtilsTest: InitSrcStreamTest001 end";
 }
 
 /**
@@ -169,16 +159,16 @@ HWTEST_F(JpegUtilsTest, InitSrcStreamTest001, TestSize.Level3)
  * @tc.desc: Test of SkipInputData
  * @tc.type: FUNC
  */
-HWTEST_F(JpegUtilsTest, SkipInputDataTest002, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "JpegUtilsTest: SkipInputDataTest002 start";
-    long numBytes = 0;
-    j_decompress_ptr dinfo = (j_decompress_ptr)malloc(sizeof(jpeg_decompress_struct));
-    dinfo->src = (JpegSrcMgr *)malloc(sizeof(JpegSrcMgr));
-    JpegSrcMgr *src = static_cast<JpegSrcMgr *>(dinfo->src);
-    src->inputStream = (InputDataStream *)malloc(sizeof(InputDataStream));
-    ImagePlugin::SkipInputData(dinfo, numBytes);
-    GTEST_LOG_(INFO) << "JpegUtilsTest: SkipInputDataTest002 end";
+HWTEST_F(JpegUtilsTest, SkipInputDataTest002, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "JpegUtilsTest: SkipInputDataTest002 start";
+  long numBytes = 0;
+  j_decompress_ptr dinfo =
+      (j_decompress_ptr)malloc(sizeof(jpeg_decompress_struct));
+  dinfo->src = (JpegSrcMgr *)malloc(sizeof(JpegSrcMgr));
+  JpegSrcMgr *src = static_cast<JpegSrcMgr *>(dinfo->src);
+  src->inputStream = (InputDataStream *)malloc(sizeof(InputDataStream));
+  ImagePlugin::SkipInputData(dinfo, numBytes);
+  GTEST_LOG_(INFO) << "JpegUtilsTest: SkipInputDataTest002 end";
 }
-}
-}
+} // namespace ImagePlugin
+} // namespace OHOS

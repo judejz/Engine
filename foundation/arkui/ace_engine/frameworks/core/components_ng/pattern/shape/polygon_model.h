@@ -24,15 +24,15 @@
 namespace OHOS::Ace {
 class ACE_FORCE_EXPORT PolygonModel {
 public:
-    static PolygonModel* GetInstance();
-    virtual ~PolygonModel() = default;
+  static PolygonModel *GetInstance();
+  virtual ~PolygonModel() = default;
 
-    virtual void Create(bool isPolygon);
-    virtual void SetPoints(const ShapePoints& points);
+  virtual void Create(bool isPolygon);
+  virtual void SetPoints(const ShapePoints &points);
 
 private:
-    static std::unique_ptr<PolygonModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<PolygonModel> instance_;
+  static std::mutex mutex_;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_POLYGON_POLYGON_MODEL_H

@@ -24,74 +24,79 @@
 #include "src/image/SkImage_Base.h"
 
 namespace OHOS::Rosen {
-void RSFrameGeometryDrawable::Draw(const RSRenderContent& content, RSPaintFilterCanvas& canvas) const
-{
-    canvas.Translate(content.GetRenderProperties().GetFrameOffsetX(), content.GetRenderProperties().GetFrameOffsetY());
+void RSFrameGeometryDrawable::Draw(const RSRenderContent &content,
+                                   RSPaintFilterCanvas &canvas) const {
+  canvas.Translate(content.GetRenderProperties().GetFrameOffsetX(),
+                   content.GetRenderProperties().GetFrameOffsetY());
 }
-RSPropertyDrawable::DrawablePtr RSFrameGeometryDrawable::Generate(const RSRenderContent& content)
-{
-    return std::make_unique<RSFrameGeometryDrawable>();
-}
-
-void RSColorFilterDrawable::Draw(const RSRenderContent& content, RSPaintFilterCanvas& canvas) const
-{
-    auto drSurface = canvas.GetSurface();
-    if (drSurface == nullptr) {
-        ROSEN_LOGE("RSColorFilterDrawable::Draw drSurface is null");
-        return;
-    }
-    auto clipBounds = canvas.GetDeviceClipBounds();
-    auto imageSnapshot = drSurface->GetImageSnapshot(clipBounds);
-    if (imageSnapshot == nullptr) {
-        ROSEN_LOGD("RSColorFilterDrawable::Draw image is null");
-        return;
-    }
-    imageSnapshot->HintCacheGpuResource();
-    Drawing::AutoCanvasRestore acr(canvas, true);
-    canvas.ResetMatrix();
-    static Drawing::SamplingOptions options(Drawing::FilterMode::NEAREST, Drawing::MipmapMode::NONE);
-    canvas.AttachBrush(brush_);
-    Drawing::Rect clipBoundsRect = {clipBounds.GetLeft(), clipBounds.GetTop(),
-        clipBounds.GetRight(), clipBounds.GetBottom()};
-    canvas.DrawImageRect(*imageSnapshot, clipBoundsRect, options);
-    canvas.DetachBrush();
+RSPropertyDrawable::DrawablePtr
+RSFrameGeometryDrawable::Generate(const RSRenderContent &content) {
+  return std::make_unique<RSFrameGeometryDrawable>();
 }
 
-RSPropertyDrawable::DrawablePtr RSColorFilterDrawable::Generate(const RSRenderContent& content)
-{
-    auto& colorFilter = content.GetRenderProperties().GetColorFilter();
-    if (colorFilter == nullptr) {
-        return nullptr;
-    }
-    Drawing::Brush brush;
-    brush.SetAntiAlias(true);
-    Drawing::Filter filter;
-    filter.SetColorFilter(colorFilter);
-    brush.SetFilter(filter);
-    return std::make_unique<RSColorFilterDrawable>(std::move(brush));
+void RSColorFilterDrawable::Draw(const RSRenderContent &content,
+                                 RSPaintFilterCanvas &canvas) const {
+  auto drSurface = canvas.GetSurface();
+  if (drSurface == nullptr) {
+    ROSEN_LOGE("RSColorFilterDrawable::Draw drSurface is null");
+    return;
+  }
+  auto clipBounds = canvas.GetDeviceClipBounds();
+  auto imageSnapshot = drSurface->GetImageSnapshot(clipBounds);
+  if (imageSnapshot == nullptr) {
+    ROSEN_LOGD("RSColorFilterDrawable::Draw image is null");
+    return;
+  }
+  imageSnapshot->HintCacheGpuResource();
+  Drawing::AutoCanvasRestore acr(canvas, true);
+  canvas.ResetMatrix();
+  static Drawing::SamplingOptions options(Drawing::FilterMode::NEAREST,
+                                          Drawing::MipmapMode::NONE);
+  canvas.AttachBrush(brush_);
+  Drawing::Rect clipBoundsRect = {clipBounds.GetLeft(), clipBounds.GetTop(),
+                                  clipBounds.GetRight(),
+                                  clipBounds.GetBottom()};
+  canvas.DrawImageRect(*imageSnapshot, clipBoundsRect, options);
+  canvas.DetachBrush();
 }
 
-bool RSColorFilterDrawable::Update(const RSRenderContent& content)
-{
-    auto& colorFilter = content.GetRenderProperties().GetColorFilter();
-    if (colorFilter == nullptr) {
-        return false;
-    }
-    Drawing::Filter filter;
-    filter.SetColorFilter(colorFilter);
-    brush_.SetFilter(filter);
-    return true;
+RSPropertyDrawable::DrawablePtr
+RSColorFilterDrawable::Generate(const RSRenderContent &content) {
+  auto &colorFilter = content.GetRenderProperties().GetColorFilter();
+  if (colorFilter == nullptr) {
+    return nullptr;
+  }
+  Drawing::Brush brush;
+  brush.SetAntiAlias(true);
+  Drawing::Filter filter;
+  filter.SetColorFilter(colorFilter);
+  brush.SetFilter(filter);
+  return std::make_unique<RSColorFilterDrawable>(std::move(brush));
 }
 
-RSPropertyDrawable::DrawablePtr RSClipFrameDrawable::Generate(const RSRenderContent& content)
-{
-    // PLANNING: cache frame rect, and update when frame rect changed
-    return content.GetRenderProperties().GetClipToFrame() ? std::make_unique<RSClipFrameDrawable>() : nullptr;
+bool RSColorFilterDrawable::Update(const RSRenderContent &content) {
+  auto &colorFilter = content.GetRenderProperties().GetColorFilter();
+  if (colorFilter == nullptr) {
+    return false;
+  }
+  Drawing::Filter filter;
+  filter.SetColorFilter(colorFilter);
+  brush_.SetFilter(filter);
+  return true;
 }
 
-void RSClipFrameDrawable::Draw(const RSRenderContent& content, RSPaintFilterCanvas& canvas) const
-{
-    canvas.ClipRect(RSPropertiesPainter::Rect2DrawingRect(content.GetRenderProperties().GetFrameRect()),
-        Drawing::ClipOp::INTERSECT, false);
+RSPropertyDrawable::DrawablePtr
+RSClipFrameDrawable::Generate(const RSRenderContent &content) {
+  // PLANNING: cache frame rect, and update when frame rect changed
+  return content.GetRenderProperties().GetClipToFrame()
+             ? std::make_unique<RSClipFrameDrawable>()
+             : nullptr;
+}
+
+void RSClipFrameDrawable::Draw(const RSRenderContent &content,
+                               RSPaintFilterCanvas &canvas) const {
+  canvas.ClipRect(RSPropertiesPainter::Rect2DrawingRect(
+                      content.GetRenderProperties().GetFrameRect()),
+                  Drawing::ClipOp::INTERSECT, false);
 }
 } // namespace OHOS::Rosen

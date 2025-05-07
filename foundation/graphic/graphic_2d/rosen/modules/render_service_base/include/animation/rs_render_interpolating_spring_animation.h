@@ -22,50 +22,56 @@
 
 namespace OHOS {
 namespace Rosen {
-class RSB_EXPORT RSRenderInterpolatingSpringAnimation : public RSRenderPropertyAnimation, public RSSpringModel<float> {
+class RSB_EXPORT RSRenderInterpolatingSpringAnimation
+    : public RSRenderPropertyAnimation,
+      public RSSpringModel<float> {
 public:
-    explicit RSRenderInterpolatingSpringAnimation(AnimationId id, const PropertyId& propertyId,
-        const std::shared_ptr<RSRenderPropertyBase>& originValue,
-        const std::shared_ptr<RSRenderPropertyBase>& startValue, const std::shared_ptr<RSRenderPropertyBase>& endValue);
+  explicit RSRenderInterpolatingSpringAnimation(
+      AnimationId id, const PropertyId &propertyId,
+      const std::shared_ptr<RSRenderPropertyBase> &originValue,
+      const std::shared_ptr<RSRenderPropertyBase> &startValue,
+      const std::shared_ptr<RSRenderPropertyBase> &endValue);
 
-    void DumpAnimationType(std::string& out) const override;
+  void DumpAnimationType(std::string &out) const override;
 
-    void SetSpringParameters(
-        float response, float dampingRatio, float normalizedInitialVelocity, float minimumAmplitudeRatio = 0.00025f);
-    void SetZeroThreshold(float zeroThreshold);
+  void SetSpringParameters(float response, float dampingRatio,
+                           float normalizedInitialVelocity,
+                           float minimumAmplitudeRatio = 0.00025f);
+  void SetZeroThreshold(float zeroThreshold);
 
-    ~RSRenderInterpolatingSpringAnimation() override = default;
+  ~RSRenderInterpolatingSpringAnimation() override = default;
 
 #ifdef ROSEN_OHOS
-    bool Marshalling(Parcel& parcel) const override;
-    [[nodiscard]] static RSRenderInterpolatingSpringAnimation* Unmarshalling(Parcel& parcel);
+  bool Marshalling(Parcel &parcel) const override;
+  [[nodiscard]] static RSRenderInterpolatingSpringAnimation *
+  Unmarshalling(Parcel &parcel);
 #endif
 protected:
-    void OnSetFraction(float fraction) override;
-    void UpdateFractionAfterContinue() override;
-    void OnAnimate(float fraction) override;
-    void InitValueEstimator() override;
-    void OnInitialize(int64_t time) override;
+  void OnSetFraction(float fraction) override;
+  void UpdateFractionAfterContinue() override;
+  void OnAnimate(float fraction) override;
+  void InitValueEstimator() override;
+  void OnInitialize(int64_t time) override;
 
 private:
 #ifdef ROSEN_OHOS
-    bool ParseParam(Parcel& parcel) override;
+  bool ParseParam(Parcel &parcel) override;
 #endif
-    RSRenderInterpolatingSpringAnimation() = default;
-    std::shared_ptr<RSRenderPropertyBase> CalculateVelocity(float time) const;
-    bool GetNeedLogicallyFinishCallback() const;
-    void CallLogicallyFinishCallback() const;
-    float CalculateTimeFraction(float targetFraction);
+  RSRenderInterpolatingSpringAnimation() = default;
+  std::shared_ptr<RSRenderPropertyBase> CalculateVelocity(float time) const;
+  bool GetNeedLogicallyFinishCallback() const;
+  void CallLogicallyFinishCallback() const;
+  float CalculateTimeFraction(float targetFraction);
 
-    std::shared_ptr<RSRenderPropertyBase> startValue_;
-    std::shared_ptr<RSRenderPropertyBase> endValue_;
-    float normalizedInitialVelocity_ = 0.0;
-    bool needLogicallyFinishCallback_ = false;
+  std::shared_ptr<RSRenderPropertyBase> startValue_;
+  std::shared_ptr<RSRenderPropertyBase> endValue_;
+  float normalizedInitialVelocity_ = 0.0;
+  bool needLogicallyFinishCallback_ = false;
 
-    // used to determine whether the animation is near finish
-    float zeroThreshold_ = 0.0f;
+  // used to determine whether the animation is near finish
+  float zeroThreshold_ = 0.0f;
 
-    friend class RSInterpolatingSpringAnimation;
+  friend class RSInterpolatingSpringAnimation;
 };
 
 } // namespace Rosen

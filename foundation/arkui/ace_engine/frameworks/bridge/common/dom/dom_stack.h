@@ -25,52 +25,51 @@
 namespace OHOS::Ace::Framework {
 
 class DOMStack final : public DOMNode {
-    DECLARE_ACE_TYPE(DOMStack, DOMNode);
+  DECLARE_ACE_TYPE(DOMStack, DOMNode);
 
 public:
-    DOMStack(NodeId nodeId, const std::string& nodeName);
-    ~DOMStack() override = default;
+  DOMStack(NodeId nodeId, const std::string &nodeName);
+  ~DOMStack() override = default;
 
-    RefPtr<Component> GetSpecializedComponent() override
-    {
-        return stackChild_;
-    }
+  RefPtr<Component> GetSpecializedComponent() override { return stackChild_; }
 
-    const RefPtr<ScrollComponent>& GetScrollComponent() const override
-    {
-        return scroll_;
-    }
+  const RefPtr<ScrollComponent> &GetScrollComponent() const override {
+    return scroll_;
+  }
 
 protected:
-    bool SetSpecializedStyle(const std::pair<std::string, std::string>& style) override;
-    void PrepareSpecializedComponent() override;
-    void OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot) override;
-    void OnChildNodeRemoved(const RefPtr<DOMNode>& child) override;
-    void CompositeComponents() override;
+  bool SetSpecializedStyle(
+      const std::pair<std::string, std::string> &style) override;
+  void PrepareSpecializedComponent() override;
+  void OnChildNodeAdded(const RefPtr<DOMNode> &child, int32_t slot) override;
+  void OnChildNodeRemoved(const RefPtr<DOMNode> &child) override;
+  void CompositeComponents() override;
 
 private:
-    bool GetAxisOffset(const std::pair<std::string, std::string>& style);
-    void InitScrollBar();
+  bool GetAxisOffset(const std::pair<std::string, std::string> &style);
+  void InitScrollBar();
 
-    enum AxisAlign {
-        START = 0,
-        CENTER = 1,
-        END = 2,
-    };
+  enum AxisAlign {
+    START = 0,
+    CENTER = 1,
+    END = 2,
+  };
 
-    // Nine patched table
-    const Alignment AlignArray[3][3] { { Alignment::TOP_LEFT, Alignment::TOP_CENTER, Alignment::TOP_RIGHT },
-        { Alignment::CENTER_LEFT, Alignment::CENTER, Alignment::CENTER_RIGHT },
-        { Alignment::BOTTOM_LEFT, Alignment::BOTTOM_CENTER, Alignment::BOTTOM_RIGHT } };
+  // Nine patched table
+  const Alignment AlignArray[3][3]{
+      {Alignment::TOP_LEFT, Alignment::TOP_CENTER, Alignment::TOP_RIGHT},
+      {Alignment::CENTER_LEFT, Alignment::CENTER, Alignment::CENTER_RIGHT},
+      {Alignment::BOTTOM_LEFT, Alignment::BOTTOM_CENTER,
+       Alignment::BOTTOM_RIGHT}};
 
-    uint8_t mainAxisAlign_ { 0 };
-    uint8_t crossAxisAlign_ { 0 };
-    FlexDirection direction_ { FlexDirection::ROW };
+  uint8_t mainAxisAlign_{0};
+  uint8_t crossAxisAlign_{0};
+  FlexDirection direction_{FlexDirection::ROW};
 
-    RefPtr<ScrollComponent> scroll_;
-    RefPtr<StackComponent> stackChild_;
-    StackFit stackFit_ { StackFit::KEEP };
-    Alignment alignment_ { Alignment::CENTER };
+  RefPtr<ScrollComponent> scroll_;
+  RefPtr<StackComponent> stackChild_;
+  StackFit stackFit_{StackFit::KEEP};
+  Alignment alignment_{Alignment::CENTER};
 };
 
 } // namespace OHOS::Ace::Framework

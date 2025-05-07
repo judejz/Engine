@@ -18,8 +18,8 @@
 
 #include "dns_config_client.h"
 #include <chrono>
-#include <cstdint>
 #include <cstddef>
+#include <cstdint>
 #include <list>
 #include <map>
 #include <memory>
@@ -31,39 +31,45 @@ static constexpr uint32_t MAX_REQUESTDATA_LEN = 512;
 static constexpr int32_t EPOLL_TIMEOUT = 3000;
 
 struct RecvBuff {
-    char questionsBuff[MAX_REQUESTDATA_LEN];
-    int32_t questionLen;
+  char questionsBuff[MAX_REQUESTDATA_LEN];
+  int32_t questionLen;
 };
 
 class DnsProxyRequestSocket final {
 public:
-    DnsProxyRequestSocket(int32_t sock, std::unique_ptr<AlignedSockAddr> &&clientSock,
-                          std::unique_ptr<RecvBuff> &&recvBuff);
-    DnsProxyRequestSocket(const DnsProxyRequestSocket &) = delete;
-    DnsProxyRequestSocket &operator=(const DnsProxyRequestSocket &) = delete;
-    DnsProxyRequestSocket(DnsProxyRequestSocket &&other) = delete;
-    DnsProxyRequestSocket &operator=(DnsProxyRequestSocket &&other) = delete;
-    [[nodiscard]] int32_t GetSock() const;
-    [[nodiscard]] size_t GetIdx() const;
-    [[nodiscard]] AlignedSockAddr &GetAddr();
-    void IncreaseIdx();
-    void ResetIdx();
-    epoll_event *GetEventPtr();
-    AlignedSockAddr &GetClientSock();
-    RecvBuff &GetRecvBuff();
-    void SetLruIterator(std::list<std::map<int32_t, DnsProxyRequestSocket>::iterator>::iterator iterator);
-    [[nodiscard]] std::list<std::map<int32_t, DnsProxyRequestSocket>::iterator>::iterator GetLruIterator() const;
-    ~DnsProxyRequestSocket();
-    std::chrono::system_clock::time_point endTime;
+  DnsProxyRequestSocket(int32_t sock,
+                        std::unique_ptr<AlignedSockAddr> &&clientSock,
+                        std::unique_ptr<RecvBuff> &&recvBuff);
+  DnsProxyRequestSocket(const DnsProxyRequestSocket &) = delete;
+  DnsProxyRequestSocket &operator=(const DnsProxyRequestSocket &) = delete;
+  DnsProxyRequestSocket(DnsProxyRequestSocket &&other) = delete;
+  DnsProxyRequestSocket &operator=(DnsProxyRequestSocket &&other) = delete;
+  [[nodiscard]] int32_t GetSock() const;
+  [[nodiscard]] size_t GetIdx() const;
+  [[nodiscard]] AlignedSockAddr &GetAddr();
+  void IncreaseIdx();
+  void ResetIdx();
+  epoll_event *GetEventPtr();
+  AlignedSockAddr &GetClientSock();
+  RecvBuff &GetRecvBuff();
+  void SetLruIterator(
+      std::list<std::map<int32_t, DnsProxyRequestSocket>::iterator>::iterator
+          iterator);
+  [[nodiscard]] std::list<
+      std::map<int32_t, DnsProxyRequestSocket>::iterator>::iterator
+  GetLruIterator() const;
+  ~DnsProxyRequestSocket();
+  std::chrono::system_clock::time_point endTime;
 
 private:
-    int32_t sock;
-    size_t dnsServerIdx = 0;
-    epoll_event event{};
-    AlignedSockAddr addrParse{};
-    std::unique_ptr<AlignedSockAddr> clientSock;
-    std::unique_ptr<RecvBuff> recvBuff;
-    std::list<std::map<int32_t, DnsProxyRequestSocket>::iterator>::iterator lruIterator;
+  int32_t sock;
+  size_t dnsServerIdx = 0;
+  epoll_event event{};
+  AlignedSockAddr addrParse{};
+  std::unique_ptr<AlignedSockAddr> clientSock;
+  std::unique_ptr<RecvBuff> recvBuff;
+  std::list<std::map<int32_t, DnsProxyRequestSocket>::iterator>::iterator
+      lruIterator;
 };
 } // namespace OHOS::nmd
 #endif // NETSYS_DNS_PROXY_REQUEST_SOCKET_H

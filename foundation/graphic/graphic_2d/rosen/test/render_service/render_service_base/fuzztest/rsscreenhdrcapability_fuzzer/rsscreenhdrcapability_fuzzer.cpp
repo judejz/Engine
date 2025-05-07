@@ -24,262 +24,246 @@
 namespace OHOS {
 namespace Rosen {
 namespace {
-const uint8_t* g_data = nullptr;
+const uint8_t *g_data = nullptr;
 size_t g_size = 0;
 size_t g_pos;
 } // namespace
 
 /*
- * describe: get data from outside untrusted data(g_data) which size is according to sizeof(T)
- * tips: only support basic type
+ * describe: get data from outside untrusted data(g_data) which size is
+ * according to sizeof(T) tips: only support basic type
  */
-template<class T>
-T GetData()
-{
-    T object {};
-    size_t objectSize = sizeof(object);
-    if (g_data == nullptr || objectSize > g_size - g_pos) {
-        return object;
-    }
-    errno_t ret = memcpy_s(&object, objectSize, g_data + g_pos, objectSize);
-    if (ret != EOK) {
-        return {};
-    }
-    g_pos += objectSize;
+template <class T> T GetData() {
+  T object{};
+  size_t objectSize = sizeof(object);
+  if (g_data == nullptr || objectSize > g_size - g_pos) {
     return object;
+  }
+  errno_t ret = memcpy_s(&object, objectSize, g_data + g_pos, objectSize);
+  if (ret != EOK) {
+    return {};
+  }
+  g_pos += objectSize;
+  return object;
 }
 
-bool DoMarshalling(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoMarshalling(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    RSScreenHDRCapability capability;
-    Parcel parcel;
-    capability.Marshalling(parcel);
-    return true;
+  // test
+  RSScreenHDRCapability capability;
+  Parcel parcel;
+  capability.Marshalling(parcel);
+  return true;
 }
 
-bool DoUnmarshalling(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoUnmarshalling(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    RSScreenHDRCapability capability;
-    Parcel parcel;
-    capability.Unmarshalling(parcel);
-    return true;
+  // test
+  RSScreenHDRCapability capability;
+  Parcel parcel;
+  capability.Unmarshalling(parcel);
+  return true;
 }
 
-bool DoGetMaxLum(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetMaxLum(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    RSScreenHDRCapability capability;
-    capability.GetMaxLum();
-    return true;
+  // test
+  RSScreenHDRCapability capability;
+  capability.GetMaxLum();
+  return true;
 }
 
-bool DoGetMinLum(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetMinLum(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    RSScreenHDRCapability capability;
-    capability.GetMinLum();
-    return true;
+  // test
+  RSScreenHDRCapability capability;
+  capability.GetMinLum();
+  return true;
 }
 
-bool DoGetMaxAverageLum(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetMaxAverageLum(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    RSScreenHDRCapability capability;
-    capability.GetMaxAverageLum();
-    return true;
+  // test
+  RSScreenHDRCapability capability;
+  capability.GetMaxAverageLum();
+  return true;
 }
 
-bool DoGetHdrFormats(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetHdrFormats(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    RSScreenHDRCapability capability;
-    capability.GetHdrFormats();
-    return true;
+  // test
+  RSScreenHDRCapability capability;
+  capability.GetHdrFormats();
+  return true;
 }
 
-bool DoSetMaxLum(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoSetMaxLum(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    RSScreenHDRCapability capability;
-    float maxLum = GetData<float>();
-    capability.SetMaxLum(maxLum);
-    return true;
+  // test
+  RSScreenHDRCapability capability;
+  float maxLum = GetData<float>();
+  capability.SetMaxLum(maxLum);
+  return true;
 }
 
-bool DoSetMinLum(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoSetMinLum(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    RSScreenHDRCapability capability;
-    float minLum = GetData<float>();
-    capability.SetMinLum(minLum);
-    return true;
+  // test
+  RSScreenHDRCapability capability;
+  float minLum = GetData<float>();
+  capability.SetMinLum(minLum);
+  return true;
 }
 
-bool DoSetMaxAverageLum(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoSetMaxAverageLum(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    RSScreenHDRCapability capability;
-    float maxAverageLum = GetData<float>();
-    capability.SetMaxAverageLum(maxAverageLum);
-    return true;
+  // test
+  RSScreenHDRCapability capability;
+  float maxAverageLum = GetData<float>();
+  capability.SetMaxAverageLum(maxAverageLum);
+  return true;
 }
 
-bool DoSetHdrFormats(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoSetHdrFormats(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    RSScreenHDRCapability capability;
-    std::vector<ScreenHDRFormat> hdrFormats = { GetData<ScreenHDRFormat>() };
-    capability.SetHdrFormats(hdrFormats);
-    return true;
+  // test
+  RSScreenHDRCapability capability;
+  std::vector<ScreenHDRFormat> hdrFormats = {GetData<ScreenHDRFormat>()};
+  capability.SetHdrFormats(hdrFormats);
+  return true;
 }
 
-bool DoWriteVector(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoWriteVector(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    RSScreenHDRCapability capability;
-    std::vector<ScreenHDRFormat> hdrFormats = { GetData<ScreenHDRFormat>() };
-    Parcel parcel;
-    capability.WriteVector(hdrFormats, parcel);
-    return true;
+  // test
+  RSScreenHDRCapability capability;
+  std::vector<ScreenHDRFormat> hdrFormats = {GetData<ScreenHDRFormat>()};
+  Parcel parcel;
+  capability.WriteVector(hdrFormats, parcel);
+  return true;
 }
 
-bool DoReadVector(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoReadVector(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    std::vector<ScreenHDRFormat> unmarFormats = { GetData<ScreenHDRFormat>() };
-    Parcel parcel;
-    RSScreenHDRCapability::ReadVector(unmarFormats, parcel);
-    return true;
+  // test
+  std::vector<ScreenHDRFormat> unmarFormats = {GetData<ScreenHDRFormat>()};
+  Parcel parcel;
+  RSScreenHDRCapability::ReadVector(unmarFormats, parcel);
+  return true;
 }
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::DoMarshalling(data, size);
-    OHOS::Rosen::DoUnmarshalling(data, size);
-    OHOS::Rosen::DoGetMaxLum(data, size);
-    OHOS::Rosen::DoGetMinLum(data, size);
-    OHOS::Rosen::DoGetMaxAverageLum(data, size);
-    OHOS::Rosen::DoGetHdrFormats(data, size);
-    OHOS::Rosen::DoSetMaxLum(data, size);
-    OHOS::Rosen::DoSetMinLum(data, size);
-    OHOS::Rosen::DoSetMaxAverageLum(data, size);
-    OHOS::Rosen::DoSetHdrFormats(data, size);
-    OHOS::Rosen::DoWriteVector(data, size);
-    OHOS::Rosen::DoReadVector(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::DoMarshalling(data, size);
+  OHOS::Rosen::DoUnmarshalling(data, size);
+  OHOS::Rosen::DoGetMaxLum(data, size);
+  OHOS::Rosen::DoGetMinLum(data, size);
+  OHOS::Rosen::DoGetMaxAverageLum(data, size);
+  OHOS::Rosen::DoGetHdrFormats(data, size);
+  OHOS::Rosen::DoSetMaxLum(data, size);
+  OHOS::Rosen::DoSetMinLum(data, size);
+  OHOS::Rosen::DoSetMaxAverageLum(data, size);
+  OHOS::Rosen::DoSetHdrFormats(data, size);
+  OHOS::Rosen::DoWriteVector(data, size);
+  OHOS::Rosen::DoReadVector(data, size);
+  return 0;
 }
-

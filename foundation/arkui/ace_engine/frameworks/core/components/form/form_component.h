@@ -23,107 +23,60 @@
 namespace OHOS::Ace {
 
 class ACE_EXPORT FormComponent : public RenderComponent {
-    DECLARE_ACE_TYPE(FormComponent, RenderComponent);
+  DECLARE_ACE_TYPE(FormComponent, RenderComponent);
 
 public:
-    FormComponent() = default;
-    ~FormComponent() override = default;
+  FormComponent() = default;
+  ~FormComponent() override = default;
 
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
 
-    void SetFormRequestInfo(const RequestFormInfo& info)
-    {
-        info_ = info;
-    }
+  void SetFormRequestInfo(const RequestFormInfo &info) { info_ = info; }
 
-    RequestFormInfo GetFormRequestInfo() const
-    {
-        return info_;
-    }
+  RequestFormInfo GetFormRequestInfo() const { return info_; }
 
-    void SetAllowUpdate(bool allow)
-    {
-        info_.allowUpdate = allow;
-    }
+  void SetAllowUpdate(bool allow) { info_.allowUpdate = allow; }
 
-    bool IsAllowUpdate() const
-    {
-        return info_.allowUpdate;
-    }
+  bool IsAllowUpdate() const { return info_.allowUpdate; }
 
-    void SetDimension(int32_t dimension)
-    {
-        info_.dimension = dimension;
-    }
+  void SetDimension(int32_t dimension) { info_.dimension = dimension; }
 
-    void SetModuleName(const std::string& name)
-    {
-        info_.moduleName = name;
-    }
+  void SetModuleName(const std::string &name) { info_.moduleName = name; }
 
-    void SetCardSize(const Dimension& width, const Dimension& height)
-    {
-        info_.width = width;
-        info_.height = height;
-    }
+  void SetCardSize(const Dimension &width, const Dimension &height) {
+    info_.width = width;
+    info_.height = height;
+  }
 
-    const Dimension& GetWidth() const
-    {
-        return info_.width;
-    }
+  const Dimension &GetWidth() const { return info_.width; }
 
-    const Dimension& GetHeight() const
-    {
-        return info_.height;
-    }
+  const Dimension &GetHeight() const { return info_.height; }
 
-    void SetOnAcquireFormEventId(const EventMarker& event)
-    {
-        onAcquireForm_ = event;
-    }
+  void SetOnAcquireFormEventId(const EventMarker &event) {
+    onAcquireForm_ = event;
+  }
 
-    const EventMarker& GetOnAcquireFormEventId() const
-    {
-        return onAcquireForm_;
-    }
+  const EventMarker &GetOnAcquireFormEventId() const { return onAcquireForm_; }
 
-    void SetOnErrorEventId(const EventMarker& event)
-    {
-        onError_ = event;
-    }
+  void SetOnErrorEventId(const EventMarker &event) { onError_ = event; }
 
-    const EventMarker& GetOnErrorEvent() const
-    {
-        return onError_;
-    }
+  const EventMarker &GetOnErrorEvent() const { return onError_; }
 
-    void SetOnUninstallEventId(const EventMarker& event)
-    {
-        onUninstall_ = event;
-    }
+  void SetOnUninstallEventId(const EventMarker &event) { onUninstall_ = event; }
 
-    const EventMarker& GetOnUninstallEvent() const
-    {
-        return onUninstall_;
-    }
+  const EventMarker &GetOnUninstallEvent() const { return onUninstall_; }
 
-    void SetOnRouterEventId(const EventMarker& event)
-    {
-        onRouter_ = event;
-    }
+  void SetOnRouterEventId(const EventMarker &event) { onRouter_ = event; }
 
-    const EventMarker& GetOnRouterEvent() const
-    {
-        return onRouter_;
-    }
+  const EventMarker &GetOnRouterEvent() const { return onRouter_; }
 
 private:
-    RequestFormInfo info_;
-    EventMarker onAcquireForm_;
-    EventMarker onError_;
-    EventMarker onUninstall_;
-    EventMarker onRouter_;
+  RequestFormInfo info_;
+  EventMarker onAcquireForm_;
+  EventMarker onError_;
+  EventMarker onUninstall_;
+  EventMarker onRouter_;
 };
 
 } // namespace OHOS::Ace

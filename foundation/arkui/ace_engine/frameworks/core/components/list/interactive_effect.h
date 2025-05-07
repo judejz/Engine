@@ -33,105 +33,82 @@ const float ANIMATION_HALF_TIME = 0.5f;
 const float ANIMATION_END_TIME = 1.0f;
 
 enum class ItemState {
-    FOCUS = 0, // center position of list on watch
-    BLUR, // not FOCUS, and not neighbor to FOCUS on watch
-    NEARBY, // neighbor to FOCUS on watch
-    CLICK, // instant state when item clicked
-    NONE,
+  FOCUS = 0, // center position of list on watch
+  BLUR,      // not FOCUS, and not neighbor to FOCUS on watch
+  NEARBY,    // neighbor to FOCUS on watch
+  CLICK,     // instant state when item clicked
+  NONE,
 };
 
 class InteractiveEffect : public AceType {
-    DECLARE_ACE_TYPE(InteractiveEffect, AceType);
+  DECLARE_ACE_TYPE(InteractiveEffect, AceType);
 
 public:
-    explicit InteractiveEffect(const WeakPtr<PipelineContext>& context);
-    ~InteractiveEffect() = default;
-    void ShowAnimation(ItemState state);
-    void TouchDownAnimation();
-    void TouchUpAnimation();
-    void CancelTouchAnimation();
-    void Initialize(const RefPtr<ThemeManager>& themeManager);
-    void UpdateContext(const WeakPtr<PipelineContext>& context);
-    void FinishPreviousAnimation();
+  explicit InteractiveEffect(const WeakPtr<PipelineContext> &context);
+  ~InteractiveEffect() = default;
+  void ShowAnimation(ItemState state);
+  void TouchDownAnimation();
+  void TouchUpAnimation();
+  void CancelTouchAnimation();
+  void Initialize(const RefPtr<ThemeManager> &themeManager);
+  void UpdateContext(const WeakPtr<PipelineContext> &context);
+  void FinishPreviousAnimation();
 
-    double GetScale() const
-    {
-        return scale_;
-    }
-    void SetScale(double scale)
-    {
-        scale_ = scale;
-    }
-    double GetAlpha() const
-    {
-        return alpha_;
-    }
-    void SetAlpha(double alpha)
-    {
-        alpha_ = alpha;
-    }
-    double GetOpacity() const
-    {
-        return opacity_;
-    }
-    void SetOpacity(double opacity)
-    {
-        opacity_ = opacity;
-    }
-    void SetItemNode(const WeakPtr<RenderNode>& item)
-    {
-        item_ = item;
-    }
-    void SetListNode(const WeakPtr<RenderNode>& list)
-    {
-        list_ = list;
-    }
+  double GetScale() const { return scale_; }
+  void SetScale(double scale) { scale_ = scale; }
+  double GetAlpha() const { return alpha_; }
+  void SetAlpha(double alpha) { alpha_ = alpha; }
+  double GetOpacity() const { return opacity_; }
+  void SetOpacity(double opacity) { opacity_ = opacity; }
+  void SetItemNode(const WeakPtr<RenderNode> &item) { item_ = item; }
+  void SetListNode(const WeakPtr<RenderNode> &list) { list_ = list; }
 
-    const RefPtr<Animator>& GetAnimator() const
-    {
-        return controller_;
+  const RefPtr<Animator> &GetAnimator() const { return controller_; }
+
+  virtual void HandleOnFocus() {}
+  virtual void HandleOnBlur() {}
+
+  // default click effect.
+  virtual void HandleOnClick() {
+    if (theme_) {
+      alphaBegin_ = theme_->GetClickAlphaBegin();
+      alphaEnd_ = theme_->GetClickAlphaEnd();
+      clickDuration_ = theme_->GetClickAnimationDuration(); // 200.0
     }
+  }
 
-    virtual void HandleOnFocus() {}
-    virtual void HandleOnBlur() {}
-
-    // default click effect.
-    virtual void HandleOnClick()
-    {
-        if (theme_) {
-            alphaBegin_ = theme_->GetClickAlphaBegin();
-            alphaEnd_ = theme_->GetClickAlphaEnd();
-            clickDuration_ = theme_->GetClickAnimationDuration(); // 200.0
-        }
-    }
-
-    virtual void BuildStateAnimation() {}
-    virtual void BuildClickAnimation();
+  virtual void BuildStateAnimation() {}
+  virtual void BuildClickAnimation();
 
 protected:
-    void MarkItemRender();
-    bool NeedClickAnimation();
-    void BuildClickAlphaAnimation(const RefPtr<KeyframeAnimation<double>>& alphaAnimation);
-    void CreateDoubleAnimation(RefPtr<KeyframeAnimation<double>>& doubleAnimation, double beginValue, double endValue);
-    void StartTouchAnimation(RefPtr<Animator> controller,
-        RefPtr<KeyframeAnimation<double>>& doubleAnimation, int32_t startDelay = 0);
+  void MarkItemRender();
+  bool NeedClickAnimation();
+  void BuildClickAlphaAnimation(
+      const RefPtr<KeyframeAnimation<double>> &alphaAnimation);
+  void CreateDoubleAnimation(RefPtr<KeyframeAnimation<double>> &doubleAnimation,
+                             double beginValue, double endValue);
+  void StartTouchAnimation(RefPtr<Animator> controller,
+                           RefPtr<KeyframeAnimation<double>> &doubleAnimation,
+                           int32_t startDelay = 0);
 
-    double focusDuration_ = DEFAULT_FOCUS_DURATION; // focus animation duration, ms
-    double clickDuration_ = DEFAULT_CLICK_DURATION; // click animation duration, ms
-    double scaleBegin_ = 1.0;
-    double scaleEnd_ = 1.0;
-    double opacityBegin_ = 0;
-    double opacityEnd_ = 1.0;
-    double alphaBegin_ = 0.0;
-    double alphaEnd_ = 0.1;
-    double alpha_ = 0.0;   // alpha factor in argb
-    double scale_ = 1.0;   // for canvas scale
-    double opacity_ = 1.0; // for opacity layer
-    WeakPtr<RenderNode> item_;
-    WeakPtr<RenderNode> list_;
-    RefPtr<PipelineContext> context_;
-    RefPtr<Animator> controller_;
-    RefPtr<ListItemTheme> theme_;
+  double focusDuration_ =
+      DEFAULT_FOCUS_DURATION; // focus animation duration, ms
+  double clickDuration_ =
+      DEFAULT_CLICK_DURATION; // click animation duration, ms
+  double scaleBegin_ = 1.0;
+  double scaleEnd_ = 1.0;
+  double opacityBegin_ = 0;
+  double opacityEnd_ = 1.0;
+  double alphaBegin_ = 0.0;
+  double alphaEnd_ = 0.1;
+  double alpha_ = 0.0;   // alpha factor in argb
+  double scale_ = 1.0;   // for canvas scale
+  double opacity_ = 1.0; // for opacity layer
+  WeakPtr<RenderNode> item_;
+  WeakPtr<RenderNode> list_;
+  RefPtr<PipelineContext> context_;
+  RefPtr<Animator> controller_;
+  RefPtr<ListItemTheme> theme_;
 };
 
 } // namespace OHOS::Ace

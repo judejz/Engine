@@ -20,109 +20,121 @@
 #include "frameworks/bridge/declarative_frontend/engine/jsi/nativeModule/arkts_utils.h"
 
 namespace OHOS::Ace::NG {
-ArkUINativeModuleValue DividerBridge::SetStrokeWidth(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> nativeNodeArg = runtimeCallInfo->GetCallArgRef(0);
-    Local<JSValueRef> strokeWidthArg = runtimeCallInfo->GetCallArgRef(1);
-    auto nativeNode = nodePtr(nativeNodeArg->ToNativePointer(vm)->Value());
-    CalcDimension strokeWidth;
-    if (ArkTSUtils::ParseJsDimensionVpNG(vm, strokeWidthArg, strokeWidth, false) &&
-        strokeWidth.Value() >= 0) {
-        GetArkUINodeModifiers()->getDividerModifier()->setDividerStrokeWidth(
-            nativeNode, strokeWidth.Value(), static_cast<int32_t>(strokeWidth.Unit()));
-    } else {
-        GetArkUINodeModifiers()->getDividerModifier()->resetDividerStrokeWidth(nativeNode);
-    }
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue
+DividerBridge::SetStrokeWidth(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> nativeNodeArg = runtimeCallInfo->GetCallArgRef(0);
+  Local<JSValueRef> strokeWidthArg = runtimeCallInfo->GetCallArgRef(1);
+  auto nativeNode = nodePtr(nativeNodeArg->ToNativePointer(vm)->Value());
+  CalcDimension strokeWidth;
+  if (ArkTSUtils::ParseJsDimensionVpNG(vm, strokeWidthArg, strokeWidth,
+                                       false) &&
+      strokeWidth.Value() >= 0) {
+    GetArkUINodeModifiers()->getDividerModifier()->setDividerStrokeWidth(
+        nativeNode, strokeWidth.Value(),
+        static_cast<int32_t>(strokeWidth.Unit()));
+  } else {
+    GetArkUINodeModifiers()->getDividerModifier()->resetDividerStrokeWidth(
+        nativeNode);
+  }
+  return panda::JSValueRef::Undefined(vm);
 }
 
-ArkUINativeModuleValue DividerBridge::ResetStrokeWidth(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> nativeNodeArg = runtimeCallInfo->GetCallArgRef(0);
-    auto nativeNode = nodePtr(nativeNodeArg->ToNativePointer(vm)->Value());
-    GetArkUINodeModifiers()->getDividerModifier()->resetDividerStrokeWidth(nativeNode);
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue
+DividerBridge::ResetStrokeWidth(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> nativeNodeArg = runtimeCallInfo->GetCallArgRef(0);
+  auto nativeNode = nodePtr(nativeNodeArg->ToNativePointer(vm)->Value());
+  GetArkUINodeModifiers()->getDividerModifier()->resetDividerStrokeWidth(
+      nativeNode);
+  return panda::JSValueRef::Undefined(vm);
 }
 
-ArkUINativeModuleValue DividerBridge::SetLineCap(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> nativeNodeArg = runtimeCallInfo->GetCallArgRef(0);
-    Local<JSValueRef> lineCapArg = runtimeCallInfo->GetCallArgRef(1);
-    auto nativeNode = nodePtr(nativeNodeArg->ToNativePointer(vm)->Value());
-    if (lineCapArg->IsNumber()) {
-        int32_t lineCap = lineCapArg->Int32Value(vm);
-        GetArkUINodeModifiers()->getDividerModifier()->setDividerLineCap(nativeNode, lineCap);
-    } else {
-        GetArkUINodeModifiers()->getDividerModifier()->resetDividerLineCap(nativeNode);
-    }
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue
+DividerBridge::SetLineCap(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> nativeNodeArg = runtimeCallInfo->GetCallArgRef(0);
+  Local<JSValueRef> lineCapArg = runtimeCallInfo->GetCallArgRef(1);
+  auto nativeNode = nodePtr(nativeNodeArg->ToNativePointer(vm)->Value());
+  if (lineCapArg->IsNumber()) {
+    int32_t lineCap = lineCapArg->Int32Value(vm);
+    GetArkUINodeModifiers()->getDividerModifier()->setDividerLineCap(nativeNode,
+                                                                     lineCap);
+  } else {
+    GetArkUINodeModifiers()->getDividerModifier()->resetDividerLineCap(
+        nativeNode);
+  }
+  return panda::JSValueRef::Undefined(vm);
 }
 
-ArkUINativeModuleValue DividerBridge::ResetLineCap(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> nativeNodeArg = runtimeCallInfo->GetCallArgRef(0);
-    auto nativeNode = nodePtr(nativeNodeArg->ToNativePointer(vm)->Value());
-    GetArkUINodeModifiers()->getDividerModifier()->resetDividerLineCap(nativeNode);
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue
+DividerBridge::ResetLineCap(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> nativeNodeArg = runtimeCallInfo->GetCallArgRef(0);
+  auto nativeNode = nodePtr(nativeNodeArg->ToNativePointer(vm)->Value());
+  GetArkUINodeModifiers()->getDividerModifier()->resetDividerLineCap(
+      nativeNode);
+  return panda::JSValueRef::Undefined(vm);
 }
 
-ArkUINativeModuleValue DividerBridge::SetColor(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> nativeNodeArg = runtimeCallInfo->GetCallArgRef(0);
-    Local<JSValueRef> colorArg = runtimeCallInfo->GetCallArgRef(1);
-    auto nativeNode = nodePtr(nativeNodeArg->ToNativePointer(vm)->Value());
-    Color color;
-    if (ArkTSUtils::ParseJsColorAlpha(vm, colorArg, color)) {
-        GetArkUINodeModifiers()->getDividerModifier()->setDividerColor(nativeNode, color.GetValue());
-    } else {
-        GetArkUINodeModifiers()->getDividerModifier()->resetDividerColor(nativeNode);
-    }
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue
+DividerBridge::SetColor(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> nativeNodeArg = runtimeCallInfo->GetCallArgRef(0);
+  Local<JSValueRef> colorArg = runtimeCallInfo->GetCallArgRef(1);
+  auto nativeNode = nodePtr(nativeNodeArg->ToNativePointer(vm)->Value());
+  Color color;
+  if (ArkTSUtils::ParseJsColorAlpha(vm, colorArg, color)) {
+    GetArkUINodeModifiers()->getDividerModifier()->setDividerColor(
+        nativeNode, color.GetValue());
+  } else {
+    GetArkUINodeModifiers()->getDividerModifier()->resetDividerColor(
+        nativeNode);
+  }
+  return panda::JSValueRef::Undefined(vm);
 }
 
-ArkUINativeModuleValue DividerBridge::ResetColor(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> nativeNodeArg = runtimeCallInfo->GetCallArgRef(0);
-    auto nativeNode = nodePtr(nativeNodeArg->ToNativePointer(vm)->Value());
-    GetArkUINodeModifiers()->getDividerModifier()->resetDividerColor(nativeNode);
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue
+DividerBridge::ResetColor(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> nativeNodeArg = runtimeCallInfo->GetCallArgRef(0);
+  auto nativeNode = nodePtr(nativeNodeArg->ToNativePointer(vm)->Value());
+  GetArkUINodeModifiers()->getDividerModifier()->resetDividerColor(nativeNode);
+  return panda::JSValueRef::Undefined(vm);
 }
 
-ArkUINativeModuleValue DividerBridge::SetVertical(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> nativeNodeArg = runtimeCallInfo->GetCallArgRef(0);
-    Local<JSValueRef> verticalArg = runtimeCallInfo->GetCallArgRef(1);
-    auto nativeNode = nodePtr(nativeNodeArg->ToNativePointer(vm)->Value());
-    if (verticalArg->IsBoolean()) {
-        bool value = verticalArg->ToBoolean(vm)->Value();
-        GetArkUINodeModifiers()->getDividerModifier()->setDividerVertical(nativeNode, value);
-    } else {
-        GetArkUINodeModifiers()->getDividerModifier()->resetDividerVertical(nativeNode);
-    }
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue
+DividerBridge::SetVertical(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> nativeNodeArg = runtimeCallInfo->GetCallArgRef(0);
+  Local<JSValueRef> verticalArg = runtimeCallInfo->GetCallArgRef(1);
+  auto nativeNode = nodePtr(nativeNodeArg->ToNativePointer(vm)->Value());
+  if (verticalArg->IsBoolean()) {
+    bool value = verticalArg->ToBoolean(vm)->Value();
+    GetArkUINodeModifiers()->getDividerModifier()->setDividerVertical(
+        nativeNode, value);
+  } else {
+    GetArkUINodeModifiers()->getDividerModifier()->resetDividerVertical(
+        nativeNode);
+  }
+  return panda::JSValueRef::Undefined(vm);
 }
 
-ArkUINativeModuleValue DividerBridge::ResetVertical(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> nativeNodeArg = runtimeCallInfo->GetCallArgRef(0);
-    auto nativeNode = nodePtr(nativeNodeArg->ToNativePointer(vm)->Value());
-    GetArkUINodeModifiers()->getDividerModifier()->resetDividerVertical(nativeNode);
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue
+DividerBridge::ResetVertical(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> nativeNodeArg = runtimeCallInfo->GetCallArgRef(0);
+  auto nativeNode = nodePtr(nativeNodeArg->ToNativePointer(vm)->Value());
+  GetArkUINodeModifiers()->getDividerModifier()->resetDividerVertical(
+      nativeNode);
+  return panda::JSValueRef::Undefined(vm);
 }
 } // namespace OHOS::Ace::NG

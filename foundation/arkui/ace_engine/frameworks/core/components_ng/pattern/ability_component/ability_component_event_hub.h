@@ -25,40 +25,36 @@ namespace OHOS::Ace::NG {
 using ConnectEvent = std::function<void()>;
 using DisConnectEvent = std::function<void()>;
 class AbilityComponentEventHub : public EventHub {
-    DECLARE_ACE_TYPE(AbilityComponentEventHub, EventHub)
+  DECLARE_ACE_TYPE(AbilityComponentEventHub, EventHub)
 
 public:
-    AbilityComponentEventHub() = default;
-    ~AbilityComponentEventHub() override = default;
+  AbilityComponentEventHub() = default;
+  ~AbilityComponentEventHub() override = default;
 
-    void SetOnConnect(ConnectEvent&& connectEvent)
-    {
-        connectEvent_ = std::move(connectEvent);
-    }
+  void SetOnConnect(ConnectEvent &&connectEvent) {
+    connectEvent_ = std::move(connectEvent);
+  }
 
-    void FireOnConnect() const
-    {
-        if (connectEvent_) {
-            connectEvent_();
-        }
+  void FireOnConnect() const {
+    if (connectEvent_) {
+      connectEvent_();
     }
-    void SetOnDisConnect(DisConnectEvent&& disConnectEvent)
-    {
-        disconnectEvent_ = std::move(disConnectEvent);
-    }
+  }
+  void SetOnDisConnect(DisConnectEvent &&disConnectEvent) {
+    disconnectEvent_ = std::move(disConnectEvent);
+  }
 
-    void FireOnDisConnect() const
-    {
-        if (disconnectEvent_) {
-            disconnectEvent_();
-        }
+  void FireOnDisConnect() const {
+    if (disconnectEvent_) {
+      disconnectEvent_();
     }
+  }
 
 private:
-    ConnectEvent connectEvent_;
-    DisConnectEvent disconnectEvent_;
+  ConnectEvent connectEvent_;
+  DisConnectEvent disconnectEvent_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(AbilityComponentEventHub);
+  ACE_DISALLOW_COPY_AND_MOVE(AbilityComponentEventHub);
 };
 } // namespace OHOS::Ace::NG
 

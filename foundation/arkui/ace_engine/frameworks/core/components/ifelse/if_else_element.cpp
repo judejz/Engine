@@ -19,52 +19,56 @@
 
 namespace OHOS::Ace {
 
-bool IfElseElement::CanUpdate(const RefPtr<Component>& newComponent)
-{
-    auto ifElseComponent = AceType::DynamicCast<IfElseComponent>(newComponent);
-    return ifElseComponent ? branchId_ == ifElseComponent->GetBranchId() : false;
+bool IfElseElement::CanUpdate(const RefPtr<Component> &newComponent) {
+  auto ifElseComponent = AceType::DynamicCast<IfElseComponent>(newComponent);
+  return ifElseComponent ? branchId_ == ifElseComponent->GetBranchId() : false;
 }
 
-void IfElseElement::Update()
-{
-    auto ifElseComponent = AceType::DynamicCast<IfElseComponent>(component_);
-    if (!ifElseComponent) {
-        LOGW("IfElseElement: component MUST be instance of IfElseComponent");
-        return;
-    }
+void IfElseElement::Update() {
+  auto ifElseComponent = AceType::DynamicCast<IfElseComponent>(component_);
+  if (!ifElseComponent) {
+    LOGW("IfElseElement: component MUST be instance of IfElseComponent");
+    return;
+  }
 
-    MultiComposedElement::Update();
-    branchId_ = ifElseComponent->GetBranchId();
+  MultiComposedElement::Update();
+  branchId_ = ifElseComponent->GetBranchId();
 }
 
-void IfElseElement::ComponentToElementLocalizedUpdate(const RefPtr<Component>& component, RefPtr<Element>& element)
-{
-    RefPtr<IfElseElement> ifElseElement = AceType::DynamicCast<IfElseElement>(element);
-    if (!ifElseElement) {
-        LOGE("%{public}s is not a IfElseElement. Internal Error!", AceType::TypeName(element));
-        return;
-    }
+void IfElseElement::ComponentToElementLocalizedUpdate(
+    const RefPtr<Component> &component, RefPtr<Element> &element) {
+  RefPtr<IfElseElement> ifElseElement =
+      AceType::DynamicCast<IfElseElement>(element);
+  if (!ifElseElement) {
+    LOGE("%{public}s is not a IfElseElement. Internal Error!",
+         AceType::TypeName(element));
+    return;
+  }
 
-    RefPtr<IfElseComponent> ifElseComponent = AceType::DynamicCast<IfElseComponent>(component);
-    if (!ifElseComponent) {
-        LOGE("%{public}s is not a IfElseComponent. Internal Error!", AceType::TypeName(component));
-        return;
-    }
+  RefPtr<IfElseComponent> ifElseComponent =
+      AceType::DynamicCast<IfElseComponent>(component);
+  if (!ifElseComponent) {
+    LOGE("%{public}s is not a IfElseComponent. Internal Error!",
+         AceType::TypeName(component));
+    return;
+  }
 
-    if (ifElseComponent->GetBranchId() == ifElseElement->GetBranchId()) {
-        return;
-    }
+  if (ifElseComponent->GetBranchId() == ifElseElement->GetBranchId()) {
+    return;
+  }
 
-    // even though the IfElement will be deleted, do not put to list of deleted elements
-    // because new Element with same elmtId will be created
-    ElementRegister::GetInstance()->RemoveItemSilently(ifElseElement->GetElementId());
-    ifElseElement->UnregisterChildrenForPartialUpdates();
+  // even though the IfElement will be deleted, do not put to list of deleted
+  // elements because new Element with same elmtId will be created
+  ElementRegister::GetInstance()->RemoveItemSilently(
+      ifElseElement->GetElementId());
+  ifElseElement->UnregisterChildrenForPartialUpdates();
 
-    auto ifElseParentElement = ifElseElement->GetElementParent().Upgrade();
+  auto ifElseParentElement = ifElseElement->GetElementParent().Upgrade();
 
-    ifElseParentElement->UpdateChildWithSlot(
-        ifElseElement, ifElseComponent, ifElseElement->GetSlot(), ifElseElement->GetRenderSlot());
+  ifElseParentElement->UpdateChildWithSlot(ifElseElement, ifElseComponent,
+                                           ifElseElement->GetSlot(),
+                                           ifElseElement->GetRenderSlot());
 
-    ifElseElement->branchId_ = ifElseComponent->GetBranchId();
+  ifElseElement->branchId_ = ifElseComponent->GetBranchId();
 }
 } // namespace OHOS::Ace

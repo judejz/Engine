@@ -22,31 +22,29 @@
 namespace OHOS::Ace {
 
 class SvgPathComponent : public ComponentGroup {
-    DECLARE_ACE_TYPE(SvgPathComponent, ComponentGroup);
+  DECLARE_ACE_TYPE(SvgPathComponent, ComponentGroup);
 
 public:
-    SvgPathComponent();
-    explicit SvgPathComponent(const std::list<RefPtr<Component>>& children);
-    ~SvgPathComponent() override = default;
-    void InitDeclaration();
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Element> CreateElement() override;
-    void SetD(const std::string& d);
-    const std::string& GetD() const;
-    void SetDeclaration(const RefPtr<SvgPathDeclaration>& declaration);
+  SvgPathComponent();
+  explicit SvgPathComponent(const std::list<RefPtr<Component>> &children);
+  ~SvgPathComponent() override = default;
+  void InitDeclaration();
+  RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
+  void SetD(const std::string &d);
+  const std::string &GetD() const;
+  void SetDeclaration(const RefPtr<SvgPathDeclaration> &declaration);
 
-    const RefPtr<SvgPathDeclaration>& GetDeclaration() const
-    {
-        return declaration_;
-    }
+  const RefPtr<SvgPathDeclaration> &GetDeclaration() const {
+    return declaration_;
+  }
 
-    void Inherit(const RefPtr<SvgBaseDeclaration>& parent)
-    {
-        declaration_->Inherit(parent);
-    }
+  void Inherit(const RefPtr<SvgBaseDeclaration> &parent) {
+    declaration_->Inherit(parent);
+  }
 
 private:
-    RefPtr<SvgPathDeclaration> declaration_;
+  RefPtr<SvgPathDeclaration> declaration_;
 };
 
 } // namespace OHOS::Ace

@@ -39,72 +39,75 @@ AceApplicationInfoImpl::AceApplicationInfoImpl() {}
 
 AceApplicationInfoImpl::~AceApplicationInfoImpl() = default;
 
-void AceApplicationInfoImpl::SetJsEngineParam(const std::string& key, const std::string& value)
-{
-    jsEngineParams_[key] = value;
+void AceApplicationInfoImpl::SetJsEngineParam(const std::string &key,
+                                              const std::string &value) {
+  jsEngineParams_[key] = value;
 }
 
-std::string AceApplicationInfoImpl::GetJsEngineParam(const std::string& key) const
-{
-    std::string value;
-    auto iter = jsEngineParams_.find(key);
-    if (iter != jsEngineParams_.end()) {
-        value = iter->second;
-    }
-    return value;
+std::string
+AceApplicationInfoImpl::GetJsEngineParam(const std::string &key) const {
+  std::string value;
+  auto iter = jsEngineParams_.find(key);
+  if (iter != jsEngineParams_.end()) {
+    value = iter->second;
+  }
+  return value;
 }
 
-void AceApplicationInfoImpl::ChangeLocale(const std::string& language, const std::string& countryOrRegion) {}
+void AceApplicationInfoImpl::ChangeLocale(const std::string &language,
+                                          const std::string &countryOrRegion) {}
 
-void AceApplicationInfoImpl::SetLocale(const std::string& language, const std::string& countryOrRegion,
-    const std::string& script, const std::string& keywordsAndValues)
-{
-    language_ = language;
-    countryOrRegion_ = countryOrRegion;
-    script_ = script;
-    keywordsAndValues_ = keywordsAndValues;
+void AceApplicationInfoImpl::SetLocale(const std::string &language,
+                                       const std::string &countryOrRegion,
+                                       const std::string &script,
+                                       const std::string &keywordsAndValues) {
+  language_ = language;
+  countryOrRegion_ = countryOrRegion;
+  script_ = script;
+  keywordsAndValues_ = keywordsAndValues;
 
-    localeTag_ = language;
-    if (!script_.empty()) {
-        localeTag_.append("-" + script_);
-    }
+  localeTag_ = language;
+  if (!script_.empty()) {
+    localeTag_.append("-" + script_);
+  }
 
-    if (!countryOrRegion_.empty()) {
-        localeTag_.append("-" + countryOrRegion_);
-    }
+  if (!countryOrRegion_.empty()) {
+    localeTag_.append("-" + countryOrRegion_);
+  }
 
-    Locale locale(language_.c_str(), countryOrRegion_.c_str());
-    UErrorCode status = U_ZERO_ERROR;
-    Locale::setDefault(locale, status);
-    
-    isRightToLeft_ = locale.isRightToLeft();
-    auto languageList = Localization::GetLanguageList(language_);
-    if (languageList.size() == 1) {
-        Localization::SetLocale(language_, countryOrRegion_, script_, languageList.front(), keywordsAndValues_);
-    } else {
-        auto selectLanguage = AceResConfig::GetLocaleFallback(localeTag_, languageList);
-        Localization::SetLocale(language_, countryOrRegion_, script_, selectLanguage.front(), keywordsAndValues_);
-    }
+  Locale locale(language_.c_str(), countryOrRegion_.c_str());
+  UErrorCode status = U_ZERO_ERROR;
+  Locale::setDefault(locale, status);
+
+  isRightToLeft_ = locale.isRightToLeft();
+  auto languageList = Localization::GetLanguageList(language_);
+  if (languageList.size() == 1) {
+    Localization::SetLocale(language_, countryOrRegion_, script_,
+                            languageList.front(), keywordsAndValues_);
+  } else {
+    auto selectLanguage =
+        AceResConfig::GetLocaleFallback(localeTag_, languageList);
+    Localization::SetLocale(language_, countryOrRegion_, script_,
+                            selectLanguage.front(), keywordsAndValues_);
+  }
 }
 
-bool AceApplicationInfoImpl::GetBundleInfo(const std::string& packageName, AceBundleInfo& bundleInfo)
-{
-    return false;
+bool AceApplicationInfoImpl::GetBundleInfo(const std::string &packageName,
+                                           AceBundleInfo &bundleInfo) {
+  return false;
 }
 
-AceApplicationInfoImpl& AceApplicationInfoImpl::GetInstance()
-{
-    static AceApplicationInfoImpl instance;
-    return instance;
+AceApplicationInfoImpl &AceApplicationInfoImpl::GetInstance() {
+  static AceApplicationInfoImpl instance;
+  return instance;
 }
 
 } // namespace OHOS::Ace::Platform
 
 namespace OHOS::Ace {
 
-AceApplicationInfo& AceApplicationInfo::GetInstance()
-{
-    return Platform::AceApplicationInfoImpl::GetInstance();
+AceApplicationInfo &AceApplicationInfo::GetInstance() {
+  return Platform::AceApplicationInfoImpl::GetInstance();
 }
 
 } // namespace OHOS::Ace

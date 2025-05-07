@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "animation/rs_animation.h"
 #include "ui/rs_node.h"
+#include "gtest/gtest.h"
 #include <unistd.h>
 #ifdef ROSEN_OHOS
 #include "base/hiviewdfx/hisysevent/interfaces/native/innerkits/hisysevent/include/hisysevent.h"
@@ -27,10 +27,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSAnimationTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSAnimationTest::SetUpTestCase() {}
@@ -43,12 +43,11 @@ void RSAnimationTest::TearDown() {}
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSAnimationTest, SetFinishCallbackTest, Level1)
-{
-    RSAnimation rsAnimation;
-    auto finishCallback = std::function<void()>();
-    rsAnimation.SetFinishCallback(finishCallback);
-    ASSERT_EQ(finishCallback, nullptr);
+HWTEST_F(RSAnimationTest, SetFinishCallbackTest, Level1) {
+  RSAnimation rsAnimation;
+  auto finishCallback = std::function<void()>();
+  rsAnimation.SetFinishCallback(finishCallback);
+  ASSERT_EQ(finishCallback, nullptr);
 }
 
 /**
@@ -56,12 +55,11 @@ HWTEST_F(RSAnimationTest, SetFinishCallbackTest, Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSAnimationTest, StartTest001, Level1)
-{
-    RSAnimation rsAnimation;
-    auto target = std::shared_ptr<RSNode>();
-    rsAnimation.Start(target);
-    ASSERT_EQ(target, nullptr);
+HWTEST_F(RSAnimationTest, StartTest001, Level1) {
+  RSAnimation rsAnimation;
+  auto target = std::shared_ptr<RSNode>();
+  rsAnimation.Start(target);
+  ASSERT_EQ(target, nullptr);
 }
 
 /**
@@ -69,13 +67,12 @@ HWTEST_F(RSAnimationTest, StartTest001, Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSAnimationTest, StartTest002, Level1)
-{
-    RSAnimation rsAnimation;
-    auto per = std::make_shared<RSNode>(true);
-    rsAnimation.StartInner(per);
-    rsAnimation.Start(per);
-    ASSERT_NE(per, nullptr);
+HWTEST_F(RSAnimationTest, StartTest002, Level1) {
+  RSAnimation rsAnimation;
+  auto per = std::make_shared<RSNode>(true);
+  rsAnimation.StartInner(per);
+  rsAnimation.Start(per);
+  ASSERT_NE(per, nullptr);
 }
 
 /**
@@ -83,12 +80,11 @@ HWTEST_F(RSAnimationTest, StartTest002, Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSAnimationTest, StartInnerTest, Level1)
-{
-    RSAnimation rsAnimation;
-    auto target = std::shared_ptr<RSNode>();
-    rsAnimation.StartInner(target);
-    ASSERT_EQ(target, nullptr);
+HWTEST_F(RSAnimationTest, StartInnerTest, Level1) {
+  RSAnimation rsAnimation;
+  auto target = std::shared_ptr<RSNode>();
+  rsAnimation.StartInner(target);
+  ASSERT_EQ(target, nullptr);
 }
 
 /**
@@ -96,12 +92,11 @@ HWTEST_F(RSAnimationTest, StartInnerTest, Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSAnimationTest, OnPauseTest, Level1)
-{
-    RSAnimation rsAnimation;
-    auto target = std::shared_ptr<RSNode>();
-    rsAnimation.OnPause();
-    ASSERT_EQ(target, nullptr);
+HWTEST_F(RSAnimationTest, OnPauseTest, Level1) {
+  RSAnimation rsAnimation;
+  auto target = std::shared_ptr<RSNode>();
+  rsAnimation.OnPause();
+  ASSERT_EQ(target, nullptr);
 }
 
 /**
@@ -109,12 +104,11 @@ HWTEST_F(RSAnimationTest, OnPauseTest, Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSAnimationTest, ResumeTest001, Level1)
-{
-    RSAnimation rsAnimation;
-    auto target = std::shared_ptr<RSNode>();
-    rsAnimation.Resume();
-    ASSERT_EQ(target, nullptr);
+HWTEST_F(RSAnimationTest, ResumeTest001, Level1) {
+  RSAnimation rsAnimation;
+  auto target = std::shared_ptr<RSNode>();
+  rsAnimation.Resume();
+  ASSERT_EQ(target, nullptr);
 }
 
 /**
@@ -122,13 +116,12 @@ HWTEST_F(RSAnimationTest, ResumeTest001, Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSAnimationTest, ResumeTest002, Level1)
-{
-    RSAnimation rsAnimation;
-    auto per = std::make_shared<RSNode>(true);
-    rsAnimation.StartInner(per);
-    rsAnimation.Resume();
-    ASSERT_NE(per, nullptr);
+HWTEST_F(RSAnimationTest, ResumeTest002, Level1) {
+  RSAnimation rsAnimation;
+  auto per = std::make_shared<RSNode>(true);
+  rsAnimation.StartInner(per);
+  rsAnimation.Resume();
+  ASSERT_NE(per, nullptr);
 }
 
 /**
@@ -136,12 +129,11 @@ HWTEST_F(RSAnimationTest, ResumeTest002, Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSAnimationTest, OnResumeTest, Level1)
-{
-    RSAnimation rsAnimation;
-    auto target = std::shared_ptr<RSNode>();
-    rsAnimation.OnResume();
-    ASSERT_EQ(target, nullptr);
+HWTEST_F(RSAnimationTest, OnResumeTest, Level1) {
+  RSAnimation rsAnimation;
+  auto target = std::shared_ptr<RSNode>();
+  rsAnimation.OnResume();
+  ASSERT_EQ(target, nullptr);
 }
 
 /**
@@ -149,12 +141,11 @@ HWTEST_F(RSAnimationTest, OnResumeTest, Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSAnimationTest, FinishTest001, Level1)
-{
-    RSAnimation rsAnimation;
-    auto target = std::shared_ptr<RSNode>();
-    rsAnimation.Finish();
-    ASSERT_EQ(target, nullptr);
+HWTEST_F(RSAnimationTest, FinishTest001, Level1) {
+  RSAnimation rsAnimation;
+  auto target = std::shared_ptr<RSNode>();
+  rsAnimation.Finish();
+  ASSERT_EQ(target, nullptr);
 }
 
 /**
@@ -162,13 +153,12 @@ HWTEST_F(RSAnimationTest, FinishTest001, Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSAnimationTest, FinishTest002, Level1)
-{
-    RSAnimation rsAnimation;
-    auto per = std::make_shared<RSNode>(true);
-    rsAnimation.CallFinishCallback();
-    rsAnimation.Finish();
-    ASSERT_NE(per, nullptr);
+HWTEST_F(RSAnimationTest, FinishTest002, Level1) {
+  RSAnimation rsAnimation;
+  auto per = std::make_shared<RSNode>(true);
+  rsAnimation.CallFinishCallback();
+  rsAnimation.Finish();
+  ASSERT_NE(per, nullptr);
 }
 
 /**
@@ -176,12 +166,11 @@ HWTEST_F(RSAnimationTest, FinishTest002, Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSAnimationTest, OnFinishTest, Level1)
-{
-    RSAnimation rsAnimation;
-    auto target = std::shared_ptr<RSNode>();
-    rsAnimation.OnFinish();
-    ASSERT_EQ(target, nullptr);
+HWTEST_F(RSAnimationTest, OnFinishTest, Level1) {
+  RSAnimation rsAnimation;
+  auto target = std::shared_ptr<RSNode>();
+  rsAnimation.OnFinish();
+  ASSERT_EQ(target, nullptr);
 }
 
 /**
@@ -189,12 +178,11 @@ HWTEST_F(RSAnimationTest, OnFinishTest, Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSAnimationTest, ReverseTest001, Level1)
-{
-    RSAnimation rsAnimation;
-    auto target = std::shared_ptr<RSNode>();
-    rsAnimation.Reverse();
-    ASSERT_EQ(target, nullptr);
+HWTEST_F(RSAnimationTest, ReverseTest001, Level1) {
+  RSAnimation rsAnimation;
+  auto target = std::shared_ptr<RSNode>();
+  rsAnimation.Reverse();
+  ASSERT_EQ(target, nullptr);
 }
 
 /**
@@ -202,13 +190,12 @@ HWTEST_F(RSAnimationTest, ReverseTest001, Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSAnimationTest, ReverseTest002, Level1)
-{
-    RSAnimation rsAnimation;
-    auto per = std::make_shared<RSNode>(true);
-    rsAnimation.CallFinishCallback();
-    rsAnimation.Reverse();
-    ASSERT_NE(per, nullptr);
+HWTEST_F(RSAnimationTest, ReverseTest002, Level1) {
+  RSAnimation rsAnimation;
+  auto per = std::make_shared<RSNode>(true);
+  rsAnimation.CallFinishCallback();
+  rsAnimation.Reverse();
+  ASSERT_NE(per, nullptr);
 }
 
 /**
@@ -216,12 +203,11 @@ HWTEST_F(RSAnimationTest, ReverseTest002, Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSAnimationTest, OnReverseTest, Level1)
-{
-    RSAnimation rsAnimation;
-    auto target = std::shared_ptr<RSNode>();
-    rsAnimation.OnReverse();
-    ASSERT_EQ(target, nullptr);
+HWTEST_F(RSAnimationTest, OnReverseTest, Level1) {
+  RSAnimation rsAnimation;
+  auto target = std::shared_ptr<RSNode>();
+  rsAnimation.OnReverse();
+  ASSERT_EQ(target, nullptr);
 }
 
 /**
@@ -229,13 +215,12 @@ HWTEST_F(RSAnimationTest, OnReverseTest, Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSAnimationTest, SetFractionTest001, Level1)
-{
-    RSAnimation rsAnimation;
-    auto target = std::shared_ptr<RSNode>();
-    float frac = 3.f;
-    rsAnimation.SetFraction(frac);
-    ASSERT_EQ(target, nullptr);
+HWTEST_F(RSAnimationTest, SetFractionTest001, Level1) {
+  RSAnimation rsAnimation;
+  auto target = std::shared_ptr<RSNode>();
+  float frac = 3.f;
+  rsAnimation.SetFraction(frac);
+  ASSERT_EQ(target, nullptr);
 }
 
 /**
@@ -243,14 +228,13 @@ HWTEST_F(RSAnimationTest, SetFractionTest001, Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSAnimationTest, SetFractionTest002, Level1)
-{
-    RSAnimation rsAnimation;
-    float frac = 0.0f;
-    auto per = std::make_shared<RSNode>(true);
-    rsAnimation.CallFinishCallback();
-    rsAnimation.SetFraction(frac);
-    ASSERT_NE(per, nullptr);
+HWTEST_F(RSAnimationTest, SetFractionTest002, Level1) {
+  RSAnimation rsAnimation;
+  float frac = 0.0f;
+  auto per = std::make_shared<RSNode>(true);
+  rsAnimation.CallFinishCallback();
+  rsAnimation.SetFraction(frac);
+  ASSERT_NE(per, nullptr);
 }
 
 /**
@@ -258,12 +242,11 @@ HWTEST_F(RSAnimationTest, SetFractionTest002, Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSAnimationTest, UpdateParamToRenderAnimationTest, Level1)
-{
-    RSAnimation rsAnimation;
-    auto animation = std::make_shared<RSRenderAnimation>();
-    rsAnimation.UpdateParamToRenderAnimation(animation);
-    ASSERT_NE(animation, nullptr);
+HWTEST_F(RSAnimationTest, UpdateParamToRenderAnimationTest, Level1) {
+  RSAnimation rsAnimation;
+  auto animation = std::make_shared<RSRenderAnimation>();
+  rsAnimation.UpdateParamToRenderAnimation(animation);
+  ASSERT_NE(animation, nullptr);
 }
 
 /**
@@ -271,12 +254,11 @@ HWTEST_F(RSAnimationTest, UpdateParamToRenderAnimationTest, Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSAnimationTest, StartCustomAnimationTest, Level1)
-{
-    RSAnimation rsAnimation;
-    auto animation = std::make_shared<RSRenderAnimation>();
-    rsAnimation.StartCustomAnimation(animation);
-    ASSERT_NE(animation, nullptr);
+HWTEST_F(RSAnimationTest, StartCustomAnimationTest, Level1) {
+  RSAnimation rsAnimation;
+  auto animation = std::make_shared<RSRenderAnimation>();
+  rsAnimation.StartCustomAnimation(animation);
+  ASSERT_NE(animation, nullptr);
 }
 
 /**
@@ -284,12 +266,11 @@ HWTEST_F(RSAnimationTest, StartCustomAnimationTest, Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSAnimationTest, PauseTest001, Level1)
-{
-    RSAnimation rsAnimation;
-    auto target = std::shared_ptr<RSNode>();
-    rsAnimation.Pause();
-    ASSERT_EQ(target, nullptr);
+HWTEST_F(RSAnimationTest, PauseTest001, Level1) {
+  RSAnimation rsAnimation;
+  auto target = std::shared_ptr<RSNode>();
+  rsAnimation.Pause();
+  ASSERT_EQ(target, nullptr);
 }
 
 /**
@@ -297,12 +278,11 @@ HWTEST_F(RSAnimationTest, PauseTest001, Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSAnimationTest, PauseTest002, Level1)
-{
-    RSAnimation rsAnimation;
-    auto per = std::make_shared<RSNode>(true);
-    rsAnimation.StartInner(per);
-    rsAnimation.Pause();
-    ASSERT_NE(per, nullptr);
+HWTEST_F(RSAnimationTest, PauseTest002, Level1) {
+  RSAnimation rsAnimation;
+  auto per = std::make_shared<RSNode>(true);
+  rsAnimation.StartInner(per);
+  rsAnimation.Pause();
+  ASSERT_NE(per, nullptr);
 }
-}
+} // namespace OHOS::Rosen

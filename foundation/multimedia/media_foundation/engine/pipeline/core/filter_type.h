@@ -22,18 +22,18 @@ namespace OHOS {
 namespace Media {
 namespace Pipeline {
 enum struct FilterType : uint8_t {
-    NONE = 0,
-    MEDIA_SOURCE,
-    CAPTURE_SOURCE,
-    DEMUXER,
-    MUXER,
-    AUDIO_DECODER,
-    VIDEO_DECODER,
-    AUDIO_ENCODER,
-    VIDEO_ENCODER,
-    AUDIO_SINK,
-    VIDEO_SINK,
-    OUTPUT_SINK,
+  NONE = 0,
+  MEDIA_SOURCE,
+  CAPTURE_SOURCE,
+  DEMUXER,
+  MUXER,
+  AUDIO_DECODER,
+  VIDEO_DECODER,
+  AUDIO_ENCODER,
+  VIDEO_ENCODER,
+  AUDIO_SINK,
+  VIDEO_SINK,
+  OUTPUT_SINK,
 };
 } // namespace Pipeline
 } // namespace Media

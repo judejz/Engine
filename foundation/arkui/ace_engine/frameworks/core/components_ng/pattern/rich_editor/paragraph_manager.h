@@ -24,64 +24,65 @@
 #include "core/components_ng/render/paragraph.h"
 namespace OHOS::Ace::NG {
 class ParagraphManager : public virtual AceType {
-    DECLARE_ACE_TYPE(ParagraphManager, AceType);
+  DECLARE_ACE_TYPE(ParagraphManager, AceType);
 
 public:
-    struct ParagraphInfo {
-        RefPtr<Paragraph> paragraph;
-        ParagraphStyle paragraphStyle;
-        int32_t start = 0;
-        int32_t end = 0;
+  struct ParagraphInfo {
+    RefPtr<Paragraph> paragraph;
+    ParagraphStyle paragraphStyle;
+    int32_t start = 0;
+    int32_t end = 0;
 
-        std::string ToString() const;
-    };
-    ParagraphManager() = default;
-    std::optional<double> minParagraphFontSize = std::nullopt;
+    std::string ToString() const;
+  };
+  ParagraphManager() = default;
+  std::optional<double> minParagraphFontSize = std::nullopt;
 
-    int32_t GetIndex(Offset offset, bool clamp = false) const;
-    PositionWithAffinity GetGlyphPositionAtCoordinate(Offset offset);
-    float GetHeight() const;
+  int32_t GetIndex(Offset offset, bool clamp = false) const;
+  PositionWithAffinity GetGlyphPositionAtCoordinate(Offset offset);
+  float GetHeight() const;
 
-    const std::list<ParagraphInfo>& GetParagraphs() const
-    {
-        return paragraphs_;
-    }
-    void Reset();
+  const std::list<ParagraphInfo> &GetParagraphs() const { return paragraphs_; }
+  void Reset();
 
-    std::vector<RectF> GetRects(int32_t start, int32_t end,
-        RectHeightPolicy rectHeightPolicy = RectHeightPolicy::COVER_LINE) const;
-    std::vector<RectF> GetPlaceholderRects() const;
-    OffsetF ComputeCursorOffset(int32_t index, float& selectLineHeight, bool downStreamFirst = false,
-            bool needLineHighest = true) const;
-    OffsetF ComputeCursorInfoByClick(int32_t index, float& selectLineHeight, const OffsetF& lastTouchOffset) const;
-    bool IsSelectLineHeadAndUseLeadingMargin(int32_t start) const;
+  std::vector<RectF> GetRects(
+      int32_t start, int32_t end,
+      RectHeightPolicy rectHeightPolicy = RectHeightPolicy::COVER_LINE) const;
+  std::vector<RectF> GetPlaceholderRects() const;
+  OffsetF ComputeCursorOffset(int32_t index, float &selectLineHeight,
+                              bool downStreamFirst = false,
+                              bool needLineHighest = true) const;
+  OffsetF ComputeCursorInfoByClick(int32_t index, float &selectLineHeight,
+                                   const OffsetF &lastTouchOffset) const;
+  bool IsSelectLineHeadAndUseLeadingMargin(int32_t start) const;
 
-    void AddParagraph(ParagraphInfo&& info)
-    {
-        paragraphs_.emplace_back(std::move(info));
-    }
+  void AddParagraph(ParagraphInfo &&info) {
+    paragraphs_.emplace_back(std::move(info));
+  }
 
-    void SetParagraphs(const std::list<ParagraphInfo>& paragraphs)
-    {
-        paragraphs_ = paragraphs;
-    }
+  void SetParagraphs(const std::list<ParagraphInfo> &paragraphs) {
+    paragraphs_ = paragraphs;
+  }
 
-    // add for text
-    int32_t GetGlyphIndexByCoordinate(Offset offset, bool isSelectionPos = false) const;
-    bool GetWordBoundary(int32_t offset, int32_t& start, int32_t& end) const;
-    bool CalcCaretMetricsByPosition(int32_t extent, CaretMetricsF& caretCaretMetric, TextAffinity textAffinity) const;
-    float GetMaxIntrinsicWidth() const;
-    bool DidExceedMaxLines() const;
-    float GetLongestLine() const;
-    float GetMaxWidth() const;
-    float GetTextWidth() const;
-    float GetTextWidthIncludeIndent() const;
-    size_t GetLineCount() const;
-    LineMetrics GetLineMetricsByRectF(RectF rect, int32_t paragraphIndex) const;
-    TextLineMetrics GetLineMetrics(size_t lineNumber);
+  // add for text
+  int32_t GetGlyphIndexByCoordinate(Offset offset,
+                                    bool isSelectionPos = false) const;
+  bool GetWordBoundary(int32_t offset, int32_t &start, int32_t &end) const;
+  bool CalcCaretMetricsByPosition(int32_t extent,
+                                  CaretMetricsF &caretCaretMetric,
+                                  TextAffinity textAffinity) const;
+  float GetMaxIntrinsicWidth() const;
+  bool DidExceedMaxLines() const;
+  float GetLongestLine() const;
+  float GetMaxWidth() const;
+  float GetTextWidth() const;
+  float GetTextWidthIncludeIndent() const;
+  size_t GetLineCount() const;
+  LineMetrics GetLineMetricsByRectF(RectF rect, int32_t paragraphIndex) const;
+  TextLineMetrics GetLineMetrics(size_t lineNumber);
 
 private:
-    std::list<ParagraphInfo> paragraphs_;
+  std::list<ParagraphInfo> paragraphs_;
 };
 } // namespace OHOS::Ace::NG
 #endif

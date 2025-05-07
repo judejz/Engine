@@ -24,24 +24,24 @@
 
 namespace OHOS::Ace {
 class RosenRenderXComponent final : public RenderXComponent {
-    DECLARE_ACE_TYPE(RosenRenderXComponent, RenderXComponent);
+  DECLARE_ACE_TYPE(RosenRenderXComponent, RenderXComponent);
 
 public:
-    RosenRenderXComponent() = default;
-    ~RosenRenderXComponent() override = default;
+  RosenRenderXComponent() = default;
+  ~RosenRenderXComponent() override = default;
 
-    void Paint(RenderContext& context, const Offset& offset) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
 
-    void SyncGeometryProperties() override;
+  void SyncGeometryProperties() override;
 
-    std::shared_ptr<RSNode> CreateRSNode() const override;
+  std::shared_ptr<RSNode> CreateRSNode() const override;
 
-    void Update(const RefPtr<Component>& component) override;
-    void UpdateOpacity(uint8_t opacity) override;
-    void DumpTree(int32_t depth) override;
+  void Update(const RefPtr<Component> &component) override;
+  void UpdateOpacity(uint8_t opacity) override;
+  void DumpTree(int32_t depth) override;
 
 #ifdef OHOS_STANDARD_SYSTEM
-    OHOS::sptr<OHOS::Surface> GetSurface();
+  OHOS::sptr<OHOS::Surface> GetSurface();
 #endif
 };
 } // namespace OHOS::Ace

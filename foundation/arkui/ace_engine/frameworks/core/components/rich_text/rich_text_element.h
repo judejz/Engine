@@ -16,31 +16,28 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_RICHTEXT_RICHTEXT_ELEMENT_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_RICHTEXT_RICHTEXT_ELEMENT_H
 
-#include "core/pipeline/base/render_element.h"
 #include "core/components/rich_text/resource/rich_text_delegate.h"
+#include "core/pipeline/base/render_element.h"
 
 namespace OHOS::Ace {
 
 class RichTextElement : public RenderElement {
-    DECLARE_ACE_TYPE(RichTextElement, RenderElement);
+  DECLARE_ACE_TYPE(RichTextElement, RenderElement);
 
 public:
-    ~RichTextElement() override;
-    void SetNewComponent(const RefPtr<Component>& newComponent) override;
+  ~RichTextElement() override;
+  void SetNewComponent(const RefPtr<Component> &newComponent) override;
 
-    void Prepare(const WeakPtr<Element>& parent) override;
-    void SetDelegate(const RefPtr<RichTextDelegate>& delegate)
-    {
-        delegate_ = delegate;
-    }
+  void Prepare(const WeakPtr<Element> &parent) override;
+  void SetDelegate(const RefPtr<RichTextDelegate> &delegate) {
+    delegate_ = delegate;
+  }
 
-    const RefPtr<RichTextDelegate>& GetDelegate() const
-    {
-        return delegate_;
-    }
+  const RefPtr<RichTextDelegate> &GetDelegate() const { return delegate_; }
+
 private:
-    std::string richTextData_;
-    RefPtr<RichTextDelegate> delegate_;
+  std::string richTextData_;
+  RefPtr<RichTextDelegate> delegate_;
 };
 
 } // namespace OHOS::Ace

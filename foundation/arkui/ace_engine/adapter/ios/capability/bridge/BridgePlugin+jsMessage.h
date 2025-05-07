@@ -22,17 +22,17 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface BridgePlugin (jsMessage)
 
-- (void)jsCallMethod:(MethodData*)method;
+- (void)jsCallMethod:(MethodData *)method;
 
-- (void)jsSendMethodResult:(ResultValue*)object;
+- (void)jsSendMethodResult:(ResultValue *)object;
 
 - (void)jsSendMessage:(id)data;
 
 - (void)jsSendMessageResponse:(id)data;
 
-- (void)jsCancelMethod:(NSString*)bridgeName methodName:(NSString*)methodName;
+- (void)jsCancelMethod:(NSString *)bridgeName methodName:(NSString *)methodName;
 
-- (void)callPlatformError:(ResultValue*)object;
+- (void)callPlatformError:(ResultValue *)object;
 
 @end
 

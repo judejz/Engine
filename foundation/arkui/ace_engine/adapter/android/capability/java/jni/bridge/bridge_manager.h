@@ -28,49 +28,77 @@
 namespace OHOS::Ace::Platform {
 class ACE_EXPORT BridgeManager final {
 public:
-    BridgeManager() = default;
-    ~BridgeManager() = default;
+  BridgeManager() = default;
+  ~BridgeManager() = default;
 
-    static bool JSRegisterBridge(int32_t instanceId, std::shared_ptr<BridgeReceiver> callback);
-    static void JSUnRegisterBridge(int32_t instanceId, const std::string& bridgeName);
-    static void JSCallMethod(int32_t instanceId, const std::string& bridgeName,
-        const std::string& methodName, const std::string& parameter);
-    static void JSSendMethodResult(int32_t instanceId, const std::string& bridgeName,
-        const std::string& methodName, const std::string& resultValue);
-    static void JSSendMessage(int32_t instanceId, const std::string& bridgeName, const std::string& data);
-    static void JSSendMessageResponse(int32_t instanceId, const std::string& bridgeName, const std::string& data);
-    static void PlatformCallMethod(int32_t instanceId, const std::string& bridgeName,
-        const std::string& methodName, const std::string& parameter);
-    static void PlatformSendMethodResult(int32_t instanceId, const std::string& bridgeName,
-        const std::string& methodName, const std::string& result);
-    static void PlatformSendMessage(int32_t instanceId, const std::string& bridgeName, const std::string& data);
-    static void PlatformSendMessageResponse(int32_t instanceId,
-        const std::string& bridgeName, const std::string& data);
-    static bool JSBridgeExists(int32_t instanceId, const std::string& bridgeName);
-    static void JSCancelMethod(int32_t instanceId, const std::string& bridgeName, const std::string& methodName);
+  static bool JSRegisterBridge(int32_t instanceId,
+                               std::shared_ptr<BridgeReceiver> callback);
+  static void JSUnRegisterBridge(int32_t instanceId,
+                                 const std::string &bridgeName);
+  static void JSCallMethod(int32_t instanceId, const std::string &bridgeName,
+                           const std::string &methodName,
+                           const std::string &parameter);
+  static void JSSendMethodResult(int32_t instanceId,
+                                 const std::string &bridgeName,
+                                 const std::string &methodName,
+                                 const std::string &resultValue);
+  static void JSSendMessage(int32_t instanceId, const std::string &bridgeName,
+                            const std::string &data);
+  static void JSSendMessageResponse(int32_t instanceId,
+                                    const std::string &bridgeName,
+                                    const std::string &data);
+  static void PlatformCallMethod(int32_t instanceId,
+                                 const std::string &bridgeName,
+                                 const std::string &methodName,
+                                 const std::string &parameter);
+  static void PlatformSendMethodResult(int32_t instanceId,
+                                       const std::string &bridgeName,
+                                       const std::string &methodName,
+                                       const std::string &result);
+  static void PlatformSendMessage(int32_t instanceId,
+                                  const std::string &bridgeName,
+                                  const std::string &data);
+  static void PlatformSendMessageResponse(int32_t instanceId,
+                                          const std::string &bridgeName,
+                                          const std::string &data);
+  static bool JSBridgeExists(int32_t instanceId, const std::string &bridgeName);
+  static void JSCancelMethod(int32_t instanceId, const std::string &bridgeName,
+                             const std::string &methodName);
 
-    // for binary codec
-    static void JSSendMessageBinary(
-        int32_t instanceId, const std::string& bridgeName, const std::vector<uint8_t>& data);
-    static void JSCallMethodBinary(int32_t instanceId, const std::string& bridgeName,
-        const std::string& methodName, const std::vector<uint8_t>& data);
-    static void JSSendMethodResultBinary(int32_t instanceId, const std::string& bridgeName,
-        const std::string& methodName, int errorCode, const std::string& errorMessage,
-        std::unique_ptr<std::vector<uint8_t>> result);
-    static void PlatformSendMethodResultBinary(int32_t instanceId, const std::string& bridgeName,
-        const std::string& methodName, int errorCode, const std::string& errorMessage,
-        std::unique_ptr<BufferMapping> result);
-    static void PlatformCallMethodBinary(int32_t instanceId, const std::string& bridgeName,
-        const std::string& methodName, std::unique_ptr<BufferMapping> parameter);
-    static void PlatformSendMessageBinary(
-        int32_t instanceId, const std::string& bridgeName, std::unique_ptr<BufferMapping> data);
-    static int32_t GetCurrentInstanceId();
+  // for binary codec
+  static void JSSendMessageBinary(int32_t instanceId,
+                                  const std::string &bridgeName,
+                                  const std::vector<uint8_t> &data);
+  static void JSCallMethodBinary(int32_t instanceId,
+                                 const std::string &bridgeName,
+                                 const std::string &methodName,
+                                 const std::vector<uint8_t> &data);
+  static void
+  JSSendMethodResultBinary(int32_t instanceId, const std::string &bridgeName,
+                           const std::string &methodName, int errorCode,
+                           const std::string &errorMessage,
+                           std::unique_ptr<std::vector<uint8_t>> result);
+  static void PlatformSendMethodResultBinary(
+      int32_t instanceId, const std::string &bridgeName,
+      const std::string &methodName, int errorCode,
+      const std::string &errorMessage, std::unique_ptr<BufferMapping> result);
+  static void
+  PlatformCallMethodBinary(int32_t instanceId, const std::string &bridgeName,
+                           const std::string &methodName,
+                           std::unique_ptr<BufferMapping> parameter);
+  static void PlatformSendMessageBinary(int32_t instanceId,
+                                        const std::string &bridgeName,
+                                        std::unique_ptr<BufferMapping> data);
+  static int32_t GetCurrentInstanceId();
 
 private:
-    static std::map<int32_t, std::map<std::string, std::shared_ptr<BridgeReceiver>>> bridgeList_;
-    static std::mutex bridgeLock_;
+  static std::map<int32_t,
+                  std::map<std::string, std::shared_ptr<BridgeReceiver>>>
+      bridgeList_;
+  static std::mutex bridgeLock_;
 
-    static std::shared_ptr<BridgeReceiver> FindReceiver(int32_t instanceId, const std::string& bridgeName);
+  static std::shared_ptr<BridgeReceiver>
+  FindReceiver(int32_t instanceId, const std::string &bridgeName);
 };
 } // namespace OHOS::Ace::Platform
 #endif // FOUNDATION_ACE_ADAPTER_CAPABILITY_JAVA_JNI_BRIDGE_MANAGER_H

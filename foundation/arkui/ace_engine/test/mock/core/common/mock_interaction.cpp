@@ -16,9 +16,8 @@
 #include "test/mock/core/common/mock_interaction_interface.h"
 
 namespace OHOS::Ace {
-InteractionInterface* InteractionInterface::GetInstance()
-{
-    static MockInteractionInterface instance;
-    return &instance;
+InteractionInterface *InteractionInterface::GetInstance() {
+  static MockInteractionInterface instance;
+  return &instance;
 };
 } // namespace OHOS::Ace

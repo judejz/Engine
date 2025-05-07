@@ -34,40 +34,43 @@
 namespace OHOS::Ace::Napi {
 
 struct ResourceInfo {
-    int32_t resId = 0;
-    int32_t type = 0;
-    std::vector<std::string> params;
-    std::optional<std::string> bundleName = std::nullopt;
-    std::optional<std::string> moduleName = std::nullopt;
+  int32_t resId = 0;
+  int32_t type = 0;
+  std::vector<std::string> params;
+  std::optional<std::string> bundleName = std::nullopt;
+  std::optional<std::string> moduleName = std::nullopt;
 };
 
 enum class ResourceType : uint32_t {
-    COLOR = 10001,
-    FLOAT,
-    STRING,
-    PLURAL,
-    BOOLEAN,
-    INTARRAY,
-    INTEGER,
-    PATTERN,
-    STRARRAY,
-    MEDIA = 20000,
-    RAWFILE = 30000
+  COLOR = 10001,
+  FLOAT,
+  STRING,
+  PLURAL,
+  BOOLEAN,
+  INTARRAY,
+  INTEGER,
+  PATTERN,
+  STRARRAY,
+  MEDIA = 20000,
+  RAWFILE = 30000
 };
 
 enum class ResourceStruct { CONSTANT, DYNAMIC_V1, DYNAMIC_V2 };
 
 size_t GetParamLen(napi_env env, napi_value param);
 
-bool GetNapiString(napi_env env, napi_value value, std::string& retStr, napi_valuetype& valueType);
+bool GetNapiString(napi_env env, napi_value value, std::string &retStr,
+                   napi_valuetype &valueType);
 
-bool NapiStringToString(napi_env env, napi_value value, std::string& retStr);
+bool NapiStringToString(napi_env env, napi_value value, std::string &retStr);
 
-void NapiThrow(napi_env env, const std::string& message, int32_t errCode);
+void NapiThrow(napi_env env, const std::string &message, int32_t errCode);
 
-napi_value ParseCurve(napi_env env, napi_value value, std::string& curveTypeString, std::vector<float>& curveValue);
+napi_value ParseCurve(napi_env env, napi_value value,
+                      std::string &curveTypeString,
+                      std::vector<float> &curveValue);
 
-napi_value CreateNapiString(napi_env env, const std::string& rawStr);
+napi_value CreateNapiString(napi_env env, const std::string &rawStr);
 
 ResourceStruct CheckResourceStruct(napi_env env, napi_value value);
 
@@ -77,43 +80,55 @@ void CompleteResourceParamV1(napi_env env, napi_value value);
 
 void CompleteResourceParamV2(napi_env env, napi_value value);
 
-void ModifyResourceParam(napi_env env, napi_value value, const ResourceType& resType, const std::string& resName);
+void ModifyResourceParam(napi_env env, napi_value value,
+                         const ResourceType &resType,
+                         const std::string &resName);
 
-bool ConvertResourceType(const std::string& typeName, ResourceType& resType);
+bool ConvertResourceType(const std::string &typeName, ResourceType &resType);
 
 void PreFixEmptyBundleName(napi_env env, napi_value value);
 
-bool ParseDollarResource(
-    napi_env env, napi_value value, ResourceType& resType, std::string& resName, std::string& moduleName);
+bool ParseDollarResource(napi_env env, napi_value value, ResourceType &resType,
+                         std::string &resName, std::string &moduleName);
 
-void ParseCurveInfo(const std::string& curveString, std::string& curveTypeString, std::vector<float>& curveValue);
+void ParseCurveInfo(const std::string &curveString,
+                    std::string &curveTypeString,
+                    std::vector<float> &curveValue);
 
-bool ParseColor(napi_env env, napi_value value, Color& info);
+bool ParseColor(napi_env env, napi_value value, Color &info);
 
-bool ParseResourceParam(napi_env env, napi_value value, ResourceInfo& info);
+bool ParseResourceParam(napi_env env, napi_value value, ResourceInfo &info);
 
-bool ParseString(const ResourceInfo& info, std::string& result);
+bool ParseString(const ResourceInfo &info, std::string &result);
 
 std::string ErrorToMessage(int32_t code);
 
-bool GetSingleParam(napi_env env, napi_callback_info info, napi_value* argv, napi_valuetype& valueType);
+bool GetSingleParam(napi_env env, napi_callback_info info, napi_value *argv,
+                    napi_valuetype &valueType);
 
-std::optional<Color> GetOptionalColor(napi_env env, napi_value argv, napi_valuetype& valueType);
+std::optional<Color> GetOptionalColor(napi_env env, napi_value argv,
+                                      napi_valuetype &valueType);
 
 napi_valuetype GetValueType(napi_env env, napi_value value);
-RefPtr<ResourceWrapper> CreateResourceWrapper(const ResourceInfo& info);
-std::optional<std::string> GetStringFromValueUtf8(napi_env env, napi_value value);
-bool ParseIntegerToString(const ResourceInfo& info, std::string& result);
-bool ParseColorFromResourceObject(napi_env env, napi_value value, Color& colorResult);
+RefPtr<ResourceWrapper> CreateResourceWrapper(const ResourceInfo &info);
+std::optional<std::string> GetStringFromValueUtf8(napi_env env,
+                                                  napi_value value);
+bool ParseIntegerToString(const ResourceInfo &info, std::string &result);
+bool ParseColorFromResourceObject(napi_env env, napi_value value,
+                                  Color &colorResult);
 
 napi_value GetReturnObject(napi_env env, std::string callbackString);
-bool HasProperty(napi_env env, napi_value value, const std::string& targetStr);
-bool ParseNapiDimension(napi_env env, CalcDimension& result, napi_value napiValue, DimensionUnit defaultUnit);
-bool ParseNapiDimensionNG(
-    napi_env env, CalcDimension& result, napi_value napiValue, DimensionUnit defaultUnit, bool isSupportPercent);
-bool ParseNapiColor(napi_env env, napi_value value, Color& result);
-bool ParseStyle(napi_env env, napi_value value, std::optional<BorderStyle>& style);
-bool ParseShadowColorStrategy(napi_env env, napi_value value, ShadowColorStrategy& strategy);
+bool HasProperty(napi_env env, napi_value value, const std::string &targetStr);
+bool ParseNapiDimension(napi_env env, CalcDimension &result,
+                        napi_value napiValue, DimensionUnit defaultUnit);
+bool ParseNapiDimensionNG(napi_env env, CalcDimension &result,
+                          napi_value napiValue, DimensionUnit defaultUnit,
+                          bool isSupportPercent);
+bool ParseNapiColor(napi_env env, napi_value value, Color &result);
+bool ParseStyle(napi_env env, napi_value value,
+                std::optional<BorderStyle> &style);
+bool ParseShadowColorStrategy(napi_env env, napi_value value,
+                              ShadowColorStrategy &strategy);
 } // namespace OHOS::Ace::Napi
 
 #endif // FOUNDATION_ACE_INTERFACES_NAPI_KITS_UTILS_H

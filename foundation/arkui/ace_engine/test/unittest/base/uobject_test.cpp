@@ -32,74 +32,73 @@ class UObjectTest : public testing::Test {};
  * @tc.desc: AddItemToObject()
  * @tc.type: FUNC
  */
-HWTEST_F(UObjectTest, UObjectTest001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create a UOObject.
-     */
-    UObject uObject;
+HWTEST_F(UObjectTest, UObjectTest001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create a UOObject.
+   */
+  UObject uObject;
 
-    /**
-     * @tc.steps: step2. Save value through AdditemToObject.
-     * @tc.expected: step2. Asserting values through the get method.
-     */
-    char* value = nullptr;
-    uObject.AddItemToObject("char", value);
-    EXPECT_EQ(uObject.stringItems_.size(), 0);
-    std::string stringValue = "test";
-    uObject.AddItemToObject("char", const_cast<char*>(stringValue.c_str()));
-    EXPECT_EQ(uObject.GetString("char"), "test");
+  /**
+   * @tc.steps: step2. Save value through AdditemToObject.
+   * @tc.expected: step2. Asserting values through the get method.
+   */
+  char *value = nullptr;
+  uObject.AddItemToObject("char", value);
+  EXPECT_EQ(uObject.stringItems_.size(), 0);
+  std::string stringValue = "test";
+  uObject.AddItemToObject("char", const_cast<char *>(stringValue.c_str()));
+  EXPECT_EQ(uObject.GetString("char"), "test");
 
-    stringValue = "test1";
-    uObject.AddItemToObject("string", stringValue);
-    EXPECT_EQ(uObject.GetString("invalidKey"), "");
-    EXPECT_EQ(uObject.GetString("string"), "test1");
+  stringValue = "test1";
+  uObject.AddItemToObject("string", stringValue);
+  EXPECT_EQ(uObject.GetString("invalidKey"), "");
+  EXPECT_EQ(uObject.GetString("string"), "test1");
 
-    double doubleValue = 1.0;
-    uObject.AddItemToObject("double", doubleValue);
-    EXPECT_EQ(uObject.GetDouble("invalidKey"), 0);
-    EXPECT_EQ(uObject.GetDouble("double"), 1.0);
+  double doubleValue = 1.0;
+  uObject.AddItemToObject("double", doubleValue);
+  EXPECT_EQ(uObject.GetDouble("invalidKey"), 0);
+  EXPECT_EQ(uObject.GetDouble("double"), 1.0);
 
-    size_t sizeValue = 10;
-    uObject.AddItemToObject("size_t", sizeValue);
-    EXPECT_EQ(uObject.GetSizeT("invalidKey"), 0);
-    EXPECT_EQ(uObject.GetSizeT("size_t"), 10);
-    EXPECT_EQ(uObject.GetSizeT("double"), 1);
+  size_t sizeValue = 10;
+  uObject.AddItemToObject("size_t", sizeValue);
+  EXPECT_EQ(uObject.GetSizeT("invalidKey"), 0);
+  EXPECT_EQ(uObject.GetSizeT("size_t"), 10);
+  EXPECT_EQ(uObject.GetSizeT("double"), 1);
 
-    int32_t int32Value = 5;
-    uObject.AddItemToObject("int32_t", int32Value);
-    EXPECT_EQ(uObject.GetInt32("invalidKey"), 0);
-    EXPECT_EQ(uObject.GetInt32("int32_t"), 5);
-    EXPECT_EQ(uObject.GetInt32("double"), 1);
+  int32_t int32Value = 5;
+  uObject.AddItemToObject("int32_t", int32Value);
+  EXPECT_EQ(uObject.GetInt32("invalidKey"), 0);
+  EXPECT_EQ(uObject.GetInt32("int32_t"), 5);
+  EXPECT_EQ(uObject.GetInt32("double"), 1);
 
-    int64_t int64Value = 1;
-    uObject.AddItemToObject("int64_t", int64Value);
-    EXPECT_EQ(uObject.GetInt64("invalidKey"), 0);
-    EXPECT_EQ(uObject.GetInt64("int64_t"), 1);
-    EXPECT_EQ(uObject.GetInt64("double"), 1);
+  int64_t int64Value = 1;
+  uObject.AddItemToObject("int64_t", int64Value);
+  EXPECT_EQ(uObject.GetInt64("invalidKey"), 0);
+  EXPECT_EQ(uObject.GetInt64("int64_t"), 1);
+  EXPECT_EQ(uObject.GetInt64("double"), 1);
 
-    bool boolValue = false;
-    uObject.AddItemToObject("bool", boolValue);
-    EXPECT_EQ(uObject.GetBool("invalidKey"), false);
-    EXPECT_EQ(uObject.GetBool("bool"), false);
+  bool boolValue = false;
+  uObject.AddItemToObject("bool", boolValue);
+  EXPECT_EQ(uObject.GetBool("invalidKey"), false);
+  EXPECT_EQ(uObject.GetBool("bool"), false);
 
-    std::shared_ptr<UObject> sharedUObject = std::make_shared<UObject>();
-    uObject.AddItemToObject("shared_ptr", sharedUObject);
-    EXPECT_TRUE(uObject.GetObject("invalidKey"));
-    EXPECT_TRUE(uObject.GetObject("shared_ptr"));
+  std::shared_ptr<UObject> sharedUObject = std::make_shared<UObject>();
+  uObject.AddItemToObject("shared_ptr", sharedUObject);
+  EXPECT_TRUE(uObject.GetObject("invalidKey"));
+  EXPECT_TRUE(uObject.GetObject("shared_ptr"));
 
-    /**
-     * @tc.steps: step3. Contains() test.
-     * @tc.expected: step3. Asserting return bool.
-     */
-    EXPECT_FALSE(uObject.Contains("invalidKey"));
-    EXPECT_TRUE(uObject.Contains("string"));
-    EXPECT_TRUE(uObject.Contains("double"));
-    EXPECT_TRUE(uObject.Contains("size_t"));
-    EXPECT_TRUE(uObject.Contains("int32_t"));
-    EXPECT_TRUE(uObject.Contains("int64_t"));
-    EXPECT_TRUE(uObject.Contains("bool"));
-    EXPECT_TRUE(uObject.Contains("shared_ptr"));
+  /**
+   * @tc.steps: step3. Contains() test.
+   * @tc.expected: step3. Asserting return bool.
+   */
+  EXPECT_FALSE(uObject.Contains("invalidKey"));
+  EXPECT_TRUE(uObject.Contains("string"));
+  EXPECT_TRUE(uObject.Contains("double"));
+  EXPECT_TRUE(uObject.Contains("size_t"));
+  EXPECT_TRUE(uObject.Contains("int32_t"));
+  EXPECT_TRUE(uObject.Contains("int64_t"));
+  EXPECT_TRUE(uObject.Contains("bool"));
+  EXPECT_TRUE(uObject.Contains("shared_ptr"));
 }
 
 /**
@@ -107,13 +106,12 @@ HWTEST_F(UObjectTest, UObjectTest001, TestSize.Level1)
  * @tc.desc: Serialize()
  * @tc.type: FUNC
  */
-HWTEST_F(UObjectTest, UObjectTest003, TestSize.Level1)
-{
-    UObject uObject;
-    std::string value = "";
-    uObject.WriteString(value);
-    const char* buffer = nullptr;
-    int32_t bufferLen = 100;
-    uObject.Deserialize(buffer, bufferLen);
+HWTEST_F(UObjectTest, UObjectTest003, TestSize.Level1) {
+  UObject uObject;
+  std::string value = "";
+  uObject.WriteString(value);
+  const char *buffer = nullptr;
+  int32_t bufferLen = 100;
+  uObject.Deserialize(buffer, bufferLen);
 }
 } // namespace OHOS::Ace

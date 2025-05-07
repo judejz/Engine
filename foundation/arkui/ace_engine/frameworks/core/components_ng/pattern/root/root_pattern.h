@@ -29,91 +29,84 @@
 namespace OHOS::Ace::NG {
 // RootPattern is the base class for root render node.
 class ACE_EXPORT RootPattern : public Pattern {
-    DECLARE_ACE_TYPE(RootPattern, Pattern);
+  DECLARE_ACE_TYPE(RootPattern, Pattern);
 
 public:
-    RootPattern() = default;
-    ~RootPattern() override = default;
+  RootPattern() = default;
+  ~RootPattern() override = default;
 
-    bool IsRootPattern() const override
-    {
-        return true;
-    }
+  bool IsRootPattern() const override { return true; }
 
-    bool IsMeasureBoundary() const override
-    {
-        return true;
-    }
+  bool IsMeasureBoundary() const override { return true; }
 
-    bool IsAtomicNode() const override
-    {
-        return false;
-    }
+  bool IsAtomicNode() const override { return false; }
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<RootLayoutAlgorithm>();
-    }
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<RootLayoutAlgorithm>();
+  }
 
-    void OnAttachToFrameNode() override
-    {
-        auto host = GetHost();
-        CHECK_NULL_VOID(host);
-        host->GetLayoutProperty()->UpdateAlignment(Alignment::TOP_LEFT);
-        LOGI("root node OnAttachToFrameNode, id:%{public}d", host->GetId());
-    }
+  void OnAttachToFrameNode() override {
+    auto host = GetHost();
+    CHECK_NULL_VOID(host);
+    host->GetLayoutProperty()->UpdateAlignment(Alignment::TOP_LEFT);
+    LOGI("root node OnAttachToFrameNode, id:%{public}d", host->GetId());
+  }
 
-    void OnDetachFromFrameNode(FrameNode* frameNode) override
-    {
-        LOGI("root node OnDetachFromFrameNode, id:%{public}d", frameNode->GetId());
-    }
+  void OnDetachFromFrameNode(FrameNode *frameNode) override {
+    LOGI("root node OnDetachFromFrameNode, id:%{public}d", frameNode->GetId());
+  }
 
-    FocusPattern GetFocusPattern() const override
-    {
-        return { FocusType::SCOPE, true };
-    }
+  FocusPattern GetFocusPattern() const override {
+    return {FocusType::SCOPE, true};
+  }
 
-    bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& /*unused*/, const DirtySwapConfig& /*unused*/) override
-    {
-        auto host = GetHost();
-        CHECK_NULL_RETURN(host, false);
-        auto children = host->GetChildren();
-        auto pipeline = PipelineContext::GetCurrentContext();
-        CHECK_NULL_RETURN(pipeline, false);
-        auto iter = std::find_if(children.begin(), children.end(),
-            [](const RefPtr<UINode>& node) { return node->GetTag() == V2::STAGE_ETS_TAG; });
-        if (iter == children.end() || (*iter) == children.back()) {
-            if (!pipeline->GetOverlayNodePositions().empty()) {
-                pipeline->TriggerOverlayNodePositionsUpdateCallback({});
-            }
-            pipeline->SetOverlayNodePositions({});
-            return false;
-        }
-        std::vector<Ace::RectF> positions;
-        for (++iter; iter != children.end(); iter++) {
-            auto frameNode = AceType::DynamicCast<FrameNode>(*iter);
-            if (!frameNode) {
-                continue;
-            }
-            auto frameRect = frameNode->GetGeometryNode()->GetFrameRect();
-            auto item = Ace::RectF(frameRect.GetX(), frameRect.GetY(), frameRect.Width(), frameRect.Height());
-            positions.emplace_back(item);
-        }
-        auto funcEqual = [](const Ace::RectF& newRect, const Ace::RectF& rect) {
-            return NearEqual(newRect.GetX(), rect.GetX()) && NearEqual(newRect.GetY(), rect.GetY()) &&
-                   NearEqual(newRect.Width(), rect.Width()) && NearEqual(newRect.Height(), rect.Height());
-        };
-        auto oldPositions = pipeline->GetOverlayNodePositions();
-        if (std::equal(positions.begin(), positions.end(), oldPositions.begin(), oldPositions.end(), funcEqual)) {
-            return false;
-        }
-        pipeline->TriggerOverlayNodePositionsUpdateCallback(positions);
-        pipeline->SetOverlayNodePositions(positions);
-        return false;
+  bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper> & /*unused*/,
+                                const DirtySwapConfig & /*unused*/) override {
+    auto host = GetHost();
+    CHECK_NULL_RETURN(host, false);
+    auto children = host->GetChildren();
+    auto pipeline = PipelineContext::GetCurrentContext();
+    CHECK_NULL_RETURN(pipeline, false);
+    auto iter = std::find_if(children.begin(), children.end(),
+                             [](const RefPtr<UINode> &node) {
+                               return node->GetTag() == V2::STAGE_ETS_TAG;
+                             });
+    if (iter == children.end() || (*iter) == children.back()) {
+      if (!pipeline->GetOverlayNodePositions().empty()) {
+        pipeline->TriggerOverlayNodePositionsUpdateCallback({});
+      }
+      pipeline->SetOverlayNodePositions({});
+      return false;
     }
+    std::vector<Ace::RectF> positions;
+    for (++iter; iter != children.end(); iter++) {
+      auto frameNode = AceType::DynamicCast<FrameNode>(*iter);
+      if (!frameNode) {
+        continue;
+      }
+      auto frameRect = frameNode->GetGeometryNode()->GetFrameRect();
+      auto item = Ace::RectF(frameRect.GetX(), frameRect.GetY(),
+                             frameRect.Width(), frameRect.Height());
+      positions.emplace_back(item);
+    }
+    auto funcEqual = [](const Ace::RectF &newRect, const Ace::RectF &rect) {
+      return NearEqual(newRect.GetX(), rect.GetX()) &&
+             NearEqual(newRect.GetY(), rect.GetY()) &&
+             NearEqual(newRect.Width(), rect.Width()) &&
+             NearEqual(newRect.Height(), rect.Height());
+    };
+    auto oldPositions = pipeline->GetOverlayNodePositions();
+    if (std::equal(positions.begin(), positions.end(), oldPositions.begin(),
+                   oldPositions.end(), funcEqual)) {
+      return false;
+    }
+    pipeline->TriggerOverlayNodePositionsUpdateCallback(positions);
+    pipeline->SetOverlayNodePositions(positions);
+    return false;
+  }
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(RootPattern);
+  ACE_DISALLOW_COPY_AND_MOVE(RootPattern);
 };
 } // namespace OHOS::Ace::NG
 

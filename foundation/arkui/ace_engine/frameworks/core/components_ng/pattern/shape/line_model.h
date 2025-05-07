@@ -24,16 +24,16 @@
 namespace OHOS::Ace {
 class ACE_FORCE_EXPORT LineModel {
 public:
-    static LineModel* GetInstance();
-    virtual ~LineModel() = default;
+  static LineModel *GetInstance();
+  virtual ~LineModel() = default;
 
-    virtual void Create();
-    virtual void StartPoint(const ShapePoint& value);
-    virtual void EndPoint(const ShapePoint& value);
+  virtual void Create();
+  virtual void StartPoint(const ShapePoint &value);
+  virtual void EndPoint(const ShapePoint &value);
 
 private:
-    static std::unique_ptr<LineModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<LineModel> instance_;
+  static std::mutex mutex_;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_LINE_LINE_MODEL_H

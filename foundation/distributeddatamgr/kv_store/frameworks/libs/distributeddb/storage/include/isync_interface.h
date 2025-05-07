@@ -24,53 +24,54 @@
 namespace DistributedDB {
 class ISyncInterface {
 public:
-    enum {
-        SYNC_SVD = 1,   // Single version data
-        SYNC_MVD,       // Multi version data
-        SYNC_RELATION,  // Relation version data
-    };
+  enum {
+    SYNC_SVD = 1,  // Single version data
+    SYNC_MVD,      // Multi version data
+    SYNC_RELATION, // Relation version data
+  };
 
-    // Constructor/Destructor.
-    ISyncInterface() = default;
-    virtual ~ISyncInterface() = default;
+  // Constructor/Destructor.
+  ISyncInterface() = default;
+  virtual ~ISyncInterface() = default;
 
-    // Get interface type of this kvdb.
-    virtual int GetInterfaceType() const = 0;
+  // Get interface type of this kvdb.
+  virtual int GetInterfaceType() const = 0;
 
-    // Get the interface ref-count, in order to access asynchronously.
-    virtual void IncRefCount() = 0;
+  // Get the interface ref-count, in order to access asynchronously.
+  virtual void IncRefCount() = 0;
 
-    // Drop the interface ref-count.
-    virtual void DecRefCount() = 0;
+  // Drop the interface ref-count.
+  virtual void DecRefCount() = 0;
 
-    // Get the identifier of this kvdb.
-    virtual std::vector<uint8_t> GetIdentifier() const = 0;
-    // Get the dual tuple identifier of this kvdb.
-    virtual std::vector<uint8_t> GetDualTupleIdentifier() const = 0;
+  // Get the identifier of this kvdb.
+  virtual std::vector<uint8_t> GetIdentifier() const = 0;
+  // Get the dual tuple identifier of this kvdb.
+  virtual std::vector<uint8_t> GetDualTupleIdentifier() const = 0;
 
-    // Get the max timestamp of all entries in database.
-    virtual void GetMaxTimestamp(Timestamp &stamp) const = 0;
+  // Get the max timestamp of all entries in database.
+  virtual void GetMaxTimestamp(Timestamp &stamp) const = 0;
 
-    // Get meta data associated with the given key.
-    virtual int GetMetaData(const Key &key, Value &value) const = 0;
+  // Get meta data associated with the given key.
+  virtual int GetMetaData(const Key &key, Value &value) const = 0;
 
-    // Put meta data as a key-value entry.
-    virtual int PutMetaData(const Key &key, const Value &value, bool isInTransaction) = 0;
+  // Put meta data as a key-value entry.
+  virtual int PutMetaData(const Key &key, const Value &value,
+                          bool isInTransaction) = 0;
 
-    // Delete multiple meta data records in a transaction.
-    virtual int DeleteMetaData(const std::vector<Key> &keys) = 0;
+  // Delete multiple meta data records in a transaction.
+  virtual int DeleteMetaData(const std::vector<Key> &keys) = 0;
 
-    // Delete multiple meta data records with key prefix in a transaction.
-    virtual int DeleteMetaDataByPrefixKey(const Key &keyPrefix) const = 0;
+  // Delete multiple meta data records with key prefix in a transaction.
+  virtual int DeleteMetaDataByPrefixKey(const Key &keyPrefix) const = 0;
 
-    // Get all meta data keys.
-    virtual int GetAllMetaKeys(std::vector<Key> &keys) const = 0;
+  // Get all meta data keys.
+  virtual int GetAllMetaKeys(std::vector<Key> &keys) const = 0;
 
-    virtual const DBProperties &GetDbProperties() const = 0;
+  virtual const DBProperties &GetDbProperties() const = 0;
 
-    virtual int GetSecurityOption(SecurityOption &option) const = 0;
+  virtual int GetSecurityOption(SecurityOption &option) const = 0;
 
-    virtual int IsSupportSubscribe() const = 0;
+  virtual int IsSupportSubscribe() const = 0;
 };
 } // namespace DistributedDB
 

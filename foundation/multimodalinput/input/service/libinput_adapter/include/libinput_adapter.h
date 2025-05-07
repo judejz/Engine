@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #ifndef LIBINPUT_ADAPTER_H
 #define LIBINPUT_ADAPTER_H
 
@@ -30,33 +30,31 @@ namespace MMI {
 typedef std::function<void(void *event, int64_t frameTime)> FunInputEvent;
 class LibinputAdapter final {
 public:
-    static int32_t DeviceLedUpdate(struct libinput_device *device, int32_t funcKey, bool isEnable);
-    LibinputAdapter() = default;
-    DISALLOW_COPY_AND_MOVE(LibinputAdapter);
-    ~LibinputAdapter() = default;
-    bool Init(FunInputEvent funInputEvent);
-    void EventDispatch(int32_t fd);
-    void Stop();
-    void ProcessPendingEvents();
-    void ReloadDevice();
+  static int32_t DeviceLedUpdate(struct libinput_device *device,
+                                 int32_t funcKey, bool isEnable);
+  LibinputAdapter() = default;
+  DISALLOW_COPY_AND_MOVE(LibinputAdapter);
+  ~LibinputAdapter() = default;
+  bool Init(FunInputEvent funInputEvent);
+  void EventDispatch(int32_t fd);
+  void Stop();
+  void ProcessPendingEvents();
+  void ReloadDevice();
 
-    auto GetInputFds() const
-    {
-        return std::array{fd_, hotplugDetector_.GetFd()};
-    }
+  auto GetInputFds() const { return std::array{fd_, hotplugDetector_.GetFd()}; }
 
 private:
-    void OnEventHandler();
-    void OnDeviceAdded(std::string path);
-    void OnDeviceRemoved(std::string path);
+  void OnEventHandler();
+  void OnDeviceAdded(std::string path);
+  void OnDeviceRemoved(std::string path);
 
-    int32_t fd_ { -1 };
-    libinput *input_ { nullptr };
+  int32_t fd_{-1};
+  libinput *input_{nullptr};
 
-    FunInputEvent funInputEvent_;
+  FunInputEvent funInputEvent_;
 
-    HotplugDetector hotplugDetector_;
-    std::unordered_map<std::string, libinput_device*> devices_;
+  HotplugDetector hotplugDetector_;
+  std::unordered_map<std::string, libinput_device *> devices_;
 };
 } // namespace MMI
 } // namespace OHOS

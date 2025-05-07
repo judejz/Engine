@@ -24,36 +24,37 @@
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT TextareaComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(TextareaComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(TextareaComposedElement, InspectorComposedElement)
 
 public:
-    explicit TextareaComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~TextareaComposedElement() override = default;
+  explicit TextareaComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~TextareaComposedElement() override = default;
 
-    void Dump() override;
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
-    AceType::IdType GetTargetTypeId() const override
-    {
-        return TextFieldElement::TypeId();
-    }
+  void Dump() override;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
+  AceType::IdType GetTargetTypeId() const override {
+    return TextFieldElement::TypeId();
+  }
 
-    std::string GetPlaceholder() const;
-    std::string GetText() const;
-    std::string GetPlaceholderColor() const;
-    std::string GetPlaceholderFont() const;
-    std::string GetTextAlign() const;
-    std::string GetCaretColor() const;
-    std::string GetTextFontColor() const;
-    std::string GetTextFontSize() const;
-    std::string GetTextFontStyle() const;
-    std::string GetTextFontWeight() const;
-    std::string GetTextFontFamily() const;
-    std::string GetTextInputFilter() const;
-    std::string GetHeight() const override;
+  std::string GetPlaceholder() const;
+  std::string GetText() const;
+  std::string GetPlaceholderColor() const;
+  std::string GetPlaceholderFont() const;
+  std::string GetTextAlign() const;
+  std::string GetCaretColor() const;
+  std::string GetTextFontColor() const;
+  std::string GetTextFontSize() const;
+  std::string GetTextFontStyle() const;
+  std::string GetTextFontWeight() const;
+  std::string GetTextFontFamily() const;
+  std::string GetTextInputFilter() const;
+  std::string GetHeight() const override;
 
 private:
-    RefPtr<RenderTextField> GetRenderTextField() const;
-    std::string ConvertFontFamily(const std::vector<std::string>& fontFamily) const;
+  RefPtr<RenderTextField> GetRenderTextField() const;
+  std::string
+  ConvertFontFamily(const std::vector<std::string> &fontFamily) const;
 };
 
 } // namespace OHOS::Ace::V2

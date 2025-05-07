@@ -23,12 +23,12 @@ namespace OHOS {
 namespace Rosen {
 class RSIScreenChangeCallback : public IRemoteBroker {
 public:
-    DECLARE_INTERFACE_DESCRIPTOR(u"ohos.rosen.ScreenChangeListener");
+  DECLARE_INTERFACE_DESCRIPTOR(u"ohos.rosen.ScreenChangeListener");
 
-    RSIScreenChangeCallback() = default;
-    virtual ~RSIScreenChangeCallback() noexcept = default;
+  RSIScreenChangeCallback() = default;
+  virtual ~RSIScreenChangeCallback() noexcept = default;
 
-    virtual void OnScreenChanged(ScreenId id, ScreenEvent event) = 0;
+  virtual void OnScreenChanged(ScreenId id, ScreenEvent event) = 0;
 };
 } // namespace Rosen
 } // namespace OHOS

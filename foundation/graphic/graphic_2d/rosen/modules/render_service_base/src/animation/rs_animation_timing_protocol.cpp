@@ -17,7 +17,9 @@
 
 namespace OHOS {
 namespace Rosen {
-const RSAnimationTimingProtocol RSAnimationTimingProtocol::DEFAULT = RSAnimationTimingProtocol(300);
-const RSAnimationTimingProtocol RSAnimationTimingProtocol::IMMEDIATE = RSAnimationTimingProtocol(0);
+const RSAnimationTimingProtocol RSAnimationTimingProtocol::DEFAULT =
+    RSAnimationTimingProtocol(300);
+const RSAnimationTimingProtocol RSAnimationTimingProtocol::IMMEDIATE =
+    RSAnimationTimingProtocol(0);
 } // namespace Rosen
 } // namespace OHOS

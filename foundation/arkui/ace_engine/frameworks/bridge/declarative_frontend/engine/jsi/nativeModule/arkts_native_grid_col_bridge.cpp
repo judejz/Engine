@@ -24,175 +24,177 @@ constexpr int XL = 4;
 constexpr int XXL = 5;
 int32_t defaultVal = 0;
 
-ArkUINativeModuleValue GridColBridge::SetGridColOffset(ArkUIRuntimeCallInfo *runtimeCallInfo)
-{
-    EcmaVM *vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
-    auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
-    Local<JSValueRef> xs = runtimeCallInfo->GetCallArgRef(XS + 1);
-    Local<JSValueRef> sm = runtimeCallInfo->GetCallArgRef(SM + 1);
-    Local<JSValueRef> md = runtimeCallInfo->GetCallArgRef(MD + 1);
-    Local<JSValueRef> lg = runtimeCallInfo->GetCallArgRef(LG + 1);
-    Local<JSValueRef> xl = runtimeCallInfo->GetCallArgRef(XL + 1);
-    Local<JSValueRef> xxl = runtimeCallInfo->GetCallArgRef(XXL + 1);
-    int32_t containerSizeArray[MAX_NUMBER_BREAKPOINT];
-    if (xs->IsNumber() && xs->Int32Value(vm) >= 0) {
-        containerSizeArray[XS] = xs->Int32Value(vm);
-    } else {
-        containerSizeArray[XS] = -1;
-    }
-    if (sm->IsNumber() && sm->Int32Value(vm) >= 0) {
-        containerSizeArray[SM] = sm->Int32Value(vm);
-    } else {
-        containerSizeArray[SM] = -1;
-    }
-    if (md->IsNumber() && md->Int32Value(vm) >= 0) {
-        containerSizeArray[MD] = md->Int32Value(vm);
-    } else {
-        containerSizeArray[MD] = -1;
-    }
-    if (lg->IsNumber() && lg->Int32Value(vm) >= 0) {
-        containerSizeArray[LG] = lg->Int32Value(vm);
-    } else {
-        containerSizeArray[LG] = -1;
-    }
-    if (xl->IsNumber() && xl->Int32Value(vm) >= 0) {
-        containerSizeArray[XL] = xl->Int32Value(vm);
-    } else {
-        containerSizeArray[XL] = -1;
-    }
-    if (xxl->IsNumber() && xxl->Int32Value(vm) >= 0) {
-        containerSizeArray[XXL] = xxl->Int32Value(vm);
-    } else {
-        containerSizeArray[XXL] = -1;
-    }
-    GetArkUINodeModifiers()->getGridColModifier()->setGridColOffset(nativeNode, containerSizeArray,
-        MAX_NUMBER_BREAKPOINT);
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue
+GridColBridge::SetGridColOffset(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
+  auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
+  Local<JSValueRef> xs = runtimeCallInfo->GetCallArgRef(XS + 1);
+  Local<JSValueRef> sm = runtimeCallInfo->GetCallArgRef(SM + 1);
+  Local<JSValueRef> md = runtimeCallInfo->GetCallArgRef(MD + 1);
+  Local<JSValueRef> lg = runtimeCallInfo->GetCallArgRef(LG + 1);
+  Local<JSValueRef> xl = runtimeCallInfo->GetCallArgRef(XL + 1);
+  Local<JSValueRef> xxl = runtimeCallInfo->GetCallArgRef(XXL + 1);
+  int32_t containerSizeArray[MAX_NUMBER_BREAKPOINT];
+  if (xs->IsNumber() && xs->Int32Value(vm) >= 0) {
+    containerSizeArray[XS] = xs->Int32Value(vm);
+  } else {
+    containerSizeArray[XS] = -1;
+  }
+  if (sm->IsNumber() && sm->Int32Value(vm) >= 0) {
+    containerSizeArray[SM] = sm->Int32Value(vm);
+  } else {
+    containerSizeArray[SM] = -1;
+  }
+  if (md->IsNumber() && md->Int32Value(vm) >= 0) {
+    containerSizeArray[MD] = md->Int32Value(vm);
+  } else {
+    containerSizeArray[MD] = -1;
+  }
+  if (lg->IsNumber() && lg->Int32Value(vm) >= 0) {
+    containerSizeArray[LG] = lg->Int32Value(vm);
+  } else {
+    containerSizeArray[LG] = -1;
+  }
+  if (xl->IsNumber() && xl->Int32Value(vm) >= 0) {
+    containerSizeArray[XL] = xl->Int32Value(vm);
+  } else {
+    containerSizeArray[XL] = -1;
+  }
+  if (xxl->IsNumber() && xxl->Int32Value(vm) >= 0) {
+    containerSizeArray[XXL] = xxl->Int32Value(vm);
+  } else {
+    containerSizeArray[XXL] = -1;
+  }
+  GetArkUINodeModifiers()->getGridColModifier()->setGridColOffset(
+      nativeNode, containerSizeArray, MAX_NUMBER_BREAKPOINT);
+  return panda::JSValueRef::Undefined(vm);
 }
 
-ArkUINativeModuleValue GridColBridge::ResetGridColOffset(ArkUIRuntimeCallInfo *runtimeCallInfo)
-{
-    EcmaVM *vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
-    auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
-    GetArkUINodeModifiers()->getGridColModifier()->resetGridColOffset(nativeNode);
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue
+GridColBridge::ResetGridColOffset(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
+  auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
+  GetArkUINodeModifiers()->getGridColModifier()->resetGridColOffset(nativeNode);
+  return panda::JSValueRef::Undefined(vm);
 }
 
-ArkUINativeModuleValue GridColBridge::SetSpan(ArkUIRuntimeCallInfo *runtimeCallInfo)
-{
-    EcmaVM *vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
-    auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
-    Local<JSValueRef> xs = runtimeCallInfo->GetCallArgRef(XS + 1);
-    Local<JSValueRef> sm = runtimeCallInfo->GetCallArgRef(SM + 1);
-    Local<JSValueRef> md = runtimeCallInfo->GetCallArgRef(MD + 1);
-    Local<JSValueRef> lg = runtimeCallInfo->GetCallArgRef(LG + 1);
-    Local<JSValueRef> xl = runtimeCallInfo->GetCallArgRef(XL + 1);
-    Local<JSValueRef> xxl = runtimeCallInfo->GetCallArgRef(XXL + 1);
-    int32_t containerSizeArray[MAX_NUMBER_BREAKPOINT];
-    if (xs->IsNumber() && xs->Int32Value(vm) >= 0) {
-        containerSizeArray[XS] = xs->Int32Value(vm);
-    } else {
-        containerSizeArray[XS] = -1;
-    }
-    if (sm->IsNumber() && sm->Int32Value(vm) >= 0) {
-        containerSizeArray[SM] = sm->Int32Value(vm);
-    } else {
-        containerSizeArray[SM] = -1;
-    }
-    if (md->IsNumber() && md->Int32Value(vm) >= 0) {
-        containerSizeArray[MD] = md->Int32Value(vm);
-    } else {
-        containerSizeArray[MD] = -1;
-    }
-    if (lg->IsNumber() && lg->Int32Value(vm) >= 0) {
-        containerSizeArray[LG] = lg->Int32Value(vm);
-    } else {
-        containerSizeArray[LG] = -1;
-    }
-    if (xl->IsNumber() && xl->Int32Value(vm) >= 0) {
-        containerSizeArray[XL] = xl->Int32Value(vm);
-    } else {
-        containerSizeArray[XL] = -1;
-    }
-    if (xxl->IsNumber() && xxl->Int32Value(vm) >= 0) {
-        containerSizeArray[XXL] = xxl->Int32Value(vm);
-    } else {
-        containerSizeArray[XXL] = -1;
-    }
-    GetArkUINodeModifiers()->getGridColModifier()->setSpan(nativeNode, containerSizeArray, MAX_NUMBER_BREAKPOINT);
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue
+GridColBridge::SetSpan(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
+  auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
+  Local<JSValueRef> xs = runtimeCallInfo->GetCallArgRef(XS + 1);
+  Local<JSValueRef> sm = runtimeCallInfo->GetCallArgRef(SM + 1);
+  Local<JSValueRef> md = runtimeCallInfo->GetCallArgRef(MD + 1);
+  Local<JSValueRef> lg = runtimeCallInfo->GetCallArgRef(LG + 1);
+  Local<JSValueRef> xl = runtimeCallInfo->GetCallArgRef(XL + 1);
+  Local<JSValueRef> xxl = runtimeCallInfo->GetCallArgRef(XXL + 1);
+  int32_t containerSizeArray[MAX_NUMBER_BREAKPOINT];
+  if (xs->IsNumber() && xs->Int32Value(vm) >= 0) {
+    containerSizeArray[XS] = xs->Int32Value(vm);
+  } else {
+    containerSizeArray[XS] = -1;
+  }
+  if (sm->IsNumber() && sm->Int32Value(vm) >= 0) {
+    containerSizeArray[SM] = sm->Int32Value(vm);
+  } else {
+    containerSizeArray[SM] = -1;
+  }
+  if (md->IsNumber() && md->Int32Value(vm) >= 0) {
+    containerSizeArray[MD] = md->Int32Value(vm);
+  } else {
+    containerSizeArray[MD] = -1;
+  }
+  if (lg->IsNumber() && lg->Int32Value(vm) >= 0) {
+    containerSizeArray[LG] = lg->Int32Value(vm);
+  } else {
+    containerSizeArray[LG] = -1;
+  }
+  if (xl->IsNumber() && xl->Int32Value(vm) >= 0) {
+    containerSizeArray[XL] = xl->Int32Value(vm);
+  } else {
+    containerSizeArray[XL] = -1;
+  }
+  if (xxl->IsNumber() && xxl->Int32Value(vm) >= 0) {
+    containerSizeArray[XXL] = xxl->Int32Value(vm);
+  } else {
+    containerSizeArray[XXL] = -1;
+  }
+  GetArkUINodeModifiers()->getGridColModifier()->setSpan(
+      nativeNode, containerSizeArray, MAX_NUMBER_BREAKPOINT);
+  return panda::JSValueRef::Undefined(vm);
 }
 
-ArkUINativeModuleValue GridColBridge::ResetSpan(ArkUIRuntimeCallInfo *runtimeCallInfo)
-{
-    EcmaVM *vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
-    auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
-    GetArkUINodeModifiers()->getGridColModifier()->resetSpan(nativeNode);
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue
+GridColBridge::ResetSpan(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
+  auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
+  GetArkUINodeModifiers()->getGridColModifier()->resetSpan(nativeNode);
+  return panda::JSValueRef::Undefined(vm);
 }
 
-ArkUINativeModuleValue GridColBridge::SetOrder(ArkUIRuntimeCallInfo *runtimeCallInfo)
-{
-    EcmaVM *vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
-    auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
-    Local<JSValueRef> xs = runtimeCallInfo->GetCallArgRef(XS + 1);
-    Local<JSValueRef> sm = runtimeCallInfo->GetCallArgRef(SM + 1);
-    Local<JSValueRef> md = runtimeCallInfo->GetCallArgRef(MD + 1);
-    Local<JSValueRef> lg = runtimeCallInfo->GetCallArgRef(LG + 1);
-    Local<JSValueRef> xl = runtimeCallInfo->GetCallArgRef(XL + 1);
-    Local<JSValueRef> xxl = runtimeCallInfo->GetCallArgRef(XXL + 1);
-    int32_t containerSizeArray[MAX_NUMBER_BREAKPOINT];
-    if (xs->IsNumber() && xs->Int32Value(vm) >= 0) {
-        containerSizeArray[XS] = xs->Int32Value(vm);
-    } else {
-        containerSizeArray[XS] = -1;
-    }
-    if (sm->IsNumber() && sm->Int32Value(vm) >= 0) {
-        containerSizeArray[SM] = sm->Int32Value(vm);
-    } else {
-        containerSizeArray[SM] = -1;
-    }
-    if (md->IsNumber() && md->Int32Value(vm) >= 0) {
-        containerSizeArray[MD] = md->Int32Value(vm);
-    } else {
-        containerSizeArray[MD] = -1;
-    }
-    if (lg->IsNumber() && lg->Int32Value(vm) >= 0) {
-        containerSizeArray[LG] = lg->Int32Value(vm);
-    } else {
-        containerSizeArray[LG] = -1;
-    }
-    if (xl->IsNumber() && xl->Int32Value(vm) >= 0) {
-        containerSizeArray[XL] = xl->Int32Value(vm);
-    } else {
-        containerSizeArray[XL] = -1;
-    }
-    if (xxl->IsNumber() && xxl->Int32Value(vm) >= 0) {
-        containerSizeArray[XXL] = xxl->Int32Value(vm);
-    } else {
-        containerSizeArray[XXL] = -1;
-    }
-    GetArkUINodeModifiers()->getGridColModifier()->setOrder(nativeNode, containerSizeArray, MAX_NUMBER_BREAKPOINT);
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue
+GridColBridge::SetOrder(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
+  auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
+  Local<JSValueRef> xs = runtimeCallInfo->GetCallArgRef(XS + 1);
+  Local<JSValueRef> sm = runtimeCallInfo->GetCallArgRef(SM + 1);
+  Local<JSValueRef> md = runtimeCallInfo->GetCallArgRef(MD + 1);
+  Local<JSValueRef> lg = runtimeCallInfo->GetCallArgRef(LG + 1);
+  Local<JSValueRef> xl = runtimeCallInfo->GetCallArgRef(XL + 1);
+  Local<JSValueRef> xxl = runtimeCallInfo->GetCallArgRef(XXL + 1);
+  int32_t containerSizeArray[MAX_NUMBER_BREAKPOINT];
+  if (xs->IsNumber() && xs->Int32Value(vm) >= 0) {
+    containerSizeArray[XS] = xs->Int32Value(vm);
+  } else {
+    containerSizeArray[XS] = -1;
+  }
+  if (sm->IsNumber() && sm->Int32Value(vm) >= 0) {
+    containerSizeArray[SM] = sm->Int32Value(vm);
+  } else {
+    containerSizeArray[SM] = -1;
+  }
+  if (md->IsNumber() && md->Int32Value(vm) >= 0) {
+    containerSizeArray[MD] = md->Int32Value(vm);
+  } else {
+    containerSizeArray[MD] = -1;
+  }
+  if (lg->IsNumber() && lg->Int32Value(vm) >= 0) {
+    containerSizeArray[LG] = lg->Int32Value(vm);
+  } else {
+    containerSizeArray[LG] = -1;
+  }
+  if (xl->IsNumber() && xl->Int32Value(vm) >= 0) {
+    containerSizeArray[XL] = xl->Int32Value(vm);
+  } else {
+    containerSizeArray[XL] = -1;
+  }
+  if (xxl->IsNumber() && xxl->Int32Value(vm) >= 0) {
+    containerSizeArray[XXL] = xxl->Int32Value(vm);
+  } else {
+    containerSizeArray[XXL] = -1;
+  }
+  GetArkUINodeModifiers()->getGridColModifier()->setOrder(
+      nativeNode, containerSizeArray, MAX_NUMBER_BREAKPOINT);
+  return panda::JSValueRef::Undefined(vm);
 }
 
-ArkUINativeModuleValue GridColBridge::ResetOrder(ArkUIRuntimeCallInfo *runtimeCallInfo)
-{
-    EcmaVM *vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
-    auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
-    GetArkUINodeModifiers()->getGridColModifier()->resetOrder(nativeNode);
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue
+GridColBridge::ResetOrder(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
+  auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
+  GetArkUINodeModifiers()->getGridColModifier()->resetOrder(nativeNode);
+  return panda::JSValueRef::Undefined(vm);
 }
-}
+} // namespace OHOS::Ace::NG

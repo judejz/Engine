@@ -23,26 +23,25 @@ namespace OHOS {
 namespace Rosen {
 class RSVirtualScreenProcessor : public RSProcessor {
 public:
-    static inline constexpr RSProcessorType Type = RSProcessorType::VIRTUAL_SCREEN_PROCESSOR;
-    RSProcessorType GetType() const override
-    {
-        return Type;
-    }
-    
-    RSVirtualScreenProcessor();
-    ~RSVirtualScreenProcessor() noexcept override;
-    bool Init(RSDisplayRenderNode& node, int32_t offsetX, int32_t offsetY, ScreenId mirroredId,
-              std::shared_ptr<RSBaseRenderEngine> renderEngine) override;
+  static inline constexpr RSProcessorType Type =
+      RSProcessorType::VIRTUAL_SCREEN_PROCESSOR;
+  RSProcessorType GetType() const override { return Type; }
 
-    void ProcessSurface(RSSurfaceRenderNode& node) override;
-    void ProcessDisplaySurface(RSDisplayRenderNode& node) override;
-    void ProcessRcdSurface(RSRcdSurfaceRenderNode& node) override;
-    void PostProcess() override;
+  RSVirtualScreenProcessor();
+  ~RSVirtualScreenProcessor() noexcept override;
+  bool Init(RSDisplayRenderNode &node, int32_t offsetX, int32_t offsetY,
+            ScreenId mirroredId,
+            std::shared_ptr<RSBaseRenderEngine> renderEngine) override;
+
+  void ProcessSurface(RSSurfaceRenderNode &node) override;
+  void ProcessDisplaySurface(RSDisplayRenderNode &node) override;
+  void ProcessRcdSurface(RSRcdSurfaceRenderNode &node) override;
+  void PostProcess() override;
 
 private:
-    sptr<Surface> producerSurface_;
-    std::unique_ptr<RSRenderFrame> renderFrame_;
-    std::unique_ptr<RSPaintFilterCanvas> canvas_;
+  sptr<Surface> producerSurface_;
+  std::unique_ptr<RSRenderFrame> renderFrame_;
+  std::unique_ptr<RSPaintFilterCanvas> canvas_;
 };
 } // namespace Rosen
 } // namespace OHOS

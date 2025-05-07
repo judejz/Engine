@@ -19,37 +19,37 @@
 
 namespace OHOS::Ace::Framework {
 void AlertDialogModelImpl::SetParseButtonObj(
-    std::function<void()>&& eventFuncImpl, ButtonInfo& buttonInfo, DialogProperties& arg, const std::string& property)
-{
-    EventMarker actionId(std::move(eventFuncImpl));
-    if (property == "confirm" || property == "primaryButton") {
-        arg.primaryId = actionId;
-    } else if (property == "secondaryButton") {
-        arg.secondaryId = actionId;
-    }
+    std::function<void()> &&eventFuncImpl, ButtonInfo &buttonInfo,
+    DialogProperties &arg, const std::string &property) {
+  EventMarker actionId(std::move(eventFuncImpl));
+  if (property == "confirm" || property == "primaryButton") {
+    arg.primaryId = actionId;
+  } else if (property == "secondaryButton") {
+    arg.secondaryId = actionId;
+  }
 }
 
-void AlertDialogModelImpl::SetOnCancel(std::function<void()>&& eventFunc, DialogProperties& arg)
-{
-    EventMarker cancelId(std::move(eventFunc));
-    arg.callbacks.try_emplace("cancel", cancelId);
+void AlertDialogModelImpl::SetOnCancel(std::function<void()> &&eventFunc,
+                                       DialogProperties &arg) {
+  EventMarker cancelId(std::move(eventFunc));
+  arg.callbacks.try_emplace("cancel", cancelId);
 }
 
-void AlertDialogModelImpl::SetShowDialog(const DialogProperties& arg)
-{
-    auto container = Container::Current();
-    if (container) {
-        auto context = AceType::DynamicCast<PipelineContext>(container->GetPipelineContext());
-        auto executor = container->GetTaskExecutor();
-        if (executor) {
-            executor->PostTask(
-                [context, arg]() {
-                    if (context) {
-                        context->ShowDialog(arg, false, "AlertDialog");
-                    }
-                },
-                TaskExecutor::TaskType::UI, "ArkUIDialogShowAlertDialog");
-        }
+void AlertDialogModelImpl::SetShowDialog(const DialogProperties &arg) {
+  auto container = Container::Current();
+  if (container) {
+    auto context =
+        AceType::DynamicCast<PipelineContext>(container->GetPipelineContext());
+    auto executor = container->GetTaskExecutor();
+    if (executor) {
+      executor->PostTask(
+          [context, arg]() {
+            if (context) {
+              context->ShowDialog(arg, false, "AlertDialog");
+            }
+          },
+          TaskExecutor::TaskType::UI, "ArkUIDialogShowAlertDialog");
     }
+  }
 }
 } // namespace OHOS::Ace::Framework

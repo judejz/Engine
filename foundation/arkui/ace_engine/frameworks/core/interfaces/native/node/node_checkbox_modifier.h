@@ -19,8 +19,8 @@
 #include "core/interfaces/native/node/node_api.h"
 
 namespace OHOS::Ace::NG::NodeModifier {
-const ArkUICheckboxModifier* GetCheckboxModifier();
-const CJUICheckboxModifier* GetCJUICheckboxModifier();
-void SetCheckboxChange(ArkUINodeHandle node, void* extraParam);
-}
+const ArkUICheckboxModifier *GetCheckboxModifier();
+const CJUICheckboxModifier *GetCJUICheckboxModifier();
+void SetCheckboxChange(ArkUINodeHandle node, void *extraParam);
+} // namespace OHOS::Ace::NG::NodeModifier
 #endif

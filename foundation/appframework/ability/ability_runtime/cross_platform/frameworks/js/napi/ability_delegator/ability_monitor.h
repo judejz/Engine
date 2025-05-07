@@ -16,10 +16,10 @@
 #ifndef OHOS_ABILITY_RUNTIME_ABILITY_MONITOR_H
 #define OHOS_ABILITY_RUNTIME_ABILITY_MONITOR_H
 
-#include <memory>
 #include "iability_monitor.h"
 #include "js_ability_monitor.h"
 #include "native_engine/native_reference.h"
+#include <memory>
 
 class NativeReference;
 class NativeValue;
@@ -29,71 +29,79 @@ namespace AbilityDelegatorJs {
 using namespace OHOS::AppExecFwk;
 class AbilityMonitor : public IAbilityMonitor {
 public:
-    /**
-     * A constructor used to create a AbilityMonitor instance with the input parameter passed.
-     *
-     * @param name Indicates the specified ability name.
-     * @param jsAbilityMonitor Indicates the JSAbilityMonitor object.
-     */
-    AbilityMonitor(const std::string &name, const std::shared_ptr<JSAbilityMonitor> &jsAbilityMonitor);
+  /**
+   * A constructor used to create a AbilityMonitor instance with the input
+   * parameter passed.
+   *
+   * @param name Indicates the specified ability name.
+   * @param jsAbilityMonitor Indicates the JSAbilityMonitor object.
+   */
+  AbilityMonitor(const std::string &name,
+                 const std::shared_ptr<JSAbilityMonitor> &jsAbilityMonitor);
 
-    /**
-     * Default deconstructor used to deconstruct.
-     */
-    ~AbilityMonitor() = default;
+  /**
+   * Default deconstructor used to deconstruct.
+   */
+  ~AbilityMonitor() = default;
 
-    /**
-     * Called when ability is started.
-     *
-     * @param abilityObj Indicates the ability object.
-     */
-    void OnAbilityStart(const std::weak_ptr<NativeReference> &abilityObj) override;
+  /**
+   * Called when ability is started.
+   *
+   * @param abilityObj Indicates the ability object.
+   */
+  void
+  OnAbilityStart(const std::weak_ptr<NativeReference> &abilityObj) override;
 
-    /**
-     * Called when ability is in foreground.
-     *
-     * @param abilityObj Indicates the ability object.
-     */
-    void OnAbilityForeground(const std::weak_ptr<NativeReference> &abilityObj) override;
+  /**
+   * Called when ability is in foreground.
+   *
+   * @param abilityObj Indicates the ability object.
+   */
+  void OnAbilityForeground(
+      const std::weak_ptr<NativeReference> &abilityObj) override;
 
-    /**
-     * Called when ability is in background.
-     *
-     * @param abilityObj Indicates the ability object.
-     */
-    void OnAbilityBackground(const std::weak_ptr<NativeReference> &abilityObj) override;
+  /**
+   * Called when ability is in background.
+   *
+   * @param abilityObj Indicates the ability object.
+   */
+  void OnAbilityBackground(
+      const std::weak_ptr<NativeReference> &abilityObj) override;
 
-    /**
-     * Called when ability is stopped.
-     *
-     * @param abilityObj Indicates the ability object.
-     */
-    void OnAbilityStop(const std::weak_ptr<NativeReference> &abilityObj) override;
+  /**
+   * Called when ability is stopped.
+   *
+   * @param abilityObj Indicates the ability object.
+   */
+  void OnAbilityStop(const std::weak_ptr<NativeReference> &abilityObj) override;
 
-    /**
-     * Called when window stage is created.
-     *
-     * @param abilityObj Indicates the ability object.
-     */
-    void OnWindowStageCreate(const std::weak_ptr<NativeReference> &abilityObj) override;
+  /**
+   * Called when window stage is created.
+   *
+   * @param abilityObj Indicates the ability object.
+   */
+  void OnWindowStageCreate(
+      const std::weak_ptr<NativeReference> &abilityObj) override;
 
-    /**
-     * Called when window stage is restored.
-     *
-     * @param abilityObj Indicates the ability object.
-     */
-    void OnWindowStageRestore(const std::weak_ptr<NativeReference> &abilityObj) override;
+  /**
+   * Called when window stage is restored.
+   *
+   * @param abilityObj Indicates the ability object.
+   */
+  void OnWindowStageRestore(
+      const std::weak_ptr<NativeReference> &abilityObj) override;
 
-    /**
-     * Called when window stage is destroyed.
-     *
-     * @param abilityObj Indicates the ability object.
-     */
-    void OnWindowStageDestroy(const std::weak_ptr<NativeReference> &abilityObj) override;
+  /**
+   * Called when window stage is destroyed.
+   *
+   * @param abilityObj Indicates the ability object.
+   */
+  void OnWindowStageDestroy(
+      const std::weak_ptr<NativeReference> &abilityObj) override;
 
 private:
-    std::shared_ptr<JSAbilityMonitor> jsMonitor_;
+  std::shared_ptr<JSAbilityMonitor> jsMonitor_;
 };
-}  // namespace AbilityDelegatorJs
-}  // namespace OHOS
-#endif  // OHOS_ABILITY_RUNTIME_ABILITY_MONITOR_H
+} // namespace AbilityDelegatorJs
+} // namespace OHOS
+#endif // OHOS_ABILITY_RUNTIME_ABILITY_MONITOR_H

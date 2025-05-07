@@ -24,16 +24,19 @@
 namespace OHOS::Ace {
 
 // A component can compose others components.
-class ACE_EXPORT MultiComposedComponent : public BaseComposedComponent, public MultiChild {
-    DECLARE_ACE_TYPE(MultiComposedComponent, BaseComposedComponent, MultiChild);
+class ACE_EXPORT MultiComposedComponent : public BaseComposedComponent,
+                                          public MultiChild {
+  DECLARE_ACE_TYPE(MultiComposedComponent, BaseComposedComponent, MultiChild);
 
 public:
-    MultiComposedComponent(const ComposeId& id, const std::string& name) : BaseComposedComponent(id, name) {}
-    MultiComposedComponent(const ComposeId& id, const std::string& name, const std::list<RefPtr<Component>>& components)
-        : BaseComposedComponent(id, name), MultiChild(components) {}
-    ~MultiComposedComponent() override = default;
+  MultiComposedComponent(const ComposeId &id, const std::string &name)
+      : BaseComposedComponent(id, name) {}
+  MultiComposedComponent(const ComposeId &id, const std::string &name,
+                         const std::list<RefPtr<Component>> &components)
+      : BaseComposedComponent(id, name), MultiChild(components) {}
+  ~MultiComposedComponent() override = default;
 
-    RefPtr<Element> CreateElement() override;
+  RefPtr<Element> CreateElement() override;
 };
 
 } // namespace OHOS::Ace

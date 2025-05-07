@@ -17,17 +17,16 @@
 
 namespace OHOS::Ace {
 
-RefPtr<RenderNode> RenderListItem::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderListItem::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderListItem>();
+    return AceType::MakeRefPtr<RosenRenderListItem>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 
 } // namespace OHOS::Ace

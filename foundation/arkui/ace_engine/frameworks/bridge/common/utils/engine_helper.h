@@ -19,74 +19,70 @@
 #include <mutex>
 #include <shared_mutex>
 
-#include "core/common/container.h"
 #include "base/memory/referenced.h"
 #include "base/utils/macros.h"
 #include "base/utils/noncopyable.h"
 #include "bridge/js_frontend/engine/common/js_engine.h"
 #include "bridge/js_frontend/frontend_delegate.h"
+#include "core/common/container.h"
 
 namespace OHOS::Ace {
 class ContainerScope;
 
 class ACE_FORCE_EXPORT ScopedDelegate final {
 public:
-    ScopedDelegate(const RefPtr<Framework::FrontendDelegate>& delegate, int32_t id);
-    ~ScopedDelegate();
+  ScopedDelegate(const RefPtr<Framework::FrontendDelegate> &delegate,
+                 int32_t id);
+  ~ScopedDelegate();
 
-    Framework::FrontendDelegate* operator->() const
-    {
-        return AceType::RawPtr(delegate_);
-    }
+  Framework::FrontendDelegate *operator->() const {
+    return AceType::RawPtr(delegate_);
+  }
 
-    bool operator==(std::nullptr_t) const
-    {
-        return delegate_ == nullptr;
-    }
+  bool operator==(std::nullptr_t) const { return delegate_ == nullptr; }
 
-    operator bool() const
-    {
-        return delegate_ != nullptr;
-    }
+  operator bool() const { return delegate_ != nullptr; }
 
 private:
-    RefPtr<Framework::FrontendDelegate> delegate_;
-    ContainerScope* scope_;
+  RefPtr<Framework::FrontendDelegate> delegate_;
+  ContainerScope *scope_;
 };
 
 class ACE_FORCE_EXPORT EngineHelper final {
 public:
-    static void AddEngine(int32_t id, WeakPtr<Framework::JsEngine> engine);
+  static void AddEngine(int32_t id, WeakPtr<Framework::JsEngine> engine);
 
-    static RefPtr<Framework::JsEngine> GetEngine(int32_t id);
+  static RefPtr<Framework::JsEngine> GetEngine(int32_t id);
 
-    static void RemoveEngine(int32_t id);
+  static void RemoveEngine(int32_t id);
 
-    static RefPtr<Framework::JsEngine> GetCurrentEngine();
+  static RefPtr<Framework::JsEngine> GetCurrentEngine();
 
-    static RefPtr<Framework::JsEngine> GetCurrentEngineSafely();
+  static RefPtr<Framework::JsEngine> GetCurrentEngineSafely();
 
-    static ScopedDelegate GetCurrentDelegate();
+  static ScopedDelegate GetCurrentDelegate();
 
-    static ScopedDelegate GetCurrentDelegateSafely();
+  static ScopedDelegate GetCurrentDelegateSafely();
 
-    static ScopedDelegate GetDefaultDelegate();
+  static ScopedDelegate GetDefaultDelegate();
 
-    static std::pair<int32_t, int32_t> GetPositionOnJsCode();
+  static std::pair<int32_t, int32_t> GetPositionOnJsCode();
 
-    static ScopedDelegate GetDelegateByContainer(RefPtr<Container> container);
+  static ScopedDelegate GetDelegateByContainer(RefPtr<Container> container);
 
-    static void RegisterRemoveUIContextFunc(const std::function<void(int32_t)>& removeUIContextFunc);
+  static void RegisterRemoveUIContextFunc(
+      const std::function<void(int32_t)> &removeUIContextFunc);
 
 private:
-    static std::pair<int32_t, int32_t> StringToPair(const std::string& match);
+  static std::pair<int32_t, int32_t> StringToPair(const std::string &match);
 
-    static std::unordered_map<int32_t, WeakPtr<Framework::JsEngine>> engineWeakMap_;
-    static std::shared_mutex mutex_;
+  static std::unordered_map<int32_t, WeakPtr<Framework::JsEngine>>
+      engineWeakMap_;
+  static std::shared_mutex mutex_;
 
-    static std::function<void(int32_t)> removeUIContextFunc_;
+  static std::function<void(int32_t)> removeUIContextFunc_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(EngineHelper);
+  ACE_DISALLOW_COPY_AND_MOVE(EngineHelper);
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_UTILS_ENGINE_HELPER_H

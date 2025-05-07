@@ -24,80 +24,71 @@
 namespace OHOS::Ace {
 
 class MultiChild : public virtual AceType {
-    DECLARE_ACE_TYPE(MultiChild, AceType);
+  DECLARE_ACE_TYPE(MultiChild, AceType);
 
 public:
-    MultiChild() = default;
-    explicit MultiChild(const std::list<RefPtr<Component>>& children) : children_(children) {}
-    ~MultiChild() override = default;
+  MultiChild() = default;
+  explicit MultiChild(const std::list<RefPtr<Component>> &children)
+      : children_(children) {}
+  ~MultiChild() override = default;
 
-    const std::list<RefPtr<Component>>& GetChildren()
-    {
-        return ExpandChildren();
+  const std::list<RefPtr<Component>> &GetChildren() { return ExpandChildren(); }
+
+  void AddChild(const RefPtr<Component> &child) {
+    if (!child) {
+      return;
     }
 
-    void AddChild(const RefPtr<Component>& child)
-    {
-        if (!child) {
-            return;
-        }
-
-        auto& children = ExpandChildren();
-        auto it = std::find(children.begin(), children.end(), child);
-        if (it != children.end()) {
-            return;
-        }
-
-        child->SetParent(AceType::WeakClaim(AceType::DynamicCast<Component>(this)));
-        children.emplace_back(child);
+    auto &children = ExpandChildren();
+    auto it = std::find(children.begin(), children.end(), child);
+    if (it != children.end()) {
+      return;
     }
 
-    void RemoveChild(const RefPtr<Component>& child)
-    {
-        if (!child) {
-            return;
-        }
+    child->SetParent(AceType::WeakClaim(AceType::DynamicCast<Component>(this)));
+    children.emplace_back(child);
+  }
 
-        auto& children = ExpandChildren();
-        auto it = std::find(children.begin(), children.end(), child);
-        if (it == children.end()) {
-            return;
-        }
-
-        child->SetParent(nullptr);
-        children.erase(it);
+  void RemoveChild(const RefPtr<Component> &child) {
+    if (!child) {
+      return;
     }
 
-    void RemoveChildren()
-    {
-        auto& children = ExpandChildren();
-        for (auto& child : children) {
-            child->SetParent(nullptr);
-        }
-        children.clear();
+    auto &children = ExpandChildren();
+    auto it = std::find(children.begin(), children.end(), child);
+    if (it == children.end()) {
+      return;
     }
 
-    virtual size_t Count()
-    {
-        const auto& children = GetChildren();
-        size_t count = children.size();
-        for (const auto& child : children) {
-            auto multiChild = AceType::DynamicCast<MultiChild>(child);
-            if (multiChild) {
-                --count;
-                count += multiChild->Count();
-            }
-        }
-        return count;
+    child->SetParent(nullptr);
+    children.erase(it);
+  }
+
+  void RemoveChildren() {
+    auto &children = ExpandChildren();
+    for (auto &child : children) {
+      child->SetParent(nullptr);
     }
+    children.clear();
+  }
+
+  virtual size_t Count() {
+    const auto &children = GetChildren();
+    size_t count = children.size();
+    for (const auto &child : children) {
+      auto multiChild = AceType::DynamicCast<MultiChild>(child);
+      if (multiChild) {
+        --count;
+        count += multiChild->Count();
+      }
+    }
+    return count;
+  }
 
 protected:
-    virtual std::list<RefPtr<Component>>& ExpandChildren()
-    {
-        return children_;
-    }
+  virtual std::list<RefPtr<Component>> &ExpandChildren() { return children_; }
 
-    std::list<RefPtr<Component>> children_;
+  std::list<RefPtr<Component>> children_;
 };
 
 } // namespace OHOS::Ace

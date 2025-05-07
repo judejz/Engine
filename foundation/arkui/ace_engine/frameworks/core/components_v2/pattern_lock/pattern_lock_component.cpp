@@ -17,85 +17,62 @@
 #include "core/components_v2/pattern_lock/pattern_lock_element.h"
 #include "core/components_v2/pattern_lock/render_pattern_lock.h"
 namespace OHOS::Ace::V2 {
-PatternLockComponent::PatternLockComponent()
-{
-    patternLockController_ = AceType::MakeRefPtr<V2::PatternLockController>();
+PatternLockComponent::PatternLockComponent() {
+  patternLockController_ = AceType::MakeRefPtr<V2::PatternLockController>();
 }
-RefPtr<RenderNode> PatternLockComponent::CreateRenderNode()
-{
-    return RenderPatternLock::Create();
+RefPtr<RenderNode> PatternLockComponent::CreateRenderNode() {
+  return RenderPatternLock::Create();
 }
 
-RefPtr<Element> PatternLockComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<PatternLockElement>();
+RefPtr<Element> PatternLockComponent::CreateElement() {
+  return AceType::MakeRefPtr<PatternLockElement>();
 }
-void PatternLockComponent::SetRegularColor(const Color& regularColor)
-{
-    regularColor_ = regularColor;
+void PatternLockComponent::SetRegularColor(const Color &regularColor) {
+  regularColor_ = regularColor;
 }
-void PatternLockComponent::SetSelectedColor(const Color& selectedColor)
-{
-    selectedColor_ = selectedColor;
+void PatternLockComponent::SetSelectedColor(const Color &selectedColor) {
+  selectedColor_ = selectedColor;
 }
-void PatternLockComponent::SetActiveColor(const Color& activeColor)
-{
-    activeColor_ = activeColor;
+void PatternLockComponent::SetActiveColor(const Color &activeColor) {
+  activeColor_ = activeColor;
 }
-void PatternLockComponent::SetPathColor(const Color& pathColor)
-{
-    pathColor_ = pathColor;
+void PatternLockComponent::SetPathColor(const Color &pathColor) {
+  pathColor_ = pathColor;
 }
-const Dimension& PatternLockComponent::GetCircleRadius() const
-{
-    return circleRadius_;
+const Dimension &PatternLockComponent::GetCircleRadius() const {
+  return circleRadius_;
 }
-const Dimension& PatternLockComponent::GetSideLength() const
-{
-    return sideLength_;
+const Dimension &PatternLockComponent::GetSideLength() const {
+  return sideLength_;
 }
-void PatternLockComponent::SetCircleRadius(const Dimension& circleRadius)
-{
-    circleRadius_ = circleRadius;
+void PatternLockComponent::SetCircleRadius(const Dimension &circleRadius) {
+  circleRadius_ = circleRadius;
 }
-void PatternLockComponent::SetSideLength(const Dimension& sideLength)
-{
-    sideLength_ = sideLength;
+void PatternLockComponent::SetSideLength(const Dimension &sideLength) {
+  sideLength_ = sideLength;
 }
-const Color& PatternLockComponent::GetRegularColor() const
-{
-    return regularColor_;
+const Color &PatternLockComponent::GetRegularColor() const {
+  return regularColor_;
 }
-const Color& PatternLockComponent::GetActiveColor() const
-{
-    return activeColor_;
+const Color &PatternLockComponent::GetActiveColor() const {
+  return activeColor_;
 }
-const Color& PatternLockComponent::GetPathColor() const
-{
-    return pathColor_;
+const Color &PatternLockComponent::GetPathColor() const { return pathColor_; }
+const Color &PatternLockComponent::GetSelectedColor() const {
+  return selectedColor_;
 }
-const Color& PatternLockComponent::GetSelectedColor() const
-{
-    return selectedColor_;
+void PatternLockComponent::SetStrokeWidth(const Dimension &lineWidth) {
+  strokeWidth_ = lineWidth;
 }
-void PatternLockComponent::SetStrokeWidth(const Dimension& lineWidth)
-{
-    strokeWidth_ = lineWidth;
+const Dimension &PatternLockComponent::GetStrokeWidth() const {
+  return strokeWidth_;
 }
-const Dimension& PatternLockComponent::GetStrokeWidth() const
-{
-    return strokeWidth_;
+void PatternLockComponent::SetAutoReset(bool isAutoReset) {
+  autoReset_ = isAutoReset;
 }
-void PatternLockComponent::SetAutoReset(bool isAutoReset)
-{
-    autoReset_ = isAutoReset;
-}
-bool PatternLockComponent::GetAutoReset() const
-{
-    return autoReset_;
-}
-RefPtr<V2::PatternLockController> PatternLockComponent::GetPatternLockController() const
-{
-    return patternLockController_;
+bool PatternLockComponent::GetAutoReset() const { return autoReset_; }
+RefPtr<V2::PatternLockController>
+PatternLockComponent::GetPatternLockController() const {
+  return patternLockController_;
 }
 } // namespace OHOS::Ace::V2

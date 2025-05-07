@@ -20,31 +20,25 @@
 
 class Texture {
 public:
-    // from buffer
-    Texture(void *buffer, int32_t width, int32_t height);
+  // from buffer
+  Texture(void *buffer, int32_t width, int32_t height);
 
-    // from texture
-    Texture(uint32_t texture);
-    ~Texture();
+  // from texture
+  Texture(uint32_t texture);
+  ~Texture();
 
-    void Bind(uint32_t slot = 0) const;
-    void Unbind();
+  void Bind(uint32_t slot = 0) const;
+  void Unbind();
 
-    inline int32_t GetWidth() const
-    {
-        return width_;
-    }
+  inline int32_t GetWidth() const { return width_; }
 
-    inline int32_t GetHeight() const
-    {
-        return height_;
-    }
+  inline int32_t GetHeight() const { return height_; }
 
 private:
-    uint32_t rendererID_ = 0;
-    void *buffer_ = nullptr;
-    int32_t width_ = 0;
-    int32_t height_ = 0;
+  uint32_t rendererID_ = 0;
+  void *buffer_ = nullptr;
+  int32_t width_ = 0;
+  int32_t height_ = 0;
 };
 
 #endif // FRAMEWORKS_ANIMATION_SERVER_SERVER_INCLUDE_TEXTURE_H

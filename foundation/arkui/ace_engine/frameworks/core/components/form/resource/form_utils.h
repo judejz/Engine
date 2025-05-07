@@ -16,24 +16,28 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_FORM_RESOURCE_FORM_UTILS_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_FORM_RESOURCE_FORM_UTILS_H
 
-#include <string>
 #include "want.h"
+#include <string>
 
 namespace OHOS::Ace {
 
 class FormUtils {
 public:
-    FormUtils() = default;
-    virtual ~FormUtils() = default;
+  FormUtils() = default;
+  virtual ~FormUtils() = default;
 
-    virtual int32_t RouterEvent(const int64_t formId, const std::string& action, const int32_t containerId,
-        const std::string& defualtbundleName);
+  virtual int32_t RouterEvent(const int64_t formId, const std::string &action,
+                              const int32_t containerId,
+                              const std::string &defualtbundleName);
 
-    virtual int32_t RequestPublishFormEvent(const AAFwk::Want& want,
-        const std::string& formBindingDataStr, std::function<void(int32_t, int64_t&, std::string&)> numCallBack);
+  virtual int32_t RequestPublishFormEvent(
+      const AAFwk::Want &want, const std::string &formBindingDataStr,
+      std::function<void(int32_t, int64_t &, std::string &)> numCallBack);
 
-    virtual int32_t BackgroundEvent(const int64_t formId, const std::string& action, const int32_t containerId,
-        const std::string& defualtbundleName);
+  virtual int32_t BackgroundEvent(const int64_t formId,
+                                  const std::string &action,
+                                  const int32_t containerId,
+                                  const std::string &defualtbundleName);
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_FORM_RESOURCE_FORM_UTILS_H

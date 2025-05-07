@@ -26,80 +26,76 @@
 namespace OHOS::Ace {
 
 class SlideRecognizer : public MultiFingersRecognizer {
-    DECLARE_ACE_TYPE(SlideRecognizer, MultiFingersRecognizer);
+  DECLARE_ACE_TYPE(SlideRecognizer, MultiFingersRecognizer);
 
 public:
-    SlideRecognizer(
-        const WeakPtr<PipelineBase>& context, int32_t fingers, const SwipeDirection& direction, double speed)
-        : direction_(direction), speed_(speed), context_(context)
-    {
-        fingers_ = fingers;
-        newSpeed_ = speed_;
-        newFingers_ = fingers_;
-        newDirection_ = direction_;
-    }
+  SlideRecognizer(const WeakPtr<PipelineBase> &context, int32_t fingers,
+                  const SwipeDirection &direction, double speed)
+      : direction_(direction), speed_(speed), context_(context) {
+    fingers_ = fingers;
+    newSpeed_ = speed_;
+    newFingers_ = fingers_;
+    newDirection_ = direction_;
+  }
 
-    void OnAccepted() override;
-    void OnRejected() override;
-    ~SlideRecognizer() override {}
+  void OnAccepted() override;
+  void OnRejected() override;
+  ~SlideRecognizer() override {}
 
 private:
-    enum class GestureAcceptResult {
-        ACCEPT,
-        REJECT,
-        DETECTING,
-    };
-    void HandleTouchDownEvent(const TouchEvent& event) override;
-    void HandleTouchUpEvent(const TouchEvent& event) override;
-    void HandleTouchMoveEvent(const TouchEvent& event) override;
-    void HandleTouchCancelEvent(const TouchEvent& event) override;
-    void HandleTouchDownEvent(const AxisEvent& event) override;
-    void HandleTouchUpEvent(const AxisEvent& event) override;
-    void HandleTouchMoveEvent(const AxisEvent& event) override;
-    void HandleTouchCancelEvent(const AxisEvent& event) override;
-    bool ReconcileFrom(const RefPtr<GestureRecognizer>& recognizer) override;
-    GestureAcceptResult ParseFingersOffset() const;
-    GestureAcceptResult ParseAxisOffset() const;
-    void Reset();
-    void SendCallbackMsg(const std::unique_ptr<GestureEventFunc>& callback);
-    void ChangeFingers(int32_t fingers);
-    void ChangeDirection(const SwipeDirection& direction);
-    void ChangeSpeed(double speed);
-    double ComputeAngle();
-    double ComputeAngle(AxisEvent event);
+  enum class GestureAcceptResult {
+    ACCEPT,
+    REJECT,
+    DETECTING,
+  };
+  void HandleTouchDownEvent(const TouchEvent &event) override;
+  void HandleTouchUpEvent(const TouchEvent &event) override;
+  void HandleTouchMoveEvent(const TouchEvent &event) override;
+  void HandleTouchCancelEvent(const TouchEvent &event) override;
+  void HandleTouchDownEvent(const AxisEvent &event) override;
+  void HandleTouchUpEvent(const AxisEvent &event) override;
+  void HandleTouchMoveEvent(const AxisEvent &event) override;
+  void HandleTouchCancelEvent(const AxisEvent &event) override;
+  bool ReconcileFrom(const RefPtr<GestureRecognizer> &recognizer) override;
+  GestureAcceptResult ParseFingersOffset() const;
+  GestureAcceptResult ParseAxisOffset() const;
+  void Reset();
+  void SendCallbackMsg(const std::unique_ptr<GestureEventFunc> &callback);
+  void ChangeFingers(int32_t fingers);
+  void ChangeDirection(const SwipeDirection &direction);
+  void ChangeSpeed(double speed);
+  double ComputeAngle();
+  double ComputeAngle(AxisEvent event);
 
-    const TouchRestrict& GetTouchRestrict() const
-    {
-        return touchRestrict_;
-    }
+  const TouchRestrict &GetTouchRestrict() const { return touchRestrict_; }
 
-    SwipeDirection direction_;
-    double speed_ = 0.0;
-    WeakPtr<PipelineBase> context_;
-    std::map<int32_t, TouchEvent> touchPoints_;
-    std::map<int32_t, Offset> fingersDistance_;
-    TouchEvent lastTouchEvent_;
-    AxisEvent axisEventStart_;
-    double axisVerticalTotal_ = 0.0;
-    double axisHorizontalTotal_ = 0.0;
-    TimeStamp time_;
-    TimeStamp touchDownTime_;
-    bool slidingEnd_ = false;
-    bool slidingCancel_ = false;
-    Point globalPoint_;
-    OnSwipeFingersFunc onChangeFingers_;
-    OnSwipeDirectionFunc onChangeDirection_;
-    OnSwipeSpeedFunc onChangeSpeed_;
-    int32_t newFingers_ = 1;
+  SwipeDirection direction_;
+  double speed_ = 0.0;
+  WeakPtr<PipelineBase> context_;
+  std::map<int32_t, TouchEvent> touchPoints_;
+  std::map<int32_t, Offset> fingersDistance_;
+  TouchEvent lastTouchEvent_;
+  AxisEvent axisEventStart_;
+  double axisVerticalTotal_ = 0.0;
+  double axisHorizontalTotal_ = 0.0;
+  TimeStamp time_;
+  TimeStamp touchDownTime_;
+  bool slidingEnd_ = false;
+  bool slidingCancel_ = false;
+  Point globalPoint_;
+  OnSwipeFingersFunc onChangeFingers_;
+  OnSwipeDirectionFunc onChangeDirection_;
+  OnSwipeSpeedFunc onChangeSpeed_;
+  int32_t newFingers_ = 1;
 
-    double angle_ = 0.0;
-    double initialAngle_ = 0.0;
-    double currentAngle_ = 0.0;
-    double resultAngle_ = 0.0;
-    double resultSpeed_ = 0.0;
+  double angle_ = 0.0;
+  double initialAngle_ = 0.0;
+  double currentAngle_ = 0.0;
+  double resultAngle_ = 0.0;
+  double resultSpeed_ = 0.0;
 
-    double newSpeed_ = 0.0;
-    SwipeDirection newDirection_;
+  double newSpeed_ = 0.0;
+  SwipeDirection newDirection_;
 };
 
 } // namespace OHOS::Ace

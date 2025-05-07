@@ -19,82 +19,87 @@
 
 namespace OHOS::Ace::NG {
 
-ArkUINativeModuleValue QRCodeBridge::SetQRColor(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM *vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
-    Local<JSValueRef> qrColorArg = runtimeCallInfo->GetCallArgRef(1);
-    auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
-    Color color;
-    if (!ArkTSUtils::ParseJsColorAlpha(vm, qrColorArg, color)) {
-        GetArkUINodeModifiers()->getQRCodeModifier()->resetQRColor(nativeNode);
-    } else {
-        GetArkUINodeModifiers()->getQRCodeModifier()->setQRColor(nativeNode, color.GetValue());
-    }
-    return panda::JSValueRef::Undefined(vm);
-}
-
-ArkUINativeModuleValue QRCodeBridge::ResetQRColor(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM *vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
-    auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
+ArkUINativeModuleValue
+QRCodeBridge::SetQRColor(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
+  Local<JSValueRef> qrColorArg = runtimeCallInfo->GetCallArgRef(1);
+  auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
+  Color color;
+  if (!ArkTSUtils::ParseJsColorAlpha(vm, qrColorArg, color)) {
     GetArkUINodeModifiers()->getQRCodeModifier()->resetQRColor(nativeNode);
-    return panda::JSValueRef::Undefined(vm);
-}
-ArkUINativeModuleValue QRCodeBridge::SetQRBackgroundColor(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM *vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
-    Local<JSValueRef> qrBackgroundColor = runtimeCallInfo->GetCallArgRef(1);
-
-    auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
-    Color color;
-    if (!ArkTSUtils::ParseJsColorAlpha(vm, qrBackgroundColor, color)) {
-        GetArkUINodeModifiers()->getQRCodeModifier()->resetQRBackgroundColor(nativeNode);
-    } else {
-        GetArkUINodeModifiers()->getQRCodeModifier()->setQRBackgroundColor(nativeNode, color.GetValue());
-    }
-    return panda::JSValueRef::Undefined(vm);
+  } else {
+    GetArkUINodeModifiers()->getQRCodeModifier()->setQRColor(nativeNode,
+                                                             color.GetValue());
+  }
+  return panda::JSValueRef::Undefined(vm);
 }
 
-ArkUINativeModuleValue QRCodeBridge::ResetQRBackgroundColor(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM *vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
-    auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
-    GetArkUINodeModifiers()->getQRCodeModifier()->resetQRBackgroundColor(nativeNode);
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue
+QRCodeBridge::ResetQRColor(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
+  auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
+  GetArkUINodeModifiers()->getQRCodeModifier()->resetQRColor(nativeNode);
+  return panda::JSValueRef::Undefined(vm);
 }
-ArkUINativeModuleValue QRCodeBridge::SetContentOpacity(ArkUIRuntimeCallInfo *runtimeCallInfo)
-{
-    EcmaVM *vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
-    Local<JSValueRef> qrContentOpacity = runtimeCallInfo->GetCallArgRef(1);
-    auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
-    double opacity;
-    if (!ArkTSUtils::ParseJsDouble(vm, qrContentOpacity, opacity)) {
-        GetArkUINodeModifiers()->getQRCodeModifier()->resetContentOpacity(nativeNode);
-    } else {
-        GetArkUINodeModifiers()->getQRCodeModifier()->setContentOpacity(nativeNode,
-            static_cast<ArkUI_Float32>(opacity));
-    }
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue
+QRCodeBridge::SetQRBackgroundColor(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
+  Local<JSValueRef> qrBackgroundColor = runtimeCallInfo->GetCallArgRef(1);
+
+  auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
+  Color color;
+  if (!ArkTSUtils::ParseJsColorAlpha(vm, qrBackgroundColor, color)) {
+    GetArkUINodeModifiers()->getQRCodeModifier()->resetQRBackgroundColor(
+        nativeNode);
+  } else {
+    GetArkUINodeModifiers()->getQRCodeModifier()->setQRBackgroundColor(
+        nativeNode, color.GetValue());
+  }
+  return panda::JSValueRef::Undefined(vm);
 }
 
-ArkUINativeModuleValue QRCodeBridge::ResetContentOpacity(ArkUIRuntimeCallInfo *runtimeCallInfo)
-{
-    EcmaVM *vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
-    auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
-    GetArkUINodeModifiers()->getQRCodeModifier()->resetContentOpacity(nativeNode);
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue
+QRCodeBridge::ResetQRBackgroundColor(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
+  auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
+  GetArkUINodeModifiers()->getQRCodeModifier()->resetQRBackgroundColor(
+      nativeNode);
+  return panda::JSValueRef::Undefined(vm);
+}
+ArkUINativeModuleValue
+QRCodeBridge::SetContentOpacity(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
+  Local<JSValueRef> qrContentOpacity = runtimeCallInfo->GetCallArgRef(1);
+  auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
+  double opacity;
+  if (!ArkTSUtils::ParseJsDouble(vm, qrContentOpacity, opacity)) {
+    GetArkUINodeModifiers()->getQRCodeModifier()->resetContentOpacity(
+        nativeNode);
+  } else {
+    GetArkUINodeModifiers()->getQRCodeModifier()->setContentOpacity(
+        nativeNode, static_cast<ArkUI_Float32>(opacity));
+  }
+  return panda::JSValueRef::Undefined(vm);
+}
+
+ArkUINativeModuleValue
+QRCodeBridge::ResetContentOpacity(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
+  auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
+  GetArkUINodeModifiers()->getQRCodeModifier()->resetContentOpacity(nativeNode);
+  return panda::JSValueRef::Undefined(vm);
 }
 
 } // namespace OHOS::Ace::NG

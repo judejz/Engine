@@ -23,31 +23,25 @@
 
 namespace OHOS::Ace::NG {
 class HoverStackPattern : public Pattern {
-    DECLARE_ACE_TYPE(HoverStackPattern, Pattern)
+  DECLARE_ACE_TYPE(HoverStackPattern, Pattern)
 public:
-    HoverStackPattern() = default;
+  HoverStackPattern() = default;
 
-    ~HoverStackPattern() override = default;
+  ~HoverStackPattern() override = default;
 
-    RefPtr<LayoutProperty> CreateLayoutProperty() override
-    {
-        return MakeRefPtr<LayoutProperty>();
-    }
+  RefPtr<LayoutProperty> CreateLayoutProperty() override {
+    return MakeRefPtr<LayoutProperty>();
+  }
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<StackLayoutAlgorithm>();
-    }
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<StackLayoutAlgorithm>();
+  }
 
-    bool IsAtomicNode() const override
-    {
-        return false;
-    }
+  bool IsAtomicNode() const override { return false; }
 
-    FocusPattern GetFocusPattern() const override
-    {
-        return { FocusType::SCOPE, true };
-    }
+  FocusPattern GetFocusPattern() const override {
+    return {FocusType::SCOPE, true};
+  }
 };
 } // namespace OHOS::Ace::NG
 #endif

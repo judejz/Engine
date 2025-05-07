@@ -22,58 +22,54 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 
 namespace OHOS::Ace::NG {
-void RatingView::Create()
-{
-    auto* stack = ViewStackProcessor::GetInstance();
-    auto nodeId = stack->ClaimNodeId();
-    ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::RATING_ETS_TAG, nodeId);
-    auto frameNode = FrameNode::GetOrCreateFrameNode(
-        V2::RATING_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<RatingPattern>(); });
-    stack->Push(frameNode);
+void RatingView::Create() {
+  auto *stack = ViewStackProcessor::GetInstance();
+  auto nodeId = stack->ClaimNodeId();
+  ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::RATING_ETS_TAG, nodeId);
+  auto frameNode =
+      FrameNode::GetOrCreateFrameNode(V2::RATING_ETS_TAG, nodeId, []() {
+        return AceType::MakeRefPtr<RatingPattern>();
+      });
+  stack->Push(frameNode);
 }
 
-void RatingView::SetRatingScore(double value)
-{
-    ACE_UPDATE_PAINT_PROPERTY(RatingRenderProperty, RatingScore, value);
+void RatingView::SetRatingScore(double value) {
+  ACE_UPDATE_PAINT_PROPERTY(RatingRenderProperty, RatingScore, value);
 }
 
-void RatingView::SetIndicator(bool value)
-{
-    ACE_UPDATE_LAYOUT_PROPERTY(RatingLayoutProperty, Indicator, value);
+void RatingView::SetIndicator(bool value) {
+  ACE_UPDATE_LAYOUT_PROPERTY(RatingLayoutProperty, Indicator, value);
 }
 
-void RatingView::SetStars(int32_t value)
-{
-    ACE_UPDATE_LAYOUT_PROPERTY(RatingLayoutProperty, Stars, value);
+void RatingView::SetStars(int32_t value) {
+  ACE_UPDATE_LAYOUT_PROPERTY(RatingLayoutProperty, Stars, value);
 }
 
-void RatingView::SetStepSize(double value)
-{
-    ACE_UPDATE_PAINT_PROPERTY(RatingRenderProperty, StepSize, value);
+void RatingView::SetStepSize(double value) {
+  ACE_UPDATE_PAINT_PROPERTY(RatingRenderProperty, StepSize, value);
 }
 
-void RatingView::SetForegroundSrc(const std::string& value)
-{
-    ACE_UPDATE_LAYOUT_PROPERTY(RatingLayoutProperty, ForegroundImageSourceInfo, ImageSourceInfo(value));
+void RatingView::SetForegroundSrc(const std::string &value) {
+  ACE_UPDATE_LAYOUT_PROPERTY(RatingLayoutProperty, ForegroundImageSourceInfo,
+                             ImageSourceInfo(value));
 }
 
-void RatingView::SetSecondarySrc(const std::string& value)
-{
-    ACE_UPDATE_LAYOUT_PROPERTY(RatingLayoutProperty, SecondaryImageSourceInfo, ImageSourceInfo(value));
+void RatingView::SetSecondarySrc(const std::string &value) {
+  ACE_UPDATE_LAYOUT_PROPERTY(RatingLayoutProperty, SecondaryImageSourceInfo,
+                             ImageSourceInfo(value));
 }
 
-void RatingView::SetBackgroundSrc(const std::string& value)
-{
-    ACE_UPDATE_LAYOUT_PROPERTY(RatingLayoutProperty, BackgroundImageSourceInfo, ImageSourceInfo(value));
+void RatingView::SetBackgroundSrc(const std::string &value) {
+  ACE_UPDATE_LAYOUT_PROPERTY(RatingLayoutProperty, BackgroundImageSourceInfo,
+                             ImageSourceInfo(value));
 }
 
-void RatingView::SetOnChange(ChangeEvent&& onChange)
-{
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    CHECK_NULL_VOID(frameNode);
-    auto eventHub = frameNode->GetEventHub<RatingEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetOnChange(std::move(onChange));
+void RatingView::SetOnChange(ChangeEvent &&onChange) {
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  CHECK_NULL_VOID(frameNode);
+  auto eventHub = frameNode->GetEventHub<RatingEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetOnChange(std::move(onChange));
 }
 
 } // namespace OHOS::Ace::NG

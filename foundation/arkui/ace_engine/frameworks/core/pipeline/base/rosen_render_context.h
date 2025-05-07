@@ -37,56 +37,55 @@ class SkPictureRecorder;
 namespace OHOS::Ace {
 
 class RosenRenderContext : public RenderContext {
-    DECLARE_ACE_TYPE(RosenRenderContext, RenderContext)
+  DECLARE_ACE_TYPE(RosenRenderContext, RenderContext)
 
 public:
-    RosenRenderContext() = default;
-    ~RosenRenderContext() override;
+  RosenRenderContext() = default;
+  ~RosenRenderContext() override;
 
-    void Repaint(const RefPtr<RenderNode>& node) override;
-    void PaintChild(const RefPtr<RenderNode>& child, const Offset& offset) override;
-    bool IsIntersectWith(const RefPtr<RenderNode>& child, Offset& offset) override;
-    void Restore() override;
+  void Repaint(const RefPtr<RenderNode> &node) override;
+  void PaintChild(const RefPtr<RenderNode> &child,
+                  const Offset &offset) override;
+  bool IsIntersectWith(const RefPtr<RenderNode> &child,
+                       Offset &offset) override;
+  void Restore() override;
 
-    void InitContext(
-        const std::shared_ptr<RSNode>& rsNode, const Rect& rect, const Offset& initialOffset = Offset::Zero());
+  void InitContext(const std::shared_ptr<RSNode> &rsNode, const Rect &rect,
+                   const Offset &initialOffset = Offset::Zero());
 #ifndef USE_ROSEN_DRAWING
-    SkCanvas* GetCanvas();
+  SkCanvas *GetCanvas();
 #else
-    RSCanvas* GetCanvas();
+  RSCanvas *GetCanvas();
 #endif
-    const std::shared_ptr<RSNode>& GetRSNode();
+  const std::shared_ptr<RSNode> &GetRSNode();
 
-    void StartRecording();
-    void StopRecordingIfNeeded();
+  void StartRecording();
+  void StopRecordingIfNeeded();
 
-    bool IsRecording()
-    {
-        return !!recordingCanvas_;
-    }
+  bool IsRecording() { return !!recordingCanvas_; }
 
 #ifndef USE_ROSEN_DRAWING
-    sk_sp<SkPicture> FinishRecordingAsPicture();
-    sk_sp<SkImage> FinishRecordingAsImage();
+  sk_sp<SkPicture> FinishRecordingAsPicture();
+  sk_sp<SkImage> FinishRecordingAsImage();
 #else
-    std::shared_ptr<RSPicture> FinishRecordingAsPicture();
-    std::shared_ptr<RSImage> FinishRecordingAsImage();
+  std::shared_ptr<RSPicture> FinishRecordingAsPicture();
+  std::shared_ptr<RSImage> FinishRecordingAsImage();
 #endif
 
 private:
-    void UpdateChildren(const std::shared_ptr<RSNode>& rsNode);
+  void UpdateChildren(const std::shared_ptr<RSNode> &rsNode);
 
-    std::shared_ptr<RSNode> rsNode_ = nullptr;
+  std::shared_ptr<RSNode> rsNode_ = nullptr;
 #ifndef USE_ROSEN_DRAWING
-    SkPictureRecorder* recorder_ = nullptr;
-    SkCanvas* recordingCanvas_ = nullptr;
-    SkCanvas* rosenCanvas_ = nullptr;
+  SkPictureRecorder *recorder_ = nullptr;
+  SkCanvas *recordingCanvas_ = nullptr;
+  SkCanvas *rosenCanvas_ = nullptr;
 #else
-    RSCanvas* recordingCanvas_ = nullptr;
-    RSCanvas* rosenCanvas_ = nullptr;
+  RSCanvas *recordingCanvas_ = nullptr;
+  RSCanvas *rosenCanvas_ = nullptr;
 #endif
-    Rect estimatedRect_;
-    std::vector<std::weak_ptr<RSNode>> childNodes_;
+  Rect estimatedRect_;
+  std::vector<std::weak_ptr<RSNode>> childNodes_;
 };
 
 } // namespace OHOS::Ace

@@ -20,51 +20,61 @@
 
 namespace OHOS::Ace {
 
-Rosen::RSAnimationTimingCurve NativeCurveHelper::ToNativeCurve(const RefPtr<Curve>& curve)
-{
-    if (AceType::InstanceOf<LinearCurve>(curve)) {
-        return Rosen::RSAnimationTimingCurve::LINEAR;
-    } else if (auto cubicCurve = AceType::DynamicCast<CubicCurve>(curve)) {
-        return Rosen::RSAnimationTimingCurve::CreateCubicCurve(
-            cubicCurve->x0_, cubicCurve->y0_, cubicCurve->x1_, cubicCurve->y1_);
-    } else if (auto springCurve = AceType::DynamicCast<SpringCurve>(curve)) {
-        return Rosen::RSAnimationTimingCurve::CreateSpringCurve(springCurve->velocity_, springCurve->mass_,
-            springCurve->stiffness_, springCurve->damping_);
-    } else if (auto interpolatingSpringCurve = AceType::DynamicCast<InterpolatingSpring>(curve)) {
-        return Rosen::RSAnimationTimingCurve::CreateInterpolatingSpring(interpolatingSpringCurve->GetMass(),
-            interpolatingSpringCurve->GetStiffness(), interpolatingSpringCurve->GetDamping(),
-            interpolatingSpringCurve->GetVelocity(), interpolatingSpringCurve->GetMinimumAmplitudeRatio());
-    } else if (auto customCurve = AceType::DynamicCast<CustomCurve>(curve)) {
-        return Rosen::RSAnimationTimingCurve::CreateCustomCurve(customCurve->interpolateFunc_);
-    } else if (auto springMotionCurve = AceType::DynamicCast<ResponsiveSpringMotion>(curve)) {
-        return Rosen::RSAnimationTimingCurve::CreateSpring(springMotionCurve->GetResponse(),
-            springMotionCurve->GetDampingRatio(), springMotionCurve->GetBlendDuration());
-    } else if (auto stepsCurve = AceType::DynamicCast<StepsCurve>(curve)) {
-        return Rosen::RSAnimationTimingCurve::CreateStepsCurve(stepsCurve->steps_,
-            static_cast<Rosen::StepsCurvePosition>(stepsCurve->position_));
-    } else {
-        return Rosen::RSAnimationTimingCurve::CreateCustomCurve(
-            [weak = WeakPtr<Curve>(curve)](float fraction) -> float {
-                auto curve = weak.Upgrade();
-                if (curve == nullptr) {
-                    return 1.0f;
-                }
+Rosen::RSAnimationTimingCurve
+NativeCurveHelper::ToNativeCurve(const RefPtr<Curve> &curve) {
+  if (AceType::InstanceOf<LinearCurve>(curve)) {
+    return Rosen::RSAnimationTimingCurve::LINEAR;
+  } else if (auto cubicCurve = AceType::DynamicCast<CubicCurve>(curve)) {
+    return Rosen::RSAnimationTimingCurve::CreateCubicCurve(
+        cubicCurve->x0_, cubicCurve->y0_, cubicCurve->x1_, cubicCurve->y1_);
+  } else if (auto springCurve = AceType::DynamicCast<SpringCurve>(curve)) {
+    return Rosen::RSAnimationTimingCurve::CreateSpringCurve(
+        springCurve->velocity_, springCurve->mass_, springCurve->stiffness_,
+        springCurve->damping_);
+  } else if (auto interpolatingSpringCurve =
+                 AceType::DynamicCast<InterpolatingSpring>(curve)) {
+    return Rosen::RSAnimationTimingCurve::CreateInterpolatingSpring(
+        interpolatingSpringCurve->GetMass(),
+        interpolatingSpringCurve->GetStiffness(),
+        interpolatingSpringCurve->GetDamping(),
+        interpolatingSpringCurve->GetVelocity(),
+        interpolatingSpringCurve->GetMinimumAmplitudeRatio());
+  } else if (auto customCurve = AceType::DynamicCast<CustomCurve>(curve)) {
+    return Rosen::RSAnimationTimingCurve::CreateCustomCurve(
+        customCurve->interpolateFunc_);
+  } else if (auto springMotionCurve =
+                 AceType::DynamicCast<ResponsiveSpringMotion>(curve)) {
+    return Rosen::RSAnimationTimingCurve::CreateSpring(
+        springMotionCurve->GetResponse(), springMotionCurve->GetDampingRatio(),
+        springMotionCurve->GetBlendDuration());
+  } else if (auto stepsCurve = AceType::DynamicCast<StepsCurve>(curve)) {
+    return Rosen::RSAnimationTimingCurve::CreateStepsCurve(
+        stepsCurve->steps_,
+        static_cast<Rosen::StepsCurvePosition>(stepsCurve->position_));
+  } else {
+    return Rosen::RSAnimationTimingCurve::CreateCustomCurve(
+        [weak = WeakPtr<Curve>(curve)](float fraction) -> float {
+          auto curve = weak.Upgrade();
+          if (curve == nullptr) {
+            return 1.0f;
+          }
 
-                return curve->MoveInternal(fraction);
-            });
-    }
+          return curve->MoveInternal(fraction);
+        });
+  }
 }
 
-Rosen::RSMotionPathOption NativeCurveHelper::ToNativeMotionPathOption(const MotionPathOption& option,
-    bool pathNeedOrigin)
-{
-    auto motionOption = Rosen::RSMotionPathOption(option.GetPath());
-    motionOption.SetBeginFraction(option.GetBegin());
-    motionOption.SetEndFraction(option.GetEnd());
-    motionOption.SetRotationMode(
-        option.GetRotate() ? Rosen::RotationMode::ROTATE_AUTO : Rosen::RotationMode::ROTATE_NONE);
-    motionOption.SetPathNeedAddOrigin(pathNeedOrigin);
-    return motionOption;
+Rosen::RSMotionPathOption
+NativeCurveHelper::ToNativeMotionPathOption(const MotionPathOption &option,
+                                            bool pathNeedOrigin) {
+  auto motionOption = Rosen::RSMotionPathOption(option.GetPath());
+  motionOption.SetBeginFraction(option.GetBegin());
+  motionOption.SetEndFraction(option.GetEnd());
+  motionOption.SetRotationMode(option.GetRotate()
+                                   ? Rosen::RotationMode::ROTATE_AUTO
+                                   : Rosen::RotationMode::ROTATE_NONE);
+  motionOption.SetPathNeedAddOrigin(pathNeedOrigin);
+  return motionOption;
 }
 
 } // namespace OHOS::Ace

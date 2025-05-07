@@ -25,17 +25,19 @@ namespace OHOS::Ace {
 // ComposedElement just maintain a child element may have render node.
 
 class ACE_EXPORT MultiComposedElement : public ComposedElement {
-    DECLARE_ACE_TYPE(MultiComposedElement, ComposedElement);
+  DECLARE_ACE_TYPE(MultiComposedElement, ComposedElement);
 
 public:
-    explicit MultiComposedElement(const ComposeId& id) : ComposedElement(id) {}
-    ~MultiComposedElement() override = default;
+  explicit MultiComposedElement(const ComposeId &id) : ComposedElement(id) {}
+  ~MultiComposedElement() override = default;
 
-    void PerformBuild() override;
-    bool CanUpdate(const RefPtr<Component>& newComponent) override;
+  void PerformBuild() override;
+  bool CanUpdate(const RefPtr<Component> &newComponent) override;
 
-    virtual void UpdateChildren(const std::list<RefPtr<Component>>& newComponents);
-    void UpdateChildrenForRebuild(const std::list<RefPtr<Component>>& newComponents);
+  virtual void
+  UpdateChildren(const std::list<RefPtr<Component>> &newComponents);
+  void
+  UpdateChildrenForRebuild(const std::list<RefPtr<Component>> &newComponents);
 };
 
 } // namespace OHOS::Ace

@@ -27,35 +27,36 @@
 namespace OHOS::Rosen {
 class RSUnmarshalThread {
 public:
-    static RSUnmarshalThread& Instance();
-    void Start();
-    void PostTask(const std::function<void()>& task);
-    void RecvParcel(std::shared_ptr<MessageParcel>& parcel, bool isNonSystemAppCalling = false, pid_t callingPid = 0);
-    TransactionDataMap GetCachedTransactionData();
-    bool CachedTransactionDataEmpty();
-    void Wait();
+  static RSUnmarshalThread &Instance();
+  void Start();
+  void PostTask(const std::function<void()> &task);
+  void RecvParcel(std::shared_ptr<MessageParcel> &parcel,
+                  bool isNonSystemAppCalling = false, pid_t callingPid = 0);
+  TransactionDataMap GetCachedTransactionData();
+  bool CachedTransactionDataEmpty();
+  void Wait();
 
 private:
-    RSUnmarshalThread() = default;
-    ~RSUnmarshalThread() = default;
-    RSUnmarshalThread(const RSUnmarshalThread&);
-    RSUnmarshalThread(const RSUnmarshalThread&&);
-    RSUnmarshalThread& operator=(const RSUnmarshalThread&);
-    RSUnmarshalThread& operator=(const RSUnmarshalThread&&);
+  RSUnmarshalThread() = default;
+  ~RSUnmarshalThread() = default;
+  RSUnmarshalThread(const RSUnmarshalThread &);
+  RSUnmarshalThread(const RSUnmarshalThread &&);
+  RSUnmarshalThread &operator=(const RSUnmarshalThread &);
+  RSUnmarshalThread &operator=(const RSUnmarshalThread &&);
 
-    void SetFrameLoad(int load);
-    void SetFrameParam(int requestId, int load, int frameNum, int value);
-    static constexpr uint32_t MIN_PENDING_REQUEST_SYNC_DATA_SIZE = 32 * 1024;
+  void SetFrameLoad(int load);
+  void SetFrameParam(int requestId, int load, int frameNum, int value);
+  static constexpr uint32_t MIN_PENDING_REQUEST_SYNC_DATA_SIZE = 32 * 1024;
 
-    std::shared_ptr<AppExecFwk::EventRunner> runner_ = nullptr;
-    std::shared_ptr<AppExecFwk::EventHandler> handler_ = nullptr;
+  std::shared_ptr<AppExecFwk::EventRunner> runner_ = nullptr;
+  std::shared_ptr<AppExecFwk::EventHandler> handler_ = nullptr;
 
-    std::mutex transactionDataMutex_;
-    TransactionDataMap cachedTransactionDataMap_;
-    bool willHaveCachedData_ = false;
-    int unmarshalTid_ = -1;
-    int unmarshalLoad_ = 0;
-    std::vector<ffrt::dependence> cachedDeps_;
+  std::mutex transactionDataMutex_;
+  TransactionDataMap cachedTransactionDataMap_;
+  bool willHaveCachedData_ = false;
+  int unmarshalTid_ = -1;
+  int unmarshalLoad_ = 0;
+  std::vector<ffrt::dependence> cachedDeps_;
 };
-}
+} // namespace OHOS::Rosen
 #endif // RS_UNMARSHAL_THREAD_H

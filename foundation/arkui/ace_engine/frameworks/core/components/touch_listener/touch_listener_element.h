@@ -21,7 +21,7 @@
 namespace OHOS::Ace {
 
 class TouchListenerElement final : public SoleChildElement {
-    DECLARE_ACE_TYPE(TouchListenerElement, SoleChildElement);
+  DECLARE_ACE_TYPE(TouchListenerElement, SoleChildElement);
 };
 
 } // namespace OHOS::Ace

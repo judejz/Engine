@@ -37,141 +37,141 @@ constexpr double MIN_TEXT_SIZE_PHONE = 9.0;
 
 } // namespace
 
-OptionComponent::OptionComponent(const RefPtr<SelectTheme>& theme)
-{
-    if (theme) {
-        theme_ = theme->clone();
-        theme_->SetFontWeight(FontWeight::W400);
-    }
-}
-
-void OptionComponent::InitTheme(const RefPtr<ThemeManager>& themeManager)
-{
-    if (!themeManager) {
-        return;
-    }
-    auto selectTheme = themeManager->GetTheme<SelectTheme>();
-    if (!selectTheme) {
-        return;
-    }
-    theme_ = selectTheme->clone();
+OptionComponent::OptionComponent(const RefPtr<SelectTheme> &theme) {
+  if (theme) {
+    theme_ = theme->clone();
     theme_->SetFontWeight(FontWeight::W400);
+  }
 }
 
-bool OptionComponent::Initialize(const RefPtr<AccessibilityManager>& manager)
-{
-    if (customComponent_) {
-        ClearChildren();
-        AppendChild(customComponent_);
-        return true;
-    }
+void OptionComponent::InitTheme(const RefPtr<ThemeManager> &themeManager) {
+  if (!themeManager) {
+    return;
+  }
+  auto selectTheme = themeManager->GetTheme<SelectTheme>();
+  if (!selectTheme) {
+    return;
+  }
+  theme_ = selectTheme->clone();
+  theme_->SetFontWeight(FontWeight::W400);
+}
 
-    if (!text_ || value_.empty()) {
-        LOGW("can not initialize now, text null or value empty.");
-        return false;
-    }
-
+bool OptionComponent::Initialize(const RefPtr<AccessibilityManager> &manager) {
+  if (customComponent_) {
     ClearChildren();
-
-    if (icon_) {
-        icon_->SetImageFit(ImageFit::SCALE_DOWN);
-        icon_->SetAlignment((SystemProperties::GetDeviceType() == DeviceType::TV ?
-            Alignment::CENTER : Alignment::CENTER_LEFT));
-        icon_->SetWidth(24.0_vp); // icon is only for phone which is fixes size 24dp*24dp
-        icon_->SetHeight(24.0_vp);
-        AppendChild(icon_);
-    }
-
-    auto container = Container::Current();
-    if (!container) {
-        return false;
-    }
-    auto context = container->GetPipelineContext();
-    if (!context) {
-        return false;
-    }
-    TextStyle textStyle;
-    if (context->GetIsDeclarative()) {
-        if (GetSelected()) {
-            textStyle = GetSelectedTextStyle();
-            text_->SetTextStyle(textStyle);
-        } else {
-            textStyle = GetTextStyle();
-            text_->SetTextStyle(textStyle);
-        }
-        textStyle.SetFontSize(GetFontSize());
-        textStyle.SetTextDecoration(GetTextDecoration());
-        text_->SetData(value_);
-    } else {
-        textStyle = text_->GetTextStyle();
-        std::vector<std::string> fontFamilies;
-        StringUtils::StringSplitter(GetFontFamily(), ',', fontFamilies);
-        if (!fontFamilies.empty()) {
-            textStyle.SetFontFamilies(fontFamilies);
-        }
-        textStyle.SetFontSize(GetFontSize());
-        textStyle.SetFontWeight(GetFontWeight());
-        textStyle.SetTextDecoration(GetTextDecoration());
-        if (GetDisabled() && theme_) {
-            textStyle.SetTextColor(theme_->GetFocusedTextDisableColor());
-        } else if (GetSelected() && theme_) {
-            textStyle.SetTextColor(theme_->GetSelectedColorText());
-        } else {
-            textStyle.SetTextColor(GetFontColor());
-        }
-    }
-    textStyle.SetAllowScale(IsAllowScale());
-    double minFontSize = (SystemProperties::GetDeviceType() == DeviceType::TV ?
-        MIN_TEXT_SIZE_TV : MIN_TEXT_SIZE_PHONE);
-    textStyle.SetAdaptTextSize(textStyle.GetFontSize(), Dimension(minFontSize, DimensionUnit::FP));
-    if (SystemProperties::GetDeviceType() == DeviceType::TV) {
-        textStyle.SetTextAlign(TextAlign::CENTER);
-    } else if (GetTextDirection() == TextDirection::RTL) {
-        textStyle.SetTextAlign(TextAlign::RIGHT);
-    } else {
-        textStyle.SetTextAlign(TextAlign::LEFT);
-    }
-    // use single line, do not change line.
-    textStyle.SetMaxLines(SELECT_OPTION_TEXT_LINES);
-    textStyle.SetTextOverflow(TextOverflow::ELLIPSIS);
-    text_->SetTextStyle(textStyle);
-    text_->SetFocusColor(textStyle.GetTextColor());
-    AppendChild(text_);
-    SetNode((!manager ? nullptr
-                  : manager->CreateAccessibilityNode("option", StringUtils::StringToInt(GetId()), GetParentId(), -1)));
-#if defined(PREVIEW)
-    if (node_) {
-        node_->SetAttr(GetAttr());
-        node_->SetStyle(GetStyle());
-    }
-#endif
+    AppendChild(customComponent_);
     return true;
+  }
+
+  if (!text_ || value_.empty()) {
+    LOGW("can not initialize now, text null or value empty.");
+    return false;
+  }
+
+  ClearChildren();
+
+  if (icon_) {
+    icon_->SetImageFit(ImageFit::SCALE_DOWN);
+    icon_->SetAlignment((SystemProperties::GetDeviceType() == DeviceType::TV
+                             ? Alignment::CENTER
+                             : Alignment::CENTER_LEFT));
+    icon_->SetWidth(
+        24.0_vp); // icon is only for phone which is fixes size 24dp*24dp
+    icon_->SetHeight(24.0_vp);
+    AppendChild(icon_);
+  }
+
+  auto container = Container::Current();
+  if (!container) {
+    return false;
+  }
+  auto context = container->GetPipelineContext();
+  if (!context) {
+    return false;
+  }
+  TextStyle textStyle;
+  if (context->GetIsDeclarative()) {
+    if (GetSelected()) {
+      textStyle = GetSelectedTextStyle();
+      text_->SetTextStyle(textStyle);
+    } else {
+      textStyle = GetTextStyle();
+      text_->SetTextStyle(textStyle);
+    }
+    textStyle.SetFontSize(GetFontSize());
+    textStyle.SetTextDecoration(GetTextDecoration());
+    text_->SetData(value_);
+  } else {
+    textStyle = text_->GetTextStyle();
+    std::vector<std::string> fontFamilies;
+    StringUtils::StringSplitter(GetFontFamily(), ',', fontFamilies);
+    if (!fontFamilies.empty()) {
+      textStyle.SetFontFamilies(fontFamilies);
+    }
+    textStyle.SetFontSize(GetFontSize());
+    textStyle.SetFontWeight(GetFontWeight());
+    textStyle.SetTextDecoration(GetTextDecoration());
+    if (GetDisabled() && theme_) {
+      textStyle.SetTextColor(theme_->GetFocusedTextDisableColor());
+    } else if (GetSelected() && theme_) {
+      textStyle.SetTextColor(theme_->GetSelectedColorText());
+    } else {
+      textStyle.SetTextColor(GetFontColor());
+    }
+  }
+  textStyle.SetAllowScale(IsAllowScale());
+  double minFontSize = (SystemProperties::GetDeviceType() == DeviceType::TV
+                            ? MIN_TEXT_SIZE_TV
+                            : MIN_TEXT_SIZE_PHONE);
+  textStyle.SetAdaptTextSize(textStyle.GetFontSize(),
+                             Dimension(minFontSize, DimensionUnit::FP));
+  if (SystemProperties::GetDeviceType() == DeviceType::TV) {
+    textStyle.SetTextAlign(TextAlign::CENTER);
+  } else if (GetTextDirection() == TextDirection::RTL) {
+    textStyle.SetTextAlign(TextAlign::RIGHT);
+  } else {
+    textStyle.SetTextAlign(TextAlign::LEFT);
+  }
+  // use single line, do not change line.
+  textStyle.SetMaxLines(SELECT_OPTION_TEXT_LINES);
+  textStyle.SetTextOverflow(TextOverflow::ELLIPSIS);
+  text_->SetTextStyle(textStyle);
+  text_->SetFocusColor(textStyle.GetTextColor());
+  AppendChild(text_);
+  SetNode((!manager ? nullptr
+                    : manager->CreateAccessibilityNode(
+                          "option", StringUtils::StringToInt(GetId()),
+                          GetParentId(), -1)));
+#if defined(PREVIEW)
+  if (node_) {
+    node_->SetAttr(GetAttr());
+    node_->SetStyle(GetStyle());
+  }
+#endif
+  return true;
 }
 
-void OptionComponent::CheckOptionModify()
-{
-    if (!text_) {
-        LOGE("text is null of option component.");
-        return;
-    }
-    if (!modifiedCallback_) {
-        return;
-    }
-    if (text_->GetData() == lastText_) {
-        return;
-    }
-    modifiedCallback_(GetIndex());
-    lastText_ = text_->GetData();
+void OptionComponent::CheckOptionModify() {
+  if (!text_) {
+    LOGE("text is null of option component.");
+    return;
+  }
+  if (!modifiedCallback_) {
+    return;
+  }
+  if (text_->GetData() == lastText_) {
+    return;
+  }
+  modifiedCallback_(GetIndex());
+  lastText_ = text_->GetData();
 }
 
-RefPtr<RenderNode> OptionComponent::CreateRenderNode()
-{
-    return RenderOption::Create();
+RefPtr<RenderNode> OptionComponent::CreateRenderNode() {
+  return RenderOption::Create();
 }
 
-RefPtr<Element> OptionComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<OptionElement>();
+RefPtr<Element> OptionComponent::CreateElement() {
+  return AceType::MakeRefPtr<OptionElement>();
 }
 
 } // namespace OHOS::Ace

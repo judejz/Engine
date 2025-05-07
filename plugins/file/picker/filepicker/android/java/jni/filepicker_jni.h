@@ -25,15 +25,16 @@
 namespace OHOS::Plugin {
 class FilePickerJni final {
 public:
-    FilePickerJni() = delete;
-    ~FilePickerJni() = delete;
-    static bool Register(void* env);
+  FilePickerJni() = delete;
+  ~FilePickerJni() = delete;
+  static bool Register(void *env);
 
-    static void NativeInit(JNIEnv* env, jobject jobj);
-    static void onPickerResult(JNIEnv* env, jobject thiz, jobject rst, jint errCode);
+  static void NativeInit(JNIEnv *env, jobject jobj);
+  static void onPickerResult(JNIEnv *env, jobject thiz, jobject rst,
+                             jint errCode);
 
-    static void Select(DocumentSelectOptions& options);
-    static void Save(DocumentSaveOptions& options);
+  static void Select(DocumentSelectOptions &options);
+  static void Save(DocumentSaveOptions &options);
 };
 } // namespace OHOS::Plugin
 

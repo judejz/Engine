@@ -28,42 +28,37 @@ using OnCoordinatingScrollEndEvent = std::function<void(float)>;
 
 class ScrollableCoordinationEvent : public AceType {
 public:
-    ScrollableCoordinationEvent() = default;
-    ~ScrollableCoordinationEvent() = default;
-    void SetOnScrollEvent(OnCoordinatingScrollEvent&& onScrollEvent)
-    {
-        onScrollEvent_ = std::move(onScrollEvent);
-    }
+  ScrollableCoordinationEvent() = default;
+  ~ScrollableCoordinationEvent() = default;
+  void SetOnScrollEvent(OnCoordinatingScrollEvent &&onScrollEvent) {
+    onScrollEvent_ = std::move(onScrollEvent);
+  }
 
-    const OnCoordinatingScrollEvent& GetOnScroll() const
-    {
-        return onScrollEvent_;
-    }
+  const OnCoordinatingScrollEvent &GetOnScroll() const {
+    return onScrollEvent_;
+  }
 
-    void SetOnScrollStartEvent(OnCoordinatingScrollStartEvent&& onScrollStartEvent)
-    {
-        onScrollStartEvent_ = std::move(onScrollStartEvent);
-    }
+  void
+  SetOnScrollStartEvent(OnCoordinatingScrollStartEvent &&onScrollStartEvent) {
+    onScrollStartEvent_ = std::move(onScrollStartEvent);
+  }
 
-    const OnCoordinatingScrollStartEvent& GetOnScrollStartEvent()
-    {
-        return onScrollStartEvent_;
-    }
+  const OnCoordinatingScrollStartEvent &GetOnScrollStartEvent() {
+    return onScrollStartEvent_;
+  }
 
-    void SetOnScrollEndEvent(OnCoordinatingScrollEndEvent&& onScrollEndEvent)
-    {
-        onScrollEndEvent_ = std::move(onScrollEndEvent);
-    }
+  void SetOnScrollEndEvent(OnCoordinatingScrollEndEvent &&onScrollEndEvent) {
+    onScrollEndEvent_ = std::move(onScrollEndEvent);
+  }
 
-    const OnCoordinatingScrollEndEvent& GetOnScrollEndEvent()
-    {
-        return onScrollEndEvent_;
-    }
+  const OnCoordinatingScrollEndEvent &GetOnScrollEndEvent() {
+    return onScrollEndEvent_;
+  }
 
 private:
-    OnCoordinatingScrollEvent onScrollEvent_;
-    OnCoordinatingScrollStartEvent onScrollStartEvent_;
-    OnCoordinatingScrollEndEvent onScrollEndEvent_;
+  OnCoordinatingScrollEvent onScrollEvent_;
+  OnCoordinatingScrollStartEvent onScrollStartEvent_;
+  OnCoordinatingScrollEndEvent onScrollEndEvent_;
 };
 } // namespace OHOS::Ace::NG
 

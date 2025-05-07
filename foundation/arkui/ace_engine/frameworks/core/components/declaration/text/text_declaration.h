@@ -22,149 +22,138 @@
 namespace OHOS::Ace {
 
 struct TextSpecializedAttribute : Attribute {
-    std::string data;
+  std::string data;
 };
 
 struct TextSpecializedStyle : Style {
-    TextStyle textStyle;
-    Color focusColor;
-    CopyOptions copyOptions;
-    bool isMaxWidthLayout = false;
-    bool autoMaxLines = false;
+  TextStyle textStyle;
+  Color focusColor;
+  CopyOptions copyOptions;
+  bool isMaxWidthLayout = false;
+  bool autoMaxLines = false;
 };
 
 enum class TextShadowSettings {
-    OFFSET_ONLY = 2,
-    OFFSET_EXTRA,
-    OFFSET_BLUR_CLOR,
+  OFFSET_ONLY = 2,
+  OFFSET_EXTRA,
+  OFFSET_BLUR_CLOR,
 };
 
 class TextDeclaration : public Declaration {
-    DECLARE_ACE_TYPE(TextDeclaration, Declaration);
+  DECLARE_ACE_TYPE(TextDeclaration, Declaration);
 
 public:
-    TextDeclaration() = default;
-    ~TextDeclaration() override = default;
+  TextDeclaration() = default;
+  ~TextDeclaration() override = default;
 
-    void InitializeStyle() override;
+  void InitializeStyle() override;
 
-    const std::string& GetData() const
-    {
-        auto& attribute = static_cast<TextSpecializedAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.data;
-    }
+  const std::string &GetData() const {
+    auto &attribute = static_cast<TextSpecializedAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.data;
+  }
 
-    void SetData(const std::string& data)
-    {
-        auto& attribute = MaybeResetAttribute<TextSpecializedAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        CheckIsChanged(attribute.data, data);
-        attribute.data = data;
-    }
+  void SetData(const std::string &data) {
+    auto &attribute = MaybeResetAttribute<TextSpecializedAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    CheckIsChanged(attribute.data, data);
+    attribute.data = data;
+  }
 
-    const TextStyle& GetTextStyle() const
-    {
-        auto& style = static_cast<TextSpecializedStyle&>(GetStyle(StyleTag::SPECIALIZED_STYLE));
-        return style.textStyle;
-    }
+  const TextStyle &GetTextStyle() const {
+    auto &style = static_cast<TextSpecializedStyle &>(
+        GetStyle(StyleTag::SPECIALIZED_STYLE));
+    return style.textStyle;
+  }
 
-    void SetTextStyle(const TextStyle& textStyle)
-    {
-        auto& style = MaybeResetStyle<TextSpecializedStyle>(StyleTag::SPECIALIZED_STYLE);
-        CheckIsChanged(style.textStyle, textStyle);
-        style.textStyle = textStyle;
-    }
+  void SetTextStyle(const TextStyle &textStyle) {
+    auto &style =
+        MaybeResetStyle<TextSpecializedStyle>(StyleTag::SPECIALIZED_STYLE);
+    CheckIsChanged(style.textStyle, textStyle);
+    style.textStyle = textStyle;
+  }
 
-    const Color& GetFocusColor() const
-    {
-        auto& style = static_cast<TextSpecializedStyle&>(GetStyle(StyleTag::SPECIALIZED_STYLE));
-        return style.focusColor;
-    }
+  const Color &GetFocusColor() const {
+    auto &style = static_cast<TextSpecializedStyle &>(
+        GetStyle(StyleTag::SPECIALIZED_STYLE));
+    return style.focusColor;
+  }
 
-    void SetFocusColor(const Color& focusColor)
-    {
-        auto& style = MaybeResetStyle<TextSpecializedStyle>(StyleTag::SPECIALIZED_STYLE);
-        CheckIsChanged(style.focusColor, focusColor);
-        style.focusColor = focusColor;
-    }
+  void SetFocusColor(const Color &focusColor) {
+    auto &style =
+        MaybeResetStyle<TextSpecializedStyle>(StyleTag::SPECIALIZED_STYLE);
+    CheckIsChanged(style.focusColor, focusColor);
+    style.focusColor = focusColor;
+  }
 
-    const CopyOptions& GetCopyOption() const
-    {
-        auto& style = static_cast<TextSpecializedStyle&>(GetStyle(StyleTag::SPECIALIZED_STYLE));
-        return style.copyOptions;
-    }
+  const CopyOptions &GetCopyOption() const {
+    auto &style = static_cast<TextSpecializedStyle &>(
+        GetStyle(StyleTag::SPECIALIZED_STYLE));
+    return style.copyOptions;
+  }
 
-    void SetCopyOption(const CopyOptions& copyOptions)
-    {
-        auto& style = MaybeResetStyle<TextSpecializedStyle>(StyleTag::SPECIALIZED_STYLE);
-        CheckIsChanged(style.copyOptions, copyOptions);
-        style.copyOptions = copyOptions;
-    }
+  void SetCopyOption(const CopyOptions &copyOptions) {
+    auto &style =
+        MaybeResetStyle<TextSpecializedStyle>(StyleTag::SPECIALIZED_STYLE);
+    CheckIsChanged(style.copyOptions, copyOptions);
+    style.copyOptions = copyOptions;
+  }
 
-    bool IsMaxWidthLayout() const
-    {
-        auto& style = static_cast<TextSpecializedStyle&>(GetStyle(StyleTag::SPECIALIZED_STYLE));
-        return style.isMaxWidthLayout;
-    }
+  bool IsMaxWidthLayout() const {
+    auto &style = static_cast<TextSpecializedStyle &>(
+        GetStyle(StyleTag::SPECIALIZED_STYLE));
+    return style.isMaxWidthLayout;
+  }
 
-    void SetIsMaxWidthLayout(bool isMaxWidthLayout)
-    {
-        auto& style = MaybeResetStyle<TextSpecializedStyle>(StyleTag::SPECIALIZED_STYLE);
-        CheckIsChanged(style.isMaxWidthLayout, isMaxWidthLayout);
-        style.isMaxWidthLayout = isMaxWidthLayout;
-    }
+  void SetIsMaxWidthLayout(bool isMaxWidthLayout) {
+    auto &style =
+        MaybeResetStyle<TextSpecializedStyle>(StyleTag::SPECIALIZED_STYLE);
+    CheckIsChanged(style.isMaxWidthLayout, isMaxWidthLayout);
+    style.isMaxWidthLayout = isMaxWidthLayout;
+  }
 
-    bool GetAutoMaxLines() const
-    {
-        auto& style = static_cast<TextSpecializedStyle&>(GetStyle(StyleTag::SPECIALIZED_STYLE));
-        return style.autoMaxLines;
-    }
+  bool GetAutoMaxLines() const {
+    auto &style = static_cast<TextSpecializedStyle &>(
+        GetStyle(StyleTag::SPECIALIZED_STYLE));
+    return style.autoMaxLines;
+  }
 
-    void SetAutoMaxLines(bool autoMaxLines)
-    {
-        auto& style = MaybeResetStyle<TextSpecializedStyle>(StyleTag::SPECIALIZED_STYLE);
-        CheckIsChanged(style.autoMaxLines, autoMaxLines);
-        style.autoMaxLines = autoMaxLines;
-    }
+  void SetAutoMaxLines(bool autoMaxLines) {
+    auto &style =
+        MaybeResetStyle<TextSpecializedStyle>(StyleTag::SPECIALIZED_STYLE);
+    CheckIsChanged(style.autoMaxLines, autoMaxLines);
+    style.autoMaxLines = autoMaxLines;
+  }
 
-    bool IsChanged() const
-    {
-        return isChanged_;
-    }
+  bool IsChanged() const { return isChanged_; }
 
-    void SetIsChanged(bool isChanged)
-    {
-        isChanged_ = isChanged;
-    }
+  void SetIsChanged(bool isChanged) { isChanged_ = isChanged; }
 
-    bool HasSetTextFontSize() const
-    {
-        return hasSetTextFontSize_;
-    }
+  bool HasSetTextFontSize() const { return hasSetTextFontSize_; }
 
-    bool HasSetTextColor() const
-    {
-        return hasSetTextColor_;
-    }
+  bool HasSetTextColor() const { return hasSetTextColor_; }
 
-    static std::vector<Shadow> ParseTextShadow(const std::string& val, TextDeclaration& declaration);
+  static std::vector<Shadow> ParseTextShadow(const std::string &val,
+                                             TextDeclaration &declaration);
 
 protected:
-    void InitSpecialized() override;
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    bool SetSpecializedStyle(const std::pair<std::string, std::string>& style) override;
+  void InitSpecialized() override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  bool SetSpecializedStyle(
+      const std::pair<std::string, std::string> &style) override;
 
 private:
-    template<class T>
-    void CheckIsChanged(const T& update, const T& val)
-    {
-        if (update != val) {
-            isChanged_ = true;
-        }
+  template <class T> void CheckIsChanged(const T &update, const T &val) {
+    if (update != val) {
+      isChanged_ = true;
     }
+  }
 
-    bool isChanged_ = false;
-    bool hasSetTextColor_ = false;
-    bool hasSetTextFontSize_ = false;
+  bool isChanged_ = false;
+  bool hasSetTextColor_ = false;
+  bool hasSetTextFontSize_ = false;
 };
 
 } // namespace OHOS::Ace

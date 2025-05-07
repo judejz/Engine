@@ -23,45 +23,43 @@ using namespace OHOS::Ace::Framework;
 
 namespace OHOS::Ace::Framework {
 
-NGNativeTextAreaController::NGNativeTextAreaController() : FFIData()
-{
-    LOGI("Native TextAreaController constructed: %{public}" PRId64, GetID());
+NGNativeTextAreaController::NGNativeTextAreaController() : FFIData() {
+  LOGI("Native TextAreaController constructed: %{public}" PRId64, GetID());
 }
 
-void NGNativeTextAreaController::CaretPosition(int32_t caretPosition)
-{
-    if (controller_) {
-        controller_->CaretPosition(caretPosition);
-    }
+void NGNativeTextAreaController::CaretPosition(int32_t caretPosition) {
+  if (controller_) {
+    controller_->CaretPosition(caretPosition);
+  }
 }
 } // namespace OHOS::Ace::Framework
 
 extern "C" {
-void FfiOHOSAceFrameworkTextAreaCreate(const char* placeholder, const char* text, int64_t controllerId)
-{
-    auto controller = FFIData::GetData<NGNativeTextAreaController>(controllerId);
-    if (controller == nullptr) {
-        LOGE("FfiTextArea invalid controllerId");
-        return;
-    }
-    auto nativeController = TextFieldModel::GetInstance()->CreateTextArea(placeholder, text);
-    controller->SetController(nativeController);
+void FfiOHOSAceFrameworkTextAreaCreate(const char *placeholder,
+                                       const char *text, int64_t controllerId) {
+  auto controller = FFIData::GetData<NGNativeTextAreaController>(controllerId);
+  if (controller == nullptr) {
+    LOGE("FfiTextArea invalid controllerId");
+    return;
+  }
+  auto nativeController =
+      TextFieldModel::GetInstance()->CreateTextArea(placeholder, text);
+  controller->SetController(nativeController);
 }
 
-int64_t FfiOHOSAceFrameworkTextAreaControllerCtor()
-{
-    auto controller = FFIData::Create<NGNativeTextAreaController>();
-    return controller->GetID();
+int64_t FfiOHOSAceFrameworkTextAreaControllerCtor() {
+  auto controller = FFIData::Create<NGNativeTextAreaController>();
+  return controller->GetID();
 }
 
-void FfiOHOSAceFrameworkTextAreaControllerCaretPosition(int64_t selfID, int32_t value)
-{
-    int32_t position = value < 0 ? 0 : value;
-    auto self = FFIData::GetData<NGNativeTextAreaController>(selfID);
-    if (self != nullptr) {
-        self->CaretPosition(position);
-    } else {
-        LOGE("FfiTextArea: invalid textAreaControllerId");
-    }
+void FfiOHOSAceFrameworkTextAreaControllerCaretPosition(int64_t selfID,
+                                                        int32_t value) {
+  int32_t position = value < 0 ? 0 : value;
+  auto self = FFIData::GetData<NGNativeTextAreaController>(selfID);
+  if (self != nullptr) {
+    self->CaretPosition(position);
+  } else {
+    LOGE("FfiTextArea: invalid textAreaControllerId");
+  }
 }
 }

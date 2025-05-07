@@ -19,23 +19,22 @@
 namespace OHOS {
 namespace Rosen {
 enum class GpuApiType {
-    OPENGL = 0,
-    VULKAN,
-    DDGR,
+  OPENGL = 0,
+  VULKAN,
+  DDGR,
 };
 namespace Drawing {
 class SystemProperties {
 public:
-    static inline GpuApiType GetGpuApiType()
-    {
-        return SystemProperties::systemGpuApiType_;
-    }
+  static inline GpuApiType GetGpuApiType() {
+    return SystemProperties::systemGpuApiType_;
+  }
 
-    static bool GetHMSymbolEnable();
-    static GpuApiType GetSystemGraphicGpuType();
+  static bool GetHMSymbolEnable();
+  static GpuApiType GetSystemGraphicGpuType();
 
 private:
-    static const GpuApiType systemGpuApiType_;
+  static const GpuApiType systemGpuApiType_;
 };
 } // namespace Drawing
 } // namespace Rosen

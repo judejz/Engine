@@ -24,29 +24,22 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT EffectComponentPattern : public Pattern {
-    DECLARE_ACE_TYPE(EffectComponentPattern, Pattern);
+  DECLARE_ACE_TYPE(EffectComponentPattern, Pattern);
 
 public:
-    EffectComponentPattern() = default;
-    ~EffectComponentPattern() override = default;
+  EffectComponentPattern() = default;
+  ~EffectComponentPattern() override = default;
 
-    bool IsAtomicNode() const override
-    {
-        return false;
-    }
+  bool IsAtomicNode() const override { return false; }
 
-    bool IsSupportDrawModifier() const override
-    {
-        return false;
-    }
+  bool IsSupportDrawModifier() const override { return false; }
 
-    std::optional<RenderContext::ContextParam> GetContextParam() const override
-    {
-        return RenderContext::ContextParam { RenderContext::ContextType::EFFECT};
-    }
+  std::optional<RenderContext::ContextParam> GetContextParam() const override {
+    return RenderContext::ContextParam{RenderContext::ContextType::EFFECT};
+  }
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(EffectComponentPattern);
+  ACE_DISALLOW_COPY_AND_MOVE(EffectComponentPattern);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_EFFECT_COMPONENT_PATTERN_H

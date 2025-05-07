@@ -16,31 +16,31 @@
 #ifndef NET_SETTINGS_H
 #define NET_SETTINGS_H
 
+#include <mutex>
 #include <string>
 #include <vector>
-#include <mutex>
 namespace OHOS {
 namespace NetManagerStandard {
 constexpr uint32_t DEFAULT_FOREGROUND_UID = 123;
 
 class NetSettings {
 public:
-    NetSettings();
-    ~NetSettings();
-    static NetSettings &GetInstance();
+  NetSettings();
+  ~NetSettings();
+  static NetSettings &GetInstance();
 
 public:
-    bool IsUidForeground(uint32_t uid);
-    void SetForegroundUid(uint32_t uid);
+  bool IsUidForeground(uint32_t uid);
+  void SetForegroundUid(uint32_t uid);
 
-    bool IsSystem(uint32_t uid);
-    void AddSystemUid(uint32_t uid);
-    void RemoveSystemUid(uint32_t uid);
+  bool IsSystem(uint32_t uid);
+  void AddSystemUid(uint32_t uid);
+  void RemoveSystemUid(uint32_t uid);
 
 private:
-    uint32_t foregroundUid_ = DEFAULT_FOREGROUND_UID;
-    std::vector<uint32_t> systemUids_;
-    std::mutex mutex_;
+  uint32_t foregroundUid_ = DEFAULT_FOREGROUND_UID;
+  std::vector<uint32_t> systemUids_;
+  std::mutex mutex_;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

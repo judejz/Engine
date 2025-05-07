@@ -13,48 +13,41 @@
  * limitations under the License.
  */
 
+#include "rosen_text/ui/typography_create.h"
 #include "rosen_text/properties/typography_create_txt.h"
 #include "rosen_text/ui/typography.h"
-#include "rosen_text/ui/typography_create.h"
 
 namespace rosen {
 std::unique_ptr<TypographyCreate> TypographyCreate::CreateRosenBuilder(
-    const TypographyStyle& style,
-    std::shared_ptr<FontCollection> font_collection)
-{
-    return std::make_unique<TypographyCreate>(style, font_collection);
+    const TypographyStyle &style,
+    std::shared_ptr<FontCollection> font_collection) {
+  return std::make_unique<TypographyCreate>(style, font_collection);
 }
 
-TypographyCreate::TypographyCreate(const TypographyStyle& style,
-    std::shared_ptr<FontCollection> font_collection)
-{
-    TypographyCreateBase_ = std::make_shared<TypographyCreateTxt>(style, font_collection);
+TypographyCreate::TypographyCreate(
+    const TypographyStyle &style,
+    std::shared_ptr<FontCollection> font_collection) {
+  TypographyCreateBase_ =
+      std::make_shared<TypographyCreateTxt>(style, font_collection);
 }
 
-void TypographyCreate::PushStyle(const TextStyle& style)
-{
-    TypographyCreateBase_->PushStyle(style);
+void TypographyCreate::PushStyle(const TextStyle &style) {
+  TypographyCreateBase_->PushStyle(style);
 }
 
-void TypographyCreate::Pop()
-{
-    TypographyCreateBase_->Pop();
+void TypographyCreate::Pop() { TypographyCreateBase_->Pop(); }
+
+void TypographyCreate::AddText(const std::u16string &text) {
+  TypographyCreateBase_->AddText(text);
 }
 
-void TypographyCreate::AddText(const std::u16string& text)
-{
-    TypographyCreateBase_->AddText(text);
+void TypographyCreate::AddPlaceholder(PlaceholderRun &span) {
+  TypographyCreateBase_->AddPlaceholder(span);
 }
 
-void TypographyCreate::AddPlaceholder(PlaceholderRun& span)
-{
-    TypographyCreateBase_->AddPlaceholder(span);
-}
-
-std::unique_ptr<Typography> TypographyCreate::Build()
-{
-    std::unique_ptr<Typography> typography = TypographyCreateBase_->Build();
-    typography->Init(TypographyCreateBase_);
-    return typography;
+std::unique_ptr<Typography> TypographyCreate::Build() {
+  std::unique_ptr<Typography> typography = TypographyCreateBase_->Build();
+  typography->Init(TypographyCreateBase_);
+  return typography;
 }
 } // namespace rosen

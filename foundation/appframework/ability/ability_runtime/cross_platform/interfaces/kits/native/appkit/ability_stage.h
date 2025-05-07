@@ -34,37 +34,40 @@ class Context;
 
 class AbilityStage {
 public:
-    static std::shared_ptr<AbilityStage> Create(
-        const std::unique_ptr<Runtime>& runtime, const AppExecFwk::HapModuleInfo& hapModuleInfo);
+  static std::shared_ptr<AbilityStage>
+  Create(const std::unique_ptr<Runtime> &runtime,
+         const AppExecFwk::HapModuleInfo &hapModuleInfo);
 
-    AbilityStage() = default;
-    virtual ~AbilityStage() = default;
-    virtual void OnCreate() const;
-    virtual void OnDestroy() const;
-    virtual void OnConfigurationUpdate(const Configuration& configuration);
-    virtual void Init(const std::shared_ptr<Context>& context);
-    std::shared_ptr<Context> GetContext() const;
-    void LaunchAbility(const AAFwk::Want& want, const std::unique_ptr<Runtime>& runtime);
-    void SetBundleContainer(const std::shared_ptr<AppExecFwk::BundleContainer>& bundleContainer)
-    {
-        bundleContainer_ = bundleContainer;
-    }
+  AbilityStage() = default;
+  virtual ~AbilityStage() = default;
+  virtual void OnCreate() const;
+  virtual void OnDestroy() const;
+  virtual void OnConfigurationUpdate(const Configuration &configuration);
+  virtual void Init(const std::shared_ptr<Context> &context);
+  std::shared_ptr<Context> GetContext() const;
+  void LaunchAbility(const AAFwk::Want &want,
+                     const std::unique_ptr<Runtime> &runtime);
+  void SetBundleContainer(
+      const std::shared_ptr<AppExecFwk::BundleContainer> &bundleContainer) {
+    bundleContainer_ = bundleContainer;
+  }
 
-    void DispatchOnNewWant(const AAFwk::Want& want);
-    void DispatchOnForeground(const AAFwk::Want& want);
-    void DispatchOnBackground(const AAFwk::Want& want);
-    void DispatchOnDestroy(const AAFwk::Want& want);
-    bool IsEmpty();
-    void DispatchOnAbilityResult(
-        const AAFwk::Want& want, int32_t requestCode, int32_t resultCode, const AAFwk::Want& resultWant);
+  void DispatchOnNewWant(const AAFwk::Want &want);
+  void DispatchOnForeground(const AAFwk::Want &want);
+  void DispatchOnBackground(const AAFwk::Want &want);
+  void DispatchOnDestroy(const AAFwk::Want &want);
+  bool IsEmpty();
+  void DispatchOnAbilityResult(const AAFwk::Want &want, int32_t requestCode,
+                               int32_t resultCode,
+                               const AAFwk::Want &resultWant);
 
 private:
-    std::shared_ptr<Ability> FindAbility(const std::string& abilityName);
+  std::shared_ptr<Ability> FindAbility(const std::string &abilityName);
 
 private:
-    std::shared_ptr<Context> stageContext_;
-    std::shared_ptr<AppExecFwk::BundleContainer> bundleContainer_ = nullptr;
-    std::map<std::string, std::shared_ptr<Ability>> abilities_;
+  std::shared_ptr<Context> stageContext_;
+  std::shared_ptr<AppExecFwk::BundleContainer> bundleContainer_ = nullptr;
+  std::map<std::string, std::shared_ptr<Ability>> abilities_;
 };
 } // namespace Platform
 } // namespace AbilityRuntime

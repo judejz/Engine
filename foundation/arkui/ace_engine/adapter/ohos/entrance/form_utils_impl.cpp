@@ -25,131 +25,138 @@
 #include "core/common/form_manager.h"
 #include "frameworks/base/json/json_util.h"
 
-
 namespace OHOS::Ace {
 namespace {
-    constexpr int32_t ERR_OK = 0;
+constexpr int32_t ERR_OK = 0;
 }
-int32_t FormUtilsImpl::RouterEvent(
-    const int64_t formId, const std::string& action, const int32_t containerId, const std::string& defaultBundleName)
-{
-    ContainerScope scope(containerId);
-    auto container = Container::Current();
-    auto ace_container = AceType::DynamicCast<Platform::AceContainer>(container);
-    auto token_ = ace_container->GetToken();
-    CHECK_NULL_RETURN(token_, -1);
-    AAFwk::Want want;
-    auto eventAction = JsonUtil::ParseJsonString(action);
-    auto uri = eventAction->GetValue("uri");
-    auto params = eventAction->GetValue("params");
-    if (params->IsValid()) {
-        auto child = params->GetChild();
-        while (child->IsValid()) {
-            auto key = child->GetKey();
-            if (child->IsNull()) {
-                want.SetParam(key, std::string());
-            } else if (child->IsString()) {
-                want.SetParam(key, child->GetString());
-            } else if (child->IsNumber()) {
-                want.SetParam(key, child->GetInt());
-            } else {
-                want.SetParam(key, std::string());
-            }
-            child = child->GetNext();
-        }
+int32_t FormUtilsImpl::RouterEvent(const int64_t formId,
+                                   const std::string &action,
+                                   const int32_t containerId,
+                                   const std::string &defaultBundleName) {
+  ContainerScope scope(containerId);
+  auto container = Container::Current();
+  auto ace_container = AceType::DynamicCast<Platform::AceContainer>(container);
+  auto token_ = ace_container->GetToken();
+  CHECK_NULL_RETURN(token_, -1);
+  AAFwk::Want want;
+  auto eventAction = JsonUtil::ParseJsonString(action);
+  auto uri = eventAction->GetValue("uri");
+  auto params = eventAction->GetValue("params");
+  if (params->IsValid()) {
+    auto child = params->GetChild();
+    while (child->IsValid()) {
+      auto key = child->GetKey();
+      if (child->IsNull()) {
+        want.SetParam(key, std::string());
+      } else if (child->IsString()) {
+        want.SetParam(key, child->GetString());
+      } else if (child->IsNumber()) {
+        want.SetParam(key, child->GetInt());
+      } else {
+        want.SetParam(key, std::string());
+      }
+      child = child->GetNext();
     }
-    want.SetParam("params", params->ToString());
-    auto abilityName = eventAction->GetValue("abilityName");
-    if (uri->IsValid() && !abilityName->IsValid()) {
-        auto uriStr = uri->GetString();
-        want.SetUri(uriStr);
-    } else {
-        auto bundleName = eventAction->GetValue("bundleName");
-        auto bundle = bundleName->GetString();
-        auto ability = abilityName->GetString();
-        if (ability.empty()) {
-            return -1;
-        }
-        if (bundle.empty()) {
-            bundle = defaultBundleName;
-        }
-        want.SetElementName(bundle, ability);
-    }
-
-    return AppExecFwk::FormMgr::GetInstance().RouterEvent(formId, want, token_);
-}
-
-int32_t FormUtilsImpl::RequestPublishFormEvent(const AAFwk::Want& want,
-    const std::string& formBindingDataStr, std::function<void(int32_t, int64_t&, std::string&)> numCallBack)
-{
-    std::unique_ptr<AppExecFwk::FormProviderData> formBindingData = std::make_unique<AppExecFwk::FormProviderData>();
-    bool withFormBindingData = false;
-    if (!formBindingDataStr.empty()) {
-        withFormBindingData = true;
-        formBindingData->SetDataString(const_cast<std::string&>(formBindingDataStr));
-        formBindingData->ParseImagesData();
-    }
-    std::vector<AppExecFwk::FormDataProxy> formDataProxies;
-    int64_t formId = 0;
-    std::string errMsg;
-    formBindingData->ParseProxies(formDataProxies);
-    int32_t ret = AppExecFwk::FormMgr::GetInstance().RequestPublishFormWithSnapshot(const_cast<Want&>(want),
-        withFormBindingData, formBindingData, formId, formDataProxies);
-    if (ret != ERR_OK) {
-        errMsg = OHOS::AppExecFwk::FormMgr::GetInstance().GetErrorMessage(ret);
-        numCallBack(ret, formId, errMsg);
-        return ret;
-    }
-
-    ret = OHOS::AppExecFwk::FormMgr::GetInstance().AcquireAddFormResult(static_cast<const int64_t>(formId));
-    if (ret != ERR_OK) {
-        errMsg = OHOS::AppExecFwk::FormMgr::GetInstance().GetErrorMessage(ret);
-    }
-
-    numCallBack(ret, formId, errMsg);
-    return ret;
-}
-
-int32_t FormUtilsImpl::BackgroundEvent(
-    const int64_t formId, const std::string& action, const int32_t containerId, const std::string& defaultBundleName)
-{
-    ContainerScope scope(containerId);
-    auto container = Container::Current();
-    auto aceContainer = AceType::DynamicCast<Platform::AceContainer>(container);
-    CHECK_NULL_RETURN(aceContainer, -1);
-    auto token = aceContainer->GetToken();
-    CHECK_NULL_RETURN(token, -1);
-    AAFwk::Want want;
-    auto eventAction = JsonUtil::ParseJsonString(action);
+  }
+  want.SetParam("params", params->ToString());
+  auto abilityName = eventAction->GetValue("abilityName");
+  if (uri->IsValid() && !abilityName->IsValid()) {
+    auto uriStr = uri->GetString();
+    want.SetUri(uriStr);
+  } else {
     auto bundleName = eventAction->GetValue("bundleName");
-    auto abilityName = eventAction->GetValue("abilityName");
-    auto params = eventAction->GetValue("params");
     auto bundle = bundleName->GetString();
     auto ability = abilityName->GetString();
     if (ability.empty()) {
-        return -1;
+      return -1;
     }
     if (bundle.empty()) {
-        bundle = defaultBundleName;
+      bundle = defaultBundleName;
     }
     want.SetElementName(bundle, ability);
-    if (params->IsValid()) {
-        auto child = params->GetChild();
-        while (child->IsValid()) {
-            auto key = child->GetKey();
-            if (child->IsNull()) {
-                want.SetParam(key, std::string());
-            } else if (child->IsString()) {
-                want.SetParam(key, child->GetString());
-            } else if (child->IsNumber()) {
-                want.SetParam(key, child->GetInt());
-            } else {
-                want.SetParam(key, std::string());
-            }
-            child = child->GetNext();
-        }
+  }
+
+  return AppExecFwk::FormMgr::GetInstance().RouterEvent(formId, want, token_);
+}
+
+int32_t FormUtilsImpl::RequestPublishFormEvent(
+    const AAFwk::Want &want, const std::string &formBindingDataStr,
+    std::function<void(int32_t, int64_t &, std::string &)> numCallBack) {
+  std::unique_ptr<AppExecFwk::FormProviderData> formBindingData =
+      std::make_unique<AppExecFwk::FormProviderData>();
+  bool withFormBindingData = false;
+  if (!formBindingDataStr.empty()) {
+    withFormBindingData = true;
+    formBindingData->SetDataString(
+        const_cast<std::string &>(formBindingDataStr));
+    formBindingData->ParseImagesData();
+  }
+  std::vector<AppExecFwk::FormDataProxy> formDataProxies;
+  int64_t formId = 0;
+  std::string errMsg;
+  formBindingData->ParseProxies(formDataProxies);
+  int32_t ret =
+      AppExecFwk::FormMgr::GetInstance().RequestPublishFormWithSnapshot(
+          const_cast<Want &>(want), withFormBindingData, formBindingData,
+          formId, formDataProxies);
+  if (ret != ERR_OK) {
+    errMsg = OHOS::AppExecFwk::FormMgr::GetInstance().GetErrorMessage(ret);
+    numCallBack(ret, formId, errMsg);
+    return ret;
+  }
+
+  ret = OHOS::AppExecFwk::FormMgr::GetInstance().AcquireAddFormResult(
+      static_cast<const int64_t>(formId));
+  if (ret != ERR_OK) {
+    errMsg = OHOS::AppExecFwk::FormMgr::GetInstance().GetErrorMessage(ret);
+  }
+
+  numCallBack(ret, formId, errMsg);
+  return ret;
+}
+
+int32_t FormUtilsImpl::BackgroundEvent(const int64_t formId,
+                                       const std::string &action,
+                                       const int32_t containerId,
+                                       const std::string &defaultBundleName) {
+  ContainerScope scope(containerId);
+  auto container = Container::Current();
+  auto aceContainer = AceType::DynamicCast<Platform::AceContainer>(container);
+  CHECK_NULL_RETURN(aceContainer, -1);
+  auto token = aceContainer->GetToken();
+  CHECK_NULL_RETURN(token, -1);
+  AAFwk::Want want;
+  auto eventAction = JsonUtil::ParseJsonString(action);
+  auto bundleName = eventAction->GetValue("bundleName");
+  auto abilityName = eventAction->GetValue("abilityName");
+  auto params = eventAction->GetValue("params");
+  auto bundle = bundleName->GetString();
+  auto ability = abilityName->GetString();
+  if (ability.empty()) {
+    return -1;
+  }
+  if (bundle.empty()) {
+    bundle = defaultBundleName;
+  }
+  want.SetElementName(bundle, ability);
+  if (params->IsValid()) {
+    auto child = params->GetChild();
+    while (child->IsValid()) {
+      auto key = child->GetKey();
+      if (child->IsNull()) {
+        want.SetParam(key, std::string());
+      } else if (child->IsString()) {
+        want.SetParam(key, child->GetString());
+      } else if (child->IsNumber()) {
+        want.SetParam(key, child->GetInt());
+      } else {
+        want.SetParam(key, std::string());
+      }
+      child = child->GetNext();
     }
-    want.SetParam("params", params->ToString());
-    return AppExecFwk::FormMgr::GetInstance().BackgroundEvent(formId, want, token);
+  }
+  want.SetParam("params", params->ToString());
+  return AppExecFwk::FormMgr::GetInstance().BackgroundEvent(formId, want,
+                                                            token);
 }
 } // namespace OHOS::Ace

@@ -23,40 +23,48 @@
 namespace OHOS::Ace::NG {
 class TextClockConfiguration : public CommonConfiguration {
 public:
-    TextClockConfiguration(float timeZoneOffset, bool started, int64_t timeValue, bool enabled)
-        : CommonConfiguration(enabled), timeZoneOffset_(timeZoneOffset), started_(started), timeValue_(timeValue)
-    {}
-    float timeZoneOffset_;
-    bool started_;
-    int64_t timeValue_;
+  TextClockConfiguration(float timeZoneOffset, bool started, int64_t timeValue,
+                         bool enabled)
+      : CommonConfiguration(enabled), timeZoneOffset_(timeZoneOffset),
+        started_(started), timeValue_(timeValue) {}
+  float timeZoneOffset_;
+  bool started_;
+  int64_t timeValue_;
 };
-using TextClockMakeCallback = std::function<RefPtr<FrameNode>(const TextClockConfiguration& textClockConfiguration)>;
+using TextClockMakeCallback = std::function<RefPtr<FrameNode>(
+    const TextClockConfiguration &textClockConfiguration)>;
 class ACE_EXPORT TextClockModelNG : public OHOS::Ace::TextClockModel {
 public:
-    RefPtr<TextClockController> Create() override;
-    void SetFormat(const std::string& format) override;
-    void SetHoursWest(float hoursWest) override;
-    void SetOnDateChange(std::function<void(const std::string)>&& onChange) override;
-    void SetFontSize(const Dimension& value) override;
-    void SetTextColor(const Color& value) override;
-    void SetItalicFontStyle(Ace::FontStyle value) override;
-    void SetFontWeight(FontWeight value) override;
-    void SetFontFamily(const std::vector<std::string>& value) override;
-    void SetTextShadow(const std::vector<Shadow>& value) override;
-    void SetFontFeature(const FONT_FEATURES_LIST& value) override;
-    void InitFontDefault(const TextStyle& textStyle) override;
-    void SetDateTimeOptions(const ZeroPrefixType& hourType) override;
+  RefPtr<TextClockController> Create() override;
+  void SetFormat(const std::string &format) override;
+  void SetHoursWest(float hoursWest) override;
+  void
+  SetOnDateChange(std::function<void(const std::string)> &&onChange) override;
+  void SetFontSize(const Dimension &value) override;
+  void SetTextColor(const Color &value) override;
+  void SetItalicFontStyle(Ace::FontStyle value) override;
+  void SetFontWeight(FontWeight value) override;
+  void SetFontFamily(const std::vector<std::string> &value) override;
+  void SetTextShadow(const std::vector<Shadow> &value) override;
+  void SetFontFeature(const FONT_FEATURES_LIST &value) override;
+  void InitFontDefault(const TextStyle &textStyle) override;
+  void SetDateTimeOptions(const ZeroPrefixType &hourType) override;
 
-    static void SetFormat(FrameNode* frameNode, const std::string& format);
-    static void SetFontColor(FrameNode* frameNode, const Color& value);
-    static void SetFontSize(FrameNode* frameNode, const Dimension& value);
-    static void SetFontStyle(FrameNode* frameNode, Ace::FontStyle value);
-    static void SetFontWeight(FrameNode* frameNode, FontWeight value);
-    static void SetFontFamily(FrameNode* frameNode, const std::vector<std::string>& value);
-    static void SetTextShadow(FrameNode* frameNode, const std::vector<Shadow>& value);
-    static void SetFontFeature(FrameNode* frameNode, const FONT_FEATURES_LIST& value);
-    static void SetBuilderFunc(FrameNode* frameNode, TextClockMakeCallback&& jsMake);
-    static void SetDateTimeOptions(FrameNode* frameNode, const ZeroPrefixType& hourType);
+  static void SetFormat(FrameNode *frameNode, const std::string &format);
+  static void SetFontColor(FrameNode *frameNode, const Color &value);
+  static void SetFontSize(FrameNode *frameNode, const Dimension &value);
+  static void SetFontStyle(FrameNode *frameNode, Ace::FontStyle value);
+  static void SetFontWeight(FrameNode *frameNode, FontWeight value);
+  static void SetFontFamily(FrameNode *frameNode,
+                            const std::vector<std::string> &value);
+  static void SetTextShadow(FrameNode *frameNode,
+                            const std::vector<Shadow> &value);
+  static void SetFontFeature(FrameNode *frameNode,
+                             const FONT_FEATURES_LIST &value);
+  static void SetBuilderFunc(FrameNode *frameNode,
+                             TextClockMakeCallback &&jsMake);
+  static void SetDateTimeOptions(FrameNode *frameNode,
+                                 const ZeroPrefixType &hourType);
 };
 } // namespace OHOS::Ace::NG
 

@@ -16,11 +16,11 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TEXT_FIELD_PATTERN_MAGNIFIER_CONTROLLER_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TEXT_FIELD_PATTERN_MAGNIFIER_CONTROLLER_H
 
-#include "base/memory/type_info_base.h"
 #include "base/geometry/ng/offset_t.h"
 #include "base/geometry/ng/size_t.h"
 #include "base/memory/ace_type.h"
 #include "base/memory/referenced.h"
+#include "base/memory/type_info_base.h"
 #include "core/components_ng/pattern/pattern.h"
 #include "core/components_ng/render/drawing_forward.h"
 #include "frameworks/base/memory/referenced.h"
@@ -28,79 +28,71 @@
 namespace OHOS::Ace::NG {
 
 class MagnifierController : public virtual AceType {
-    DECLARE_ACE_TYPE(MagnifierController, AceType);
+  DECLARE_ACE_TYPE(MagnifierController, AceType);
 
 public:
-    explicit MagnifierController(const WeakPtr<Pattern>& pattern) : pattern_(pattern) {}
-    ~MagnifierController() override = default;
+  explicit MagnifierController(const WeakPtr<Pattern> &pattern)
+      : pattern_(pattern) {}
+  ~MagnifierController() override = default;
 
-    void OpenMagnifier();
-    void CloseMagnifier();
+  void OpenMagnifier();
+  void CloseMagnifier();
 
-    bool UpdateMagnifierOffsetX(OffsetF& magnifierPaintOffset, VectorF& magnifierOffset, const OffsetF& basePaintOffset,
-        const RefPtr<FrameNode>& host);
-    bool UpdateMagnifierOffsetY(OffsetF& magnifierPaintOffset, VectorF& magnifierOffset, const OffsetF& basePaintOffset,
-        const RefPtr<FrameNode>& host);
-    bool UpdateMagnifierOffset();
+  bool UpdateMagnifierOffsetX(OffsetF &magnifierPaintOffset,
+                              VectorF &magnifierOffset,
+                              const OffsetF &basePaintOffset,
+                              const RefPtr<FrameNode> &host);
+  bool UpdateMagnifierOffsetY(OffsetF &magnifierPaintOffset,
+                              VectorF &magnifierOffset,
+                              const OffsetF &basePaintOffset,
+                              const RefPtr<FrameNode> &host);
+  bool UpdateMagnifierOffset();
 
-    void UpdateShowMagnifier(bool isShowMagnifier = false);
+  void UpdateShowMagnifier(bool isShowMagnifier = false);
 
-    bool GetShowMagnifier() const
-    {
-        return isShowMagnifier_;
-    }
+  bool GetShowMagnifier() const { return isShowMagnifier_; }
 
-    void SetLocalOffset(OffsetF localOffset)
-    {
-        localOffset_.SetX(localOffset.GetX());
-        localOffset_.SetY(localOffset.GetY());
-        magnifierNodeExist_ = true;
-        UpdateShowMagnifier(true);
-    }
+  void SetLocalOffset(OffsetF localOffset) {
+    localOffset_.SetX(localOffset.GetX());
+    localOffset_.SetY(localOffset.GetY());
+    magnifierNodeExist_ = true;
+    UpdateShowMagnifier(true);
+  }
 
-    OffsetF GetLocalOffset() const
-    {
-        return localOffset_;
-    }
+  OffsetF GetLocalOffset() const { return localOffset_; }
 
-    RefPtr<FrameNode> GetMagnifierNode() const
-    {
-        return magnifierFrameNode_;
-    }
-    void ChangeMagnifierVisibility(const bool& visible);
+  RefPtr<FrameNode> GetMagnifierNode() const { return magnifierFrameNode_; }
+  void ChangeMagnifierVisibility(const bool &visible);
 
-    void InitMagnifierParams();
+  void InitMagnifierParams();
 
-    uint32_t ArgbToRgba(const uint32_t& color);
+  uint32_t ArgbToRgba(const uint32_t &color);
 
-    void RemoveMagnifierFrameNode();
+  void RemoveMagnifierFrameNode();
 
-    void SetColorModeChange(const bool& colorModeChange)
-    {
-        colorModeChange_ = colorModeChange;
-    }
-    RefPtr<FrameNode> GetRootNode();
+  void SetColorModeChange(const bool &colorModeChange) {
+    colorModeChange_ = colorModeChange;
+  }
+  RefPtr<FrameNode> GetRootNode();
 
-    RefPtr<UINode> FindWindowScene(const RefPtr<FrameNode>& targetNode);
+  RefPtr<UINode> FindWindowScene(const RefPtr<FrameNode> &targetNode);
 
-    bool GetMagnifierNodeExist() const
-    {
-        return magnifierNodeExist_;
-    }
+  bool GetMagnifierNodeExist() const { return magnifierNodeExist_; }
+
 private:
-    MagnifierParams params_;
-    bool visible_ = false;
-    void CreateMagnifierChildNode();
+  MagnifierParams params_;
+  bool visible_ = false;
+  void CreateMagnifierChildNode();
 
-    RefPtr<FrameNode> magnifierFrameNode_ = nullptr;
-    bool isShowMagnifier_ = false;
-    OffsetF localOffset_;
-    WeakPtr<Pattern> pattern_;
-    bool removeFrameNode_ = false;
-    bool colorModeChange_ = false;
-    bool magnifierNodeExist_ = false;
-    Dimension magnifierNodeWidth_;
-    Dimension magnifierNodeHeight_;
+  RefPtr<FrameNode> magnifierFrameNode_ = nullptr;
+  bool isShowMagnifier_ = false;
+  OffsetF localOffset_;
+  WeakPtr<Pattern> pattern_;
+  bool removeFrameNode_ = false;
+  bool colorModeChange_ = false;
+  bool magnifierNodeExist_ = false;
+  Dimension magnifierNodeWidth_;
+  Dimension magnifierNodeHeight_;
 };
 } // namespace OHOS::Ace::NG
 

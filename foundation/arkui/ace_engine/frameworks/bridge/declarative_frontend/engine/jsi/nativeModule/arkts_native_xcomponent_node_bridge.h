@@ -22,12 +22,17 @@
 namespace OHOS::Ace::NG {
 class XComponentNodeBridge {
 public:
-    static ArkUINativeModuleValue Create(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue RegisterOnCreateCallback(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue RegisterOnDestroyCallback(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue GetFrameNode(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ChangeRenderType(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static Framework::XComponentParams SetXComponentNodeParams(ArkUIRuntimeCallInfo* runtimeCallInfo, EcmaVM* vm);
+  static ArkUINativeModuleValue Create(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  RegisterOnCreateCallback(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  RegisterOnDestroyCallback(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  GetFrameNode(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ChangeRenderType(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static Framework::XComponentParams
+  SetXComponentNodeParams(ArkUIRuntimeCallInfo *runtimeCallInfo, EcmaVM *vm);
 };
 } // namespace OHOS::Ace::NG
 

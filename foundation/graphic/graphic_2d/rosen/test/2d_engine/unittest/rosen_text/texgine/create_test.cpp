@@ -13,11 +13,11 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "rosen_text/font_collection.h"
 #include "rosen_text/text_style.h"
 #include "rosen_text/typography.h"
 #include "rosen_text/typography_create.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -34,36 +34,43 @@ constexpr int32_t ZERO_VALUE = 0;
  * @tc.desc: test for texgine typography
  * @tc.type: FUNC
  */
-HWTEST_F(OHTexgineRosenTypographyTest, OHTexgineRosenTypographyTest001, TestSize.Level1)
-{
-    TypographyStyle typoStype;
-    std::unique_ptr<TypographyCreate> builder = TypographyCreate::Create(typoStype, FontCollection::Create());
-    TextStyle style;
-    builder->PushStyle(style);
-    builder->PopStyle();
-    std::u16string text = u"test123";
-    builder->AppendText(text);
-    std::unique_ptr<Rosen::Typography> typography = builder->CreateTypography();
-    auto result = typography->GetTextRectsByBoundary(
-        ZERO_VALUE, ZERO_VALUE, TextRectHeightStyle::TIGHT, TextRectWidthStyle::TIGHT);
-    EXPECT_EQ(result.empty(), true);
-    result = typography->GetTextRectsByBoundary(
-        ZERO_VALUE, ZERO_VALUE, TextRectHeightStyle::COVER_TOP_AND_BOTTOM, TextRectWidthStyle::MAX);
-    EXPECT_EQ(result.empty(), true);
-    result = typography->GetTextRectsByBoundary(
-        ZERO_VALUE, ZERO_VALUE, TextRectHeightStyle::COVER_HALF_TOP_AND_BOTTOM, TextRectWidthStyle::TIGHT);
-    EXPECT_EQ(result.empty(), true);
-    result = typography->GetTextRectsByBoundary(
-        ZERO_VALUE, ZERO_VALUE, TextRectHeightStyle::COVER_TOP, TextRectWidthStyle::TIGHT);
-    EXPECT_EQ(result.empty(), true);
-    result = typography->GetTextRectsByBoundary(
-        ZERO_VALUE, ZERO_VALUE, TextRectHeightStyle::COVER_BOTTOM, TextRectWidthStyle::MAX);
-    EXPECT_EQ(result.empty(), true);
-    result = typography->GetTextRectsByBoundary(
-        ZERO_VALUE, ZERO_VALUE, TextRectHeightStyle::FOLLOW_BY_STRUT, TextRectWidthStyle::MAX);
-    EXPECT_EQ(result.empty(), true);
-    result = typography->GetTextRectsOfPlaceholders();
-    EXPECT_EQ(result.empty(), true);
+HWTEST_F(OHTexgineRosenTypographyTest, OHTexgineRosenTypographyTest001,
+         TestSize.Level1) {
+  TypographyStyle typoStype;
+  std::unique_ptr<TypographyCreate> builder =
+      TypographyCreate::Create(typoStype, FontCollection::Create());
+  TextStyle style;
+  builder->PushStyle(style);
+  builder->PopStyle();
+  std::u16string text = u"test123";
+  builder->AppendText(text);
+  std::unique_ptr<Rosen::Typography> typography = builder->CreateTypography();
+  auto result = typography->GetTextRectsByBoundary(ZERO_VALUE, ZERO_VALUE,
+                                                   TextRectHeightStyle::TIGHT,
+                                                   TextRectWidthStyle::TIGHT);
+  EXPECT_EQ(result.empty(), true);
+  result = typography->GetTextRectsByBoundary(
+      ZERO_VALUE, ZERO_VALUE, TextRectHeightStyle::COVER_TOP_AND_BOTTOM,
+      TextRectWidthStyle::MAX);
+  EXPECT_EQ(result.empty(), true);
+  result = typography->GetTextRectsByBoundary(
+      ZERO_VALUE, ZERO_VALUE, TextRectHeightStyle::COVER_HALF_TOP_AND_BOTTOM,
+      TextRectWidthStyle::TIGHT);
+  EXPECT_EQ(result.empty(), true);
+  result = typography->GetTextRectsByBoundary(ZERO_VALUE, ZERO_VALUE,
+                                              TextRectHeightStyle::COVER_TOP,
+                                              TextRectWidthStyle::TIGHT);
+  EXPECT_EQ(result.empty(), true);
+  result = typography->GetTextRectsByBoundary(ZERO_VALUE, ZERO_VALUE,
+                                              TextRectHeightStyle::COVER_BOTTOM,
+                                              TextRectWidthStyle::MAX);
+  EXPECT_EQ(result.empty(), true);
+  result = typography->GetTextRectsByBoundary(
+      ZERO_VALUE, ZERO_VALUE, TextRectHeightStyle::FOLLOW_BY_STRUT,
+      TextRectWidthStyle::MAX);
+  EXPECT_EQ(result.empty(), true);
+  result = typography->GetTextRectsOfPlaceholders();
+  EXPECT_EQ(result.empty(), true);
 }
 } // namespace Rosen
 } // namespace OHOS

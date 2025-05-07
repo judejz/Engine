@@ -24,15 +24,14 @@ namespace OHOS::Ace {
 std::unique_ptr<PackageEventProxy> PackageEventProxy::instance_;
 std::mutex PackageEventProxy::mutex_;
 
-PackageEventProxy* PackageEventProxy::GetInstance()
-{
+PackageEventProxy *PackageEventProxy::GetInstance() {
+  if (!instance_) {
+    std::scoped_lock lock(mutex_);
     if (!instance_) {
-        std::scoped_lock lock(mutex_);
-        if (!instance_) {
-            instance_ = std::make_unique<PackageEventProxyOhos>();
-        }
+      instance_ = std::make_unique<PackageEventProxyOhos>();
     }
-    return instance_.get();
+  }
+  return instance_.get();
 }
 
 using OHOS::EventFwk::CommonEventManager;
@@ -40,52 +39,50 @@ using OHOS::EventFwk::CommonEventSubscribeInfo;
 using OHOS::EventFwk::CommonEventSupport;
 using OHOS::EventFwk::MatchingSkills;
 
-void PackageEventSubscriber::OnReceiveEvent(const CommonEventData& /* data */)
-{
-    LOGI("Package Change Common Event Received");
-    PackageEventProxy::GetInstance()->OnPackageChange();
+void PackageEventSubscriber::OnReceiveEvent(
+    const CommonEventData & /* data */) {
+  LOGI("Package Change Common Event Received");
+  PackageEventProxy::GetInstance()->OnPackageChange();
 }
 
-PackageEventProxyOhos::PackageEventProxyOhos()
-{
-    MatchingSkills matchingSkills;
-    matchingSkills.AddEvent(CommonEventSupport::COMMON_EVENT_PACKAGE_CHANGED);
-    matchingSkills.AddEvent(CommonEventSupport::COMMON_EVENT_PACKAGE_REMOVED);
+PackageEventProxyOhos::PackageEventProxyOhos() {
+  MatchingSkills matchingSkills;
+  matchingSkills.AddEvent(CommonEventSupport::COMMON_EVENT_PACKAGE_CHANGED);
+  matchingSkills.AddEvent(CommonEventSupport::COMMON_EVENT_PACKAGE_REMOVED);
 
-    CommonEventSubscribeInfo subscribeInfo(matchingSkills);
-    subscribeInfo.SetThreadMode(CommonEventSubscribeInfo::ThreadMode::HANDLER);
+  CommonEventSubscribeInfo subscribeInfo(matchingSkills);
+  subscribeInfo.SetThreadMode(CommonEventSubscribeInfo::ThreadMode::HANDLER);
 
-    packageEventSubscriber_ = std::make_shared<PackageEventSubscriber>(subscribeInfo);
+  packageEventSubscriber_ =
+      std::make_shared<PackageEventSubscriber>(subscribeInfo);
 }
 
-PackageEventProxyOhos::~PackageEventProxyOhos()
-{
-    CommonEventManager::UnSubscribeCommonEvent(packageEventSubscriber_);
+PackageEventProxyOhos::~PackageEventProxyOhos() {
+  CommonEventManager::UnSubscribeCommonEvent(packageEventSubscriber_);
 }
 
-void PackageEventProxyOhos::OnPackageChange()
-{
-    auto it = listeners_.begin();
-    while (it != listeners_.end()) {
-        auto listener = it->first.Upgrade();
-        if (listener) {
-            ContainerScope scope(it->second);
-            listener->OnPackageChange();
-            ++it;
-        } else {
-            it = listeners_.erase(it);
-            if (listeners_.empty()) {
-                CommonEventManager::UnSubscribeCommonEvent(packageEventSubscriber_);
-            }
-        }
+void PackageEventProxyOhos::OnPackageChange() {
+  auto it = listeners_.begin();
+  while (it != listeners_.end()) {
+    auto listener = it->first.Upgrade();
+    if (listener) {
+      ContainerScope scope(it->second);
+      listener->OnPackageChange();
+      ++it;
+    } else {
+      it = listeners_.erase(it);
+      if (listeners_.empty()) {
+        CommonEventManager::UnSubscribeCommonEvent(packageEventSubscriber_);
+      }
     }
+  }
 }
 
-void PackageEventProxyOhos::Register(const WeakPtr<PackageChangeListener>& listener)
-{
-    if (listeners_.empty()) {
-        CommonEventManager::SubscribeCommonEvent(packageEventSubscriber_);
-    }
-    listeners_.insert({ listener, Container::CurrentId() });
+void PackageEventProxyOhos::Register(
+    const WeakPtr<PackageChangeListener> &listener) {
+  if (listeners_.empty()) {
+    CommonEventManager::SubscribeCommonEvent(packageEventSubscriber_);
+  }
+  listeners_.insert({listener, Container::CurrentId()});
 }
 } // namespace OHOS::Ace

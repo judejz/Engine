@@ -18,8 +18,8 @@
 #include "interfaces/inner_api/drawable_descriptor/drawable_descriptor.h"
 #include "interfaces/inner_api/drawable_descriptor/image_converter.h"
 #include "interfaces/inner_api/drawable_descriptor/js_drawable_descriptor.h"
-#include "node_extened.h"
 #include "native_drawable_descriptor.h"
+#include "node_extened.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -29,8 +29,8 @@ namespace OHOS::Ace {
 
 class JsDrawableDescriptorTest : public testing::Test {
 public:
-    static void SetUpTestCase() {};
-    static void TearDownTestCase() {};
+  static void SetUpTestCase(){};
+  static void TearDownTestCase(){};
 };
 
 /**
@@ -38,13 +38,13 @@ public:
  * @tc.desc: test Export function;
  * @tc.type: FUNC
  */
-HWTEST_F(JsDrawableDescriptorTest, JsDrawableDescriptorTest001, TestSize.Level1)
-{
-    napi_env env = nullptr;
-    napi_value exports = nullptr;
-    JsDrawableDescriptor jsDrawableDescriptor;
-    napi_value result = jsDrawableDescriptor.Export(env, exports);
-    EXPECT_EQ(result, nullptr);
+HWTEST_F(JsDrawableDescriptorTest, JsDrawableDescriptorTest001,
+         TestSize.Level1) {
+  napi_env env = nullptr;
+  napi_value exports = nullptr;
+  JsDrawableDescriptor jsDrawableDescriptor;
+  napi_value result = jsDrawableDescriptor.Export(env, exports);
+  EXPECT_EQ(result, nullptr);
 }
 
 /**
@@ -52,13 +52,14 @@ HWTEST_F(JsDrawableDescriptorTest, JsDrawableDescriptorTest001, TestSize.Level1)
  * @tc.desc: test ToNapi function;
  * @tc.type: FUNC
  */
-HWTEST_F(JsDrawableDescriptorTest, JsDrawableDescriptorTest002, TestSize.Level1)
-{
-    napi_env env = nullptr;
-    DrawableDescriptor* drawable = nullptr;
-    JsDrawableDescriptor jsDrawableDescriptor;
-    napi_value result = jsDrawableDescriptor.ToNapi(env, drawable, DrawableDescriptor::DrawableType::PIXELMAP);
-    EXPECT_EQ(result, nullptr);
+HWTEST_F(JsDrawableDescriptorTest, JsDrawableDescriptorTest002,
+         TestSize.Level1) {
+  napi_env env = nullptr;
+  DrawableDescriptor *drawable = nullptr;
+  JsDrawableDescriptor jsDrawableDescriptor;
+  napi_value result = jsDrawableDescriptor.ToNapi(
+      env, drawable, DrawableDescriptor::DrawableType::PIXELMAP);
+  EXPECT_EQ(result, nullptr);
 }
 
 /**
@@ -66,15 +67,16 @@ HWTEST_F(JsDrawableDescriptorTest, JsDrawableDescriptorTest002, TestSize.Level1)
  * @tc.desc: test ToNapi function;
  * @tc.type: FUNC
  */
-HWTEST_F(JsDrawableDescriptorTest, JsDrawableDescriptorTest003, TestSize.Level1)
-{
-    napi_env env = nullptr;
-    DrawableDescriptor drawable;
-    JsDrawableDescriptor jsDrawableDescriptor;
-    JsDrawableDescriptor::baseConstructor_ = (napi_ref)malloc(1000);
-    napi_value result = jsDrawableDescriptor.ToNapi(env, &drawable, DrawableDescriptor::DrawableType::ANIMATED);
-    EXPECT_EQ(result, nullptr);
-    free(JsDrawableDescriptor::baseConstructor_);
+HWTEST_F(JsDrawableDescriptorTest, JsDrawableDescriptorTest003,
+         TestSize.Level1) {
+  napi_env env = nullptr;
+  DrawableDescriptor drawable;
+  JsDrawableDescriptor jsDrawableDescriptor;
+  JsDrawableDescriptor::baseConstructor_ = (napi_ref)malloc(1000);
+  napi_value result = jsDrawableDescriptor.ToNapi(
+      env, &drawable, DrawableDescriptor::DrawableType::ANIMATED);
+  EXPECT_EQ(result, nullptr);
+  free(JsDrawableDescriptor::baseConstructor_);
 }
 
 /**
@@ -82,15 +84,16 @@ HWTEST_F(JsDrawableDescriptorTest, JsDrawableDescriptorTest003, TestSize.Level1)
  * @tc.desc: test ToNapi function;
  * @tc.type: FUNC
  */
-HWTEST_F(JsDrawableDescriptorTest, JsDrawableDescriptorTest004, TestSize.Level1)
-{
-    napi_env env = nullptr;
-    DrawableDescriptor drawable;
-    JsDrawableDescriptor jsDrawableDescriptor;
-    JsDrawableDescriptor::layeredConstructor_ = (napi_ref)malloc(1000);
-    napi_value result = jsDrawableDescriptor.ToNapi(env, &drawable, DrawableDescriptor::DrawableType::BASE);
-    EXPECT_EQ(result, nullptr);
-    free(JsDrawableDescriptor::layeredConstructor_);
+HWTEST_F(JsDrawableDescriptorTest, JsDrawableDescriptorTest004,
+         TestSize.Level1) {
+  napi_env env = nullptr;
+  DrawableDescriptor drawable;
+  JsDrawableDescriptor jsDrawableDescriptor;
+  JsDrawableDescriptor::layeredConstructor_ = (napi_ref)malloc(1000);
+  napi_value result = jsDrawableDescriptor.ToNapi(
+      env, &drawable, DrawableDescriptor::DrawableType::BASE);
+  EXPECT_EQ(result, nullptr);
+  free(JsDrawableDescriptor::layeredConstructor_);
 }
 
 /**
@@ -98,15 +101,16 @@ HWTEST_F(JsDrawableDescriptorTest, JsDrawableDescriptorTest004, TestSize.Level1)
  * @tc.desc: test ToNapi function;
  * @tc.type: FUNC
  */
-HWTEST_F(JsDrawableDescriptorTest, JsDrawableDescriptorTest005, TestSize.Level1)
-{
-    napi_env env = nullptr;
-    DrawableDescriptor drawable;
-    JsDrawableDescriptor jsDrawableDescriptor;
-    JsDrawableDescriptor::animatedConstructor_ = (napi_ref)malloc(1000);
-    napi_value result = jsDrawableDescriptor.ToNapi(env, &drawable, DrawableDescriptor::DrawableType::LAYERED);
-    EXPECT_EQ(result, nullptr);
-    free(JsDrawableDescriptor::animatedConstructor_);
+HWTEST_F(JsDrawableDescriptorTest, JsDrawableDescriptorTest005,
+         TestSize.Level1) {
+  napi_env env = nullptr;
+  DrawableDescriptor drawable;
+  JsDrawableDescriptor jsDrawableDescriptor;
+  JsDrawableDescriptor::animatedConstructor_ = (napi_ref)malloc(1000);
+  napi_value result = jsDrawableDescriptor.ToNapi(
+      env, &drawable, DrawableDescriptor::DrawableType::LAYERED);
+  EXPECT_EQ(result, nullptr);
+  free(JsDrawableDescriptor::animatedConstructor_);
 }
 
 /**
@@ -114,15 +118,16 @@ HWTEST_F(JsDrawableDescriptorTest, JsDrawableDescriptorTest005, TestSize.Level1)
  * @tc.desc: test ToNapi function;
  * @tc.type: FUNC
  */
-HWTEST_F(JsDrawableDescriptorTest, JsDrawableDescriptorTest006, TestSize.Level1)
-{
-    napi_env env = nullptr;
-    DrawableDescriptor drawable;
-    JsDrawableDescriptor jsDrawableDescriptor;
-    JsDrawableDescriptor::pixelMapConstructor_ = (napi_ref)malloc(1000);
-    napi_value result = jsDrawableDescriptor.ToNapi(env, &drawable, DrawableDescriptor::DrawableType::PIXELMAP);
-    EXPECT_EQ(result, nullptr);
-    free(JsDrawableDescriptor::pixelMapConstructor_);
+HWTEST_F(JsDrawableDescriptorTest, JsDrawableDescriptorTest006,
+         TestSize.Level1) {
+  napi_env env = nullptr;
+  DrawableDescriptor drawable;
+  JsDrawableDescriptor jsDrawableDescriptor;
+  JsDrawableDescriptor::pixelMapConstructor_ = (napi_ref)malloc(1000);
+  napi_value result = jsDrawableDescriptor.ToNapi(
+      env, &drawable, DrawableDescriptor::DrawableType::PIXELMAP);
+  EXPECT_EQ(result, nullptr);
+  free(JsDrawableDescriptor::pixelMapConstructor_);
 }
 
 /**
@@ -130,13 +135,14 @@ HWTEST_F(JsDrawableDescriptorTest, JsDrawableDescriptorTest006, TestSize.Level1)
  * @tc.desc: test GetPixelMapFromNapi function;
  * @tc.type: FUNC
  */
-HWTEST_F(JsDrawableDescriptorTest, JsDrawableDescriptorTest007, TestSize.Level1)
-{
-    napi_env env = nullptr;
-    napi_value exports = nullptr;
-    JsDrawableDescriptor jsDrawableDescriptor;
-    std::shared_ptr<Media::PixelMap> result = jsDrawableDescriptor.GetPixelMapFromNapi(env, exports);
-    EXPECT_EQ(result, nullptr);
+HWTEST_F(JsDrawableDescriptorTest, JsDrawableDescriptorTest007,
+         TestSize.Level1) {
+  napi_env env = nullptr;
+  napi_value exports = nullptr;
+  JsDrawableDescriptor jsDrawableDescriptor;
+  std::shared_ptr<Media::PixelMap> result =
+      jsDrawableDescriptor.GetPixelMapFromNapi(env, exports);
+  EXPECT_EQ(result, nullptr);
 }
 
 /**
@@ -144,13 +150,14 @@ HWTEST_F(JsDrawableDescriptorTest, JsDrawableDescriptorTest007, TestSize.Level1)
  * @tc.desc: test GetPixelMapFromDrawableNapi function;
  * @tc.type: FUNC
  */
-HWTEST_F(JsDrawableDescriptorTest, JsDrawableDescriptorTest008, TestSize.Level1)
-{
-    napi_env env = nullptr;
-    napi_value exports = nullptr;
-    JsDrawableDescriptor jsDrawableDescriptor;
-    std::shared_ptr<Media::PixelMap> result = jsDrawableDescriptor.GetPixelMapFromDrawableNapi(env, exports);
-    EXPECT_EQ(result, nullptr);
+HWTEST_F(JsDrawableDescriptorTest, JsDrawableDescriptorTest008,
+         TestSize.Level1) {
+  napi_env env = nullptr;
+  napi_value exports = nullptr;
+  JsDrawableDescriptor jsDrawableDescriptor;
+  std::shared_ptr<Media::PixelMap> result =
+      jsDrawableDescriptor.GetPixelMapFromDrawableNapi(env, exports);
+  EXPECT_EQ(result, nullptr);
 }
 
 } // namespace OHOS::Ace

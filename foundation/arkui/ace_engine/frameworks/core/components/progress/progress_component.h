@@ -24,159 +24,100 @@
 namespace OHOS::Ace {
 
 enum class ProgressType {
-    LINEAR = 1,
-    RING = 2,
-    SCALE = 3,
-    CIRCLE = 4,
-    GAUGE = 5,
-    ARC = 6,
-    MOON = 7,
-    BUBBLE = 8,
-    CAPSULE = 9,
+  LINEAR = 1,
+  RING = 2,
+  SCALE = 3,
+  CIRCLE = 4,
+  GAUGE = 5,
+  ARC = 6,
+  MOON = 7,
+  BUBBLE = 8,
+  CAPSULE = 9,
 };
 
 class ACE_EXPORT ProgressComponent : public RenderComponent {
-    DECLARE_ACE_TYPE(ProgressComponent, RenderComponent);
+  DECLARE_ACE_TYPE(ProgressComponent, RenderComponent);
 
 public:
-    ProgressComponent(double min, double value, double cachedValue, double max, ProgressType type);
-    ~ProgressComponent() override = default;
+  ProgressComponent(double min, double value, double cachedValue, double max,
+                    ProgressType type);
+  ~ProgressComponent() override = default;
 
-    RefPtr<Element> CreateElement() override;
-    RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
 
-    void InitStyle(const RefPtr<ProgressTheme>& theme);
+  void InitStyle(const RefPtr<ProgressTheme> &theme);
 
-    RefPtr<TrackComponent> GetTrack() const
-    {
-        return track_;
-    }
+  RefPtr<TrackComponent> GetTrack() const { return track_; }
 
-    void SetTrack(const RefPtr<TrackComponent>& track)
-    {
-        track_ = track;
-    }
+  void SetTrack(const RefPtr<TrackComponent> &track) { track_ = track; }
 
-    void SetValue(double value)
-    {
-        data_.SetValue(value);
-    }
+  void SetValue(double value) { data_.SetValue(value); }
 
-    double GetValue() const
-    {
-        return data_.GetValue();
-    }
+  double GetValue() const { return data_.GetValue(); }
 
-    void SetCachedValue(double cachedValue)
-    {
-        data_.SetCachedValue(cachedValue);
-    }
+  void SetCachedValue(double cachedValue) { data_.SetCachedValue(cachedValue); }
 
-    double GetCachedValue() const
-    {
-        return data_.GetCachedValue();
-    }
+  double GetCachedValue() const { return data_.GetCachedValue(); }
 
-    void SetMaxValue(double max)
-    {
-        data_.SetMaxValue(max);
-    }
+  void SetMaxValue(double max) { data_.SetMaxValue(max); }
 
-    double GetMaxValue() const
-    {
-        return data_.GetMaxValue();
-    }
+  double GetMaxValue() const { return data_.GetMaxValue(); }
 
-    void SetMinValue(double min)
-    {
-        data_.SetMinValue(min);
-    }
+  void SetMinValue(double min) { data_.SetMinValue(min); }
 
-    double GetMinValue() const
-    {
-        return data_.GetMinValue();
-    }
+  double GetMinValue() const { return data_.GetMinValue(); }
 
-    ProgressType GetType() const
-    {
-        return type_;
-    }
+  ProgressType GetType() const { return type_; }
 
-    void SetAnimationPlay(bool playAnimation)
-    {
-        playAnimation_ = playAnimation;
-    }
+  void SetAnimationPlay(bool playAnimation) { playAnimation_ = playAnimation; }
 
-    bool GetAnimationPlay() const
-    {
-        return playAnimation_;
-    }
+  bool GetAnimationPlay() const { return playAnimation_; }
 
-    const Color& GetSelectColor() const
-    {
-        return track_->GetSelectColor();
-    }
+  const Color &GetSelectColor() const { return track_->GetSelectColor(); }
 
-    void SetSelectColor(const Color& color)
-    {
-        return track_->SetSelectColor(color);
-    }
+  void SetSelectColor(const Color &color) {
+    return track_->SetSelectColor(color);
+  }
 
-    const Dimension& GetTrackThickness() const
-    {
-        return track_->GetTrackThickness();
-    }
+  const Dimension &GetTrackThickness() const {
+    return track_->GetTrackThickness();
+  }
 
-    void SetTrackThickness(const Dimension& thickness)
-    {
-        return track_->SetTrackThickness(thickness);
-    }
+  void SetTrackThickness(const Dimension &thickness) {
+    return track_->SetTrackThickness(thickness);
+  }
 
-    int32_t GetScaleNumber() const
-    {
-        return track_->GetScaleNumber();
-    }
+  int32_t GetScaleNumber() const { return track_->GetScaleNumber(); }
 
-    void SetScaleNumber(int32_t number)
-    {
-        return track_->SetScaleNumber(number);
-    }
+  void SetScaleNumber(int32_t number) { return track_->SetScaleNumber(number); }
 
-    const Dimension& GetScaleWidth() const
-    {
-        return track_->GetScaleWidth();
-    }
+  const Dimension &GetScaleWidth() const { return track_->GetScaleWidth(); }
 
-    void SetScaleWidth(const Dimension& width)
-    {
-        return track_->SetScaleWidth(width);
-    }
+  void SetScaleWidth(const Dimension &width) {
+    return track_->SetScaleWidth(width);
+  }
 
-    void SetLabelMarkedText(const std::string markedValue)
-    {
-        track_->SetLabelMarkedText(markedValue);
-    }
+  void SetLabelMarkedText(const std::string markedValue) {
+    track_->SetLabelMarkedText(markedValue);
+  }
 
-    void SetMarkedTextColor(const Color& color)
-    {
-        track_->SetLabelMarkedColor(color);
-    }
+  void SetMarkedTextColor(const Color &color) {
+    track_->SetLabelMarkedColor(color);
+  }
 
-    void SetIndicatorFlag(bool flag)
-    {
-        track_->SetIndicatorFlag(flag);
-    }
+  void SetIndicatorFlag(bool flag) { track_->SetIndicatorFlag(flag); }
 
-    void SetSectionsStyle(const std::vector<Color>& colors, const std::vector<double>& weights)
-    {
-        track_->SetSectionsStyle(colors, weights);
-    }
+  void SetSectionsStyle(const std::vector<Color> &colors,
+                        const std::vector<double> &weights) {
+    track_->SetSectionsStyle(colors, weights);
+  }
 
 private:
-    ProgressData data_;
-    RefPtr<TrackComponent> track_;
-    ProgressType type_ = ProgressType::LINEAR;
-    bool playAnimation_ = false;
+  ProgressData data_;
+  RefPtr<TrackComponent> track_;
+  ProgressType type_ = ProgressType::LINEAR;
+  bool playAnimation_ = false;
 };
 
 } // namespace OHOS::Ace

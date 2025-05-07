@@ -16,60 +16,62 @@
 #include "frameworks/bridge/declarative_frontend/jsview/js_tab_content.h"
 
 namespace OHOS::Ace::NG {
-ArkUINativeModuleValue TabContentBridge::SetTabBar(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    Framework::JSTabContent::SetTabBar(Framework::JsiCallbackInfo(runtimeCallInfo));
-    return panda::JSValueRef::Undefined(runtimeCallInfo->GetVM());
+ArkUINativeModuleValue
+TabContentBridge::SetTabBar(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  Framework::JSTabContent::SetTabBar(
+      Framework::JsiCallbackInfo(runtimeCallInfo));
+  return panda::JSValueRef::Undefined(runtimeCallInfo->GetVM());
 }
 
-ArkUINativeModuleValue TabContentBridge::ResetTabBar(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
-    auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
-    GetArkUINodeModifiers()->getTabContentModifier()->setTabContentLabel(nativeNode, "");
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue
+TabContentBridge::ResetTabBar(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
+  auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
+  GetArkUINodeModifiers()->getTabContentModifier()->setTabContentLabel(
+      nativeNode, "");
+  return panda::JSValueRef::Undefined(vm);
 }
 
-ArkUINativeModuleValue TabContentBridge::SetTabContentWidth(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    LOGW("TabContent does not support width and height settings");
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue
+TabContentBridge::SetTabContentWidth(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  LOGW("TabContent does not support width and height settings");
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  return panda::JSValueRef::Undefined(vm);
 }
 
-ArkUINativeModuleValue TabContentBridge::SetTabContentHeight(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    LOGW("TabContent does not support width and height settings");
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue
+TabContentBridge::SetTabContentHeight(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  LOGW("TabContent does not support width and height settings");
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  return panda::JSValueRef::Undefined(vm);
 }
 
-ArkUINativeModuleValue TabContentBridge::SetTabContentSize(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    LOGW("TabContent does not support width and height settings");
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue
+TabContentBridge::SetTabContentSize(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  LOGW("TabContent does not support width and height settings");
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  return panda::JSValueRef::Undefined(vm);
 }
-ArkUINativeModuleValue TabContentBridge::ResetTabContentWidth(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    LOGW("TabContent does not support width and height settings");
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    return panda::JSValueRef::Undefined(vm);
-}
-
-ArkUINativeModuleValue TabContentBridge::ResetTabContentHeight(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    LOGW("TabContent does not support width and height settings");
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue
+TabContentBridge::ResetTabContentWidth(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  LOGW("TabContent does not support width and height settings");
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  return panda::JSValueRef::Undefined(vm);
 }
 
-ArkUINativeModuleValue TabContentBridge::ResetTabContentSize(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    LOGW("TabContent does not support width and height settings");
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue
+TabContentBridge::ResetTabContentHeight(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  LOGW("TabContent does not support width and height settings");
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  return panda::JSValueRef::Undefined(vm);
+}
+
+ArkUINativeModuleValue
+TabContentBridge::ResetTabContentSize(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  LOGW("TabContent does not support width and height settings");
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  return panda::JSValueRef::Undefined(vm);
 }
 } // namespace OHOS::Ace::NG

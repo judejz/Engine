@@ -19,32 +19,29 @@
 
 namespace OHOS::Ace::Framework {
 
-DOMSvgRect::DOMSvgRect(NodeId nodeId, const std::string& nodeName) : DOMSvgBase(nodeId, nodeName) {}
+DOMSvgRect::DOMSvgRect(NodeId nodeId, const std::string &nodeName)
+    : DOMSvgBase(nodeId, nodeName) {}
 
-RefPtr<Component> DOMSvgRect::GetSpecializedComponent()
-{
-    return rectComponent_;
+RefPtr<Component> DOMSvgRect::GetSpecializedComponent() {
+  return rectComponent_;
 }
 
-void DOMSvgRect::OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot)
-{
-    rectComponent_->InsertChild(slot, child->GetSpecializedComponent());
+void DOMSvgRect::OnChildNodeAdded(const RefPtr<DOMNode> &child, int32_t slot) {
+  rectComponent_->InsertChild(slot, child->GetSpecializedComponent());
 }
 
-void DOMSvgRect::OnMounted(const RefPtr<DOMNode>& parentNode)
-{
-    DOMSvgBase::InheritAttrs(parentNode);
+void DOMSvgRect::OnMounted(const RefPtr<DOMNode> &parentNode) {
+  DOMSvgBase::InheritAttrs(parentNode);
 }
 
-void DOMSvgRect::PrepareSpecializedComponent()
-{
-    if (!rectComponent_) {
-        rectComponent_ = AceType::MakeRefPtr<SvgRectComponent>();
-    }
-    auto declaration = AceType::DynamicCast<SvgRectDeclaration>(declaration_);
-    if (declaration) {
-        rectComponent_->SetDeclaration(declaration);
-    }
+void DOMSvgRect::PrepareSpecializedComponent() {
+  if (!rectComponent_) {
+    rectComponent_ = AceType::MakeRefPtr<SvgRectComponent>();
+  }
+  auto declaration = AceType::DynamicCast<SvgRectDeclaration>(declaration_);
+  if (declaration) {
+    rectComponent_->SetDeclaration(declaration);
+  }
 }
 
 } // namespace OHOS::Ace::Framework

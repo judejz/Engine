@@ -32,83 +32,47 @@ const Color PROGRESS_COLOR = Color(0xff666666);
 const Color PROGRESS_COLOR_DARK = Color(0x99ffffff);
 
 class ACE_EXPORT LoadingProgressComponent : public RenderComponent {
-    DECLARE_ACE_TYPE(LoadingProgressComponent, RenderComponent);
+  DECLARE_ACE_TYPE(LoadingProgressComponent, RenderComponent);
 
 public:
-    LoadingProgressComponent() = default;
-    explicit LoadingProgressComponent(double diameter) : diameter_(diameter) {};
-    ~LoadingProgressComponent() override = default;
+  LoadingProgressComponent() = default;
+  explicit LoadingProgressComponent(double diameter) : diameter_(diameter){};
+  ~LoadingProgressComponent() override = default;
 
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
 
-    const Dimension& GetDiameter() const
-    {
-        return diameter_;
-    }
+  const Dimension &GetDiameter() const { return diameter_; }
 
-    void SetDiameter(const Dimension& diameter)
-    {
-        diameter_ = diameter;
-    }
+  void SetDiameter(const Dimension &diameter) { diameter_ = diameter; }
 
-    void SetProgressColor(const Color& color)
-    {
-        progressColor_ = color;
-    }
+  void SetProgressColor(const Color &color) { progressColor_ = color; }
 
-    const Color& GetProgressColor() const
-    {
-        return progressColor_;
-    }
+  const Color &GetProgressColor() const { return progressColor_; }
 
-    void SetMoveRatio(double ratio)
-    {
-        moveRatio_ = ratio;
-    }
+  void SetMoveRatio(double ratio) { moveRatio_ = ratio; }
 
-    double GetMoveRatio() const
-    {
-        return moveRatio_;
-    }
+  double GetMoveRatio() const { return moveRatio_; }
 
-    void SetRingRadius(const Dimension& radius)
-    {
-        ringRadius_ = radius;
-    }
+  void SetRingRadius(const Dimension &radius) { ringRadius_ = radius; }
 
-    const Dimension& GetRingRadius() const
-    {
-        return ringRadius_;
-    }
+  const Dimension &GetRingRadius() const { return ringRadius_; }
 
-    void SetOrbitRadius(const Dimension& radius)
-    {
-        orbitRadius_ = radius;
-    }
+  void SetOrbitRadius(const Dimension &radius) { orbitRadius_ = radius; }
 
-    const Dimension& GetOrbitRadius() const
-    {
-        return orbitRadius_;
-    }
+  const Dimension &GetOrbitRadius() const { return orbitRadius_; }
 
-    void SetCometTailLen(double len)
-    {
-        cometTailLen_ = len;
-    }
+  void SetCometTailLen(double len) { cometTailLen_ = len; }
 
-    double GetCometTailLen() const
-    {
-        return cometTailLen_;
-    }
+  double GetCometTailLen() const { return cometTailLen_; }
 
 private:
-    Dimension diameter_;
-    double cometTailLen_ = COMET_TAIL_LEN; // Degrees.
-    double moveRatio_ = MOVE_RATIO; // The Ratio to the Ring diameter.
-    Dimension ringRadius_ = RING_RADIUS;
-    Dimension orbitRadius_ = ORBIT_RADIUS;
-    Color progressColor_ = PROGRESS_COLOR;
+  Dimension diameter_;
+  double cometTailLen_ = COMET_TAIL_LEN; // Degrees.
+  double moveRatio_ = MOVE_RATIO;        // The Ratio to the Ring diameter.
+  Dimension ringRadius_ = RING_RADIUS;
+  Dimension orbitRadius_ = ORBIT_RADIUS;
+  Color progressColor_ = PROGRESS_COLOR;
 };
 
 } // namespace OHOS::Ace

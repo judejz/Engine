@@ -20,7 +20,8 @@
  * @addtogroup Drawing
  * @{
  *
- * @brief Provides functions such as 2D graphics rendering, text drawing, and image display.
+ * @brief Provides functions such as 2D graphics rendering, text drawing, and
+ * image display.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
  *
@@ -31,7 +32,8 @@
 /**
  * @file drawing_sampling_options.h
  *
- * @brief Declares functions related to the <b>sampling options</b> object in the drawing module.
+ * @brief Declares functions related to the <b>sampling options</b> object in
+ * the drawing module.
  *
  * @since 12
  * @version 1.0
@@ -50,10 +52,10 @@ extern "C" {
  * @version 1.0
  */
 typedef enum {
-    /** single sample point (nearest neighbor) */
-    FILTER_MODE_NEAREST,
-    /** interporate between 2x2 sample points (bilinear interpolation) */
-    FILTER_MODE_LINEAR,
+  /** single sample point (nearest neighbor) */
+  FILTER_MODE_NEAREST,
+  /** interporate between 2x2 sample points (bilinear interpolation) */
+  FILTER_MODE_LINEAR,
 } OH_Drawing_FilterMode;
 
 /**
@@ -63,12 +65,12 @@ typedef enum {
  * @version 1.0
  */
 typedef enum {
-    /** ignore mipmap levels, sample from the "base" */
-    MIPMAP_MODE_NONE,
-    /** sample from the nearest level */
-    MIPMAP_MODE_NEAREST,
-    /** interpolate between the two nearest levels */
-    MIPMAP_MODE_LINEAR,
+  /** ignore mipmap levels, sample from the "base" */
+  MIPMAP_MODE_NONE,
+  /** sample from the nearest level */
+  MIPMAP_MODE_NEAREST,
+  /** interpolate between the two nearest levels */
+  MIPMAP_MODE_LINEAR,
 } OH_Drawing_MipmapMode;
 
 /**
@@ -77,21 +79,26 @@ typedef enum {
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
  * @param OH_Drawing_FilterMode sampling filter mode.
  * @param OH_Drawing_MipmapMode sampling mipmap mode..
- * @return Returns the pointer to the <b>OH_Drawing_SamplingOptions</b> object created.
+ * @return Returns the pointer to the <b>OH_Drawing_SamplingOptions</b> object
+ * created.
  * @since 12
  * @version 1.0
  */
-OH_Drawing_SamplingOptions* OH_Drawing_SamplingOptionsCreate(OH_Drawing_FilterMode, OH_Drawing_MipmapMode);
+OH_Drawing_SamplingOptions *
+    OH_Drawing_SamplingOptionsCreate(OH_Drawing_FilterMode,
+                                     OH_Drawing_MipmapMode);
 
 /**
- * @brief Destroys an <b>OH_Drawing_SamplingOptions</b> object and reclaims the memory occupied by the object.
+ * @brief Destroys an <b>OH_Drawing_SamplingOptions</b> object and reclaims the
+ * memory occupied by the object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_SamplingOptions Indicates the pointer to an <b>OH_Drawing_SamplingOptions</b> object.
+ * @param OH_Drawing_SamplingOptions Indicates the pointer to an
+ * <b>OH_Drawing_SamplingOptions</b> object.
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_SamplingOptionsDestroy(OH_Drawing_SamplingOptions*);
+void OH_Drawing_SamplingOptionsDestroy(OH_Drawing_SamplingOptions *);
 
 #ifdef __cplusplus
 }

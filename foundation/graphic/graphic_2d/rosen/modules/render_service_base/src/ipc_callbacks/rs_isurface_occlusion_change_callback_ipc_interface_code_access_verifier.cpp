@@ -18,25 +18,24 @@
 namespace OHOS {
 namespace Rosen {
 RSISurfaceOcclusionChangeCallbackInterfaceCodeAccessVerifier::
-    RSISurfaceOcclusionChangeCallbackInterfaceCodeAccessVerifier()
-{
-    CheckCodeUnderlyingTypeStandardized<CodeEnumType>(codeEnumTypeName_);
+    RSISurfaceOcclusionChangeCallbackInterfaceCodeAccessVerifier() {
+  CheckCodeUnderlyingTypeStandardized<CodeEnumType>(codeEnumTypeName_);
 }
 
-bool RSISurfaceOcclusionChangeCallbackInterfaceCodeAccessVerifier::IsExclusiveVerificationPassed(
-    CodeUnderlyingType code)
-{
-    bool hasPermission = true;
-    switch (code) {
-        case static_cast<CodeUnderlyingType>(CodeEnumType::ON_SURFACE_OCCLUSION_VISIBLE_CHANGED): {
-            /* to implement access interception */
-            break;
-        }
-        default: {
-            break;
-        }
-    }
-    return hasPermission;
+bool RSISurfaceOcclusionChangeCallbackInterfaceCodeAccessVerifier::
+    IsExclusiveVerificationPassed(CodeUnderlyingType code) {
+  bool hasPermission = true;
+  switch (code) {
+  case static_cast<CodeUnderlyingType>(
+      CodeEnumType::ON_SURFACE_OCCLUSION_VISIBLE_CHANGED): {
+    /* to implement access interception */
+    break;
+  }
+  default: {
+    break;
+  }
+  }
+  return hasPermission;
 }
 } // namespace Rosen
 } // namespace OHOS

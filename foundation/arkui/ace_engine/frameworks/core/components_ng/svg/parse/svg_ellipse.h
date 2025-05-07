@@ -22,22 +22,23 @@
 namespace OHOS::Ace::NG {
 
 class SvgEllipse : public SvgGraphic {
-    DECLARE_ACE_TYPE(SvgEllipse, SvgGraphic);
+  DECLARE_ACE_TYPE(SvgEllipse, SvgGraphic);
 
 public:
-    SvgEllipse();
-    ~SvgEllipse() override = default;
-    static RefPtr<SvgNode> Create();
+  SvgEllipse();
+  ~SvgEllipse() override = default;
+  static RefPtr<SvgNode> Create();
 
 #ifndef USE_ROSEN_DRAWING
-    SkPath AsPath(const Size& viewPort) const override;
+  SkPath AsPath(const Size &viewPort) const override;
 #else
-    RSRecordingPath AsPath(const Size& viewPort) const override;
+  RSRecordingPath AsPath(const Size &viewPort) const override;
 #endif
-    bool ParseAndSetSpecializedAttr(const std::string& name, const std::string& value) override;
+  bool ParseAndSetSpecializedAttr(const std::string &name,
+                                  const std::string &value) override;
 
 private:
-    SvgEllipseAttribute ellipseAttr_;
+  SvgEllipseAttribute ellipseAttr_;
 };
 
 } // namespace OHOS::Ace::NG

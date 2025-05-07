@@ -22,39 +22,36 @@
 
 namespace OHOS::Ace {
 
-template<typename T>
-class ACE_FORCE_EXPORT Animation : public Interpolator, public ValueListenable<T> {
-    DECLARE_ACE_TYPE(Animation, Interpolator);
+template <typename T>
+class ACE_FORCE_EXPORT Animation : public Interpolator,
+                                   public ValueListenable<T> {
+  DECLARE_ACE_TYPE(Animation, Interpolator);
 
 public:
-    virtual const T& GetValue() const = 0;
+  virtual const T &GetValue() const = 0;
 
-    void OnInitNotify(float normalizedTime, bool reverse) override
-    {
-        // If the user sets the initial value, the animation stay at the initial value.
-        if (inited_) {
-            ValueListenable<T>::NotifyListener(initValue_);
-        } else {
-            OnNormalizedTimestampChanged(normalizedTime, reverse);
-        }
+  void OnInitNotify(float normalizedTime, bool reverse) override {
+    // If the user sets the initial value, the animation stay at the initial
+    // value.
+    if (inited_) {
+      ValueListenable<T>::NotifyListener(initValue_);
+    } else {
+      OnNormalizedTimestampChanged(normalizedTime, reverse);
     }
+  }
 
-    void SetInitValue(const T& initValue)
-    {
-        initValue_ = initValue;
-        inited_ = true;
-    }
+  void SetInitValue(const T &initValue) {
+    initValue_ = initValue;
+    inited_ = true;
+  }
 
-    bool HasInitValue() const
-    {
-        return inited_;
-    }
+  bool HasInitValue() const { return inited_; }
 
-    virtual void SetCurve(const RefPtr<Curve>& curve) {}
+  virtual void SetCurve(const RefPtr<Curve> &curve) {}
 
 private:
-    T initValue_ {};
-    bool inited_ = false;
+  T initValue_{};
+  bool inited_ = false;
 };
 
 } // namespace OHOS::Ace

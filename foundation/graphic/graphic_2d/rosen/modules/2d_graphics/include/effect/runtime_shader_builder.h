@@ -26,24 +26,29 @@ namespace Drawing {
 class RuntimeEffect;
 class DRAWING_API RuntimeShaderBuilder {
 public:
-    RuntimeShaderBuilder(std::shared_ptr<RuntimeEffect> runtimeEffect) noexcept;
-    virtual ~RuntimeShaderBuilder() = default;
+  RuntimeShaderBuilder(std::shared_ptr<RuntimeEffect> runtimeEffect) noexcept;
+  virtual ~RuntimeShaderBuilder() = default;
 
-    std::shared_ptr<ShaderEffect> MakeShader(const Matrix* localMatrix, bool isOpaque);
-    std::shared_ptr<Image> MakeImage(GPUContext* gpuContext,
-        const Matrix* localMatrix, ImageInfo resultInfo, bool mipmapped);
+  std::shared_ptr<ShaderEffect> MakeShader(const Matrix *localMatrix,
+                                           bool isOpaque);
+  std::shared_ptr<Image> MakeImage(GPUContext *gpuContext,
+                                   const Matrix *localMatrix,
+                                   ImageInfo resultInfo, bool mipmapped);
 
-    void SetChild(const std::string& name, std::shared_ptr<ShaderEffect> shader);
-    void SetUniform(const std::string& name, float val);
-    void SetUniform(const std::string& name, float x, float y);
-    void SetUniform(const std::string& name, float x, float y, float z);
-    void SetUniform(const std::string& name, float x, float y, float width, float height);
-    void SetUniform(const std::string& name, const float values[], size_t size);
-    void SetUniform(const std::string& name, const Matrix& uniformMatrix33);
-    void SetUniform(const std::string& name, const Matrix44& uniformMatrix44);
-    void SetUniformVec4(const std::string& name, float x, float y, float z, float w);
+  void SetChild(const std::string &name, std::shared_ptr<ShaderEffect> shader);
+  void SetUniform(const std::string &name, float val);
+  void SetUniform(const std::string &name, float x, float y);
+  void SetUniform(const std::string &name, float x, float y, float z);
+  void SetUniform(const std::string &name, float x, float y, float width,
+                  float height);
+  void SetUniform(const std::string &name, const float values[], size_t size);
+  void SetUniform(const std::string &name, const Matrix &uniformMatrix33);
+  void SetUniform(const std::string &name, const Matrix44 &uniformMatrix44);
+  void SetUniformVec4(const std::string &name, float x, float y, float z,
+                      float w);
+
 private:
-    std::shared_ptr<RuntimeShaderBuilderImpl> impl_;
+  std::shared_ptr<RuntimeShaderBuilderImpl> impl_;
 };
 } // namespace Drawing
 } // namespace Rosen

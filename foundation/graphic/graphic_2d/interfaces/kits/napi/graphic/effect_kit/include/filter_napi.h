@@ -16,11 +16,11 @@
 #ifndef FILTER_NAPI_H
 #define FILTER_NAPI_H
 
+#include "include/core/SkImageFilter.h"
+#include "pixel_map_napi.h"
 #include <memory>
 #include <mutex>
 #include <vector>
-#include "pixel_map_napi.h"
-#include "include/core/SkImageFilter.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -28,33 +28,35 @@ static std::mutex getPixelMapAsyncExecuteMutex_;
 static std::mutex getPixelMapAsyncCompleteMutex_;
 class FilterNapi {
 public:
-    FilterNapi();
-    ~FilterNapi();
-    static napi_value Init(napi_env env, napi_value exports);
-    std::shared_ptr<Media::PixelMap> GetDstPixelMap();
-    std::shared_ptr<Media::PixelMap> GetSrcPixelMap();
+  FilterNapi();
+  ~FilterNapi();
+  static napi_value Init(napi_env env, napi_value exports);
+  std::shared_ptr<Media::PixelMap> GetDstPixelMap();
+  std::shared_ptr<Media::PixelMap> GetSrcPixelMap();
+
 private:
-    static thread_local napi_ref sConstructor_;
-    static void Destructor(napi_env env, void* nativeObject, void* finalize_hint);
-    static void GetPixelMapAsyncExecute(napi_env env, void* data);
-    static void GetPixelMapAsyncComplete(napi_env env, napi_status status, void* data);
-    static napi_value CreateEffect(napi_env env, napi_callback_info info);
-    static napi_value Constructor(napi_env env, napi_callback_info info);
-    static napi_value GetPixelMap(napi_env env, napi_callback_info info);
-    static napi_value GetPixelMapAsync(napi_env env, napi_callback_info info);
-    static napi_value Blur(napi_env env, napi_callback_info info);
-    static napi_value Brightness(napi_env env, napi_callback_info info);
-    static napi_value Grayscale(napi_env env, napi_callback_info info);
-    static napi_value Invert(napi_env env, napi_callback_info info);
-    static napi_value SetColorMatrix(napi_env env, napi_callback_info info);
-    void AddNextFilter(sk_sp<SkImageFilter> filter);
-    void Render(bool forceCPU);
-    std::vector<sk_sp<SkImageFilter> > skFilters_;
-    std::shared_ptr<Media::PixelMap> srcPixelMap_ = nullptr;
-    std::shared_ptr<Media::PixelMap> dstPixelMap_ = nullptr;
-    napi_env env_;
-    napi_ref wrapper_;
+  static thread_local napi_ref sConstructor_;
+  static void Destructor(napi_env env, void *nativeObject, void *finalize_hint);
+  static void GetPixelMapAsyncExecute(napi_env env, void *data);
+  static void GetPixelMapAsyncComplete(napi_env env, napi_status status,
+                                       void *data);
+  static napi_value CreateEffect(napi_env env, napi_callback_info info);
+  static napi_value Constructor(napi_env env, napi_callback_info info);
+  static napi_value GetPixelMap(napi_env env, napi_callback_info info);
+  static napi_value GetPixelMapAsync(napi_env env, napi_callback_info info);
+  static napi_value Blur(napi_env env, napi_callback_info info);
+  static napi_value Brightness(napi_env env, napi_callback_info info);
+  static napi_value Grayscale(napi_env env, napi_callback_info info);
+  static napi_value Invert(napi_env env, napi_callback_info info);
+  static napi_value SetColorMatrix(napi_env env, napi_callback_info info);
+  void AddNextFilter(sk_sp<SkImageFilter> filter);
+  void Render(bool forceCPU);
+  std::vector<sk_sp<SkImageFilter>> skFilters_;
+  std::shared_ptr<Media::PixelMap> srcPixelMap_ = nullptr;
+  std::shared_ptr<Media::PixelMap> dstPixelMap_ = nullptr;
+  napi_env env_;
+  napi_ref wrapper_;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif // FILTER_NAPI_H

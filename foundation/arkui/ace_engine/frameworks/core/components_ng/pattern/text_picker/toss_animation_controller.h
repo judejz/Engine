@@ -25,66 +25,61 @@ namespace OHOS::Ace::NG {
 class TextPickerColumnPattern;
 
 class TextPickerTossAnimationController : public virtual AceType {
-    DECLARE_ACE_TYPE(TextPickerTossAnimationController, AceType);
+  DECLARE_ACE_TYPE(TextPickerTossAnimationController, AceType);
 
 public:
-    TextPickerTossAnimationController() = default;
-    ~TextPickerTossAnimationController() = default;
+  TextPickerTossAnimationController() = default;
+  ~TextPickerTossAnimationController() = default;
 
-    void SetColumn(const WeakPtr<TextPickerColumnPattern>& value)
-    {
-        column_ = value;
-    }
+  void SetColumn(const WeakPtr<TextPickerColumnPattern> &value) {
+    column_ = value;
+  }
 
-    void SetPipelineContext(const WeakPtr<PipelineContext>& pipeline)
-    {
-        pipeline_ = pipeline;
-    }
+  void SetPipelineContext(const WeakPtr<PipelineContext> &pipeline) {
+    pipeline_ = pipeline;
+  }
 
-    void SetStart(double y);
+  void SetStart(double y);
 
-    void SetEnd(double y);
+  void SetEnd(double y);
 
-    bool Play();
+  bool Play();
 
-    RefPtr<NodeAnimatablePropertyFloat> GetTossNodeAnimation() const
-    {
-        return property_;
-    }
+  RefPtr<NodeAnimatablePropertyFloat> GetTossNodeAnimation() const {
+    return property_;
+  }
 
-    void StartSpringMotion();
+  void StartSpringMotion();
 
-    RefPtr<Curve> UpdatePlayAnimationValue();
+  RefPtr<Curve> UpdatePlayAnimationValue();
 
-    void StopTossAnimation();
+  void StopTossAnimation();
 
-    double GetTossEndPosition() const
-    {
-        return end_;
-    }
+  double GetTossEndPosition() const { return end_; }
 
-    double GetTossOffset() const;
+  double GetTossOffset() const;
 
-    bool GetTossPlaying() const;
-    void SetTossPlaying(bool playing);
+  bool GetTossPlaying() const;
+  void SetTossPlaying(bool playing);
+
 private:
-    double GetCurrentTime() const;
-    void CreatePropertyCallback();
+  double GetCurrentTime() const;
+  void CreatePropertyCallback();
 
-    double yStart_ = 0.0;
-    double yEnd_ = 0.0;
-    double timeStart_ = 0.0;
-    double timeEnd_ = 0.0;
-    double speed_ = 0.0;
-    int32_t showCount_ = 0;
-    double end_ = 0.0;
-    bool isManualStopToss_ = false;
-    bool isTossPlaying_ = false;
-    WeakPtr<TextPickerColumnPattern> column_;
-    WeakPtr<PipelineContext> pipeline_;
-    RefPtr<NodeAnimatablePropertyFloat> property_;
+  double yStart_ = 0.0;
+  double yEnd_ = 0.0;
+  double timeStart_ = 0.0;
+  double timeEnd_ = 0.0;
+  double speed_ = 0.0;
+  int32_t showCount_ = 0;
+  double end_ = 0.0;
+  bool isManualStopToss_ = false;
+  bool isTossPlaying_ = false;
+  WeakPtr<TextPickerColumnPattern> column_;
+  WeakPtr<PipelineContext> pipeline_;
+  RefPtr<NodeAnimatablePropertyFloat> property_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(TextPickerTossAnimationController);
+  ACE_DISALLOW_COPY_AND_MOVE(TextPickerTossAnimationController);
 };
 } // namespace OHOS::Ace::NG
 

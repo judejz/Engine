@@ -20,11 +20,12 @@ namespace OHOS {
 namespace Rosen {
 class DrawRectTest : public TestBase {
 public:
-    DrawRectTest() : TestBase() {}
-    ~DrawRectTest() override = default;
+  DrawRectTest() : TestBase() {}
+  ~DrawRectTest() override = default;
+
 protected:
-    void OnTestFunction(Drawing::Canvas* canvas) override;
-    void OnTestPerformance(Drawing::Canvas* canvas) override;
+  void OnTestFunction(Drawing::Canvas *canvas) override;
+  void OnTestPerformance(Drawing::Canvas *canvas) override;
 };
 } // namespace Rosen
 } // namespace OHOS

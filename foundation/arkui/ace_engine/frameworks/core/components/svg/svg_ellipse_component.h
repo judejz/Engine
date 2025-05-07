@@ -22,37 +22,35 @@
 namespace OHOS::Ace {
 
 class SvgEllipseComponent : public ComponentGroup {
-    DECLARE_ACE_TYPE(SvgEllipseComponent, ComponentGroup);
+  DECLARE_ACE_TYPE(SvgEllipseComponent, ComponentGroup);
 
 public:
-    SvgEllipseComponent();
-    explicit SvgEllipseComponent(const std::list<RefPtr<Component>>& children);
-    ~SvgEllipseComponent() override = default;
-    void InitDeclaration();
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Element> CreateElement() override;
-    void SetCx(const Dimension& cx);
-    const Dimension& GetCx() const;
-    void SetCy(const Dimension& cy);
-    const Dimension& GetCy() const;
-    void SetRx(const Dimension& rx);
-    const Dimension& GetRx() const;
-    void SetRy(const Dimension& ry);
-    const Dimension& GetRy() const;
-    void SetDeclaration(const RefPtr<SvgEllipseDeclaration>& declaration);
+  SvgEllipseComponent();
+  explicit SvgEllipseComponent(const std::list<RefPtr<Component>> &children);
+  ~SvgEllipseComponent() override = default;
+  void InitDeclaration();
+  RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
+  void SetCx(const Dimension &cx);
+  const Dimension &GetCx() const;
+  void SetCy(const Dimension &cy);
+  const Dimension &GetCy() const;
+  void SetRx(const Dimension &rx);
+  const Dimension &GetRx() const;
+  void SetRy(const Dimension &ry);
+  const Dimension &GetRy() const;
+  void SetDeclaration(const RefPtr<SvgEllipseDeclaration> &declaration);
 
-    const RefPtr<SvgEllipseDeclaration>& GetDeclaration() const
-    {
-        return declaration_;
-    }
+  const RefPtr<SvgEllipseDeclaration> &GetDeclaration() const {
+    return declaration_;
+  }
 
-    void Inherit(const RefPtr<SvgBaseDeclaration>& parent)
-    {
-        declaration_->Inherit(parent);
-    }
+  void Inherit(const RefPtr<SvgBaseDeclaration> &parent) {
+    declaration_->Inherit(parent);
+  }
 
 private:
-    RefPtr<SvgEllipseDeclaration> declaration_;
+  RefPtr<SvgEllipseDeclaration> declaration_;
 };
 
 } // namespace OHOS::Ace

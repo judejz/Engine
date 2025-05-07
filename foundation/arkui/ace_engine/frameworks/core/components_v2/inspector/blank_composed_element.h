@@ -16,26 +16,28 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_BLANK_COMPOSED_ELEMENT_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_BLANK_COMPOSED_ELEMENT_H
 
-#include "core/components_v2/inspector/inspector_composed_element.h"
-#include "core/pipeline/base/composed_element.h"
 #include "core/components/flex/flex_item_element.h"
 #include "core/components/flex/render_flex_item.h"
+#include "core/components_v2/inspector/inspector_composed_element.h"
+#include "core/pipeline/base/composed_element.h"
 
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT BlankComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(BlankComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(BlankComposedElement, InspectorComposedElement)
 
 public:
-    explicit BlankComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~BlankComposedElement() override = default;
+  explicit BlankComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~BlankComposedElement() override = default;
 
-    void Dump() override;
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
-    std::string GetMin() const;
-    std::string GetColor() const;
+  void Dump() override;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
+  std::string GetMin() const;
+  std::string GetColor() const;
+
 private:
-    RefPtr<RenderFlexItem> GetRenderFlexItem() const;
+  RefPtr<RenderFlexItem> GetRenderFlexItem() const;
 };
 
 } // namespace OHOS::Ace::V2

@@ -17,84 +17,87 @@
 #define DRAWING_PLAYBACK_H
 
 #include <chrono>
-#include <unistd.h>
-#include <sys/stat.h>
 #include <sys/mman.h>
+#include <sys/stat.h>
+#include <unistd.h>
 
-#include <message_parcel.h>
 #include "pipeline/rs_draw_cmd_list.h"
+#include <message_parcel.h>
 
 #include "benchmark.h"
 #include "drawing_command.h"
-#include "skia_recording.h"
 #include "include/core/SkBBHFactory.h"
 #include "include/core/SkBitmap.h"
 #include "include/core/SkCanvas.h"
 #include "include/core/SkData.h"
 #include "include/core/SkPicture.h"
+#include "skia_recording.h"
 #include "src/utils/SkMultiPictureDocument.h"
+#include "src/utils/SkOSPath.h"
 #include "tools/flags/CommonFlagsConfig.h"
 #include "tools/gpu/MemoryCache.h"
-#include "src/utils/SkOSPath.h"
 
 namespace OHOS {
 namespace Rosen {
 class MSKPSrc {
 public:
-    explicit MSKPSrc(const std::string& path);
+  explicit MSKPSrc(const std::string &path);
 
-    bool Draw(SkCanvas* c) const;
-    bool NextFrame();
-    SkString Name() const { return SkOSPath::Basename(fPath_.c_str()); }
-    int GetCurFrameNum() const { return curFrameNum_; }
+  bool Draw(SkCanvas *c) const;
+  bool NextFrame();
+  SkString Name() const { return SkOSPath::Basename(fPath_.c_str()); }
+  int GetCurFrameNum() const { return curFrameNum_; }
+
 private:
-    uint16_t curFrameNum_ = 0;
-    std::string fPath_;
-    mutable SkTArray<SkDocumentPage> fPages_;
+  uint16_t curFrameNum_ = 0;
+  std::string fPath_;
+  mutable SkTArray<SkDocumentPage> fPages_;
 };
 
 class DrawingDCL : public BenchMark {
 public:
-    DrawingDCL() { std::cout << "DrawingDCL" << std::endl; }
-    DrawingDCL(int32_t argc, char* argv[]);
-    ~DrawingDCL();
-    bool GetDirectionAndStep(std::string command, bool &isMoreOps);
-    bool IterateFrame(int &curLoop, int &frame);
-    bool ReplayMSKP(SkCanvas *skiaCanvas);
-    void ReplaySKP(SkCanvas *skiaCanvas);
-    bool PlayBackByFrame(Drawing::Canvas* canvas, bool isDumpPictures = false);
-    bool PlayBackByOpItem(SkCanvas *skiaCanvas, bool isMoreOps = true);
-    void UpdateParameters(bool notNeeded);
-    void UpdateParametersFromDCLCommand(const DCLCommand& dclCommand);
-    void PrintDurationTime(const std::string &description, std::chrono::time_point<std::chrono::system_clock> start);
-    void Start() override {};
-    void Stop() override {};
-    void Test(Drawing::Canvas* canvas, int width, int height) override;
-    void Output() override;
-    int LoadDrawCmdList(const std::string& dclFile);
-    std::string GetRealPathStr(const std::string& filePath);
-    bool IsValidFile(const std::string& realPathStr);
+  DrawingDCL() { std::cout << "DrawingDCL" << std::endl; }
+  DrawingDCL(int32_t argc, char *argv[]);
+  ~DrawingDCL();
+  bool GetDirectionAndStep(std::string command, bool &isMoreOps);
+  bool IterateFrame(int &curLoop, int &frame);
+  bool ReplayMSKP(SkCanvas *skiaCanvas);
+  void ReplaySKP(SkCanvas *skiaCanvas);
+  bool PlayBackByFrame(Drawing::Canvas *canvas, bool isDumpPictures = false);
+  bool PlayBackByOpItem(SkCanvas *skiaCanvas, bool isMoreOps = true);
+  void UpdateParameters(bool notNeeded);
+  void UpdateParametersFromDCLCommand(const DCLCommand &dclCommand);
+  void
+  PrintDurationTime(const std::string &description,
+                    std::chrono::time_point<std::chrono::system_clock> start);
+  void Start() override{};
+  void Stop() override{};
+  void Test(Drawing::Canvas *canvas, int width, int height) override;
+  void Output() override;
+  int LoadDrawCmdList(const std::string &dclFile);
+  std::string GetRealPathStr(const std::string &filePath);
+  bool IsValidFile(const std::string &realPathStr);
 
 private:
-    friend class DCLCommand;
-    const static size_t recordingParcelMaxCapcity_ = 234 * 1000 * 1024;
-    inline const static std::string dclFileDir_ = "/data/";
-    std::shared_ptr<Drawing::DrawCmdList> dcl_ = nullptr;
-    IterateType iterateType_ = IterateType::ITERATE_FRAME;
-    int beginFrame_ = 0;
-    int endFrame_ = 100;
-    int curFrameNo_ = beginFrame_;
-    int loop_ = 1;
-    double opItemStep_ = 4;
-    std::string inputFilePath_ = "/data/lkx/";
-    std::string outputFilePath_ = "/data/lkx/";
-    SkiaRecording skiaRecording;
-    SkCanvas* orgSkiaCanvas_ = nullptr;
-    SkCanvas* skiaCanvas_ = nullptr;
-    std::unique_ptr<MSKPSrc> mskpPtr;
-    sk_sp<SkPicture> skpPtr;
+  friend class DCLCommand;
+  const static size_t recordingParcelMaxCapcity_ = 234 * 1000 * 1024;
+  inline const static std::string dclFileDir_ = "/data/";
+  std::shared_ptr<Drawing::DrawCmdList> dcl_ = nullptr;
+  IterateType iterateType_ = IterateType::ITERATE_FRAME;
+  int beginFrame_ = 0;
+  int endFrame_ = 100;
+  int curFrameNo_ = beginFrame_;
+  int loop_ = 1;
+  double opItemStep_ = 4;
+  std::string inputFilePath_ = "/data/lkx/";
+  std::string outputFilePath_ = "/data/lkx/";
+  SkiaRecording skiaRecording;
+  SkCanvas *orgSkiaCanvas_ = nullptr;
+  SkCanvas *skiaCanvas_ = nullptr;
+  std::unique_ptr<MSKPSrc> mskpPtr;
+  sk_sp<SkPicture> skpPtr;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 
 #endif

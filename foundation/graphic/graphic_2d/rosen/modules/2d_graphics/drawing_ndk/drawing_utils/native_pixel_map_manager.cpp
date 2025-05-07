@@ -15,30 +15,26 @@
 
 #include "native_pixel_map_manager.h"
 
-NativePixelMapManager& NativePixelMapManager::GetInstance()
-{
-    static NativePixelMapManager instance;
-    return instance;
+NativePixelMapManager &NativePixelMapManager::GetInstance() {
+  static NativePixelMapManager instance;
+  return instance;
 }
 
-void NativePixelMapManager::Register(void* handle, NativePixelMapType type)
-{
-    std::lock_guard<std::mutex> lck(mutex_);
-    mapper_.emplace(handle, type);
+void NativePixelMapManager::Register(void *handle, NativePixelMapType type) {
+  std::lock_guard<std::mutex> lck(mutex_);
+  mapper_.emplace(handle, type);
 }
 
-void NativePixelMapManager::Unregister(void* handle)
-{
-    std::lock_guard<std::mutex> lck(mutex_);
-    mapper_.erase(handle);
+void NativePixelMapManager::Unregister(void *handle) {
+  std::lock_guard<std::mutex> lck(mutex_);
+  mapper_.erase(handle);
 }
 
-NativePixelMapType NativePixelMapManager::GetNativePixelMapType(void* handle)
-{
-    std::lock_guard<std::mutex> lck(mutex_);
-    auto iter = mapper_.find(handle);
-    if (iter == mapper_.end()) {
-        return NativePixelMapType::OBJECT_UNKNOWN;
-    }
-    return iter->second;
+NativePixelMapType NativePixelMapManager::GetNativePixelMapType(void *handle) {
+  std::lock_guard<std::mutex> lck(mutex_);
+  auto iter = mapper_.find(handle);
+  if (iter == mapper_.end()) {
+    return NativePixelMapType::OBJECT_UNKNOWN;
+  }
+  return iter->second;
 }

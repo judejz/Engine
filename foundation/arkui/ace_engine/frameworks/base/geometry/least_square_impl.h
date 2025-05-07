@@ -29,77 +29,64 @@ namespace OHOS::Ace {
  */
 class ACE_EXPORT LeastSquareImpl {
 public:
-    /**
-     * @brief Construct a new Least Square Impl object.
-     * @param paramsNum the right number is 4 or 3.
-     */
-    explicit LeastSquareImpl(int32_t paramsNum) : paramsNum_(paramsNum) {}
+  /**
+   * @brief Construct a new Least Square Impl object.
+   * @param paramsNum the right number is 4 or 3.
+   */
+  explicit LeastSquareImpl(int32_t paramsNum) : paramsNum_(paramsNum) {}
 
-    /**
-     * @brief Construct a new Least Square Impl object.
-     * @param paramsNum the right number is 4 or 3.
-     */
-    LeastSquareImpl(int32_t paramsNum, int32_t countNum) : paramsNum_(paramsNum), countNum_(countNum) {}
+  /**
+   * @brief Construct a new Least Square Impl object.
+   * @param paramsNum the right number is 4 or 3.
+   */
+  LeastSquareImpl(int32_t paramsNum, int32_t countNum)
+      : paramsNum_(paramsNum), countNum_(countNum) {}
 
-    LeastSquareImpl() = default;
-    ~LeastSquareImpl() = default;
+  LeastSquareImpl() = default;
+  ~LeastSquareImpl() = default;
 
-    void UpdatePoint(double xVal, double yVal)
-    {
-        isResolved_ = false;
-        xVals_.emplace_back(xVal);
-        yVals_.emplace_back(yVal);
-    }
+  void UpdatePoint(double xVal, double yVal) {
+    isResolved_ = false;
+    xVals_.emplace_back(xVal);
+    yVals_.emplace_back(yVal);
+  }
 
-    /**
-     * @brief Set the Count Num which to compute.
-     *
-     * @param countNum the compute number.
-     */
-    void SetCountNum(int32_t countNum)
-    {
-        countNum_ = countNum;
-    }
+  /**
+   * @brief Set the Count Num which to compute.
+   *
+   * @param countNum the compute number.
+   */
+  void SetCountNum(int32_t countNum) { countNum_ = countNum; }
 
-    /**
-     * @brief Get the Least Square Params object
-     *
-     * @param params the four values of vector.
-     * @return true get the least square result.
-     * @return false failed to get the least square result.
-     */
-    bool GetLeastSquareParams(std::vector<double>& params);
+  /**
+   * @brief Get the Least Square Params object
+   *
+   * @param params the four values of vector.
+   * @return true get the least square result.
+   * @return false failed to get the least square result.
+   */
+  bool GetLeastSquareParams(std::vector<double> &params);
 
-    inline const std::vector<double>& GetXVals() const
-    {
-        return xVals_;
-    }
+  inline const std::vector<double> &GetXVals() const { return xVals_; }
 
-    inline const std::vector<double>& GetYVals() const
-    {
-        return yVals_;
-    }
+  inline const std::vector<double> &GetYVals() const { return yVals_; }
 
-    inline int32_t GetTrackNum() const
-    {
-        return xVals_.size();
-    }
+  inline int32_t GetTrackNum() const { return xVals_.size(); }
 
-    void Reset()
-    {
-        xVals_.clear();
-        yVals_.clear();
-        params_.clear();
-        isResolved_ = false;
-    }
+  void Reset() {
+    xVals_.clear();
+    yVals_.clear();
+    params_.clear();
+    isResolved_ = false;
+  }
 
 private:
-    std::vector<double> xVals_;
-    std::vector<double> yVals_;
-    std::vector<double> params_;
-    int32_t paramsNum_ = 4;
-    int32_t countNum_ = 4;
-    bool isResolved_ = false;
+  std::vector<double> xVals_;
+  std::vector<double> yVals_;
+  std::vector<double> params_;
+  int32_t paramsNum_ = 4;
+  int32_t countNum_ = 4;
+  bool isResolved_ = false;
 };
 } // namespace OHOS::Ace
 

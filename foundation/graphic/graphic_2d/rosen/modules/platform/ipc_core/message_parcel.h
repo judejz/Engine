@@ -31,50 +31,48 @@ namespace OHOS {
 class IRemoteObject;
 class MessageParcel : public Parcel {
 public:
-    MessageParcel();
-    ~MessageParcel();
-    explicit MessageParcel(Allocator *allocator);
-    bool WriteRemoteObject(const sptr<IRemoteObject> &object);
-    sptr<IRemoteObject> ReadRemoteObject();
-    bool WriteFileDescriptor(int fd);
-    int ReadFileDescriptor();
-    bool ContainFileDescriptors() const;
-    bool WriteInterfaceToken(std::u16string name);
-    std::u16string ReadInterfaceToken();
-    bool WriteRawData(const void *data, size_t size);
-    const void *ReadRawData(size_t size);
-    bool RestoreRawData(std::shared_ptr<char> rawData, size_t size);
-    const void *GetRawData() const;
-    size_t GetRawDataSize() const;
-    size_t GetRawDataCapacity() const;
-    void WriteNoException();
-    int32_t ReadException();
-    void ClearFileDescriptor();
-    void SetClearFdFlag()
-    {
-        needCloseFd_ = true;
-    };
-    bool Append(MessageParcel &data);
+  MessageParcel();
+  ~MessageParcel();
+  explicit MessageParcel(Allocator *allocator);
+  bool WriteRemoteObject(const sptr<IRemoteObject> &object);
+  sptr<IRemoteObject> ReadRemoteObject();
+  bool WriteFileDescriptor(int fd);
+  int ReadFileDescriptor();
+  bool ContainFileDescriptors() const;
+  bool WriteInterfaceToken(std::u16string name);
+  std::u16string ReadInterfaceToken();
+  bool WriteRawData(const void *data, size_t size);
+  const void *ReadRawData(size_t size);
+  bool RestoreRawData(std::shared_ptr<char> rawData, size_t size);
+  const void *GetRawData() const;
+  size_t GetRawDataSize() const;
+  size_t GetRawDataCapacity() const;
+  void WriteNoException();
+  int32_t ReadException();
+  void ClearFileDescriptor();
+  void SetClearFdFlag() { needCloseFd_ = true; };
+  bool Append(MessageParcel &data);
 
 #if !defined(__APPLE__) && !defined(_WIN32) && !defined(__gnu_linux__)
-    bool WriteAshmem(sptr<Ashmem> ashmem);
-    sptr<Ashmem> ReadAshmem();
+  bool WriteAshmem(sptr<Ashmem> ashmem);
+  sptr<Ashmem> ReadAshmem();
 #endif
 
 private:
 #ifndef CONFIG_IPC_SINGLE
-    bool WriteDBinderProxy(const sptr<IRemoteObject> &object, uint32_t handle, uint64_t stubIndex);
+  bool WriteDBinderProxy(const sptr<IRemoteObject> &object, uint32_t handle,
+                         uint64_t stubIndex);
 #endif
-    static constexpr size_t MAX_RAWDATA_SIZE = 128 * 1024 * 1024; // 128M
-    static constexpr size_t MIN_RAWDATA_SIZE = 32 * 1024;         // 32k
-    bool needCloseFd_ = false;
-    std::vector<sptr<Parcelable>> holders_;
-    int writeRawDataFd_;
-    int readRawDataFd_;
-    void *kernelMappedWrite_;
-    void *kernelMappedRead_;
-    std::shared_ptr<char> rawData_;
-    size_t rawDataSize_;
+  static constexpr size_t MAX_RAWDATA_SIZE = 128 * 1024 * 1024; // 128M
+  static constexpr size_t MIN_RAWDATA_SIZE = 32 * 1024;         // 32k
+  bool needCloseFd_ = false;
+  std::vector<sptr<Parcelable>> holders_;
+  int writeRawDataFd_;
+  int readRawDataFd_;
+  void *kernelMappedWrite_;
+  void *kernelMappedRead_;
+  std::shared_ptr<char> rawData_;
+  size_t rawDataSize_;
 };
 } // namespace OHOS
 #endif // OHOS_IPC_MESSAGE_PARCEL_H

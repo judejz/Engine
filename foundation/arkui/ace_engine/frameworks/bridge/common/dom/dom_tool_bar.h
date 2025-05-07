@@ -27,35 +27,31 @@ constexpr int32_t TOOL_BAR_DEFAULT_SIZE = 5;
 constexpr int32_t TOOL_BAR_INVALID_INDEX = -1;
 
 class DOMToolBar final : public DOMNode {
-    DECLARE_ACE_TYPE(DOMToolBar, DOMNode);
+  DECLARE_ACE_TYPE(DOMToolBar, DOMNode);
 
 public:
-    DOMToolBar(NodeId nodeId, const std::string& nodeName);
-    ~DOMToolBar() override = default;
+  DOMToolBar(NodeId nodeId, const std::string &nodeName);
+  ~DOMToolBar() override = default;
 
-    RefPtr<Component> GetSpecializedComponent() override
-    {
-        return toolBarChild_;
-    }
+  RefPtr<Component> GetSpecializedComponent() override { return toolBarChild_; }
 
-    const std::list<RefPtr<Component>>& GetMenuChildren() const
-    {
-        return menuChildren_;
-    }
-    void InitializeStyle() override;
+  const std::list<RefPtr<Component>> &GetMenuChildren() const {
+    return menuChildren_;
+  }
+  void InitializeStyle() override;
 
 protected:
-    void OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot) override;
-    void OnChildNodeRemoved(const RefPtr<DOMNode>& child) override;
-    void PrepareSpecializedComponent() override;
+  void OnChildNodeAdded(const RefPtr<DOMNode> &child, int32_t slot) override;
+  void OnChildNodeRemoved(const RefPtr<DOMNode> &child) override;
+  void PrepareSpecializedComponent() override;
 
 private:
-    void AddChildNode(const RefPtr<DOMNode>& child, int32_t slot, bool isRebuild);
-    void Rebuild();
+  void AddChildNode(const RefPtr<DOMNode> &child, int32_t slot, bool isRebuild);
+  void Rebuild();
 
-    RefPtr<ToolBarComponent> toolBarChild_;
-    std::list<RefPtr<Component>> menuChildren_;
-    RefPtr<DOMNode> preToolBarItem_;
+  RefPtr<ToolBarComponent> toolBarChild_;
+  std::list<RefPtr<Component>> menuChildren_;
+  RefPtr<DOMNode> preToolBarItem_;
 };
 
 } // namespace OHOS::Ace::Framework

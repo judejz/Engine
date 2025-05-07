@@ -8,23 +8,23 @@
 #import <Foundation/Foundation.h>
 
 typedef NS_ENUM(NSInteger, iOSTextInputAction) {
-    iOSTextInputActionUnspecified,
-    iOSTextInputActionDone,
-    iOSTextInputActionGo,
-    iOSTextInputActionSend,
-    iOSTextInputActionSearch,
-    iOSTextInputActionNext,
-    iOSTextInputActionContinue,
-    iOSTextInputActionJoin,
-    iOSTextInputActionRoute,
-    iOSTextInputActionEmergencyCall,
-    iOSTextInputActionNewline,
+  iOSTextInputActionUnspecified,
+  iOSTextInputActionDone,
+  iOSTextInputActionGo,
+  iOSTextInputActionSend,
+  iOSTextInputActionSearch,
+  iOSTextInputActionNext,
+  iOSTextInputActionContinue,
+  iOSTextInputActionJoin,
+  iOSTextInputActionRoute,
+  iOSTextInputActionEmergencyCall,
+  iOSTextInputActionNewline,
 };
 
 typedef NS_ENUM(NSInteger, iOSFloatingCursorDragState) {
-    iOSFloatingCursorDragStateStart,
-    iOSFloatingCursorDragStateUpdate,
-    iOSFloatingCursorDragStateEnd,
+  iOSFloatingCursorDragStateStart,
+  iOSFloatingCursorDragStateUpdate,
+  iOSFloatingCursorDragStateEnd,
 };
 
 typedef void (^updateEditingClientBlock)(int client, NSDictionary *state);
@@ -33,11 +33,11 @@ typedef void (^performActionBlock)(int action, int client);
 
 @protocol iOSTextInputDelegate <NSObject>
 
-- (void)updateEditingClient:(int)client withState:(NSDictionary*)state;
+- (void)updateEditingClient:(int)client withState:(NSDictionary *)state;
 - (void)performAction:(iOSTextInputAction)action withClient:(int)client;
 - (void)updateFloatingCursor:(iOSFloatingCursorDragState)state
                   withClient:(int)client
-                withPosition:(NSDictionary*)point;
+                withPosition:(NSDictionary *)point;
 
 @end
 

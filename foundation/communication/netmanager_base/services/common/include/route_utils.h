@@ -33,63 +33,67 @@ static constexpr const char *NEXTHOP_THROW = "throw";
 
 class RouteUtils {
 public:
-    RouteUtils() = default;
-    ~RouteUtils() = default;
+  RouteUtils() = default;
+  ~RouteUtils() = default;
 
-    /**
-     * Add route info to table by default netId
-     *
-     * @param iface interface name
-     * @param routes the list of route
-     *
-     * @return 0, add route success, otherwise it will fail
-     */
-    static int32_t AddRoutesToLocal(const std::string &iface, const std::list<Route> &routes);
+  /**
+   * Add route info to table by default netId
+   *
+   * @param iface interface name
+   * @param routes the list of route
+   *
+   * @return 0, add route success, otherwise it will fail
+   */
+  static int32_t AddRoutesToLocal(const std::string &iface,
+                                  const std::list<Route> &routes);
 
-    /**
-     * Remove route info from table by default netId
-     *
-     * @param routes the list of route
-     *
-     * @return 0, remove route success, otherwise it will fail
-     */
-    static int32_t RemoveRoutesFromLocal(const std::list<Route> &routes);
+  /**
+   * Remove route info from table by default netId
+   *
+   * @param routes the list of route
+   *
+   * @return 0, remove route success, otherwise it will fail
+   */
+  static int32_t RemoveRoutesFromLocal(const std::list<Route> &routes);
 
-    /**
-     * Add route info to table by given netId
-     *
-     * @param netId
-     * @param route route info will add to route table
-     *
-     * @return 0, add route success, otherwise it will fail
-     */
-    static int32_t AddRoute(int32_t netId, const Route &route);
+  /**
+   * Add route info to table by given netId
+   *
+   * @param netId
+   * @param route route info will add to route table
+   *
+   * @return 0, add route success, otherwise it will fail
+   */
+  static int32_t AddRoute(int32_t netId, const Route &route);
 
-    /**
-     * Remove route info from table by given netId
-     *
-     * @param netId
-     * @param route route info will remove from route table
-     *
-     * @return 0, remove route success, otherwise it will fail
-     */
-    static int32_t RemoveRoute(int32_t netId, const Route &route);
+  /**
+   * Remove route info from table by given netId
+   *
+   * @param netId
+   * @param route route info will remove from route table
+   *
+   * @return 0, remove route success, otherwise it will fail
+   */
+  static int32_t RemoveRoute(int32_t netId, const Route &route);
 
-    /**
-     * Update route from oldnl to newnl
-     *
-     * @param netId
-     * @param newnl route info will add or update to route table
-     * @param oldnl route info will remove from route table
-     *
-     * @return 1, route changed between oldnl and newnl
-     */
-    static int32_t UpdateRoutes(int32_t netId, const NetLinkInfo &newnl, const NetLinkInfo &oldnl);
+  /**
+   * Update route from oldnl to newnl
+   *
+   * @param netId
+   * @param newnl route info will add or update to route table
+   * @param oldnl route info will remove from route table
+   *
+   * @return 1, route changed between oldnl and newnl
+   */
+  static int32_t UpdateRoutes(int32_t netId, const NetLinkInfo &newnl,
+                              const NetLinkInfo &oldnl);
 
 private:
-    static int32_t ModifyRoute(routeOperateType op, int32_t netId, const Route &route);
-    static void ToPrefixString(const std::string &src, int32_t prefixLen, std::string &dest);
-    static std::string MaskAddress(const std::string &addr, int32_t prefixLen);
+  static int32_t ModifyRoute(routeOperateType op, int32_t netId,
+                             const Route &route);
+  static void ToPrefixString(const std::string &src, int32_t prefixLen,
+                             std::string &dest);
+  static std::string MaskAddress(const std::string &addr, int32_t prefixLen);
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

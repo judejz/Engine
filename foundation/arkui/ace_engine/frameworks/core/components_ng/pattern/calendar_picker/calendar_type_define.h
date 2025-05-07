@@ -27,31 +27,31 @@
 
 namespace OHOS::Ace::NG {
 enum class CalendarEdgeAlign {
-    EDGE_ALIGN_START = 0,
-    EDGE_ALIGN_CENTER,
-    EDGE_ALIGN_END,
+  EDGE_ALIGN_START = 0,
+  EDGE_ALIGN_CENTER,
+  EDGE_ALIGN_END,
 };
 
 enum class CalendarPickerSelectedType {
-    YEAR = 0,
-    MONTH,
-    DAY,
-    ADDBTN,
-    SUBBTN,
-    OTHER,
+  YEAR = 0,
+  MONTH,
+  DAY,
+  ADDBTN,
+  SUBBTN,
+  OTHER,
 };
 
 struct CalendarSettingData {
-    PickerDate selectedDate = PickerDate::Current();
-    std::optional<Dimension> dayRadius;
-    WeakPtr<FrameNode> entryNode = nullptr;
+  PickerDate selectedDate = PickerDate::Current();
+  std::optional<Dimension> dayRadius;
+  WeakPtr<FrameNode> entryNode = nullptr;
 };
 
 struct CalendarPickerOption {
-    CalendarSettingData data;
-    CalendarEdgeAlign alignType = CalendarEdgeAlign::EDGE_ALIGN_END;
-    DimensionOffset offset = DimensionOffset();
-    PickerTextStyle textStyle;
+  CalendarSettingData data;
+  CalendarEdgeAlign alignType = CalendarEdgeAlign::EDGE_ALIGN_END;
+  DimensionOffset offset = DimensionOffset();
+  PickerTextStyle textStyle;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_CALENDAR_CALENDAR_TYPE_DEFINE_H

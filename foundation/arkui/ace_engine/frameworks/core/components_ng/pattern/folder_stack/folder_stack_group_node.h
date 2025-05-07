@@ -30,63 +30,46 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT FolderStackGroupNode : public GroupNode {
-    DECLARE_ACE_TYPE(FolderStackGroupNode, GroupNode)
+  DECLARE_ACE_TYPE(FolderStackGroupNode, GroupNode)
 public:
-    FolderStackGroupNode(const std::string& tag, int32_t nodeId, const RefPtr<Pattern>& pattern)
-        : GroupNode(tag, nodeId, pattern)
-    {}
-    ~FolderStackGroupNode() override = default;
-    static RefPtr<FolderStackGroupNode> GetOrCreateGroupNode(
-        const std::string& tag, int32_t nodeId, const std::function<RefPtr<Pattern>(void)>& patternCreator);
-    void AddChildToGroup(const RefPtr<UINode>& child, int32_t slot = DEFAULT_NODE_SLOT) override;
-    const RefPtr<UINode>& GetHoverNode() const
-    {
-        return hoverNode_;
-    }
+  FolderStackGroupNode(const std::string &tag, int32_t nodeId,
+                       const RefPtr<Pattern> &pattern)
+      : GroupNode(tag, nodeId, pattern) {}
+  ~FolderStackGroupNode() override = default;
+  static RefPtr<FolderStackGroupNode> GetOrCreateGroupNode(
+      const std::string &tag, int32_t nodeId,
+      const std::function<RefPtr<Pattern>(void)> &patternCreator);
+  void AddChildToGroup(const RefPtr<UINode> &child,
+                       int32_t slot = DEFAULT_NODE_SLOT) override;
+  const RefPtr<UINode> &GetHoverNode() const { return hoverNode_; }
 
-    void SetHoverNode(const RefPtr<UINode>& hoverNode)
-    {
-        hoverNode_ = hoverNode;
-    }
-    const RefPtr<UINode>& GetControlPartsStackNode() const
-    {
-        return desktopNode_;
-    }
-    void SetControlPartsStackNode(const RefPtr<UINode>& desktopNode)
-    {
-        desktopNode_ = desktopNode;
-    }
-    const std::vector<std::string>& GetItemId() const
-    {
-        return itemId_;
-    }
-    void SetItemId(const std::vector<std::string>& itemId)
-    {
-        itemId_ = itemId;
-        isChangeItemId_ = true;
-    }
+  void SetHoverNode(const RefPtr<UINode> &hoverNode) { hoverNode_ = hoverNode; }
+  const RefPtr<UINode> &GetControlPartsStackNode() const {
+    return desktopNode_;
+  }
+  void SetControlPartsStackNode(const RefPtr<UINode> &desktopNode) {
+    desktopNode_ = desktopNode;
+  }
+  const std::vector<std::string> &GetItemId() const { return itemId_; }
+  void SetItemId(const std::vector<std::string> &itemId) {
+    itemId_ = itemId;
+    isChangeItemId_ = true;
+  }
 
-    bool GetIsChangeItemId()
-    {
-        return isChangeItemId_;
-    }
+  bool GetIsChangeItemId() { return isChangeItemId_; }
 
-    void SetIsChangeItemId(bool isChangeItemId)
-    {
-        isChangeItemId_ = isChangeItemId;
-    }
+  void SetIsChangeItemId(bool isChangeItemId) {
+    isChangeItemId_ = isChangeItemId;
+  }
 
-    const std::vector<RefPtr<UINode>>& GetChildNode() const
-    {
-        return childNode_;
-    }
+  const std::vector<RefPtr<UINode>> &GetChildNode() const { return childNode_; }
 
 private:
-    RefPtr<UINode> hoverNode_;
-    RefPtr<UINode> desktopNode_;
-    std::vector<std::string> itemId_;
-    std::vector<RefPtr<UINode>> childNode_;
-    bool isChangeItemId_ = false;
+  RefPtr<UINode> hoverNode_;
+  RefPtr<UINode> desktopNode_;
+  std::vector<std::string> itemId_;
+  std::vector<RefPtr<UINode>> childNode_;
+  bool isChangeItemId_ = false;
 };
 } // namespace OHOS::Ace::NG
 #endif

@@ -22,36 +22,35 @@
 
 namespace OHOS::Ace {
 
-std::unique_ptr<DrawDelegate> RosenRenderForm::GetDrawDelegate()
-{
-    auto drawDelegate = std::make_unique<DrawDelegate>();
+std::unique_ptr<DrawDelegate> RosenRenderForm::GetDrawDelegate() {
+  auto drawDelegate = std::make_unique<DrawDelegate>();
 
-    drawDelegate->SetDrawRSFrameCallback(
-        [weakForm = WeakClaim(this)](std::shared_ptr<RSNode>& node, const Rect& dirty) {
-            auto form = weakForm.Upgrade();
-            if (!form) {
-                return;
-            }
-            if (!form->GetRSNode()) {
-                form->SyncRSNodeBoundary(true, true);
-            }
-            auto rsNode = form->GetRSNode();
-            rsNode->AddChild(node, -1);
+  drawDelegate->SetDrawRSFrameCallback(
+      [weakForm = WeakClaim(this)](std::shared_ptr<RSNode> &node,
+                                   const Rect &dirty) {
+        auto form = weakForm.Upgrade();
+        if (!form) {
+          return;
+        }
+        if (!form->GetRSNode()) {
+          form->SyncRSNodeBoundary(true, true);
+        }
+        auto rsNode = form->GetRSNode();
+        rsNode->AddChild(node, -1);
 
-            form->MarkNeedLayout(true, true);
-            form->MarkNeedRender(true);
-        });
+        form->MarkNeedLayout(true, true);
+        form->MarkNeedRender(true);
+      });
 
-    return drawDelegate;
+  return drawDelegate;
 }
 
-void RosenRenderForm::RemoveChildren()
-{
-    auto rsNode = GetRSNode();
-    if (rsNode) {
-        rsNode->ClearChildren();
-    }
-    MarkNeedLayout(true, true);
+void RosenRenderForm::RemoveChildren() {
+  auto rsNode = GetRSNode();
+  if (rsNode) {
+    rsNode->ClearChildren();
+  }
+  MarkNeedLayout(true, true);
 }
 
 } // namespace OHOS::Ace

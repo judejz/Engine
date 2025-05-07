@@ -16,61 +16,41 @@
 #include "adapter/preview/external/ability/fa/fa_app_info.h"
 
 namespace OHOS::Ace {
-void FaAppInfo::Parse(const std::unique_ptr<JsonValue>& root)
-{
-    if (!root) {
-        LOGW("The information of fa model application is empty.");
-        return;
-    }
-    auto apiVersion = root->GetValue("apiVersion");
-    if (apiVersion) {
-        minAPIVersion_ = apiVersion->GetUInt("compatible", 0);
-        apiReleaseType_ = apiVersion->GetString("releaseType");
-        targetAPIVersion_ = apiVersion->GetUInt("target", 0);
-    }
+void FaAppInfo::Parse(const std::unique_ptr<JsonValue> &root) {
+  if (!root) {
+    LOGW("The information of fa model application is empty.");
+    return;
+  }
+  auto apiVersion = root->GetValue("apiVersion");
+  if (apiVersion) {
+    minAPIVersion_ = apiVersion->GetUInt("compatible", 0);
+    apiReleaseType_ = apiVersion->GetString("releaseType");
+    targetAPIVersion_ = apiVersion->GetUInt("target", 0);
+  }
 
-    bundleName_ = root->GetString("bundleName");
-    vendor_ = root->GetString("vendor");
+  bundleName_ = root->GetString("bundleName");
+  vendor_ = root->GetString("vendor");
 
-    auto versionInfo = root->GetValue("version");
-    if (versionInfo) {
-        versionCode_ = versionInfo->GetUInt("code", 0);
-        versionName_ = versionInfo->GetString("name");
-    }
+  auto versionInfo = root->GetValue("version");
+  if (versionInfo) {
+    versionCode_ = versionInfo->GetUInt("code", 0);
+    versionName_ = versionInfo->GetString("name");
+  }
 }
 
-uint32_t FaAppInfo::GetMinAPIVersion() const
-{
-    return minAPIVersion_;
+uint32_t FaAppInfo::GetMinAPIVersion() const { return minAPIVersion_; }
+
+const std::string &FaAppInfo::GetApiReleaseType() const {
+  return apiReleaseType_;
 }
 
-const std::string& FaAppInfo::GetApiReleaseType() const
-{
-    return apiReleaseType_;
-}
+uint32_t FaAppInfo::GetTargetAPIVersion() const { return targetAPIVersion_; }
 
-uint32_t FaAppInfo::GetTargetAPIVersion() const
-{
-    return targetAPIVersion_;
-}
+const std::string &FaAppInfo::GetBundleName() const { return bundleName_; }
 
-const std::string& FaAppInfo::GetBundleName() const
-{
-    return bundleName_;
-}
+const std::string &FaAppInfo::GetVendor() const { return vendor_; }
 
-const std::string& FaAppInfo::GetVendor() const
-{
-    return vendor_;
-}
+uint32_t FaAppInfo::GetVersionCode() const { return versionCode_; }
 
-uint32_t FaAppInfo::GetVersionCode() const
-{
-    return versionCode_;
-}
-
-const std::string& FaAppInfo::GetVersionName() const
-{
-    return versionName_;
-}
+const std::string &FaAppInfo::GetVersionName() const { return versionName_; }
 } // namespace OHOS::Ace

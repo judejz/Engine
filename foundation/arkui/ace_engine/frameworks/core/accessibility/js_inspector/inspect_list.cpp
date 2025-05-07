@@ -18,37 +18,37 @@
 #include "frameworks/bridge/common/utils/utils.h"
 
 namespace OHOS::Ace::Framework {
-InspectList::InspectList(NodeId nodeId, const std::string& nodeName) : InspectNode(nodeId, nodeName) {}
+InspectList::InspectList(NodeId nodeId, const std::string &nodeName)
+    : InspectNode(nodeId, nodeName) {}
 
-void InspectList::PackAttrAndStyle()
-{
-    // add for the attrs
-    attrs_.insert(std::make_pair("scrollpage", "true"));
-    attrs_.insert(std::make_pair("cachedcount", "0"));
-    attrs_.insert(std::make_pair("scrollbar", "off"));
-    attrs_.insert(std::make_pair("scrolleffect", "spring"));
-    attrs_.insert(std::make_pair("indexer", "false"));
-    attrs_.insert(std::make_pair("indexermulti", "false"));
-    attrs_.insert(std::make_pair("indexerbubble", "true"));
-    attrs_.insert(std::make_pair("divider", "false"));
-    attrs_.insert(std::make_pair("shapemode", "default"));
-    attrs_.insert(std::make_pair("itemscale", "true"));
-    attrs_.insert(std::make_pair("itemcenter", "false"));
-    attrs_.insert(std::make_pair("updateeffect", "false"));
-    attrs_.insert(std::make_pair("chainanimation", "false"));
-    attrs_.insert(std::make_pair("scrollvibrate", "true"));
-    attrs_.insert(std::make_pair("initialindex", "0"));
-    attrs_.insert(std::make_pair("initialoffset", "0"));
-    attrs_.insert(std::make_pair("disabled", "false"));
-    attrs_.insert(std::make_pair("focusable", "true"));
+void InspectList::PackAttrAndStyle() {
+  // add for the attrs
+  attrs_.insert(std::make_pair("scrollpage", "true"));
+  attrs_.insert(std::make_pair("cachedcount", "0"));
+  attrs_.insert(std::make_pair("scrollbar", "off"));
+  attrs_.insert(std::make_pair("scrolleffect", "spring"));
+  attrs_.insert(std::make_pair("indexer", "false"));
+  attrs_.insert(std::make_pair("indexermulti", "false"));
+  attrs_.insert(std::make_pair("indexerbubble", "true"));
+  attrs_.insert(std::make_pair("divider", "false"));
+  attrs_.insert(std::make_pair("shapemode", "default"));
+  attrs_.insert(std::make_pair("itemscale", "true"));
+  attrs_.insert(std::make_pair("itemcenter", "false"));
+  attrs_.insert(std::make_pair("updateeffect", "false"));
+  attrs_.insert(std::make_pair("chainanimation", "false"));
+  attrs_.insert(std::make_pair("scrollvibrate", "true"));
+  attrs_.insert(std::make_pair("initialindex", "0"));
+  attrs_.insert(std::make_pair("initialoffset", "0"));
+  attrs_.insert(std::make_pair("disabled", "false"));
+  attrs_.insert(std::make_pair("focusable", "true"));
 
-    // add for the styles
-    styles_.insert(std::make_pair("divider-color", "transparent"));
-    styles_.insert(std::make_pair("divider-height", "1"));
-    styles_.insert(std::make_pair("divider-origin", "0"));
-    styles_.insert(std::make_pair("flex-direction", "column"));
-    styles_.insert(std::make_pair("columns", "1"));
-    styles_.insert(std::make_pair("align-items", "stretch"));
-    styles_.insert(std::make_pair("fade-color", "grey"));
+  // add for the styles
+  styles_.insert(std::make_pair("divider-color", "transparent"));
+  styles_.insert(std::make_pair("divider-height", "1"));
+  styles_.insert(std::make_pair("divider-origin", "0"));
+  styles_.insert(std::make_pair("flex-direction", "column"));
+  styles_.insert(std::make_pair("columns", "1"));
+  styles_.insert(std::make_pair("align-items", "stretch"));
+  styles_.insert(std::make_pair("fade-color", "grey"));
 }
 } // namespace OHOS::Ace::Framework

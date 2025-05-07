@@ -26,26 +26,24 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT ScrollBarLayoutAlgorithm : public LayoutAlgorithm {
-    DECLARE_ACE_TYPE(ScrollBarLayoutAlgorithm, LayoutAlgorithm);
+  DECLARE_ACE_TYPE(ScrollBarLayoutAlgorithm, LayoutAlgorithm);
 
 public:
-    explicit ScrollBarLayoutAlgorithm(float currentOffset) : currentOffset_(currentOffset) {}
-    ~ScrollBarLayoutAlgorithm() override = default;
+  explicit ScrollBarLayoutAlgorithm(float currentOffset)
+      : currentOffset_(currentOffset) {}
+  ~ScrollBarLayoutAlgorithm() override = default;
 
-    void OnReset() override {}
+  void OnReset() override {}
 
-    float GetScrollableDistance() const
-    {
-        return scrollableDistance_;
-    }
+  float GetScrollableDistance() const { return scrollableDistance_; }
 
-    void Measure(LayoutWrapper* layoutWrapper) override;
+  void Measure(LayoutWrapper *layoutWrapper) override;
 
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
 private:
-    float currentOffset_ = 0.0f;
-    float scrollableDistance_ = 0.0f;
+  float currentOffset_ = 0.0f;
+  float scrollableDistance_ = 0.0f;
 };
 
 } // namespace OHOS::Ace::NG

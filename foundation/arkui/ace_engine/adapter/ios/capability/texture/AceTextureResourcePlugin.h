@@ -23,11 +23,12 @@
 NS_ASSUME_NONNULL_BEGIN
 
 @interface AceTextureResourcePlugin : AceResourcePlugin
-@property (nonatomic, weak) id<AceTextureDelegate> delegate;
-+ (AceTextureResourcePlugin *)createTexturePluginWithInstanceId:(int32_t)instanceId;
+@property(nonatomic, weak) id<AceTextureDelegate> delegate;
++ (AceTextureResourcePlugin *)createTexturePluginWithInstanceId:
+    (int32_t)instanceId;
 
 - (id)getObject:(NSString *)id;
-- (int64_t)create:(NSDictionary <NSString *, NSString *> *)param;
+- (int64_t)create:(NSDictionary<NSString *, NSString *> *)param;
 - (BOOL)release:(NSString *)id;
 - (void)releaseObject;
 @end

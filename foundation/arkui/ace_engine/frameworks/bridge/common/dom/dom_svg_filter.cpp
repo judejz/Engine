@@ -19,42 +19,40 @@
 
 namespace OHOS::Ace::Framework {
 
-DOMSvgFilter::DOMSvgFilter(NodeId nodeId, const std::string& nodeName) : DOMSvgBase(nodeId, nodeName) {}
+DOMSvgFilter::DOMSvgFilter(NodeId nodeId, const std::string &nodeName)
+    : DOMSvgBase(nodeId, nodeName) {}
 
-RefPtr<Component> DOMSvgFilter::GetSpecializedComponent()
-{
-    return filterComponent_;
+RefPtr<Component> DOMSvgFilter::GetSpecializedComponent() {
+  return filterComponent_;
 }
 
-void DOMSvgFilter::OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot)
-{
-    if (filterComponent_) {
-        filterComponent_->InsertChild(slot, child->GetSpecializedComponent());
-    }
+void DOMSvgFilter::OnChildNodeAdded(const RefPtr<DOMNode> &child,
+                                    int32_t slot) {
+  if (filterComponent_) {
+    filterComponent_->InsertChild(slot, child->GetSpecializedComponent());
+  }
 }
 
-void DOMSvgFilter::OnMounted(const RefPtr<DOMNode>& parentNode)
-{
-    auto declaration = AceType::DynamicCast<SvgFilterDeclaration>(declaration_);
-    if (!declaration) {
-        return;
-    }
-    // inherit presentation attributes
-    auto svgNode = AceType::DynamicCast<DOMSvgBase>(parentNode);
-    if (svgNode) {
-        declaration->Inherit(svgNode->GetDeclaration());
-    }
+void DOMSvgFilter::OnMounted(const RefPtr<DOMNode> &parentNode) {
+  auto declaration = AceType::DynamicCast<SvgFilterDeclaration>(declaration_);
+  if (!declaration) {
+    return;
+  }
+  // inherit presentation attributes
+  auto svgNode = AceType::DynamicCast<DOMSvgBase>(parentNode);
+  if (svgNode) {
+    declaration->Inherit(svgNode->GetDeclaration());
+  }
 }
 
-void DOMSvgFilter::PrepareSpecializedComponent()
-{
-    if (!filterComponent_) {
-        filterComponent_ = AceType::MakeRefPtr<SvgFilterComponent>();
-    }
-    auto declaration = AceType::DynamicCast<SvgFilterDeclaration>(declaration_);
-    if (declaration) {
-        filterComponent_->SetDeclaration(declaration);
-    }
+void DOMSvgFilter::PrepareSpecializedComponent() {
+  if (!filterComponent_) {
+    filterComponent_ = AceType::MakeRefPtr<SvgFilterComponent>();
+  }
+  auto declaration = AceType::DynamicCast<SvgFilterDeclaration>(declaration_);
+  if (declaration) {
+    filterComponent_->SetDeclaration(declaration);
+  }
 }
 
 } // namespace OHOS::Ace::Framework

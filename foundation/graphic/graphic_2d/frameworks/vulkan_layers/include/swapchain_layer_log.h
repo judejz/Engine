@@ -24,10 +24,20 @@ namespace OHOS {
 #define LOG_DOMAIN 0xD001405
 #define LOG_TAG "VulkanSwapchainLayer"
 
-#define SWLOGD(fmt, ...) HILOG_DEBUG(LOG_CORE, "<%{public}d>%{public}s: " fmt, __LINE__, __func__, ##__VA_ARGS__)
-#define SWLOGI(fmt, ...) HILOG_INFO(LOG_CORE, "<%{public}d>%{public}s: " fmt, __LINE__, __func__, ##__VA_ARGS__)
-#define SWLOGW(fmt, ...) HILOG_WARN(LOG_CORE, "<%{public}d>%{public}s: " fmt, __LINE__, __func__, ##__VA_ARGS__)
-#define SWLOGE(fmt, ...) HILOG_ERROR(LOG_CORE, "<%{public}d>%{public}s: " fmt, __LINE__, __func__, ##__VA_ARGS__)
-#define SWLOGF(fmt, ...) HILOG_FATAL(LOG_CORE, "<%{public}d>%{public}s: " fmt, __LINE__, __func__, ##__VA_ARGS__)
+#define SWLOGD(fmt, ...)                                                       \
+  HILOG_DEBUG(LOG_CORE, "<%{public}d>%{public}s: " fmt, __LINE__, __func__,    \
+              ##__VA_ARGS__)
+#define SWLOGI(fmt, ...)                                                       \
+  HILOG_INFO(LOG_CORE, "<%{public}d>%{public}s: " fmt, __LINE__, __func__,     \
+             ##__VA_ARGS__)
+#define SWLOGW(fmt, ...)                                                       \
+  HILOG_WARN(LOG_CORE, "<%{public}d>%{public}s: " fmt, __LINE__, __func__,     \
+             ##__VA_ARGS__)
+#define SWLOGE(fmt, ...)                                                       \
+  HILOG_ERROR(LOG_CORE, "<%{public}d>%{public}s: " fmt, __LINE__, __func__,    \
+              ##__VA_ARGS__)
+#define SWLOGF(fmt, ...)                                                       \
+  HILOG_FATAL(LOG_CORE, "<%{public}d>%{public}s: " fmt, __LINE__, __func__,    \
+              ##__VA_ARGS__)
 } // namespace OHOS
 #endif // SWAPCHAIN_LAYER_LOG_H

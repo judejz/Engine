@@ -20,14 +20,14 @@
 namespace OHOS::Ace {
 class AssetMapping {
 public:
-    AssetMapping() = default;
-    virtual ~AssetMapping() {};
+  AssetMapping() = default;
+  virtual ~AssetMapping(){};
 
-    // Get the asset mapping
-    virtual const uint8_t* GetAsset() const = 0;
+  // Get the asset mapping
+  virtual const uint8_t *GetAsset() const = 0;
 
-    // Get the size
-    virtual size_t GetSize() const = 0;
+  // Get the size
+  virtual size_t GetSize() const = 0;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_ASSET_MAPPING_H

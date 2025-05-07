@@ -22,11 +22,14 @@
 namespace OHOS::Ace::Platform {
 namespace {
 
-const char PLUGIN_MANAGER_PLUGIN_CLASS_NAME[] = "ohos/ace/adapter/capability/plugin/PluginManager";
+const char PLUGIN_MANAGER_PLUGIN_CLASS_NAME[] =
+    "ohos/ace/adapter/capability/plugin/PluginManager";
 
 const JNINativeMethod METHODS[] = {
-    { "nativeInit", "()V", reinterpret_cast<void*>(PluginManagerJni::NativeInit) },
-    { "nativeRegister", "(JLjava/lang/String;)V", reinterpret_cast<void*>(PluginManagerJni::NativeRegister) },
+    {"nativeInit", "()V",
+     reinterpret_cast<void *>(PluginManagerJni::NativeInit)},
+    {"nativeRegister", "(JLjava/lang/String;)V",
+     reinterpret_cast<void *>(PluginManagerJni::NativeRegister)},
 };
 
 const char METHOD_INIT_PLUGIN[] = "initPlugin";
@@ -38,98 +41,101 @@ const char SIGNATURE_REGISTER_PLUGIN[] = "(JLjava/lang/String;)V";
 JniEnvironment::JavaGlobalRef g_jobject(nullptr, nullptr);
 
 struct {
-    jmethodID initPlugin;
-    jmethodID registerPlugin;
+  jmethodID initPlugin;
+  jmethodID registerPlugin;
 } g_pluginClass;
 
 } // namespace
 
-bool PluginManagerJni::Register(std::shared_ptr<JNIEnv> env)
-{
-    CHECK_NULL_RETURN(env, false);
-    jclass cls = env->FindClass(PLUGIN_MANAGER_PLUGIN_CLASS_NAME);
-    CHECK_NULL_RETURN(cls, false);
+bool PluginManagerJni::Register(std::shared_ptr<JNIEnv> env) {
+  CHECK_NULL_RETURN(env, false);
+  jclass cls = env->FindClass(PLUGIN_MANAGER_PLUGIN_CLASS_NAME);
+  CHECK_NULL_RETURN(cls, false);
 
-    bool ret = env->RegisterNatives(cls, METHODS, ArraySize(METHODS)) == 0;
-    env->DeleteLocalRef(cls);
-    if (!ret) {
-        LOGW("PluginManager JNI: RegisterNatives failed.");
-        return false;
-    }
-    return true;
+  bool ret = env->RegisterNatives(cls, METHODS, ArraySize(METHODS)) == 0;
+  env->DeleteLocalRef(cls);
+  if (!ret) {
+    LOGW("PluginManager JNI: RegisterNatives failed.");
+    return false;
+  }
+  return true;
 }
 
-void PluginManagerJni::NativeInit(JNIEnv* env, jobject jobj)
-{
-    CHECK_NULL_VOID(env);
-    g_jobject = JniEnvironment::MakeJavaGlobalRef(JniEnvironment::GetInstance().GetJniEnv(), jobj);
+void PluginManagerJni::NativeInit(JNIEnv *env, jobject jobj) {
+  CHECK_NULL_VOID(env);
+  g_jobject = JniEnvironment::MakeJavaGlobalRef(
+      JniEnvironment::GetInstance().GetJniEnv(), jobj);
 
-    jclass cls = env->GetObjectClass(jobj);
-    CHECK_NULL_VOID(cls);
+  jclass cls = env->GetObjectClass(jobj);
+  CHECK_NULL_VOID(cls);
 
-    g_pluginClass.initPlugin = env->GetMethodID(cls, METHOD_INIT_PLUGIN, SIGNATURE_INIT_PLUGIN);
-    CHECK_NULL_VOID(g_pluginClass.initPlugin);
+  g_pluginClass.initPlugin =
+      env->GetMethodID(cls, METHOD_INIT_PLUGIN, SIGNATURE_INIT_PLUGIN);
+  CHECK_NULL_VOID(g_pluginClass.initPlugin);
 
-    g_pluginClass.registerPlugin = env->GetMethodID(cls, METHOD_REGISTER_PLUGIN, SIGNATURE_REGISTER_PLUGIN);
-    CHECK_NULL_VOID(g_pluginClass.registerPlugin);
+  g_pluginClass.registerPlugin =
+      env->GetMethodID(cls, METHOD_REGISTER_PLUGIN, SIGNATURE_REGISTER_PLUGIN);
+  CHECK_NULL_VOID(g_pluginClass.registerPlugin);
 
-    env->DeleteLocalRef(cls);
+  env->DeleteLocalRef(cls);
 }
 
-void PluginManagerJni::NativeRegister(JNIEnv* env, jobject jobj, jlong jPluginRegisterFunc, jstring jPluginPackageName)
-{
-    CHECK_NULL_VOID(env);
-    bool status = reinterpret_cast<RegisterCallback>(jPluginRegisterFunc)(env);
-    if (!status) {
-        LOGW("PluginManager NativeRegister JNI: register failed");
-        return;
-    }
+void PluginManagerJni::NativeRegister(JNIEnv *env, jobject jobj,
+                                      jlong jPluginRegisterFunc,
+                                      jstring jPluginPackageName) {
+  CHECK_NULL_VOID(env);
+  bool status = reinterpret_cast<RegisterCallback>(jPluginRegisterFunc)(env);
+  if (!status) {
+    LOGW("PluginManager NativeRegister JNI: register failed");
+    return;
+  }
 
-    const char* pluginPackageNameStr = env->GetStringUTFChars(jPluginPackageName, nullptr);
-    if (pluginPackageNameStr != nullptr) {
-        auto pluginPackageName = std::string(pluginPackageNameStr);
-        InitPlugin(pluginPackageName);
-    }
-    env->ReleaseStringUTFChars(jPluginPackageName, pluginPackageNameStr);
+  const char *pluginPackageNameStr =
+      env->GetStringUTFChars(jPluginPackageName, nullptr);
+  if (pluginPackageNameStr != nullptr) {
+    auto pluginPackageName = std::string(pluginPackageNameStr);
+    InitPlugin(pluginPackageName);
+  }
+  env->ReleaseStringUTFChars(jPluginPackageName, pluginPackageNameStr);
 }
 
-void PluginManagerJni::RegisterPlugin(RegisterCallback pluginFunc, const std::string& pluginPackageName)
-{
-    auto env = JniEnvironment::GetInstance().GetJniEnv();
-    CHECK_NULL_VOID(env);
-    CHECK_NULL_VOID(g_jobject);
-    CHECK_NULL_VOID(g_pluginClass.registerPlugin);
+void PluginManagerJni::RegisterPlugin(RegisterCallback pluginFunc,
+                                      const std::string &pluginPackageName) {
+  auto env = JniEnvironment::GetInstance().GetJniEnv();
+  CHECK_NULL_VOID(env);
+  CHECK_NULL_VOID(g_jobject);
+  CHECK_NULL_VOID(g_pluginClass.registerPlugin);
 
-    jlong jPluginFunc = reinterpret_cast<int64_t>(pluginFunc);
-    jstring jPluginPackageName = env->NewStringUTF(pluginPackageName.c_str());
-    env->CallVoidMethod(g_jobject.get(), g_pluginClass.registerPlugin, jPluginFunc, jPluginPackageName);
+  jlong jPluginFunc = reinterpret_cast<int64_t>(pluginFunc);
+  jstring jPluginPackageName = env->NewStringUTF(pluginPackageName.c_str());
+  env->CallVoidMethod(g_jobject.get(), g_pluginClass.registerPlugin,
+                      jPluginFunc, jPluginPackageName);
 
-    if (env->ExceptionCheck()) {
-        LOGE("PluginManager JNI: registerPlugin failed");
-        env->ExceptionDescribe();
-        env->ExceptionClear();
-    }
+  if (env->ExceptionCheck()) {
+    LOGE("PluginManager JNI: registerPlugin failed");
+    env->ExceptionDescribe();
+    env->ExceptionClear();
+  }
 
-    env->DeleteLocalRef(jPluginPackageName);
+  env->DeleteLocalRef(jPluginPackageName);
 }
 
-void PluginManagerJni::InitPlugin(const std::string& packageName)
-{
-    auto env = JniEnvironment::GetInstance().GetJniEnv();
-    CHECK_NULL_VOID(env);
-    CHECK_NULL_VOID(g_jobject);
-    CHECK_NULL_VOID(g_pluginClass.initPlugin);
+void PluginManagerJni::InitPlugin(const std::string &packageName) {
+  auto env = JniEnvironment::GetInstance().GetJniEnv();
+  CHECK_NULL_VOID(env);
+  CHECK_NULL_VOID(g_jobject);
+  CHECK_NULL_VOID(g_pluginClass.initPlugin);
 
-    jstring jParams = env->NewStringUTF(packageName.c_str());
-    env->CallVoidMethod(g_jobject.get(), g_pluginClass.initPlugin, jParams);
+  jstring jParams = env->NewStringUTF(packageName.c_str());
+  env->CallVoidMethod(g_jobject.get(), g_pluginClass.initPlugin, jParams);
 
-    if (env->ExceptionCheck()) {
-        LOGE("PluginManager JNI: initPlugin failed");
-        env->ExceptionDescribe();
-        env->ExceptionClear();
-    }
+  if (env->ExceptionCheck()) {
+    LOGE("PluginManager JNI: initPlugin failed");
+    env->ExceptionDescribe();
+    env->ExceptionClear();
+  }
 
-    env->DeleteLocalRef(jParams);
+  env->DeleteLocalRef(jParams);
 }
 
 } // namespace OHOS::Ace::Platform

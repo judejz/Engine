@@ -17,25 +17,24 @@
 #include "hardware/imagecodec/image_codec_log.h"
 
 namespace OHOS::ImagePlugin {
-void StateMachine::ChangeStateTo(const std::shared_ptr<State> &targetState)
-{
-    if (currState_ == targetState) {
-        LOGI("already %{public}s", currState_->stateName_.c_str());
-        return;
-    }
-    std::shared_ptr<State> lastState = currState_;
-    currState_ = targetState;
-    if (lastState == nullptr) {
-        LOGD("change to %{public}s", currState_->stateName_.c_str());
-    } else {
-        LOGD("%{public}s -> %{public}s", lastState->stateName_.c_str(), currState_->stateName_.c_str());
-        lastState->OnStateExited();
-    }
-    currState_->OnStateEntered();
+void StateMachine::ChangeStateTo(const std::shared_ptr<State> &targetState) {
+  if (currState_ == targetState) {
+    LOGI("already %{public}s", currState_->stateName_.c_str());
+    return;
+  }
+  std::shared_ptr<State> lastState = currState_;
+  currState_ = targetState;
+  if (lastState == nullptr) {
+    LOGD("change to %{public}s", currState_->stateName_.c_str());
+  } else {
+    LOGD("%{public}s -> %{public}s", lastState->stateName_.c_str(),
+         currState_->stateName_.c_str());
+    lastState->OnStateExited();
+  }
+  currState_->OnStateEntered();
 }
 
-void StateMachine::OnMsgReceived(const MsgInfo &info)
-{
-    currState_->OnMsgReceived(info);
+void StateMachine::OnMsgReceived(const MsgInfo &info) {
+  currState_->OnMsgReceived(info);
 }
 } // namespace OHOS::ImagePlugin

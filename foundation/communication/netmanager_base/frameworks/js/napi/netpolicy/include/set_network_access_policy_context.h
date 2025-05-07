@@ -28,18 +28,18 @@ namespace OHOS {
 namespace NetManagerStandard {
 class SetNetworkAccessPolicyContext : public BaseContext {
 public:
-    SetNetworkAccessPolicyContext() = delete;
-    SetNetworkAccessPolicyContext(napi_env env, EventManager *manager);
+  SetNetworkAccessPolicyContext() = delete;
+  SetNetworkAccessPolicyContext(napi_env env, EventManager *manager);
 
-    void ParseParams(napi_value *params, size_t paramsCount);
+  void ParseParams(napi_value *params, size_t paramsCount);
 
 public:
-    uint32_t uid_;
-    NetworkAccessPolicy policy_;
-    bool isReconfirmFlag_{false};
+  uint32_t uid_;
+  NetworkAccessPolicy policy_;
+  bool isReconfirmFlag_{false};
 
 private:
-    bool CheckParamsType(napi_env env, napi_value *params, size_t paramsCount);
+  bool CheckParamsType(napi_env env, napi_value *params, size_t paramsCount);
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

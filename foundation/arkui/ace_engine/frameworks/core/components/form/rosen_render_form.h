@@ -21,15 +21,15 @@
 namespace OHOS::Ace {
 
 class RosenRenderForm : public RenderForm {
-DECLARE_ACE_TYPE(RosenRenderForm, RenderForm);
+  DECLARE_ACE_TYPE(RosenRenderForm, RenderForm);
 
 public:
-    RosenRenderForm() = default;
-    ~RosenRenderForm() override = default;
+  RosenRenderForm() = default;
+  ~RosenRenderForm() override = default;
 
-    std::unique_ptr<DrawDelegate> GetDrawDelegate() override;
+  std::unique_ptr<DrawDelegate> GetDrawDelegate() override;
 
-    void RemoveChildren() override;
+  void RemoveChildren() override;
 };
 
 } // namespace OHOS::Ace

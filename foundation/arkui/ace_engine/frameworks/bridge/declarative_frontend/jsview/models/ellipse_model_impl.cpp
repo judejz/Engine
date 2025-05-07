@@ -13,17 +13,17 @@
  * limitations under the License.
  */
 
+#include "bridge/declarative_frontend/jsview/models/ellipse_model_impl.h"
 #include "base/memory/referenced.h"
 #include "bridge/declarative_frontend/jsview/js_shape_abstract.h"
-#include "bridge/declarative_frontend/jsview/models/ellipse_model_impl.h"
 #include "bridge/declarative_frontend/view_stack_processor.h"
 #include "core/components/shape/shape_component.h"
 
 namespace OHOS::Ace::Framework {
-void EllipseModelImpl::Create()
-{
-    RefPtr<Component> ellipseComponent = AceType::MakeRefPtr<OHOS::Ace::ShapeComponent>(ShapeType::ELLIPSE);
-    ViewStackProcessor::GetInstance()->ClaimElementId(ellipseComponent);
-    ViewStackProcessor::GetInstance()->Push(ellipseComponent);
+void EllipseModelImpl::Create() {
+  RefPtr<Component> ellipseComponent =
+      AceType::MakeRefPtr<OHOS::Ace::ShapeComponent>(ShapeType::ELLIPSE);
+  ViewStackProcessor::GetInstance()->ClaimElementId(ellipseComponent);
+  ViewStackProcessor::GetInstance()->Push(ellipseComponent);
 }
 } // namespace OHOS::Ace::Framework

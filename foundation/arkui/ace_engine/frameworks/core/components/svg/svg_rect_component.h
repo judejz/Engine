@@ -22,41 +22,39 @@
 namespace OHOS::Ace {
 
 class SvgRectComponent : public ComponentGroup {
-    DECLARE_ACE_TYPE(SvgRectComponent, ComponentGroup);
+  DECLARE_ACE_TYPE(SvgRectComponent, ComponentGroup);
 
 public:
-    SvgRectComponent();
-    explicit SvgRectComponent(const std::list<RefPtr<Component>>& children);
-    ~SvgRectComponent() override = default;
-    void InitDeclaration();
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Element> CreateElement() override;
-    const Dimension& GetX() const;
-    const Dimension& GetY() const;
-    const Dimension& GetRx() const;
-    const Dimension& GetRy() const;
-    const Dimension& GetWidth() const;
-    const Dimension& GetHeight() const;
-    void SetX(const Dimension& x);
-    void SetY(const Dimension& y);
-    void SetRx(const Dimension& rx);
-    void SetRy(const Dimension& ry);
-    void SetWidth(const Dimension& width);
-    void SetHeight(const Dimension& height);
-    void SetDeclaration(const RefPtr<SvgRectDeclaration>& declaration);
+  SvgRectComponent();
+  explicit SvgRectComponent(const std::list<RefPtr<Component>> &children);
+  ~SvgRectComponent() override = default;
+  void InitDeclaration();
+  RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
+  const Dimension &GetX() const;
+  const Dimension &GetY() const;
+  const Dimension &GetRx() const;
+  const Dimension &GetRy() const;
+  const Dimension &GetWidth() const;
+  const Dimension &GetHeight() const;
+  void SetX(const Dimension &x);
+  void SetY(const Dimension &y);
+  void SetRx(const Dimension &rx);
+  void SetRy(const Dimension &ry);
+  void SetWidth(const Dimension &width);
+  void SetHeight(const Dimension &height);
+  void SetDeclaration(const RefPtr<SvgRectDeclaration> &declaration);
 
-    const RefPtr<SvgRectDeclaration>& GetDeclaration() const
-    {
-        return declaration_;
-    }
+  const RefPtr<SvgRectDeclaration> &GetDeclaration() const {
+    return declaration_;
+  }
 
-    void Inherit(const RefPtr<SvgBaseDeclaration>& parent)
-    {
-        declaration_->Inherit(parent);
-    }
+  void Inherit(const RefPtr<SvgBaseDeclaration> &parent) {
+    declaration_->Inherit(parent);
+  }
 
 private:
-    RefPtr<SvgRectDeclaration> declaration_;
+  RefPtr<SvgRectDeclaration> declaration_;
 };
 
 } // namespace OHOS::Ace

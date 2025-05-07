@@ -24,15 +24,15 @@
 namespace OHOS::Ace {
 
 class IndexerElement : public ComponentGroupElement, public FocusNode {
-    DECLARE_ACE_TYPE(IndexerElement, ComponentGroupElement, FocusNode);
+  DECLARE_ACE_TYPE(IndexerElement, ComponentGroupElement, FocusNode);
 
 public:
-    void PerformBuild() override;
+  void PerformBuild() override;
 
-    bool OnKeyEvent(const KeyEvent& keyEvent) override;
+  bool OnKeyEvent(const KeyEvent &keyEvent) override;
 
 private:
-    WeakPtr<RenderIndexerItem> prevFocusedItem_;
+  WeakPtr<RenderIndexerItem> prevFocusedItem_;
 };
 
 } // namespace OHOS::Ace

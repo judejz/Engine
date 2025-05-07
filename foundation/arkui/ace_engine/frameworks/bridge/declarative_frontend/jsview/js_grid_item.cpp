@@ -27,178 +27,188 @@ namespace OHOS::Ace {
 std::unique_ptr<GridItemModel> GridItemModel::instance_ = nullptr;
 std::mutex GridItemModel::mutex_;
 
-GridItemModel* GridItemModel::GetInstance()
-{
+GridItemModel *GridItemModel::GetInstance() {
+  if (!instance_) {
+    std::lock_guard<std::mutex> lock(mutex_);
     if (!instance_) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (!instance_) {
 #ifdef NG_BUILD
-            instance_.reset(new NG::GridItemModelNG());
+      instance_.reset(new NG::GridItemModelNG());
 #else
-            if (Container::IsCurrentUseNewPipeline()) {
-                instance_.reset(new NG::GridItemModelNG());
-            } else {
-                instance_.reset(new Framework::GridItemModelImpl());
-            }
+      if (Container::IsCurrentUseNewPipeline()) {
+        instance_.reset(new NG::GridItemModelNG());
+      } else {
+        instance_.reset(new Framework::GridItemModelImpl());
+      }
 #endif
-        }
     }
-    return instance_.get();
+  }
+  return instance_.get();
 }
 
 } // namespace OHOS::Ace
 
 namespace OHOS::Ace::Framework {
 
-void JSGridItem::Create(const JSCallbackInfo& args)
-{
-    if (Container::IsCurrentUsePartialUpdate()) {
-        CreateForPartialUpdate(args);
-        return;
-    }
+void JSGridItem::Create(const JSCallbackInfo &args) {
+  if (Container::IsCurrentUsePartialUpdate()) {
+    CreateForPartialUpdate(args);
+    return;
+  }
+  GridItemModel::GetInstance()->Create(NG::GridItemStyle::NONE);
+}
+
+void JSGridItem::CreateForPartialUpdate(const JSCallbackInfo &args) {
+  if (args.Length() < 2 || !args[0]->IsFunction() || !args[1]->IsBoolean()) {
+    LOGE("parameter not valid");
     GridItemModel::GetInstance()->Create(NG::GridItemStyle::NONE);
+    return;
+  }
+
+  auto isLazy = args[1]->ToBoolean();
+  auto jsDeepRender = AceType::MakeRefPtr<JsFunction>(
+      args.This(), JSRef<JSFunc>::Cast(args[0]));
+  auto gridItemDeepRenderFunc = [execCtx = args.GetExecutionContext(),
+                                 jsDeepRenderFunc =
+                                     std::move(jsDeepRender)](int32_t elmtId) {
+    ACE_SCOPED_TRACE("JSGridItem::ExecuteDeepRender");
+    ACE_DCHECK(componentsStack_.empty());
+    JAVASCRIPT_EXECUTION_SCOPE(execCtx);
+    JSRef<JSVal> jsParams[2];
+    jsParams[0] = JSRef<JSVal>::Make(ToJSValue(elmtId));
+    jsParams[1] = JSRef<JSVal>::Make(ToJSValue(true));
+    jsDeepRenderFunc->ExecuteJS(2, jsParams);
+  };
+
+  NG::GridItemStyle gridItemStyle = NG::GridItemStyle::NONE;
+  bool versionControl =
+      Container::LessThanAPIVersion(PlatformVersion::VERSION_ELEVEN);
+  if (!versionControl && args[2]->IsObject()) {
+    JSRef<JSObject> obj = JSRef<JSObject>::Cast(args[2]);
+    JSRef<JSVal> styleObj = obj->GetProperty("style");
+    gridItemStyle =
+        styleObj->IsNumber()
+            ? static_cast<NG::GridItemStyle>(styleObj->ToNumber<int32_t>())
+            : NG::GridItemStyle::NONE;
+  }
+  GridItemModel::GetInstance()->Create(std::move(gridItemDeepRenderFunc),
+                                       isLazy, gridItemStyle);
 }
 
-void JSGridItem::CreateForPartialUpdate(const JSCallbackInfo& args)
-{
-    if (args.Length() < 2 || !args[0]->IsFunction() || !args[1]->IsBoolean()) {
-        LOGE("parameter not valid");
-        GridItemModel::GetInstance()->Create(NG::GridItemStyle::NONE);
-        return;
-    }
+void JSGridItem::SetColumnStart(int32_t columnStart) {
+  GridItemModel::GetInstance()->SetColumnStart(columnStart);
+}
 
-    auto isLazy = args[1]->ToBoolean();
-    auto jsDeepRender = AceType::MakeRefPtr<JsFunction>(args.This(), JSRef<JSFunc>::Cast(args[0]));
-    auto gridItemDeepRenderFunc = [execCtx = args.GetExecutionContext(), jsDeepRenderFunc = std::move(jsDeepRender)](
-                                      int32_t elmtId) {
-        ACE_SCOPED_TRACE("JSGridItem::ExecuteDeepRender");
-        ACE_DCHECK(componentsStack_.empty());
-        JAVASCRIPT_EXECUTION_SCOPE(execCtx);
-        JSRef<JSVal> jsParams[2];
-        jsParams[0] = JSRef<JSVal>::Make(ToJSValue(elmtId));
-        jsParams[1] = JSRef<JSVal>::Make(ToJSValue(true));
-        jsDeepRenderFunc->ExecuteJS(2, jsParams);
+void JSGridItem::SetColumnEnd(int32_t columnEnd) {
+  GridItemModel::GetInstance()->SetColumnEnd(columnEnd);
+}
+
+void JSGridItem::SetRowStart(int32_t rowStart) {
+  GridItemModel::GetInstance()->SetRowStart(rowStart);
+}
+
+void JSGridItem::SetRowEnd(int32_t rowEnd) {
+  GridItemModel::GetInstance()->SetRowEnd(rowEnd);
+}
+
+void JSGridItem::ForceRebuild(bool forceRebuild) {
+  GridItemModel::GetInstance()->SetForceRebuild(forceRebuild);
+}
+
+void JSGridItem::SetSelectable(const JSCallbackInfo &info) {
+  if (info.Length() < 1) {
+    return;
+  }
+  bool selectable = true;
+  if (info[0]->IsBoolean()) {
+    selectable = info[0]->ToBoolean();
+  }
+  GridItemModel::GetInstance()->SetSelectable(selectable);
+}
+
+void JSGridItem::SelectCallback(const JSCallbackInfo &args) {
+  if (!args[0]->IsFunction()) {
+    return;
+  }
+
+  RefPtr<JsMouseFunction> jsOnSelectFunc =
+      AceType::MakeRefPtr<JsMouseFunction>(JSRef<JSFunc>::Cast(args[0]));
+  WeakPtr<NG::FrameNode> targetNode = AceType::WeakClaim(
+      NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
+  auto onSelectId = [execCtx = args.GetExecutionContext(),
+                     func = std::move(jsOnSelectFunc),
+                     node = targetNode](bool isSelected) {
+    JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
+    PipelineContext::SetCallBackNode(node);
+    func->SelectExecute(isSelected);
+  };
+  GridItemModel::GetInstance()->SetOnSelect(std::move(onSelectId));
+}
+
+void JSGridItem::SetSelected(const JSCallbackInfo &info) {
+  if (info.Length() < 1) {
+    return;
+  }
+  bool select = false;
+  if (info[0]->IsBoolean()) {
+    select = info[0]->ToBoolean();
+  }
+  GridItemModel::GetInstance()->SetSelected(select);
+
+  if (info.Length() > 1 && info[1]->IsFunction()) {
+    auto jsFunc = AceType::MakeRefPtr<JsFunction>(JSRef<JSObject>(),
+                                                  JSRef<JSFunc>::Cast(info[1]));
+    auto targetNode = AceType::WeakClaim(
+        NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
+    auto changeEvent = [execCtx = info.GetExecutionContext(),
+                        func = std::move(jsFunc),
+                        node = targetNode](bool param) {
+      JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
+      ACE_SCORING_EVENT("GridItem.ChangeEvent");
+      auto newJSVal = JSRef<JSVal>::Make(ToJSValue(param));
+      PipelineContext::SetCallBackNode(node);
+      func->ExecuteJS(1, &newJSVal);
     };
-
-    NG::GridItemStyle gridItemStyle = NG::GridItemStyle::NONE;
-    bool versionControl = Container::LessThanAPIVersion(PlatformVersion::VERSION_ELEVEN);
-    if (!versionControl && args[2]->IsObject()) {
-        JSRef<JSObject> obj = JSRef<JSObject>::Cast(args[2]);
-        JSRef<JSVal> styleObj = obj->GetProperty("style");
-        gridItemStyle = styleObj->IsNumber() ? static_cast<NG::GridItemStyle>(styleObj->ToNumber<int32_t>())
-                                             : NG::GridItemStyle::NONE;
-    }
-    GridItemModel::GetInstance()->Create(std::move(gridItemDeepRenderFunc), isLazy, gridItemStyle);
+    GridItemModel::GetInstance()->SetSelectChangeEvent(std::move(changeEvent));
+  }
 }
 
-void JSGridItem::SetColumnStart(int32_t columnStart)
-{
-    GridItemModel::GetInstance()->SetColumnStart(columnStart);
-}
+void JSGridItem::JSBind(BindingTarget globalObj) {
+  JSClass<JSGridItem>::Declare("GridItem");
 
-void JSGridItem::SetColumnEnd(int32_t columnEnd)
-{
-    GridItemModel::GetInstance()->SetColumnEnd(columnEnd);
-}
+  MethodOptions opt = MethodOptions::NONE;
+  JSClass<JSGridItem>::StaticMethod("create", &JSGridItem::Create, opt);
+  JSClass<JSGridItem>::StaticMethod("columnStart", &JSGridItem::SetColumnStart,
+                                    opt);
+  JSClass<JSGridItem>::StaticMethod("columnEnd", &JSGridItem::SetColumnEnd,
+                                    opt);
+  JSClass<JSGridItem>::StaticMethod("rowStart", &JSGridItem::SetRowStart, opt);
+  JSClass<JSGridItem>::StaticMethod("rowEnd", &JSGridItem::SetRowEnd, opt);
+  JSClass<JSGridItem>::StaticMethod("forceRebuild", &JSGridItem::ForceRebuild,
+                                    opt);
+  JSClass<JSGridItem>::StaticMethod("selectable", &JSGridItem::SetSelectable,
+                                    opt);
+  JSClass<JSGridItem>::StaticMethod("onSelect", &JSGridItem::SelectCallback);
+  JSClass<JSGridItem>::StaticMethod("width", &JSGridItem::SetGridItemWidth);
+  JSClass<JSGridItem>::StaticMethod("height", &JSGridItem::SetGridItemHeight);
+  JSClass<JSGridItem>::StaticMethod("selected", &JSGridItem::SetSelected);
+  JSClass<JSGridItem>::StaticMethod("onClick", &JSInteractableView::JsOnClick);
+  JSClass<JSGridItem>::StaticMethod("onAttach",
+                                    &JSInteractableView::JsOnAttach);
+  JSClass<JSGridItem>::StaticMethod("onAppear",
+                                    &JSInteractableView::JsOnAppear);
+  JSClass<JSGridItem>::StaticMethod("onDetach",
+                                    &JSInteractableView::JsOnDetach);
+  JSClass<JSGridItem>::StaticMethod("onDisAppear",
+                                    &JSInteractableView::JsOnDisAppear);
+  JSClass<JSGridItem>::StaticMethod("onTouch", &JSInteractableView::JsOnTouch);
+  JSClass<JSGridItem>::StaticMethod("onHover", &JSInteractableView::JsOnHover);
+  JSClass<JSGridItem>::StaticMethod("onKeyEvent", &JSInteractableView::JsOnKey);
+  JSClass<JSGridItem>::StaticMethod("onDeleteEvent",
+                                    &JSInteractableView::JsOnDelete);
+  JSClass<JSGridItem>::StaticMethod("remoteMessage",
+                                    &JSInteractableView::JsCommonRemoteMessage);
 
-void JSGridItem::SetRowStart(int32_t rowStart)
-{
-    GridItemModel::GetInstance()->SetRowStart(rowStart);
-}
-
-void JSGridItem::SetRowEnd(int32_t rowEnd)
-{
-    GridItemModel::GetInstance()->SetRowEnd(rowEnd);
-}
-
-void JSGridItem::ForceRebuild(bool forceRebuild)
-{
-    GridItemModel::GetInstance()->SetForceRebuild(forceRebuild);
-}
-
-void JSGridItem::SetSelectable(const JSCallbackInfo& info)
-{
-    if (info.Length() < 1) {
-        return;
-    }
-    bool selectable = true;
-    if (info[0]->IsBoolean()) {
-        selectable = info[0]->ToBoolean();
-    }
-    GridItemModel::GetInstance()->SetSelectable(selectable);
-}
-
-void JSGridItem::SelectCallback(const JSCallbackInfo& args)
-{
-    if (!args[0]->IsFunction()) {
-        return;
-    }
-
-    RefPtr<JsMouseFunction> jsOnSelectFunc = AceType::MakeRefPtr<JsMouseFunction>(JSRef<JSFunc>::Cast(args[0]));
-    WeakPtr<NG::FrameNode> targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
-    auto onSelectId = [execCtx = args.GetExecutionContext(), func = std::move(jsOnSelectFunc), node = targetNode](
-                          bool isSelected) {
-        JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
-        PipelineContext::SetCallBackNode(node);
-        func->SelectExecute(isSelected);
-    };
-    GridItemModel::GetInstance()->SetOnSelect(std::move(onSelectId));
-}
-
-void JSGridItem::SetSelected(const JSCallbackInfo& info)
-{
-    if (info.Length() < 1) {
-        return;
-    }
-    bool select = false;
-    if (info[0]->IsBoolean()) {
-        select = info[0]->ToBoolean();
-    }
-    GridItemModel::GetInstance()->SetSelected(select);
-
-    if (info.Length() > 1 && info[1]->IsFunction()) {
-        auto jsFunc = AceType::MakeRefPtr<JsFunction>(JSRef<JSObject>(), JSRef<JSFunc>::Cast(info[1]));
-        auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
-        auto changeEvent = [execCtx = info.GetExecutionContext(), func = std::move(jsFunc), node = targetNode](
-                               bool param) {
-            JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
-            ACE_SCORING_EVENT("GridItem.ChangeEvent");
-            auto newJSVal = JSRef<JSVal>::Make(ToJSValue(param));
-            PipelineContext::SetCallBackNode(node);
-            func->ExecuteJS(1, &newJSVal);
-        };
-        GridItemModel::GetInstance()->SetSelectChangeEvent(std::move(changeEvent));
-    }
-}
-
-void JSGridItem::JSBind(BindingTarget globalObj)
-{
-    JSClass<JSGridItem>::Declare("GridItem");
-
-    MethodOptions opt = MethodOptions::NONE;
-    JSClass<JSGridItem>::StaticMethod("create", &JSGridItem::Create, opt);
-    JSClass<JSGridItem>::StaticMethod("columnStart", &JSGridItem::SetColumnStart, opt);
-    JSClass<JSGridItem>::StaticMethod("columnEnd", &JSGridItem::SetColumnEnd, opt);
-    JSClass<JSGridItem>::StaticMethod("rowStart", &JSGridItem::SetRowStart, opt);
-    JSClass<JSGridItem>::StaticMethod("rowEnd", &JSGridItem::SetRowEnd, opt);
-    JSClass<JSGridItem>::StaticMethod("forceRebuild", &JSGridItem::ForceRebuild, opt);
-    JSClass<JSGridItem>::StaticMethod("selectable", &JSGridItem::SetSelectable, opt);
-    JSClass<JSGridItem>::StaticMethod("onSelect", &JSGridItem::SelectCallback);
-    JSClass<JSGridItem>::StaticMethod("width", &JSGridItem::SetGridItemWidth);
-    JSClass<JSGridItem>::StaticMethod("height", &JSGridItem::SetGridItemHeight);
-    JSClass<JSGridItem>::StaticMethod("selected", &JSGridItem::SetSelected);
-    JSClass<JSGridItem>::StaticMethod("onClick", &JSInteractableView::JsOnClick);
-    JSClass<JSGridItem>::StaticMethod("onAttach", &JSInteractableView::JsOnAttach);
-    JSClass<JSGridItem>::StaticMethod("onAppear", &JSInteractableView::JsOnAppear);
-    JSClass<JSGridItem>::StaticMethod("onDetach", &JSInteractableView::JsOnDetach);
-    JSClass<JSGridItem>::StaticMethod("onDisAppear", &JSInteractableView::JsOnDisAppear);
-    JSClass<JSGridItem>::StaticMethod("onTouch", &JSInteractableView::JsOnTouch);
-    JSClass<JSGridItem>::StaticMethod("onHover", &JSInteractableView::JsOnHover);
-    JSClass<JSGridItem>::StaticMethod("onKeyEvent", &JSInteractableView::JsOnKey);
-    JSClass<JSGridItem>::StaticMethod("onDeleteEvent", &JSInteractableView::JsOnDelete);
-    JSClass<JSGridItem>::StaticMethod("remoteMessage", &JSInteractableView::JsCommonRemoteMessage);
-
-    JSClass<JSGridItem>::InheritAndBind<JSContainerBase>(globalObj);
+  JSClass<JSGridItem>::InheritAndBind<JSContainerBase>(globalObj);
 }
 
 } // namespace OHOS::Ace::Framework

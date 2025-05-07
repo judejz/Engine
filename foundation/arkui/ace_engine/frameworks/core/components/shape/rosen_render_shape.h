@@ -29,34 +29,35 @@
 namespace OHOS::Ace {
 
 class RosenRenderShape : public RenderShape {
-    DECLARE_ACE_TYPE(RosenRenderShape, RenderShape);
+  DECLARE_ACE_TYPE(RosenRenderShape, RenderShape);
 
 public:
-    void Paint(RenderContext& context, const Offset& offset) override;
-    Size CalcSize() override;
+  void Paint(RenderContext &context, const Offset &offset) override;
+  Size CalcSize() override;
 #ifndef USE_ROSEN_DRAWING
-    void PaintOnCanvas(SkCanvas* skCanvas, const Offset& offset);
+  void PaintOnCanvas(SkCanvas *skCanvas, const Offset &offset);
 #else
-    void PaintOnCanvas(RSCanvas* canvas, const Offset& offset);
+  void PaintOnCanvas(RSCanvas *canvas, const Offset &offset);
 #endif
 
 private:
-    Size CreateRect();
-    Size CreateCircle();
-    Size CreateEllipse();
-    Size CreatePolygon(bool needClose);
-    Size CreatePath();
+  Size CreateRect();
+  Size CreateCircle();
+  Size CreateEllipse();
+  Size CreatePolygon(bool needClose);
+  Size CreatePath();
 #ifndef USE_ROSEN_DRAWING
-    void DrawStroke(SkCanvas* skCanvas, const SkPath& path);
+  void DrawStroke(SkCanvas *skCanvas, const SkPath &path);
 #else
-    void DrawStroke(RSCanvas* canvas, const RSPath& path);
+  void DrawStroke(RSCanvas *canvas, const RSPath &path);
 #endif
-    float GetFloatRadiusValue(const Dimension& src, const Dimension& dest, bool isVertical);
+  float GetFloatRadiusValue(const Dimension &src, const Dimension &dest,
+                            bool isVertical);
 
 #ifndef USE_ROSEN_DRAWING
-    SkPath path_;
+  SkPath path_;
 #else
-    RSRecordingPath path_;
+  RSRecordingPath path_;
 #endif
 };
 

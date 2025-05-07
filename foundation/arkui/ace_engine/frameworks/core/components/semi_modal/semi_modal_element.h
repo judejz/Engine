@@ -23,29 +23,29 @@
 namespace OHOS::Ace {
 
 class SemiModalElement : public SoleChildElement {
-    DECLARE_ACE_TYPE(SemiModalElement, SoleChildElement);
+  DECLARE_ACE_TYPE(SemiModalElement, SoleChildElement);
 
 public:
-    void AnimateToFullWindow(int32_t duration);
+  void AnimateToFullWindow(int32_t duration);
 
-    const Color& GetBackgroundColor() const;
+  const Color &GetBackgroundColor() const;
 
-    bool IsFullWindow() const;
+  bool IsFullWindow() const;
 
-    void SetFullWindow(bool fullWindow);
+  void SetFullWindow(bool fullWindow);
 
-    void UpdateSystemBarHeight(double statusBar, double navigationBar);
+  void UpdateSystemBarHeight(double statusBar, double navigationBar);
 
-    RefPtr<OverlayElement> GetOverlayElement() const;
+  RefPtr<OverlayElement> GetOverlayElement() const;
 
-    RefPtr<StageElement> GetStageElement() const;
+  RefPtr<StageElement> GetStageElement() const;
 
-    void AnimateToExitApp() const;
+  void AnimateToExitApp() const;
 
 private:
-    void UpdateStatusBarHeight(const RefPtr<Element>& column, double height);
-    void UpdateNavigationBarHeight(const RefPtr<Element>& column, double height);
-    bool fullWindow_ = false;
+  void UpdateStatusBarHeight(const RefPtr<Element> &column, double height);
+  void UpdateNavigationBarHeight(const RefPtr<Element> &column, double height);
+  bool fullWindow_ = false;
 };
 
 } // namespace OHOS::Ace

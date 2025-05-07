@@ -22,9 +22,9 @@ namespace OHOS {
 namespace UDMF {
 class API_EXPORT Video : public File {
 public:
-    Video();
-    explicit Video(const std::string &uri);
-    Video(UDType type, ValueType value);
+  Video();
+  explicit Video(const std::string &uri);
+  Video(UDType type, ValueType value);
 };
 } // namespace UDMF
 } // namespace OHOS

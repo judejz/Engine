@@ -22,33 +22,26 @@
 namespace OHOS::Ace {
 
 class ACE_FORCE_EXPORT ProxyComponent : public SoleChildComponent {
-    DECLARE_ACE_TYPE(ProxyComponent, SoleChildComponent);
+  DECLARE_ACE_TYPE(ProxyComponent, SoleChildComponent);
 
 public:
-    ProxyComponent() = default;
-    explicit ProxyComponent(const RefPtr<Component>& child) : SoleChildComponent(child) {}
-    ~ProxyComponent() override = default;
+  ProxyComponent() = default;
+  explicit ProxyComponent(const RefPtr<Component> &child)
+      : SoleChildComponent(child) {}
+  ~ProxyComponent() override = default;
 
-    RefPtr<RenderNode> CreateRenderNode() override
-    {
-        return RenderProxy::Create();
-    }
+  RefPtr<RenderNode> CreateRenderNode() override {
+    return RenderProxy::Create();
+  }
 
-    RefPtr<Element> CreateElement() override;
+  RefPtr<Element> CreateElement() override;
 
-    void SetPassMinSize(bool flag)
-    {
-        passMinSize_ = flag;
-    }
+  void SetPassMinSize(bool flag) { passMinSize_ = flag; }
 
-    bool GetPassMinSize()
-    {
-        return passMinSize_;
-    }
+  bool GetPassMinSize() { return passMinSize_; }
 
 private:
-    bool passMinSize_ = true;
-
+  bool passMinSize_ = true;
 };
 
 } // namespace OHOS::Ace

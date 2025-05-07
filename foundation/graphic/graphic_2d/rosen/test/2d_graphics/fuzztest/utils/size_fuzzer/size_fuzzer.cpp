@@ -25,62 +25,63 @@
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
-void SizeFuzzTest000(const uint8_t* data, size_t size)
-{
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+void SizeFuzzTest000(const uint8_t *data, size_t size) {
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    scalar w = GetObject<scalar>();
-    scalar h = GetObject<scalar>();
+  scalar w = GetObject<scalar>();
+  scalar h = GetObject<scalar>();
 
-    SizeF sizef;
-    SizeF sizef1 = SizeF(w, h);
-    SizeF sizef2 = SizeF(sizef1);
+  SizeF sizef;
+  SizeF sizef1 = SizeF(w, h);
+  SizeF sizef2 = SizeF(sizef1);
 
-    sizef.IsZero();
-    sizef.IsEmpty();
-    sizef.SetWidth(w);
-    sizef.SetHeight(h);
-    sizef.Width();
-    sizef.Height();
-    if (sizef1 == sizef2) {}
-    if (sizef1 != sizef2) {}
+  sizef.IsZero();
+  sizef.IsEmpty();
+  sizef.SetWidth(w);
+  sizef.SetHeight(h);
+  sizef.Width();
+  sizef.Height();
+  if (sizef1 == sizef2) {
+  }
+  if (sizef1 != sizef2) {
+  }
 }
 
-void SizeFuzzTest001(const uint8_t* data, size_t size)
-{
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+void SizeFuzzTest001(const uint8_t *data, size_t size) {
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    int w = GetObject<int>();
-    int h = GetObject<int>();
+  int w = GetObject<int>();
+  int h = GetObject<int>();
 
-    SizeI s;
-    SizeI s1 = SizeI(w, h);
-    SizeI s2 = SizeI(s1);
+  SizeI s;
+  SizeI s1 = SizeI(w, h);
+  SizeI s2 = SizeI(s1);
 
-    s.IsZero();
-    s.IsEmpty();
-    s.SetWidth(w);
-    s.SetHeight(h);
-    s.Width();
-    s.Height();
-    if (s1 == s2) {}
-    if (s1 != s2) {}
+  s.IsZero();
+  s.IsEmpty();
+  s.SetWidth(w);
+  s.SetHeight(h);
+  s.Width();
+  s.Height();
+  if (s1 == s2) {
+  }
+  if (s1 != s2) {
+  }
 }
 } // namespace Drawing
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::Drawing::SizeFuzzTest000(data, size);
-    OHOS::Rosen::Drawing::SizeFuzzTest001(data, size);
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::Drawing::SizeFuzzTest000(data, size);
+  OHOS::Rosen::Drawing::SizeFuzzTest001(data, size);
 
-    return 0;
+  return 0;
 }

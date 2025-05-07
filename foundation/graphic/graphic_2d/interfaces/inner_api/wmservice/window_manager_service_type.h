@@ -23,32 +23,33 @@
 
 namespace OHOS {
 enum WMSDisplayDirection {
-    WMS_DISPLAY_DIRECTION_DOWN = 0,
-    WMS_DISPLAY_DIRECTION_LEFT = 1,
-    WMS_DISPLAY_DIRECTION_UP = 2,
-    WMS_DISPLAY_DIRECTION_RIGHT = 3,
+  WMS_DISPLAY_DIRECTION_DOWN = 0,
+  WMS_DISPLAY_DIRECTION_LEFT = 1,
+  WMS_DISPLAY_DIRECTION_UP = 2,
+  WMS_DISPLAY_DIRECTION_RIGHT = 3,
 };
 
-using DisplayDirectionChangeFunc = std::function<void(WMSDisplayDirection newDirection)>;
+using DisplayDirectionChangeFunc =
+    std::function<void(WMSDisplayDirection newDirection)>;
 
 struct WMSImageInfo {
-    GSError wret;
-    int32_t fd;
-    uint32_t width;
-    uint32_t height;
-    uint32_t stride;
-    uint32_t format;
-    uint64_t timestamp;
+  GSError wret;
+  int32_t fd;
+  uint32_t width;
+  uint32_t height;
+  uint32_t stride;
+  uint32_t format;
+  uint64_t timestamp;
 };
 
 struct PowerStatus {
-    GSError wret;
-    DispPowerStatus status;
+  GSError wret;
+  DispPowerStatus status;
 };
 
 struct Backlight {
-    GSError wret;
-    uint32_t level;
+  GSError wret;
+  uint32_t level;
 };
 
 using PromiseWMError = Promise<WMError>;

@@ -18,14 +18,15 @@
 #include "ability_manager_client.h"
 
 namespace OHOS::Ace {
-int32_t PluginUtilsImpl::StartAbility(
-    const std::string& bundleName, const std::string& abilityName, const std::string& params)
-{
-    AAFwk::Want want;
-    AppExecFwk::ElementName element("", bundleName, abilityName);
-    want.SetElement(element);
-    want.SetParam("params", params);
-    int32_t error = AAFwk::AbilityManagerClient::GetInstance()->StartAbility(want);
-    return error;
+int32_t PluginUtilsImpl::StartAbility(const std::string &bundleName,
+                                      const std::string &abilityName,
+                                      const std::string &params) {
+  AAFwk::Want want;
+  AppExecFwk::ElementName element("", bundleName, abilityName);
+  want.SetElement(element);
+  want.SetParam("params", params);
+  int32_t error =
+      AAFwk::AbilityManagerClient::GetInstance()->StartAbility(want);
+  return error;
 }
 } // namespace OHOS::Ace

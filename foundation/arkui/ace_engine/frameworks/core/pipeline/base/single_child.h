@@ -22,46 +22,41 @@
 namespace OHOS::Ace {
 
 class SingleChild : public virtual AceType {
-    DECLARE_ACE_TYPE(SingleChild, AceType);
+  DECLARE_ACE_TYPE(SingleChild, AceType);
 
 public:
-    SingleChild() = default;
-    explicit SingleChild(const RefPtr<Component>& child) : child_(child) {}
-    ~SingleChild() override = default;
+  SingleChild() = default;
+  explicit SingleChild(const RefPtr<Component> &child) : child_(child) {}
+  ~SingleChild() override = default;
 
-    const RefPtr<Component>& GetChild() const
-    {
-        return child_;
+  const RefPtr<Component> &GetChild() const { return child_; }
+
+  void SetChild(const RefPtr<Component> &child) {
+    SetChildDirectly(child);
+    if (child) {
+      OnChildAdded(child);
+    }
+  }
+
+  void SetChildDirectly(const RefPtr<Component> &child) {
+    // Clear preview child's parent.
+    if (child_) {
+      child_->SetParent(nullptr);
     }
 
-    void SetChild(const RefPtr<Component>& child)
-    {
-        SetChildDirectly(child);
-        if (child) {
-            OnChildAdded(child);
-        }
+    child_ = child;
+
+    // Set current child's parent.
+    if (child) {
+      auto parent = AceType::DynamicCast<Component>(this);
+      child->SetParent(WeakClaim(parent));
     }
+  }
 
-    void SetChildDirectly(const RefPtr<Component>& child)
-    {
-        // Clear preview child's parent.
-        if (child_) {
-            child_->SetParent(nullptr);
-        }
-
-        child_ = child;
-
-        // Set current child's parent.
-        if (child) {
-            auto parent = AceType::DynamicCast<Component>(this);
-            child->SetParent(WeakClaim(parent));
-        }
-    }
-
-    virtual void OnChildAdded(const RefPtr<Component>& child) {}
+  virtual void OnChildAdded(const RefPtr<Component> &child) {}
 
 private:
-    RefPtr<Component> child_;
+  RefPtr<Component> child_;
 };
 
 } // namespace OHOS::Ace

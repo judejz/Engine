@@ -25,64 +25,60 @@
 namespace OHOS::Ace {
 
 class ContainerModalComponent : public SoleChildComponent {
-    DECLARE_ACE_TYPE(ContainerModalComponent, SoleChildComponent);
+  DECLARE_ACE_TYPE(ContainerModalComponent, SoleChildComponent);
 
 public:
-    explicit ContainerModalComponent(const WeakPtr<PipelineContext>& context)
-    {
-        context_ = context;
-        auto pipelineContext = context_.Upgrade();
-        if (pipelineContext) {
-            isDeclarative_ = pipelineContext->GetIsDeclarative();
-        }
+  explicit ContainerModalComponent(const WeakPtr<PipelineContext> &context) {
+    context_ = context;
+    auto pipelineContext = context_.Upgrade();
+    if (pipelineContext) {
+      isDeclarative_ = pipelineContext->GetIsDeclarative();
     }
+  }
 
-    ~ContainerModalComponent() override = default;
-    static RefPtr<Component> Create(const WeakPtr<PipelineContext>& context, const RefPtr<Component>& child);
-    RefPtr<Element> CreateElement() override;
-    RefPtr<RenderNode> CreateRenderNode() override;
-    void BuildInnerChild();
-    std::list<RefPtr<Component>> BuildTitleChildren(bool isFloating, bool isFocus = true, bool isFullWindow = true);
+  ~ContainerModalComponent() override = default;
+  static RefPtr<Component> Create(const WeakPtr<PipelineContext> &context,
+                                  const RefPtr<Component> &child);
+  RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
+  void BuildInnerChild();
+  std::list<RefPtr<Component>> BuildTitleChildren(bool isFloating,
+                                                  bool isFocus = true,
+                                                  bool isFullWindow = true);
 
-    RefPtr<ImageComponent> GetTitleIcon() const
-    {
-        return titleIcon_;
-    }
+  RefPtr<ImageComponent> GetTitleIcon() const { return titleIcon_; }
 
-    RefPtr<TextComponent> GetTitleLabel() const
-    {
-        return titleLabel_;
-    }
+  RefPtr<TextComponent> GetTitleLabel() const { return titleLabel_; }
 
-    void SetTitleButtonHide(bool hideSplit, bool hideMaximize, bool hideMinimize)
-    {
-        hideSplit_ = hideSplit;
-        hideMaximize_ = hideMaximize;
-        hideMinimize_ = hideMinimize;
-    }
+  void SetTitleButtonHide(bool hideSplit, bool hideMaximize,
+                          bool hideMinimize) {
+    hideSplit_ = hideSplit;
+    hideMaximize_ = hideMaximize;
+    hideMinimize_ = hideMinimize;
+  }
 
-    bool GetSplitButtonHide() const
-    {
-        return hideSplit_;
-    }
+  bool GetSplitButtonHide() const { return hideSplit_; }
 
 private:
-    RefPtr<Component> BuildTitle();
-    RefPtr<Component> BuildFloatingTitle();
-    RefPtr<Component> BuildContent();
-    RefPtr<Component> BuildControlButton(
-        InternalResource::ResourceId icon, std::function<void()>&& clickCallback, bool isFocus, bool isFloating);
-    void CreateAccessibilityNode(const std::string& tag, int32_t nodeId, int32_t parentNodeId);
-    static RefPtr<Component> SetPadding(
-        const RefPtr<Component>& component, const Dimension& leftPadding, const Dimension& rightPadding);
+  RefPtr<Component> BuildTitle();
+  RefPtr<Component> BuildFloatingTitle();
+  RefPtr<Component> BuildContent();
+  RefPtr<Component> BuildControlButton(InternalResource::ResourceId icon,
+                                       std::function<void()> &&clickCallback,
+                                       bool isFocus, bool isFloating);
+  void CreateAccessibilityNode(const std::string &tag, int32_t nodeId,
+                               int32_t parentNodeId);
+  static RefPtr<Component> SetPadding(const RefPtr<Component> &component,
+                                      const Dimension &leftPadding,
+                                      const Dimension &rightPadding);
 
-    WeakPtr<PipelineContext> context_;
-    RefPtr<ImageComponent> titleIcon_;
-    RefPtr<TextComponent> titleLabel_;
-    bool isDeclarative_ = true;
-    bool hideSplit_ = false;
-    bool hideMaximize_ = false;
-    bool hideMinimize_ = false;
+  WeakPtr<PipelineContext> context_;
+  RefPtr<ImageComponent> titleIcon_;
+  RefPtr<TextComponent> titleLabel_;
+  bool isDeclarative_ = true;
+  bool hideSplit_ = false;
+  bool hideMaximize_ = false;
+  bool hideMinimize_ = false;
 };
 
 } // namespace OHOS::Ace

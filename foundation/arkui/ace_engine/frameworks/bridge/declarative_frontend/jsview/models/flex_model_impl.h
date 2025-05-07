@@ -22,32 +22,32 @@ namespace OHOS::Ace::Framework {
 
 class FlexModelImpl : public FlexModel {
 public:
-    void CreateFlexRow() override;
+  void CreateFlexRow() override;
 
-    void CreateWrap() override;
+  void CreateWrap() override;
 
-    void SetDirection(FlexDirection direction) override;
-    void SetWrapDirection(WrapDirection direction) override;
+  void SetDirection(FlexDirection direction) override;
+  void SetWrapDirection(WrapDirection direction) override;
 
-    void SetMainAxisAlign(FlexAlign flexAlign) override;
-    void SetWrapMainAlignment(WrapAlignment value) override;
+  void SetMainAxisAlign(FlexAlign flexAlign) override;
+  void SetWrapMainAlignment(WrapAlignment value) override;
 
-    void SetCrossAxisAlign(FlexAlign flexAlign) override;
-    void SetWrapCrossAlignment(WrapAlignment value) override;
+  void SetCrossAxisAlign(FlexAlign flexAlign) override;
+  void SetWrapCrossAlignment(WrapAlignment value) override;
 
-    void SetAlignItems(int32_t value) override;
+  void SetAlignItems(int32_t value) override;
 
-    void SetWrapAlignment(WrapAlignment value) override;
+  void SetWrapAlignment(WrapAlignment value) override;
 
-    void SetFlexWidth() override;
-    void SetFlexHeight() override;
-    void SetHasHeight() override;
-    void SetHasWidth() override;
+  void SetFlexWidth() override;
+  void SetFlexHeight() override;
+  void SetHasHeight() override;
+  void SetHasWidth() override;
 
-    void SetJustifyContent(int32_t value) override;
-    void SetAlignContent(int32_t value) override;
-    void SetMainSpace(const std::optional<Dimension>& space) override {};
-    void SetCrossSpace(const std::optional<Dimension>& space) override {};
+  void SetJustifyContent(int32_t value) override;
+  void SetAlignContent(int32_t value) override;
+  void SetMainSpace(const std::optional<Dimension> &space) override{};
+  void SetCrossSpace(const std::optional<Dimension> &space) override{};
 };
 
 } // namespace OHOS::Ace::Framework

@@ -23,58 +23,51 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT StepperItemPattern : public Pattern {
-    DECLARE_ACE_TYPE(StepperItemPattern, Pattern);
+  DECLARE_ACE_TYPE(StepperItemPattern, Pattern);
 
 public:
-    StepperItemPattern() = default;
-    ~StepperItemPattern() override = default;
+  StepperItemPattern() = default;
+  ~StepperItemPattern() override = default;
 
-    RefPtr<LayoutProperty> CreateLayoutProperty() override
-    {
-        return MakeRefPtr<StepperItemLayoutProperty>();
-    }
+  RefPtr<LayoutProperty> CreateLayoutProperty() override {
+    return MakeRefPtr<StepperItemLayoutProperty>();
+  }
 
-    bool IsAtomicNode() const override
-    {
-        return false;
-    }
+  bool IsAtomicNode() const override { return false; }
 
-    void OnModifyDone() override
-    {
-        Pattern::OnModifyDone();
-        if (isFirstCreate) {
-            isFirstCreate = false;
-        } else {
-            auto hostNode = DynamicCast<FrameNode>(GetHost());
-            CHECK_NULL_VOID(hostNode);
-            auto swiperNode = DynamicCast<FrameNode>(hostNode->GetParent());
-            auto stepperNode = DynamicCast<StepperNode>(swiperNode->GetParent());
-            stepperNode->MarkModifyDone();
-        }
+  void OnModifyDone() override {
+    Pattern::OnModifyDone();
+    if (isFirstCreate) {
+      isFirstCreate = false;
+    } else {
+      auto hostNode = DynamicCast<FrameNode>(GetHost());
+      CHECK_NULL_VOID(hostNode);
+      auto swiperNode = DynamicCast<FrameNode>(hostNode->GetParent());
+      auto stepperNode = DynamicCast<StepperNode>(swiperNode->GetParent());
+      stepperNode->MarkModifyDone();
     }
+  }
 
-    FocusPattern GetFocusPattern() const override
-    {
-        return { FocusType::SCOPE, true };
-    }
+  FocusPattern GetFocusPattern() const override {
+    return {FocusType::SCOPE, true};
+  }
 
-    // This function is now for fast previews
-    void OnMountToParentDone() override
-    {
-        auto hostNode = DynamicCast<FrameNode>(GetHost());
-        CHECK_NULL_VOID(hostNode);
-        auto swiperNode = DynamicCast<FrameNode>(hostNode->GetParent());
-        CHECK_NULL_VOID(swiperNode);
-        auto stepperNode = DynamicCast<StepperNode>(swiperNode->GetParent());
-        CHECK_NULL_VOID(stepperNode);
-        auto stepperPattern = stepperNode->GetPattern<StepperPattern>();
-        CHECK_NULL_VOID(stepperPattern);
-        stepperPattern->OnModifyDone();
-    }
+  // This function is now for fast previews
+  void OnMountToParentDone() override {
+    auto hostNode = DynamicCast<FrameNode>(GetHost());
+    CHECK_NULL_VOID(hostNode);
+    auto swiperNode = DynamicCast<FrameNode>(hostNode->GetParent());
+    CHECK_NULL_VOID(swiperNode);
+    auto stepperNode = DynamicCast<StepperNode>(swiperNode->GetParent());
+    CHECK_NULL_VOID(stepperNode);
+    auto stepperPattern = stepperNode->GetPattern<StepperPattern>();
+    CHECK_NULL_VOID(stepperPattern);
+    stepperPattern->OnModifyDone();
+  }
 
 private:
-    bool isFirstCreate = true;
-    ACE_DISALLOW_COPY_AND_MOVE(StepperItemPattern);
+  bool isFirstCreate = true;
+  ACE_DISALLOW_COPY_AND_MOVE(StepperItemPattern);
 };
 
 } // namespace OHOS::Ace::NG

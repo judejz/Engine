@@ -22,10 +22,10 @@ namespace OHOS::Ace::Framework {
 
 class ACE_EXPORT StepperItemModelImpl : public StepperItemModel {
 public:
-    void Create() override;
-    void SetPrevLabel(const std::string& leftLabel) override;
-    void SetNextLabel(const std::string& rightLabel) override;
-    void SetStatus(const std::string& labelStatus) override;
+  void Create() override;
+  void SetPrevLabel(const std::string &leftLabel) override;
+  void SetNextLabel(const std::string &rightLabel) override;
+  void SetStatus(const std::string &labelStatus) override;
 };
 
 } // namespace OHOS::Ace::Framework

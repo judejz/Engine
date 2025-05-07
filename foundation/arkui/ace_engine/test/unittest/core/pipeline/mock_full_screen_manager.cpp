@@ -20,18 +20,13 @@ namespace OHOS::Ace::NG {
 namespace {
 bool onBackPressedFlag = false;
 }
-void FullScreenManager::RequestFullScreen(const RefPtr<FrameNode>& frameNode)
-{
-    onBackPressedFlag = true;
+void FullScreenManager::RequestFullScreen(const RefPtr<FrameNode> &frameNode) {
+  onBackPressedFlag = true;
 }
 
-void FullScreenManager::ExitFullScreen(const RefPtr<FrameNode>& frameNode)
-{
-    onBackPressedFlag = false;
+void FullScreenManager::ExitFullScreen(const RefPtr<FrameNode> &frameNode) {
+  onBackPressedFlag = false;
 }
 
-bool FullScreenManager::OnBackPressed()
-{
-    return onBackPressedFlag;
-}
+bool FullScreenManager::OnBackPressed() { return onBackPressedFlag; }
 } // namespace OHOS::Ace::NG

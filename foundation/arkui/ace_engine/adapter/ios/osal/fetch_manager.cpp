@@ -25,19 +25,20 @@
 namespace OHOS::Ace {
 namespace {
 
-class FetchManagerImpl final : public FetchManager, public Singleton<FetchManagerImpl> {
-    DECLARE_SINGLETON(FetchManagerImpl);
-    ACE_DISALLOW_MOVE(FetchManagerImpl);
+class FetchManagerImpl final : public FetchManager,
+                               public Singleton<FetchManagerImpl> {
+  DECLARE_SINGLETON(FetchManagerImpl);
+  ACE_DISALLOW_MOVE(FetchManagerImpl);
 
 public:
-    bool Fetch(const RequestData requestData, const int32_t callbackId, ResponseData& responseData) override
-    {
-        return true;
-    }
+  bool Fetch(const RequestData requestData, const int32_t callbackId,
+             ResponseData &responseData) override {
+    return true;
+  }
 
 private:
-    std::mutex mutex_;
-    bool initialized_ = false;
+  std::mutex mutex_;
+  bool initialized_ = false;
 };
 
 FetchManagerImpl::FetchManagerImpl() = default;
@@ -46,9 +47,8 @@ FetchManagerImpl::~FetchManagerImpl() {}
 
 } // namespace
 
-FetchManager& FetchManager::GetInstance()
-{
-    return Singleton<FetchManagerImpl>::GetInstance();
+FetchManager &FetchManager::GetInstance() {
+  return Singleton<FetchManagerImpl>::GetInstance();
 }
 
 } // namespace OHOS::Ace

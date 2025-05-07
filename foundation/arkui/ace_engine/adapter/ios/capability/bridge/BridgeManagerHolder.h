@@ -23,8 +23,9 @@
 NS_ASSUME_NONNULL_BEGIN
 
 @interface BridgeManagerHolder : NSObject
-+ (BridgePluginManager*)getBridgeManagerWithInceId:(int32_t)instanceId;
-+ (void)addBridgeManager:(BridgePluginManager*)object inceId:(int32_t)instanceId;
++ (BridgePluginManager *)getBridgeManagerWithInceId:(int32_t)instanceId;
++ (void)addBridgeManager:(BridgePluginManager *)object
+                  inceId:(int32_t)instanceId;
 + (void)removeBridgeManagerWithId:(int32_t)instanceId;
 @end
 

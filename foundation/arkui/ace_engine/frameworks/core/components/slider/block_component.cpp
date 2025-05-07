@@ -19,9 +19,8 @@
 
 namespace OHOS::Ace {
 
-RefPtr<RenderNode> CircleBlock::CreateRenderNode()
-{
-    return RenderBlock::Create();
+RefPtr<RenderNode> CircleBlock::CreateRenderNode() {
+  return RenderBlock::Create();
 }
 
 } // namespace OHOS::Ace

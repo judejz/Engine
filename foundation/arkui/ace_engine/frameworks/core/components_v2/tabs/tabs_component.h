@@ -28,47 +28,38 @@
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT TabsComponent : public FlexComponent {
-    DECLARE_ACE_TYPE(TabsComponent, FlexComponent);
+  DECLARE_ACE_TYPE(TabsComponent, FlexComponent);
 
 public:
-    explicit TabsComponent(std::list<RefPtr<Component>>& children, BarPosition barPosition = BarPosition::START,
-        const RefPtr<TabController>& controller = nullptr);
-    ~TabsComponent() override = default;
+  explicit TabsComponent(std::list<RefPtr<Component>> &children,
+                         BarPosition barPosition = BarPosition::START,
+                         const RefPtr<TabController> &controller = nullptr);
+  ~TabsComponent() override = default;
 
-    RefPtr<Element> CreateElement() override;
+  RefPtr<Element> CreateElement() override;
 
-    void SetTabsController(const RefPtr<TabController>& controller)
-    {
-        controller_ = controller;
-    }
+  void SetTabsController(const RefPtr<TabController> &controller) {
+    controller_ = controller;
+  }
 
-    RefPtr<TabController> GetTabsController() const
-    {
-        return controller_;
-    }
+  RefPtr<TabController> GetTabsController() const { return controller_; }
 
-    RefPtr<TabContentComponent> GetTabContentChild() const
-    {
-        return tabContent_;
-    }
+  RefPtr<TabContentComponent> GetTabContentChild() const { return tabContent_; }
 
-    RefPtr<TabBarComponent> GetTabBarChild() const
-    {
-        return tabBar_;
-    }
+  RefPtr<TabBarComponent> GetTabBarChild() const { return tabBar_; }
 
-    void AppendChild(const RefPtr<Component>& child) override;
+  void AppendChild(const RefPtr<Component> &child) override;
 
-    void RemoveChild(const RefPtr<Component>& child) override;
+  void RemoveChild(const RefPtr<Component> &child) override;
 
 private:
-    std::list<RefPtr<Component>> tabContentChildren_;
-    std::list<RefPtr<Component>> tabBarChildren_;
-    RefPtr<TabController> controller_;
-    RefPtr<TabBarIndicatorComponent> tabBarIndicator_;
-    RefPtr<TabContentComponent> tabContent_;
-    RefPtr<TabBarComponent> tabBar_;
-    RefPtr<FlexItemComponent> flexItem_;
+  std::list<RefPtr<Component>> tabContentChildren_;
+  std::list<RefPtr<Component>> tabBarChildren_;
+  RefPtr<TabController> controller_;
+  RefPtr<TabBarIndicatorComponent> tabBarIndicator_;
+  RefPtr<TabContentComponent> tabContent_;
+  RefPtr<TabBarComponent> tabBar_;
+  RefPtr<FlexItemComponent> flexItem_;
 };
 
 } // namespace OHOS::Ace::V2

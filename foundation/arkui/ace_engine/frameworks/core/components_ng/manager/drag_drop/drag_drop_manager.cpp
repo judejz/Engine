@@ -20,11 +20,12 @@
 #include "base/geometry/point.h"
 #include "base/subwindow/subwindow_manager.h"
 #include "base/utils/system_properties.h"
+#include "base/utils/time_util.h"
 #include "base/utils/utils.h"
 #include "core/common/interaction/interaction_data.h"
 #include "core/common/interaction/interaction_interface.h"
-#include "core/components/common/layout/grid_system_manager.h"
 #include "core/components/common/layout/grid_column_info.h"
+#include "core/components/common/layout/grid_system_manager.h"
 #include "core/components_ng/pattern/grid/grid_event_hub.h"
 #include "core/components_ng/pattern/list/list_event_hub.h"
 #include "core/components_ng/pattern/menu/wrapper/menu_wrapper_pattern.h"
@@ -32,7 +33,6 @@
 #include "core/components_ng/pattern/text_field/text_field_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline_ng/pipeline_context.h"
-#include "base/utils/time_util.h"
 
 #include "base/geometry/rect.h"
 #include "core/common/udmf/udmf_client.h"
@@ -61,2088 +61,2210 @@ constexpr float DEL_SPRING_RESPONSE = 0.005f;
 constexpr int32_t RESERVED_DEVICEID = 0xAAAAAAFF;
 } // namespace
 
-RefPtr<RenderContext> GetMenuRenderContextFromMenuWrapper(const RefPtr<FrameNode>& menuWrapperNode)
-{
-    CHECK_NULL_RETURN(menuWrapperNode, nullptr);
-    auto menuWrapperPattern = menuWrapperNode->GetPattern<MenuWrapperPattern>();
-    CHECK_NULL_RETURN(menuWrapperPattern, nullptr);
-    auto menuNode = menuWrapperPattern->GetMenu();
-    CHECK_NULL_RETURN(menuNode, nullptr);
-    return menuNode->GetRenderContext();
+RefPtr<RenderContext>
+GetMenuRenderContextFromMenuWrapper(const RefPtr<FrameNode> &menuWrapperNode) {
+  CHECK_NULL_RETURN(menuWrapperNode, nullptr);
+  auto menuWrapperPattern = menuWrapperNode->GetPattern<MenuWrapperPattern>();
+  CHECK_NULL_RETURN(menuWrapperPattern, nullptr);
+  auto menuNode = menuWrapperPattern->GetMenu();
+  CHECK_NULL_RETURN(menuNode, nullptr);
+  return menuNode->GetRenderContext();
 }
 
-RefPtr<FrameNode> GetMenuWrapperNodeFromDrag()
-{
-    auto pipeline = PipelineContext::GetMainPipelineContext();
-    CHECK_NULL_RETURN(pipeline, nullptr);
-    auto dragDropManager = pipeline->GetDragDropManager();
-    CHECK_NULL_RETURN(dragDropManager, nullptr);
-    return dragDropManager->GetMenuWrapperNode();
+RefPtr<FrameNode> GetMenuWrapperNodeFromDrag() {
+  auto pipeline = PipelineContext::GetMainPipelineContext();
+  CHECK_NULL_RETURN(pipeline, nullptr);
+  auto dragDropManager = pipeline->GetDragDropManager();
+  CHECK_NULL_RETURN(dragDropManager, nullptr);
+  return dragDropManager->GetMenuWrapperNode();
 }
 
-RefPtr<DragDropProxy> DragDropManager::CreateAndShowDragWindow(
-    const RefPtr<PixelMap>& pixelMap, const GestureEvent& info)
-{
-    CHECK_NULL_RETURN(pixelMap, nullptr);
-    SetIsDragged(true);
-    isDragCancel_ = false;
+RefPtr<DragDropProxy>
+DragDropManager::CreateAndShowDragWindow(const RefPtr<PixelMap> &pixelMap,
+                                         const GestureEvent &info) {
+  CHECK_NULL_RETURN(pixelMap, nullptr);
+  SetIsDragged(true);
+  isDragCancel_ = false;
 #if !defined(PREVIEW)
-    if (GetWindowId() == -1) {
-        const float windowScale = GetWindowScale();
-        pixelMap->Scale(windowScale, windowScale, AceAntiAliasingOption::HIGH);
-    }
-    CreateDragWindow(info, pixelMap->GetWidth(), pixelMap->GetHeight());
-    CHECK_NULL_RETURN(dragWindow_, nullptr);
-    dragWindow_->DrawPixelMap(pixelMap);
+  if (GetWindowId() == -1) {
+    const float windowScale = GetWindowScale();
+    pixelMap->Scale(windowScale, windowScale, AceAntiAliasingOption::HIGH);
+  }
+  CreateDragWindow(info, pixelMap->GetWidth(), pixelMap->GetHeight());
+  CHECK_NULL_RETURN(dragWindow_, nullptr);
+  dragWindow_->DrawPixelMap(pixelMap);
 #endif
-    currentId_ = ++g_proxyId;
-    return MakeRefPtr<DragDropProxy>(currentId_);
+  currentId_ = ++g_proxyId;
+  return MakeRefPtr<DragDropProxy>(currentId_);
 }
 
-RefPtr<DragDropProxy> DragDropManager::CreateAndShowDragWindow(
-    const RefPtr<UINode>& customNode, const GestureEvent& info)
-{
-    dragWindowRootNode_ = CreateDragRootNode(customNode);
-    CHECK_NULL_RETURN(dragWindowRootNode_, nullptr);
-    SetIsDragged(true);
-    isDragCancel_ = false;
+RefPtr<DragDropProxy>
+DragDropManager::CreateAndShowDragWindow(const RefPtr<UINode> &customNode,
+                                         const GestureEvent &info) {
+  dragWindowRootNode_ = CreateDragRootNode(customNode);
+  CHECK_NULL_RETURN(dragWindowRootNode_, nullptr);
+  SetIsDragged(true);
+  isDragCancel_ = false;
 #if !defined(PREVIEW)
-    if (dragWindow_) {
-        return nullptr;
-    }
+  if (dragWindow_) {
+    return nullptr;
+  }
 
-    auto geometryNode = dragWindowRootNode_->GetGeometryNode();
-    CHECK_NULL_RETURN(geometryNode, nullptr);
+  auto geometryNode = dragWindowRootNode_->GetGeometryNode();
+  CHECK_NULL_RETURN(geometryNode, nullptr);
 
-    auto frameRect = geometryNode->GetFrameSize();
-    CreateDragWindow(info, static_cast<uint32_t>(frameRect.Width()), static_cast<uint32_t>(frameRect.Height()));
-    CHECK_NULL_RETURN(dragWindow_, nullptr);
-    dragWindow_->DrawFrameNode(dragWindowRootNode_);
+  auto frameRect = geometryNode->GetFrameSize();
+  CreateDragWindow(info, static_cast<uint32_t>(frameRect.Width()),
+                   static_cast<uint32_t>(frameRect.Height()));
+  CHECK_NULL_RETURN(dragWindow_, nullptr);
+  dragWindow_->DrawFrameNode(dragWindowRootNode_);
 #endif
-    currentId_ = ++g_proxyId;
-    return MakeRefPtr<DragDropProxy>(currentId_);
+  currentId_ = ++g_proxyId;
+  return MakeRefPtr<DragDropProxy>(currentId_);
 }
 
-RefPtr<DragDropProxy> DragDropManager::CreateTextDragDropProxy()
-{
-    SetIsDragged(true);
-    isDragCancel_ = false;
-    currentId_ = ++g_proxyId;
-    return MakeRefPtr<DragDropProxy>(currentId_);
+RefPtr<DragDropProxy> DragDropManager::CreateTextDragDropProxy() {
+  SetIsDragged(true);
+  isDragCancel_ = false;
+  currentId_ = ++g_proxyId;
+  return MakeRefPtr<DragDropProxy>(currentId_);
 }
 
-void DragDropManager::CreateDragWindow(const GestureEvent& info, uint32_t width, uint32_t height)
-{
+void DragDropManager::CreateDragWindow(const GestureEvent &info, uint32_t width,
+                                       uint32_t height) {
 #if !defined(PREVIEW)
-    auto pipeline = PipelineContext::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    const int32_t windowId = GetWindowId();
-    const float windowScale = isDragWindowSubWindow_ ? 1.0f : GetWindowScale();
-    const Rect rect = pipeline->GetDisplayWindowRectInfo();
-    const int32_t windowY = static_cast<int32_t>(info.GetGlobalPoint().GetY() * windowScale);
-    const int32_t windowX = static_cast<int32_t>(info.GetGlobalPoint().GetX() * windowScale);
-    dragWindow_ = DragWindow::CreateDragWindow(
-        { "APP_DRAG_WINDOW", windowX + rect.Left(), windowY + rect.Top(), width, height, windowId });
-    if (dragWindow_) {
-        dragWindow_->SetOffset(rect.Left(), rect.Top());
-    } else {
-        TAG_LOGW(AceLogTag::ACE_DRAG, "Create drag window failed!");
-    }
+  auto pipeline = PipelineContext::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+  const int32_t windowId = GetWindowId();
+  const float windowScale = isDragWindowSubWindow_ ? 1.0f : GetWindowScale();
+  const Rect rect = pipeline->GetDisplayWindowRectInfo();
+  const int32_t windowY =
+      static_cast<int32_t>(info.GetGlobalPoint().GetY() * windowScale);
+  const int32_t windowX =
+      static_cast<int32_t>(info.GetGlobalPoint().GetX() * windowScale);
+  dragWindow_ = DragWindow::CreateDragWindow(
+      {"APP_DRAG_WINDOW", windowX + rect.Left(), windowY + rect.Top(), width,
+       height, windowId});
+  if (dragWindow_) {
+    dragWindow_->SetOffset(rect.Left(), rect.Top());
+  } else {
+    TAG_LOGW(AceLogTag::ACE_DRAG, "Create drag window failed!");
+  }
 #endif
 }
 
-int32_t DragDropManager::GetWindowId()
-{
-    auto windowId = -1;
-    auto container = Container::Current();
-    CHECK_NULL_RETURN(container, windowId);
+int32_t DragDropManager::GetWindowId() {
+  auto windowId = -1;
+  auto container = Container::Current();
+  CHECK_NULL_RETURN(container, windowId);
 
-    if (!container->IsSceneBoardEnabled()) {
-        isDragWindowSubWindow_ = false;
-        return windowId;
-    }
-
-    if (!container->IsMainWindow()) {
-        // The window manager currently does not support creating child windows within child windows,
-        // so the root main window is used here
-        container = Container::GetContainer(CONTAINER_ID_DIVIDE_SIZE);
-        CHECK_NULL_RETURN(container, windowId);
-        if (!container->IsMainWindow()) {
-            isDragWindowSubWindow_ = false;
-            return windowId;
-        }
-    }
-
-    windowId = static_cast<int32_t>(container->GetWindowId());
-    isDragWindowSubWindow_ = true;
-
+  if (!container->IsSceneBoardEnabled()) {
+    isDragWindowSubWindow_ = false;
     return windowId;
+  }
+
+  if (!container->IsMainWindow()) {
+    // The window manager currently does not support creating child windows
+    // within child windows, so the root main window is used here
+    container = Container::GetContainer(CONTAINER_ID_DIVIDE_SIZE);
+    CHECK_NULL_RETURN(container, windowId);
+    if (!container->IsMainWindow()) {
+      isDragWindowSubWindow_ = false;
+      return windowId;
+    }
+  }
+
+  windowId = static_cast<int32_t>(container->GetWindowId());
+  isDragWindowSubWindow_ = true;
+
+  return windowId;
 }
 
-RefPtr<FrameNode> DragDropManager::CreateDragRootNode(const RefPtr<UINode>& customNode)
-{
-    auto pipeline = PipelineContext::GetCurrentContext();
-    CHECK_NULL_RETURN(pipeline, nullptr);
+RefPtr<FrameNode>
+DragDropManager::CreateDragRootNode(const RefPtr<UINode> &customNode) {
+  auto pipeline = PipelineContext::GetCurrentContext();
+  CHECK_NULL_RETURN(pipeline, nullptr);
 
-    auto rootNode = FrameNode::CreateFrameNodeWithTree(
-        V2::ROOT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), MakeRefPtr<RootPattern>());
-    rootNode->SetActive(true);
-    rootNode->SetHostRootId(pipeline->GetInstanceId());
-    rootNode->SetHostPageId(-1);
-    rootNode->AddChild(customNode);
-    rootNode->AttachToMainTree(false, AceType::RawPtr(pipeline));
-    rootNode->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
-    pipeline->FlushUITasks();
-    return rootNode;
+  auto rootNode = FrameNode::CreateFrameNodeWithTree(
+      V2::ROOT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      MakeRefPtr<RootPattern>());
+  rootNode->SetActive(true);
+  rootNode->SetHostRootId(pipeline->GetInstanceId());
+  rootNode->SetHostPageId(-1);
+  rootNode->AddChild(customNode);
+  rootNode->AttachToMainTree(false, AceType::RawPtr(pipeline));
+  rootNode->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
+  pipeline->FlushUITasks();
+  return rootNode;
 }
 
-void DragDropManager::UpdateDragWindowPosition(int32_t globalX, int32_t globalY)
-{
+void DragDropManager::UpdateDragWindowPosition(int32_t globalX,
+                                               int32_t globalY) {
 #if !defined(PREVIEW)
-    CHECK_NULL_VOID(dragWindow_);
-    dragWindow_->MoveTo(globalX, globalY);
+  CHECK_NULL_VOID(dragWindow_);
+  dragWindow_->MoveTo(globalX, globalY);
 #endif
 }
 
-void DragDropManager::HideDragPreviewOverlay()
-{
-    auto pipeline = NG::PipelineContext::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    auto manager = pipeline->GetOverlayManager();
-    CHECK_NULL_VOID(manager);
-    manager->RemovePixelMap();
-    manager->RemoveGatherNode();
-    SubwindowManager::GetInstance()->HidePreviewNG();
+void DragDropManager::HideDragPreviewOverlay() {
+  auto pipeline = NG::PipelineContext::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+  auto manager = pipeline->GetOverlayManager();
+  CHECK_NULL_VOID(manager);
+  manager->RemovePixelMap();
+  manager->RemoveGatherNode();
+  SubwindowManager::GetInstance()->HidePreviewNG();
 }
 
-void DragDropManager::HideDragPreviewWindow(int32_t containerId)
-{
-    auto overlayManager = GetDragAnimationOverlayManager(containerId);
-    CHECK_NULL_VOID(overlayManager);
-    overlayManager->RemovePixelMap();
-    overlayManager->RemoveGatherNode();
-    SubwindowManager::GetInstance()->HidePreviewNG();
+void DragDropManager::HideDragPreviewWindow(int32_t containerId) {
+  auto overlayManager = GetDragAnimationOverlayManager(containerId);
+  CHECK_NULL_VOID(overlayManager);
+  overlayManager->RemovePixelMap();
+  overlayManager->RemoveGatherNode();
+  SubwindowManager::GetInstance()->HidePreviewNG();
 }
 
 RefPtr<FrameNode> DragDropManager::FindTargetInChildNodes(
-    const RefPtr<UINode> parentNode, std::vector<RefPtr<FrameNode>> hitFrameNodes, bool findDrop)
-{
-    CHECK_NULL_RETURN(parentNode, nullptr);
-    auto parentFrameNode = AceType::DynamicCast<FrameNode>(parentNode);
-    if (parentFrameNode && (!parentFrameNode->IsActive() || !parentFrameNode->IsVisible())) {
-        return nullptr;
-    }
-    auto children = parentFrameNode->GetFrameChildren();
-
-    for (auto iter = children.rbegin(); iter != children.rend(); iter++) {
-        auto child = iter->Upgrade();
-        if (child == nullptr) {
-            continue;
-        }
-        auto childNode = AceType::DynamicCast<UINode>(child);
-        auto childFindResult = FindTargetInChildNodes(childNode, hitFrameNodes, findDrop);
-        if (childFindResult) {
-            return childFindResult;
-        }
-    }
-
-    CHECK_NULL_RETURN(parentFrameNode, nullptr);
-    for (auto iter : hitFrameNodes) {
-        if (parentFrameNode == iter) {
-            auto eventHub = parentFrameNode->GetEventHub<EventHub>();
-            if (!eventHub) {
-                continue;
-            }
-            if ((eventHub->HasOnDrop()) || (eventHub->HasOnItemDrop()) || (eventHub->HasCustomerOnDrop())) {
-                return parentFrameNode;
-            }
-            if ((V2::UI_EXTENSION_COMPONENT_ETS_TAG == parentFrameNode->GetTag() ||
-                V2::EMBEDDED_COMPONENT_ETS_TAG == parentFrameNode->GetTag()) &&
-                (!IsUIExtensionShowPlaceholder(parentFrameNode))) {
-                return parentFrameNode;
-            }
-        }
-    }
+    const RefPtr<UINode> parentNode,
+    std::vector<RefPtr<FrameNode>> hitFrameNodes, bool findDrop) {
+  CHECK_NULL_RETURN(parentNode, nullptr);
+  auto parentFrameNode = AceType::DynamicCast<FrameNode>(parentNode);
+  if (parentFrameNode &&
+      (!parentFrameNode->IsActive() || !parentFrameNode->IsVisible())) {
     return nullptr;
+  }
+  auto children = parentFrameNode->GetFrameChildren();
+
+  for (auto iter = children.rbegin(); iter != children.rend(); iter++) {
+    auto child = iter->Upgrade();
+    if (child == nullptr) {
+      continue;
+    }
+    auto childNode = AceType::DynamicCast<UINode>(child);
+    auto childFindResult =
+        FindTargetInChildNodes(childNode, hitFrameNodes, findDrop);
+    if (childFindResult) {
+      return childFindResult;
+    }
+  }
+
+  CHECK_NULL_RETURN(parentFrameNode, nullptr);
+  for (auto iter : hitFrameNodes) {
+    if (parentFrameNode == iter) {
+      auto eventHub = parentFrameNode->GetEventHub<EventHub>();
+      if (!eventHub) {
+        continue;
+      }
+      if ((eventHub->HasOnDrop()) || (eventHub->HasOnItemDrop()) ||
+          (eventHub->HasCustomerOnDrop())) {
+        return parentFrameNode;
+      }
+      if ((V2::UI_EXTENSION_COMPONENT_ETS_TAG == parentFrameNode->GetTag() ||
+           V2::EMBEDDED_COMPONENT_ETS_TAG == parentFrameNode->GetTag()) &&
+          (!IsUIExtensionShowPlaceholder(parentFrameNode))) {
+        return parentFrameNode;
+      }
+    }
+  }
+  return nullptr;
 }
 
-bool DragDropManager::CheckFrameNodeCanDrop(const RefPtr<FrameNode>& node)
-{
-    CHECK_NULL_RETURN(node, false);
-    auto eventHub = node->GetEventHub<EventHub>();
-    CHECK_NULL_RETURN(eventHub, false);
-    if ((eventHub->HasOnDrop()) || (eventHub->HasOnItemDrop()) || (eventHub->HasCustomerOnDrop())) {
-        return true;
-    }
-    if ((V2::UI_EXTENSION_COMPONENT_ETS_TAG == node->GetTag() ||
-        V2::EMBEDDED_COMPONENT_ETS_TAG == node->GetTag()) &&
-        (!IsUIExtensionShowPlaceholder(node))) {
-        return true;
-    }
+bool DragDropManager::CheckFrameNodeCanDrop(const RefPtr<FrameNode> &node) {
+  CHECK_NULL_RETURN(node, false);
+  auto eventHub = node->GetEventHub<EventHub>();
+  CHECK_NULL_RETURN(eventHub, false);
+  if ((eventHub->HasOnDrop()) || (eventHub->HasOnItemDrop()) ||
+      (eventHub->HasCustomerOnDrop())) {
+    return true;
+  }
+  if ((V2::UI_EXTENSION_COMPONENT_ETS_TAG == node->GetTag() ||
+       V2::EMBEDDED_COMPONENT_ETS_TAG == node->GetTag()) &&
+      (!IsUIExtensionShowPlaceholder(node))) {
+    return true;
+  }
 
-    return false;
+  return false;
 }
 
-RefPtr<FrameNode> DragDropManager::FindTargetDropNode(const RefPtr<UINode> parentNode, PointF localPoint)
-{
-    CHECK_NULL_RETURN(parentNode, nullptr);
-    auto parentFrameNode = AceType::DynamicCast<FrameNode>(parentNode);
-    CHECK_NULL_RETURN(parentFrameNode, nullptr);
-    if (!parentFrameNode->IsActive() || !parentFrameNode->IsVisible()) {
-        return nullptr;
-    }
-    auto renderContext = parentFrameNode->GetRenderContext();
-    CHECK_NULL_RETURN(renderContext, nullptr);
-    auto paintRect = renderContext->GetPaintRectWithoutTransform();
-    FrameNode::MapPointTo(localPoint, parentFrameNode->GetOrRefreshRevertMatrixFromCache());
-    auto subLocalPoint = localPoint - paintRect.GetOffset();
-
-    auto children = parentFrameNode->GetFrameChildren();
-    for (auto iter = children.rbegin(); iter != children.rend(); iter++) {
-        auto child = iter->Upgrade();
-        if (child == nullptr) {
-            continue;
-        }
-        auto childNode = AceType::DynamicCast<UINode>(child);
-        auto childFindResult = FindTargetDropNode(childNode, subLocalPoint);
-        if (childFindResult) {
-            return childFindResult;
-        }
-    }
-
-    if (paintRect.IsInRegion(localPoint)) {
-        if (parentFrameNode->GetDragHitTestBlock()) {
-            return parentFrameNode;
-        }
-        if (CheckFrameNodeCanDrop(parentFrameNode)) {
-            return parentFrameNode;
-        }
-    }
+RefPtr<FrameNode>
+DragDropManager::FindTargetDropNode(const RefPtr<UINode> parentNode,
+                                    PointF localPoint) {
+  CHECK_NULL_RETURN(parentNode, nullptr);
+  auto parentFrameNode = AceType::DynamicCast<FrameNode>(parentNode);
+  CHECK_NULL_RETURN(parentFrameNode, nullptr);
+  if (!parentFrameNode->IsActive() || !parentFrameNode->IsVisible()) {
     return nullptr;
+  }
+  auto renderContext = parentFrameNode->GetRenderContext();
+  CHECK_NULL_RETURN(renderContext, nullptr);
+  auto paintRect = renderContext->GetPaintRectWithoutTransform();
+  FrameNode::MapPointTo(localPoint,
+                        parentFrameNode->GetOrRefreshRevertMatrixFromCache());
+  auto subLocalPoint = localPoint - paintRect.GetOffset();
+
+  auto children = parentFrameNode->GetFrameChildren();
+  for (auto iter = children.rbegin(); iter != children.rend(); iter++) {
+    auto child = iter->Upgrade();
+    if (child == nullptr) {
+      continue;
+    }
+    auto childNode = AceType::DynamicCast<UINode>(child);
+    auto childFindResult = FindTargetDropNode(childNode, subLocalPoint);
+    if (childFindResult) {
+      return childFindResult;
+    }
+  }
+
+  if (paintRect.IsInRegion(localPoint)) {
+    if (parentFrameNode->GetDragHitTestBlock()) {
+      return parentFrameNode;
+    }
+    if (CheckFrameNodeCanDrop(parentFrameNode)) {
+      return parentFrameNode;
+    }
+  }
+  return nullptr;
 }
 
-RefPtr<FrameNode> DragDropManager::FindDragFrameNodeByPosition(float globalX, float globalY,
-    const RefPtr<FrameNode>& node)
-{
-    auto rootNode = node;
-    if (!rootNode) {
-        auto pipeline = NG::PipelineContext::GetCurrentContext();
-        CHECK_NULL_RETURN(pipeline, nullptr);
-        rootNode = pipeline->GetRootElement();
-    }
+RefPtr<FrameNode>
+DragDropManager::FindDragFrameNodeByPosition(float globalX, float globalY,
+                                             const RefPtr<FrameNode> &node) {
+  auto rootNode = node;
+  if (!rootNode) {
+    auto pipeline = NG::PipelineContext::GetCurrentContext();
+    CHECK_NULL_RETURN(pipeline, nullptr);
+    rootNode = pipeline->GetRootElement();
+  }
 
-    auto result = FindTargetDropNode(rootNode, {globalX, globalY});
-    if (result) {
-        if (CheckFrameNodeCanDrop(result)) {
-            return result;
-        }
+  auto result = FindTargetDropNode(rootNode, {globalX, globalY});
+  if (result) {
+    if (CheckFrameNodeCanDrop(result)) {
+      return result;
     }
-    return nullptr;
+  }
+  return nullptr;
 }
 
-bool DragDropManager::CheckDragDropProxy(int64_t id) const
-{
-    return currentId_ == id;
+bool DragDropManager::CheckDragDropProxy(int64_t id) const {
+  return currentId_ == id;
 }
 
 void DragDropManager::UpdateDragAllowDrop(
-    const RefPtr<FrameNode>& dragFrameNode, const DragBehavior dragBehavior, const int32_t eventId, bool isCapi)
-{
-    if (!IsDropAllowed(dragFrameNode)) {
-        // simplified specifications for drag cursor style, no longer showing forbidden drag cursor
-        UpdateDragStyle(DragCursorStyleCore::MOVE, eventId);
-        return;
-    }
-    
-    // drop allowed
-    CHECK_NULL_VOID(dragFrameNode);
-    const auto& dragFrameNodeAllowDrop = dragFrameNode->GetAllowDrop();
-    // special handling for no drag data present situation, always show as move
-    // For CAPI ,no ENABLE_DROP and DISABLE_DROP state, skip the judgment and consider it allowed to drop into. Continue
-    // to set dragBehavior.
-    if (!isCapi && (dragFrameNodeAllowDrop.empty() || summaryMap_.empty())) {
-        UpdateDragStyle(DragCursorStyleCore::MOVE, eventId);
-        return;
-    }
+    const RefPtr<FrameNode> &dragFrameNode, const DragBehavior dragBehavior,
+    const int32_t eventId, bool isCapi) {
+  if (!IsDropAllowed(dragFrameNode)) {
+    // simplified specifications for drag cursor style, no longer showing
+    // forbidden drag cursor
+    UpdateDragStyle(DragCursorStyleCore::MOVE, eventId);
+    return;
+  }
 
-    //other case, check drag behavior
-    switch (dragBehavior) {
-        case DragBehavior::UNKNOWN: {
-            // the application does not config the drag behavior, use move when moving within
-            // draggedFrameNode or frameNode is disabled, otherwise use copy
-            auto eventHub = dragFrameNode->GetEventHub<EventHub>();
-            if (draggedFrameNode_ == dragFrameNode || !(eventHub && eventHub->IsEnabled())) {
-                UpdateDragStyle(DragCursorStyleCore::MOVE, eventId);
-            } else {
-                UpdateDragStyle(DragCursorStyleCore::COPY, eventId);
-            }
-            break;
-        }
-        case DragBehavior::MOVE: {
-            UpdateDragStyle(DragCursorStyleCore::MOVE, eventId);
-            break;
-        }
-        case DragBehavior::COPY: {
-            UpdateDragStyle(DragCursorStyleCore::COPY, eventId);
-            break;
-        }
-        default: {
-            UpdateDragStyle(DragCursorStyleCore::COPY, eventId);
-            break;
-        }
+  // drop allowed
+  CHECK_NULL_VOID(dragFrameNode);
+  const auto &dragFrameNodeAllowDrop = dragFrameNode->GetAllowDrop();
+  // special handling for no drag data present situation, always show as move
+  // For CAPI ,no ENABLE_DROP and DISABLE_DROP state, skip the judgment and
+  // consider it allowed to drop into. Continue to set dragBehavior.
+  if (!isCapi && (dragFrameNodeAllowDrop.empty() || summaryMap_.empty())) {
+    UpdateDragStyle(DragCursorStyleCore::MOVE, eventId);
+    return;
+  }
+
+  // other case, check drag behavior
+  switch (dragBehavior) {
+  case DragBehavior::UNKNOWN: {
+    // the application does not config the drag behavior, use move when moving
+    // within draggedFrameNode or frameNode is disabled, otherwise use copy
+    auto eventHub = dragFrameNode->GetEventHub<EventHub>();
+    if (draggedFrameNode_ == dragFrameNode ||
+        !(eventHub && eventHub->IsEnabled())) {
+      UpdateDragStyle(DragCursorStyleCore::MOVE, eventId);
+    } else {
+      UpdateDragStyle(DragCursorStyleCore::COPY, eventId);
     }
+    break;
+  }
+  case DragBehavior::MOVE: {
+    UpdateDragStyle(DragCursorStyleCore::MOVE, eventId);
+    break;
+  }
+  case DragBehavior::COPY: {
+    UpdateDragStyle(DragCursorStyleCore::COPY, eventId);
+    break;
+  }
+  default: {
+    UpdateDragStyle(DragCursorStyleCore::COPY, eventId);
+    break;
+  }
+  }
 }
 
-void DragDropManager::UpdateDragStyle(const DragCursorStyleCore& dragStyle, int32_t eventId)
-{
-    if (dragStyle != dragCursorStyleCore_) {
-        TAG_LOGI(
-            AceLogTag::ACE_DRAG, "Update DragStyle to %{public}d, pointerEventId: %{public}d.", dragStyle, eventId);
-        auto ret = InteractionInterface::GetInstance()->UpdateDragStyle(dragStyle, eventId);
-        if (ret != 0) {
-            TAG_LOGI(AceLogTag::ACE_DRAG,
-                "Update DragStyle to %{public}d failed, keep %{public}d. pointerEventId: %{public}d. ret = %{public}d",
-                dragStyle, dragCursorStyleCore_, eventId, ret);
-        } else {
-            dragCursorStyleCore_ = dragStyle;
-        }
+void DragDropManager::UpdateDragStyle(const DragCursorStyleCore &dragStyle,
+                                      int32_t eventId) {
+  if (dragStyle != dragCursorStyleCore_) {
+    TAG_LOGI(AceLogTag::ACE_DRAG,
+             "Update DragStyle to %{public}d, pointerEventId: %{public}d.",
+             dragStyle, eventId);
+    auto ret = InteractionInterface::GetInstance()->UpdateDragStyle(dragStyle,
+                                                                    eventId);
+    if (ret != 0) {
+      TAG_LOGI(AceLogTag::ACE_DRAG,
+               "Update DragStyle to %{public}d failed, keep %{public}d. "
+               "pointerEventId: %{public}d. ret = %{public}d",
+               dragStyle, dragCursorStyleCore_, eventId, ret);
+    } else {
+      dragCursorStyleCore_ = dragStyle;
     }
+  }
 }
 
-bool CheckParentVisible(const RefPtr<FrameNode>& frameNode)
-{
-    bool isVisible = frameNode->IsVisible();
-    if (!isVisible) {
-        return false;
+bool CheckParentVisible(const RefPtr<FrameNode> &frameNode) {
+  bool isVisible = frameNode->IsVisible();
+  if (!isVisible) {
+    return false;
+  }
+  auto parent = frameNode->GetParent();
+  while (parent && parent->GetDepth() != 1) {
+    auto parentFrameNode = AceType::DynamicCast<FrameNode>(parent);
+    if (parentFrameNode && !parentFrameNode->IsVisible()) {
+      isVisible = false;
+      break;
     }
-    auto parent = frameNode->GetParent();
-    while (parent && parent->GetDepth() != 1) {
-        auto parentFrameNode = AceType::DynamicCast<FrameNode>(parent);
-        if (parentFrameNode && !parentFrameNode->IsVisible()) {
-            isVisible = false;
-            break;
-        }
-        parent = parent->GetParent();
+    parent = parent->GetParent();
+  }
+  return isVisible;
+}
+
+std::unordered_set<int32_t>
+DragDropManager::FindHitFrameNodes(const Point &point) {
+  std::unordered_set<int32_t> frameNodeList;
+  for (auto iter = nodesForDragNotify_.begin();
+       iter != nodesForDragNotify_.end(); iter++) {
+    auto frameNode = iter->second.Upgrade();
+    if (!frameNode || !frameNode->IsActive() || !frameNode->IsVisible() ||
+        frameNode->GetDepth() < 0) {
+      continue;
     }
-    return isVisible;
-}
-
-std::unordered_set<int32_t> DragDropManager::FindHitFrameNodes(const Point& point)
-{
-    std::unordered_set<int32_t> frameNodeList;
-    for (auto iter = nodesForDragNotify_.begin(); iter != nodesForDragNotify_.end(); iter++) {
-        auto frameNode = iter->second.Upgrade();
-        if (!frameNode || !frameNode->IsActive() || !frameNode->IsVisible() || frameNode->GetDepth() < 0) {
-            continue;
-        }
-        auto geometryNode = frameNode->GetGeometryNode();
-        if (!geometryNode) {
-            continue;
-        }
-        auto globalFrameRect = geometryNode->GetFrameRect();
-        globalFrameRect.SetOffset(frameNode->GetTransformRelativeOffset());
-        if (globalFrameRect.IsInRegion(PointF(static_cast<float>(point.GetX()), static_cast<float>(point.GetY())))) {
-            frameNodeList.emplace(frameNode->GetId());
-        }
+    auto geometryNode = frameNode->GetGeometryNode();
+    if (!geometryNode) {
+      continue;
     }
-    return frameNodeList;
-}
-
-void DragDropManager::UpdateDragListener(const Point& point)
-{
-    auto hitNodes = FindHitFrameNodes(point);
-    std::unordered_map<int32_t, WeakPtr<FrameNode>> dragEnterNodes;
-    std::unordered_map<int32_t, WeakPtr<FrameNode>> dragMoveNodes;
-    std::unordered_map<int32_t, WeakPtr<FrameNode>> dragLeaveNodes;
-    for (auto iter = nodesForDragNotify_.begin(); iter != nodesForDragNotify_.end(); iter++) {
-        auto localHitResult = hitNodes.find(iter->first) != hitNodes.end();
-        auto preHitResult = parentHitNodes_.find(iter->first) != parentHitNodes_.end();
-        if (localHitResult && preHitResult) {
-            dragMoveNodes[iter->first] = iter->second;
-        }
-        if (localHitResult && !preHitResult) {
-            dragEnterNodes[iter->first] = iter->second;
-        }
-        if (!localHitResult && preHitResult) {
-            dragLeaveNodes[iter->first] = iter->second;
-        }
+    auto globalFrameRect = geometryNode->GetFrameRect();
+    globalFrameRect.SetOffset(frameNode->GetTransformRelativeOffset());
+    if (globalFrameRect.IsInRegion(PointF(static_cast<float>(point.GetX()),
+                                          static_cast<float>(point.GetY())))) {
+      frameNodeList.emplace(frameNode->GetId());
     }
-    RefPtr<NotifyDragEvent> notifyEvent = AceType::MakeRefPtr<NotifyDragEvent>();
-    UpdateNotifyDragEvent(notifyEvent, point, DragEventType::MOVE);
-
-    NotifyDragRegisterFrameNode(dragMoveNodes, DragEventType::MOVE, notifyEvent);
-    NotifyDragRegisterFrameNode(dragEnterNodes, DragEventType::ENTER, notifyEvent);
-    NotifyDragRegisterFrameNode(dragLeaveNodes, DragEventType::LEAVE, notifyEvent);
-    parentHitNodes_ = std::move(hitNodes);
+  }
+  return frameNodeList;
 }
 
-void DragDropManager::NotifyDragRegisterFrameNode(std::unordered_map<int32_t, WeakPtr<FrameNode>> nodes,
-    DragEventType dragEventType, RefPtr<NotifyDragEvent>& notifyEvent)
-{
-    for (auto iter = nodes.begin(); iter != nodes.end(); iter++) {
-        auto frameNode = iter->second.Upgrade();
-        if (!frameNode) {
-            continue;
-        }
-        auto eventHub = frameNode->GetEventHub<EventHub>();
-        if (!CheckParentVisible(frameNode) || (eventHub && !eventHub->IsEnabled())) {
-            continue;
-        }
-        auto pattern = frameNode->GetPattern<Pattern>();
-        if (!pattern) {
-            continue;
-        }
-        pattern->HandleOnDragStatusCallback(dragEventType, notifyEvent);
+void DragDropManager::UpdateDragListener(const Point &point) {
+  auto hitNodes = FindHitFrameNodes(point);
+  std::unordered_map<int32_t, WeakPtr<FrameNode>> dragEnterNodes;
+  std::unordered_map<int32_t, WeakPtr<FrameNode>> dragMoveNodes;
+  std::unordered_map<int32_t, WeakPtr<FrameNode>> dragLeaveNodes;
+  for (auto iter = nodesForDragNotify_.begin();
+       iter != nodesForDragNotify_.end(); iter++) {
+    auto localHitResult = hitNodes.find(iter->first) != hitNodes.end();
+    auto preHitResult =
+        parentHitNodes_.find(iter->first) != parentHitNodes_.end();
+    if (localHitResult && preHitResult) {
+      dragMoveNodes[iter->first] = iter->second;
     }
+    if (localHitResult && !preHitResult) {
+      dragEnterNodes[iter->first] = iter->second;
+    }
+    if (!localHitResult && preHitResult) {
+      dragLeaveNodes[iter->first] = iter->second;
+    }
+  }
+  RefPtr<NotifyDragEvent> notifyEvent = AceType::MakeRefPtr<NotifyDragEvent>();
+  UpdateNotifyDragEvent(notifyEvent, point, DragEventType::MOVE);
+
+  NotifyDragRegisterFrameNode(dragMoveNodes, DragEventType::MOVE, notifyEvent);
+  NotifyDragRegisterFrameNode(dragEnterNodes, DragEventType::ENTER,
+                              notifyEvent);
+  NotifyDragRegisterFrameNode(dragLeaveNodes, DragEventType::LEAVE,
+                              notifyEvent);
+  parentHitNodes_ = std::move(hitNodes);
 }
 
-void DragDropManager::NotifyDragFrameNode(
-    const Point& point, const DragEventType& dragEventType, const DragRet& dragRet)
-{
-    RefPtr<NotifyDragEvent> notifyEvent = AceType::MakeRefPtr<NotifyDragEvent>();
-    UpdateNotifyDragEvent(notifyEvent, point, dragEventType);
-    notifyEvent->SetResult(dragRet);
-    NotifyDragRegisterFrameNode(nodesForDragNotify_, dragEventType, notifyEvent);
+void DragDropManager::NotifyDragRegisterFrameNode(
+    std::unordered_map<int32_t, WeakPtr<FrameNode>> nodes,
+    DragEventType dragEventType, RefPtr<NotifyDragEvent> &notifyEvent) {
+  for (auto iter = nodes.begin(); iter != nodes.end(); iter++) {
+    auto frameNode = iter->second.Upgrade();
+    if (!frameNode) {
+      continue;
+    }
+    auto eventHub = frameNode->GetEventHub<EventHub>();
+    if (!CheckParentVisible(frameNode) ||
+        (eventHub && !eventHub->IsEnabled())) {
+      continue;
+    }
+    auto pattern = frameNode->GetPattern<Pattern>();
+    if (!pattern) {
+      continue;
+    }
+    pattern->HandleOnDragStatusCallback(dragEventType, notifyEvent);
+  }
 }
 
-void DragDropManager::OnDragStart(const Point& point, const RefPtr<FrameNode>& frameNode)
-{
-    dragDropState_ = DragDropMgrState::DRAGGING;
-    NotifyDragFrameNode(point, DragEventType::START);
-    CHECK_NULL_VOID(frameNode);
-    preTargetFrameNode_ = frameNode;
-    draggedFrameNode_ = preTargetFrameNode_;
-    preMovePoint_ = point;
-    parentHitNodes_.emplace(frameNode->GetId());
+void DragDropManager::NotifyDragFrameNode(const Point &point,
+                                          const DragEventType &dragEventType,
+                                          const DragRet &dragRet) {
+  RefPtr<NotifyDragEvent> notifyEvent = AceType::MakeRefPtr<NotifyDragEvent>();
+  UpdateNotifyDragEvent(notifyEvent, point, dragEventType);
+  notifyEvent->SetResult(dragRet);
+  NotifyDragRegisterFrameNode(nodesForDragNotify_, dragEventType, notifyEvent);
 }
 
-void DragDropManager::OnDragStart(const Point& point)
-{
-    dragDropState_ = DragDropMgrState::DRAGGING;
-    NotifyDragFrameNode(point, DragEventType::START);
+void DragDropManager::OnDragStart(const Point &point,
+                                  const RefPtr<FrameNode> &frameNode) {
+  dragDropState_ = DragDropMgrState::DRAGGING;
+  NotifyDragFrameNode(point, DragEventType::START);
+  CHECK_NULL_VOID(frameNode);
+  preTargetFrameNode_ = frameNode;
+  draggedFrameNode_ = preTargetFrameNode_;
+  preMovePoint_ = point;
+  parentHitNodes_.emplace(frameNode->GetId());
+}
+
+void DragDropManager::OnDragStart(const Point &point) {
+  dragDropState_ = DragDropMgrState::DRAGGING;
+  NotifyDragFrameNode(point, DragEventType::START);
 }
 
 void DragDropManager::PrintDragFrameNode(
-    const OHOS::Ace::PointerEvent& pointerEvent, const RefPtr<FrameNode>& dragFrameNode)
-{
-    CHECK_NULL_VOID(dragFrameNode);
-    auto container = Container::Current();
-    CHECK_NULL_VOID(container);
-    Point point = pointerEvent.GetPoint();
-    if (preTargetFrameNode_) {
-        TAG_LOGI(AceLogTag::ACE_DRAG,
-            "Current windowId is %{public}d, pointerEventId is %{public}d, drag position is (%{private}f, "
-            "%{private}f), PreTargetFrameNode is %{public}s, depth is %{public}d, id is %{public}s, New find "
-            "targetNode is %{public}s, depth is %{public}d, id is %{public}s.",
-            container->GetWindowId(), pointerEvent.pointerEventId, static_cast<float>(point.GetX()),
-            static_cast<float>(point.GetY()), preTargetFrameNode_->GetTag().c_str(), preTargetFrameNode_->GetDepth(),
-            preTargetFrameNode_->GetInspectorId()->c_str(), dragFrameNode->GetTag().c_str(), dragFrameNode->GetDepth(),
-            dragFrameNode->GetInspectorId()->c_str());
-    } else {
-        TAG_LOGI(AceLogTag::ACE_DRAG,
-            "Current windowId is %{public}d, pointerEventId is %{public}d, drag position is (%{private}f, "
-            "%{private}f), PreTargetFrameNode is nullptr, New find targetNode is %{public}s, depth is %{public}d, id "
-            "is %{public}s.",
-            container->GetWindowId(), pointerEvent.pointerEventId, static_cast<float>(point.GetX()),
-            static_cast<float>(point.GetY()), dragFrameNode->GetTag().c_str(), dragFrameNode->GetDepth(),
-            dragFrameNode->GetInspectorId()->c_str());
-    }
+    const OHOS::Ace::PointerEvent &pointerEvent,
+    const RefPtr<FrameNode> &dragFrameNode) {
+  CHECK_NULL_VOID(dragFrameNode);
+  auto container = Container::Current();
+  CHECK_NULL_VOID(container);
+  Point point = pointerEvent.GetPoint();
+  if (preTargetFrameNode_) {
+    TAG_LOGI(AceLogTag::ACE_DRAG,
+             "Current windowId is %{public}d, pointerEventId is %{public}d, "
+             "drag position is (%{private}f, "
+             "%{private}f), PreTargetFrameNode is %{public}s, depth is "
+             "%{public}d, id is %{public}s, New find "
+             "targetNode is %{public}s, depth is %{public}d, id is %{public}s.",
+             container->GetWindowId(), pointerEvent.pointerEventId,
+             static_cast<float>(point.GetX()), static_cast<float>(point.GetY()),
+             preTargetFrameNode_->GetTag().c_str(),
+             preTargetFrameNode_->GetDepth(),
+             preTargetFrameNode_->GetInspectorId()->c_str(),
+             dragFrameNode->GetTag().c_str(), dragFrameNode->GetDepth(),
+             dragFrameNode->GetInspectorId()->c_str());
+  } else {
+    TAG_LOGI(AceLogTag::ACE_DRAG,
+             "Current windowId is %{public}d, pointerEventId is %{public}d, "
+             "drag position is (%{private}f, "
+             "%{private}f), PreTargetFrameNode is nullptr, New find targetNode "
+             "is %{public}s, depth is %{public}d, id "
+             "is %{public}s.",
+             container->GetWindowId(), pointerEvent.pointerEventId,
+             static_cast<float>(point.GetX()), static_cast<float>(point.GetY()),
+             dragFrameNode->GetTag().c_str(), dragFrameNode->GetDepth(),
+             dragFrameNode->GetInspectorId()->c_str());
+  }
 }
 
 void DragDropManager::PrintGridDragFrameNode(
-    const float globalX, const float globalY, const RefPtr<FrameNode>& dragFrameNode)
-{
-    CHECK_NULL_VOID(dragFrameNode);
-    auto container = Container::Current();
-    CHECK_NULL_VOID(container);
-    if (preGridTargetFrameNode_) {
-        TAG_LOGI(AceLogTag::ACE_DRAG,
-            "Current windowId is %{public}d, drag position is (%{private}f, %{private}f),"
-            "PreTargetFrameNode is %{public}s, depth is %{public}d, id is %{public}s,"
-            "New find targetNode is %{public}s, depth is %{public}d, id is %{public}s.",
-            container->GetWindowId(), globalX, globalY, preGridTargetFrameNode_->GetTag().c_str(),
-            preGridTargetFrameNode_->GetDepth(), preGridTargetFrameNode_->GetInspectorId()->c_str(),
-            dragFrameNode->GetTag().c_str(), dragFrameNode->GetDepth(), dragFrameNode->GetInspectorId()->c_str());
-    } else {
-        TAG_LOGI(AceLogTag::ACE_DRAG,
-            "Current windowId is %{public}d, drag position is (%{private}f, %{private}f), "
-            "PreTargetFrameNode is nullptr, New find targetNode is %{public}s, depth is %{public}d, id is %{public}s.",
-            container->GetWindowId(), globalX, globalY, dragFrameNode->GetTag().c_str(), dragFrameNode->GetDepth(),
-            dragFrameNode->GetInspectorId()->c_str());
-    }
+    const float globalX, const float globalY,
+    const RefPtr<FrameNode> &dragFrameNode) {
+  CHECK_NULL_VOID(dragFrameNode);
+  auto container = Container::Current();
+  CHECK_NULL_VOID(container);
+  if (preGridTargetFrameNode_) {
+    TAG_LOGI(AceLogTag::ACE_DRAG,
+             "Current windowId is %{public}d, drag position is (%{private}f, "
+             "%{private}f),"
+             "PreTargetFrameNode is %{public}s, depth is %{public}d, id is "
+             "%{public}s,"
+             "New find targetNode is %{public}s, depth is %{public}d, id is "
+             "%{public}s.",
+             container->GetWindowId(), globalX, globalY,
+             preGridTargetFrameNode_->GetTag().c_str(),
+             preGridTargetFrameNode_->GetDepth(),
+             preGridTargetFrameNode_->GetInspectorId()->c_str(),
+             dragFrameNode->GetTag().c_str(), dragFrameNode->GetDepth(),
+             dragFrameNode->GetInspectorId()->c_str());
+  } else {
+    TAG_LOGI(AceLogTag::ACE_DRAG,
+             "Current windowId is %{public}d, drag position is (%{private}f, "
+             "%{private}f), "
+             "PreTargetFrameNode is nullptr, New find targetNode is "
+             "%{public}s, depth is %{public}d, id is %{public}s.",
+             container->GetWindowId(), globalX, globalY,
+             dragFrameNode->GetTag().c_str(), dragFrameNode->GetDepth(),
+             dragFrameNode->GetInspectorId()->c_str());
+  }
 }
 
-void DragDropManager::TransDragWindowToDragFwk(int32_t windowContainerId)
-{
-    if (isDragFwkShow_) {
-        return;
-    }
-    TAG_LOGI(AceLogTag::ACE_DRAG, "TransDragWindowToDragFwk is %{public}d", isDragFwkShow_);
-    InteractionInterface::GetInstance()->SetDragWindowVisible(true);
-    isDragFwkShow_ = true;
-    menuWrapperNode_ = nullptr;
-    auto overlayManager = GetDragAnimationOverlayManager(windowContainerId);
-    CHECK_NULL_VOID(overlayManager);
-    overlayManager->RemovePixelMap();
-    overlayManager->RemoveGatherNode();
-    SubwindowManager::GetInstance()->HidePreviewNG();
-    info_.scale = -1.0;
-    dampingOverflowCount_ = 0;
+void DragDropManager::TransDragWindowToDragFwk(int32_t windowContainerId) {
+  if (isDragFwkShow_) {
+    return;
+  }
+  TAG_LOGI(AceLogTag::ACE_DRAG, "TransDragWindowToDragFwk is %{public}d",
+           isDragFwkShow_);
+  InteractionInterface::GetInstance()->SetDragWindowVisible(true);
+  isDragFwkShow_ = true;
+  menuWrapperNode_ = nullptr;
+  auto overlayManager = GetDragAnimationOverlayManager(windowContainerId);
+  CHECK_NULL_VOID(overlayManager);
+  overlayManager->RemovePixelMap();
+  overlayManager->RemoveGatherNode();
+  SubwindowManager::GetInstance()->HidePreviewNG();
+  info_.scale = -1.0;
+  dampingOverflowCount_ = 0;
 }
 
-void DragDropManager::OnDragMoveOut(const PointerEvent& pointerEvent)
-{
-    Point point = pointerEvent.GetPoint();
-    auto container = Container::Current();
-    if (container && container->IsScenceBoardWindow()) {
-        if (IsDragged() && IsWindowConsumed()) {
-            SetIsWindowConsumed(false);
-            return;
-        }
+void DragDropManager::OnDragMoveOut(const PointerEvent &pointerEvent) {
+  Point point = pointerEvent.GetPoint();
+  auto container = Container::Current();
+  if (container && container->IsScenceBoardWindow()) {
+    if (IsDragged() && IsWindowConsumed()) {
+      SetIsWindowConsumed(false);
+      return;
     }
-    SetIsWindowConsumed(false);
-    UpdateVelocityTrackerPoint(point, false);
-    UpdateDragListener(Point(-1, -1));
+  }
+  SetIsWindowConsumed(false);
+  UpdateVelocityTrackerPoint(point, false);
+  UpdateDragListener(Point(-1, -1));
+  if (preTargetFrameNode_) {
+    TAG_LOGI(AceLogTag::ACE_DRAG,
+             "Leave the current window, windowId is %{public}d,"
+             "drag Position is (%{private}f, %{private}f),"
+             "PreTargetFrameNode is %{public}s, depth is %{public}d, id is "
+             "%{public}s",
+             container->GetWindowId(), static_cast<float>(point.GetX()),
+             static_cast<float>(point.GetY()),
+             preTargetFrameNode_->GetTag().c_str(),
+             preTargetFrameNode_->GetDepth(),
+             preTargetFrameNode_->GetInspectorId()->c_str());
+    FireOnDragEvent(preTargetFrameNode_, pointerEvent, DragEventType::LEAVE,
+                    extraInfo_);
+    preTargetFrameNode_ = nullptr;
+  }
+  if (IsNeedDisplayInSubwindow() || isDragWithContextMenu_) {
+    TransDragWindowToDragFwk(Container::CurrentId());
+  }
+}
+
+bool DragDropManager::isDistanceLimited(const Point &point) {
+  auto distance = sqrt(pow(point.GetX() - preMovePoint_.GetX(), 2) +
+                       pow(point.GetY() - preMovePoint_.GetY(), 2));
+  TAG_LOGD(AceLogTag::ACE_DRAG, "onDragMove, distance: %{public}f", distance);
+  if (distance < MOVE_DISTANCE_LIMIT) {
+    TAG_LOGD(AceLogTag::ACE_DRAG, "onDragMove, distance is less than limit");
+    return true;
+  }
+  return false;
+}
+
+bool DragDropManager::isTimeLimited(const PointerEvent &pointerEvent,
+                                    const Point &point) {
+  uint64_t currentTimeStamp = static_cast<uint64_t>(
+      std::chrono::duration_cast<std::chrono::milliseconds>(
+          pointerEvent.time.time_since_epoch())
+          .count());
+  if (currentTimeStamp > preTimeStamp_ &&
+      currentTimeStamp - preTimeStamp_ < MOVE_TIME_LIMIT) {
+    TAG_LOGD(AceLogTag::ACE_DRAG, "onDragMove, time is less than limit");
+    return true;
+  }
+  return false;
+}
+
+bool DragDropManager::ReachMoveLimit(const PointerEvent &pointerEvent,
+                                     const Point &point) {
+  if (pointerEvent.sourceTool == SourceTool::MOUSE) {
+    if (isTimeLimited(pointerEvent, point) && isDistanceLimited(point)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+void DragDropManager::HandleOnDragMove(const PointerEvent &pointerEvent,
+                                       const std::string &extraInfo,
+                                       const RefPtr<FrameNode> &dragFrameNode) {
+  CHECK_NULL_VOID(dragFrameNode);
+
+  if (dragFrameNode == preTargetFrameNode_) {
+    FireOnDragEvent(dragFrameNode, pointerEvent, DragEventType::MOVE,
+                    extraInfo);
+    return;
+  }
+
+  FireOnDragLeave(preTargetFrameNode_, pointerEvent, extraInfo);
+  PrintDragFrameNode(pointerEvent, dragFrameNode);
+  FireOnDragEvent(dragFrameNode, pointerEvent, DragEventType::ENTER, extraInfo);
+  preTargetFrameNode_ = dragFrameNode;
+}
+
+void DragDropManager::OnDragMove(const PointerEvent &pointerEvent,
+                                 const std::string &extraInfo,
+                                 const RefPtr<FrameNode> &node) {
+  Point point = pointerEvent.GetPoint();
+  auto container = Container::Current();
+  CHECK_NULL_VOID(container);
+  if (container && container->IsScenceBoardWindow()) {
+    if (IsDragged() && IsWindowConsumed()) {
+      SetIsWindowConsumed(false);
+      return;
+    }
+  }
+  if (ReachMoveLimit(pointerEvent, point)) {
+    return;
+  }
+  preMovePoint_ = point;
+  preTimeStamp_ = static_cast<uint64_t>(
+      std::chrono::duration_cast<std::chrono::milliseconds>(
+          pointerEvent.time.time_since_epoch())
+          .count());
+  SetIsWindowConsumed(false);
+  if (isDragFwkShow_) {
+    SubwindowManager::GetInstance()->UpdateHideMenuOffsetNG(OffsetF(
+        static_cast<float>(point.GetX()), static_cast<float>(point.GetY())));
+  }
+  UpdateVelocityTrackerPoint(point, false);
+  UpdateDragListener(point);
+  auto dragFrameNode = FindDragFrameNodeByPosition(
+      static_cast<float>(point.GetX()), static_cast<float>(point.GetY()), node);
+  if (!dragFrameNode) {
     if (preTargetFrameNode_) {
-        TAG_LOGI(AceLogTag::ACE_DRAG, "Leave the current window, windowId is %{public}d,"
-            "drag Position is (%{private}f, %{private}f),"
-            "PreTargetFrameNode is %{public}s, depth is %{public}d, id is %{public}s",
-            container->GetWindowId(), static_cast<float>(point.GetX()), static_cast<float>(point.GetY()),
-            preTargetFrameNode_->GetTag().c_str(), preTargetFrameNode_->GetDepth(),
-            preTargetFrameNode_->GetInspectorId()->c_str());
-        FireOnDragEvent(preTargetFrameNode_, pointerEvent, DragEventType::LEAVE, extraInfo_);
-        preTargetFrameNode_ = nullptr;
+      TAG_LOGI(AceLogTag::ACE_DRAG,
+               "Not find drag target node, current windowId is %{public}d,"
+               "pointerEventId is %{public}d, drag Position is (%{private}f, "
+               "%{private}f), "
+               "PreTargetFrameNode is %{public}s, depth is %{public}d, id is "
+               "%{public}s",
+               container->GetWindowId(), pointerEvent.pointerEventId,
+               static_cast<float>(point.GetX()),
+               static_cast<float>(point.GetY()),
+               preTargetFrameNode_->GetTag().c_str(),
+               preTargetFrameNode_->GetDepth(),
+               preTargetFrameNode_->GetInspectorId()->c_str());
+      FireOnDragEvent(preTargetFrameNode_, pointerEvent, DragEventType::LEAVE,
+                      extraInfo);
+      preTargetFrameNode_ = nullptr;
     }
-    if (IsNeedDisplayInSubwindow() || isDragWithContextMenu_) {
-        TransDragWindowToDragFwk(Container::CurrentId());
+
+    if (!isMouseDragged_ || isDragWindowShow_) {
+      UpdateDragStyle(DragCursorStyleCore::MOVE, pointerEvent.pointerEventId);
     }
+    return;
+  }
+  HandleOnDragMove(pointerEvent, extraInfo, dragFrameNode);
 }
 
-bool DragDropManager::isDistanceLimited(const Point& point)
-{
-    auto distance = sqrt(pow(point.GetX() - preMovePoint_.GetX(), 2) + pow(point.GetY() - preMovePoint_.GetY(), 2));
-    TAG_LOGD(AceLogTag::ACE_DRAG, "onDragMove, distance: %{public}f", distance);
-    if (distance < MOVE_DISTANCE_LIMIT) {
-        TAG_LOGD(AceLogTag::ACE_DRAG, "onDragMove, distance is less than limit");
-        return true;
+void DragDropManager::ResetDragDropStatus(const Point &point,
+                                          const DragDropRet &dragDropRet,
+                                          int32_t windowId) {
+  if (dragDropRet.result != DragRet::DRAG_FAIL || !isMouseDragged_) {
+    InteractionInterface::GetInstance()->SetDragWindowVisible(
+        !dragDropRet.hasCustomAnimation);
+  }
+  InteractionInterface::GetInstance()->StopDrag(dragDropRet);
+  NotifyDragFrameNode(point, DragEventType::DROP, dragDropRet.result);
+  summaryMap_.clear();
+  parentHitNodes_.clear();
+  dragCursorStyleCore_ = DragCursorStyleCore::DEFAULT;
+}
+
+void DragDropManager::ResetPreTargetFrameNode(int32_t instanceId) {
+  auto container = Container::GetContainer(instanceId);
+  if (container &&
+      (container->IsScenceBoardWindow() || container->IsUIExtensionWindow())) {
+    return;
+  }
+  preTargetFrameNode_ = nullptr;
+}
+
+void DragDropManager::DoDragReset() {
+  dragDropState_ = DragDropMgrState::IDLE;
+  preTargetFrameNode_ = nullptr;
+  draggedFrameNode_ = nullptr;
+  menuWrapperNode_ = nullptr;
+  preMovePoint_ = Point(0, 0);
+  hasNotifiedTransformation_ = false;
+  badgeNumber_ = -1;
+  isDragWithContextMenu_ = false;
+  dampingOverflowCount_ = 0;
+}
+
+void DragDropManager::HandleOnDragEnd(const PointerEvent &pointerEvent,
+                                      const std::string &extraInfo,
+                                      const RefPtr<FrameNode> &dragFrameNode) {
+  CHECK_NULL_VOID(dragFrameNode);
+  Point point = pointerEvent.GetPoint();
+  auto container = Container::Current();
+  CHECK_NULL_VOID(container);
+  if (!IsDropAllowed(dragFrameNode)) {
+    TAG_LOGI(AceLogTag::ACE_DRAG,
+             "DragDropManager onDragEnd, target data is not allowed to fall "
+             "into. WindowId is %{public}d, "
+             "pointerEventId is %{public}d.",
+             container->GetWindowId(), pointerEvent.pointerEventId);
+    ResetDragDrop(container->GetWindowId(), point);
+    return;
+  }
+  TAG_LOGI(AceLogTag::ACE_DRAG,
+           "Current windowId is %{public}d, pointerEventId is %{public}d, "
+           "drag position is (%{private}f, %{private}f). TargetNode is "
+           "%{public}s, id is %{public}s",
+           container->GetWindowId(), pointerEvent.pointerEventId,
+           static_cast<float>(point.GetX()), static_cast<float>(point.GetY()),
+           dragFrameNode->GetTag().c_str(),
+           dragFrameNode->GetInspectorId()->c_str());
+  if (IsUIExtensionComponent(dragFrameNode)) {
+    auto pattern = dragFrameNode->GetPattern<Pattern>();
+    pattern->HandleDragEvent(pointerEvent);
+    return;
+  }
+
+  RequestDragSummaryInfoAndPrivilege();
+  std::string udKey;
+  InteractionInterface::GetInstance()->GetUdKey(udKey);
+  if (!CheckRemoteData(dragFrameNode, pointerEvent, udKey)) {
+    auto unifiedData = RequestUDMFDataWithUDKey(udKey);
+    DoDropAction(dragFrameNode, pointerEvent, unifiedData, udKey);
+  }
+}
+
+void DragDropManager::OnDragEnd(const PointerEvent &pointerEvent,
+                                const std::string &extraInfo,
+                                const RefPtr<FrameNode> &node) {
+  Point point = pointerEvent.GetPoint();
+  DoDragReset();
+  dragDropPointerEvent_ = pointerEvent;
+  auto container = Container::Current();
+  if (container && container->IsScenceBoardWindow()) {
+    if (IsDragged() && IsWindowConsumed()) {
+      TAG_LOGD(AceLogTag::ACE_DRAG,
+               "DragDropManager is dragged or window consumed. WindowId is "
+               "%{public}d",
+               container->GetWindowId());
+      return;
     }
+  }
+  if (isDragCancel_) {
+    TAG_LOGI(
+        AceLogTag::ACE_DRAG,
+        "DragDropManager is dragCancel, finish drag. WindowId is %{public}d, "
+        "pointerEventId is %{public}d.",
+        container->GetWindowId(), pointerEvent.pointerEventId);
+    DragDropRet dragDropRet{DragRet::DRAG_CANCEL, false,
+                            container->GetWindowId(), DragBehavior::UNKNOWN};
+    ResetDragDropStatus(point, dragDropRet, container->GetWindowId());
+    ClearVelocityInfo();
+    return;
+  }
+  UpdateVelocityTrackerPoint(point, true);
+  auto dragFrameNode = FindDragFrameNodeByPosition(
+      static_cast<float>(point.GetX()), static_cast<float>(point.GetY()), node);
+  if (!dragFrameNode) {
+    TAG_LOGI(AceLogTag::ACE_DRAG,
+             "DragDropManager onDragEnd, not find drop target, stop drag. "
+             "WindowId is %{public}d, "
+             "pointerEventId is %{public}d.",
+             container->GetWindowId(), pointerEvent.pointerEventId);
+    ResetDragDrop(container->GetWindowId(), point);
+    return;
+  }
+  HandleOnDragEnd(pointerEvent, extraInfo, dragFrameNode);
+}
+
+bool DragDropManager::IsDropAllowed(const RefPtr<FrameNode> &dragFrameNode) {
+  // application passed in null to indicate refusing all drag data forcedly
+  bool isDisallowDropForcedly = dragFrameNode->GetDisallowDropForcedly();
+  if (isDisallowDropForcedly) {
     return false;
+  }
+  const auto &dragFrameNodeAllowDrop = dragFrameNode->GetAllowDrop();
+  // if application does not set allow drop or set with empty, treat as all data
+  // types is allowed
+  if (dragFrameNodeAllowDrop.empty() || summaryMap_.empty()) {
+    return true;
+  }
+  for (const auto &it : summaryMap_) {
+    // if one matched found, allow drop
+    if (dragFrameNodeAllowDrop.find(it.first) != dragFrameNodeAllowDrop.end()) {
+      return true;
+    }
+  }
+  return false;
 }
 
-bool DragDropManager::isTimeLimited(const PointerEvent& pointerEvent, const Point& point)
-{
-    uint64_t currentTimeStamp = static_cast<uint64_t>(
-        std::chrono::duration_cast<std::chrono::milliseconds>(pointerEvent.time.time_since_epoch()).count());
-    if (currentTimeStamp > preTimeStamp_ && currentTimeStamp - preTimeStamp_ < MOVE_TIME_LIMIT) {
-        TAG_LOGD(AceLogTag::ACE_DRAG, "onDragMove, time is less than limit");
-        return true;
-    }
-    return false;
+void DragDropManager::RequestDragSummaryInfoAndPrivilege() {
+  RequireSummary();
+  int ret = InteractionInterface::GetInstance()->AddPrivilege();
+  if (ret != 0 && SystemProperties::GetDebugEnabled()) {
+    TAG_LOGD(AceLogTag::ACE_DRAG,
+             "Interaction AddPrivilege in DragEnd with code:%{public}d", ret);
+  }
+  ShadowOffsetData shadowOffsetData{-1, -1, -1, -1};
+  ret = InteractionInterface::GetInstance()->GetShadowOffset(shadowOffsetData);
+  if (ret == 0) {
+    previewRect_ = Rect(shadowOffsetData.offsetX, shadowOffsetData.offsetY,
+                        shadowOffsetData.width, shadowOffsetData.height);
+  } else {
+    TAG_LOGD(AceLogTag::ACE_DRAG,
+             "Interaction GetShadowOffset in DragEnd with code:%{public}d",
+             ret);
+  }
 }
 
-bool DragDropManager::ReachMoveLimit(const PointerEvent& pointerEvent, const Point& point)
-{
-    if (pointerEvent.sourceTool == SourceTool::MOUSE) {
-        if (isTimeLimited(pointerEvent, point) && isDistanceLimited(point)) {
-            return true;
-        }
-    }
-    return false;
+void DragDropManager::DoDropAction(const RefPtr<FrameNode> &dragFrameNode,
+                                   const PointerEvent &pointerEvent,
+                                   const RefPtr<UnifiedData> &unifiedData,
+                                   const std::string &udKey) {
+  RefPtr<OHOS::Ace::DragEvent> event =
+      AceType::MakeRefPtr<OHOS::Ace::DragEvent>();
+  if (!udKey.empty()) {
+    event->SetUdKey(udKey);
+  }
+  if (unifiedData == nullptr) {
+    event->SetIsGetDataSuccess(false);
+  } else {
+    event->SetData(unifiedData);
+    event->SetIsGetDataSuccess(true);
+  }
+  event->SetPressedKeyCodes(pointerEvent.pressedKeyCodes_);
+  OnDragDrop(event, dragFrameNode, pointerEvent);
 }
 
-void DragDropManager::HandleOnDragMove(const PointerEvent& pointerEvent, const std::string& extraInfo,
-    const RefPtr<FrameNode>& dragFrameNode)
-{
-    CHECK_NULL_VOID(dragFrameNode);
-
-    if (dragFrameNode == preTargetFrameNode_) {
-        FireOnDragEvent(dragFrameNode, pointerEvent, DragEventType::MOVE, extraInfo);
-        return;
-    }
-
-    FireOnDragLeave(preTargetFrameNode_, pointerEvent, extraInfo);
-    PrintDragFrameNode(pointerEvent, dragFrameNode);
-    FireOnDragEvent(dragFrameNode, pointerEvent, DragEventType::ENTER, extraInfo);
-    preTargetFrameNode_ = dragFrameNode;
-}
-
-void DragDropManager::OnDragMove(const PointerEvent& pointerEvent, const std::string& extraInfo,
-    const RefPtr<FrameNode>& node)
-{
-    Point point = pointerEvent.GetPoint();
-    auto container = Container::Current();
-    CHECK_NULL_VOID(container);
-    if (container && container->IsScenceBoardWindow()) {
-        if (IsDragged() && IsWindowConsumed()) {
-            SetIsWindowConsumed(false);
-            return;
-        }
-    }
-    if (ReachMoveLimit(pointerEvent, point)) {
-        return;
-    }
-    preMovePoint_ = point;
-    preTimeStamp_ = static_cast<uint64_t>(
-        std::chrono::duration_cast<std::chrono::milliseconds>(pointerEvent.time.time_since_epoch()).count());
-    SetIsWindowConsumed(false);
-    if (isDragFwkShow_) {
-        SubwindowManager::GetInstance()->UpdateHideMenuOffsetNG(OffsetF(static_cast<float>(point.GetX()),
-            static_cast<float>(point.GetY())));
-    }
-    UpdateVelocityTrackerPoint(point, false);
-    UpdateDragListener(point);
-    auto dragFrameNode = FindDragFrameNodeByPosition(
-        static_cast<float>(point.GetX()), static_cast<float>(point.GetY()), node);
-    if (!dragFrameNode) {
-        if (preTargetFrameNode_) {
-            TAG_LOGI(AceLogTag::ACE_DRAG,
-                "Not find drag target node, current windowId is %{public}d,"
-                "pointerEventId is %{public}d, drag Position is (%{private}f, %{private}f), "
-                "PreTargetFrameNode is %{public}s, depth is %{public}d, id is %{public}s",
-                container->GetWindowId(), pointerEvent.pointerEventId, static_cast<float>(point.GetX()),
-                static_cast<float>(point.GetY()), preTargetFrameNode_->GetTag().c_str(),
-                preTargetFrameNode_->GetDepth(), preTargetFrameNode_->GetInspectorId()->c_str());
-            FireOnDragEvent(preTargetFrameNode_, pointerEvent, DragEventType::LEAVE, extraInfo);
-            preTargetFrameNode_ = nullptr;
-        }
-
-        if (!isMouseDragged_ || isDragWindowShow_) {
-            UpdateDragStyle(DragCursorStyleCore::MOVE, pointerEvent.pointerEventId);
-        }
-        return;
-    }
-    HandleOnDragMove(pointerEvent, extraInfo, dragFrameNode);
-}
-
-void DragDropManager::ResetDragDropStatus(const Point& point, const DragDropRet& dragDropRet, int32_t windowId)
-{
-    if (dragDropRet.result != DragRet::DRAG_FAIL || !isMouseDragged_) {
-        InteractionInterface::GetInstance()->SetDragWindowVisible(!dragDropRet.hasCustomAnimation);
-    }
-    InteractionInterface::GetInstance()->StopDrag(dragDropRet);
-    NotifyDragFrameNode(point, DragEventType::DROP, dragDropRet.result);
-    summaryMap_.clear();
-    parentHitNodes_.clear();
-    dragCursorStyleCore_ = DragCursorStyleCore::DEFAULT;
-}
-
-void DragDropManager::ResetPreTargetFrameNode(int32_t instanceId)
-{
-    auto container = Container::GetContainer(instanceId);
-    if (container && (container->IsScenceBoardWindow() || container->IsUIExtensionWindow())) {
-        return;
-    }
-    preTargetFrameNode_ = nullptr;
-}
-
-void DragDropManager::DoDragReset()
-{
-    dragDropState_ = DragDropMgrState::IDLE;
-    preTargetFrameNode_ = nullptr;
-    draggedFrameNode_ = nullptr;
-    menuWrapperNode_ = nullptr;
-    preMovePoint_ = Point(0, 0);
-    hasNotifiedTransformation_ = false;
-    badgeNumber_ = -1;
-    isDragWithContextMenu_ = false;
-    dampingOverflowCount_ = 0;
-}
-
-void DragDropManager::HandleOnDragEnd(const PointerEvent& pointerEvent, const std::string& extraInfo,
-    const RefPtr<FrameNode>& dragFrameNode)
-{
-    CHECK_NULL_VOID(dragFrameNode);
-    Point point = pointerEvent.GetPoint();
-    auto container = Container::Current();
-    CHECK_NULL_VOID(container);
-    if (!IsDropAllowed(dragFrameNode)) {
-        TAG_LOGI(AceLogTag::ACE_DRAG,
-            "DragDropManager onDragEnd, target data is not allowed to fall into. WindowId is %{public}d, "
-            "pointerEventId is %{public}d.",
-            container->GetWindowId(), pointerEvent.pointerEventId);
-        ResetDragDrop(container->GetWindowId(), point);
-        return;
-    }
-    TAG_LOGI(AceLogTag::ACE_DRAG, "Current windowId is %{public}d, pointerEventId is %{public}d, "
-        "drag position is (%{private}f, %{private}f). TargetNode is %{public}s, id is %{public}s",
-        container->GetWindowId(), pointerEvent.pointerEventId, static_cast<float>(point.GetX()),
-        static_cast<float>(point.GetY()), dragFrameNode->GetTag().c_str(),
-        dragFrameNode->GetInspectorId()->c_str());
-    if (IsUIExtensionComponent(dragFrameNode)) {
-        auto pattern = dragFrameNode->GetPattern<Pattern>();
-        pattern->HandleDragEvent(pointerEvent);
-        return;
-    }
-
-    RequestDragSummaryInfoAndPrivilege();
-    std::string udKey;
-    InteractionInterface::GetInstance()->GetUdKey(udKey);
-    if (!CheckRemoteData(dragFrameNode, pointerEvent, udKey)) {
-        auto unifiedData = RequestUDMFDataWithUDKey(udKey);
-        DoDropAction(dragFrameNode, pointerEvent, unifiedData, udKey);
-    }
-}
-
-void DragDropManager::OnDragEnd(const PointerEvent& pointerEvent, const std::string& extraInfo,
-    const RefPtr<FrameNode>& node)
-{
-    Point point = pointerEvent.GetPoint();
-    DoDragReset();
-    dragDropPointerEvent_ = pointerEvent;
-    auto container = Container::Current();
-    if (container && container->IsScenceBoardWindow()) {
-        if (IsDragged() && IsWindowConsumed()) {
-            TAG_LOGD(AceLogTag::ACE_DRAG, "DragDropManager is dragged or window consumed. WindowId is %{public}d",
-                container->GetWindowId());
-            return;
-        }
-    }
-    if (isDragCancel_) {
-        TAG_LOGI(AceLogTag::ACE_DRAG, "DragDropManager is dragCancel, finish drag. WindowId is %{public}d, "
-            "pointerEventId is %{public}d.",
-            container->GetWindowId(), pointerEvent.pointerEventId);
-        DragDropRet dragDropRet { DragRet::DRAG_CANCEL, false, container->GetWindowId(), DragBehavior::UNKNOWN };
-        ResetDragDropStatus(point, dragDropRet, container->GetWindowId());
-        ClearVelocityInfo();
-        return;
-    }
-    UpdateVelocityTrackerPoint(point, true);
-    auto dragFrameNode = FindDragFrameNodeByPosition(
-        static_cast<float>(point.GetX()), static_cast<float>(point.GetY()), node);
-    if (!dragFrameNode) {
-        TAG_LOGI(AceLogTag::ACE_DRAG,
-            "DragDropManager onDragEnd, not find drop target, stop drag. WindowId is %{public}d, "
-            "pointerEventId is %{public}d.",
-            container->GetWindowId(), pointerEvent.pointerEventId);
-        ResetDragDrop(container->GetWindowId(), point);
-        return;
-    }
-    HandleOnDragEnd(pointerEvent, extraInfo, dragFrameNode);
-}
-
-bool DragDropManager::IsDropAllowed(const RefPtr<FrameNode>& dragFrameNode)
-{
-    // application passed in null to indicate refusing all drag data forcedly
-    bool isDisallowDropForcedly = dragFrameNode->GetDisallowDropForcedly();
-    if (isDisallowDropForcedly) {
-        return false;
-    }
-    const auto& dragFrameNodeAllowDrop = dragFrameNode->GetAllowDrop();
-    // if application does not set allow drop or set with empty, treat as all data types is allowed
-    if (dragFrameNodeAllowDrop.empty() || summaryMap_.empty()) {
-        return true;
-    }
-    for (const auto& it : summaryMap_) {
-        // if one matched found, allow drop
-        if (dragFrameNodeAllowDrop.find(it.first) != dragFrameNodeAllowDrop.end()) {
-            return true;
-        }
-    }
-    return false;
-}
-
-void DragDropManager::RequestDragSummaryInfoAndPrivilege()
-{
-    RequireSummary();
-    int ret = InteractionInterface::GetInstance()->AddPrivilege();
-    if (ret != 0 && SystemProperties::GetDebugEnabled()) {
-        TAG_LOGD(AceLogTag::ACE_DRAG, "Interaction AddPrivilege in DragEnd with code:%{public}d", ret);
-    }
-    ShadowOffsetData shadowOffsetData { -1, -1, -1, -1 };
-    ret = InteractionInterface::GetInstance()->GetShadowOffset(shadowOffsetData);
-    if (ret == 0) {
-        previewRect_ =
-            Rect(shadowOffsetData.offsetX, shadowOffsetData.offsetY, shadowOffsetData.width, shadowOffsetData.height);
-    } else {
-        TAG_LOGD(AceLogTag::ACE_DRAG, "Interaction GetShadowOffset in DragEnd with code:%{public}d", ret);
-    }
-}
-
-void DragDropManager::DoDropAction(const RefPtr<FrameNode>& dragFrameNode, const PointerEvent& pointerEvent,
-    const RefPtr<UnifiedData>& unifiedData, const std::string& udKey)
-{
-    RefPtr<OHOS::Ace::DragEvent> event = AceType::MakeRefPtr<OHOS::Ace::DragEvent>();
-    if (!udKey.empty()) {
-        event->SetUdKey(udKey);
-    }
-    if (unifiedData == nullptr) {
-        event->SetIsGetDataSuccess(false);
-    } else {
-        event->SetData(unifiedData);
-        event->SetIsGetDataSuccess(true);
-    }
-    event->SetPressedKeyCodes(pointerEvent.pressedKeyCodes_);
-    OnDragDrop(event, dragFrameNode, pointerEvent);
-}
-
-RefPtr<UnifiedData> DragDropManager::RequestUDMFDataWithUDKey(const std::string& udKey)
-{
-    if (udKey.empty()) {
-        TAG_LOGI(AceLogTag::ACE_DRAG, "udKey is empty");
-        return nullptr;
-    }
-    RefPtr<UnifiedData> udData = UdmfClient::GetInstance()->CreateUnifiedData();
-    auto ret = UdmfClient::GetInstance()->GetData(udData, udKey);
-    if (ret != 0) {
-        TAG_LOGI(AceLogTag::ACE_DRAG, "Get udmfData failed");
-        return nullptr;
-    }
-    return udData;
+RefPtr<UnifiedData>
+DragDropManager::RequestUDMFDataWithUDKey(const std::string &udKey) {
+  if (udKey.empty()) {
+    TAG_LOGI(AceLogTag::ACE_DRAG, "udKey is empty");
+    return nullptr;
+  }
+  RefPtr<UnifiedData> udData = UdmfClient::GetInstance()->CreateUnifiedData();
+  auto ret = UdmfClient::GetInstance()->GetData(udData, udKey);
+  if (ret != 0) {
+    TAG_LOGI(AceLogTag::ACE_DRAG, "Get udmfData failed");
+    return nullptr;
+  }
+  return udData;
 }
 
 void DragDropManager::TryGetDataBackGround(
-    const RefPtr<FrameNode>& dragFrameNode, const PointerEvent& pointerEvent, const std::string& udKey, int32_t count)
-{
-    auto pipeline = PipelineContext::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    auto taskScheduler = pipeline->GetTaskExecutor();
-    CHECK_NULL_VOID(taskScheduler);
-    taskScheduler->PostTask(
-        [id = Container::CurrentId(), pipeline, dragFrameNode, pointerEvent, udKey, count,
-        weakManager = WeakClaim(this)]() {
-            ContainerScope scope(id);
-            auto dragDropManager = weakManager.Upgrade();
-            CHECK_NULL_VOID(dragDropManager);
-            auto taskScheduler = pipeline->GetTaskExecutor();
-            CHECK_NULL_VOID(taskScheduler);
-            auto result = dragDropManager->RequestUDMFDataWithUDKey(udKey);
-            if (result != nullptr || count >= MAX_RETRY_TIMES) {
-                taskScheduler->PostTask(
-                    [dragFrameNode, pointerEvent, weakManager, result, udKey]() {
-                        auto dragDropManager = weakManager.Upgrade();
-                        CHECK_NULL_VOID(dragDropManager);
-                        dragDropManager->DoDropAction(dragFrameNode, pointerEvent, result, udKey);
-                    },
-                    TaskExecutor::TaskType::UI, "ArkUIDragDropAction");
-            } else {
-                // first temp get udmfData failed, prepare to retryGetData.
-                taskScheduler->PostDelayedTask(
-                    [dragFrameNode, pointerEvent, weakManager, count, udKey]() {
-                        auto dragDropManager = weakManager.Upgrade();
-                        CHECK_NULL_VOID(dragDropManager);
-                        dragDropManager->TryGetDataBackGround(dragFrameNode, pointerEvent, udKey, count + 1);
-                    },
-                    TaskExecutor::TaskType::UI, MAX_RETRY_DURATION, "ArkUIDragDropRetryGetData");
-            }
-        },
-        TaskExecutor::TaskType::BACKGROUND, "ArkUIDragDropGetDataBackground");
-}
-
-bool DragDropManager::CheckRemoteData(
-    const RefPtr<FrameNode>& dragFrameNode, const PointerEvent& pointerEvent, const std::string& udKey)
-{
-    if (udKey.empty()) {
-        return false;
-    }
-    std::string remoteUdKey = udKey;
-    auto isRemoteData = UdmfClient::GetInstance()->GetRemoteStatus(remoteUdKey);
-    if (isRemoteData) {
-        TAG_LOGI(AceLogTag::ACE_DRAG, "Stop drag with motion drag action.");
-        TryGetDataBackGround(dragFrameNode, pointerEvent, udKey);
-    }
-    return isRemoteData;
-}
-
-void DragDropManager::OnDragDrop(RefPtr<OHOS::Ace::DragEvent>& event, const RefPtr<FrameNode>& dragFrameNode,
-    const OHOS::Ace::PointerEvent& pointerEvent)
-{
-    auto point = pointerEvent.GetPoint();
-    auto eventHub = dragFrameNode->GetEventHub<EventHub>();
-    CHECK_NULL_VOID(eventHub);
-    UpdateDragEvent(event, pointerEvent);
-    auto extraParams = eventHub->GetDragExtraParams(extraInfo_, point, DragEventType::DROP);
-    eventHub->FireCustomerOnDragFunc(DragFuncType::DRAG_DROP, event, extraParams);
-    eventHub->HandleInternalOnDrop(event, extraParams);
-    ClearVelocityInfo();
-    SetIsDragged(false);
-    auto pipeline = PipelineContext::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    auto dragResult = event->GetResult();
-    auto useCustomAnimation = event->IsUseCustomAnimation();
-    auto dragBehavior = event->GetDragBehavior();
-    auto container = Container::Current();
-    CHECK_NULL_VOID(container);
-    auto windowId = container->GetWindowId();
-    pipeline->AddAfterRenderTask([dragResult, useCustomAnimation, windowId, dragBehavior,
-                                     pointerEventId = pointerEvent.pointerEventId, weak = WeakClaim(this)]() {
-        TAG_LOGI(AceLogTag::ACE_DRAG,
-            "Stop drag, start do drop animation. UseCustomAnimation is %{public}d,"
-            "WindowId is %{public}d, pointerEventId is %{public}d.",
-            useCustomAnimation, windowId, pointerEventId);
-        auto manager = weak.Upgrade();
-        if (manager) {
-            manager->HideDragPreviewOverlay();
-        }
-        InteractionInterface::GetInstance()->SetDragWindowVisible(!useCustomAnimation);
-        DragDropRet dragDropRet { dragResult, useCustomAnimation, windowId, dragBehavior };
-        InteractionInterface::GetInstance()->StopDrag(dragDropRet);
-    });
-    NotifyDragFrameNode(point, DragEventType::DROP, event->GetResult());
-    dragFrameNode->MarkDirtyNode();
-    summaryMap_.clear();
-    parentHitNodes_.clear();
-    dragCursorStyleCore_ = DragCursorStyleCore::DEFAULT;
-}
-
-void DragDropManager::RequireSummary()
-{
-    std::map<std::string, int64_t> summary;
-    int32_t ret = InteractionInterface::GetInstance()->GetDragSummary(summary);
-    if (ret != 0) {
-        TAG_LOGI(AceLogTag::ACE_DRAG, "RequireSummary: Interaction GetSummary failed: %{public}d", ret);
-    } else {
-        std::string summarys;
-        for (const auto& [udkey, recordSize] : summary) {
-            std::string str = udkey + "-" + std::to_string(recordSize) + ";";
-            summarys += str;
-        }
-        TAG_LOGI(AceLogTag::ACE_DRAG, "require summary: %{public}s", summarys.c_str());
-    }
-    std::string extraInfo;
-    ret = InteractionInterface::GetInstance()->GetDragExtraInfo(extraInfo);
-    if (ret != 0) {
-        TAG_LOGI(AceLogTag::ACE_DRAG, "GetExtraInfo: Interaction GetExtraInfo failed: %{public}d", ret);
-    }
-    previewRect_ = Rect(-1, -1, -1, -1);
-    extraInfo_ = extraInfo;
-    summaryMap_ = summary;
-}
-
-void DragDropManager::ResetRecordSize(uint32_t recordSize)
-{
-    recordSize_ = recordSize;
-}
-
-uint32_t DragDropManager::GetRecordSize() const
-{
-    return recordSize_;
-}
-
-Rect DragDropManager::GetDragWindowRect(const Point& point)
-{
-    if (!previewRect_.IsValid()) {
-        ShadowOffsetData shadowOffsetData { -1, -1, -1, -1 };
-        int ret = InteractionInterface::GetInstance()->GetShadowOffset(shadowOffsetData);
-        if (ret == 0) {
-            previewRect_ = Rect(
-                shadowOffsetData.offsetX,
-                shadowOffsetData.offsetY,
-                shadowOffsetData.width,
-                shadowOffsetData.height);
-        }
-    }
-    return previewRect_ + Offset(point.GetX(), point.GetY());
-}
-
-void DragDropManager::ClearSummary()
-{
-    previewRect_ = Rect(-1, -1, -1, -1);
-    summaryMap_.clear();
-    parentHitNodes_.clear();
-    ResetRecordSize();
-}
-
-void DragDropManager::OnTextDragEnd(float globalX, float globalY, const std::string& extraInfo)
-{
-    dragDropState_ = DragDropMgrState::IDLE;
-    auto dragFrameNode = FindDragFrameNodeByPosition(globalX, globalY);
-    if (dragFrameNode) {
-        auto textFieldPattern = dragFrameNode->GetPattern<TextFieldPattern>();
-        if (textFieldPattern) {
-            textFieldPattern->InsertValue(extraInfo);
-        }
-    }
-    SetIsDragged(false);
-    currentId_ = -1;
-}
-
-void DragDropManager::onDragCancel()
-{
-    preTargetFrameNode_ = nullptr;
-    draggedFrameNode_ = nullptr;
-}
-
-void DragDropManager::FireOnDragEventWithDragType(const RefPtr<EventHub>& eventHub, DragEventType type,
-    RefPtr<OHOS::Ace::DragEvent>& event, const std::string& extraParams)
-{
-    switch (type) {
-        case DragEventType::ENTER: {
-            eventHub->FireCustomerOnDragFunc(DragFuncType::DRAG_ENTER, event, extraParams);
-            eventHub->FireOnDragEnter(event, extraParams);
-            break;
-        }
-        case DragEventType::MOVE: {
-            eventHub->FireCustomerOnDragFunc(DragFuncType::DRAG_MOVE, event, extraParams);
-            eventHub->FireOnDragMove(event, extraParams);
-            break;
-        }
-        case DragEventType::LEAVE: {
-            eventHub->FireCustomerOnDragFunc(DragFuncType::DRAG_LEAVE, event, extraParams);
-            eventHub->FireOnDragLeave(event, extraParams);
-            break;
-        }
-        case DragEventType::DROP: {
-            eventHub->FireCustomerOnDragFunc(DragFuncType::DRAG_DROP, event, extraParams);
-            eventHub->HandleInternalOnDrop(event, extraParams);
-            break;
-        }
-        default:
-            break;
-    }
-}
-
-void DragDropManager::FireOnDragEvent(
-    const RefPtr<FrameNode>& frameNode, const PointerEvent& pointerEvent,
-    DragEventType type, const std::string& extraInfo)
-{
-    if (IsUIExtensionComponent(frameNode)) {
-        auto dragEvent = pointerEvent;
-        if (type == DragEventType::ENTER) {
-            dragEvent.action = PointerAction::PULL_IN_WINDOW;
-        } else if (type == DragEventType::LEAVE) {
-            dragEvent.action = PointerAction::PULL_OUT_WINDOW;
-        }
-        auto pattern = frameNode->GetPattern<Pattern>();
-        CHECK_NULL_VOID(pattern);
-        pattern->HandleDragEvent(dragEvent);
-        return;
-    }
-    auto eventHub = frameNode->GetEventHub<EventHub>();
-    CHECK_NULL_VOID(eventHub);
-    auto pipeline = PipelineContext::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    if (!eventHub->HasOnDrop() && !eventHub->HasOnItemDrop() && !eventHub->HasCustomerOnDrop()) {
-        return;
-    }
-    auto point = pointerEvent.GetPoint();
-    auto extraParams = eventHub->GetDragExtraParams(extraInfo_.empty() ? extraInfo : extraInfo_, point, type);
-    RefPtr<OHOS::Ace::DragEvent> event = AceType::MakeRefPtr<OHOS::Ace::DragEvent>();
-    event->SetX((double)point.GetX());
-    event->SetY((double)point.GetY());
-    event->SetScreenX((double)point.GetScreenX());
-    event->SetScreenY((double)point.GetScreenY());
-    event->SetDisplayX((double)pointerEvent.GetDisplayX());
-    event->SetDisplayY((double)pointerEvent.GetDisplayY());
-    event->SetVelocity(velocityTracker_.GetVelocity());
-    event->SetSummary(summaryMap_);
-    event->SetPreviewRect(GetDragWindowRect(point));
-    event->SetPressedKeyCodes(pointerEvent.pressedKeyCodes_);
-
-    FireOnEditableTextComponent(frameNode, type);
-    FireOnDragEventWithDragType(eventHub, type, event, extraParams);
-
-    if (isMouseDragged_ && !isDragWindowShow_) {
-        return;
-    }
-    if (event->GetResult() == DragRet::ENABLE_DROP) {
-        if (event->GetDragBehavior() == DragBehavior::MOVE) {
-            UpdateDragStyle(DragCursorStyleCore::MOVE, pointerEvent.pointerEventId);
+    const RefPtr<FrameNode> &dragFrameNode, const PointerEvent &pointerEvent,
+    const std::string &udKey, int32_t count) {
+  auto pipeline = PipelineContext::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+  auto taskScheduler = pipeline->GetTaskExecutor();
+  CHECK_NULL_VOID(taskScheduler);
+  taskScheduler->PostTask(
+      [id = Container::CurrentId(), pipeline, dragFrameNode, pointerEvent,
+       udKey, count, weakManager = WeakClaim(this)]() {
+        ContainerScope scope(id);
+        auto dragDropManager = weakManager.Upgrade();
+        CHECK_NULL_VOID(dragDropManager);
+        auto taskScheduler = pipeline->GetTaskExecutor();
+        CHECK_NULL_VOID(taskScheduler);
+        auto result = dragDropManager->RequestUDMFDataWithUDKey(udKey);
+        if (result != nullptr || count >= MAX_RETRY_TIMES) {
+          taskScheduler->PostTask(
+              [dragFrameNode, pointerEvent, weakManager, result, udKey]() {
+                auto dragDropManager = weakManager.Upgrade();
+                CHECK_NULL_VOID(dragDropManager);
+                dragDropManager->DoDropAction(dragFrameNode, pointerEvent,
+                                              result, udKey);
+              },
+              TaskExecutor::TaskType::UI, "ArkUIDragDropAction");
         } else {
-            UpdateDragStyle(DragCursorStyleCore::COPY, pointerEvent.pointerEventId);
+          // first temp get udmfData failed, prepare to retryGetData.
+          taskScheduler->PostDelayedTask(
+              [dragFrameNode, pointerEvent, weakManager, count, udKey]() {
+                auto dragDropManager = weakManager.Upgrade();
+                CHECK_NULL_VOID(dragDropManager);
+                dragDropManager->TryGetDataBackGround(
+                    dragFrameNode, pointerEvent, udKey, count + 1);
+              },
+              TaskExecutor::TaskType::UI, MAX_RETRY_DURATION,
+              "ArkUIDragDropRetryGetData");
         }
-    } else if (event->GetResult() == DragRet::DISABLE_DROP) {
-        // simplified specifications for drag cursor style, no longer showing forbidden drag cursor
-        UpdateDragStyle(DragCursorStyleCore::MOVE, pointerEvent.pointerEventId);
-    } else {
-        UpdateDragAllowDrop(frameNode, event->GetDragBehavior(), pointerEvent.pointerEventId, event->IsCapi());
-    }
+      },
+      TaskExecutor::TaskType::BACKGROUND, "ArkUIDragDropGetDataBackground");
 }
 
-void DragDropManager::OnItemDragStart(float globalX, float globalY, const RefPtr<FrameNode>& frameNode)
-{
-    dragDropState_ = DragDropMgrState::DRAGGING;
-    preGridTargetFrameNode_ = frameNode;
-    draggedGridFrameNode_ = frameNode;
-}
-
-void DragDropManager::OnItemDragMove(float globalX, float globalY, int32_t draggedIndex, DragType dragType)
-{
-    auto container = Container::Current();
-    CHECK_NULL_VOID(container);
-
-    const float windowScale = isDragWindowSubWindow_ ? 1.0f : GetWindowScale();
-    const float windowX = globalX * windowScale;
-    const float windowY = globalY * windowScale;
-    UpdateDragWindowPosition(static_cast<int32_t>(windowX), static_cast<int32_t>(windowY));
-
-    OHOS::Ace::ItemDragInfo itemDragInfo;
-    itemDragInfo.SetX(windowX);
-    itemDragInfo.SetY(windowY);
-
-    // use -1 for grid item not in eventGrid
-    auto getDraggedIndex = [draggedGrid = draggedGridFrameNode_, draggedIndex, dragType](
-                               const RefPtr<FrameNode>& eventGrid) {
-        return (dragType == DragType::GRID) ? (eventGrid == draggedGrid ? draggedIndex : -1) : draggedIndex;
-    };
-
-    auto dragFrameNode = FindDragFrameNodeByPosition(globalX, globalY);
-    if (!dragFrameNode) {
-        if (preGridTargetFrameNode_) {
-            TAG_LOGI(AceLogTag::ACE_DRAG, "Not find drag target node, current windowId is %{public}d,"
-                "drag Position is (%{private}f, %{private}f),"
-                "PreGridTargetFrameNode is %{public}s, depth is %{public}d, id is %{public}s",
-                container->GetWindowId(), globalX, globalY, preGridTargetFrameNode_->GetTag().c_str(),
-                preGridTargetFrameNode_->GetDepth(), preGridTargetFrameNode_->GetInspectorId()->c_str());
-            FireOnItemDragEvent(preGridTargetFrameNode_, dragType, itemDragInfo, DragEventType::LEAVE,
-                getDraggedIndex(preGridTargetFrameNode_));
-            preGridTargetFrameNode_ = nullptr;
-        }
-        return;
-    }
-
-    if (dragFrameNode == preGridTargetFrameNode_) {
-        int32_t insertIndex = GetItemIndex(dragFrameNode, dragType, globalX, globalY);
-        FireOnItemDragEvent(
-            dragFrameNode, dragType, itemDragInfo, DragEventType::MOVE, getDraggedIndex(dragFrameNode), insertIndex);
-        return;
-    }
-
-    if (preGridTargetFrameNode_) {
-        FireOnItemDragEvent(preGridTargetFrameNode_, dragType, itemDragInfo, DragEventType::LEAVE,
-            getDraggedIndex(preGridTargetFrameNode_));
-    }
-
-    PrintGridDragFrameNode(globalX, globalY, dragFrameNode);
-    FireOnItemDragEvent(dragFrameNode, dragType, itemDragInfo, DragEventType::ENTER, getDraggedIndex(dragFrameNode));
-    preGridTargetFrameNode_ = dragFrameNode;
-}
-
-float DragDropManager::GetWindowScale() const
-{
-    float scale = 1.0f;
-    auto container = Container::Current();
-    CHECK_NULL_RETURN(container, scale);
-    scale = container->GetWindowScale();
-    return scale;
-}
-
-void DragDropManager::OnItemDragEnd(float globalX, float globalY, int32_t draggedIndex, DragType dragType)
-{
-    dragDropState_ = DragDropMgrState::IDLE;
-    auto windowScale = isDragWindowSubWindow_ ? 1.0f : GetWindowScale();
-    auto windowX = globalX * windowScale;
-    auto windowY = globalY * windowScale;
-
-    OHOS::Ace::ItemDragInfo itemDragInfo;
-    itemDragInfo.SetX(windowX);
-    itemDragInfo.SetY(windowY);
-
-    auto dragFrameNode = FindDragFrameNodeByPosition(globalX, globalY);
-    if (!dragFrameNode) {
-        // drag on one grid and drop on other area
-        if (draggedGridFrameNode_) {
-            if (dragType == DragType::GRID) {
-                auto eventHub = draggedGridFrameNode_->GetEventHub<GridEventHub>();
-                CHECK_NULL_VOID(eventHub);
-                eventHub->FireOnItemDrop(itemDragInfo, draggedIndex, -1, false);
-            } else {
-                auto eventHub = draggedGridFrameNode_->GetEventHub<ListEventHub>();
-                CHECK_NULL_VOID(eventHub);
-                eventHub->FireOnItemDrop(itemDragInfo, draggedIndex, -1, false);
-            }
-        }
-    } else {
-        int32_t insertIndex = GetItemIndex(dragFrameNode, dragType, globalX, globalY);
-        // drag and drop on the same grid
-        if (dragFrameNode == draggedGridFrameNode_) {
-            FireOnItemDropEvent(dragFrameNode, dragType, itemDragInfo, draggedIndex, insertIndex, true);
-        } else {
-            // drag and drop on different grid
-            bool isSuccess = FireOnItemDropEvent(dragFrameNode, dragType, itemDragInfo, -1, insertIndex, true);
-            if (draggedGridFrameNode_) {
-                FireOnItemDropEvent(draggedGridFrameNode_, dragType, itemDragInfo, draggedIndex, -1, isSuccess);
-            }
-        }
-    }
-
-    preGridTargetFrameNode_ = nullptr;
-    draggedGridFrameNode_ = nullptr;
-}
-
-void DragDropManager::onItemDragCancel()
-{
-    dragDropState_ = DragDropMgrState::IDLE;
-    preGridTargetFrameNode_ = nullptr;
-    draggedGridFrameNode_ = nullptr;
-}
-
-void DragDropManager::FireOnItemDragEvent(const RefPtr<FrameNode>& frameNode, DragType dragType,
-    const OHOS::Ace::ItemDragInfo& itemDragInfo, DragEventType type, int32_t draggedIndex, int32_t insertIndex)
-{
-    if (dragType == DragType::GRID) {
-        auto eventHub = frameNode->GetEventHub<GridEventHub>();
-        CHECK_NULL_VOID(eventHub);
-        switch (type) {
-            case DragEventType::ENTER:
-                eventHub->FireOnItemDragEnter(itemDragInfo);
-                break;
-            case DragEventType::MOVE:
-                eventHub->FireOnItemDragMove(itemDragInfo, draggedIndex, insertIndex);
-                break;
-            case DragEventType::LEAVE:
-                eventHub->FireOnItemDragLeave(itemDragInfo, draggedIndex);
-                break;
-            default:
-                break;
-        }
-    } else if (dragType == DragType::LIST) {
-        auto eventHub = frameNode->GetEventHub<ListEventHub>();
-        CHECK_NULL_VOID(eventHub);
-        switch (type) {
-            case DragEventType::ENTER:
-                eventHub->FireOnItemDragEnter(itemDragInfo);
-                break;
-            case DragEventType::MOVE:
-                eventHub->FireOnItemDragMove(itemDragInfo, draggedIndex, insertIndex);
-                break;
-            case DragEventType::LEAVE:
-                eventHub->FireOnItemDragLeave(itemDragInfo, draggedIndex);
-                break;
-            default:
-                break;
-        }
-    }
-}
-
-bool DragDropManager::FireOnItemDropEvent(const RefPtr<FrameNode>& frameNode, DragType dragType,
-    const OHOS::Ace::ItemDragInfo& itemDragInfo, int32_t draggedIndex, int32_t insertIndex, bool isSuccess)
-{
-    if (dragType == DragType::GRID) {
-        auto eventHub = frameNode->GetEventHub<GridEventHub>();
-        CHECK_NULL_RETURN(eventHub, false);
-        return eventHub->FireOnItemDrop(itemDragInfo, draggedIndex, insertIndex, isSuccess);
-    } else if (dragType == DragType::LIST) {
-        auto eventHub = frameNode->GetEventHub<ListEventHub>();
-        CHECK_NULL_RETURN(eventHub, false);
-        return eventHub->FireOnItemDrop(itemDragInfo, draggedIndex, insertIndex, isSuccess);
-    }
+bool DragDropManager::CheckRemoteData(const RefPtr<FrameNode> &dragFrameNode,
+                                      const PointerEvent &pointerEvent,
+                                      const std::string &udKey) {
+  if (udKey.empty()) {
     return false;
+  }
+  std::string remoteUdKey = udKey;
+  auto isRemoteData = UdmfClient::GetInstance()->GetRemoteStatus(remoteUdKey);
+  if (isRemoteData) {
+    TAG_LOGI(AceLogTag::ACE_DRAG, "Stop drag with motion drag action.");
+    TryGetDataBackGround(dragFrameNode, pointerEvent, udKey);
+  }
+  return isRemoteData;
 }
 
-int32_t DragDropManager::GetItemIndex(
-    const RefPtr<FrameNode>& frameNode, DragType dragType, float globalX, float globalY)
-{
-    CHECK_NULL_RETURN(frameNode, -1);
-    if (dragType == DragType::GRID) {
-        auto eventHub = frameNode->GetEventHub<GridEventHub>();
-        CHECK_NULL_RETURN(eventHub, -1);
-        if (frameNode != draggedGridFrameNode_) {
-            return eventHub->GetInsertPosition(globalX, globalY);
-        }
-        auto itemFrameNode = frameNode->FindChildByPosition(globalX, globalY);
-        if (!itemFrameNode) {
-            if (eventHub->CheckPostionInGrid(globalX, globalY)) {
-                return eventHub->GetFrameNodeChildSize();
-            }
-        } else {
-            return eventHub->GetGridItemIndex(itemFrameNode);
-        }
-    } else if (dragType == DragType::LIST) {
-        auto eventHub = frameNode->GetEventHub<ListEventHub>();
-        CHECK_NULL_RETURN(eventHub, -1);
-        return eventHub->GetListItemIndexByPosition(globalX, globalY);
+void DragDropManager::OnDragDrop(RefPtr<OHOS::Ace::DragEvent> &event,
+                                 const RefPtr<FrameNode> &dragFrameNode,
+                                 const OHOS::Ace::PointerEvent &pointerEvent) {
+  auto point = pointerEvent.GetPoint();
+  auto eventHub = dragFrameNode->GetEventHub<EventHub>();
+  CHECK_NULL_VOID(eventHub);
+  UpdateDragEvent(event, pointerEvent);
+  auto extraParams =
+      eventHub->GetDragExtraParams(extraInfo_, point, DragEventType::DROP);
+  eventHub->FireCustomerOnDragFunc(DragFuncType::DRAG_DROP, event, extraParams);
+  eventHub->HandleInternalOnDrop(event, extraParams);
+  ClearVelocityInfo();
+  SetIsDragged(false);
+  auto pipeline = PipelineContext::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+  auto dragResult = event->GetResult();
+  auto useCustomAnimation = event->IsUseCustomAnimation();
+  auto dragBehavior = event->GetDragBehavior();
+  auto container = Container::Current();
+  CHECK_NULL_VOID(container);
+  auto windowId = container->GetWindowId();
+  pipeline->AddAfterRenderTask([dragResult, useCustomAnimation, windowId,
+                                dragBehavior,
+                                pointerEventId = pointerEvent.pointerEventId,
+                                weak = WeakClaim(this)]() {
+    TAG_LOGI(
+        AceLogTag::ACE_DRAG,
+        "Stop drag, start do drop animation. UseCustomAnimation is %{public}d,"
+        "WindowId is %{public}d, pointerEventId is %{public}d.",
+        useCustomAnimation, windowId, pointerEventId);
+    auto manager = weak.Upgrade();
+    if (manager) {
+      manager->HideDragPreviewOverlay();
     }
-    return -1;
+    InteractionInterface::GetInstance()->SetDragWindowVisible(
+        !useCustomAnimation);
+    DragDropRet dragDropRet{dragResult, useCustomAnimation, windowId,
+                            dragBehavior};
+    InteractionInterface::GetInstance()->StopDrag(dragDropRet);
+  });
+  NotifyDragFrameNode(point, DragEventType::DROP, event->GetResult());
+  dragFrameNode->MarkDirtyNode();
+  summaryMap_.clear();
+  parentHitNodes_.clear();
+  dragCursorStyleCore_ = DragCursorStyleCore::DEFAULT;
 }
 
-void DragDropManager::AddDataToClipboard(const std::string& extraInfo)
-{
-    auto pipeline = PipelineContext::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    if (!extraInfo.empty()) {
-        if (!newData_) {
-            newData_ = JsonUtil::Create(true);
-            newData_->Put("customDragInfo", extraInfo.c_str());
-        } else {
-            newData_->Replace("customDragInfo", extraInfo.c_str());
-        }
+void DragDropManager::RequireSummary() {
+  std::map<std::string, int64_t> summary;
+  int32_t ret = InteractionInterface::GetInstance()->GetDragSummary(summary);
+  if (ret != 0) {
+    TAG_LOGI(AceLogTag::ACE_DRAG,
+             "RequireSummary: Interaction GetSummary failed: %{public}d", ret);
+  } else {
+    std::string summarys;
+    for (const auto &[udkey, recordSize] : summary) {
+      std::string str = udkey + "-" + std::to_string(recordSize) + ";";
+      summarys += str;
+    }
+    TAG_LOGI(AceLogTag::ACE_DRAG, "require summary: %{public}s",
+             summarys.c_str());
+  }
+  std::string extraInfo;
+  ret = InteractionInterface::GetInstance()->GetDragExtraInfo(extraInfo);
+  if (ret != 0) {
+    TAG_LOGI(AceLogTag::ACE_DRAG,
+             "GetExtraInfo: Interaction GetExtraInfo failed: %{public}d", ret);
+  }
+  previewRect_ = Rect(-1, -1, -1, -1);
+  extraInfo_ = extraInfo;
+  summaryMap_ = summary;
+}
+
+void DragDropManager::ResetRecordSize(uint32_t recordSize) {
+  recordSize_ = recordSize;
+}
+
+uint32_t DragDropManager::GetRecordSize() const { return recordSize_; }
+
+Rect DragDropManager::GetDragWindowRect(const Point &point) {
+  if (!previewRect_.IsValid()) {
+    ShadowOffsetData shadowOffsetData{-1, -1, -1, -1};
+    int ret =
+        InteractionInterface::GetInstance()->GetShadowOffset(shadowOffsetData);
+    if (ret == 0) {
+      previewRect_ = Rect(shadowOffsetData.offsetX, shadowOffsetData.offsetY,
+                          shadowOffsetData.width, shadowOffsetData.height);
+    }
+  }
+  return previewRect_ + Offset(point.GetX(), point.GetY());
+}
+
+void DragDropManager::ClearSummary() {
+  previewRect_ = Rect(-1, -1, -1, -1);
+  summaryMap_.clear();
+  parentHitNodes_.clear();
+  ResetRecordSize();
+}
+
+void DragDropManager::OnTextDragEnd(float globalX, float globalY,
+                                    const std::string &extraInfo) {
+  dragDropState_ = DragDropMgrState::IDLE;
+  auto dragFrameNode = FindDragFrameNodeByPosition(globalX, globalY);
+  if (dragFrameNode) {
+    auto textFieldPattern = dragFrameNode->GetPattern<TextFieldPattern>();
+    if (textFieldPattern) {
+      textFieldPattern->InsertValue(extraInfo);
+    }
+  }
+  SetIsDragged(false);
+  currentId_ = -1;
+}
+
+void DragDropManager::onDragCancel() {
+  preTargetFrameNode_ = nullptr;
+  draggedFrameNode_ = nullptr;
+}
+
+void DragDropManager::FireOnDragEventWithDragType(
+    const RefPtr<EventHub> &eventHub, DragEventType type,
+    RefPtr<OHOS::Ace::DragEvent> &event, const std::string &extraParams) {
+  switch (type) {
+  case DragEventType::ENTER: {
+    eventHub->FireCustomerOnDragFunc(DragFuncType::DRAG_ENTER, event,
+                                     extraParams);
+    eventHub->FireOnDragEnter(event, extraParams);
+    break;
+  }
+  case DragEventType::MOVE: {
+    eventHub->FireCustomerOnDragFunc(DragFuncType::DRAG_MOVE, event,
+                                     extraParams);
+    eventHub->FireOnDragMove(event, extraParams);
+    break;
+  }
+  case DragEventType::LEAVE: {
+    eventHub->FireCustomerOnDragFunc(DragFuncType::DRAG_LEAVE, event,
+                                     extraParams);
+    eventHub->FireOnDragLeave(event, extraParams);
+    break;
+  }
+  case DragEventType::DROP: {
+    eventHub->FireCustomerOnDragFunc(DragFuncType::DRAG_DROP, event,
+                                     extraParams);
+    eventHub->HandleInternalOnDrop(event, extraParams);
+    break;
+  }
+  default:
+    break;
+  }
+}
+
+void DragDropManager::FireOnDragEvent(const RefPtr<FrameNode> &frameNode,
+                                      const PointerEvent &pointerEvent,
+                                      DragEventType type,
+                                      const std::string &extraInfo) {
+  if (IsUIExtensionComponent(frameNode)) {
+    auto dragEvent = pointerEvent;
+    if (type == DragEventType::ENTER) {
+      dragEvent.action = PointerAction::PULL_IN_WINDOW;
+    } else if (type == DragEventType::LEAVE) {
+      dragEvent.action = PointerAction::PULL_OUT_WINDOW;
+    }
+    auto pattern = frameNode->GetPattern<Pattern>();
+    CHECK_NULL_VOID(pattern);
+    pattern->HandleDragEvent(dragEvent);
+    return;
+  }
+  auto eventHub = frameNode->GetEventHub<EventHub>();
+  CHECK_NULL_VOID(eventHub);
+  auto pipeline = PipelineContext::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+  if (!eventHub->HasOnDrop() && !eventHub->HasOnItemDrop() &&
+      !eventHub->HasCustomerOnDrop()) {
+    return;
+  }
+  auto point = pointerEvent.GetPoint();
+  auto extraParams = eventHub->GetDragExtraParams(
+      extraInfo_.empty() ? extraInfo : extraInfo_, point, type);
+  RefPtr<OHOS::Ace::DragEvent> event =
+      AceType::MakeRefPtr<OHOS::Ace::DragEvent>();
+  event->SetX((double)point.GetX());
+  event->SetY((double)point.GetY());
+  event->SetScreenX((double)point.GetScreenX());
+  event->SetScreenY((double)point.GetScreenY());
+  event->SetDisplayX((double)pointerEvent.GetDisplayX());
+  event->SetDisplayY((double)pointerEvent.GetDisplayY());
+  event->SetVelocity(velocityTracker_.GetVelocity());
+  event->SetSummary(summaryMap_);
+  event->SetPreviewRect(GetDragWindowRect(point));
+  event->SetPressedKeyCodes(pointerEvent.pressedKeyCodes_);
+
+  FireOnEditableTextComponent(frameNode, type);
+  FireOnDragEventWithDragType(eventHub, type, event, extraParams);
+
+  if (isMouseDragged_ && !isDragWindowShow_) {
+    return;
+  }
+  if (event->GetResult() == DragRet::ENABLE_DROP) {
+    if (event->GetDragBehavior() == DragBehavior::MOVE) {
+      UpdateDragStyle(DragCursorStyleCore::MOVE, pointerEvent.pointerEventId);
     } else {
-        return;
+      UpdateDragStyle(DragCursorStyleCore::COPY, pointerEvent.pointerEventId);
     }
-    if (!clipboard_) {
-        clipboard_ = ClipboardProxy::GetInstance()->GetClipboard(pipeline->GetTaskExecutor());
-    }
-    if (!addDataCallback_) {
-        auto callback = [weakManager = WeakClaim(this)](const std::string& data) {
-            auto dragDropManager = weakManager.Upgrade();
-            auto addData = dragDropManager->newData_->ToString();
-            CHECK_NULL_VOID(dragDropManager);
-            auto clipboardAllData = JsonUtil::Create(true);
-            clipboardAllData->Put("preData", data.c_str());
-            clipboardAllData->Put("newData", addData.c_str());
-            dragDropManager->clipboard_->SetData(clipboardAllData->ToString(), CopyOptions::Local, true);
-        };
-        addDataCallback_ = callback;
-    }
-    if (clipboard_) {
-        clipboard_->GetData(addDataCallback_, true);
-    }
+  } else if (event->GetResult() == DragRet::DISABLE_DROP) {
+    // simplified specifications for drag cursor style, no longer showing
+    // forbidden drag cursor
+    UpdateDragStyle(DragCursorStyleCore::MOVE, pointerEvent.pointerEventId);
+  } else {
+    UpdateDragAllowDrop(frameNode, event->GetDragBehavior(),
+                        pointerEvent.pointerEventId, event->IsCapi());
+  }
 }
 
-void DragDropManager::GetExtraInfoFromClipboard(std::string& extraInfo)
-{
-    auto pipeline = PipelineContext::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-
-    if (!clipboard_) {
-        clipboard_ = ClipboardProxy::GetInstance()->GetClipboard(pipeline->GetTaskExecutor());
-    }
-
-    if (!getDataCallback_) {
-        auto callback = [weak = WeakClaim(this)](const std::string& data) {
-            auto manager = weak.Upgrade();
-            CHECK_NULL_VOID(manager);
-            auto json = JsonUtil::ParseJsonString(data);
-            auto newData = JsonUtil::ParseJsonString(json->GetString("newData"));
-            manager->extraInfo_ = newData->GetString("customDragInfo");
-        };
-        getDataCallback_ = callback;
-    }
-
-    if (getDataCallback_ && clipboard_) {
-        clipboard_->GetData(getDataCallback_, true);
-    }
-
-    extraInfo = extraInfo_;
+void DragDropManager::OnItemDragStart(float globalX, float globalY,
+                                      const RefPtr<FrameNode> &frameNode) {
+  dragDropState_ = DragDropMgrState::DRAGGING;
+  preGridTargetFrameNode_ = frameNode;
+  draggedGridFrameNode_ = frameNode;
 }
 
-void DragDropManager::RestoreClipboardData()
-{
-    auto pipeline = PipelineContext::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
+void DragDropManager::OnItemDragMove(float globalX, float globalY,
+                                     int32_t draggedIndex, DragType dragType) {
+  auto container = Container::Current();
+  CHECK_NULL_VOID(container);
 
-    if (!clipboard_) {
-        clipboard_ = ClipboardProxy::GetInstance()->GetClipboard(pipeline->GetTaskExecutor());
-    }
+  const float windowScale = isDragWindowSubWindow_ ? 1.0f : GetWindowScale();
+  const float windowX = globalX * windowScale;
+  const float windowY = globalY * windowScale;
+  UpdateDragWindowPosition(static_cast<int32_t>(windowX),
+                           static_cast<int32_t>(windowY));
 
-    if (!deleteDataCallback_) {
-        auto callback = [weakManager = WeakClaim(this)](const std::string& data) {
-            auto dragDropManager = weakManager.Upgrade();
-            CHECK_NULL_VOID(dragDropManager);
-            auto json = JsonUtil::ParseJsonString(data);
-            if (json->Contains("preData")) {
-                dragDropManager->clipboard_->SetData(json->GetString("preData"));
-            }
-        };
-        deleteDataCallback_ = callback;
+  OHOS::Ace::ItemDragInfo itemDragInfo;
+  itemDragInfo.SetX(windowX);
+  itemDragInfo.SetY(windowY);
+
+  // use -1 for grid item not in eventGrid
+  auto getDraggedIndex = [draggedGrid = draggedGridFrameNode_, draggedIndex,
+                          dragType](const RefPtr<FrameNode> &eventGrid) {
+    return (dragType == DragType::GRID)
+               ? (eventGrid == draggedGrid ? draggedIndex : -1)
+               : draggedIndex;
+  };
+
+  auto dragFrameNode = FindDragFrameNodeByPosition(globalX, globalY);
+  if (!dragFrameNode) {
+    if (preGridTargetFrameNode_) {
+      TAG_LOGI(AceLogTag::ACE_DRAG,
+               "Not find drag target node, current windowId is %{public}d,"
+               "drag Position is (%{private}f, %{private}f),"
+               "PreGridTargetFrameNode is %{public}s, depth is %{public}d, id "
+               "is %{public}s",
+               container->GetWindowId(), globalX, globalY,
+               preGridTargetFrameNode_->GetTag().c_str(),
+               preGridTargetFrameNode_->GetDepth(),
+               preGridTargetFrameNode_->GetInspectorId()->c_str());
+      FireOnItemDragEvent(preGridTargetFrameNode_, dragType, itemDragInfo,
+                          DragEventType::LEAVE,
+                          getDraggedIndex(preGridTargetFrameNode_));
+      preGridTargetFrameNode_ = nullptr;
     }
-    if (clipboard_) {
-        clipboard_->GetData(deleteDataCallback_, true);
-    }
+    return;
+  }
+
+  if (dragFrameNode == preGridTargetFrameNode_) {
+    int32_t insertIndex =
+        GetItemIndex(dragFrameNode, dragType, globalX, globalY);
+    FireOnItemDragEvent(dragFrameNode, dragType, itemDragInfo,
+                        DragEventType::MOVE, getDraggedIndex(dragFrameNode),
+                        insertIndex);
+    return;
+  }
+
+  if (preGridTargetFrameNode_) {
+    FireOnItemDragEvent(preGridTargetFrameNode_, dragType, itemDragInfo,
+                        DragEventType::LEAVE,
+                        getDraggedIndex(preGridTargetFrameNode_));
+  }
+
+  PrintGridDragFrameNode(globalX, globalY, dragFrameNode);
+  FireOnItemDragEvent(dragFrameNode, dragType, itemDragInfo,
+                      DragEventType::ENTER, getDraggedIndex(dragFrameNode));
+  preGridTargetFrameNode_ = dragFrameNode;
 }
 
-void DragDropManager::DestroyDragWindow()
-{
-    if (dragWindow_ != nullptr) {
-        dragWindow_->Destroy();
-        dragWindow_ = nullptr;
-    }
-    ResetRecordSize();
-    if (dragWindowRootNode_) {
-        dragWindowRootNode_ = nullptr;
-    }
-    SetIsDragged(false);
-    SetIsDragWindowShow(false);
-    previewRect_ = Rect(-1, -1, -1, -1);
-    isMouseDragged_ = false;
-    currentId_ = -1;
+float DragDropManager::GetWindowScale() const {
+  float scale = 1.0f;
+  auto container = Container::Current();
+  CHECK_NULL_RETURN(container, scale);
+  scale = container->GetWindowScale();
+  return scale;
 }
 
-void DragDropManager::CancelItemDrag()
-{
+void DragDropManager::OnItemDragEnd(float globalX, float globalY,
+                                    int32_t draggedIndex, DragType dragType) {
+  dragDropState_ = DragDropMgrState::IDLE;
+  auto windowScale = isDragWindowSubWindow_ ? 1.0f : GetWindowScale();
+  auto windowX = globalX * windowScale;
+  auto windowY = globalY * windowScale;
+
+  OHOS::Ace::ItemDragInfo itemDragInfo;
+  itemDragInfo.SetX(windowX);
+  itemDragInfo.SetY(windowY);
+
+  auto dragFrameNode = FindDragFrameNodeByPosition(globalX, globalY);
+  if (!dragFrameNode) {
+    // drag on one grid and drop on other area
     if (draggedGridFrameNode_) {
-        auto listEventHub = draggedGridFrameNode_->GetEventHub<ListEventHub>();
-        if (listEventHub) {
-            listEventHub->HandleOnItemDragCancel();
-            return;
-        }
-        auto gridEventHub = draggedGridFrameNode_->GetEventHub<GridEventHub>();
-        if (gridEventHub) {
-            gridEventHub->HandleOnItemDragCancel();
-            return;
-        }
+      if (dragType == DragType::GRID) {
+        auto eventHub = draggedGridFrameNode_->GetEventHub<GridEventHub>();
+        CHECK_NULL_VOID(eventHub);
+        eventHub->FireOnItemDrop(itemDragInfo, draggedIndex, -1, false);
+      } else {
+        auto eventHub = draggedGridFrameNode_->GetEventHub<ListEventHub>();
+        CHECK_NULL_VOID(eventHub);
+        eventHub->FireOnItemDrop(itemDragInfo, draggedIndex, -1, false);
+      }
     }
+  } else {
+    int32_t insertIndex =
+        GetItemIndex(dragFrameNode, dragType, globalX, globalY);
+    // drag and drop on the same grid
+    if (dragFrameNode == draggedGridFrameNode_) {
+      FireOnItemDropEvent(dragFrameNode, dragType, itemDragInfo, draggedIndex,
+                          insertIndex, true);
+    } else {
+      // drag and drop on different grid
+      bool isSuccess = FireOnItemDropEvent(dragFrameNode, dragType,
+                                           itemDragInfo, -1, insertIndex, true);
+      if (draggedGridFrameNode_) {
+        FireOnItemDropEvent(draggedGridFrameNode_, dragType, itemDragInfo,
+                            draggedIndex, -1, isSuccess);
+      }
+    }
+  }
+
+  preGridTargetFrameNode_ = nullptr;
+  draggedGridFrameNode_ = nullptr;
 }
 
-RefPtr<DragDropProxy> DragDropManager::CreateFrameworkDragDropProxy()
-{
-    SetIsDragged(true);
-    isDragCancel_ = false;
-    currentId_ = ++g_proxyId;
-    return MakeRefPtr<DragDropProxy>(currentId_);
+void DragDropManager::onItemDragCancel() {
+  dragDropState_ = DragDropMgrState::IDLE;
+  preGridTargetFrameNode_ = nullptr;
+  draggedGridFrameNode_ = nullptr;
+}
+
+void DragDropManager::FireOnItemDragEvent(
+    const RefPtr<FrameNode> &frameNode, DragType dragType,
+    const OHOS::Ace::ItemDragInfo &itemDragInfo, DragEventType type,
+    int32_t draggedIndex, int32_t insertIndex) {
+  if (dragType == DragType::GRID) {
+    auto eventHub = frameNode->GetEventHub<GridEventHub>();
+    CHECK_NULL_VOID(eventHub);
+    switch (type) {
+    case DragEventType::ENTER:
+      eventHub->FireOnItemDragEnter(itemDragInfo);
+      break;
+    case DragEventType::MOVE:
+      eventHub->FireOnItemDragMove(itemDragInfo, draggedIndex, insertIndex);
+      break;
+    case DragEventType::LEAVE:
+      eventHub->FireOnItemDragLeave(itemDragInfo, draggedIndex);
+      break;
+    default:
+      break;
+    }
+  } else if (dragType == DragType::LIST) {
+    auto eventHub = frameNode->GetEventHub<ListEventHub>();
+    CHECK_NULL_VOID(eventHub);
+    switch (type) {
+    case DragEventType::ENTER:
+      eventHub->FireOnItemDragEnter(itemDragInfo);
+      break;
+    case DragEventType::MOVE:
+      eventHub->FireOnItemDragMove(itemDragInfo, draggedIndex, insertIndex);
+      break;
+    case DragEventType::LEAVE:
+      eventHub->FireOnItemDragLeave(itemDragInfo, draggedIndex);
+      break;
+    default:
+      break;
+    }
+  }
+}
+
+bool DragDropManager::FireOnItemDropEvent(
+    const RefPtr<FrameNode> &frameNode, DragType dragType,
+    const OHOS::Ace::ItemDragInfo &itemDragInfo, int32_t draggedIndex,
+    int32_t insertIndex, bool isSuccess) {
+  if (dragType == DragType::GRID) {
+    auto eventHub = frameNode->GetEventHub<GridEventHub>();
+    CHECK_NULL_RETURN(eventHub, false);
+    return eventHub->FireOnItemDrop(itemDragInfo, draggedIndex, insertIndex,
+                                    isSuccess);
+  } else if (dragType == DragType::LIST) {
+    auto eventHub = frameNode->GetEventHub<ListEventHub>();
+    CHECK_NULL_RETURN(eventHub, false);
+    return eventHub->FireOnItemDrop(itemDragInfo, draggedIndex, insertIndex,
+                                    isSuccess);
+  }
+  return false;
+}
+
+int32_t DragDropManager::GetItemIndex(const RefPtr<FrameNode> &frameNode,
+                                      DragType dragType, float globalX,
+                                      float globalY) {
+  CHECK_NULL_RETURN(frameNode, -1);
+  if (dragType == DragType::GRID) {
+    auto eventHub = frameNode->GetEventHub<GridEventHub>();
+    CHECK_NULL_RETURN(eventHub, -1);
+    if (frameNode != draggedGridFrameNode_) {
+      return eventHub->GetInsertPosition(globalX, globalY);
+    }
+    auto itemFrameNode = frameNode->FindChildByPosition(globalX, globalY);
+    if (!itemFrameNode) {
+      if (eventHub->CheckPostionInGrid(globalX, globalY)) {
+        return eventHub->GetFrameNodeChildSize();
+      }
+    } else {
+      return eventHub->GetGridItemIndex(itemFrameNode);
+    }
+  } else if (dragType == DragType::LIST) {
+    auto eventHub = frameNode->GetEventHub<ListEventHub>();
+    CHECK_NULL_RETURN(eventHub, -1);
+    return eventHub->GetListItemIndexByPosition(globalX, globalY);
+  }
+  return -1;
+}
+
+void DragDropManager::AddDataToClipboard(const std::string &extraInfo) {
+  auto pipeline = PipelineContext::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+  if (!extraInfo.empty()) {
+    if (!newData_) {
+      newData_ = JsonUtil::Create(true);
+      newData_->Put("customDragInfo", extraInfo.c_str());
+    } else {
+      newData_->Replace("customDragInfo", extraInfo.c_str());
+    }
+  } else {
+    return;
+  }
+  if (!clipboard_) {
+    clipboard_ = ClipboardProxy::GetInstance()->GetClipboard(
+        pipeline->GetTaskExecutor());
+  }
+  if (!addDataCallback_) {
+    auto callback = [weakManager = WeakClaim(this)](const std::string &data) {
+      auto dragDropManager = weakManager.Upgrade();
+      auto addData = dragDropManager->newData_->ToString();
+      CHECK_NULL_VOID(dragDropManager);
+      auto clipboardAllData = JsonUtil::Create(true);
+      clipboardAllData->Put("preData", data.c_str());
+      clipboardAllData->Put("newData", addData.c_str());
+      dragDropManager->clipboard_->SetData(clipboardAllData->ToString(),
+                                           CopyOptions::Local, true);
+    };
+    addDataCallback_ = callback;
+  }
+  if (clipboard_) {
+    clipboard_->GetData(addDataCallback_, true);
+  }
+}
+
+void DragDropManager::GetExtraInfoFromClipboard(std::string &extraInfo) {
+  auto pipeline = PipelineContext::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+
+  if (!clipboard_) {
+    clipboard_ = ClipboardProxy::GetInstance()->GetClipboard(
+        pipeline->GetTaskExecutor());
+  }
+
+  if (!getDataCallback_) {
+    auto callback = [weak = WeakClaim(this)](const std::string &data) {
+      auto manager = weak.Upgrade();
+      CHECK_NULL_VOID(manager);
+      auto json = JsonUtil::ParseJsonString(data);
+      auto newData = JsonUtil::ParseJsonString(json->GetString("newData"));
+      manager->extraInfo_ = newData->GetString("customDragInfo");
+    };
+    getDataCallback_ = callback;
+  }
+
+  if (getDataCallback_ && clipboard_) {
+    clipboard_->GetData(getDataCallback_, true);
+  }
+
+  extraInfo = extraInfo_;
+}
+
+void DragDropManager::RestoreClipboardData() {
+  auto pipeline = PipelineContext::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+
+  if (!clipboard_) {
+    clipboard_ = ClipboardProxy::GetInstance()->GetClipboard(
+        pipeline->GetTaskExecutor());
+  }
+
+  if (!deleteDataCallback_) {
+    auto callback = [weakManager = WeakClaim(this)](const std::string &data) {
+      auto dragDropManager = weakManager.Upgrade();
+      CHECK_NULL_VOID(dragDropManager);
+      auto json = JsonUtil::ParseJsonString(data);
+      if (json->Contains("preData")) {
+        dragDropManager->clipboard_->SetData(json->GetString("preData"));
+      }
+    };
+    deleteDataCallback_ = callback;
+  }
+  if (clipboard_) {
+    clipboard_->GetData(deleteDataCallback_, true);
+  }
+}
+
+void DragDropManager::DestroyDragWindow() {
+  if (dragWindow_ != nullptr) {
+    dragWindow_->Destroy();
+    dragWindow_ = nullptr;
+  }
+  ResetRecordSize();
+  if (dragWindowRootNode_) {
+    dragWindowRootNode_ = nullptr;
+  }
+  SetIsDragged(false);
+  SetIsDragWindowShow(false);
+  previewRect_ = Rect(-1, -1, -1, -1);
+  isMouseDragged_ = false;
+  currentId_ = -1;
+}
+
+void DragDropManager::CancelItemDrag() {
+  if (draggedGridFrameNode_) {
+    auto listEventHub = draggedGridFrameNode_->GetEventHub<ListEventHub>();
+    if (listEventHub) {
+      listEventHub->HandleOnItemDragCancel();
+      return;
+    }
+    auto gridEventHub = draggedGridFrameNode_->GetEventHub<GridEventHub>();
+    if (gridEventHub) {
+      gridEventHub->HandleOnItemDragCancel();
+      return;
+    }
+  }
+}
+
+RefPtr<DragDropProxy> DragDropManager::CreateFrameworkDragDropProxy() {
+  SetIsDragged(true);
+  isDragCancel_ = false;
+  currentId_ = ++g_proxyId;
+  return MakeRefPtr<DragDropProxy>(currentId_);
 }
 
 void DragDropManager::UpdateNotifyDragEvent(
-    RefPtr<NotifyDragEvent>& notifyEvent, const Point& point, const DragEventType dragEventType)
-{
-    notifyEvent->SetX((double)point.GetX());
-    notifyEvent->SetY((double)point.GetY());
-    notifyEvent->SetScreenX((double)point.GetScreenX());
-    notifyEvent->SetScreenY((double)point.GetScreenY());
-    if (dragEventType != DragEventType::START) {
-        if (dragEventType != DragEventType::DROP) {
-            notifyEvent->SetVelocity(velocityTracker_.GetVelocity());
-        }
-        notifyEvent->SetSummary(summaryMap_);
-        notifyEvent->SetPreviewRect(GetDragWindowRect(point));
+    RefPtr<NotifyDragEvent> &notifyEvent, const Point &point,
+    const DragEventType dragEventType) {
+  notifyEvent->SetX((double)point.GetX());
+  notifyEvent->SetY((double)point.GetY());
+  notifyEvent->SetScreenX((double)point.GetScreenX());
+  notifyEvent->SetScreenY((double)point.GetScreenY());
+  if (dragEventType != DragEventType::START) {
+    if (dragEventType != DragEventType::DROP) {
+      notifyEvent->SetVelocity(velocityTracker_.GetVelocity());
     }
+    notifyEvent->SetSummary(summaryMap_);
+    notifyEvent->SetPreviewRect(GetDragWindowRect(point));
+  }
 }
 
-void DragDropManager::UpdateDragEvent(RefPtr<OHOS::Ace::DragEvent>& event, const OHOS::Ace::PointerEvent& pointerEvent)
-{
-    auto point = pointerEvent.GetPoint();
-    event->SetX(point.GetX());
-    event->SetY(point.GetY());
-    event->SetScreenX(point.GetScreenX());
-    event->SetScreenY(point.GetScreenY());
-    event->SetDisplayX((double)pointerEvent.GetDisplayX());
-    event->SetDisplayY((double)pointerEvent.GetDisplayY());
-    event->SetVelocity(velocityTracker_.GetVelocity());
-    event->SetSummary(summaryMap_);
-    event->SetPreviewRect(GetDragWindowRect(point));
+void DragDropManager::UpdateDragEvent(
+    RefPtr<OHOS::Ace::DragEvent> &event,
+    const OHOS::Ace::PointerEvent &pointerEvent) {
+  auto point = pointerEvent.GetPoint();
+  event->SetX(point.GetX());
+  event->SetY(point.GetY());
+  event->SetScreenX(point.GetScreenX());
+  event->SetScreenY(point.GetScreenY());
+  event->SetDisplayX((double)pointerEvent.GetDisplayX());
+  event->SetDisplayY((double)pointerEvent.GetDisplayY());
+  event->SetVelocity(velocityTracker_.GetVelocity());
+  event->SetSummary(summaryMap_);
+  event->SetPreviewRect(GetDragWindowRect(point));
 }
 
-std::string DragDropManager::GetExtraInfo()
-{
-    return extraInfo_;
+std::string DragDropManager::GetExtraInfo() { return extraInfo_; }
+
+void DragDropManager::SetExtraInfo(const std::string &extraInfo) {
+  extraInfo_ = extraInfo;
 }
 
-void DragDropManager::SetExtraInfo(const std::string& extraInfo)
-{
-    extraInfo_ = extraInfo;
+void DragDropManager::ClearExtraInfo() { extraInfo_.clear(); }
+
+bool DragDropManager::IsMSDPDragging() const {
+  DragState dragState;
+  InteractionInterface::GetInstance()->GetDragState(dragState);
+  return dragState == DragState::START;
 }
 
-void DragDropManager::ClearExtraInfo()
-{
-    extraInfo_.clear();
+void DragDropManager::ClearVelocityInfo() { velocityTracker_.Reset(); }
+
+void DragDropManager::UpdateVelocityTrackerPoint(const Point &point,
+                                                 bool isEnd) {
+  std::chrono::microseconds microseconds(GetMicroTickCount());
+  TimeStamp curTime(microseconds);
+  velocityTracker_.UpdateTrackerPoint(point.GetX(), point.GetY(), curTime,
+                                      isEnd);
 }
 
-bool DragDropManager::IsMSDPDragging() const
-{
-    DragState dragState;
-    InteractionInterface::GetInstance()->GetDragState(dragState);
-    return dragState == DragState::START;
+void DragDropManager::NotifyEnterTextEditorArea() {
+  auto ret = InteractionInterface::GetInstance()->EnterTextEditorArea(true);
+  if (ret != 0) {
+    TAG_LOGW(AceLogTag::ACE_DRAG, "Fail to notify entering text editor erea.");
+    return;
+  }
+
+  hasNotifiedTransformation_ = true;
 }
 
-void DragDropManager::ClearVelocityInfo()
-{
-    velocityTracker_.Reset();
-}
+void DragDropManager::FireOnEditableTextComponent(
+    const RefPtr<FrameNode> &frameNode, DragEventType type) {
+  CHECK_NULL_VOID(frameNode);
+  auto frameTag = frameNode->GetTag();
+  auto eventHub = frameNode->GetEventHub<EventHub>();
+  if (!IsEditableTextComponent(frameTag) ||
+      !(eventHub && eventHub->IsEnabled()) || !isDragFwkShow_) {
+    return;
+  }
 
-void DragDropManager::UpdateVelocityTrackerPoint(const Point& point, bool isEnd)
-{
-    std::chrono::microseconds microseconds(GetMicroTickCount());
-    TimeStamp curTime(microseconds);
-    velocityTracker_.UpdateTrackerPoint(point.GetX(), point.GetY(), curTime, isEnd);
-}
-
-void DragDropManager::NotifyEnterTextEditorArea()
-{
-    auto ret = InteractionInterface::GetInstance()->EnterTextEditorArea(true);
-    if (ret != 0) {
-        TAG_LOGW(AceLogTag::ACE_DRAG, "Fail to notify entering text editor erea.");
-        return;
-    }
-
-    hasNotifiedTransformation_ = true;
-}
-
-void DragDropManager::FireOnEditableTextComponent(const RefPtr<FrameNode>& frameNode,
-    DragEventType type)
-{
-    CHECK_NULL_VOID(frameNode);
-    auto frameTag = frameNode->GetTag();
-    auto eventHub = frameNode->GetEventHub<EventHub>();
-    if (!IsEditableTextComponent(frameTag) || !(eventHub && eventHub->IsEnabled()) || !isDragFwkShow_) {
-        return;
-    }
-
-    // When moving in an editable text component whithout animation, and has not notified msdp yet, notify msdp.
-    if (type == DragEventType::MOVE && IsEditableTextComponent(frameTag) && isDragFwkShow_ &&
-        !hasNotifiedTransformation_) {
-        NotifyEnterTextEditorArea();
-        return;
-    }
-    if (type != DragEventType::ENTER && type != DragEventType::LEAVE) {
-        TAG_LOGD(AceLogTag::ACE_DRAG, "It is an invalid drag type %{public}d", type);
-        return;
-    }
-
-    if (type == DragEventType::LEAVE) {
-        TAG_LOGI(AceLogTag::ACE_DRAG, "The current control has been dragged away.");
-        hasNotifiedTransformation_ = false;
-        return;
-    }
-
-    if (hasNotifiedTransformation_) {
-        TAG_LOGI(AceLogTag::ACE_DRAG, "Coordinates have been transformed.");
-        return;
-    }
-
+  // When moving in an editable text component whithout animation, and has not
+  // notified msdp yet, notify msdp.
+  if (type == DragEventType::MOVE && IsEditableTextComponent(frameTag) &&
+      isDragFwkShow_ && !hasNotifiedTransformation_) {
     NotifyEnterTextEditorArea();
+    return;
+  }
+  if (type != DragEventType::ENTER && type != DragEventType::LEAVE) {
+    TAG_LOGD(AceLogTag::ACE_DRAG, "It is an invalid drag type %{public}d",
+             type);
+    return;
+  }
+
+  if (type == DragEventType::LEAVE) {
+    TAG_LOGI(AceLogTag::ACE_DRAG, "The current control has been dragged away.");
+    hasNotifiedTransformation_ = false;
+    return;
+  }
+
+  if (hasNotifiedTransformation_) {
+    TAG_LOGI(AceLogTag::ACE_DRAG, "Coordinates have been transformed.");
+    return;
+  }
+
+  NotifyEnterTextEditorArea();
 }
 
-bool DragDropManager::GetDragPreviewInfo(const RefPtr<OverlayManager>& overlayManager,
-    DragPreviewInfo& dragPreviewInfo)
-{
-    if (!overlayManager->GetHasPixelMap()) {
-        return false;
+bool DragDropManager::GetDragPreviewInfo(
+    const RefPtr<OverlayManager> &overlayManager,
+    DragPreviewInfo &dragPreviewInfo) {
+  if (!overlayManager->GetHasPixelMap()) {
+    return false;
+  }
+  auto imageNode = overlayManager->GetPixelMapContentNode();
+  CHECK_NULL_RETURN(imageNode, false);
+  auto badgeNode = overlayManager->GetPixelMapBadgeNode();
+  if (badgeNode) {
+    dragPreviewInfo.textNode = badgeNode;
+  }
+  double maxWidth = DragDropManager::GetMaxWidthBaseOnGridSystem(
+      imageNode->GetContextRefPtr());
+  auto width = imageNode->GetGeometryNode()->GetFrameRect().Width();
+  dragPreviewInfo.scale = static_cast<float>(imageNode->GetPreviewScaleVal());
+  if (!isMouseDragged_ && dragPreviewInfo.scale == 1.0f) {
+    dragPreviewInfo.scale = TOUCH_DRAG_PIXELMAP_SCALE;
+  }
+  // set menu preview scale only for no scale menu preview.
+  if (isDragWithContextMenu_) {
+    auto imageGestureEventHub = imageNode->GetOrCreateGestureEventHub();
+    if (imageGestureEventHub) {
+      auto menuPreviewScale = imageGestureEventHub->GetMenuPreviewScale();
+      dragPreviewInfo.scale = GreatNotEqual(menuPreviewScale, 0.0f)
+                                  ? menuPreviewScale
+                                  : TOUCH_DRAG_PIXELMAP_SCALE;
     }
-    auto imageNode = overlayManager->GetPixelMapContentNode();
-    CHECK_NULL_RETURN(imageNode, false);
-    auto badgeNode = overlayManager->GetPixelMapBadgeNode();
-    if (badgeNode) {
-        dragPreviewInfo.textNode = badgeNode;
-    }
-    double maxWidth = DragDropManager::GetMaxWidthBaseOnGridSystem(imageNode->GetContextRefPtr());
-    auto width = imageNode->GetGeometryNode()->GetFrameRect().Width();
-    dragPreviewInfo.scale = static_cast<float>(imageNode->GetPreviewScaleVal());
-    if (!isMouseDragged_ && dragPreviewInfo.scale == 1.0f) {
-        dragPreviewInfo.scale = TOUCH_DRAG_PIXELMAP_SCALE;
-    }
-    // set menu preview scale only for no scale menu preview.
-    if (isDragWithContextMenu_) {
-        auto imageGestureEventHub = imageNode->GetOrCreateGestureEventHub();
-        if (imageGestureEventHub) {
-            auto menuPreviewScale = imageGestureEventHub->GetMenuPreviewScale();
-            dragPreviewInfo.scale =
-                GreatNotEqual(menuPreviewScale, 0.0f) ? menuPreviewScale : TOUCH_DRAG_PIXELMAP_SCALE;
-        }
-    }
-    dragPreviewInfo.height = imageNode->GetGeometryNode()->GetFrameRect().Height();
-    dragPreviewInfo.width = static_cast<double>(width);
-    dragPreviewInfo.maxWidth = maxWidth;
-    dragPreviewInfo.imageNode = imageNode;
-    return true;
+  }
+  dragPreviewInfo.height =
+      imageNode->GetGeometryNode()->GetFrameRect().Height();
+  dragPreviewInfo.width = static_cast<double>(width);
+  dragPreviewInfo.maxWidth = maxWidth;
+  dragPreviewInfo.imageNode = imageNode;
+  return true;
 }
 
-bool DragDropManager::IsNeedDoDragMoveAnimate(const PointerEvent& pointerEvent)
-{
-    if (!(IsNeedDisplayInSubwindow() || isDragWithContextMenu_) || isDragFwkShow_) {
-        return false;
-    }
-    auto x = pointerEvent.GetPoint().GetX();
-    auto y = pointerEvent.GetPoint().GetY();
-    curPointerOffset_ = { x, y };
-    return true;
+bool DragDropManager::IsNeedDoDragMoveAnimate(
+    const PointerEvent &pointerEvent) {
+  if (!(IsNeedDisplayInSubwindow() || isDragWithContextMenu_) ||
+      isDragFwkShow_) {
+    return false;
+  }
+  auto x = pointerEvent.GetPoint().GetX();
+  auto y = pointerEvent.GetPoint().GetY();
+  curPointerOffset_ = {x, y};
+  return true;
 }
 
-bool DragDropManager::IsNeedScaleDragPreview()
-{
-    return info_.scale > 0 && info_.scale < 1.0f;
+bool DragDropManager::IsNeedScaleDragPreview() {
+  return info_.scale > 0 && info_.scale < 1.0f;
 }
 
 double DragDropManager::CalcDragPreviewDistanceWithPoint(
-    const OHOS::Ace::Dimension& preserverHeight, int32_t x, int32_t y, const DragPreviewInfo& info)
-{
-    CHECK_NULL_RETURN(info.imageNode, 0.0);
-    auto nodeOffset = info.imageNode->GetTransformRelativeOffset();
-    auto renderContext = info.imageNode->GetRenderContext();
-    CHECK_NULL_RETURN(renderContext, 0.0);
-    nodeOffset -= pixelMapOffset_;
-    auto pipeline = PipelineContext::GetCurrentContext();
-    auto windowScale = GetWindowScale();
-    if (pipeline && NearEqual(windowScale, 1.0f)) {
-        auto window = pipeline->GetWindow();
-        CHECK_NULL_RETURN(window, 0.0);
-        auto windowOffset = window->GetCurrentWindowRect().GetOffset();
-        x += windowOffset.GetX();
-        y += windowOffset.GetY();
-    }
-    return sqrt(pow(nodeOffset.GetX() - x, 2) + pow(nodeOffset.GetY() - y, 2));
+    const OHOS::Ace::Dimension &preserverHeight, int32_t x, int32_t y,
+    const DragPreviewInfo &info) {
+  CHECK_NULL_RETURN(info.imageNode, 0.0);
+  auto nodeOffset = info.imageNode->GetTransformRelativeOffset();
+  auto renderContext = info.imageNode->GetRenderContext();
+  CHECK_NULL_RETURN(renderContext, 0.0);
+  nodeOffset -= pixelMapOffset_;
+  auto pipeline = PipelineContext::GetCurrentContext();
+  auto windowScale = GetWindowScale();
+  if (pipeline && NearEqual(windowScale, 1.0f)) {
+    auto window = pipeline->GetWindow();
+    CHECK_NULL_RETURN(window, 0.0);
+    auto windowOffset = window->GetCurrentWindowRect().GetOffset();
+    x += windowOffset.GetX();
+    y += windowOffset.GetY();
+  }
+  return sqrt(pow(nodeOffset.GetX() - x, 2) + pow(nodeOffset.GetY() - y, 2));
 }
 
-Offset DragDropManager::CalcDragMoveOffset(
-    const OHOS::Ace::Dimension& preserverHeight, int32_t x, int32_t y, const DragPreviewInfo& info)
-{
-    CHECK_NULL_RETURN(info.imageNode, Offset(0.0f, 0.0f));
-    auto originPoint = info.imageNode->GetOffsetRelativeToWindow();
-    originPoint.SetX(originPoint.GetX() - pixelMapOffset_.GetX() + (1 - info.scale) * info.width / 2.0f);
-    originPoint.SetY(originPoint.GetY() - pixelMapOffset_.GetY() + (1 - info.scale) * info.height / 2.0f);
-    Offset newOffset { x - originPoint.GetX(), y - originPoint.GetY() };
-    auto pipeline = PipelineContext::GetCurrentContext();
-    auto windowScale = GetWindowScale();
-    if (pipeline && NearEqual(windowScale, 1.0f)) {
-        auto windowOffset = pipeline->GetWindow()->GetCurrentWindowRect().GetOffset();
-        newOffset.SetX(newOffset.GetX() + windowOffset.GetX());
-        newOffset.SetY(newOffset.GetY() + windowOffset.GetY());
-    }
-    return newOffset;
+Offset
+DragDropManager::CalcDragMoveOffset(const OHOS::Ace::Dimension &preserverHeight,
+                                    int32_t x, int32_t y,
+                                    const DragPreviewInfo &info) {
+  CHECK_NULL_RETURN(info.imageNode, Offset(0.0f, 0.0f));
+  auto originPoint = info.imageNode->GetOffsetRelativeToWindow();
+  originPoint.SetX(originPoint.GetX() - pixelMapOffset_.GetX() +
+                   (1 - info.scale) * info.width / 2.0f);
+  originPoint.SetY(originPoint.GetY() - pixelMapOffset_.GetY() +
+                   (1 - info.scale) * info.height / 2.0f);
+  Offset newOffset{x - originPoint.GetX(), y - originPoint.GetY()};
+  auto pipeline = PipelineContext::GetCurrentContext();
+  auto windowScale = GetWindowScale();
+  if (pipeline && NearEqual(windowScale, 1.0f)) {
+    auto windowOffset =
+        pipeline->GetWindow()->GetCurrentWindowRect().GetOffset();
+    newOffset.SetX(newOffset.GetX() + windowOffset.GetX());
+    newOffset.SetY(newOffset.GetY() + windowOffset.GetY());
+  }
+  return newOffset;
 }
 
-bool DragDropManager::UpdateDragMovePositionFinished(
-    bool needDoDragMoveAnimate, bool isMenuShow, const Offset& newOffset, int32_t containerId)
-{
-    if (!isDragWithContextMenu_) {
-        return false;
-    }
-
-    CHECK_NULL_RETURN(info_.imageNode, false);
-    auto renderContext = info_.imageNode->GetRenderContext();
-    CHECK_NULL_RETURN(renderContext, false);
-    SubwindowManager::GetInstance()->ContextMenuSwitchDragPreviewAnimation(info_.imageNode,
-        OffsetF(newOffset.GetX(), newOffset.GetY()));
-    if (!needDoDragMoveAnimate) {
-        renderContext->UpdateTransformTranslate({ newOffset.GetX(), newOffset.GetY(), 0.0f });
-        if (!isMenuShow) {
-            TransDragWindowToDragFwk(containerId);
-        }
-        return true;
-    }
+bool DragDropManager::UpdateDragMovePositionFinished(bool needDoDragMoveAnimate,
+                                                     bool isMenuShow,
+                                                     const Offset &newOffset,
+                                                     int32_t containerId) {
+  if (!isDragWithContextMenu_) {
     return false;
+  }
+
+  CHECK_NULL_RETURN(info_.imageNode, false);
+  auto renderContext = info_.imageNode->GetRenderContext();
+  CHECK_NULL_RETURN(renderContext, false);
+  SubwindowManager::GetInstance()->ContextMenuSwitchDragPreviewAnimation(
+      info_.imageNode, OffsetF(newOffset.GetX(), newOffset.GetY()));
+  if (!needDoDragMoveAnimate) {
+    renderContext->UpdateTransformTranslate(
+        {newOffset.GetX(), newOffset.GetY(), 0.0f});
+    if (!isMenuShow) {
+      TransDragWindowToDragFwk(containerId);
+    }
+    return true;
+  }
+  return false;
 }
 
-float DragDropManager::GetCurrentDistance(float x, float y)
-{
-    auto distance = sqrt(pow(curPointerOffset_.GetX() - x, 2) + pow(curPointerOffset_.GetY() - y, 2));
-    CHECK_NULL_RETURN(info_.imageNode, distance);
-    auto containerId = Container::CurrentId();
-    auto subwindow = SubwindowManager::GetInstance()->GetSubwindow(containerId);
-    CHECK_NULL_RETURN(subwindow, distance);
-    auto overlayManager = subwindow->GetOverlayManager();
-    auto gatherNodeCenter = info_.imageNode->GetPaintRectCenter();
-    auto gatherDistance = CalcGatherNodeMaxDistanceWithPoint(overlayManager,
-        gatherNodeCenter.GetX(), gatherNodeCenter.GetY());
-    return std::max(distance, gatherDistance);
+float DragDropManager::GetCurrentDistance(float x, float y) {
+  auto distance = sqrt(pow(curPointerOffset_.GetX() - x, 2) +
+                       pow(curPointerOffset_.GetY() - y, 2));
+  CHECK_NULL_RETURN(info_.imageNode, distance);
+  auto containerId = Container::CurrentId();
+  auto subwindow = SubwindowManager::GetInstance()->GetSubwindow(containerId);
+  CHECK_NULL_RETURN(subwindow, distance);
+  auto overlayManager = subwindow->GetOverlayManager();
+  auto gatherNodeCenter = info_.imageNode->GetPaintRectCenter();
+  auto gatherDistance = CalcGatherNodeMaxDistanceWithPoint(
+      overlayManager, gatherNodeCenter.GetX(), gatherNodeCenter.GetY());
+  return std::max(distance, gatherDistance);
 }
 
-void DragDropManager::DoDragMoveAnimate(const PointerEvent& pointerEvent)
-{
-    bool needDoDragMoveAnimate = IsNeedDoDragMoveAnimate(pointerEvent);
-    if (!needDoDragMoveAnimate) {
-        return;
-    }
-    isPullMoveReceivedForCurrentDrag_ = true;
-    CHECK_NULL_VOID(info_.imageNode);
-    auto containerId = Container::CurrentId();
-    auto overlayManager = GetDragAnimationOverlayManager(containerId);
-    CHECK_NULL_VOID(overlayManager);
-    auto point = pointerEvent.GetPoint();
-    Offset newOffset = CalcDragMoveOffset(PRESERVE_HEIGHT, point.GetX(), point.GetY(), info_);
-    bool isMenuShow = overlayManager->IsMenuShow();
-    if (UpdateDragMovePositionFinished(needDoDragMoveAnimate, isMenuShow, newOffset, containerId) ||
-        !needDoDragMoveAnimate) {
-        return;
-    }
-    DragMoveAnimation(newOffset, overlayManager, point);
+void DragDropManager::DoDragMoveAnimate(const PointerEvent &pointerEvent) {
+  bool needDoDragMoveAnimate = IsNeedDoDragMoveAnimate(pointerEvent);
+  if (!needDoDragMoveAnimate) {
+    return;
+  }
+  isPullMoveReceivedForCurrentDrag_ = true;
+  CHECK_NULL_VOID(info_.imageNode);
+  auto containerId = Container::CurrentId();
+  auto overlayManager = GetDragAnimationOverlayManager(containerId);
+  CHECK_NULL_VOID(overlayManager);
+  auto point = pointerEvent.GetPoint();
+  Offset newOffset =
+      CalcDragMoveOffset(PRESERVE_HEIGHT, point.GetX(), point.GetY(), info_);
+  bool isMenuShow = overlayManager->IsMenuShow();
+  if (UpdateDragMovePositionFinished(needDoDragMoveAnimate, isMenuShow,
+                                     newOffset, containerId) ||
+      !needDoDragMoveAnimate) {
+    return;
+  }
+  DragMoveAnimation(newOffset, overlayManager, point);
 }
 
 void DragDropManager::DragMoveAnimation(
-    const Offset& newOffset, const RefPtr<OverlayManager>& overlayManager, Point point)
-{
-    auto containerId = Container::CurrentId();
-    bool isMenuShow = overlayManager->IsMenuShow();
-    AnimationOption option;
-    auto springResponse =
-        std::max(DEFAULT_SPRING_RESPONSE - DEL_SPRING_RESPONSE * allAnimationCnt_, MIN_SPRING_RESPONSE);
-    const RefPtr<Curve> curve = AceType::MakeRefPtr<ResponsiveSpringMotion>(springResponse, 0.99f, 0.0f);
-    constexpr int32_t animateDuration = 30;
-    option.SetCurve(curve);
-    option.SetDuration(animateDuration);
-    bool dragWithContextMenu = isDragWithContextMenu_;
-    AddNewDragAnimation();
-    option.SetOnFinishEvent([weakManager = WeakClaim(this), containerId, dragWithContextMenu, isMenuShow,
-                                x = point.GetX(), y = point.GetY()]() {
-        auto dragDropManager = weakManager.Upgrade();
-        CHECK_NULL_VOID(dragDropManager);
-        if ((dragDropManager->IsAllAnimationFinished() ||
-                dragDropManager->GetCurrentDistance(x, y) < MAX_DISTANCE_TO_PRE_POINTER) &&
-            (!dragWithContextMenu || !isMenuShow)) {
-            dragDropManager->TransDragWindowToDragFwk(containerId);
+    const Offset &newOffset, const RefPtr<OverlayManager> &overlayManager,
+    Point point) {
+  auto containerId = Container::CurrentId();
+  bool isMenuShow = overlayManager->IsMenuShow();
+  AnimationOption option;
+  auto springResponse =
+      std::max(DEFAULT_SPRING_RESPONSE - DEL_SPRING_RESPONSE * allAnimationCnt_,
+               MIN_SPRING_RESPONSE);
+  const RefPtr<Curve> curve =
+      AceType::MakeRefPtr<ResponsiveSpringMotion>(springResponse, 0.99f, 0.0f);
+  constexpr int32_t animateDuration = 30;
+  option.SetCurve(curve);
+  option.SetDuration(animateDuration);
+  bool dragWithContextMenu = isDragWithContextMenu_;
+  AddNewDragAnimation();
+  option.SetOnFinishEvent([weakManager = WeakClaim(this), containerId,
+                           dragWithContextMenu, isMenuShow, x = point.GetX(),
+                           y = point.GetY()]() {
+    auto dragDropManager = weakManager.Upgrade();
+    CHECK_NULL_VOID(dragDropManager);
+    if ((dragDropManager->IsAllAnimationFinished() ||
+         dragDropManager->GetCurrentDistance(x, y) <
+             MAX_DISTANCE_TO_PRE_POINTER) &&
+        (!dragWithContextMenu || !isMenuShow)) {
+      dragDropManager->TransDragWindowToDragFwk(containerId);
+    }
+  });
+  auto renderContext = info_.imageNode->GetRenderContext();
+  CHECK_NULL_VOID(renderContext);
+  auto offset = OffsetF(point.GetX(), point.GetY());
+  auto menuWrapperNode = GetMenuWrapperNodeFromDrag();
+  auto menuPosition =
+      overlayManager->CalculateMenuPosition(menuWrapperNode, offset);
+  auto menuRenderContext = GetMenuRenderContextFromMenuWrapper(menuWrapperNode);
+  AnimationUtils::Animate(
+      option,
+      [renderContext, localPoint = newOffset, info = info_, overlayManager,
+       menuRenderContext, menuPosition]() {
+        if (menuRenderContext && !menuPosition.NonOffset()) {
+          menuRenderContext->UpdatePosition(OffsetT<Dimension>(
+              Dimension(menuPosition.GetX()), Dimension(menuPosition.GetY())));
         }
-    });
-    auto renderContext = info_.imageNode->GetRenderContext();
-    CHECK_NULL_VOID(renderContext);
-    auto offset = OffsetF(point.GetX(), point.GetY());
-    auto menuWrapperNode = GetMenuWrapperNodeFromDrag();
-    auto menuPosition = overlayManager->CalculateMenuPosition(menuWrapperNode, offset);
-    auto menuRenderContext = GetMenuRenderContextFromMenuWrapper(menuWrapperNode);
-    AnimationUtils::Animate(
-        option,
-        [renderContext, localPoint = newOffset, info = info_, overlayManager, menuRenderContext, menuPosition]() {
-            if (menuRenderContext && !menuPosition.NonOffset()) {
-                menuRenderContext->UpdatePosition(
-                    OffsetT<Dimension>(Dimension(menuPosition.GetX()), Dimension(menuPosition.GetY())));
-            }
-            renderContext->UpdateTransformTranslate({ localPoint.GetX(), localPoint.GetY(), 0.0f });
-            UpdateGatherNodePosition(overlayManager, info.imageNode);
-            UpdateTextNodePosition(info.textNode, localPoint);
-        },
-        option.GetOnFinishEvent());
+        renderContext->UpdateTransformTranslate(
+            {localPoint.GetX(), localPoint.GetY(), 0.0f});
+        UpdateGatherNodePosition(overlayManager, info.imageNode);
+        UpdateTextNodePosition(info.textNode, localPoint);
+      },
+      option.GetOnFinishEvent());
 }
 
-void DragDropManager::UpdateDragPreviewScale()
-{
-    CHECK_NULL_VOID(info_.imageNode);
-    if (IsNeedDisplayInSubwindow()) {
-        return;
-    }
-    auto renderContext = info_.imageNode->GetRenderContext();
-    CHECK_NULL_VOID(renderContext);
-    renderContext->UpdateTransformScale({ info_.scale, info_.scale });
+void DragDropManager::UpdateDragPreviewScale() {
+  CHECK_NULL_VOID(info_.imageNode);
+  if (IsNeedDisplayInSubwindow()) {
+    return;
+  }
+  auto renderContext = info_.imageNode->GetRenderContext();
+  CHECK_NULL_VOID(renderContext);
+  renderContext->UpdateTransformScale({info_.scale, info_.scale});
 }
 
 void DragDropManager::DoDragStartAnimation(
-    const RefPtr<OverlayManager>& overlayManager, const GestureEvent& event, bool isSubwindowOverlay)
-{
-    auto containerId = Container::CurrentId();
-    auto deviceId = static_cast<int32_t>(event.GetDeviceId());
-    if (deviceId == RESERVED_DEVICEID) {
-        isDragFwkShow_ = false;
-        TAG_LOGI(AceLogTag::ACE_DRAG, "Do not need animation.");
-        TransDragWindowToDragFwk(containerId);
-        return;
-    }
-    CHECK_NULL_VOID(overlayManager);
-    if (!(GetDragPreviewInfo(overlayManager, info_))
-        || (!IsNeedDisplayInSubwindow() && !isSubwindowOverlay && !isDragWithContextMenu_)) {
-        if (isDragWithContextMenu_) {
-            UpdateDragPreviewScale();
-            isDragFwkShow_ = false;
-        }
-        return;
-    }
-    CHECK_NULL_VOID(info_.imageNode);
+    const RefPtr<OverlayManager> &overlayManager, const GestureEvent &event,
+    bool isSubwindowOverlay) {
+  auto containerId = Container::CurrentId();
+  auto deviceId = static_cast<int32_t>(event.GetDeviceId());
+  if (deviceId == RESERVED_DEVICEID) {
     isDragFwkShow_ = false;
-    ResetPullMoveReceivedForCurrentDrag();
-    auto distance = CalcDragPreviewDistanceWithPoint(PRESERVE_HEIGHT, event.GetGlobalLocation().GetX(),
-        event.GetGlobalLocation().GetY(), info_);
-    auto gatherNodeCenter = info_.imageNode->GetPaintRectCenter();
-    auto maxDistance = CalcGatherNodeMaxDistanceWithPoint(overlayManager, gatherNodeCenter.GetX(),
-        gatherNodeCenter.GetY());
-    constexpr decltype(distance) MAX_DISTANCE = 5.0;
-    if ((distance < MAX_DISTANCE || !IsNeedScaleDragPreview()) &&
-        (maxDistance < MAX_DISTANCE || (!isMouseDragged_ && !isTouchGatherAnimationPlaying_)) && !isSubwindowOverlay) {
-        TransDragWindowToDragFwk(containerId);
-        return;
+    TAG_LOGI(AceLogTag::ACE_DRAG, "Do not need animation.");
+    TransDragWindowToDragFwk(containerId);
+    return;
+  }
+  CHECK_NULL_VOID(overlayManager);
+  if (!(GetDragPreviewInfo(overlayManager, info_)) ||
+      (!IsNeedDisplayInSubwindow() && !isSubwindowOverlay &&
+       !isDragWithContextMenu_)) {
+    if (isDragWithContextMenu_) {
+      UpdateDragPreviewScale();
+      isDragFwkShow_ = false;
     }
-    Point point = { static_cast<int32_t>(event.GetGlobalLocation().GetX()),
-        static_cast<int32_t>(event.GetGlobalLocation().GetY()) };
-    Offset newOffset = CalcDragMoveOffset(PRESERVE_HEIGHT, static_cast<int32_t>(event.GetGlobalLocation().GetX()),
-        static_cast<int32_t>(event.GetGlobalLocation().GetY()), info_);
-    curPointerOffset_ = { newOffset.GetX(), newOffset.GetY() };
-    currentAnimationCnt_ = 0;
-    allAnimationCnt_ = 0;
-    DragStartAnimation(newOffset, overlayManager, gatherNodeCenter, point);
+    return;
+  }
+  CHECK_NULL_VOID(info_.imageNode);
+  isDragFwkShow_ = false;
+  ResetPullMoveReceivedForCurrentDrag();
+  auto distance = CalcDragPreviewDistanceWithPoint(
+      PRESERVE_HEIGHT, event.GetGlobalLocation().GetX(),
+      event.GetGlobalLocation().GetY(), info_);
+  auto gatherNodeCenter = info_.imageNode->GetPaintRectCenter();
+  auto maxDistance = CalcGatherNodeMaxDistanceWithPoint(
+      overlayManager, gatherNodeCenter.GetX(), gatherNodeCenter.GetY());
+  constexpr decltype(distance) MAX_DISTANCE = 5.0;
+  if ((distance < MAX_DISTANCE || !IsNeedScaleDragPreview()) &&
+      (maxDistance < MAX_DISTANCE ||
+       (!isMouseDragged_ && !isTouchGatherAnimationPlaying_)) &&
+      !isSubwindowOverlay) {
+    TransDragWindowToDragFwk(containerId);
+    return;
+  }
+  Point point = {static_cast<int32_t>(event.GetGlobalLocation().GetX()),
+                 static_cast<int32_t>(event.GetGlobalLocation().GetY())};
+  Offset newOffset = CalcDragMoveOffset(
+      PRESERVE_HEIGHT, static_cast<int32_t>(event.GetGlobalLocation().GetX()),
+      static_cast<int32_t>(event.GetGlobalLocation().GetY()), info_);
+  curPointerOffset_ = {newOffset.GetX(), newOffset.GetY()};
+  currentAnimationCnt_ = 0;
+  allAnimationCnt_ = 0;
+  DragStartAnimation(newOffset, overlayManager, gatherNodeCenter, point);
 }
 
 void DragDropManager::DragStartAnimation(
-    const Offset& newOffset, const RefPtr<OverlayManager>& overlayManager, const OffsetF& gatherNodeCenter, Point point)
-{
-    auto containerId = Container::CurrentId();
-    AnimationOption option;
-    const RefPtr<Curve> curve = AceType::MakeRefPtr<ResponsiveSpringMotion>(0.347f, 0.99f, 0.0f);
-    constexpr int32_t animateDuration = 300;
-    option.SetCurve(curve);
-    option.SetDuration(animateDuration);
-    option.SetOnFinishEvent([weakManager = WeakClaim(this), containerId]() {
-        auto dragDropManager = weakManager.Upgrade();
-        if (dragDropManager && !dragDropManager->IsPullMoveReceivedForCurrentDrag()) {
-            dragDropManager->TransDragWindowToDragFwk(containerId);
+    const Offset &newOffset, const RefPtr<OverlayManager> &overlayManager,
+    const OffsetF &gatherNodeCenter, Point point) {
+  auto containerId = Container::CurrentId();
+  AnimationOption option;
+  const RefPtr<Curve> curve =
+      AceType::MakeRefPtr<ResponsiveSpringMotion>(0.347f, 0.99f, 0.0f);
+  constexpr int32_t animateDuration = 300;
+  option.SetCurve(curve);
+  option.SetDuration(animateDuration);
+  option.SetOnFinishEvent([weakManager = WeakClaim(this), containerId]() {
+    auto dragDropManager = weakManager.Upgrade();
+    if (dragDropManager &&
+        !dragDropManager->IsPullMoveReceivedForCurrentDrag()) {
+      dragDropManager->TransDragWindowToDragFwk(containerId);
+    }
+  });
+  auto renderContext = info_.imageNode->GetRenderContext();
+  CHECK_NULL_VOID(renderContext);
+  auto offset = OffsetF(point.GetX(), point.GetY());
+  auto menuWrapperNode = GetMenuWrapperNodeFromDrag();
+  auto menuPosition =
+      overlayManager->CalculateMenuPosition(menuWrapperNode, offset);
+  auto menuRenderContext = GetMenuRenderContextFromMenuWrapper(menuWrapperNode);
+  AnimationUtils::Animate(
+      option,
+      [renderContext, info = info_, newOffset, overlayManager, gatherNodeCenter,
+       menuRenderContext, menuPosition]() {
+        if (menuRenderContext && !menuPosition.NonOffset()) {
+          menuRenderContext->UpdatePosition(OffsetT<Dimension>(
+              Dimension(menuPosition.GetX()), Dimension(menuPosition.GetY())));
         }
-    });
-    auto renderContext = info_.imageNode->GetRenderContext();
-    CHECK_NULL_VOID(renderContext);
-    auto offset = OffsetF(point.GetX(), point.GetY());
-    auto menuWrapperNode = GetMenuWrapperNodeFromDrag();
-    auto menuPosition = overlayManager->CalculateMenuPosition(menuWrapperNode, offset);
-    auto menuRenderContext = GetMenuRenderContextFromMenuWrapper(menuWrapperNode);
-    AnimationUtils::Animate(
-        option,
-        [renderContext, info = info_, newOffset, overlayManager, gatherNodeCenter, menuRenderContext, menuPosition]() {
-            if (menuRenderContext && !menuPosition.NonOffset()) {
-                menuRenderContext->UpdatePosition(
-                    OffsetT<Dimension>(Dimension(menuPosition.GetX()), Dimension(menuPosition.GetY())));
-            }
-            renderContext->UpdateTransformScale({ info.scale, info.scale });
-            renderContext->UpdateTransformTranslate({ newOffset.GetX(), newOffset.GetY(), 0.0f });
-            UpdateGatherNodeAttr(overlayManager, gatherNodeCenter, info.scale, info.width, info.height);
-            UpdateTextNodePosition(info.textNode, newOffset);
-        },
-        option.GetOnFinishEvent());
+        renderContext->UpdateTransformScale({info.scale, info.scale});
+        renderContext->UpdateTransformTranslate(
+            {newOffset.GetX(), newOffset.GetY(), 0.0f});
+        UpdateGatherNodeAttr(overlayManager, gatherNodeCenter, info.scale,
+                             info.width, info.height);
+        UpdateTextNodePosition(info.textNode, newOffset);
+      },
+      option.GetOnFinishEvent());
 }
 
 void DragDropManager::SetDragResult(
-    const DragNotifyMsgCore& notifyMessage, const RefPtr<OHOS::Ace::DragEvent>& dragEvent)
-{
-    DragRet result = DragRet::DRAG_FAIL;
-    switch (notifyMessage.result) {
-        case DragRet::DRAG_SUCCESS:
-            result = DragRet::DRAG_SUCCESS;
-            break;
-        case DragRet::DRAG_FAIL:
-            result = DragRet::DRAG_FAIL;
-            break;
-        case DragRet::DRAG_CANCEL:
-            result = DragRet::DRAG_CANCEL;
-            break;
-        default:
-            break;
-    }
-    CHECK_NULL_VOID(dragEvent);
-    dragEvent->SetResult(result);
+    const DragNotifyMsgCore &notifyMessage,
+    const RefPtr<OHOS::Ace::DragEvent> &dragEvent) {
+  DragRet result = DragRet::DRAG_FAIL;
+  switch (notifyMessage.result) {
+  case DragRet::DRAG_SUCCESS:
+    result = DragRet::DRAG_SUCCESS;
+    break;
+  case DragRet::DRAG_FAIL:
+    result = DragRet::DRAG_FAIL;
+    break;
+  case DragRet::DRAG_CANCEL:
+    result = DragRet::DRAG_CANCEL;
+    break;
+  default:
+    break;
+  }
+  CHECK_NULL_VOID(dragEvent);
+  dragEvent->SetResult(result);
 }
 
 void DragDropManager::SetDragBehavior(
-    const DragNotifyMsgCore& notifyMessage, const RefPtr<OHOS::Ace::DragEvent>& dragEvent)
-{
-    DragBehavior dragBehavior = DragBehavior::UNKNOWN;
-    switch (notifyMessage.dragBehavior) {
-        case DragBehavior::COPY:
-            dragBehavior = DragBehavior::COPY;
-            break;
-        case DragBehavior::MOVE:
-            dragBehavior = DragBehavior::MOVE;
-            break;
-        default:
-            break;
-    }
-    CHECK_NULL_VOID(dragEvent);
-    dragEvent->SetDragBehavior(dragBehavior);
+    const DragNotifyMsgCore &notifyMessage,
+    const RefPtr<OHOS::Ace::DragEvent> &dragEvent) {
+  DragBehavior dragBehavior = DragBehavior::UNKNOWN;
+  switch (notifyMessage.dragBehavior) {
+  case DragBehavior::COPY:
+    dragBehavior = DragBehavior::COPY;
+    break;
+  case DragBehavior::MOVE:
+    dragBehavior = DragBehavior::MOVE;
+    break;
+  default:
+    break;
+  }
+  CHECK_NULL_VOID(dragEvent);
+  dragEvent->SetDragBehavior(dragBehavior);
 }
 
-void DragDropManager::UpdateGatherNodeAttr(const RefPtr<OverlayManager>& overlayManager,
-    const OffsetF& gatherNodeCenter, float scale, float previewWidth, float previewHeight)
-{
-    CHECK_NULL_VOID(overlayManager);
-    auto gatherNodeChildrenInfo = overlayManager->GetGatherNodeChildrenInfo();
-    BorderRadiusProperty borderRadius;
-    borderRadius.SetRadius(PIXELMAP_BORDER_RADIUS);
-    borderRadius.multiValued = false;
-    int32_t cnt = static_cast<int>(gatherNodeChildrenInfo.size());
-    scale = scale <= 0.0f ? 1.0f : scale;
-    std::vector<std::pair<float, float>> props(cnt, { 0.0, 0.0 });
-    if (cnt > 0) {
-        props[cnt - FIRST_GATHER_PIXEL_MAP] = { FIRST_PIXELMAP_ANGLE, FIRST_PIXELMAP_OPACITY };
-    }
-    if (cnt > 1) {
-        props[cnt - SECOND_GATHER_PIXEL_MAP] = { SECOND_PIXELMAP_ANGLE, SECOND_PIXELMAP_OPACITY };
-    }
-    for (int32_t i = 0; i < cnt; ++i) {
-        auto imageNode = gatherNodeChildrenInfo[i].imageNode.Upgrade();
-        CHECK_NULL_VOID(imageNode);
-        auto imageContext = imageNode->GetRenderContext();
-        CHECK_NULL_VOID(imageContext);
-        auto& childInfo = gatherNodeChildrenInfo[i];
-        imageContext->UpdatePosition(OffsetT<Dimension>(
-            Dimension(gatherNodeCenter.GetX() - childInfo.halfWidth),
-            Dimension(gatherNodeCenter.GetY() - childInfo.halfHeight)));
-        auto updateScale = scale;
-        if (((childInfo.width > previewWidth) || (childInfo.height > previewHeight)) &&
-            !NearZero(childInfo.width) && !NearZero(childInfo.height)) {
-            updateScale *= std::min(previewWidth / childInfo.width, previewHeight / childInfo.height);
-        }
-        imageContext->UpdateTransformScale({ updateScale, updateScale });
-        imageContext->UpdateBorderRadius(borderRadius);
-        imageContext->UpdateOpacity(props[i].second);
-        Vector5F rotate = Vector5F(0.0f, 0.0f, 1.0f, props[i].first, 0.0f);
-        imageContext->UpdateTransformRotate(rotate);
-    }
-}
-
-void DragDropManager::UpdateGatherNodePosition(const RefPtr<OverlayManager>& overlayManager,
-    const RefPtr<FrameNode>& imageNode)
-{
+void DragDropManager::UpdateGatherNodeAttr(
+    const RefPtr<OverlayManager> &overlayManager,
+    const OffsetF &gatherNodeCenter, float scale, float previewWidth,
+    float previewHeight) {
+  CHECK_NULL_VOID(overlayManager);
+  auto gatherNodeChildrenInfo = overlayManager->GetGatherNodeChildrenInfo();
+  BorderRadiusProperty borderRadius;
+  borderRadius.SetRadius(PIXELMAP_BORDER_RADIUS);
+  borderRadius.multiValued = false;
+  int32_t cnt = static_cast<int>(gatherNodeChildrenInfo.size());
+  scale = scale <= 0.0f ? 1.0f : scale;
+  std::vector<std::pair<float, float>> props(cnt, {0.0, 0.0});
+  if (cnt > 0) {
+    props[cnt - FIRST_GATHER_PIXEL_MAP] = {FIRST_PIXELMAP_ANGLE,
+                                           FIRST_PIXELMAP_OPACITY};
+  }
+  if (cnt > 1) {
+    props[cnt - SECOND_GATHER_PIXEL_MAP] = {SECOND_PIXELMAP_ANGLE,
+                                            SECOND_PIXELMAP_OPACITY};
+  }
+  for (int32_t i = 0; i < cnt; ++i) {
+    auto imageNode = gatherNodeChildrenInfo[i].imageNode.Upgrade();
     CHECK_NULL_VOID(imageNode);
-    auto gatherNodeCenter = imageNode->GetPaintRectCenter();
-    CHECK_NULL_VOID(overlayManager);
-    Dimension x = Dimension(0.0f);
-    Dimension y = Dimension(0.0f);
-    OffsetT<Dimension> offset(x, y);
-    auto gatherNodeChildrenInfo = overlayManager->GetGatherNodeChildrenInfo();
-    for (const auto& child : gatherNodeChildrenInfo) {
-        auto imageNode = child.imageNode.Upgrade();
-        CHECK_NULL_VOID(imageNode);
-        auto imageContext = imageNode->GetRenderContext();
-        CHECK_NULL_VOID(imageContext);
-        x.SetValue(gatherNodeCenter.GetX() - child.halfWidth);
-        y.SetValue(gatherNodeCenter.GetY() - child.halfHeight);
-        offset.SetX(x);
-        offset.SetY(y);
-        imageContext->UpdatePosition(offset);
+    auto imageContext = imageNode->GetRenderContext();
+    CHECK_NULL_VOID(imageContext);
+    auto &childInfo = gatherNodeChildrenInfo[i];
+    imageContext->UpdatePosition(OffsetT<Dimension>(
+        Dimension(gatherNodeCenter.GetX() - childInfo.halfWidth),
+        Dimension(gatherNodeCenter.GetY() - childInfo.halfHeight)));
+    auto updateScale = scale;
+    if (((childInfo.width > previewWidth) ||
+         (childInfo.height > previewHeight)) &&
+        !NearZero(childInfo.width) && !NearZero(childInfo.height)) {
+      updateScale *= std::min(previewWidth / childInfo.width,
+                              previewHeight / childInfo.height);
     }
+    imageContext->UpdateTransformScale({updateScale, updateScale});
+    imageContext->UpdateBorderRadius(borderRadius);
+    imageContext->UpdateOpacity(props[i].second);
+    Vector5F rotate = Vector5F(0.0f, 0.0f, 1.0f, props[i].first, 0.0f);
+    imageContext->UpdateTransformRotate(rotate);
+  }
 }
 
-void DragDropManager::UpdateTextNodePosition(const RefPtr<FrameNode>& textNode, const Offset& localPoint)
-{
-    CHECK_NULL_VOID(textNode);
-    auto textRenderContext = textNode->GetRenderContext();
-    CHECK_NULL_VOID(textRenderContext);
-    textRenderContext->UpdateTransformTranslate({ localPoint.GetX(), localPoint.GetY(), 0.0f });
+void DragDropManager::UpdateGatherNodePosition(
+    const RefPtr<OverlayManager> &overlayManager,
+    const RefPtr<FrameNode> &imageNode) {
+  CHECK_NULL_VOID(imageNode);
+  auto gatherNodeCenter = imageNode->GetPaintRectCenter();
+  CHECK_NULL_VOID(overlayManager);
+  Dimension x = Dimension(0.0f);
+  Dimension y = Dimension(0.0f);
+  OffsetT<Dimension> offset(x, y);
+  auto gatherNodeChildrenInfo = overlayManager->GetGatherNodeChildrenInfo();
+  for (const auto &child : gatherNodeChildrenInfo) {
+    auto imageNode = child.imageNode.Upgrade();
+    CHECK_NULL_VOID(imageNode);
+    auto imageContext = imageNode->GetRenderContext();
+    CHECK_NULL_VOID(imageContext);
+    x.SetValue(gatherNodeCenter.GetX() - child.halfWidth);
+    y.SetValue(gatherNodeCenter.GetY() - child.halfHeight);
+    offset.SetX(x);
+    offset.SetY(y);
+    imageContext->UpdatePosition(offset);
+  }
 }
 
-double DragDropManager::CalcGatherNodeMaxDistanceWithPoint(const RefPtr<OverlayManager>& overlayManager,
-    int32_t x, int32_t y)
-{
-    CHECK_NULL_RETURN(overlayManager, 0.0f);
-    auto gatherNodeChildrenInfo = overlayManager->GetGatherNodeChildrenInfo();
-    double maxDistance = 0.0;
-    for (const auto& child : gatherNodeChildrenInfo) {
-        auto imageNode = child.imageNode.Upgrade();
-        CHECK_NULL_RETURN(imageNode, 0.0f);
-        auto imageContext = imageNode->GetRenderContext();
-        CHECK_NULL_RETURN(imageContext, 0.0f);
-        auto renderPosition = imageContext->GetPropertyOfPosition();
-        double dis = sqrt(pow(renderPosition.GetX() + child.halfWidth - x, SQUARE_NUMBER) +
-            pow(renderPosition.GetY() + child.halfHeight - y, SQUARE_NUMBER));
-        maxDistance = std::max(maxDistance, dis);
-    }
-    return maxDistance;
+void DragDropManager::UpdateTextNodePosition(const RefPtr<FrameNode> &textNode,
+                                             const Offset &localPoint) {
+  CHECK_NULL_VOID(textNode);
+  auto textRenderContext = textNode->GetRenderContext();
+  CHECK_NULL_VOID(textRenderContext);
+  textRenderContext->UpdateTransformTranslate(
+      {localPoint.GetX(), localPoint.GetY(), 0.0f});
 }
 
-bool DragDropManager::IsNeedDisplayInSubwindow()
-{
-    if (IsNeedScaleDragPreview()) {
-        return true;
-    }
-    auto overlayManager = GetDragAnimationOverlayManager(Container::CurrentId());
-    CHECK_NULL_RETURN(overlayManager, false);
-    auto gatherNode = overlayManager->GetGatherNode();
-    return gatherNode != nullptr;
+double DragDropManager::CalcGatherNodeMaxDistanceWithPoint(
+    const RefPtr<OverlayManager> &overlayManager, int32_t x, int32_t y) {
+  CHECK_NULL_RETURN(overlayManager, 0.0f);
+  auto gatherNodeChildrenInfo = overlayManager->GetGatherNodeChildrenInfo();
+  double maxDistance = 0.0;
+  for (const auto &child : gatherNodeChildrenInfo) {
+    auto imageNode = child.imageNode.Upgrade();
+    CHECK_NULL_RETURN(imageNode, 0.0f);
+    auto imageContext = imageNode->GetRenderContext();
+    CHECK_NULL_RETURN(imageContext, 0.0f);
+    auto renderPosition = imageContext->GetPropertyOfPosition();
+    double dis =
+        sqrt(pow(renderPosition.GetX() + child.halfWidth - x, SQUARE_NUMBER) +
+             pow(renderPosition.GetY() + child.halfHeight - y, SQUARE_NUMBER));
+    maxDistance = std::max(maxDistance, dis);
+  }
+  return maxDistance;
 }
 
-void DragDropManager::PushGatherPixelMap(const RefPtr<PixelMap>& pixelMap)
-{
-    gatherPixelMaps_.push_back(pixelMap);
+bool DragDropManager::IsNeedDisplayInSubwindow() {
+  if (IsNeedScaleDragPreview()) {
+    return true;
+  }
+  auto overlayManager = GetDragAnimationOverlayManager(Container::CurrentId());
+  CHECK_NULL_RETURN(overlayManager, false);
+  auto gatherNode = overlayManager->GetGatherNode();
+  return gatherNode != nullptr;
 }
 
-void DragDropManager::GetGatherPixelMap(DragDataCore& dragData, float scale, float previewWidth, float previewHeight)
-{
-    for (const auto& gatherPixelMap : gatherPixelMaps_) {
-        RefPtr<PixelMap> pixelMapDuplicated = gatherPixelMap;
+void DragDropManager::PushGatherPixelMap(const RefPtr<PixelMap> &pixelMap) {
+  gatherPixelMaps_.push_back(pixelMap);
+}
+
+void DragDropManager::GetGatherPixelMap(DragDataCore &dragData, float scale,
+                                        float previewWidth,
+                                        float previewHeight) {
+  for (const auto &gatherPixelMap : gatherPixelMaps_) {
+    RefPtr<PixelMap> pixelMapDuplicated = gatherPixelMap;
 #if defined(PIXEL_MAP_SUPPORTED)
-        pixelMapDuplicated = PixelMap::CopyPixelMap(gatherPixelMap);
-        if (!pixelMapDuplicated) {
-            TAG_LOGW(AceLogTag::ACE_DRAG, "Copy PixelMap is failure!");
-            pixelMapDuplicated = gatherPixelMap;
-        }
-#endif
-        auto width = pixelMapDuplicated->GetWidth() * scale;
-        auto height = pixelMapDuplicated->GetHeight() * scale;
-        auto updateScale = scale;
-        if (((width > previewWidth) || (height > previewHeight)) && !NearZero(width) && !NearZero(height)) {
-            updateScale *= std::min(previewWidth / width, previewHeight / height);
-        }
-        pixelMapDuplicated->Scale(updateScale, updateScale, AceAntiAliasingOption::HIGH);
-        dragData.shadowInfos.push_back({pixelMapDuplicated, 0.0f, 0.0f});
+    pixelMapDuplicated = PixelMap::CopyPixelMap(gatherPixelMap);
+    if (!pixelMapDuplicated) {
+      TAG_LOGW(AceLogTag::ACE_DRAG, "Copy PixelMap is failure!");
+      pixelMapDuplicated = gatherPixelMap;
     }
-    gatherPixelMaps_.clear();
-    return;
+#endif
+    auto width = pixelMapDuplicated->GetWidth() * scale;
+    auto height = pixelMapDuplicated->GetHeight() * scale;
+    auto updateScale = scale;
+    if (((width > previewWidth) || (height > previewHeight)) &&
+        !NearZero(width) && !NearZero(height)) {
+      updateScale *= std::min(previewWidth / width, previewHeight / height);
+    }
+    pixelMapDuplicated->Scale(updateScale, updateScale,
+                              AceAntiAliasingOption::HIGH);
+    dragData.shadowInfos.push_back({pixelMapDuplicated, 0.0f, 0.0f});
+  }
+  gatherPixelMaps_.clear();
+  return;
 }
 
-void DragDropManager::ResetDragDrop(int32_t windowId, const Point& point)
-{
-    DragDropRet dragDropRet { DragRet::DRAG_FAIL, isMouseDragged_, windowId, DragBehavior::UNKNOWN };
-    HideDragPreviewOverlay();
-    ResetDragDropStatus(point, dragDropRet, windowId);
-    dragCursorStyleCore_ = DragCursorStyleCore::DEFAULT;
+void DragDropManager::ResetDragDrop(int32_t windowId, const Point &point) {
+  DragDropRet dragDropRet{DragRet::DRAG_FAIL, isMouseDragged_, windowId,
+                          DragBehavior::UNKNOWN};
+  HideDragPreviewOverlay();
+  ResetDragDropStatus(point, dragDropRet, windowId);
+  dragCursorStyleCore_ = DragCursorStyleCore::DEFAULT;
 }
 
 void DragDropManager::FireOnDragLeave(
-    const RefPtr<FrameNode>& preTargetFrameNode, const PointerEvent& pointerEvent, const std::string& extraInfo)
-{
-    auto point = pointerEvent.GetPoint();
-    if (preTargetFrameNode) {
-        auto preRect = preTargetFrameNode->GetTransformRectRelativeToWindow();
-        // If the point is out of the pre node, it means we are totally inside a new node, notify leave anyway
-        if (!preRect.IsInnerRegion(PointF(static_cast<float>(point.GetX()), static_cast<float>(point.GetY())))) {
-            FireOnDragEvent(preTargetFrameNode, pointerEvent, DragEventType::LEAVE, extraInfo);
-            return;
-        }
-
-        // If reach here, it means we are entering one new node's area, but without leaving the area of the pre
-        // one, this usually happens when moving from parent into its child.
-        // Check the configuration to decide the notify to parent node.
-        if (eventStrictReportingEnabled_) {
-            FireOnDragEvent(preTargetFrameNode_, pointerEvent, DragEventType::LEAVE, extraInfo);
-        }
+    const RefPtr<FrameNode> &preTargetFrameNode,
+    const PointerEvent &pointerEvent, const std::string &extraInfo) {
+  auto point = pointerEvent.GetPoint();
+  if (preTargetFrameNode) {
+    auto preRect = preTargetFrameNode->GetTransformRectRelativeToWindow();
+    // If the point is out of the pre node, it means we are totally inside a new
+    // node, notify leave anyway
+    if (!preRect.IsInnerRegion(PointF(static_cast<float>(point.GetX()),
+                                      static_cast<float>(point.GetY())))) {
+      FireOnDragEvent(preTargetFrameNode, pointerEvent, DragEventType::LEAVE,
+                      extraInfo);
+      return;
     }
+
+    // If reach here, it means we are entering one new node's area, but without
+    // leaving the area of the pre one, this usually happens when moving from
+    // parent into its child. Check the configuration to decide the notify to
+    // parent node.
+    if (eventStrictReportingEnabled_) {
+      FireOnDragEvent(preTargetFrameNode_, pointerEvent, DragEventType::LEAVE,
+                      extraInfo);
+    }
+  }
 }
 
-bool DragDropManager::IsUIExtensionShowPlaceholder(const RefPtr<NG::UINode>& node)
-{
+bool DragDropManager::IsUIExtensionShowPlaceholder(
+    const RefPtr<NG::UINode> &node) {
 #ifdef WINDOW_SCENE_SUPPORTED
-    CHECK_NULL_RETURN(node, true);
-    auto pipeline = PipelineContext::GetCurrentContext();
-    CHECK_NULL_RETURN(pipeline, true);
-    auto manager = pipeline->GetUIExtensionManager();
-    CHECK_NULL_RETURN(manager, true);
-    return manager->IsShowPlaceholder(node->GetId());
+  CHECK_NULL_RETURN(node, true);
+  auto pipeline = PipelineContext::GetCurrentContext();
+  CHECK_NULL_RETURN(pipeline, true);
+  auto manager = pipeline->GetUIExtensionManager();
+  CHECK_NULL_RETURN(manager, true);
+  return manager->IsShowPlaceholder(node->GetId());
 #endif
-    return true;
+  return true;
 }
 
-void DragDropManager::UpdateDragMovePosition(const NG::OffsetF& offset, bool isRedragStart)
-{
-    if (isRedragStart) {
-        ResetContextMenuRedragPosition();
-    }
-    lastDragMovePosition_ = dragMovePosition_;
-    dragMovePosition_ = offset;
-    if (lastDragMovePosition_.NonOffset()) {
-        return;
-    }
-    dragTotalMovePosition_ += (dragMovePosition_ - lastDragMovePosition_);
+void DragDropManager::UpdateDragMovePosition(const NG::OffsetF &offset,
+                                             bool isRedragStart) {
+  if (isRedragStart) {
+    ResetContextMenuRedragPosition();
+  }
+  lastDragMovePosition_ = dragMovePosition_;
+  dragMovePosition_ = offset;
+  if (lastDragMovePosition_.NonOffset()) {
+    return;
+  }
+  dragTotalMovePosition_ += (dragMovePosition_ - lastDragMovePosition_);
 }
 
-bool DragDropManager::IsUIExtensionComponent(const RefPtr<NG::UINode>& node)
-{
-    return (V2::UI_EXTENSION_COMPONENT_ETS_TAG == node->GetTag() || V2::EMBEDDED_COMPONENT_ETS_TAG == node->GetTag()) &&
-           (!IsUIExtensionShowPlaceholder(node));
+bool DragDropManager::IsUIExtensionComponent(const RefPtr<NG::UINode> &node) {
+  return (V2::UI_EXTENSION_COMPONENT_ETS_TAG == node->GetTag() ||
+          V2::EMBEDDED_COMPONENT_ETS_TAG == node->GetTag()) &&
+         (!IsUIExtensionShowPlaceholder(node));
 }
 
-RectF DragDropManager::GetMenuPreviewRect()
-{
-    auto pipelineContext = PipelineContext::GetCurrentContext();
-    CHECK_NULL_RETURN(pipelineContext, RectF());
-    auto dragDropManager = pipelineContext->GetDragDropManager();
-    CHECK_NULL_RETURN(dragDropManager, RectF());
-    auto menuWrapperNode = dragDropManager->GetMenuWrapperNode();
-    CHECK_NULL_RETURN(menuWrapperNode, RectF());
-    auto menuWrapperPattern = menuWrapperNode->GetPattern<MenuWrapperPattern>();
-    CHECK_NULL_RETURN(menuWrapperPattern, RectF());
-    auto menuPreview = menuWrapperPattern->GetPreview();
-    CHECK_NULL_RETURN(menuPreview, RectF());
-    auto menuRenderContext = menuPreview->GetRenderContext();
-    CHECK_NULL_RETURN(menuRenderContext, RectF());
-    auto previewPaintRect = menuRenderContext->GetPaintRectWithTransform();
-    return previewPaintRect;
+RectF DragDropManager::GetMenuPreviewRect() {
+  auto pipelineContext = PipelineContext::GetCurrentContext();
+  CHECK_NULL_RETURN(pipelineContext, RectF());
+  auto dragDropManager = pipelineContext->GetDragDropManager();
+  CHECK_NULL_RETURN(dragDropManager, RectF());
+  auto menuWrapperNode = dragDropManager->GetMenuWrapperNode();
+  CHECK_NULL_RETURN(menuWrapperNode, RectF());
+  auto menuWrapperPattern = menuWrapperNode->GetPattern<MenuWrapperPattern>();
+  CHECK_NULL_RETURN(menuWrapperPattern, RectF());
+  auto menuPreview = menuWrapperPattern->GetPreview();
+  CHECK_NULL_RETURN(menuPreview, RectF());
+  auto menuRenderContext = menuPreview->GetRenderContext();
+  CHECK_NULL_RETURN(menuRenderContext, RectF());
+  auto previewPaintRect = menuRenderContext->GetPaintRectWithTransform();
+  return previewPaintRect;
 }
 
-double DragDropManager::GetMaxWidthBaseOnGridSystem(const RefPtr<PipelineBase>& pipeline)
-{
-    auto context = DynamicCast<NG::PipelineContext>(pipeline);
-    CHECK_NULL_RETURN(context, -1.0f);
-    auto dragDropMgr = context->GetDragDropManager();
-    CHECK_NULL_RETURN(dragDropMgr, -1.0f);
-    auto& columnInfo = dragDropMgr->columnInfo_;
-    if (!columnInfo) {
-        columnInfo = GridSystemManager::GetInstance().GetInfoByType(GridColumnType::DRAG_PANEL);
-        auto gridContainer = columnInfo->GetParent();
-        if (gridContainer) {
-            // cannot handle multi-screen
-            gridContainer->BuildColumnWidth(context->GetRootWidth());
-        }
-        dragDropMgr->columnInfo_ = columnInfo;
+double DragDropManager::GetMaxWidthBaseOnGridSystem(
+    const RefPtr<PipelineBase> &pipeline) {
+  auto context = DynamicCast<NG::PipelineContext>(pipeline);
+  CHECK_NULL_RETURN(context, -1.0f);
+  auto dragDropMgr = context->GetDragDropManager();
+  CHECK_NULL_RETURN(dragDropMgr, -1.0f);
+  auto &columnInfo = dragDropMgr->columnInfo_;
+  if (!columnInfo) {
+    columnInfo = GridSystemManager::GetInstance().GetInfoByType(
+        GridColumnType::DRAG_PANEL);
+    auto gridContainer = columnInfo->GetParent();
+    if (gridContainer) {
+      // cannot handle multi-screen
+      gridContainer->BuildColumnWidth(context->GetRootWidth());
     }
+    dragDropMgr->columnInfo_ = columnInfo;
+  }
 
-    auto gridSizeType = GridSystemManager::GetInstance().GetCurrentSize();
-    if (gridSizeType > GridSizeType::LG) {
-        gridSizeType = GridSizeType::LG;
-    }
-    if (gridSizeType < GridSizeType::SM) {
-        gridSizeType = GridSizeType::SM;
-    }
-    auto columns = columnInfo->GetColumns(gridSizeType);
-    double maxWidth = columnInfo->GetWidth(columns);
-    return maxWidth;
+  auto gridSizeType = GridSystemManager::GetInstance().GetCurrentSize();
+  if (gridSizeType > GridSizeType::LG) {
+    gridSizeType = GridSizeType::LG;
+  }
+  if (gridSizeType < GridSizeType::SM) {
+    gridSizeType = GridSizeType::SM;
+  }
+  auto columns = columnInfo->GetColumns(gridSizeType);
+  double maxWidth = columnInfo->GetWidth(columns);
+  return maxWidth;
 }
 
-const RefPtr<NG::OverlayManager> DragDropManager::GetDragAnimationOverlayManager(int32_t containerId)
-{
-    auto subwindow = SubwindowManager::GetInstance()->GetSubwindow(containerId >= MIN_SUBCONTAINER_ID ?
-        SubwindowManager::GetInstance()->GetParentContainerId(containerId) : containerId);
-    CHECK_NULL_RETURN(subwindow, nullptr);
-    return subwindow->GetOverlayManager();
+const RefPtr<NG::OverlayManager>
+DragDropManager::GetDragAnimationOverlayManager(int32_t containerId) {
+  auto subwindow = SubwindowManager::GetInstance()->GetSubwindow(
+      containerId >= MIN_SUBCONTAINER_ID
+          ? SubwindowManager::GetInstance()->GetParentContainerId(containerId)
+          : containerId);
+  CHECK_NULL_RETURN(subwindow, nullptr);
+  return subwindow->GetOverlayManager();
 }
 } // namespace OHOS::Ace::NG

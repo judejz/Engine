@@ -28,36 +28,41 @@ namespace AbilityRuntime {
 namespace Platform {
 class StageAssetProvider {
 public:
-    StageAssetProvider() = default;
-    ~StageAssetProvider() = default;
+  StageAssetProvider() = default;
+  ~StageAssetProvider() = default;
 
-    static std::shared_ptr<StageAssetProvider> GetInstance();
-    std::list<std::vector<uint8_t>> GetModuleJsonBufferList();
-    std::vector<uint8_t> GetModuleBuffer(const std::string& moduleName, std::string& modulePath, bool esmodule);
-    std::vector<uint8_t> GetModuleAbilityBuffer(
-        const std::string& moduleName, const std::string& abilityName, std::string& modulePath, bool esmodule);
-    void GetResIndexPath(const std::string& moduleName, std::string& appResIndexPath, std::string& sysResIndexPath);
+  static std::shared_ptr<StageAssetProvider> GetInstance();
+  std::list<std::vector<uint8_t>> GetModuleJsonBufferList();
+  std::vector<uint8_t> GetModuleBuffer(const std::string &moduleName,
+                                       std::string &modulePath, bool esmodule);
+  std::vector<uint8_t> GetModuleAbilityBuffer(const std::string &moduleName,
+                                              const std::string &abilityName,
+                                              std::string &modulePath,
+                                              bool esmodule);
+  void GetResIndexPath(const std::string &moduleName,
+                       std::string &appResIndexPath,
+                       std::string &sysResIndexPath);
 
-    std::string GetBundleCodeDir();
-    std::string GetCacheDir();
-    std::string GetTempDir();
-    std::string GetFilesDir();
-    std::string GetDatabaseDir();
-    std::string GetPreferencesDir();
-    std::string GetAppLibDir()
-    {
-        return "";
-    }
+  std::string GetBundleCodeDir();
+  std::string GetCacheDir();
+  std::string GetTempDir();
+  std::string GetFilesDir();
+  std::string GetDatabaseDir();
+  std::string GetPreferencesDir();
+  std::string GetAppLibDir() { return ""; }
 
-    std::string GetAppDataModuleDir() const;
-    bool GetAppDataModuleAssetList(const std::string& path, std::vector<std::string>& fileFullPaths, bool onlyChild);
-    std::vector<std::string> GetAllFilePath();
-    std::vector<uint8_t> GetBufferByAppDataPath(const std::string& fileFullPath);
-    std::vector<uint8_t> GetAotBuffer(const std::string &fileName);
+  std::string GetAppDataModuleDir() const;
+  bool GetAppDataModuleAssetList(const std::string &path,
+                                 std::vector<std::string> &fileFullPaths,
+                                 bool onlyChild);
+  std::vector<std::string> GetAllFilePath();
+  std::vector<uint8_t> GetBufferByAppDataPath(const std::string &fileFullPath);
+  std::vector<uint8_t> GetAotBuffer(const std::string &fileName);
+
 private:
-    std::mutex providerLock_;
-    static std::shared_ptr<StageAssetProvider> instance_;
-    static std::mutex mutex_;
+  std::mutex providerLock_;
+  static std::shared_ptr<StageAssetProvider> instance_;
+  static std::mutex mutex_;
 };
 } // namespace Platform
 } // namespace AbilityRuntime

@@ -25,77 +25,88 @@
 namespace OHOS {
 namespace Rosen {
 struct KawaseParameter {
-    Drawing::Rect src;
-    Drawing::Rect dst;
-    int radius = 0;
-    std::shared_ptr<Drawing::ColorFilter> colorFilter;
-    float alpha = 0.f;
+  Drawing::Rect src;
+  Drawing::Rect dst;
+  int radius = 0;
+  std::shared_ptr<Drawing::ColorFilter> colorFilter;
+  float alpha = 0.f;
 
-    KawaseParameter(const Drawing::Rect& s, const Drawing::Rect& d, int r,
-        std::shared_ptr<Drawing::ColorFilter> color = nullptr, float a = 0.f)
-        : src(s), dst(d), radius(r), colorFilter(color), alpha(a) {}
+  KawaseParameter(const Drawing::Rect &s, const Drawing::Rect &d, int r,
+                  std::shared_ptr<Drawing::ColorFilter> color = nullptr,
+                  float a = 0.f)
+      : src(s), dst(d), radius(r), colorFilter(color), alpha(a) {}
 };
 class KawaseBlurFilter {
 public:
-    bool ApplyKawaseBlur(Drawing::Canvas& canvas, const std::shared_ptr<Drawing::Image>& image,
-        const KawaseParameter& param);
-    static KawaseBlurFilter* GetKawaseBlurFilter()
-    {
-        static thread_local KawaseBlurFilter* filter;
-        if (filter == nullptr) {
-            filter = new KawaseBlurFilter();
-        }
-        return filter;
+  bool ApplyKawaseBlur(Drawing::Canvas &canvas,
+                       const std::shared_ptr<Drawing::Image> &image,
+                       const KawaseParameter &param);
+  static KawaseBlurFilter *GetKawaseBlurFilter() {
+    static thread_local KawaseBlurFilter *filter;
+    if (filter == nullptr) {
+      filter = new KawaseBlurFilter();
     }
+    return filter;
+  }
 
 private:
-    struct BlurParams {
-        int numberOfPasses = 1;
-        int width = 0;
-        int height = 0;
-        float radiusByPass = 0.f;
-    };
+  struct BlurParams {
+    int numberOfPasses = 1;
+    int width = 0;
+    int height = 0;
+    float radiusByPass = 0.f;
+  };
 
-    KawaseBlurFilter();
-    ~KawaseBlurFilter();
-    KawaseBlurFilter(const KawaseBlurFilter& filter);
-    const KawaseBlurFilter &operator=(const KawaseBlurFilter& filter);
-    static Drawing::Matrix GetShaderTransform(const Drawing::Canvas* canvas, const Drawing::Rect& blurRect,
-        float scaleW = 1.0f, float scaleH = 1.0f);
-    void CheckInputImage(Drawing::Canvas& canvas, const std::shared_ptr<Drawing::Image>& image,
-        const KawaseParameter& param, std::shared_ptr<Drawing::Image>& checkedImage);
-    void OutputOriginalImage(Drawing::Canvas& canvas, const std::shared_ptr<Drawing::Image>& image,
-        const KawaseParameter& param);
-    std::shared_ptr<Drawing::ShaderEffect> ApplySimpleFilter(Drawing::Canvas& canvas,
-        const std::shared_ptr<Drawing::Image>& input, const Drawing::Matrix& blurMatrix,
-        const Drawing::ImageInfo& scaledInfo, const Drawing::SamplingOptions& linear) const;
-    std::shared_ptr<Drawing::Image> ExecutePingPongBlur(Drawing::Canvas& canvas,
-        const std::shared_ptr<Drawing::Image>& input, const KawaseParameter& kParam, const BlurParams& bParam) const;
-    bool ApplyBlur(Drawing::Canvas& canvas, const std::shared_ptr<Drawing::Image>& image,
-        const std::shared_ptr<Drawing::Image>& blurImage, const KawaseParameter& param) const;
-    void ComputeRadiusAndScale(int radius);
-    void AdjustRadiusAndScale();
-    std::string GetDescription() const;
-    void SetupSimpleFilter();
+  KawaseBlurFilter();
+  ~KawaseBlurFilter();
+  KawaseBlurFilter(const KawaseBlurFilter &filter);
+  const KawaseBlurFilter &operator=(const KawaseBlurFilter &filter);
+  static Drawing::Matrix GetShaderTransform(const Drawing::Canvas *canvas,
+                                            const Drawing::Rect &blurRect,
+                                            float scaleW = 1.0f,
+                                            float scaleH = 1.0f);
+  void CheckInputImage(Drawing::Canvas &canvas,
+                       const std::shared_ptr<Drawing::Image> &image,
+                       const KawaseParameter &param,
+                       std::shared_ptr<Drawing::Image> &checkedImage);
+  void OutputOriginalImage(Drawing::Canvas &canvas,
+                           const std::shared_ptr<Drawing::Image> &image,
+                           const KawaseParameter &param);
+  std::shared_ptr<Drawing::ShaderEffect> ApplySimpleFilter(
+      Drawing::Canvas &canvas, const std::shared_ptr<Drawing::Image> &input,
+      const Drawing::Matrix &blurMatrix, const Drawing::ImageInfo &scaledInfo,
+      const Drawing::SamplingOptions &linear) const;
+  std::shared_ptr<Drawing::Image> ExecutePingPongBlur(
+      Drawing::Canvas &canvas, const std::shared_ptr<Drawing::Image> &input,
+      const KawaseParameter &kParam, const BlurParams &bParam) const;
+  bool ApplyBlur(Drawing::Canvas &canvas,
+                 const std::shared_ptr<Drawing::Image> &image,
+                 const std::shared_ptr<Drawing::Image> &blurImage,
+                 const KawaseParameter &param) const;
+  void ComputeRadiusAndScale(int radius);
+  void AdjustRadiusAndScale();
+  std::string GetDescription() const;
+  void SetupSimpleFilter();
 
-    static constexpr float baseBlurScale = 0.5f; // base downSample radio
-    static constexpr uint32_t kMaxPasses = 4; // Maximum number of render passes
-    static constexpr uint32_t kMaxPassesLargeRadius = 7;
-    static constexpr float kDilatedConvolution = 2.0f;
-    static constexpr float kDilatedConvolutionLargeRadius = 4.6f;
-    // To avoid downscaling artifacts, interpolate the blurred fbo with the full composited image, up to this radius
-    static constexpr float kMaxCrossFadeRadius = 10.0f;
-    static constexpr bool supportLargeRadius = true;
+  static constexpr float baseBlurScale = 0.5f; // base downSample radio
+  static constexpr uint32_t kMaxPasses = 4; // Maximum number of render passes
+  static constexpr uint32_t kMaxPassesLargeRadius = 7;
+  static constexpr float kDilatedConvolution = 2.0f;
+  static constexpr float kDilatedConvolutionLargeRadius = 4.6f;
+  // To avoid downscaling artifacts, interpolate the blurred fbo with the full
+  // composited image, up to this radius
+  static constexpr float kMaxCrossFadeRadius = 10.0f;
+  static constexpr bool supportLargeRadius = true;
 
-    std::shared_ptr<Drawing::RuntimeEffect> blurEffect_;
-    std::shared_ptr<Drawing::RuntimeEffect> mixEffect_;
-    std::shared_ptr<Drawing::RuntimeEffect> simpleFilter_;
-    float blurRadius_ = 0.f;
-    float blurScale_ = 0.25f;
+  std::shared_ptr<Drawing::RuntimeEffect> blurEffect_;
+  std::shared_ptr<Drawing::RuntimeEffect> mixEffect_;
+  std::shared_ptr<Drawing::RuntimeEffect> simpleFilter_;
+  float blurRadius_ = 0.f;
+  float blurScale_ = 0.25f;
 
-    // Advanced Filter
-    void setupBlurEffectAdvancedFilter();
-    std::shared_ptr<Drawing::RuntimeEffect> blurEffectAF_;
+  // Advanced Filter
+  void setupBlurEffectAdvancedFilter();
+  std::shared_ptr<Drawing::RuntimeEffect> blurEffectAF_;
 };
 } // namespace Rosen
 } // namespace OHOS

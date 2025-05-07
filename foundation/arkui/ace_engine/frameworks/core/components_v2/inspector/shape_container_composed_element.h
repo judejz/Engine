@@ -24,36 +24,37 @@
 
 namespace OHOS::Ace::V2 {
 
-class ACE_EXPORT ShapeContainerComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(ShapeContainerComposedElement, InspectorComposedElement)
+class ACE_EXPORT ShapeContainerComposedElement
+    : public InspectorComposedElement {
+  DECLARE_ACE_TYPE(ShapeContainerComposedElement, InspectorComposedElement)
 
 public:
-    static std::string LineCapStyleToString(LineCapStyle lineCapStyle);
-    static std::string LineJoinStyleToString(LineJoinStyle lineJoinStyle);
+  static std::string LineCapStyleToString(LineCapStyle lineCapStyle);
+  static std::string LineJoinStyleToString(LineJoinStyle lineJoinStyle);
 
-    explicit ShapeContainerComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~ShapeContainerComposedElement() override = default;
-    void Dump() override;
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
+  explicit ShapeContainerComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~ShapeContainerComposedElement() override = default;
+  void Dump() override;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
 
-    std::string GetAntiAlias() const;
-    std::string GetFill() const;
-    std::string GetFillOpacity() const;
-    std::string GetStroke() const;
-    std::string GetStrokeDashOffset() const;
-    std::string GetStrokeLineCap() const;
-    std::string GetStrokeLineJoin() const;
-    std::string GetStrokeMiterLimit() const;
-    std::string GetStrokeOpacity() const;
-    std::string GetStrokeWidth() const;
-    std::unique_ptr<JsonValue> GetViewBox() const;
-    std::unique_ptr<JsonValue> GetStrokeDashArray() const;
-    std::unique_ptr<JsonValue> GetMesh() const;
+  std::string GetAntiAlias() const;
+  std::string GetFill() const;
+  std::string GetFillOpacity() const;
+  std::string GetStroke() const;
+  std::string GetStrokeDashOffset() const;
+  std::string GetStrokeLineCap() const;
+  std::string GetStrokeLineJoin() const;
+  std::string GetStrokeMiterLimit() const;
+  std::string GetStrokeOpacity() const;
+  std::string GetStrokeWidth() const;
+  std::unique_ptr<JsonValue> GetViewBox() const;
+  std::unique_ptr<JsonValue> GetStrokeDashArray() const;
+  std::unique_ptr<JsonValue> GetMesh() const;
 
-    AceType::IdType GetTargetTypeId() const override
-    {
-        return ShapeContainerElement::TypeId();
-    }
+  AceType::IdType GetTargetTypeId() const override {
+    return ShapeContainerElement::TypeId();
+  }
 };
 
 } // namespace OHOS::Ace::V2

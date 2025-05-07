@@ -22,19 +22,21 @@ namespace OHOS {
 namespace Rosen {
 class SaturationFilter : public AlgoFilter {
 public:
-    // saturation: The degree of saturation or desaturation to apply to the image (0.0 - 2.0, with 1.0 as the default)
-    static constexpr float DEFAULT_SATURATION = 1.0f;
+  // saturation: The degree of saturation or desaturation to apply to the image
+  // (0.0 - 2.0, with 1.0 as the default)
+  static constexpr float DEFAULT_SATURATION = 1.0f;
 
-    SaturationFilter();
-    virtual ~SaturationFilter() {};
-    void SetValue(const std::string& key, std::shared_ptr<void> value, int size) override;
-    std::string GetVertexShader() override;
-    std::string GetFragmentShader() override;
+  SaturationFilter();
+  virtual ~SaturationFilter(){};
+  void SetValue(const std::string &key, std::shared_ptr<void> value,
+                int size) override;
+  std::string GetVertexShader() override;
+  std::string GetFragmentShader() override;
 
 private:
-    void LoadFilterParams() override;
-    float saturation_ = DEFAULT_SATURATION;
-    GLint saturationID_ = 0;
+  void LoadFilterParams() override;
+  float saturation_ = DEFAULT_SATURATION;
+  GLint saturationID_ = 0;
 };
 } // namespace Rosen
 } // namespace OHOS

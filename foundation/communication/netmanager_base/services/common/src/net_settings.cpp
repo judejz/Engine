@@ -17,55 +17,45 @@
 namespace OHOS {
 namespace NetManagerStandard {
 static constexpr uint32_t DEFAULT_SYSTEM_UID = 456;
-NetSettings::NetSettings()
-{
-    AddSystemUid(DEFAULT_SYSTEM_UID);
-}
+NetSettings::NetSettings() { AddSystemUid(DEFAULT_SYSTEM_UID); }
 
 NetSettings::~NetSettings() {}
 
-NetSettings &NetSettings::GetInstance()
-{
-    static NetSettings gNetSettings;
-    return gNetSettings;
+NetSettings &NetSettings::GetInstance() {
+  static NetSettings gNetSettings;
+  return gNetSettings;
 }
 
-bool NetSettings::IsUidForeground(uint32_t uid)
-{
-    return foregroundUid_ == uid;
+bool NetSettings::IsUidForeground(uint32_t uid) {
+  return foregroundUid_ == uid;
 }
 
-void NetSettings::SetForegroundUid(uint32_t uid)
-{
-    foregroundUid_ = uid;
+void NetSettings::SetForegroundUid(uint32_t uid) { foregroundUid_ = uid; }
+
+bool NetSettings::IsSystem(uint32_t uid) {
+  std::lock_guard<std::mutex> lock(mutex_);
+  return std::find(systemUids_.begin(), systemUids_.end(), uid) !=
+         systemUids_.end();
 }
 
-bool NetSettings::IsSystem(uint32_t uid)
-{
-    std::lock_guard<std::mutex> lock(mutex_);
-    return std::find(systemUids_.begin(), systemUids_.end(), uid) != systemUids_.end();
+void NetSettings::AddSystemUid(uint32_t uid) {
+  std::lock_guard<std::mutex> lock(mutex_);
+  systemUids_.push_back(uid);
 }
 
-void NetSettings::AddSystemUid(uint32_t uid)
-{
-    std::lock_guard<std::mutex> lock(mutex_);
-    systemUids_.push_back(uid);
-}
+void NetSettings::RemoveSystemUid(uint32_t uid) {
+  std::lock_guard<std::mutex> lock(mutex_);
+  if (uid == 0) {
+    systemUids_.clear();
+    return;
+  }
 
-void NetSettings::RemoveSystemUid(uint32_t uid)
-{
-    std::lock_guard<std::mutex> lock(mutex_);
-    if (uid == 0) {
-        systemUids_.clear();
-        return;
+  for (auto it = systemUids_.begin(); it != systemUids_.end(); it++) {
+    if (*it == uid) {
+      systemUids_.erase(it);
+      return;
     }
-
-    for (auto it = systemUids_.begin(); it != systemUids_.end(); it++) {
-        if (*it == uid) {
-            systemUids_.erase(it);
-            return;
-        }
-    }
+  }
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

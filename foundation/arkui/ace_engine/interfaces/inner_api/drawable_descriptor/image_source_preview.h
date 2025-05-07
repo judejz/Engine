@@ -23,130 +23,105 @@
 namespace OHOS {
 namespace Media {
 enum class PixelFormat : int32_t {
-    ALPHA_8 = 6,
-    RGBA_F16 = 7,
-    NV21 = 8,
-    NV12 = 9,
-    CMYK = 10,
-    UNKNOWN = 0,
-    ARGB_8888 = 1,
-    RGB_565 = 2,
-    RGBA_8888 = 3,
-    BGRA_8888 = 4,
-    RGB_888 = 5,
+  ALPHA_8 = 6,
+  RGBA_F16 = 7,
+  NV21 = 8,
+  NV12 = 9,
+  CMYK = 10,
+  UNKNOWN = 0,
+  ARGB_8888 = 1,
+  RGB_565 = 2,
+  RGBA_8888 = 3,
+  BGRA_8888 = 4,
+  RGB_888 = 5,
 };
 
 enum class AlphaType : int32_t {
-    IMAGE_ALPHA_TYPE_PREMUL = 2,
-    IMAGE_ALPHA_TYPE_UNPREMUL = 3,
-    IMAGE_ALPHA_TYPE_UNKNOWN = 0,
-    IMAGE_ALPHA_TYPE_OPAQUE = 1,
+  IMAGE_ALPHA_TYPE_PREMUL = 2,
+  IMAGE_ALPHA_TYPE_UNPREMUL = 3,
+  IMAGE_ALPHA_TYPE_UNKNOWN = 0,
+  IMAGE_ALPHA_TYPE_OPAQUE = 1,
 };
 
 struct Size {
-    int32_t width = 0;
-    int32_t height = 0;
+  int32_t width = 0;
+  int32_t height = 0;
 };
 
 enum class ScaleMode : int32_t {
-    FIT_TARGET_SIZE = 0,
-    CENTER_CROP = 1,
+  FIT_TARGET_SIZE = 0,
+  CENTER_CROP = 1,
 };
 struct InitializationOptions {
-    AlphaType alphaType = AlphaType::IMAGE_ALPHA_TYPE_UNKNOWN;
-    ScaleMode scaleMode = ScaleMode::FIT_TARGET_SIZE;
-    PixelFormat pixelFormat = PixelFormat::UNKNOWN;
-    bool useIfMatch = false;
-    bool editable = false;
-    Size size;
+  AlphaType alphaType = AlphaType::IMAGE_ALPHA_TYPE_UNKNOWN;
+  ScaleMode scaleMode = ScaleMode::FIT_TARGET_SIZE;
+  PixelFormat pixelFormat = PixelFormat::UNKNOWN;
+  bool useIfMatch = false;
+  bool editable = false;
+  Size size;
 };
 
 struct SourceOptions {};
 struct DecodeOptions {
-    PixelFormat desiredPixelFormat;
+  PixelFormat desiredPixelFormat;
 };
 class PixelMap;
 
 class ImageSource {
 public:
-    static std::unique_ptr<ImageSource> CreateImageSource(
-        const uint8_t* data, uint32_t size, const SourceOptions& opts, uint32_t& errorCode)
-    {
-        return nullptr;
-    }
+  static std::unique_ptr<ImageSource>
+  CreateImageSource(const uint8_t *data, uint32_t size,
+                    const SourceOptions &opts, uint32_t &errorCode) {
+    return nullptr;
+  }
 
-    static std::unique_ptr<ImageSource> CreateImageSource(
-        const std::string& path, const SourceOptions& opts, uint32_t& errorCode)
-    {
-        return nullptr;
-    }
+  static std::unique_ptr<ImageSource>
+  CreateImageSource(const std::string &path, const SourceOptions &opts,
+                    uint32_t &errorCode) {
+    return nullptr;
+  }
 
-    std::unique_ptr<PixelMap> CreatePixelMap(const DecodeOptions& opts, uint32_t& errorCode)
-    {
-        return nullptr;
-    }
+  std::unique_ptr<PixelMap> CreatePixelMap(const DecodeOptions &opts,
+                                           uint32_t &errorCode) {
+    return nullptr;
+  }
 };
 class PixelMap {
 public:
-    PixelFormat GetPixelFormat()
-    {
-        return PixelFormat::ALPHA_8;
-    }
+  PixelFormat GetPixelFormat() { return PixelFormat::ALPHA_8; }
 
-    AlphaType GetAlphaType()
-    {
-        return AlphaType::IMAGE_ALPHA_TYPE_UNKNOWN;
-    }
+  AlphaType GetAlphaType() { return AlphaType::IMAGE_ALPHA_TYPE_UNKNOWN; }
 
-    const uint8_t* GetPixels()
-    {
-        return nullptr;
-    }
+  const uint8_t *GetPixels() { return nullptr; }
 
-    int32_t GetWidth()
-    {
-        return 0;
-    }
+  int32_t GetWidth() { return 0; }
 
-    int32_t GetHeight()
-    {
-        return 0;
-    }
-    
-    void* GetWritablePixels()
-    {
-        return nullptr;
-    }
+  int32_t GetHeight() { return 0; }
 
-    int32_t GetByteCount()
-    {
-        return 0;
-    }
+  void *GetWritablePixels() { return nullptr; }
 
-    static std::unique_ptr<PixelMap> Create(const InitializationOptions& opts)
-    {
-        return nullptr;
-    }
+  int32_t GetByteCount() { return 0; }
 
-    static std::unique_ptr<PixelMap> Create(
-        const uint32_t* colors, uint32_t colorLength, const InitializationOptions& opts)
-    {
-        return nullptr;
-    }
+  static std::unique_ptr<PixelMap> Create(const InitializationOptions &opts) {
+    return nullptr;
+  }
+
+  static std::unique_ptr<PixelMap> Create(const uint32_t *colors,
+                                          uint32_t colorLength,
+                                          const InitializationOptions &opts) {
+    return nullptr;
+  }
 };
 class OptionalPixelMap {};
 
 class PixelMapNapi {
 public:
-    static napi_value CreatePixelMap(napi_env env, std::shared_ptr<PixelMap> pixelmap)
-    {
-        return nullptr;
-    }
+  static napi_value CreatePixelMap(napi_env env,
+                                   std::shared_ptr<PixelMap> pixelmap) {
+    return nullptr;
+  }
 
-    std::shared_ptr<PixelMap>* GetPixelMap()
-    {
-        return nullptr;
-    }
+  std::shared_ptr<PixelMap> *GetPixelMap() { return nullptr; }
 };
 } // namespace Media
 } // namespace OHOS

@@ -17,39 +17,36 @@
 
 namespace OHOS {
 namespace Rosen {
-VerticalBlurFilter::VerticalBlurFilter()
-{
-    CreateProgram(GetVertexShader(), GetFragmentShader());
+VerticalBlurFilter::VerticalBlurFilter() {
+  CreateProgram(GetVertexShader(), GetFragmentShader());
 }
 
-void VerticalBlurFilter::SetValue(const std::string& key, std::shared_ptr<void> value, int size)
-{
-    if (key == "offset" && size > 0) {
-        std::shared_ptr<float> offset = std::static_pointer_cast<float>(value);
-        for (int i = 0; i < size; i++) {
-            offset_[i] = *(offset.get() + i);
-        }
+void VerticalBlurFilter::SetValue(const std::string &key,
+                                  std::shared_ptr<void> value, int size) {
+  if (key == "offset" && size > 0) {
+    std::shared_ptr<float> offset = std::static_pointer_cast<float>(value);
+    for (int i = 0; i < size; i++) {
+      offset_[i] = *(offset.get() + i);
     }
-    if (key == "weight" && size > 0) {
-        std::shared_ptr<float> weight = std::static_pointer_cast<float>(value);
-        for (int i = 0; i < size; i++) {
-            weight_[i] = *(weight.get() + i);
-        }
+  }
+  if (key == "weight" && size > 0) {
+    std::shared_ptr<float> weight = std::static_pointer_cast<float>(value);
+    for (int i = 0; i < size; i++) {
+      weight_[i] = *(weight.get() + i);
     }
+  }
 }
 
-void VerticalBlurFilter::LoadFilterParams()
-{
-    Use();
-    weightID_ = glGetUniformLocation(program_->programID_, "weight");
-    offsetID_ = glGetUniformLocation(program_->programID_, "offset");
-    glUniform1fv(weightID_, RADIUS, weight_);
-    glUniform1fv(offsetID_, RADIUS, offset_);
+void VerticalBlurFilter::LoadFilterParams() {
+  Use();
+  weightID_ = glGetUniformLocation(program_->programID_, "weight");
+  offsetID_ = glGetUniformLocation(program_->programID_, "offset");
+  glUniform1fv(weightID_, RADIUS, weight_);
+  glUniform1fv(offsetID_, RADIUS, offset_);
 }
 
-std::string VerticalBlurFilter::GetVertexShader()
-{
-    return R"SHADER(#version 320 es
+std::string VerticalBlurFilter::GetVertexShader() {
+  return R"SHADER(#version 320 es
         precision mediump float;
 
         layout (location = 0) in vec3 vertexCoord;
@@ -64,9 +61,8 @@ std::string VerticalBlurFilter::GetVertexShader()
     )SHADER";
 }
 
-std::string VerticalBlurFilter::GetFragmentShader()
-{
-    return R"SHADER(#version 320 es
+std::string VerticalBlurFilter::GetFragmentShader() {
+  return R"SHADER(#version 320 es
         precision mediump float;
         precision mediump int;
 
@@ -93,5 +89,5 @@ std::string VerticalBlurFilter::GetFragmentShader()
         }
     )SHADER";
 }
-} // namespcae Rosen
+} // namespace Rosen
 } // namespace OHOS

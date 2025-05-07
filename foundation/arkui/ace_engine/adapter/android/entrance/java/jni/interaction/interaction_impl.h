@@ -24,66 +24,73 @@ namespace OHOS::Ace {
 
 class SurfaceNodeListener : public OHOS::Rosen::IWindowSurfaceNodeListener {
 public:
-    explicit SurfaceNodeListener(std::shared_ptr<OHOS::Rosen::Window> dragWindow, const DragDataCore& dragData)
-        : dragWindow_(dragWindow), dragData(dragData) {};
-    ~SurfaceNodeListener() = default;
+  explicit SurfaceNodeListener(std::shared_ptr<OHOS::Rosen::Window> dragWindow,
+                               const DragDataCore &dragData)
+      : dragWindow_(dragWindow), dragData(dragData){};
+  ~SurfaceNodeListener() = default;
 
-    void OnSurfaceNodeCreated() {}
+  void OnSurfaceNodeCreated() {}
 
-    void OnSurfaceNodeChanged(int32_t width, int32_t height, float density);
+  void OnSurfaceNodeChanged(int32_t width, int32_t height, float density);
 
-    void OnSurfaceNodeDestroyed() {}
+  void OnSurfaceNodeDestroyed() {}
 
-    std::shared_ptr<OHOS::Rosen::Window> dragWindow_;
-    DragDataCore dragData;
+  std::shared_ptr<OHOS::Rosen::Window> dragWindow_;
+  DragDataCore dragData;
 };
 
 class InteractionImpl : public InteractionInterface {
-    DECLARE_ACE_TYPE(InteractionImpl, InteractionInterface);
+  DECLARE_ACE_TYPE(InteractionImpl, InteractionInterface);
 
 public:
-    int32_t UpdateShadowPic(const ShadowInfoCore& shadowInfo) override;
+  int32_t UpdateShadowPic(const ShadowInfoCore &shadowInfo) override;
 
-    int32_t SetDragWindowVisible(bool visible) override;
+  int32_t SetDragWindowVisible(bool visible) override;
 
-    int32_t SetMouseDragMonitorState(bool state) override;
+  int32_t SetMouseDragMonitorState(bool state) override;
 
-    int32_t StartDrag(const DragDataCore& dragData,
-        std::function<void(const OHOS::Ace::DragNotifyMsg&)> callback) override;
+  int32_t StartDrag(
+      const DragDataCore &dragData,
+      std::function<void(const OHOS::Ace::DragNotifyMsg &)> callback) override;
 
-    int32_t UpdateDragStyle(DragCursorStyleCore style, const int32_t eventId = -1) override;
+  int32_t UpdateDragStyle(DragCursorStyleCore style,
+                          const int32_t eventId = -1) override;
 
-    int32_t UpdatePreviewStyle(const PreviewStyle& previewStyle) override;
+  int32_t UpdatePreviewStyle(const PreviewStyle &previewStyle) override;
 
-    int32_t UpdatePreviewStyleWithAnimation(const PreviewStyle& previewStyle,
-        const PreviewAnimation& animation) override;
+  int32_t
+  UpdatePreviewStyleWithAnimation(const PreviewStyle &previewStyle,
+                                  const PreviewAnimation &animation) override;
 
-    int32_t StopDrag(DragDropRet result) override;
+  int32_t StopDrag(DragDropRet result) override;
 
-    int32_t GetUdKey(std::string& udKey) override;
+  int32_t GetUdKey(std::string &udKey) override;
 
-    int32_t GetShadowOffset(ShadowOffsetData& shadowOffsetData) override;
+  int32_t GetShadowOffset(ShadowOffsetData &shadowOffsetData) override;
 
-    int32_t GetDragState(DragState& dragState) const override;
+  int32_t GetDragState(DragState &dragState) const override;
 
-    int32_t GetDragSummary(std::map<std::string, int64_t>& summary) override;
+  int32_t GetDragSummary(std::map<std::string, int64_t> &summary) override;
 
-    int32_t GetDragExtraInfo(std::string& extraInfo) override;
+  int32_t GetDragExtraInfo(std::string &extraInfo) override;
 
-    int32_t EnterTextEditorArea(bool enable) override;
+  int32_t EnterTextEditorArea(bool enable) override;
 
-    int32_t AddPrivilege() override;
+  int32_t AddPrivilege() override;
 
-    int32_t RegisterCoordinationListener(std::function<void()> dragOutCallback) override;
+  int32_t
+  RegisterCoordinationListener(std::function<void()> dragOutCallback) override;
 
-    int32_t UnRegisterCoordinationListener() override;
+  int32_t UnRegisterCoordinationListener() override;
 
-    int32_t UpdatePointAction(const std::shared_ptr<MMI::PointerEvent>& pointerEvent);
+  int32_t
+  UpdatePointAction(const std::shared_ptr<MMI::PointerEvent> &pointerEvent);
+
 private:
-    std::shared_ptr<OHOS::Rosen::Window> GetDragWindow();
-    void RegisterDragWindow();
-    void SetSVGFilePath();
-    OHOS::sptr<SurfaceNodeListener> surfaceNodeListener_;
+  std::shared_ptr<OHOS::Rosen::Window> GetDragWindow();
+  void RegisterDragWindow();
+  void SetSVGFilePath();
+  OHOS::sptr<SurfaceNodeListener> surfaceNodeListener_;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_ACE_ENGINE_ADAPTER_OHOS_CAPABILITY_INTERACTION_IMPL_H

@@ -24,40 +24,33 @@ namespace OHOS::Ace::Framework {
 
 class JSVideoController : public Referenced {
 public:
-    JSVideoController() = default;
-    ~JSVideoController() override = default;
+  JSVideoController() = default;
+  ~JSVideoController() override = default;
 
-    static void JSBind(BindingTarget globalObj);
-    static void Constructor(const JSCallbackInfo& args);
-    static void Destructor(JSVideoController* scroller);
+  static void JSBind(BindingTarget globalObj);
+  static void Constructor(const JSCallbackInfo &args);
+  static void Destructor(JSVideoController *scroller);
 
-    void Start(const JSCallbackInfo& args);
-    void Pause(const JSCallbackInfo& args);
-    void Stop(const JSCallbackInfo& args);
-    void SetCurrentTime(const JSCallbackInfo& args);
-    void RequestFullscreen(const JSCallbackInfo& args);
-    void ExitFullscreen(const JSCallbackInfo& args);
-    void Reset(const JSCallbackInfo& args);
+  void Start(const JSCallbackInfo &args);
+  void Pause(const JSCallbackInfo &args);
+  void Stop(const JSCallbackInfo &args);
+  void SetCurrentTime(const JSCallbackInfo &args);
+  void RequestFullscreen(const JSCallbackInfo &args);
+  void ExitFullscreen(const JSCallbackInfo &args);
+  void Reset(const JSCallbackInfo &args);
 
-    RefPtr<VideoControllerV2> GetController() const
-    {
-        return videoController_;
-    }
+  RefPtr<VideoControllerV2> GetController() const { return videoController_; }
 
-    void SetController(const RefPtr<VideoControllerV2>& videoController)
-    {
-        videoController_ = videoController;
-    }
+  void SetController(const RefPtr<VideoControllerV2> &videoController) {
+    videoController_ = videoController;
+  }
 
-    void SetInstanceId(int32_t id)
-    {
-        instanceId_ = id;
-    }
+  void SetInstanceId(int32_t id) { instanceId_ = id; }
 
 private:
-    int32_t instanceId_ = INSTANCE_ID_UNDEFINED;
-    RefPtr<VideoControllerV2> videoController_;
-    ACE_DISALLOW_COPY_AND_MOVE(JSVideoController);
+  int32_t instanceId_ = INSTANCE_ID_UNDEFINED;
+  RefPtr<VideoControllerV2> videoController_;
+  ACE_DISALLOW_COPY_AND_MOVE(JSVideoController);
 };
 
 } // namespace OHOS::Ace::Framework

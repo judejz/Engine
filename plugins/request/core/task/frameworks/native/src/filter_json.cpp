@@ -24,27 +24,25 @@ const std::string JSON_ACTION = "action";
 const std::string JSON_MODE = "mode";
 
 /* Filter */
-void to_json(Json &json, const Filter &filter)
-{
-    json = Json({{JSON_BEFORE, filter.before},
-                {JSON_AFTER, filter.after},
-                {JSON_STATE, filter.state},
-                {JSON_ACTION, filter.action}});
+void to_json(Json &json, const Filter &filter) {
+  json = Json({{JSON_BEFORE, filter.before},
+               {JSON_AFTER, filter.after},
+               {JSON_STATE, filter.state},
+               {JSON_ACTION, filter.action}});
 }
 
-void from_json(const Json &json, Filter &filter)
-{
-    if (json.find(JSON_BEFORE) != json.end() && json[JSON_BEFORE].is_number()) {
-        json.at(JSON_BEFORE).get_to(filter.before);
-    }
-    if (json.find(JSON_AFTER) != json.end() && json[JSON_AFTER].is_number()) {
-        json.at(JSON_AFTER).get_to(filter.after);
-    }
-    if (json.find(JSON_STATE) != json.end() && json[JSON_STATE].is_number()) {
-        json.at(JSON_STATE).get_to(filter.state);
-    }
-    if (json.find(JSON_ACTION) != json.end() && json[JSON_ACTION].is_number()) {
-        json.at(JSON_ACTION).get_to(filter.action);
-    }
+void from_json(const Json &json, Filter &filter) {
+  if (json.find(JSON_BEFORE) != json.end() && json[JSON_BEFORE].is_number()) {
+    json.at(JSON_BEFORE).get_to(filter.before);
+  }
+  if (json.find(JSON_AFTER) != json.end() && json[JSON_AFTER].is_number()) {
+    json.at(JSON_AFTER).get_to(filter.after);
+  }
+  if (json.find(JSON_STATE) != json.end() && json[JSON_STATE].is_number()) {
+    json.at(JSON_STATE).get_to(filter.state);
+  }
+  if (json.find(JSON_ACTION) != json.end() && json[JSON_ACTION].is_number()) {
+    json.at(JSON_ACTION).get_to(filter.action);
+  }
 }
 } // namespace OHOS::Plugin::Request

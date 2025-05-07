@@ -20,59 +20,60 @@
 namespace OHOS::Ace::Framework {
 namespace {
 
-void GetInputOption(
-    const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& valObject, InputOption& inputOption)
-{
-    if (!valObject->IsObject(runtime)) {
-        LOGE("none found attrs");
-        return;
+void GetInputOption(const shared_ptr<JsRuntime> &runtime,
+                    const shared_ptr<JsValue> &valObject,
+                    InputOption &inputOption) {
+  if (!valObject->IsObject(runtime)) {
+    LOGE("none found attrs");
+    return;
+  }
+  shared_ptr<JsValue> properties;
+  int32_t len = 0;
+  if (!valObject->GetPropertyNames(runtime, properties, len)) {
+    LOGE("Get property names failed when get input option.");
+    return;
+  }
+  for (int32_t i = 0; i < len; i++) {
+    const auto &key = properties->GetElement(runtime, i);
+    std::string keyStr = key->ToString(runtime);
+    if (keyStr.empty()) {
+      continue;
     }
-    shared_ptr<JsValue> properties;
-    int32_t len = 0;
-    if (!valObject->GetPropertyNames(runtime, properties, len)) {
-        LOGE("Get property names failed when get input option.");
-        return;
+    const auto &val = valObject->GetProperty(runtime, key);
+    if (val->IsNumber(runtime) || val->IsBoolean(runtime) ||
+        val->IsString(runtime)) {
+      std::string valStr = val->ToString(runtime);
+      if (valStr.empty()) {
+        continue;
+      }
+      if (strcmp(keyStr.c_str(), DOM_INPUT_OPTION_ICON) == 0) {
+        inputOption.image = valStr;
+      } else if (strcmp(keyStr.c_str(), DOM_INPUT_OPTION_CONTENT) == 0) {
+        inputOption.text = valStr;
+      }
     }
-    for (int32_t i = 0; i < len; i++) {
-        const auto& key = properties->GetElement(runtime, i);
-        std::string keyStr = key->ToString(runtime);
-        if (keyStr.empty()) {
-            continue;
-        }
-        const auto& val = valObject->GetProperty(runtime, key);
-        if (val->IsNumber(runtime) || val->IsBoolean(runtime) || val->IsString(runtime)) {
-            std::string valStr = val->ToString(runtime);
-            if (valStr.empty()) {
-                continue;
-            }
-            if (strcmp(keyStr.c_str(), DOM_INPUT_OPTION_ICON) == 0) {
-                inputOption.image = valStr;
-            } else if (strcmp(keyStr.c_str(), DOM_INPUT_OPTION_CONTENT) == 0) {
-                inputOption.text = valStr;
-            }
-        }
-    }
+  }
 }
 
 } // namespace
 
-void JsiInputBridge::ParseInputOptions(const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& valArray)
-{
-    shared_ptr<JsValue> properties;
-    int32_t len = 0;
-    if (!valArray->GetPropertyNames(runtime, properties, len)) {
-        LOGE("Get property names failed when parse input options.");
-        return;
+void JsiInputBridge::ParseInputOptions(const shared_ptr<JsRuntime> &runtime,
+                                       const shared_ptr<JsValue> &valArray) {
+  shared_ptr<JsValue> properties;
+  int32_t len = 0;
+  if (!valArray->GetPropertyNames(runtime, properties, len)) {
+    LOGE("Get property names failed when parse input options.");
+    return;
+  }
+  for (int32_t i = 0; i < len; ++i) {
+    const auto &itemKey = properties->GetElement(runtime, i);
+    const auto &itemVal = valArray->GetProperty(runtime, itemKey);
+    InputOption inputOption;
+    if (itemVal->IsObject(runtime)) {
+      GetInputOption(runtime, itemVal, inputOption);
+      inputOptions_.push_back(inputOption);
     }
-    for (int32_t i = 0; i < len; ++i) {
-        const auto& itemKey = properties->GetElement(runtime, i);
-        const auto& itemVal = valArray->GetProperty(runtime, itemKey);
-        InputOption inputOption;
-        if (itemVal->IsObject(runtime)) {
-            GetInputOption(runtime, itemVal, inputOption);
-            inputOptions_.push_back(inputOption);
-        }
-    }
+  }
 }
 
 } // namespace OHOS::Ace::Framework

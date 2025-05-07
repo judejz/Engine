@@ -20,35 +20,39 @@ constexpr int32_t CALL_ARG_1 = 1;
 constexpr int32_t NAV_ROUTE_MODE_RANGE = 2;
 constexpr int32_t NAV_ROUTE_MODE_DEFAULT = 0;
 
-ArkUINativeModuleValue NavRouterBridge::SetMode(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(CALL_ARG_0);
-    Local<JSValueRef> valueArg = runtimeCallInfo->GetCallArgRef(CALL_ARG_1);
-    auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
+ArkUINativeModuleValue
+NavRouterBridge::SetMode(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(CALL_ARG_0);
+  Local<JSValueRef> valueArg = runtimeCallInfo->GetCallArgRef(CALL_ARG_1);
+  auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
 
-    if (valueArg->IsNumber()) {
-        int32_t value = valueArg->Int32Value(vm);
-        if (value >= NAV_ROUTE_MODE_DEFAULT && value <= NAV_ROUTE_MODE_RANGE) {
-            GetArkUINodeModifiers()->getNavRouterModifier()->setNavRouteMode(nativeNode, value);
-        } else {
-            GetArkUINodeModifiers()->getNavRouterModifier()->resetNavRouteMode(nativeNode);
-        }
+  if (valueArg->IsNumber()) {
+    int32_t value = valueArg->Int32Value(vm);
+    if (value >= NAV_ROUTE_MODE_DEFAULT && value <= NAV_ROUTE_MODE_RANGE) {
+      GetArkUINodeModifiers()->getNavRouterModifier()->setNavRouteMode(
+          nativeNode, value);
     } else {
-        GetArkUINodeModifiers()->getNavRouterModifier()->resetNavRouteMode(nativeNode);
+      GetArkUINodeModifiers()->getNavRouterModifier()->resetNavRouteMode(
+          nativeNode);
     }
+  } else {
+    GetArkUINodeModifiers()->getNavRouterModifier()->resetNavRouteMode(
+        nativeNode);
+  }
 
-    return panda::JSValueRef::Undefined(vm);
+  return panda::JSValueRef::Undefined(vm);
 }
 
-ArkUINativeModuleValue NavRouterBridge::ResetMode(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(CALL_ARG_0);
-    auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
-    GetArkUINodeModifiers()->getNavRouterModifier()->resetNavRouteMode(nativeNode);
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue
+NavRouterBridge::ResetMode(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(CALL_ARG_0);
+  auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
+  GetArkUINodeModifiers()->getNavRouterModifier()->resetNavRouteMode(
+      nativeNode);
+  return panda::JSValueRef::Undefined(vm);
 }
 } // namespace OHOS::Ace::NG

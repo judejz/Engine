@@ -27,32 +27,37 @@
 namespace OHOS::Ace::Framework {
 
 class ACE_EXPORT NativeTextTimerController : public OHOS::FFI::FFIData {
-    DECL_TYPE(NativeTextTimerController, OHOS::FFI::FFIData)
+  DECL_TYPE(NativeTextTimerController, OHOS::FFI::FFIData)
 public:
-    NativeTextTimerController();
+  NativeTextTimerController();
 
-    void Start();
-    void Pause();
-    void Reset();
-    void SetController(const RefPtr<TextTimerController>& controller)
-    {
-        controller_ = controller;
-    }
+  void Start();
+  void Pause();
+  void Reset();
+  void SetController(const RefPtr<TextTimerController> &controller) {
+    controller_ = controller;
+  }
 
 private:
-    RefPtr<TextTimerController> controller_;
+  RefPtr<TextTimerController> controller_;
 };
 } // namespace OHOS::Ace::Framework
 
 extern "C" {
-CJ_EXPORT void FfiOHOSAceFrameworkTextTimerCreate(bool isCountDown, int64_t count, int64_t controllerId);
-CJ_EXPORT void FfiOHOSAceFrameworkTextTimerSetFormat(const char* value);
-CJ_EXPORT void FfiOHOSAceFrameworkTextTimerSetOnTimer(void (*callback)(int64_t, int64_t elapsedTime));
-CJ_EXPORT void FfiOHOSAceFrameworkTextTimerSetFontSize(double fontSize, int32_t unit);
-CJ_EXPORT void FfiOHOSAceFrameworkTextTimerSetFontWeight(const char* fontWeight);
+CJ_EXPORT void FfiOHOSAceFrameworkTextTimerCreate(bool isCountDown,
+                                                  int64_t count,
+                                                  int64_t controllerId);
+CJ_EXPORT void FfiOHOSAceFrameworkTextTimerSetFormat(const char *value);
+CJ_EXPORT void FfiOHOSAceFrameworkTextTimerSetOnTimer(
+    void (*callback)(int64_t, int64_t elapsedTime));
+CJ_EXPORT void FfiOHOSAceFrameworkTextTimerSetFontSize(double fontSize,
+                                                       int32_t unit);
+CJ_EXPORT void
+FfiOHOSAceFrameworkTextTimerSetFontWeight(const char *fontWeight);
 CJ_EXPORT void FfiOHOSAceFrameworkTextTimerSetFontColor(uint32_t textColor);
 CJ_EXPORT void FfiOHOSAceFrameworkTextTimerSetFontStyle(int32_t fontStyle);
-CJ_EXPORT void FfiOHOSAceFrameworkTextTimerSetFontFamily(const char* fontFamily);
+CJ_EXPORT void
+FfiOHOSAceFrameworkTextTimerSetFontFamily(const char *fontFamily);
 CJ_EXPORT int64_t FfiOHOSAceFrameworkTextTimerControllerCtor();
 CJ_EXPORT void FfiOHOSAceFrameworkTextTimerControllerStart(int64_t selfID);
 CJ_EXPORT void FfiOHOSAceFrameworkTextTimerControllerPause(int64_t selfID);

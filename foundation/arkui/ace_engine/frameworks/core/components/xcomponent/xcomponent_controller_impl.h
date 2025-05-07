@@ -23,30 +23,30 @@
 namespace OHOS::Ace {
 class XComponentControllerImpl : public InnerXComponentController {
 public:
-    XComponentControllerImpl() = default;
-    ~XComponentControllerImpl() override = default;
+  XComponentControllerImpl() = default;
+  ~XComponentControllerImpl() override = default;
 
-    XComponentControllerErrorCode GetGlobalPosition(float& /* offsetX */, float& /* offsetY */) override
-    {
-        return XCOMPONENT_CONTROLLER_BAD_PARAMETER;
-    }
+  XComponentControllerErrorCode
+  GetGlobalPosition(float & /* offsetX */, float & /* offsetY */) override {
+    return XCOMPONENT_CONTROLLER_BAD_PARAMETER;
+  }
 
-    XComponentControllerErrorCode GetSize(float& /* width */, float& /* height */) override
-    {
-        return XCOMPONENT_CONTROLLER_BAD_PARAMETER;
-    }
+  XComponentControllerErrorCode GetSize(float & /* width */,
+                                        float & /* height */) override {
+    return XCOMPONENT_CONTROLLER_BAD_PARAMETER;
+  }
 
-    XComponentControllerErrorCode SetExtController(
-        std::shared_ptr<XComponentController> /* xcomponentController */) override
-    {
-        return XCOMPONENT_CONTROLLER_BAD_PARAMETER;
-    }
+  XComponentControllerErrorCode SetExtController(
+      std::shared_ptr<XComponentController> /* xcomponentController */)
+      override {
+    return XCOMPONENT_CONTROLLER_BAD_PARAMETER;
+  }
 
-    XComponentControllerErrorCode ResetExtController(
-        std::shared_ptr<XComponentController> /* xcomponentController */) override
-    {
-        return XCOMPONENT_CONTROLLER_BAD_PARAMETER;
-    }
+  XComponentControllerErrorCode ResetExtController(
+      std::shared_ptr<XComponentController> /* xcomponentController */)
+      override {
+    return XCOMPONENT_CONTROLLER_BAD_PARAMETER;
+  }
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_XCOMPONENT_XCOMPONENT_CONTROLLER_IMPL_H

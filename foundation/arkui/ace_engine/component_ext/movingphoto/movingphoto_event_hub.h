@@ -29,103 +29,81 @@ namespace OHOS::Ace::NG {
 using MovingPhotoEventFunc = std::function<void()>;
 
 class MovingPhotoEventHub : public EventHub {
-    DECLARE_ACE_TYPE(MovingPhotoEventHub, EventHub)
+  DECLARE_ACE_TYPE(MovingPhotoEventHub, EventHub)
 
 public:
-    MovingPhotoEventHub() = default;
-    ~MovingPhotoEventHub() override = default;
+  MovingPhotoEventHub() = default;
+  ~MovingPhotoEventHub() override = default;
 
-    void SetOnStart(MovingPhotoEventFunc&& onStart)
-    {
-        onStart_ = std ::move(onStart);
-    }
+  void SetOnStart(MovingPhotoEventFunc &&onStart) {
+    onStart_ = std ::move(onStart);
+  }
 
-    MovingPhotoEventFunc GetOnStart()
-    {
-        return onStart_;
-    }
+  MovingPhotoEventFunc GetOnStart() { return onStart_; }
 
-    void FireStartEvent()
-    {
-        if (onStart_) {
-            auto onStart = onStart_;
-            onStart();
-        }
+  void FireStartEvent() {
+    if (onStart_) {
+      auto onStart = onStart_;
+      onStart();
     }
+  }
 
-    void SetOnPause(MovingPhotoEventFunc&& onPause)
-    {
-        onPause_ = std ::move(onPause);
-    }
+  void SetOnPause(MovingPhotoEventFunc &&onPause) {
+    onPause_ = std ::move(onPause);
+  }
 
-    void FirePauseEvent()
-    {
-        if (onPause_) {
-            auto onPause = onPause_;
-            onPause();
-        }
+  void FirePauseEvent() {
+    if (onPause_) {
+      auto onPause = onPause_;
+      onPause();
     }
+  }
 
-    void SetOnStop(MovingPhotoEventFunc&& onStop)
-    {
-        onStop_ = std ::move(onStop);
-    }
+  void SetOnStop(MovingPhotoEventFunc &&onStop) {
+    onStop_ = std ::move(onStop);
+  }
 
-    MovingPhotoEventFunc GetOnStop()
-    {
-        return onStop_;
-    }
+  MovingPhotoEventFunc GetOnStop() { return onStop_; }
 
-    void FireStopEvent()
-    {
-        if (onStop_) {
-            auto onStop = onStop_;
-            onStop();
-        }
+  void FireStopEvent() {
+    if (onStop_) {
+      auto onStop = onStop_;
+      onStop();
     }
+  }
 
-    void SetOnFinish(MovingPhotoEventFunc&& onFinish)
-    {
-        onFinish_ = std ::move(onFinish);
-    }
+  void SetOnFinish(MovingPhotoEventFunc &&onFinish) {
+    onFinish_ = std ::move(onFinish);
+  }
 
-    MovingPhotoEventFunc GetOnFinish()
-    {
-        return onFinish_;
-    }
+  MovingPhotoEventFunc GetOnFinish() { return onFinish_; }
 
-    void FireFinishEvent()
-    {
-        if (onFinish_) {
-            auto onFinish = onFinish_;
-            onFinish();
-        }
+  void FireFinishEvent() {
+    if (onFinish_) {
+      auto onFinish = onFinish_;
+      onFinish();
     }
+  }
 
-    void SetOnError(MovingPhotoEventFunc&& onError)
-    {
-        onError_ = std ::move(onError);
-    }
+  void SetOnError(MovingPhotoEventFunc &&onError) {
+    onError_ = std ::move(onError);
+  }
 
-    MovingPhotoEventFunc GetOnError()
-    {
-        return onError_;
-    }
+  MovingPhotoEventFunc GetOnError() { return onError_; }
 
-    void FireErrorEvent()
-    {
-        if (onError_) {
-            auto onError = onError_;
-            onError();
-        }
+  void FireErrorEvent() {
+    if (onError_) {
+      auto onError = onError_;
+      onError();
     }
+  }
 
 private:
-    MovingPhotoEventFunc onStart_;
-    MovingPhotoEventFunc onStop_;
-    MovingPhotoEventFunc onPause_;
-    MovingPhotoEventFunc onFinish_;
-    MovingPhotoEventFunc onError_;
+  MovingPhotoEventFunc onStart_;
+  MovingPhotoEventFunc onStop_;
+  MovingPhotoEventFunc onPause_;
+  MovingPhotoEventFunc onFinish_;
+  MovingPhotoEventFunc onError_;
 };
 
 } // namespace OHOS::Ace::NG

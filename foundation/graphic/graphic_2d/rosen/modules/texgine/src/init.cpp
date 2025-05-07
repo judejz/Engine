@@ -19,11 +19,10 @@
 #include "texgine/utils/trace.h"
 #endif
 
-static __attribute__((constructor)) void Init()
-{
-    u_setDataDirectory("/system/usr/ohos_icu");
+static __attribute__((constructor)) void Init() {
+  u_setDataDirectory("/system/usr/ohos_icu");
 
 #ifdef LOGGER_ENABLE_SCOPE
-    OHOS::Rosen::TextEngine::Trace::Disable();
+  OHOS::Rosen::TextEngine::Trace::Disable();
 #endif
 }

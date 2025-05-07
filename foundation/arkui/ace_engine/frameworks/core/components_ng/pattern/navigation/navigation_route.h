@@ -16,59 +16,50 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_NAVIGATION_NAVIGATION_ROUTE_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_NAVIGATION_NAVIGATION_ROUTE_H
 
-#include <map>
 #include "base/memory/ace_type.h"
 #include "base/memory/referenced.h"
 #include "core/event/package/package_change_listener.h"
+#include <map>
 
 namespace OHOS::Ace::NG {
 using NavigationLoadPageCallback = std::function<int32_t(
-    const std::string& bundleName, const std::string& moduleName, const std::string& pageName, bool isSingleton)>;
+    const std::string &bundleName, const std::string &moduleName,
+    const std::string &pageName, bool isSingleton)>;
 // navigation map info
 struct RouteItem {
-    std::optional<std::string> name;
-    std::optional<std::string> bundleName;
-    std::optional<std::string> moduleName;
-    std::optional<std::string> buildFunction;
-    std::optional<std::string> pageSourceFile;
-    std::map<std::string, std::string> data;
+  std::optional<std::string> name;
+  std::optional<std::string> bundleName;
+  std::optional<std::string> moduleName;
+  std::optional<std::string> buildFunction;
+  std::optional<std::string> pageSourceFile;
+  std::map<std::string, std::string> data;
 };
 
 class ACE_EXPORT NavigationRoute : public PackageChangeListener {
-    DECLARE_ACE_TYPE(NavigationRoute, PackageChangeListener);
+  DECLARE_ACE_TYPE(NavigationRoute, PackageChangeListener);
+
 public:
-    NavigationRoute() = default;
-    ~NavigationRoute() = default;
+  NavigationRoute() = default;
+  ~NavigationRoute() = default;
 
-    virtual bool GetRouteItem(const std::string& name, RouteItem& info)
-    {
-        return false;
-    }
+  virtual bool GetRouteItem(const std::string &name, RouteItem &info) {
+    return false;
+  }
 
-    virtual bool HasLoaded(const std::string& name)
-    {
-        return false;
-    }
+  virtual bool HasLoaded(const std::string &name) { return false; }
 
-    virtual int32_t LoadPage(const std::string& name)
-    {
-        return 0;
-    }
+  virtual int32_t LoadPage(const std::string &name) { return 0; }
 
-    void SetLoadPageCallback(NavigationLoadPageCallback callback)
-    {
-        callback_ = std::move(callback);
-    }
+  void SetLoadPageCallback(NavigationLoadPageCallback callback) {
+    callback_ = std::move(callback);
+  }
 
-    virtual bool IsNavigationItemExits(const std::string& name)
-    {
-        return false;
-    }
+  virtual bool IsNavigationItemExits(const std::string &name) { return false; }
 
-    void OnPackageChange() override {}
+  void OnPackageChange() override {}
 
 protected:
-    NavigationLoadPageCallback callback_;
+  NavigationLoadPageCallback callback_;
 };
 } // namespace OHOS::Ace::NG
 

@@ -20,10 +20,10 @@
 
 namespace OHOS::Ace::Framework {
 class BaseCanvasBridge : public virtual AceType {
-    DECLARE_ACE_TYPE(BaseCanvasBridge, AceType);
+  DECLARE_ACE_TYPE(BaseCanvasBridge, AceType);
 
 public:
-    virtual void OnJsEngineDestroy() {}
+  virtual void OnJsEngineDestroy() {}
 };
 } // namespace OHOS::Ace::Framework
 

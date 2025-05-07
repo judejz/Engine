@@ -22,74 +22,73 @@
 namespace OHOS::Ace {
 
 struct RichTextAttribute : Attribute {
-    std::string data;
+  std::string data;
 };
 
 struct RichTextEvent : Event {
-    EventMarker pageStartEventId;
-    EventMarker pageFinishEventId;
-    EventMarker pageErrorEventId;
+  EventMarker pageStartEventId;
+  EventMarker pageFinishEventId;
+  EventMarker pageErrorEventId;
 };
 
 class RichTextDeclaration : public Declaration {
-    DECLARE_ACE_TYPE(RichTextDeclaration, Declaration);
+  DECLARE_ACE_TYPE(RichTextDeclaration, Declaration);
 
 public:
-    RichTextDeclaration() = default;
-    ~RichTextDeclaration() override = default;
+  RichTextDeclaration() = default;
+  ~RichTextDeclaration() override = default;
 
-    void SetData(const std::string& data)
-    {
-        auto& attribute = MaybeResetAttribute<RichTextAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.data = data;
-    }
+  void SetData(const std::string &data) {
+    auto &attribute =
+        MaybeResetAttribute<RichTextAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.data = data;
+  }
 
-    const std::string& GetData() const
-    {
-        auto& attribute = static_cast<RichTextAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.data;
-    }
+  const std::string &GetData() const {
+    auto &attribute = static_cast<RichTextAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.data;
+  }
 
-    void SetPageStartedEventId(const EventMarker& pageStartedEventId)
-    {
-        auto& event = MaybeResetEvent<RichTextEvent>(EventTag::SPECIALIZED_EVENT);
-        event.pageStartEventId = pageStartedEventId;
-    }
+  void SetPageStartedEventId(const EventMarker &pageStartedEventId) {
+    auto &event = MaybeResetEvent<RichTextEvent>(EventTag::SPECIALIZED_EVENT);
+    event.pageStartEventId = pageStartedEventId;
+  }
 
-    const EventMarker& GetPageStartedEventId() const
-    {
-        auto& event = static_cast<RichTextEvent&>(GetEvent(EventTag::SPECIALIZED_EVENT));
-        return event.pageStartEventId;
-    }
+  const EventMarker &GetPageStartedEventId() const {
+    auto &event =
+        static_cast<RichTextEvent &>(GetEvent(EventTag::SPECIALIZED_EVENT));
+    return event.pageStartEventId;
+  }
 
-    void SetPageFinishedEventId(const EventMarker& pageFinishedEventId)
-    {
-        auto& event = MaybeResetEvent<RichTextEvent>(EventTag::SPECIALIZED_EVENT);
-        event.pageFinishEventId = pageFinishedEventId;
-    }
+  void SetPageFinishedEventId(const EventMarker &pageFinishedEventId) {
+    auto &event = MaybeResetEvent<RichTextEvent>(EventTag::SPECIALIZED_EVENT);
+    event.pageFinishEventId = pageFinishedEventId;
+  }
 
-    const EventMarker& GetPageFinishedEventId() const
-    {
-        auto& event = static_cast<RichTextEvent&>(GetEvent(EventTag::SPECIALIZED_EVENT));
-        return event.pageFinishEventId;
-    }
+  const EventMarker &GetPageFinishedEventId() const {
+    auto &event =
+        static_cast<RichTextEvent &>(GetEvent(EventTag::SPECIALIZED_EVENT));
+    return event.pageFinishEventId;
+  }
 
-    void SetPageErrorEventId(const EventMarker& pageErrorEventId)
-    {
-        auto& event = MaybeResetEvent<RichTextEvent>(EventTag::SPECIALIZED_EVENT);
-        event.pageErrorEventId = pageErrorEventId;
-    }
+  void SetPageErrorEventId(const EventMarker &pageErrorEventId) {
+    auto &event = MaybeResetEvent<RichTextEvent>(EventTag::SPECIALIZED_EVENT);
+    event.pageErrorEventId = pageErrorEventId;
+  }
 
-    const EventMarker& GetPageErrorEventId() const
-    {
-        auto& event = static_cast<RichTextEvent&>(GetEvent(EventTag::SPECIALIZED_EVENT));
-        return event.pageErrorEventId;
-    }
+  const EventMarker &GetPageErrorEventId() const {
+    auto &event =
+        static_cast<RichTextEvent &>(GetEvent(EventTag::SPECIALIZED_EVENT));
+    return event.pageErrorEventId;
+  }
 
 protected:
-    void InitSpecialized() override;
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    bool SetSpecializedEvent(int32_t pageId, const std::string& eventId, const std::string& event) override;
+  void InitSpecialized() override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  bool SetSpecializedEvent(int32_t pageId, const std::string &eventId,
+                           const std::string &event) override;
 };
 
 } // namespace OHOS::Ace

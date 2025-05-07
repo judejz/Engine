@@ -22,26 +22,23 @@
 namespace OHOS::Ace {
 
 class RenderScoring final : public RenderProxy {
-    DECLARE_ACE_TYPE(RenderScoring, RenderProxy);
+  DECLARE_ACE_TYPE(RenderScoring, RenderProxy);
 
 public:
-    RenderScoring() = default;
-    ~RenderScoring() override = default;
+  RenderScoring() = default;
+  ~RenderScoring() override = default;
 
-    static RefPtr<RenderNode> Create();
+  static RefPtr<RenderNode> Create();
 
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
-    void Paint(RenderContext& context, const Offset& offset) override;
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
+  void Paint(RenderContext &context, const Offset &offset) override;
 
-    void SetPageName(const std::string& pageName)
-    {
-        pageName_ = pageName;
-    }
+  void SetPageName(const std::string &pageName) { pageName_ = pageName; }
 
 private:
-    std::string name_;
-    std::string pageName_;
+  std::string name_;
+  std::string pageName_;
 };
 
 } // namespace OHOS::Ace

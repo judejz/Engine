@@ -1,5 +1,5 @@
 /*
-* Copyright (c) 2024 Huawei Device Co., Ltd.
+ * Copyright (c) 2024 Huawei Device Co., Ltd.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
@@ -20,22 +20,22 @@
 
 namespace OHOS {
 struct CJEnvMethodsArkInterop {
-    void (*initCJAppNS)(const std::string& path) = nullptr;
-    void (*initCJSDKNS)(const std::string& path) = nullptr;
-    void (*initCJSysNS)(const std::string& path) = nullptr;
-    void (*initCJChipSDKNS)(const std::string& path) = nullptr;
-    bool (*startRuntime)() = nullptr;
-    bool (*startUIScheduler)() = nullptr;
-    void* (*loadCJModule)(const char* dllName) = nullptr;
-    void* (*loadLibrary)(uint32_t kind, const char* dllName) = nullptr;
-    void* (*getSymbol)(void* handle, const char* symbol) = nullptr;
+  void (*initCJAppNS)(const std::string &path) = nullptr;
+  void (*initCJSDKNS)(const std::string &path) = nullptr;
+  void (*initCJSysNS)(const std::string &path) = nullptr;
+  void (*initCJChipSDKNS)(const std::string &path) = nullptr;
+  bool (*startRuntime)() = nullptr;
+  bool (*startUIScheduler)() = nullptr;
+  void *(*loadCJModule)(const char *dllName) = nullptr;
+  void *(*loadLibrary)(uint32_t kind, const char *dllName) = nullptr;
+  void *(*getSymbol)(void *handle, const char *symbol) = nullptr;
 };
 
 class CJEnvArkInterop {
 public:
-    static CJEnvMethodsArkInterop* LoadInstance();
+  static CJEnvMethodsArkInterop *LoadInstance();
 };
 
-}
+} // namespace OHOS
 
 #endif // NAPI_CJ_ENVSETUP_H

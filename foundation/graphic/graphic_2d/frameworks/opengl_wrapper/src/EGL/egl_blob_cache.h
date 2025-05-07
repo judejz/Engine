@@ -15,20 +15,20 @@
 #ifndef FRAMEWORKS_OPENGL_WRAPPER_EGL_BLOB_H
 #define FRAMEWORKS_OPENGL_WRAPPER_EGL_BLOB_H
 
+#include "egl_defs.h"
+#include "egl_wrapper_display.h"
+#include "include/private/EGL/cache.h"
 #include <EGL/egl.h>
 #include <EGL/eglext.h>
-#include <memory>
-#include <vector>
-#include <string>
-#include <cstring>
 #include <cstdint>
-#include <securec.h>
-#include <unordered_map>
+#include <cstring>
 #include <functional>
-#include "include/private/EGL/cache.h"
+#include <memory>
 #include <mutex>
-#include "egl_wrapper_display.h"
-#include "egl_defs.h"
+#include <securec.h>
+#include <string>
+#include <unordered_map>
+#include <vector>
 
 namespace OHOS {
 const int MAX_SHADER = 600;
@@ -44,113 +44,116 @@ const int CRC_NUM = 24;
 
 class BlobCache {
 public:
-    struct Blob {
-        Blob(const void *dataIn, size_t size);
-        ~Blob();
-        std::shared_ptr<Blob> prev_;
-        std::shared_ptr<Blob> next_;
-        void *data;
-        size_t dataSize;
-    };
+  struct Blob {
+    Blob(const void *dataIn, size_t size);
+    ~Blob();
+    std::shared_ptr<Blob> prev_;
+    std::shared_ptr<Blob> next_;
+    void *data;
+    size_t dataSize;
+  };
 
-    struct CacheHeader {
-        size_t keySize;
-        size_t valueSize;
-        uint8_t mData[];
-    };
-    
-    //BLobByteHash is the basic hash algorithm to caculate shader.
-    struct BlobByteHash {
-        size_t operator()(std::shared_ptr<Blob> ptr) const
-        {
-            const unsigned char *bytes = static_cast<const unsigned char *>(ptr->data);
-            size_t hash = 0;
-            for (size_t i = 0; i < ptr->dataSize; ++i) {
-                hash = hash * HASH_NUM + bytes[i];
-            }
-            return hash;
-        }
-    };
+  struct CacheHeader {
+    size_t keySize;
+    size_t valueSize;
+    uint8_t mData[];
+  };
 
-    //use memcmp to avoid hash collisions
-    struct BlobByteEqual {
-        bool operator()(std::shared_ptr<Blob> lhs, std::shared_ptr<Blob> rhs) const
-        {
-            if (lhs->dataSize == rhs->dataSize) {
-                return memcmp(lhs->data, rhs->data, rhs->dataSize) == 0;
-            } else {
-                return false;
-            }
-        }
-    };
-    
-    BlobCache();
-    ~BlobCache();
+  // BLobByteHash is the basic hash algorithm to caculate shader.
+  struct BlobByteHash {
+    size_t operator()(std::shared_ptr<Blob> ptr) const {
+      const unsigned char *bytes =
+          static_cast<const unsigned char *>(ptr->data);
+      size_t hash = 0;
+      for (size_t i = 0; i < ptr->dataSize; ++i) {
+        hash = hash * HASH_NUM + bytes[i];
+      }
+      return hash;
+    }
+  };
 
-    //Singoton achievement
-    static BlobCache* Get();
+  // use memcmp to avoid hash collisions
+  struct BlobByteEqual {
+    bool operator()(std::shared_ptr<Blob> lhs,
+                    std::shared_ptr<Blob> rhs) const {
+      if (lhs->dataSize == rhs->dataSize) {
+        return memcmp(lhs->data, rhs->data, rhs->dataSize) == 0;
+      } else {
+        return false;
+      }
+    }
+  };
 
-    //used by ddk
-    static void SetBlobFunc(const void* key, EGLsizeiANDROID keySize, const void* value,
-                            EGLsizeiANDROID valueSize);
+  BlobCache();
+  ~BlobCache();
 
-    //used by ddk
-    static EGLsizeiANDROID GetBlobFunc(const void *key, EGLsizeiANDROID keySize, void *value,
-                            EGLsizeiANDROID valueSize);
+  // Singoton achievement
+  static BlobCache *Get();
 
-    //inner set func
-    void SetBlobLock(const void *key, EGLsizeiANDROID keySize, const void *value,
-                EGLsizeiANDROID valueSize);
+  // used by ddk
+  static void SetBlobFunc(const void *key, EGLsizeiANDROID keySize,
+                          const void *value, EGLsizeiANDROID valueSize);
 
-    //inner get func
-    EGLsizeiANDROID GetBlobLock(const void *key, EGLsizeiANDROID keySize, void *value,
-                            EGLsizeiANDROID valueSize);
+  // used by ddk
+  static EGLsizeiANDROID GetBlobFunc(const void *key, EGLsizeiANDROID keySize,
+                                     void *value, EGLsizeiANDROID valueSize);
 
-    void SetBlob(const void *key, EGLsizeiANDROID keySize, const void *value,
-                EGLsizeiANDROID valueSize);
+  // inner set func
+  void SetBlobLock(const void *key, EGLsizeiANDROID keySize, const void *value,
+                   EGLsizeiANDROID valueSize);
 
-    EGLsizeiANDROID GetBlob(const void *key, EGLsizeiANDROID keySize, void *value,
-                            EGLsizeiANDROID valueSize);
+  // inner get func
+  EGLsizeiANDROID GetBlobLock(const void *key, EGLsizeiANDROID keySize,
+                              void *value, EGLsizeiANDROID valueSize);
 
-    void Init(EglWrapperDisplay* display);
+  void SetBlob(const void *key, EGLsizeiANDROID keySize, const void *value,
+               EGLsizeiANDROID valueSize);
 
-    //get cache dir from upper layer
-    void SetCacheDir(const std::string dir);
+  EGLsizeiANDROID GetBlob(const void *key, EGLsizeiANDROID keySize, void *value,
+                          EGLsizeiANDROID valueSize);
 
-    void SetCacheShaderSize(int shadermax);
+  void Init(EglWrapperDisplay *display);
 
-    void WriteToDisk();
+  // get cache dir from upper layer
+  void SetCacheDir(const std::string dir);
 
-    void ReadFromDisk();
+  void SetCacheShaderSize(int shadermax);
 
-    void Terminate();
+  void WriteToDisk();
 
-    size_t GetCacheSize() const;
+  void ReadFromDisk();
 
-    int GetMapSize() const;
+  void Terminate();
 
-    bool ValidFile(uint8_t *buf, size_t len);
+  size_t GetCacheSize() const;
 
-    uint32_t CrcGen(const uint8_t *buf, size_t len);
+  int GetMapSize() const;
 
-    void MoveToFront(std::shared_ptr<Blob>& cur);
+  bool ValidFile(uint8_t *buf, size_t len);
+
+  uint32_t CrcGen(const uint8_t *buf, size_t len);
+
+  void MoveToFront(std::shared_ptr<Blob> &cur);
+
 private:
-    static BlobCache *blobCache_;
-    size_t maxShaderSize_;
-    std::unordered_map<std::shared_ptr<Blob>, std::shared_ptr<Blob>, BlobByteHash, BlobByteEqual> mBlobMap_;
-    int blobSize_;
-    int blobSizeMax_;
-    std::shared_ptr<Blob> head_;
-    std::shared_ptr<Blob> tail_;
-    std::string cacheDir_;
-    std::string ddkCacheDir_;
-    std::string fileName_;
-    bool saveStatus_ = false;
-    bool initStatus_;
-    bool readStatus_ = false;
-    std::mutex blobmutex_;
+  static BlobCache *blobCache_;
+  size_t maxShaderSize_;
+  std::unordered_map<std::shared_ptr<Blob>, std::shared_ptr<Blob>, BlobByteHash,
+                     BlobByteEqual>
+      mBlobMap_;
+  int blobSize_;
+  int blobSizeMax_;
+  std::shared_ptr<Blob> head_;
+  std::shared_ptr<Blob> tail_;
+  std::string cacheDir_;
+  std::string ddkCacheDir_;
+  std::string fileName_;
+  bool saveStatus_ = false;
+  bool initStatus_;
+  bool readStatus_ = false;
+  std::mutex blobmutex_;
 };
 
-}
+} // namespace OHOS
 
 #endif // FRAMEWORKS_OPENGL_WRAPPER_EGL_BLOB_H

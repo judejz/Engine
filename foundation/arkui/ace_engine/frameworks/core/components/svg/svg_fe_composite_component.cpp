@@ -20,42 +20,35 @@
 
 namespace OHOS::Ace {
 
-SvgFeCompositeComponent::SvgFeCompositeComponent()
-{
-    InitDeclaration();
+SvgFeCompositeComponent::SvgFeCompositeComponent() { InitDeclaration(); }
+
+SvgFeCompositeComponent::SvgFeCompositeComponent(
+    const std::list<RefPtr<Component>> &children)
+    : ComponentGroup(children) {
+  InitDeclaration();
 }
 
-SvgFeCompositeComponent::SvgFeCompositeComponent(const std::list<RefPtr<Component>>& children)
-    : ComponentGroup(children)
-{
-    InitDeclaration();
+void SvgFeCompositeComponent::InitDeclaration() {
+  if (!declaration_) {
+    declaration_ = AceType::MakeRefPtr<SvgFeCompositeDeclaration>();
+    declaration_->Init();
+    declaration_->InitializeStyle();
+  }
 }
 
-void SvgFeCompositeComponent::InitDeclaration()
-{
-    if (!declaration_) {
-        declaration_ = AceType::MakeRefPtr<SvgFeCompositeDeclaration>();
-        declaration_->Init();
-        declaration_->InitializeStyle();
-    }
+RefPtr<Element> SvgFeCompositeComponent::CreateElement() {
+  return AceType::MakeRefPtr<SvgFeCompositeElement>();
 }
 
-RefPtr<Element> SvgFeCompositeComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<SvgFeCompositeElement>();
+RefPtr<RenderNode> SvgFeCompositeComponent::CreateRenderNode() {
+  return RenderSvgFeComposite::Create();
 }
 
-
-RefPtr<RenderNode> SvgFeCompositeComponent::CreateRenderNode()
-{
-    return RenderSvgFeComposite::Create();
-}
-
-void SvgFeCompositeComponent::SetDeclaration(const RefPtr<SvgFeCompositeDeclaration>& declaration)
-{
-    if (declaration) {
-        declaration_ = declaration;
-    }
+void SvgFeCompositeComponent::SetDeclaration(
+    const RefPtr<SvgFeCompositeDeclaration> &declaration) {
+  if (declaration) {
+    declaration_ = declaration;
+  }
 }
 
 } // namespace OHOS::Ace

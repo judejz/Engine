@@ -24,18 +24,15 @@ namespace OHOS::Ace {
 
 class ACE_FORCE_EXPORT BaseId {
 public:
-    using IdType = uint64_t;
+  using IdType = uint64_t;
 
-    BaseId();
-    virtual ~BaseId() = default;
+  BaseId();
+  virtual ~BaseId() = default;
 
-    IdType GetId() const
-    {
-        return id_;
-    }
+  IdType GetId() const { return id_; }
 
 private:
-    IdType id_;
+  IdType id_;
 };
 
 } // namespace OHOS::Ace

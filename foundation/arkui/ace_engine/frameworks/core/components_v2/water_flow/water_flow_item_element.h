@@ -20,10 +20,10 @@
 
 namespace OHOS::Ace::V2 {
 class WaterFlowItemElement : public SoleChildElement {
-    DECLARE_ACE_TYPE(WaterFlowItemElement, SoleChildElement);
+  DECLARE_ACE_TYPE(WaterFlowItemElement, SoleChildElement);
 
 private:
-    RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
 };
 } // namespace OHOS::Ace::V2
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_WATER_FLOW_WATER_FLOW_ITEM_ELEMENT_H

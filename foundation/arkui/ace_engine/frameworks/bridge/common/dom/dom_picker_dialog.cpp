@@ -17,6 +17,7 @@
 
 namespace OHOS::Ace::Framework {
 
-DOMPickerDialog::DOMPickerDialog(NodeId nodeId, const std::string& nodeName) : DOMPickerBase(nodeId, nodeName, true) {}
+DOMPickerDialog::DOMPickerDialog(NodeId nodeId, const std::string &nodeName)
+    : DOMPickerBase(nodeId, nodeName, true) {}
 
 } // namespace OHOS::Ace::Framework

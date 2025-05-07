@@ -22,8 +22,8 @@
 
 extern "C" {
 CJ_EXPORT void FfiOHOSAceFrameworkStepperItemCreate();
-CJ_EXPORT void FfiOHOSAceFrameworkStepperItemSetPrevLabel(const char* value);
-CJ_EXPORT void FfiOHOSAceFrameworkStepperItemSetNextLabel(const char* value);
+CJ_EXPORT void FfiOHOSAceFrameworkStepperItemSetPrevLabel(const char *value);
+CJ_EXPORT void FfiOHOSAceFrameworkStepperItemSetNextLabel(const char *value);
 CJ_EXPORT void FfiOHOSAceFrameworkStepperItemSetStatus(uint32_t value);
 }
 

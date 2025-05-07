@@ -19,13 +19,13 @@
 namespace OHOS::Ace::Testing {
 class TestingTypeface {
 public:
-    TestingTypeface() = default;
-    ~TestingTypeface() = default;
+  TestingTypeface() = default;
+  ~TestingTypeface() = default;
 
-    static std::shared_ptr<TestingTypeface> MakeFromFile(const char path[], int index = 0)
-    {
-        return std::make_shared<TestingTypeface>();
-    }
+  static std::shared_ptr<TestingTypeface> MakeFromFile(const char path[],
+                                                       int index = 0) {
+    return std::make_shared<TestingTypeface>();
+  }
 };
 } // namespace OHOS::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_TYPEFACE_H

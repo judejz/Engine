@@ -26,82 +26,87 @@
 namespace OHOS {
 namespace nmd {
 struct FirewallChainStatus {
-    bool enable;
-    NetManagerStandard::FirewallType type;
-    std::vector<uint32_t> uids;
+  bool enable;
+  NetManagerStandard::FirewallType type;
+  std::vector<uint32_t> uids;
 };
 
 class FirewallManager {
 public:
-    FirewallManager();
-    ~FirewallManager();
-    /**
-     * Set uids allowed list chain
-     *
-     * @param chain Chain type
-     * @param uids Allowed list uids
-     *
-     * @return NETMANAGER_SUCCESS suceess or NETMANAGER_ERROR failed
-     */
-    int32_t SetUidsAllowedListChain(NetManagerStandard::ChainType chain, const std::vector<uint32_t> &uids);
+  FirewallManager();
+  ~FirewallManager();
+  /**
+   * Set uids allowed list chain
+   *
+   * @param chain Chain type
+   * @param uids Allowed list uids
+   *
+   * @return NETMANAGER_SUCCESS suceess or NETMANAGER_ERROR failed
+   */
+  int32_t SetUidsAllowedListChain(NetManagerStandard::ChainType chain,
+                                  const std::vector<uint32_t> &uids);
 
-    /**
-     * Set uids denied list chain
-     *
-     * @param chain Chain type
-     * @param uids Denied list uids
-     *
-     * @return NETMANAGER_SUCCESS suceess or NETMANAGER_ERROR failed
-     */
-    int32_t SetUidsDeniedListChain(NetManagerStandard::ChainType chain, const std::vector<uint32_t> &uids);
+  /**
+   * Set uids denied list chain
+   *
+   * @param chain Chain type
+   * @param uids Denied list uids
+   *
+   * @return NETMANAGER_SUCCESS suceess or NETMANAGER_ERROR failed
+   */
+  int32_t SetUidsDeniedListChain(NetManagerStandard::ChainType chain,
+                                 const std::vector<uint32_t> &uids);
 
-    /**
-     * Enable chain
-     *
-     * @param chain Chain type
-     * @param enable Enable or disable
-     *
-     * @return NETMANAGER_SUCCESS suceess or NETMANAGER_ERROR failed
-     */
-    int32_t EnableChain(NetManagerStandard::ChainType chain, bool enable);
+  /**
+   * Enable chain
+   *
+   * @param chain Chain type
+   * @param enable Enable or disable
+   *
+   * @return NETMANAGER_SUCCESS suceess or NETMANAGER_ERROR failed
+   */
+  int32_t EnableChain(NetManagerStandard::ChainType chain, bool enable);
 
-    /**
-     * Set uid rule
-     *
-     * @param chain Chain type
-     * @param uid Uid
-     * @param firewallRule Allow or deny
-     *
-     * @return NETMANAGER_SUCCESS suceess or NETMANAGER_ERROR failed
-     */
-    int32_t SetUidRule(NetManagerStandard::ChainType chain, uint32_t uid,
-                       NetManagerStandard::FirewallRule firewallRule);
+  /**
+   * Set uid rule
+   *
+   * @param chain Chain type
+   * @param uid Uid
+   * @param firewallRule Allow or deny
+   *
+   * @return NETMANAGER_SUCCESS suceess or NETMANAGER_ERROR failed
+   */
+  int32_t SetUidRule(NetManagerStandard::ChainType chain, uint32_t uid,
+                     NetManagerStandard::FirewallRule firewallRule);
 
-    /**
-     * Clear firewall all rules
-     */
-    int32_t ClearAllRules();
-
-private:
-    std::string FetchChainName(NetManagerStandard::ChainType chain);
-    NetManagerStandard::FirewallType FetchChainType(NetManagerStandard::ChainType chain);
-    int32_t InitChain();
-    int32_t DeInitChain();
-    int32_t InitDefaultRules();
-    int32_t IptablesNewChain(NetManagerStandard::ChainType chain);
-    int32_t IptablesDeleteChain(NetManagerStandard::ChainType chain);
-    int32_t IptablesSetRule(const std::string &chainName, const std::string &option, const std::string &target,
-                            uint32_t uid);
-    std::string ReadMaxUidConfig();
-    int32_t IsFirewallChian(NetManagerStandard::ChainType chain);
-    inline void CheckChainInitialization();
+  /**
+   * Clear firewall all rules
+   */
+  int32_t ClearAllRules();
 
 private:
-    bool chainInitFlag_;
-    std::string strMaxUid_;
-    std::mutex firewallMutex_;
-    NetManagerStandard::FirewallType firewallType_;
-    std::map<NetManagerStandard::ChainType, FirewallChainStatus> firewallChainStatus_;
+  std::string FetchChainName(NetManagerStandard::ChainType chain);
+  NetManagerStandard::FirewallType
+  FetchChainType(NetManagerStandard::ChainType chain);
+  int32_t InitChain();
+  int32_t DeInitChain();
+  int32_t InitDefaultRules();
+  int32_t IptablesNewChain(NetManagerStandard::ChainType chain);
+  int32_t IptablesDeleteChain(NetManagerStandard::ChainType chain);
+  int32_t IptablesSetRule(const std::string &chainName,
+                          const std::string &option, const std::string &target,
+                          uint32_t uid);
+  std::string ReadMaxUidConfig();
+  int32_t IsFirewallChian(NetManagerStandard::ChainType chain);
+  inline void CheckChainInitialization();
+
+private:
+  bool chainInitFlag_;
+  std::string strMaxUid_;
+  std::mutex firewallMutex_;
+  NetManagerStandard::FirewallType firewallType_;
+  std::map<NetManagerStandard::ChainType, FirewallChainStatus>
+      firewallChainStatus_;
 };
 } // namespace nmd
 } // namespace OHOS

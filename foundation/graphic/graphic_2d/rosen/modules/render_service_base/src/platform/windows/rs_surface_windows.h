@@ -27,43 +27,44 @@
 namespace OHOS {
 namespace Rosen {
 class RenderContext;
-using OnRenderFunc = bool (*)(const void*, const size_t, const int32_t, const int32_t, const uint64_t);
+using OnRenderFunc = bool (*)(const void *, const size_t, const int32_t,
+                              const int32_t, const uint64_t);
 class RSSurfaceWindows : public RSSurface {
 public:
-    explicit RSSurfaceWindows(OnRenderFunc onRender);
-    ~RSSurfaceWindows() override;
+  explicit RSSurfaceWindows(OnRenderFunc onRender);
+  ~RSSurfaceWindows() override;
 
-    bool IsValid() const override;
+  bool IsValid() const override;
 
-    void SetUiTimeStamp(const std::unique_ptr<RSSurfaceFrame>& frame, uint64_t uiTimestamp = 0) override;
+  void SetUiTimeStamp(const std::unique_ptr<RSSurfaceFrame> &frame,
+                      uint64_t uiTimestamp = 0) override;
 
-    std::unique_ptr<RSSurfaceFrame> RequestFrame(
-        int32_t width, int32_t height, uint64_t uiTimestamp, bool useAFBC = true, bool isProtected = false) override;
+  std::unique_ptr<RSSurfaceFrame>
+  RequestFrame(int32_t width, int32_t height, uint64_t uiTimestamp,
+               bool useAFBC = true, bool isProtected = false) override;
 
-    bool FlushFrame(std::unique_ptr<RSSurfaceFrame>& frame, uint64_t uiTimestamp) override;
-    RenderContext* GetRenderContext() override;
-    void SetRenderContext(RenderContext* context) override;
-    uint32_t GetQueueSize() const override;
-    void ClearBuffer() override;
-    void ClearAllBuffer() override;
-    void ResetBufferAge() override;
-    void SetColorSpace(GraphicColorGamut colorSpace) override
-    {
-    }
+  bool FlushFrame(std::unique_ptr<RSSurfaceFrame> &frame,
+                  uint64_t uiTimestamp) override;
+  RenderContext *GetRenderContext() override;
+  void SetRenderContext(RenderContext *context) override;
+  uint32_t GetQueueSize() const override;
+  void ClearBuffer() override;
+  void ClearAllBuffer() override;
+  void ResetBufferAge() override;
+  void SetColorSpace(GraphicColorGamut colorSpace) override {}
 
-    GraphicColorGamut GetColorSpace() const override
-    {
-        return GraphicColorGamut::GRAPHIC_COLOR_GAMUT_SRGB;
-    }
+  GraphicColorGamut GetColorSpace() const override {
+    return GraphicColorGamut::GRAPHIC_COLOR_GAMUT_SRGB;
+  }
 
 private:
-    void YInvert(void *addr, int32_t width, int32_t height);
-    bool SetupGrContext();
+  void YInvert(void *addr, int32_t width, int32_t height);
+  bool SetupGrContext();
 
-    RenderContext* renderContext_ = nullptr;
-    std::shared_ptr<Drawing::GPUContext> grContext_ = nullptr;
-    std::shared_ptr<Drawing::ColorSpace> drColorSpace_ = nullptr;
-    OnRenderFunc onRender_ = nullptr;
+  RenderContext *renderContext_ = nullptr;
+  std::shared_ptr<Drawing::GPUContext> grContext_ = nullptr;
+  std::shared_ptr<Drawing::ColorSpace> drColorSpace_ = nullptr;
+  OnRenderFunc onRender_ = nullptr;
 };
 } // namespace Rosen
 } // namespace OHOS

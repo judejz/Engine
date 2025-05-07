@@ -27,41 +27,46 @@
 namespace OHOS::Ace::NG {
 
 class WebContextSelectOverlay : public BaseTextSelectOverlay {
-    DECLARE_ACE_TYPE(WebContextSelectOverlay, BaseTextSelectOverlay);
+  DECLARE_ACE_TYPE(WebContextSelectOverlay, BaseTextSelectOverlay);
 
 public:
-    explicit WebContextSelectOverlay(const WeakPtr<TextBase>& textBase) : BaseTextSelectOverlay(textBase) {}
-    ~WebContextSelectOverlay() = default;
+  explicit WebContextSelectOverlay(const WeakPtr<TextBase> &textBase)
+      : BaseTextSelectOverlay(textBase) {}
+  ~WebContextSelectOverlay() = default;
 
-    // override BaseTextSelectOverlay
-    bool PreProcessOverlay(const OverlayRequest& request) override;
-    bool CheckHandleVisible(const RectF& paintRect) override;
-    void OnResetTextSelection() override {}
-    void AfterCloseOverlay() override {}
-    // override BaseTextSelectOverlay end
+  // override BaseTextSelectOverlay
+  bool PreProcessOverlay(const OverlayRequest &request) override;
+  bool CheckHandleVisible(const RectF &paintRect) override;
+  void OnResetTextSelection() override {}
+  void AfterCloseOverlay() override {}
+  // override BaseTextSelectOverlay end
 
-    // override SelectOverlayHolder
-    void OnUpdateSelectOverlayInfo(SelectOverlayInfo& selectInfo, int32_t requestCode) override;
-    std::optional<SelectHandleInfo> GetFirstHandleInfo() override;
-    std::optional<SelectHandleInfo> GetSecondHandleInfo() override;
-    void OnUpdateMenuInfo(SelectMenuInfo& menuInfo, SelectOverlayDirtyFlag dirtyFlag) override;
-    RectF GetSelectArea() override;
-    std::string GetSelectedText() override;
-    // override SelectOverlayHolder end
+  // override SelectOverlayHolder
+  void OnUpdateSelectOverlayInfo(SelectOverlayInfo &selectInfo,
+                                 int32_t requestCode) override;
+  std::optional<SelectHandleInfo> GetFirstHandleInfo() override;
+  std::optional<SelectHandleInfo> GetSecondHandleInfo() override;
+  void OnUpdateMenuInfo(SelectMenuInfo &menuInfo,
+                        SelectOverlayDirtyFlag dirtyFlag) override;
+  RectF GetSelectArea() override;
+  std::string GetSelectedText() override;
+  // override SelectOverlayHolder end
 
-    // override SelectOverlayCallback
-    void OnMenuItemAction(OptionMenuActionId id, OptionMenuType type) override;
-    void OnHandleMove(const RectF& rect, bool isFirst) override {}
-    void OnHandleMoveDone(const RectF& rect, bool isFirst) override;
-    void OnCloseOverlay(OptionMenuType menuType, CloseReason reason, RefPtr<OverlayInfo> info = nullptr) override;
-    void OnHandleGlobalTouchEvent(SourceType sourceType, TouchType touchType) override;
-    // override SelectOverlayCallback end
+  // override SelectOverlayCallback
+  void OnMenuItemAction(OptionMenuActionId id, OptionMenuType type) override;
+  void OnHandleMove(const RectF &rect, bool isFirst) override {}
+  void OnHandleMoveDone(const RectF &rect, bool isFirst) override;
+  void OnCloseOverlay(OptionMenuType menuType, CloseReason reason,
+                      RefPtr<OverlayInfo> info = nullptr) override;
+  void OnHandleGlobalTouchEvent(SourceType sourceType,
+                                TouchType touchType) override;
+  // override SelectOverlayCallback end
 
 private:
-    bool hasText_ = false;
-    bool hasImage_ = false;
+  bool hasText_ = false;
+  bool hasImage_ = false;
 
-    ACE_DISALLOW_COPY_AND_MOVE(WebContextSelectOverlay);
+  ACE_DISALLOW_COPY_AND_MOVE(WebContextSelectOverlay);
 };
 } // namespace OHOS::Ace::NG
 

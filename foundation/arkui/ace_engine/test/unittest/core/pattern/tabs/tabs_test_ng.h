@@ -95,7 +95,8 @@ const int END_INDEX = 0;
 const OffsetF CURRENT_OFFSET(1.0f, 1.0f);
 constexpr float TEST_MASK_A_RADIUS_RATIO = 0.0f;
 constexpr float TEST_MASK_B_RADIUS_RATIO = 1.414f;
-constexpr float TEST_MASK_MIDDLE_RADIUS_RATIO = (TEST_MASK_A_RADIUS_RATIO + TEST_MASK_B_RADIUS_RATIO) / 2.0f;
+constexpr float TEST_MASK_MIDDLE_RADIUS_RATIO =
+    (TEST_MASK_A_RADIUS_RATIO + TEST_MASK_B_RADIUS_RATIO) / 2.0f;
 constexpr int32_t TEST_SWIPER_INDEX = 0;
 constexpr int32_t TEST_DIVIDER_INDEX = 1;
 constexpr int32_t TEST_TAB_BAR_INDEX = 2;
@@ -119,42 +120,43 @@ constexpr double MAX_DIALOG_WIDTH = 256.0;
 
 class TabsTestNg : public TestNG {
 public:
-    static void SetUpTestSuite();
-    static void TearDownTestSuite();
-    void SetUp() override;
-    void TearDown() override;
-    void GetTabs();
-    TabsModelNG CreateTabs(BarPosition barPosition = BarPosition::START, int32_t index = 0);
-    TabContentModelNG CreateTabContent();
-    void CreateTabContents(int32_t itemNumber = TABCONTENT_NUMBER);
-    void CreateTabContentsWithBuilder(int32_t itemNumber = TABCONTENT_NUMBER);
-    RefPtr<PaintWrapper> CreateTabsDone(TabsModelNG model);
-    TabBarBuilderFunc TabBarItemBuilder();
-    void CreateTabContentTabBarStyle(TabBarStyle tabBarStyle);
-    void CreateTabContentTabBarStyleWithBuilder(TabBarStyle tabBarStyle);
-    void SwipeToWithoutAnimation(int32_t index);
-    void ClickTo(Offset offset, int32_t index);
-    void MouseTo(MouseAction action, Offset location, bool isHover);
-    void TouchTo(TouchType type, Offset location);
+  static void SetUpTestSuite();
+  static void TearDownTestSuite();
+  void SetUp() override;
+  void TearDown() override;
+  void GetTabs();
+  TabsModelNG CreateTabs(BarPosition barPosition = BarPosition::START,
+                         int32_t index = 0);
+  TabContentModelNG CreateTabContent();
+  void CreateTabContents(int32_t itemNumber = TABCONTENT_NUMBER);
+  void CreateTabContentsWithBuilder(int32_t itemNumber = TABCONTENT_NUMBER);
+  RefPtr<PaintWrapper> CreateTabsDone(TabsModelNG model);
+  TabBarBuilderFunc TabBarItemBuilder();
+  void CreateTabContentTabBarStyle(TabBarStyle tabBarStyle);
+  void CreateTabContentTabBarStyleWithBuilder(TabBarStyle tabBarStyle);
+  void SwipeToWithoutAnimation(int32_t index);
+  void ClickTo(Offset offset, int32_t index);
+  void MouseTo(MouseAction action, Offset location, bool isHover);
+  void TouchTo(TouchType type, Offset location);
 
-    RefPtr<TabsNode> frameNode_;
-    RefPtr<TabsPattern> pattern_;
-    RefPtr<TabsLayoutProperty> layoutProperty_;
+  RefPtr<TabsNode> frameNode_;
+  RefPtr<TabsPattern> pattern_;
+  RefPtr<TabsLayoutProperty> layoutProperty_;
 
-    RefPtr<FrameNode> swiperNode_;
-    RefPtr<SwiperPattern> swiperPattern_;
-    RefPtr<SwiperLayoutProperty> swiperLayoutProperty_;
-    RefPtr<SwiperPaintProperty> swiperPaintProperty_;
-    RefPtr<SwiperController> swiperController_;
+  RefPtr<FrameNode> swiperNode_;
+  RefPtr<SwiperPattern> swiperPattern_;
+  RefPtr<SwiperLayoutProperty> swiperLayoutProperty_;
+  RefPtr<SwiperPaintProperty> swiperPaintProperty_;
+  RefPtr<SwiperController> swiperController_;
 
-    RefPtr<FrameNode> tabBarNode_;
-    RefPtr<TabBarPattern> tabBarPattern_;
-    RefPtr<TabBarLayoutProperty> tabBarLayoutProperty_;
-    RefPtr<TabBarPaintProperty> tabBarPaintProperty_;
-    RefPtr<TabBarAccessibilityProperty> tabBarAccessibilityProperty_;
+  RefPtr<FrameNode> tabBarNode_;
+  RefPtr<TabBarPattern> tabBarPattern_;
+  RefPtr<TabBarLayoutProperty> tabBarLayoutProperty_;
+  RefPtr<TabBarPaintProperty> tabBarPaintProperty_;
+  RefPtr<TabBarAccessibilityProperty> tabBarAccessibilityProperty_;
 
-    RefPtr<FrameNode> dividerNode_;
-    RefPtr<DividerRenderProperty> dividerRenderProperty_;
+  RefPtr<FrameNode> dividerNode_;
+  RefPtr<DividerRenderProperty> dividerRenderProperty_;
 };
 } // namespace OHOS::Ace::NG
 

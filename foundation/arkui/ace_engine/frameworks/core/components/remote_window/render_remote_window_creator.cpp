@@ -16,16 +16,15 @@
 #include "core/components/remote_window/rosen_render_remote_window.h"
 
 namespace OHOS::Ace {
-RefPtr<RenderNode> RenderRemoteWindow::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderRemoteWindow::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderRemoteWindow>();
+    return AceType::MakeRefPtr<RosenRenderRemoteWindow>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return AceType::MakeRefPtr<RenderRemoteWindow>();
-    }
+  } else {
+    return AceType::MakeRefPtr<RenderRemoteWindow>();
+  }
 }
 } // namespace OHOS::Ace

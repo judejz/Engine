@@ -25,7 +25,8 @@ class DrawableDescriptor;
 } // namespace OHOS::Ace::Napi
 
 extern "C" {
-ArkUI_DrawableDescriptor* OH_ArkUI_CreateFromNapiDrawable(OHOS::Ace::Napi::DrawableDescriptor* napiDrawable);
+ArkUI_DrawableDescriptor *OH_ArkUI_CreateFromNapiDrawable(
+    OHOS::Ace::Napi::DrawableDescriptor *napiDrawable);
 }
 
 #endif

@@ -21,13 +21,12 @@ using namespace testing;
 using namespace testing::ext;
 
 namespace OHOS::Ace {
-namespace {
-} // namespace
+namespace {} // namespace
 
 class SubwindowManagerTest : public testing::Test {
 public:
-    void SetUp() override {};
-    void TearDown() override {};
+  void SetUp() override{};
+  void TearDown() override{};
 };
 
 /**
@@ -35,19 +34,18 @@ public:
  * @tc.desc: Test frame node method ShowPreviewNG
  * @tc.type: FUNC
  */
-HWTEST_F(SubwindowManagerTest, ShowPreviewNG001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. get subwindowManager.
-     */
-    auto manager = SubwindowManager::GetInstance();
-    ASSERT_NE(manager, nullptr);
+HWTEST_F(SubwindowManagerTest, ShowPreviewNG001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. get subwindowManager.
+   */
+  auto manager = SubwindowManager::GetInstance();
+  ASSERT_NE(manager, nullptr);
 
-    /**
-     * @tc.steps: step2.
-     * @tc.expected: expect ShowPreviewNG return nullptr.
-     */
-    EXPECT_EQ(manager->ShowPreviewNG(false), nullptr);
+  /**
+   * @tc.steps: step2.
+   * @tc.expected: expect ShowPreviewNG return nullptr.
+   */
+  EXPECT_EQ(manager->ShowPreviewNG(false), nullptr);
 }
 
 /**
@@ -55,20 +53,19 @@ HWTEST_F(SubwindowManagerTest, ShowPreviewNG001, TestSize.Level1)
  * @tc.desc: Test frame node method HidePreviewNG
  * @tc.type: FUNC
  */
-HWTEST_F(SubwindowManagerTest, HidePreviewNG001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. get subwindowManager, and initialize parameters.
-     */
-    auto manager = SubwindowManager::GetInstance();
-    ASSERT_NE(manager, nullptr);
-    auto subwindow = manager->ShowPreviewNG(false);
-    ASSERT_EQ(subwindow, nullptr);
+HWTEST_F(SubwindowManagerTest, HidePreviewNG001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. get subwindowManager, and initialize parameters.
+   */
+  auto manager = SubwindowManager::GetInstance();
+  ASSERT_NE(manager, nullptr);
+  auto subwindow = manager->ShowPreviewNG(false);
+  ASSERT_EQ(subwindow, nullptr);
 
-    /**
-     * @tc.steps: step2. call HidePreviewNG.
-     * @tc.expected: HidePreviewNG return void.
-     */
-    manager->HidePreviewNG();
+  /**
+   * @tc.steps: step2. call HidePreviewNG.
+   * @tc.expected: HidePreviewNG return void.
+   */
+  manager->HidePreviewNG();
 }
-}
+} // namespace OHOS::Ace

@@ -30,60 +30,62 @@
 
 namespace OHOS::Ace::NG {
 class RichEditorDragPattern : public TextDragPattern {
-    DECLARE_ACE_TYPE(RichEditorDragPattern, TextDragPattern);
+  DECLARE_ACE_TYPE(RichEditorDragPattern, TextDragPattern);
 
 public:
-    explicit RichEditorDragPattern(const RefPtr<TextPattern>& hostPattern,
-        const std::shared_ptr<RichEditorDragInfo> info) : info_(info), hostPattern_(hostPattern) {};
-    ~RichEditorDragPattern() override = default;
+  explicit RichEditorDragPattern(const RefPtr<TextPattern> &hostPattern,
+                                 const std::shared_ptr<RichEditorDragInfo> info)
+      : info_(info), hostPattern_(hostPattern){};
+  ~RichEditorDragPattern() override = default;
 
-    static RefPtr<FrameNode> CreateDragNode(
-        const RefPtr<FrameNode>& hostNode, std::list<RefPtr<FrameNode>>& imageChildren);
+  static RefPtr<FrameNode>
+  CreateDragNode(const RefPtr<FrameNode> &hostNode,
+                 std::list<RefPtr<FrameNode>> &imageChildren);
 
-    static RefPtr<FrameNode> CreateDragNode(
-        const RefPtr<FrameNode>& hostNode, std::list<RefPtr<FrameNode>>& imageChildren, const RichEditorDragInfo& info);
+  static RefPtr<FrameNode>
+  CreateDragNode(const RefPtr<FrameNode> &hostNode,
+                 std::list<RefPtr<FrameNode>> &imageChildren,
+                 const RichEditorDragInfo &info);
 
-    RefPtr<NodePaintMethod> CreateNodePaintMethod() override
-    {
-        if (!overlayModifier_) {
-            overlayModifier_ = AceType::MakeRefPtr<RichEditorDragOverlayModifier>(WeakClaim(this), hostPattern_);
-        }
-
-        if (!contentModifier_) {
-            contentModifier_ = AceType::MakeRefPtr<RichEditorDragContentModifier>();
-        }
-        auto pattern = hostPattern_.Upgrade();
-        if (pattern) {
-            contentModifier_->SetIsCustomFont(pattern->GetIsCustomFont());
-        }
-
-        return MakeRefPtr<RichEditorDragPaintMethod>(WeakClaim(this), overlayModifier_, contentModifier_, *info_);
+  RefPtr<NodePaintMethod> CreateNodePaintMethod() override {
+    if (!overlayModifier_) {
+      overlayModifier_ = AceType::MakeRefPtr<RichEditorDragOverlayModifier>(
+          WeakClaim(this), hostPattern_);
     }
 
-    void Initialize(const TextDragData& data)
-    {
-        textDragData_ = data;
+    if (!contentModifier_) {
+      contentModifier_ = AceType::MakeRefPtr<RichEditorDragContentModifier>();
+    }
+    auto pattern = hostPattern_.Upgrade();
+    if (pattern) {
+      contentModifier_->SetIsCustomFont(pattern->GetIsCustomFont());
     }
 
-    Dimension GetDragCornerRadius() override
-    {
-        auto pipeline = PipelineContext::GetCurrentContext();
-        CHECK_NULL_RETURN(pipeline, TEXT_DRAG_RADIUS);
-        auto richEditorTheme = pipeline->GetTheme<RichEditorTheme>();
-        CHECK_NULL_RETURN(richEditorTheme, TEXT_DRAG_RADIUS);
-        return richEditorTheme->GetDragCornerRadius();
-    }
+    return MakeRefPtr<RichEditorDragPaintMethod>(
+        WeakClaim(this), overlayModifier_, contentModifier_, *info_);
+  }
+
+  void Initialize(const TextDragData &data) { textDragData_ = data; }
+
+  Dimension GetDragCornerRadius() override {
+    auto pipeline = PipelineContext::GetCurrentContext();
+    CHECK_NULL_RETURN(pipeline, TEXT_DRAG_RADIUS);
+    auto richEditorTheme = pipeline->GetTheme<RichEditorTheme>();
+    CHECK_NULL_RETURN(richEditorTheme, TEXT_DRAG_RADIUS);
+    return richEditorTheme->GetDragCornerRadius();
+  }
 
 protected:
-    std::shared_ptr<RichEditorDragInfo> info_;
+  std::shared_ptr<RichEditorDragInfo> info_;
 
 private:
-    static RefPtr<FrameNode> CreateDragNode(const RefPtr<FrameNode>& hostNode, const RichEditorDragInfo& info);
+  static RefPtr<FrameNode> CreateDragNode(const RefPtr<FrameNode> &hostNode,
+                                          const RichEditorDragInfo &info);
 
-    WeakPtr<TextPattern> hostPattern_;
-    RefPtr<RichEditorDragContentModifier> contentModifier_;
+  WeakPtr<TextPattern> hostPattern_;
+  RefPtr<RichEditorDragContentModifier> contentModifier_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(RichEditorDragPattern);
+  ACE_DISALLOW_COPY_AND_MOVE(RichEditorDragPattern);
 };
 } // namespace OHOS::Ace::NG
 

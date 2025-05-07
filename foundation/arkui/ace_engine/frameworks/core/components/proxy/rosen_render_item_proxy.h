@@ -21,11 +21,11 @@
 namespace OHOS::Ace {
 
 class RosenRenderItemProxy : public RenderItemProxy {
-    DECLARE_ACE_TYPE(RosenRenderItemProxy, RenderItemProxy);
+  DECLARE_ACE_TYPE(RosenRenderItemProxy, RenderItemProxy);
 
 public:
-    RosenRenderItemProxy() = default;
-    ~RosenRenderItemProxy() override = default;
+  RosenRenderItemProxy() = default;
+  ~RosenRenderItemProxy() override = default;
 
 private:
 };

@@ -28,46 +28,49 @@
 #define CJ_EXPORT __attribute__((visibility("default")))
 #endif
 
-using AbilityHandle = void*;
-using WantHandle = void*;
-using WindowStagePtr = void*;
-using VectorStringHandle = void*;
+using AbilityHandle = void *;
+using WantHandle = void *;
+using WindowStagePtr = void *;
+using VectorStringHandle = void *;
 
 extern "C" {
 struct CJConfiguration {
-    bool isValid;
-    const char* language;
-    int32_t colorMode;
-    int32_t direction;
-    int32_t screenDensity;
-    int32_t displayId;
+  bool isValid;
+  const char *language;
+  int32_t colorMode;
+  int32_t direction;
+  int32_t screenDensity;
+  int32_t displayId;
 };
 }
 
 extern "C" {
 struct CJLaunchParam {
-    int32_t launchReason;
-    int32_t lastExitReason;
+  int32_t launchReason;
+  int32_t lastExitReason;
 };
 
 struct CJAbilityFuncs {
-    int64_t (*cjAbilityCreate)(const char* name);
-    void (*cjAbilityRelease)(int64_t id);
-    void (*cjAbilityOnStart)(int64_t id, WantHandle want, CJLaunchParam launchParam);
-    void (*cjAbilityOnStop)(int64_t id);
-    void (*cjAbilityOnSceneCreated)(int64_t id, WindowStagePtr cjWindowStage);
-    void (*cjAbilityOnSceneRestored)(int64_t id, WindowStagePtr cjWindowStage);
-    void (*cjAbilityOnSceneDestroyed)(int64_t id);
-    void (*cjAbilityOnForeground)(int64_t id, WantHandle want);
-    void (*cjAbilityOnBackground)(int64_t id);
-    void (*cjAbilityOnConfigurationUpdated)(int64_t id, CJConfiguration configuration);
-    void (*cjAbilityOnNewWant)(int64_t id, WantHandle want, CJLaunchParam launchParam);
-    VectorStringHandle (*cjAbilityDump)(int64_t id, VectorStringHandle params);
-    int32_t (*cjAbilityOnContinue)(int64_t id, const char* params);
-    void (*cjAbilityInit)(int64_t id, void* ability);
+  int64_t (*cjAbilityCreate)(const char *name);
+  void (*cjAbilityRelease)(int64_t id);
+  void (*cjAbilityOnStart)(int64_t id, WantHandle want,
+                           CJLaunchParam launchParam);
+  void (*cjAbilityOnStop)(int64_t id);
+  void (*cjAbilityOnSceneCreated)(int64_t id, WindowStagePtr cjWindowStage);
+  void (*cjAbilityOnSceneRestored)(int64_t id, WindowStagePtr cjWindowStage);
+  void (*cjAbilityOnSceneDestroyed)(int64_t id);
+  void (*cjAbilityOnForeground)(int64_t id, WantHandle want);
+  void (*cjAbilityOnBackground)(int64_t id);
+  void (*cjAbilityOnConfigurationUpdated)(int64_t id,
+                                          CJConfiguration configuration);
+  void (*cjAbilityOnNewWant)(int64_t id, WantHandle want,
+                             CJLaunchParam launchParam);
+  VectorStringHandle (*cjAbilityDump)(int64_t id, VectorStringHandle params);
+  int32_t (*cjAbilityOnContinue)(int64_t id, const char *params);
+  void (*cjAbilityInit)(int64_t id, void *ability);
 };
 
-CJ_EXPORT void RegisterCJAbilityFuncs(void (*registerFunc)(CJAbilityFuncs*));
+CJ_EXPORT void RegisterCJAbilityFuncs(void (*registerFunc)(CJAbilityFuncs *));
 }
 
 namespace OHOS {
@@ -80,25 +83,28 @@ namespace AbilityRuntime {
 namespace Platform {
 class CJAbilityObject {
 public:
-    static std::shared_ptr<CJAbilityObject> LoadModule(const std::string& name);
+  static std::shared_ptr<CJAbilityObject> LoadModule(const std::string &name);
 
-    explicit CJAbilityObject(int64_t id) : id_(id) {}
-    ~CJAbilityObject();
-    void OnCreate(const AAFwk::Want& want, const LaunchParam& launchParam) const;
-    // void OnDestroy() const;
-    // void OnSceneCreated(OHOS::Rosen::CJWindowStageImpl* cjWindowStage) const;
-    void OnWindowStageCreated(OHOS::Rosen::CJWindowStageImpl* cjWindowStage) const;
-    // void OnSceneDestroyed() const;
-    void OnForeground(const AAFwk::Want& want) const;
-    // void OnBackground() const;
-    // void OnConfigurationUpdated(const std::shared_ptr<AppExecFwk::Configuration>& configuration) const;
-    // void OnNewWant(const AAFwk::Want& want, const AAFwk::LaunchParam& launchParam) const;
-    // void Dump(const std::vector<std::string>& params, std::vector<std::string>& info) const;
-    // int32_t OnContinue(AAFwk::WantParams &wantParams) const;
-    void Init(AbilityHandle ability) const;
+  explicit CJAbilityObject(int64_t id) : id_(id) {}
+  ~CJAbilityObject();
+  void OnCreate(const AAFwk::Want &want, const LaunchParam &launchParam) const;
+  // void OnDestroy() const;
+  // void OnSceneCreated(OHOS::Rosen::CJWindowStageImpl* cjWindowStage) const;
+  void
+  OnWindowStageCreated(OHOS::Rosen::CJWindowStageImpl *cjWindowStage) const;
+  // void OnSceneDestroyed() const;
+  void OnForeground(const AAFwk::Want &want) const;
+  // void OnBackground() const;
+  // void OnConfigurationUpdated(const
+  // std::shared_ptr<AppExecFwk::Configuration>& configuration) const; void
+  // OnNewWant(const AAFwk::Want& want, const AAFwk::LaunchParam& launchParam)
+  // const; void Dump(const std::vector<std::string>& params,
+  // std::vector<std::string>& info) const; int32_t OnContinue(AAFwk::WantParams
+  // &wantParams) const;
+  void Init(AbilityHandle ability) const;
 
 private:
-    int64_t id_ = 0;
+  int64_t id_ = 0;
 };
 } // namespace Platform
 } // namespace AbilityRuntime

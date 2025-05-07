@@ -22,81 +22,75 @@
 
 namespace OHOS::Ace::NG {
 
-void NavigatorModelNG::Create()
-{
-    auto* stack = ViewStackProcessor::GetInstance();
-    auto nodeId = stack->ClaimNodeId();
-    ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::NAVIGATOR_ETS_TAG, nodeId);
-    auto frameNode = FrameNode::GetOrCreateFrameNode(
-        V2::NAVIGATOR_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<NavigatorPattern>(); });
-    stack->Push(frameNode);
+void NavigatorModelNG::Create() {
+  auto *stack = ViewStackProcessor::GetInstance();
+  auto nodeId = stack->ClaimNodeId();
+  ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::NAVIGATOR_ETS_TAG, nodeId);
+  auto frameNode =
+      FrameNode::GetOrCreateFrameNode(V2::NAVIGATOR_ETS_TAG, nodeId, []() {
+        return AceType::MakeRefPtr<NavigatorPattern>();
+      });
+  stack->Push(frameNode);
 }
 
-void NavigatorModelNG::SetType(NavigatorType value)
-{
-    auto frameNode = ViewStackProcessor ::GetInstance()->GetMainFrameNode();
-    CHECK_NULL_VOID(frameNode);
-    auto eventHub = frameNode->GetEventHub<NavigatorEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetType(value);
+void NavigatorModelNG::SetType(NavigatorType value) {
+  auto frameNode = ViewStackProcessor ::GetInstance()->GetMainFrameNode();
+  CHECK_NULL_VOID(frameNode);
+  auto eventHub = frameNode->GetEventHub<NavigatorEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetType(value);
 }
 
-void NavigatorModelNG::SetActive(bool active)
-{
-    auto frameNode = ViewStackProcessor ::GetInstance()->GetMainFrameNode();
-    CHECK_NULL_VOID(frameNode);
-    auto eventHub = frameNode->GetEventHub<NavigatorEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetActive(active);
+void NavigatorModelNG::SetActive(bool active) {
+  auto frameNode = ViewStackProcessor ::GetInstance()->GetMainFrameNode();
+  CHECK_NULL_VOID(frameNode);
+  auto eventHub = frameNode->GetEventHub<NavigatorEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetActive(active);
 }
 
-void NavigatorModelNG::SetUri(const std::string& uri)
-{
-    auto frameNode = ViewStackProcessor ::GetInstance()->GetMainFrameNode();
-    CHECK_NULL_VOID(frameNode);
-    auto eventHub = frameNode->GetEventHub<NavigatorEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetUrl(uri);
+void NavigatorModelNG::SetUri(const std::string &uri) {
+  auto frameNode = ViewStackProcessor ::GetInstance()->GetMainFrameNode();
+  CHECK_NULL_VOID(frameNode);
+  auto eventHub = frameNode->GetEventHub<NavigatorEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetUrl(uri);
 }
 
-void NavigatorModelNG::SetParams(const std::string& params)
-{
-    auto frameNode = ViewStackProcessor ::GetInstance()->GetMainFrameNode();
-    CHECK_NULL_VOID(frameNode);
-    auto eventHub = frameNode->GetEventHub<NavigatorEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetParams(params);
+void NavigatorModelNG::SetParams(const std::string &params) {
+  auto frameNode = ViewStackProcessor ::GetInstance()->GetMainFrameNode();
+  CHECK_NULL_VOID(frameNode);
+  auto eventHub = frameNode->GetEventHub<NavigatorEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetParams(params);
 }
 
-void NavigatorModelNG::SetParams(FrameNode* frameNode, const std::string& params)
-{
-    CHECK_NULL_VOID(frameNode);
-    auto eventHub = frameNode->GetEventHub<NavigatorEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetParams(params);
+void NavigatorModelNG::SetParams(FrameNode *frameNode,
+                                 const std::string &params) {
+  CHECK_NULL_VOID(frameNode);
+  auto eventHub = frameNode->GetEventHub<NavigatorEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetParams(params);
 }
 
-void NavigatorModelNG::SetType(FrameNode* frameNode, NavigatorType value)
-{
-    CHECK_NULL_VOID(frameNode);
-    auto eventHub = frameNode->GetEventHub<NavigatorEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetType(value);
+void NavigatorModelNG::SetType(FrameNode *frameNode, NavigatorType value) {
+  CHECK_NULL_VOID(frameNode);
+  auto eventHub = frameNode->GetEventHub<NavigatorEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetType(value);
 }
 
-void NavigatorModelNG::SetUri(FrameNode* frameNode, const std::string& uri)
-{
-    CHECK_NULL_VOID(frameNode);
-    auto eventHub = frameNode->GetEventHub<NavigatorEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetUrl(uri);
+void NavigatorModelNG::SetUri(FrameNode *frameNode, const std::string &uri) {
+  CHECK_NULL_VOID(frameNode);
+  auto eventHub = frameNode->GetEventHub<NavigatorEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetUrl(uri);
 }
 
-void NavigatorModelNG::SetActive(FrameNode* frameNode, bool active)
-{
-    CHECK_NULL_VOID(frameNode);
-    auto eventHub = frameNode->GetEventHub<NavigatorEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetActive(active);
+void NavigatorModelNG::SetActive(FrameNode *frameNode, bool active) {
+  CHECK_NULL_VOID(frameNode);
+  auto eventHub = frameNode->GetEventHub<NavigatorEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetActive(active);
 }
 } // namespace OHOS::Ace::NG

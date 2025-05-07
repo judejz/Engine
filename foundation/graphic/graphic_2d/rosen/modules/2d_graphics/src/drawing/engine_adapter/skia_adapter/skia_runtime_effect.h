@@ -30,32 +30,32 @@ namespace Rosen {
 namespace Drawing {
 class SkiaRuntimeEffect : public RuntimeEffectImpl {
 public:
-    static inline constexpr AdapterType TYPE = AdapterType::SKIA_ADAPTER;
-    static void GlslToSksl(std::string& sksl, std::string& glsl);
+  static inline constexpr AdapterType TYPE = AdapterType::SKIA_ADAPTER;
+  static void GlslToSksl(std::string &sksl, std::string &glsl);
 
-    SkiaRuntimeEffect() noexcept;
-    ~SkiaRuntimeEffect() override {};
+  SkiaRuntimeEffect() noexcept;
+  ~SkiaRuntimeEffect() override{};
 
-    AdapterType GetType() const override
-    {
-        return AdapterType::SKIA_ADAPTER;
-    }
+  AdapterType GetType() const override { return AdapterType::SKIA_ADAPTER; }
 
-    void InitForShader(const std::string& sl, const RuntimeEffectOptions& options) override;
-    void InitForShader(const std::string& sl) override;
-    void InitForES3Shader(const std::string& sl) override;
-    void InitForBlender(const std::string& sl) override;
-    std::shared_ptr<ShaderEffect> MakeShader(std::shared_ptr<Data> uniforms,
-        std::shared_ptr<ShaderEffect> children[], size_t childCount,
-        const Matrix* localMatrix, bool isOpaque) override;
-    sk_sp<SkRuntimeEffect> GetRuntimeEffect() const;
-    /*
-     * @brief  Update the member variable to SkRuntimeEffect, adaptation layer calls.
-     */
-    void SetRuntimeEffect(const sk_sp<SkRuntimeEffect>& skRuntimeEffect);
+  void InitForShader(const std::string &sl,
+                     const RuntimeEffectOptions &options) override;
+  void InitForShader(const std::string &sl) override;
+  void InitForES3Shader(const std::string &sl) override;
+  void InitForBlender(const std::string &sl) override;
+  std::shared_ptr<ShaderEffect>
+  MakeShader(std::shared_ptr<Data> uniforms,
+             std::shared_ptr<ShaderEffect> children[], size_t childCount,
+             const Matrix *localMatrix, bool isOpaque) override;
+  sk_sp<SkRuntimeEffect> GetRuntimeEffect() const;
+  /*
+   * @brief  Update the member variable to SkRuntimeEffect, adaptation layer
+   * calls.
+   */
+  void SetRuntimeEffect(const sk_sp<SkRuntimeEffect> &skRuntimeEffect);
 
 private:
-    sk_sp<SkRuntimeEffect> skRuntimeEffect_;
+  sk_sp<SkRuntimeEffect> skRuntimeEffect_;
 };
 } // namespace Drawing
 } // namespace Rosen

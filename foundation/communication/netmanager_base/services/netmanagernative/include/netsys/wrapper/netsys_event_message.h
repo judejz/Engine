@@ -19,96 +19,78 @@
 #include <map>
 #include <string>
 
-#define NET_SYMBOL_VISIBLE __attribute__ ((visibility("default")))
+#define NET_SYMBOL_VISIBLE __attribute__((visibility("default")))
 namespace OHOS {
 namespace nmd {
 class NET_SYMBOL_VISIBLE NetsysEventMessage {
 public:
-    NetsysEventMessage() = default;
-    ~NetsysEventMessage() = default;
+  NetsysEventMessage() = default;
+  ~NetsysEventMessage() = default;
 
-    enum class Action {
-        UNKNOWN = 0,
-        ADD = 1,
-        REMOVE = 2,
-        CHANGE = 3,
-        LINKUP = 4,
-        LINKDOWN = 5,
-        ADDRESSUPDATE = 6,
-        ADDRESSREMOVED = 7,
-        RDNSS = 8,
-        ROUTEUPDATED = 9,
-        ROUTEREMOVED = 10,
-    };
+  enum class Action {
+    UNKNOWN = 0,
+    ADD = 1,
+    REMOVE = 2,
+    CHANGE = 3,
+    LINKUP = 4,
+    LINKDOWN = 5,
+    ADDRESSUPDATE = 6,
+    ADDRESSREMOVED = 7,
+    RDNSS = 8,
+    ROUTEUPDATED = 9,
+    ROUTEREMOVED = 10,
+  };
 
-    enum class Type {
-        ADDRESS = 0,
-        ALERT_NAME,
-        CSTAMP,
-        FLAGS,
-        GATEWAY,
-        HEX,
-        IFINDEX,
-        INTERFACE,
-        LIFETIME,
-        PREFERRED,
-        ROUTE,
-        SCOPE,
-        SERVERS,
-        SERVICES,
-        TSTAMP,
-        UID,
-        VALID,
-    };
+  enum class Type {
+    ADDRESS = 0,
+    ALERT_NAME,
+    CSTAMP,
+    FLAGS,
+    GATEWAY,
+    HEX,
+    IFINDEX,
+    INTERFACE,
+    LIFETIME,
+    PREFERRED,
+    ROUTE,
+    SCOPE,
+    SERVERS,
+    SERVICES,
+    TSTAMP,
+    UID,
+    VALID,
+  };
 
-    enum class SubSys {
-        UNKNOWN = 0,
-        NET,
-        QLOG,
-        STRICT,
-    };
+  enum class SubSys {
+    UNKNOWN = 0,
+    NET,
+    QLOG,
+    STRICT,
+  };
 
-    inline void SetAction(Action action)
-    {
-        action_ = action;
-    }
+  inline void SetAction(Action action) { action_ = action; }
 
-    inline const Action &GetAction() const
-    {
-        return action_;
-    }
+  inline const Action &GetAction() const { return action_; }
 
-    inline void SetSubSys(const SubSys subSys)
-    {
-        subSys_ = subSys;
-    }
+  inline void SetSubSys(const SubSys subSys) { subSys_ = subSys; }
 
-    inline const SubSys &GetSubSys() const
-    {
-        return subSys_;
-    }
+  inline const SubSys &GetSubSys() const { return subSys_; }
 
-    inline void SetSeq(int32_t seq)
-    {
-        seqNum_ = seq;
-    }
+  inline void SetSeq(int32_t seq) { seqNum_ = seq; }
 
-    inline int32_t GetSeq() const
-    {
-        return seqNum_;
-    }
+  inline int32_t GetSeq() const { return seqNum_; }
 
-    void PushMessage(Type type, const std::string &value);
+  void PushMessage(Type type, const std::string &value);
 
-    const std::string GetMessage(Type type);
+  const std::string GetMessage(Type type);
 
-    void DumpMessage();
+  void DumpMessage();
 
 private:
-    Action action_ = Action::UNKNOWN;
-    SubSys subSys_ = SubSys::UNKNOWN;
-    int32_t seqNum_ = 0;
-    std::map<Type, std::string> messageMap_;
+  Action action_ = Action::UNKNOWN;
+  SubSys subSys_ = SubSys::UNKNOWN;
+  int32_t seqNum_ = 0;
+  std::map<Type, std::string> messageMap_;
 };
 } // namespace nmd
 } // namespace OHOS

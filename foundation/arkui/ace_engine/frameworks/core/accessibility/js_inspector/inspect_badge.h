@@ -20,12 +20,12 @@
 
 namespace OHOS::Ace::Framework {
 class InspectBadge : public InspectNode {
-    DECLARE_ACE_TYPE(InspectBadge, InspectNode);
+  DECLARE_ACE_TYPE(InspectBadge, InspectNode);
 
 public:
-    InspectBadge(NodeId nodeId, const std::string& nodeName);
-    ~InspectBadge() override = default;
-    void PackAttrAndStyle() override;
+  InspectBadge(NodeId nodeId, const std::string &nodeName);
+  ~InspectBadge() override = default;
+  void PackAttrAndStyle() override;
 };
 } // namespace OHOS::Ace::Framework
 

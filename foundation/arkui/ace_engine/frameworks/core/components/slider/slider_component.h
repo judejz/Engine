@@ -25,227 +25,139 @@
 #include "core/components/slider/block_component.h"
 #include "core/components/slider/slider_theme.h"
 #include "core/components/track/track_component.h"
+#include "core/components_v2/common/common_def.h"
 #include "core/pipeline/base/component_group.h"
 #include "core/pipeline/base/element.h"
 #include "core/pipeline/base/render_component.h"
-#include "core/components_v2/common/common_def.h"
 
 namespace OHOS::Ace {
 
 constexpr double HALF = 0.5;
 
-// The slider component manages the step, value, min, max, selectColor and padding.
+// The slider component manages the step, value, min, max, selectColor and
+// padding.
 class ACE_EXPORT SliderComponent : public RenderComponent {
-    DECLARE_ACE_TYPE(SliderComponent, RenderComponent);
+  DECLARE_ACE_TYPE(SliderComponent, RenderComponent);
 
 public:
-    SliderComponent(double value, double step, double min, double max);
-    ~SliderComponent() override = default;
+  SliderComponent(double value, double step, double min, double max);
+  ~SliderComponent() override = default;
 
-    RefPtr<Element> CreateElement() override;
-    RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
 
-    void SetThemeStyle(const RefPtr<SliderTheme>& theme);
-    void InitStyle(const RefPtr<SliderTheme>& theme);
+  void SetThemeStyle(const RefPtr<SliderTheme> &theme);
+  void InitStyle(const RefPtr<SliderTheme> &theme);
 
-    double GetMinValue() const
-    {
-        return data_.GetMinValue();
+  double GetMinValue() const { return data_.GetMinValue(); }
+
+  double GetMaxValue() const { return data_.GetMaxValue(); }
+
+  double GetStep() const { return data_.GetStepValue(); }
+
+  double GetValue() const { return data_.GetValue(); }
+
+  RefPtr<TrackComponent> GetTrack() const { return track_; }
+
+  RefPtr<BlockComponent> GetBlock() const { return block_; }
+
+  const EventMarker &GetOnMoveEndEventId() const { return onMoveEndEventId_; }
+
+  void SetOnMoveEndEventId(const EventMarker &methodId) {
+    onMoveEndEventId_ = methodId;
+  }
+
+  const EventMarker &GetOnMovingEventId() const { return onMovingEventId_; }
+
+  void SetOnMovingEventId(const EventMarker &methodId) {
+    onMovingEventId_ = methodId;
+  }
+
+  void SetBlock(const RefPtr<BlockComponent> &block) { block_ = block; }
+
+  void SetTrack(const RefPtr<TrackComponent> &track) { track_ = track; }
+
+  void SetCurrentValue(const double newValue) { data_.SetValue(newValue); }
+
+  void SetMinValue(const double minValue) { data_.SetMinValue(minValue); }
+
+  void SetMaxValue(const double minValue) { data_.SetMaxValue(minValue); }
+
+  void SetStepValue(const double minValue) { data_.SetStepValue(minValue); }
+
+  double MoveSteps(const int32_t num) { return data_.MoveSteps(num); }
+
+  void SetTextDirection(TextDirection direction) override {
+    RenderComponent::SetTextDirection(direction);
+    track_->SetTextDirection(direction);
+  }
+
+  const RefPtr<RotationController> &GetRotationController() const {
+    return rotationController_;
+  }
+
+  void SetDisable(bool disable) { isDisable_ = disable; }
+
+  bool GetDisable() const { return isDisable_; }
+
+  SliderMode GetSliderMode() const { return mode_; }
+
+  void SetSliderMode(SliderMode mode) {
+    mode_ = mode;
+    if (theme_) {
+      InitStyle(theme_);
     }
+  }
 
-    double GetMaxValue() const
-    {
-        return data_.GetMaxValue();
-    }
+  void SetShowTips(bool showTips) { showTips_ = showTips; }
 
-    double GetStep() const
-    {
-        return data_.GetStepValue();
-    }
+  bool NeedShowTips() const { return showTips_; }
 
-    double GetValue() const
-    {
-        return data_.GetValue();
-    }
+  void SetShowSteps(bool showSteps) { showSteps_ = showSteps; }
 
-    RefPtr<TrackComponent> GetTrack() const
-    {
-        return track_;
-    }
+  bool NeedShowSteps() const { return showSteps_; }
 
-    RefPtr<BlockComponent> GetBlock() const
-    {
-        return block_;
-    }
+  void SetDirection(Axis axis) {
+    axis_ = axis;
+    track_->SetDirection(axis_);
+  }
 
-    const EventMarker& GetOnMoveEndEventId() const
-    {
-        return onMoveEndEventId_;
-    }
+  Axis GetDirection() const { return axis_; }
 
-    void SetOnMoveEndEventId(const EventMarker& methodId)
-    {
-        onMoveEndEventId_ = methodId;
-    }
+  bool IsReverse() const { return isReverse_; }
 
-    const EventMarker& GetOnMovingEventId() const
-    {
-        return onMovingEventId_;
-    }
+  void SetReverse(bool isReverse) {
+    isReverse_ = isReverse;
+    track_->SetReverse(isReverse_);
+  }
 
-    void SetOnMovingEventId(const EventMarker& methodId)
-    {
-        onMovingEventId_ = methodId;
-    }
+  const Dimension &GetThickness() const { return thickness_; }
 
-    void SetBlock(const RefPtr<BlockComponent>& block)
-    {
-        block_ = block;
-    }
+  void SetThickness(const Dimension &thickness) { thickness_ = thickness; }
 
-    void SetTrack(const RefPtr<TrackComponent>& track)
-    {
-        track_ = track;
-    }
+  HoverAnimationType GetMouseAnimationType() const { return animationType_; }
+  void SetMouseAnimationType(HoverAnimationType animationType) {
+    animationType_ = animationType;
+  }
 
-    void SetCurrentValue(const double newValue)
-    {
-        data_.SetValue(newValue);
-    }
-
-    void SetMinValue(const double minValue)
-    {
-        data_.SetMinValue(minValue);
-    }
-
-    void SetMaxValue(const double minValue)
-    {
-        data_.SetMaxValue(minValue);
-    }
-
-    void SetStepValue(const double minValue)
-    {
-        data_.SetStepValue(minValue);
-    }
-
-    double MoveSteps(const int32_t num)
-    {
-        return data_.MoveSteps(num);
-    }
-
-    void SetTextDirection(TextDirection direction) override
-    {
-        RenderComponent::SetTextDirection(direction);
-        track_->SetTextDirection(direction);
-    }
-
-    const RefPtr<RotationController>& GetRotationController() const
-    {
-        return rotationController_;
-    }
-
-    void SetDisable(bool disable)
-    {
-        isDisable_ = disable;
-    }
-
-    bool GetDisable() const
-    {
-        return isDisable_;
-    }
-
-    SliderMode GetSliderMode() const
-    {
-        return mode_;
-    }
-
-    void SetSliderMode(SliderMode mode)
-    {
-        mode_ = mode;
-        if (theme_) {
-            InitStyle(theme_);
-        }
-    }
-
-    void SetShowTips(bool showTips)
-    {
-        showTips_ = showTips;
-    }
-
-    bool NeedShowTips() const
-    {
-        return showTips_;
-    }
-
-    void SetShowSteps(bool showSteps)
-    {
-        showSteps_ = showSteps;
-    }
-
-    bool NeedShowSteps() const
-    {
-        return showSteps_;
-    }
-
-    void SetDirection(Axis axis)
-    {
-        axis_ = axis;
-        track_->SetDirection(axis_);
-    }
-
-    Axis GetDirection() const
-    {
-        return axis_;
-    }
-
-    bool IsReverse() const
-    {
-        return isReverse_;
-    }
-
-    void SetReverse(bool isReverse)
-    {
-        isReverse_ = isReverse;
-        track_->SetReverse(isReverse_);
-    }
-
-    const Dimension& GetThickness() const
-    {
-        return thickness_;
-    }
-
-    void SetThickness(const Dimension& thickness)
-    {
-        thickness_ = thickness;
-    }
-
-    HoverAnimationType GetMouseAnimationType() const
-    {
-        return animationType_;
-    }
-    void SetMouseAnimationType(HoverAnimationType animationType)
-    {
-        animationType_ = animationType;
-    }
-
-    ACE_DEFINE_COMPONENT_EVENT(OnChange, void(double, int));
+  ACE_DEFINE_COMPONENT_EVENT(OnChange, void(double, int));
 
 private:
-    ProgressData data_;
-    RefPtr<BlockComponent> block_;
-    RefPtr<TrackComponent> track_;
-    EventMarker onMoveEndEventId_;
-    EventMarker onMovingEventId_;
-    bool isDisable_ = false;
-    bool showTips_ = false;
-    bool showSteps_ = false;
-    bool isReverse_ = false;
-    SliderMode mode_ = SliderMode::OUTSET;
-    RefPtr<RotationController> rotationController_;
-    Axis axis_ = Axis::HORIZONTAL;
-    Dimension thickness_;
-    RefPtr<SliderTheme> theme_;
-    HoverAnimationType animationType_ = HoverAnimationType::NONE;
+  ProgressData data_;
+  RefPtr<BlockComponent> block_;
+  RefPtr<TrackComponent> track_;
+  EventMarker onMoveEndEventId_;
+  EventMarker onMovingEventId_;
+  bool isDisable_ = false;
+  bool showTips_ = false;
+  bool showSteps_ = false;
+  bool isReverse_ = false;
+  SliderMode mode_ = SliderMode::OUTSET;
+  RefPtr<RotationController> rotationController_;
+  Axis axis_ = Axis::HORIZONTAL;
+  Dimension thickness_;
+  RefPtr<SliderTheme> theme_;
+  HoverAnimationType animationType_ = HoverAnimationType::NONE;
 };
 
 } // namespace OHOS::Ace

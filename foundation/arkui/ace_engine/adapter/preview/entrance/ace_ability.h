@@ -39,87 +39,85 @@ namespace OHOS::Rosen {
 class Window;
 class IAvoidAreaChangedListener;
 class IIgnoreViewSafeAreaListener;
-}
+} // namespace OHOS::Rosen
 
 namespace OHOS::Ace::Platform {
 
 struct ConfigChanges {
-    bool watchLocale = false;
-    bool watchLayout = false;
-    bool watchFontSize = false;
-    bool watchOrientation = false;
-    bool watchDensity = false;
+  bool watchLocale = false;
+  bool watchLayout = false;
+  bool watchFontSize = false;
+  bool watchOrientation = false;
+  bool watchDensity = false;
 };
 
 struct SystemParams {
-    int32_t deviceWidth { 0 };
-    int32_t deviceHeight { 0 };
-    bool isRound = false;
-    double density { 1.0 };
-    std::string language = "zh";
-    std::string region = "CN";
-    std::string script = "";
-    OHOS::Ace::DeviceType deviceType { DeviceType::PHONE };
-    OHOS::Ace::ColorMode colorMode { ColorMode::LIGHT };
-    OHOS::Ace::DeviceOrientation orientation { DeviceOrientation::PORTRAIT };
+  int32_t deviceWidth{0};
+  int32_t deviceHeight{0};
+  bool isRound = false;
+  double density{1.0};
+  std::string language = "zh";
+  std::string region = "CN";
+  std::string script = "";
+  OHOS::Ace::DeviceType deviceType{DeviceType::PHONE};
+  OHOS::Ace::ColorMode colorMode{ColorMode::LIGHT};
+  OHOS::Ace::DeviceOrientation orientation{DeviceOrientation::PORTRAIT};
 };
 
 class ACE_FORCE_EXPORT AceAbility {
 public:
-    explicit AceAbility(const AceRunArgs& runArgs);
-    ~AceAbility();
+  explicit AceAbility(const AceRunArgs &runArgs);
+  ~AceAbility();
 
-    // Be called in Previewer frontend thread, which is not ACE platform thread.
-    static std::unique_ptr<AceAbility> CreateInstance(AceRunArgs& runArgs);
-    void SetMockModuleList(const std::map<std::string, std::string>& mockJsonInfo);
-    void InitEnv();
-    void InitializeClipboard() const;
-    void OnBackPressed() const;
-    bool OnInputEvent(const std::shared_ptr<MMI::KeyEvent>& keyEvent) const;
-    bool OnInputEvent(const std::shared_ptr<MMI::PointerEvent>& pointerEvent) const;
-    bool OnInputEvent(const std::shared_ptr<MMI::AxisEvent>& axisEvent) const;
-    bool OnInputMethodEvent(const unsigned int codePoint) const;
+  // Be called in Previewer frontend thread, which is not ACE platform thread.
+  static std::unique_ptr<AceAbility> CreateInstance(AceRunArgs &runArgs);
+  void
+  SetMockModuleList(const std::map<std::string, std::string> &mockJsonInfo);
+  void InitEnv();
+  void InitializeClipboard() const;
+  void OnBackPressed() const;
+  bool OnInputEvent(const std::shared_ptr<MMI::KeyEvent> &keyEvent) const;
+  bool
+  OnInputEvent(const std::shared_ptr<MMI::PointerEvent> &pointerEvent) const;
+  bool OnInputEvent(const std::shared_ptr<MMI::AxisEvent> &axisEvent) const;
+  bool OnInputMethodEvent(const unsigned int codePoint) const;
 
-    void OnConfigurationChanged(const DeviceConfig& newConfig);
-    void SurfaceChanged(
-        const DeviceOrientation& orientation, const double& resolution, int32_t& width, int32_t& height,
-        WindowSizeChangeReason type = WindowSizeChangeReason::UNDEFINED);
-    void ReplacePage(const std::string& url, const std::string& params);
-    void LoadDocument(const std::string& url, const std::string& componentName, SystemParams& systemParams);
+  void OnConfigurationChanged(const DeviceConfig &newConfig);
+  void SurfaceChanged(
+      const DeviceOrientation &orientation, const double &resolution,
+      int32_t &width, int32_t &height,
+      WindowSizeChangeReason type = WindowSizeChangeReason::UNDEFINED);
+  void ReplacePage(const std::string &url, const std::string &params);
+  void LoadDocument(const std::string &url, const std::string &componentName,
+                    SystemParams &systemParams);
 
-    std::string GetJSONTree();
-    std::string GetDefaultJSONTree();
-    bool OperateComponent(const std::string& attrsJson);
-    void SetWindow(sptr<OHOS::Rosen::Window> rsWindow);
-    sptr<OHOS::Rosen::Window> GetWindow();
+  std::string GetJSONTree();
+  std::string GetDefaultJSONTree();
+  bool OperateComponent(const std::string &attrsJson);
+  void SetWindow(sptr<OHOS::Rosen::Window> rsWindow);
+  sptr<OHOS::Rosen::Window> GetWindow();
 
-    std::string GetBundleName()
-    {
-        return bundleName_;
-    }
+  std::string GetBundleName() { return bundleName_; }
 
-    std::string GetModuleName()
-    {
-        return moduleName_;
-    }
+  std::string GetModuleName() { return moduleName_; }
 
 private:
-    void InitializeAppInfo();
-    void SetConfigChanges(const std::string& configChanges);
+  void InitializeAppInfo();
+  void SetConfigChanges(const std::string &configChanges);
 
-    AceRunArgs runArgs_;
-    ConfigChanges configChanges_;
-    sptr<OHOS::Rosen::Window> rsWindow_;
-    sptr<OHOS::Rosen::IAvoidAreaChangedListener> avoidAreaChangedListener_;
-    sptr<OHOS::Rosen::IIgnoreViewSafeAreaListener> ignoreViewSafeAreaListener_;
+  AceRunArgs runArgs_;
+  ConfigChanges configChanges_;
+  sptr<OHOS::Rosen::Window> rsWindow_;
+  sptr<OHOS::Rosen::IAvoidAreaChangedListener> avoidAreaChangedListener_;
+  sptr<OHOS::Rosen::IIgnoreViewSafeAreaListener> ignoreViewSafeAreaListener_;
 
-    std::string bundleName_;
-    std::string moduleName_;
-    std::string compileMode_;
-    int32_t compatibleVersion_ = 0;
-    bool installationFree_ = false;
-    uint32_t labelId_ = 0;
-    bool useNewPipeline_ = true;
+  std::string bundleName_;
+  std::string moduleName_;
+  std::string compileMode_;
+  int32_t compatibleVersion_ = 0;
+  bool installationFree_ = false;
+  uint32_t labelId_ = 0;
+  bool useNewPipeline_ = true;
 };
 
 } // namespace OHOS::Ace::Platform

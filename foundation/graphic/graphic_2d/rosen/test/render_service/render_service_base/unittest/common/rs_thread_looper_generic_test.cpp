@@ -25,10 +25,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSThreadLooperGenericTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSThreadLooperGenericTest::SetUpTestCase() {}
@@ -42,13 +42,12 @@ void RSThreadLooperGenericTest::TearDown() {}
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSThreadLooperGenericTest, Create001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create
-     */
-    auto rsThreadLooperGeneric = RSThreadLooper::Create();
-    ASSERT_NE(rsThreadLooperGeneric, nullptr);
+HWTEST_F(RSThreadLooperGenericTest, Create001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create
+   */
+  auto rsThreadLooperGeneric = RSThreadLooper::Create();
+  ASSERT_NE(rsThreadLooperGeneric, nullptr);
 }
 
 /**
@@ -57,11 +56,10 @@ HWTEST_F(RSThreadLooperGenericTest, Create001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issuesI9OX7J
  */
-HWTEST_F(RSThreadLooperGenericTest, ProcessOneMessageTest, TestSize.Level1)
-{
-    auto rsThreadLooperGeneric = std::make_shared<RSThreadLooperGeneric>();
-    rsThreadLooperGeneric->ProcessOneMessage(0);
-    EXPECT_NE(rsThreadLooperGeneric->looper_, nullptr);
+HWTEST_F(RSThreadLooperGenericTest, ProcessOneMessageTest, TestSize.Level1) {
+  auto rsThreadLooperGeneric = std::make_shared<RSThreadLooperGeneric>();
+  rsThreadLooperGeneric->ProcessOneMessage(0);
+  EXPECT_NE(rsThreadLooperGeneric->looper_, nullptr);
 }
 
 /**
@@ -70,11 +68,10 @@ HWTEST_F(RSThreadLooperGenericTest, ProcessOneMessageTest, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issuesI9OX7J
  */
-HWTEST_F(RSThreadLooperGenericTest, ProcessAllMessagesTest, TestSize.Level1)
-{
-    auto rsThreadLooperGeneric = std::make_shared<RSThreadLooperGeneric>();
-    rsThreadLooperGeneric->ProcessAllMessages(0);
-    EXPECT_NE(rsThreadLooperGeneric->looper_, nullptr);
+HWTEST_F(RSThreadLooperGenericTest, ProcessAllMessagesTest, TestSize.Level1) {
+  auto rsThreadLooperGeneric = std::make_shared<RSThreadLooperGeneric>();
+  rsThreadLooperGeneric->ProcessAllMessages(0);
+  EXPECT_NE(rsThreadLooperGeneric->looper_, nullptr);
 }
 
 /**
@@ -83,10 +80,9 @@ HWTEST_F(RSThreadLooperGenericTest, ProcessAllMessagesTest, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issuesI9OX7J
  */
-HWTEST_F(RSThreadLooperGenericTest, WakeUpTest, TestSize.Level1)
-{
-    auto rsThreadLooperGeneric = std::make_shared<RSThreadLooperGeneric>();
-    rsThreadLooperGeneric->WakeUp();
-    EXPECT_TRUE(rsThreadLooperGeneric->looper_->wakeup_);
+HWTEST_F(RSThreadLooperGenericTest, WakeUpTest, TestSize.Level1) {
+  auto rsThreadLooperGeneric = std::make_shared<RSThreadLooperGeneric>();
+  rsThreadLooperGeneric->WakeUp();
+  EXPECT_TRUE(rsThreadLooperGeneric->looper_->wakeup_);
 }
 } // namespace OHOS::Rosen

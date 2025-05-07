@@ -19,8 +19,8 @@
 #include "core/interfaces/native/node/node_api.h"
 
 namespace OHOS::Ace::NG::NodeModifier {
-const ArkUIPathModifier* GetPathModifier();
-const CJUIPathModifier* GetCJUIPathModifier();
-}
+const ArkUIPathModifier *GetPathModifier();
+const CJUIPathModifier *GetCJUIPathModifier();
+} // namespace OHOS::Ace::NG::NodeModifier
 
 #endif // FRAMEWORKS_INTERFACE_INNER_API_NATIVE_NODE_PATH_MODIFIER_H

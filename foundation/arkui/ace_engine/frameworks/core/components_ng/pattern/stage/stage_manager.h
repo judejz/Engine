@@ -31,81 +31,84 @@ class OverlayManager;
 
 // StageManager is the base class for root render node to perform page switch.
 class ACE_FORCE_EXPORT StageManager : public virtual AceType {
-    DECLARE_ACE_TYPE(StageManager, AceType);
+  DECLARE_ACE_TYPE(StageManager, AceType);
 
 public:
-    explicit StageManager(const RefPtr<FrameNode>& stage);
-    ~StageManager() override = default;
+  explicit StageManager(const RefPtr<FrameNode> &stage);
+  ~StageManager() override = default;
 
-    // PushUrl and ReplaceUrl both use PushPage function
-    virtual bool PushPage(const RefPtr<FrameNode>& node, bool needHideLast = true, bool needTransition = true);
-    virtual bool PopPage(bool needShowNext = true, bool needTransition = true);
-    virtual bool PopPageToIndex(int32_t index, bool needShowNext = true, bool needTransition = true);
-    virtual bool CleanPageStack();
-    virtual bool MovePageToFront(const RefPtr<FrameNode>& node, bool needHideLast = true, bool needTransition = true);
+  // PushUrl and ReplaceUrl both use PushPage function
+  virtual bool PushPage(const RefPtr<FrameNode> &node, bool needHideLast = true,
+                        bool needTransition = true);
+  virtual bool PopPage(bool needShowNext = true, bool needTransition = true);
+  virtual bool PopPageToIndex(int32_t index, bool needShowNext = true,
+                              bool needTransition = true);
+  virtual bool CleanPageStack();
+  virtual bool MovePageToFront(const RefPtr<FrameNode> &node,
+                               bool needHideLast = true,
+                               bool needTransition = true);
 
-    virtual void StartTransition(const RefPtr<FrameNode>& srcPage, const RefPtr<FrameNode>& destPage, RouteType type);
+  virtual void StartTransition(const RefPtr<FrameNode> &srcPage,
+                               const RefPtr<FrameNode> &destPage,
+                               RouteType type);
 
-    void PageChangeCloseKeyboard();
+  void PageChangeCloseKeyboard();
 
-    static void FirePageHide(const RefPtr<UINode>& node, PageTransitionType transitionType = PageTransitionType::NONE);
-    static void FirePageShow(const RefPtr<UINode>& node, PageTransitionType transitionType = PageTransitionType::NONE,
-        bool needFocus = true);
+  static void
+  FirePageHide(const RefPtr<UINode> &node,
+               PageTransitionType transitionType = PageTransitionType::NONE);
+  static void
+  FirePageShow(const RefPtr<UINode> &node,
+               PageTransitionType transitionType = PageTransitionType::NONE,
+               bool needFocus = true);
 
-    virtual RefPtr<FrameNode> GetLastPage() const;
-    RefPtr<FrameNode> GetPageById(int32_t pageId);
-    const RefPtr<FrameNode> GetStageNode() const
-    {
-        return stageNode_;
-    }
+  virtual RefPtr<FrameNode> GetLastPage() const;
+  RefPtr<FrameNode> GetPageById(int32_t pageId);
+  const RefPtr<FrameNode> GetStageNode() const { return stageNode_; }
 
-    void ReloadStage();
+  void ReloadStage();
 
-    virtual RefPtr<FrameNode> GetLastPageWithTransition() const;
-    virtual RefPtr<FrameNode> GetPrevPageWithTransition() const;
+  virtual RefPtr<FrameNode> GetLastPageWithTransition() const;
+  virtual RefPtr<FrameNode> GetPrevPageWithTransition() const;
 
-    virtual RefPtr<FrameNode> GetFocusPage() const
-    {
-        return nullptr;
-    }
+  virtual RefPtr<FrameNode> GetFocusPage() const { return nullptr; }
 
-    void SetStageInTrasition (bool stageInTrasition) {
-        stageInTrasition_ = stageInTrasition;
-    }
+  void SetStageInTrasition(bool stageInTrasition) {
+    stageInTrasition_ = stageInTrasition;
+  }
 
 #if defined(ENABLE_SPLIT_MODE)
-    bool IsNewPageReplacing() const
-    {
-        return isNewPageReplacing_;
-    }
+  bool IsNewPageReplacing() const { return isNewPageReplacing_; }
 
-    void SetIsNewPageReplacing(bool replacing)
-    {
-        isNewPageReplacing_ = replacing;
-    }
+  void SetIsNewPageReplacing(bool replacing) {
+    isNewPageReplacing_ = replacing;
+  }
 #endif
 
-    virtual void SyncPageSafeArea(bool keyboardSafeArea);
-    
-    virtual bool CheckPageFocus();
+  virtual void SyncPageSafeArea(bool keyboardSafeArea);
+
+  virtual bool CheckPageFocus();
 
 protected:
-    // ace performance check
-    void PerformanceCheck(const RefPtr<FrameNode>& pageNode, int64_t vsyncTimeout, std::string path);
-    void StopPageTransition();
-    void FireAutoSave(const RefPtr<FrameNode>& outPageNode, const RefPtr<FrameNode>& inPageNode);
-    void AddPageTransitionTrace(const RefPtr<FrameNode>& srcPage, const RefPtr<FrameNode>& destPage);
+  // ace performance check
+  void PerformanceCheck(const RefPtr<FrameNode> &pageNode, int64_t vsyncTimeout,
+                        std::string path);
+  void StopPageTransition();
+  void FireAutoSave(const RefPtr<FrameNode> &outPageNode,
+                    const RefPtr<FrameNode> &inPageNode);
+  void AddPageTransitionTrace(const RefPtr<FrameNode> &srcPage,
+                              const RefPtr<FrameNode> &destPage);
 
-    RefPtr<FrameNode> stageNode_;
-    RefPtr<StagePattern> stagePattern_;
-    WeakPtr<FrameNode> destPageNode_;
-    WeakPtr<FrameNode> srcPageNode_;
-    bool stageInTrasition_ = false;
+  RefPtr<FrameNode> stageNode_;
+  RefPtr<StagePattern> stagePattern_;
+  WeakPtr<FrameNode> destPageNode_;
+  WeakPtr<FrameNode> srcPageNode_;
+  bool stageInTrasition_ = false;
 #if defined(ENABLE_SPLIT_MODE)
-    bool isNewPageReplacing_ = false;
+  bool isNewPageReplacing_ = false;
 #endif
 
-    ACE_DISALLOW_COPY_AND_MOVE(StageManager);
+  ACE_DISALLOW_COPY_AND_MOVE(StageManager);
 };
 } // namespace OHOS::Ace::NG
 

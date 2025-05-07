@@ -29,105 +29,89 @@ namespace OHOS::Ace {
  * using HyperlinkTheme::Builder.
  */
 class HyperlinkTheme : public virtual Theme {
-    DECLARE_ACE_TYPE(HyperlinkTheme, Theme);
+  DECLARE_ACE_TYPE(HyperlinkTheme, Theme);
 
 public:
-    class Builder {
-    public:
-        Builder() = default;
-        ~Builder() = default;
+  class Builder {
+  public:
+    Builder() = default;
+    ~Builder() = default;
 
-        RefPtr<HyperlinkTheme> Build(const RefPtr<ThemeConstants>& themeConstants) const
-        {
-            RefPtr<HyperlinkTheme> theme = AceType::Claim(new HyperlinkTheme());
-            if (!themeConstants) {
-                return theme;
-            }
-            theme->textSelectedDecoration_ = TextDecoration::UNDERLINE;
-            theme->textUnSelectedDecoration_ = TextDecoration::NONE;
-            ParsePattern(themeConstants, theme);
-            return theme;
-        }
-
-    private:
-        void ParsePattern(const RefPtr<ThemeConstants>& themeConstants, const RefPtr<HyperlinkTheme>& theme) const
-        {
-            RefPtr<ThemeStyle> pattern = themeConstants->GetPatternByName(THEME_PATTERN_HYPERLINK);
-            if (!pattern) {
-                LOGW("find pattern of hyperlink fail");
-                return;
-            }
-            theme->textColor_ = pattern->GetAttr<Color>("text_color", Color(0xff007dff));
-            theme->textTouchedColor_ = pattern->GetAttr<Color>("text_touched_color", Color(0x19182431));
-            theme->textLinkedColor_ = pattern->GetAttr<Color>("text_linked_color", Color(0x66182431));
-            theme->opacity_ = pattern->GetAttr<double>("text_disabled_opacity", 0.0);
-            theme->textDisabledColor_ = pattern->GetAttr<Color>("text_color", Color(0xff007dff))
-                .BlendOpacity(theme->opacity_);
-            theme->textFocusedColor_ = pattern->GetAttr<Color>("text_focused_color", Color(0xff007dff));
-            auto draggable = pattern->GetAttr<std::string>("draggable", "0");
-            theme->draggable_ = StringUtils::StringToInt(draggable);
-        }
-    };
-
-    ~HyperlinkTheme() override = default;
-
-    double GetOpacity() const
-    {
-        return opacity_;
+    RefPtr<HyperlinkTheme>
+    Build(const RefPtr<ThemeConstants> &themeConstants) const {
+      RefPtr<HyperlinkTheme> theme = AceType::Claim(new HyperlinkTheme());
+      if (!themeConstants) {
+        return theme;
+      }
+      theme->textSelectedDecoration_ = TextDecoration::UNDERLINE;
+      theme->textUnSelectedDecoration_ = TextDecoration::NONE;
+      ParsePattern(themeConstants, theme);
+      return theme;
     }
 
-    bool GetDraggable() const
-    {
-        return draggable_;
+  private:
+    void ParsePattern(const RefPtr<ThemeConstants> &themeConstants,
+                      const RefPtr<HyperlinkTheme> &theme) const {
+      RefPtr<ThemeStyle> pattern =
+          themeConstants->GetPatternByName(THEME_PATTERN_HYPERLINK);
+      if (!pattern) {
+        LOGW("find pattern of hyperlink fail");
+        return;
+      }
+      theme->textColor_ =
+          pattern->GetAttr<Color>("text_color", Color(0xff007dff));
+      theme->textTouchedColor_ =
+          pattern->GetAttr<Color>("text_touched_color", Color(0x19182431));
+      theme->textLinkedColor_ =
+          pattern->GetAttr<Color>("text_linked_color", Color(0x66182431));
+      theme->opacity_ = pattern->GetAttr<double>("text_disabled_opacity", 0.0);
+      theme->textDisabledColor_ =
+          pattern->GetAttr<Color>("text_color", Color(0xff007dff))
+              .BlendOpacity(theme->opacity_);
+      theme->textFocusedColor_ =
+          pattern->GetAttr<Color>("text_focused_color", Color(0xff007dff));
+      auto draggable = pattern->GetAttr<std::string>("draggable", "0");
+      theme->draggable_ = StringUtils::StringToInt(draggable);
     }
+  };
 
-    const Color& GetTextColor() const
-    {
-        return textColor_;
-    }
+  ~HyperlinkTheme() override = default;
 
-    const Color& GetTextTouchedColor() const
-    {
-        return textTouchedColor_;
-    }
+  double GetOpacity() const { return opacity_; }
 
-    const Color& GetTextLinkedColor() const
-    {
-        return textLinkedColor_;
-    }
+  bool GetDraggable() const { return draggable_; }
 
-    const Color& GetTextDisabledColor() const
-    {
-        return textDisabledColor_;
-    }
+  const Color &GetTextColor() const { return textColor_; }
 
-    const Color& GetTextFocusedColor() const
-    {
-        return textFocusedColor_;
-    }
+  const Color &GetTextTouchedColor() const { return textTouchedColor_; }
 
-    TextDecoration GetTextSelectedDecoration() const
-    {
-        return textSelectedDecoration_;
-    }
+  const Color &GetTextLinkedColor() const { return textLinkedColor_; }
 
-    TextDecoration GetTextUnSelectedDecoration() const
-    {
-        return textUnSelectedDecoration_;
-    }
+  const Color &GetTextDisabledColor() const { return textDisabledColor_; }
+
+  const Color &GetTextFocusedColor() const { return textFocusedColor_; }
+
+  TextDecoration GetTextSelectedDecoration() const {
+    return textSelectedDecoration_;
+  }
+
+  TextDecoration GetTextUnSelectedDecoration() const {
+    return textUnSelectedDecoration_;
+  }
+
 protected:
-    HyperlinkTheme() = default;
+  HyperlinkTheme() = default;
 
 private:
-    bool draggable_ = false;
-    double opacity_;
-    Color textColor_;
-    Color textTouchedColor_;
-    Color textLinkedColor_;
-    Color textDisabledColor_;
-    Color textFocusedColor_;
-    TextDecoration textSelectedDecoration_;
-    TextDecoration textUnSelectedDecoration_;
+  bool draggable_ = false;
+  double opacity_;
+  Color textColor_;
+  Color textTouchedColor_;
+  Color textLinkedColor_;
+  Color textDisabledColor_;
+  Color textFocusedColor_;
+  TextDecoration textSelectedDecoration_;
+  TextDecoration textUnSelectedDecoration_;
 };
 } // namespace OHOS::Ace
 

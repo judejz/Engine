@@ -17,13 +17,12 @@
 #include "render_service_client/core/ui/rs_node.h"
 
 namespace OHOS::Ace {
-void RosenRenderToolBar::Update(const RefPtr<Component>& component)
-{
-    RenderToolBar::Update(component);
-    auto rsNode = GetRSNode();
-    if (rsNode == nullptr) {
-        return;
-    }
-    rsNode->SetClipToFrame(true);
+void RosenRenderToolBar::Update(const RefPtr<Component> &component) {
+  RenderToolBar::Update(component);
+  auto rsNode = GetRSNode();
+  if (rsNode == nullptr) {
+    return;
+  }
+  rsNode->SetClipToFrame(true);
 }
 } // namespace OHOS::Ace

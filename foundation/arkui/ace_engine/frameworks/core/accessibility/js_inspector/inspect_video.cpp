@@ -18,19 +18,18 @@
 #include "frameworks/bridge/common/utils/utils.h"
 
 namespace OHOS::Ace::Framework {
-InspectVideo::InspectVideo(NodeId nodeId, const std::string& nodeName) : InspectNode(nodeId, nodeName) {
-}
+InspectVideo::InspectVideo(NodeId nodeId, const std::string &nodeName)
+    : InspectNode(nodeId, nodeName) {}
 
-void InspectVideo::PackAttrAndStyle()
-{
-    // add for the attrs
-    attrs_.insert(std::make_pair("muted", "false"));
-    attrs_.insert(std::make_pair("autoplay", "false"));
-    attrs_.insert(std::make_pair("controls", "true"));
-    attrs_.insert(std::make_pair("disabled", "false"));
-    attrs_.insert(std::make_pair("focusable", "true"));
+void InspectVideo::PackAttrAndStyle() {
+  // add for the attrs
+  attrs_.insert(std::make_pair("muted", "false"));
+  attrs_.insert(std::make_pair("autoplay", "false"));
+  attrs_.insert(std::make_pair("controls", "true"));
+  attrs_.insert(std::make_pair("disabled", "false"));
+  attrs_.insert(std::make_pair("focusable", "true"));
 
-    // add for the styles
-    styles_.insert(std::make_pair("object-fit", "contain"));
+  // add for the styles
+  styles_.insert(std::make_pair("object-fit", "contain"));
 }
 } // namespace OHOS::Ace::Framework

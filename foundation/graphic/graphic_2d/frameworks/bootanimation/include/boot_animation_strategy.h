@@ -22,21 +22,22 @@
 namespace OHOS {
 class BootAnimationStrategy {
 public:
-    BootAnimationStrategy() = default;
+  BootAnimationStrategy() = default;
 
-    virtual ~BootAnimationStrategy() = default;
+  virtual ~BootAnimationStrategy() = default;
 
-    virtual void Display(int32_t duration, std::vector<BootAnimationConfig>& configs) {};
+  virtual void Display(int32_t duration,
+                       std::vector<BootAnimationConfig> &configs){};
 
-    bool CheckExitAnimation();
+  bool CheckExitAnimation();
 
-    bool CheckNeedOtaCompile() const;
+  bool CheckNeedOtaCompile() const;
 
 public:
-    std::shared_ptr<BootCompileProgress> bootCompileProgress_;
+  std::shared_ptr<BootCompileProgress> bootCompileProgress_;
 
 private:
-    bool isAnimationEnd_ = false;
+  bool isAnimationEnd_ = false;
 };
 } // namespace OHOS
 

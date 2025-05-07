@@ -19,14 +19,13 @@
 
 namespace OHOS::Ace {
 
-void RosenRenderGrid::Update(const RefPtr<Component>& component)
-{
-    RenderGrid::Update(component);
-    auto rsNode = GetRSNode();
-    if (rsNode == nullptr) {
-        return;
-    }
-    rsNode->SetClipToFrame(true);
+void RosenRenderGrid::Update(const RefPtr<Component> &component) {
+  RenderGrid::Update(component);
+  auto rsNode = GetRSNode();
+  if (rsNode == nullptr) {
+    return;
+  }
+  rsNode->SetClipToFrame(true);
 }
 
 } // namespace OHOS::Ace

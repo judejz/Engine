@@ -20,12 +20,12 @@
 
 namespace OHOS::Ace::Framework {
 class InspectDivider : public InspectNode {
-    DECLARE_ACE_TYPE(InspectDivider, InspectNode);
+  DECLARE_ACE_TYPE(InspectDivider, InspectNode);
 
 public:
-    InspectDivider(NodeId nodeId, const std::string& nodeName);
-    ~InspectDivider() override = default;
-    void PackAttrAndStyle() override;
+  InspectDivider(NodeId nodeId, const std::string &nodeName);
+  ~InspectDivider() override = default;
+  void PackAttrAndStyle() override;
 };
 } // namespace OHOS::Ace::Framework
 

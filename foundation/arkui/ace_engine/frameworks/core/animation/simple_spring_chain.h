@@ -24,255 +24,173 @@ namespace OHOS::Ace {
 
 class SpringChainProperty {
 public:
-    void SetControlStiffness(double stiffness)
-    {
-        controlStiffness_ = stiffness;
-    }
+  void SetControlStiffness(double stiffness) { controlStiffness_ = stiffness; }
 
-    double ControlStiffness() const
-    {
-        return controlStiffness_;
-    }
+  double ControlStiffness() const { return controlStiffness_; }
 
-    void SetControlDamping(double damping)
-    {
-        controlDamping_ = damping;
-    }
+  void SetControlDamping(double damping) { controlDamping_ = damping; }
 
-    double ControlDamping() const
-    {
-        return controlDamping_;
-    }
+  double ControlDamping() const { return controlDamping_; }
 
-    static const RefPtr<SpringProperty>& GetDefaultOverSpringProperty();
+  static const RefPtr<SpringProperty> &GetDefaultOverSpringProperty();
 
-    static double GetDefaultFriction();
+  static double GetDefaultFriction();
 
-    void SetStiffnessTransfer(bool useCurve)
-    {
-        stiffnessTransfer_ = useCurve;
-    }
+  void SetStiffnessTransfer(bool useCurve) { stiffnessTransfer_ = useCurve; }
 
-    bool StiffnessTransfer() const
-    {
-        return stiffnessTransfer_;
-    }
+  bool StiffnessTransfer() const { return stiffnessTransfer_; }
 
-    void SetDampingTransfer(bool useCurve)
-    {
-        dampingTransfer_ = useCurve;
-    }
+  void SetDampingTransfer(bool useCurve) { dampingTransfer_ = useCurve; }
 
-    bool DampingTransfer() const
-    {
-        return dampingTransfer_;
-    }
+  bool DampingTransfer() const { return dampingTransfer_; }
 
-    void SetStiffnessCoefficient(double stiffnessCoefficient)
-    {
-        stiffnessCoefficient_ = stiffnessCoefficient;
-    }
+  void SetStiffnessCoefficient(double stiffnessCoefficient) {
+    stiffnessCoefficient_ = stiffnessCoefficient;
+  }
 
-    double StiffnessCoefficient() const
-    {
-        return stiffnessCoefficient_;
-    }
+  double StiffnessCoefficient() const { return stiffnessCoefficient_; }
 
-    void SetDampingCoefficient(double dampingCoefficient)
-    {
-        dampingCoefficient_ = dampingCoefficient;
-    }
+  void SetDampingCoefficient(double dampingCoefficient) {
+    dampingCoefficient_ = dampingCoefficient;
+  }
 
-    double DampingCoefficient() const
-    {
-        return dampingCoefficient_;
-    }
+  double DampingCoefficient() const { return dampingCoefficient_; }
 
-    void SetInterval(const Dimension& interval)
-    {
-        interval_ = interval;
-    }
+  void SetInterval(const Dimension &interval) { interval_ = interval; }
 
-    const Dimension& Interval() const
-    {
-        return interval_;
-    }
+  const Dimension &Interval() const { return interval_; }
 
-    void SetMinInterval(const Dimension& minInterval)
-    {
-        minInterval_ = minInterval;
-    }
+  void SetMinInterval(const Dimension &minInterval) {
+    minInterval_ = minInterval;
+  }
 
-    const Dimension& MinInterval() const
-    {
-        return minInterval_;
-    }
+  const Dimension &MinInterval() const { return minInterval_; }
 
-    void SetMaxInterval(const Dimension& maxInterval)
-    {
-        maxInterval_ = maxInterval;
-    }
+  void SetMaxInterval(const Dimension &maxInterval) {
+    maxInterval_ = maxInterval;
+  }
 
-    const Dimension& MaxInterval() const
-    {
-        return maxInterval_;
-    }
+  const Dimension &MaxInterval() const { return maxInterval_; }
 
-    void SetFrameDelay(int32_t frameDelay)
-    {
-        frameDelay_ = frameDelay;
-    }
+  void SetFrameDelay(int32_t frameDelay) { frameDelay_ = frameDelay; }
 
-    int32_t FrameDelay() const
-    {
-        return frameDelay_;
-    }
+  int32_t FrameDelay() const { return frameDelay_; }
 
 private:
-    static constexpr double CHAIN_CONTROL_DAMPING = 30.0;
-    static constexpr double CHAIN_CONTROL_STIFFNESS = 228.0;
-    static constexpr Dimension CHAIN_INTERVAL_DEFAULT = 20.0_vp;
-    static constexpr Dimension CHAIN_MIN_INTERVAL_DEFAULT = 10.0_vp;
-    static constexpr Dimension CHAIN_MAX_INTERVAL_DEFAULT = 40.0_vp;
+  static constexpr double CHAIN_CONTROL_DAMPING = 30.0;
+  static constexpr double CHAIN_CONTROL_STIFFNESS = 228.0;
+  static constexpr Dimension CHAIN_INTERVAL_DEFAULT = 20.0_vp;
+  static constexpr Dimension CHAIN_MIN_INTERVAL_DEFAULT = 10.0_vp;
+  static constexpr Dimension CHAIN_MAX_INTERVAL_DEFAULT = 40.0_vp;
 
-    double controlStiffness_ { CHAIN_CONTROL_STIFFNESS };
-    double controlDamping_ { CHAIN_CONTROL_DAMPING };
-    bool stiffnessTransfer_ { true }; // true for curve
-    bool dampingTransfer_ { true };
-    double dampingCoefficient_ { 0.0 };
-    double stiffnessCoefficient_ { 1.0 };
-    Dimension interval_ { CHAIN_INTERVAL_DEFAULT };
-    Dimension minInterval_ { CHAIN_MIN_INTERVAL_DEFAULT };
-    Dimension maxInterval_ { CHAIN_MAX_INTERVAL_DEFAULT };
-    int32_t frameDelay_ { 1 };
+  double controlStiffness_{CHAIN_CONTROL_STIFFNESS};
+  double controlDamping_{CHAIN_CONTROL_DAMPING};
+  bool stiffnessTransfer_{true}; // true for curve
+  bool dampingTransfer_{true};
+  double dampingCoefficient_{0.0};
+  double stiffnessCoefficient_{1.0};
+  Dimension interval_{CHAIN_INTERVAL_DEFAULT};
+  Dimension minInterval_{CHAIN_MIN_INTERVAL_DEFAULT};
+  Dimension maxInterval_{CHAIN_MAX_INTERVAL_DEFAULT};
+  int32_t frameDelay_{1};
 };
 
 class SimpleSpringChain : public SpringAdapter::AdapterObserve {
-    DECLARE_ACE_TYPE(SimpleSpringChain, SpringAdapter::AdapterObserve);
+  DECLARE_ACE_TYPE(SimpleSpringChain, SpringAdapter::AdapterObserve);
 
 public:
-    explicit SimpleSpringChain(const RefPtr<SpringAdapter>& springAdapter);
-    ~SimpleSpringChain() override = default;
+  explicit SimpleSpringChain(const RefPtr<SpringAdapter> &springAdapter);
+  ~SimpleSpringChain() override = default;
 
-    void OnControlNodeChange() override
-    {
-        TransferParamsInternal();
+  void OnControlNodeChange() override { TransferParamsInternal(); }
+
+  void OnNodeAdd(RefPtr<SpringNode> &node) override;
+
+  void OnNodeDelete(RefPtr<SpringNode> &node) override;
+
+  void SetDeltaValue(double delta);
+
+  void SetValue(double value);
+
+  void FlushAnimation();
+
+  void EndToPosition(double value, double velocity);
+
+  void Cancel();
+
+  RefPtr<SpringNode> GetControlNode() const {
+    return springAdapter_->GetControlNode();
+  }
+
+  int32_t GetSize() const { return springAdapter_->GetSize(); }
+
+  double GetControlStiffness() const { return controlStiffness_; }
+
+  void SetControlStiffness(double controlStiffness) {
+    if (controlStiffness > 0.0) {
+      controlStiffness_ = controlStiffness;
     }
+  }
 
-    void OnNodeAdd(RefPtr<SpringNode>& node) override;
+  double GetControlDamping() const { return controlDamping_; }
 
-    void OnNodeDelete(RefPtr<SpringNode>& node) override;
-
-    void SetDeltaValue(double delta);
-
-    void SetValue(double value);
-
-    void FlushAnimation();
-
-    void EndToPosition(double value, double velocity);
-
-    void Cancel();
-
-    RefPtr<SpringNode> GetControlNode() const
-    {
-        return springAdapter_->GetControlNode();
+  void SetControlDamping(double controlDamping) {
+    if (controlDamping > 0.0) {
+      controlDamping_ = controlDamping;
     }
+  }
 
-    int32_t GetSize() const
-    {
-        return springAdapter_->GetSize();
-    }
+  const RefPtr<SpringAdapter> &GetSpringAdapter() const {
+    return springAdapter_;
+  }
 
-    double GetControlStiffness() const
-    {
-        return controlStiffness_;
+  void SetSpringAdapter(const RefPtr<SpringAdapter> &springAdapter) {
+    if (springAdapter) {
+      springAdapter_ = springAdapter;
     }
+  }
 
-    void SetControlStiffness(double controlStiffness)
-    {
-        if (controlStiffness > 0.0) {
-            controlStiffness_ = controlStiffness;
-        }
-    }
+  int32_t GetFrameDelta() const { return frameDelta_; }
 
-    double GetControlDamping() const
-    {
-        return controlDamping_;
-    }
+  void SetFrameDelta(int32_t frameDelta) { frameDelta_ = frameDelta; }
 
-    void SetControlDamping(double controlDamping)
-    {
-        if (controlDamping > 0.0) {
-            controlDamping_ = controlDamping;
-        }
+  void SetDampingTransfer(const RefPtr<ParamTransfer> &dampingTransfer) {
+    if (dampingTransfer) {
+      dampingTransfer_ = dampingTransfer;
     }
+  }
 
-    const RefPtr<SpringAdapter>& GetSpringAdapter() const
-    {
-        return springAdapter_;
+  void SetStiffnessTransfer(const RefPtr<ParamTransfer> &stiffnessTransfer) {
+    if (stiffnessTransfer) {
+      stiffnessTransfer_ = stiffnessTransfer;
     }
+  }
 
-    void SetSpringAdapter(const RefPtr<SpringAdapter>& springAdapter)
-    {
-        if (springAdapter) {
-            springAdapter_ = springAdapter;
-        }
-    }
+  void SetDecoration(double decoration) { decoration_ = decoration; }
 
-    int32_t GetFrameDelta() const
-    {
-        return frameDelta_;
-    }
+  void SetMinDecoration(double minDecoration) {
+    minDecoration_ = minDecoration;
+  }
 
-    void SetFrameDelta(int32_t frameDelta)
-    {
-        frameDelta_ = frameDelta;
-    }
-
-    void SetDampingTransfer(const RefPtr<ParamTransfer>& dampingTransfer)
-    {
-        if (dampingTransfer) {
-            dampingTransfer_ = dampingTransfer;
-        }
-    }
-
-    void SetStiffnessTransfer(const RefPtr<ParamTransfer>& stiffnessTransfer)
-    {
-        if (stiffnessTransfer) {
-            stiffnessTransfer_ = stiffnessTransfer;
-        }
-    }
-
-    void SetDecoration(double decoration)
-    {
-        decoration_ = decoration;
-    }
-
-    void SetMinDecoration(double minDecoration)
-    {
-        minDecoration_ = minDecoration;
-    }
-
-    void SetMaxDecoration(double maxDecoration)
-    {
-        maxDecoration_ = maxDecoration;
-    }
+  void SetMaxDecoration(double maxDecoration) {
+    maxDecoration_ = maxDecoration;
+  }
 
 protected:
-    RefPtr<SpringAdapter> springAdapter_;
+  RefPtr<SpringAdapter> springAdapter_;
 
 private:
-    void TransferParamsInternal();
-    void SetParams(RefPtr<SpringNode>& node);
+  void TransferParamsInternal();
+  void SetParams(RefPtr<SpringNode> &node);
 
-    double controlStiffness_ = 0.0;
-    double controlDamping_ = 0.0;
-    double decoration_ = 0.0;
-    double minDecoration_ = 0.0;
-    double maxDecoration_ = 0.0;
-    int32_t frameDelta_ = 0;
-    RefPtr<ParamTransfer> stiffnessTransfer_;
-    RefPtr<ParamTransfer> dampingTransfer_;
+  double controlStiffness_ = 0.0;
+  double controlDamping_ = 0.0;
+  double decoration_ = 0.0;
+  double minDecoration_ = 0.0;
+  double maxDecoration_ = 0.0;
+  int32_t frameDelta_ = 0;
+  RefPtr<ParamTransfer> stiffnessTransfer_;
+  RefPtr<ParamTransfer> dampingTransfer_;
 };
 
 } // namespace OHOS::Ace

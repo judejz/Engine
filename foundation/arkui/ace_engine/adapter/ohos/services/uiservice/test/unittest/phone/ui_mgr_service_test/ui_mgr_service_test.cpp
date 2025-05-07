@@ -14,8 +14,8 @@
  */
 #include <memory>
 
-#include "gtest/gtest.h"
 #include "gmock/gmock.h"
+#include "gtest/gtest.h"
 #define private public
 #define protected public
 #include "mock_ui_service_stub.h"
@@ -27,22 +27,18 @@ namespace Ace {
 using namespace testing::ext;
 class UIMgrServiceTest : public testing::Test {
 public:
-    UIMgrServiceTest() = default;
-    virtual ~UIMgrServiceTest() = default;
+  UIMgrServiceTest() = default;
+  virtual ~UIMgrServiceTest() = default;
 
-    static void SetUpTestCase(void);
-    static void TearDownTestCase(void);
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase(void);
+  static void TearDownTestCase(void);
+  void SetUp();
+  void TearDown();
 };
-void UIMgrServiceTest::SetUpTestCase(void)
-{}
-void UIMgrServiceTest::TearDownTestCase(void)
-{}
-void UIMgrServiceTest::SetUp()
-{}
-void UIMgrServiceTest::TearDown()
-{}
+void UIMgrServiceTest::SetUpTestCase(void) {}
+void UIMgrServiceTest::TearDownTestCase(void) {}
+void UIMgrServiceTest::SetUp() {}
+void UIMgrServiceTest::TearDown() {}
 
 /**
  * @tc.name: UIMgrServiceTest_QueryServiceState_0100
@@ -50,15 +46,16 @@ void UIMgrServiceTest::TearDown()
  * @tc.type: FUNC
  * @tc.require: issueI5IZU9
  */
-HWTEST_F(UIMgrServiceTest, UIMgrServiceTest_QueryServiceState_0100, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "UIMgrServiceTest_QueryServiceState_0100 start";
-    const UIServiceRunningState testValue = UIServiceRunningState::STATE_NOT_START;
-    auto uiMgrService = DelayedSingleton<UIMgrService>::GetInstance();
+HWTEST_F(UIMgrServiceTest, UIMgrServiceTest_QueryServiceState_0100,
+         TestSize.Level1) {
+  GTEST_LOG_(INFO) << "UIMgrServiceTest_QueryServiceState_0100 start";
+  const UIServiceRunningState testValue =
+      UIServiceRunningState::STATE_NOT_START;
+  auto uiMgrService = DelayedSingleton<UIMgrService>::GetInstance();
 
-    EXPECT_EQ(testValue, uiMgrService->QueryServiceState());
+  EXPECT_EQ(testValue, uiMgrService->QueryServiceState());
 
-    GTEST_LOG_(INFO) << "UIMgrServiceTest_QueryServiceState_0100 end";
+  GTEST_LOG_(INFO) << "UIMgrServiceTest_QueryServiceState_0100 end";
 }
 
 /**
@@ -67,16 +64,16 @@ HWTEST_F(UIMgrServiceTest, UIMgrServiceTest_QueryServiceState_0100, TestSize.Lev
  * @tc.type: FUNC
  * @tc.require: issueI5IZU9
  */
-HWTEST_F(UIMgrServiceTest, UIMgrServiceTest_GetEventHandler_0100, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "UIMgrServiceTest_GetEventHandler_0100 start";
-    auto uiMgrService = DelayedSingleton<UIMgrService>::GetInstance();
+HWTEST_F(UIMgrServiceTest, UIMgrServiceTest_GetEventHandler_0100,
+         TestSize.Level1) {
+  GTEST_LOG_(INFO) << "UIMgrServiceTest_GetEventHandler_0100 start";
+  auto uiMgrService = DelayedSingleton<UIMgrService>::GetInstance();
 
-    const std::shared_ptr<EventHandler> retVal = uiMgrService->handler_;
+  const std::shared_ptr<EventHandler> retVal = uiMgrService->handler_;
 
-    EXPECT_EQ(nullptr, retVal.get());
+  EXPECT_EQ(nullptr, retVal.get());
 
-    GTEST_LOG_(INFO) << "UIMgrServiceTest_GetEventHandler_0100 end";
+  GTEST_LOG_(INFO) << "UIMgrServiceTest_GetEventHandler_0100 end";
 }
 
 /**
@@ -85,17 +82,16 @@ HWTEST_F(UIMgrServiceTest, UIMgrServiceTest_GetEventHandler_0100, TestSize.Level
  * @tc.type: FUNC
  * @tc.require: issueI5IZU9
  */
-HWTEST_F(UIMgrServiceTest, UIMgrServiceTest_OnStart_0100, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "UIMgrServiceTest_OnStart_0100 start";
-    const UIServiceRunningState testValue = UIServiceRunningState::STATE_RUNNING;
-    auto uiMgrService = DelayedSingleton<UIMgrService>::GetInstance();
+HWTEST_F(UIMgrServiceTest, UIMgrServiceTest_OnStart_0100, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "UIMgrServiceTest_OnStart_0100 start";
+  const UIServiceRunningState testValue = UIServiceRunningState::STATE_RUNNING;
+  auto uiMgrService = DelayedSingleton<UIMgrService>::GetInstance();
 
-    uiMgrService->OnStart();
-    EXPECT_EQ(testValue, uiMgrService->QueryServiceState());
-    EXPECT_NE(nullptr, uiMgrService->handler_.get());
+  uiMgrService->OnStart();
+  EXPECT_EQ(testValue, uiMgrService->QueryServiceState());
+  EXPECT_NE(nullptr, uiMgrService->handler_.get());
 
-    GTEST_LOG_(INFO) << "UIMgrServiceTest_OnStart_0100 end";
+  GTEST_LOG_(INFO) << "UIMgrServiceTest_OnStart_0100 end";
 }
 
 /**
@@ -104,17 +100,18 @@ HWTEST_F(UIMgrServiceTest, UIMgrServiceTest_OnStart_0100, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5IZU9
  */
-HWTEST_F(UIMgrServiceTest, UIMgrServiceTest_RegisterCallBack_0100, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "UIMgrServiceTest_RegisterCallBack_0100 start";
-    const int testVal = static_cast<int>(NO_ERROR);
-    const sptr<MockUIServiceStub> uiService(new (std::nothrow) MockUIServiceStub());
-    auto uiMgrService = DelayedSingleton<UIMgrService>::GetInstance();
-    AAFwk::Want want;
-    EXPECT_EQ(testVal, uiMgrService->RegisterCallBack(want, uiService));
+HWTEST_F(UIMgrServiceTest, UIMgrServiceTest_RegisterCallBack_0100,
+         TestSize.Level1) {
+  GTEST_LOG_(INFO) << "UIMgrServiceTest_RegisterCallBack_0100 start";
+  const int testVal = static_cast<int>(NO_ERROR);
+  const sptr<MockUIServiceStub> uiService(new (std::nothrow)
+                                              MockUIServiceStub());
+  auto uiMgrService = DelayedSingleton<UIMgrService>::GetInstance();
+  AAFwk::Want want;
+  EXPECT_EQ(testVal, uiMgrService->RegisterCallBack(want, uiService));
 
-    testing::Mock::AllowLeak(uiService);
-    GTEST_LOG_(INFO) << "UIMgrServiceTest_RegisterCallBack_0100 end";
+  testing::Mock::AllowLeak(uiService);
+  GTEST_LOG_(INFO) << "UIMgrServiceTest_RegisterCallBack_0100 end";
 }
 
 /**
@@ -123,15 +120,15 @@ HWTEST_F(UIMgrServiceTest, UIMgrServiceTest_RegisterCallBack_0100, TestSize.Leve
  * @tc.type: FUNC
  * @tc.require: issueI5IZU9
  */
-HWTEST_F(UIMgrServiceTest, UIMgrServiceTest_UnregisterCallBack_0100, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "UIMgrServiceTest_UnregisterCallBack_0100 start";
-    const int testVal = static_cast<int>(NO_ERROR);
-    auto uiMgrService = DelayedSingleton<UIMgrService>::GetInstance();
-    AAFwk::Want want;
-    EXPECT_EQ(testVal, uiMgrService->UnregisterCallBack(want));
+HWTEST_F(UIMgrServiceTest, UIMgrServiceTest_UnregisterCallBack_0100,
+         TestSize.Level1) {
+  GTEST_LOG_(INFO) << "UIMgrServiceTest_UnregisterCallBack_0100 start";
+  const int testVal = static_cast<int>(NO_ERROR);
+  auto uiMgrService = DelayedSingleton<UIMgrService>::GetInstance();
+  AAFwk::Want want;
+  EXPECT_EQ(testVal, uiMgrService->UnregisterCallBack(want));
 
-    GTEST_LOG_(INFO) << "UIMgrServiceTest_UnregisterCallBack_0100 end";
+  GTEST_LOG_(INFO) << "UIMgrServiceTest_UnregisterCallBack_0100 end";
 }
 
 /**
@@ -140,19 +137,18 @@ HWTEST_F(UIMgrServiceTest, UIMgrServiceTest_UnregisterCallBack_0100, TestSize.Le
  * @tc.type: FUNC
  * @tc.require: issueI5IZU9
  */
-HWTEST_F(UIMgrServiceTest, UIMgrServiceTest_Push_0100, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "UIMgrServiceTest_Push_0100 start";
-    const int testVal = static_cast<int>(NO_ERROR);
-    auto uiMgrService = DelayedSingleton<UIMgrService>::GetInstance();
-    AAFwk::Want want;
-    const std::string name = "name";
-    const std::string jsonPath = "jsonPath";
-    const std::string data = "data";
-    const std::string extraData = "extraData";
-    EXPECT_EQ(testVal, uiMgrService->Push(want, name, jsonPath, data, extraData));
+HWTEST_F(UIMgrServiceTest, UIMgrServiceTest_Push_0100, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "UIMgrServiceTest_Push_0100 start";
+  const int testVal = static_cast<int>(NO_ERROR);
+  auto uiMgrService = DelayedSingleton<UIMgrService>::GetInstance();
+  AAFwk::Want want;
+  const std::string name = "name";
+  const std::string jsonPath = "jsonPath";
+  const std::string data = "data";
+  const std::string extraData = "extraData";
+  EXPECT_EQ(testVal, uiMgrService->Push(want, name, jsonPath, data, extraData));
 
-    GTEST_LOG_(INFO) << "UIMgrServiceTest_Push_0100 end";
+  GTEST_LOG_(INFO) << "UIMgrServiceTest_Push_0100 end";
 }
 
 /**
@@ -161,17 +157,16 @@ HWTEST_F(UIMgrServiceTest, UIMgrServiceTest_Push_0100, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5IZU9
  */
-HWTEST_F(UIMgrServiceTest, UIMgrServiceTest_Request_0100, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "UIMgrServiceTest_Request_0100 start";
-    const int testVal = static_cast<int>(NO_ERROR);
-    auto uiMgrService = DelayedSingleton<UIMgrService>::GetInstance();
-    AAFwk::Want want;
-    const std::string name = "name";
-    const std::string data = "data";
-    EXPECT_EQ(testVal, uiMgrService->Request(want, name, data));
+HWTEST_F(UIMgrServiceTest, UIMgrServiceTest_Request_0100, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "UIMgrServiceTest_Request_0100 start";
+  const int testVal = static_cast<int>(NO_ERROR);
+  auto uiMgrService = DelayedSingleton<UIMgrService>::GetInstance();
+  AAFwk::Want want;
+  const std::string name = "name";
+  const std::string data = "data";
+  EXPECT_EQ(testVal, uiMgrService->Request(want, name, data));
 
-    GTEST_LOG_(INFO) << "UIMgrServiceTest_Request_0100 end";
+  GTEST_LOG_(INFO) << "UIMgrServiceTest_Request_0100 end";
 }
 
 /**
@@ -180,18 +175,19 @@ HWTEST_F(UIMgrServiceTest, UIMgrServiceTest_Request_0100, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5IZU9
  */
-HWTEST_F(UIMgrServiceTest, UIMgrServiceTest_ReturnRequest_0100, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "UIMgrServiceTest_ReturnRequest_0100 start";
-    const int testVal = static_cast<int>(NO_ERROR);
-    auto uiMgrService = DelayedSingleton<UIMgrService>::GetInstance();
-    AAFwk::Want want;
-    const std::string source = "source";
-    const std::string data = "data";
-    const std::string extraData = "extraData";
-    EXPECT_EQ(testVal, uiMgrService->ReturnRequest(want, source, data, extraData));
+HWTEST_F(UIMgrServiceTest, UIMgrServiceTest_ReturnRequest_0100,
+         TestSize.Level1) {
+  GTEST_LOG_(INFO) << "UIMgrServiceTest_ReturnRequest_0100 start";
+  const int testVal = static_cast<int>(NO_ERROR);
+  auto uiMgrService = DelayedSingleton<UIMgrService>::GetInstance();
+  AAFwk::Want want;
+  const std::string source = "source";
+  const std::string data = "data";
+  const std::string extraData = "extraData";
+  EXPECT_EQ(testVal,
+            uiMgrService->ReturnRequest(want, source, data, extraData));
 
-    GTEST_LOG_(INFO) << "UIMgrServiceTest_ReturnRequest_0100 end";
+  GTEST_LOG_(INFO) << "UIMgrServiceTest_ReturnRequest_0100 end";
 }
 
 /**
@@ -200,17 +196,17 @@ HWTEST_F(UIMgrServiceTest, UIMgrServiceTest_ReturnRequest_0100, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5IZU9
  */
-HWTEST_F(UIMgrServiceTest, UIMgrServiceTest_OnStop_0100, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "UIMgrServiceTest_OnStop_0100 start";
-    const UIServiceRunningState testValue = UIServiceRunningState::STATE_NOT_START;
-    auto uiMgrService = DelayedSingleton<UIMgrService>::GetInstance();
+HWTEST_F(UIMgrServiceTest, UIMgrServiceTest_OnStop_0100, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "UIMgrServiceTest_OnStop_0100 start";
+  const UIServiceRunningState testValue =
+      UIServiceRunningState::STATE_NOT_START;
+  auto uiMgrService = DelayedSingleton<UIMgrService>::GetInstance();
 
-    uiMgrService->OnStop();
-    EXPECT_EQ(testValue, uiMgrService->QueryServiceState());
-    EXPECT_EQ(nullptr, uiMgrService->handler_.get());
+  uiMgrService->OnStop();
+  EXPECT_EQ(testValue, uiMgrService->QueryServiceState());
+  EXPECT_EQ(nullptr, uiMgrService->handler_.get());
 
-    GTEST_LOG_(INFO) << "UIMgrServiceTest_OnStop_0100 end";
+  GTEST_LOG_(INFO) << "UIMgrServiceTest_OnStop_0100 end";
 }
-}  // namespace Ace
-}  // namespace OHOS
+} // namespace Ace
+} // namespace OHOS

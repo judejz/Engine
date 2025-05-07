@@ -28,19 +28,20 @@ namespace Rosen {
 namespace Drawing {
 class TextBlobBuilderImpl : public BaseImpl {
 public:
-    TextBlobBuilderImpl(const TextBlobBuilderImpl& other) = delete;
-    TextBlobBuilderImpl& operator=(const TextBlobBuilderImpl& other) = delete;
-    ~TextBlobBuilderImpl() override = default;
+  TextBlobBuilderImpl(const TextBlobBuilderImpl &other) = delete;
+  TextBlobBuilderImpl &operator=(const TextBlobBuilderImpl &other) = delete;
+  ~TextBlobBuilderImpl() override = default;
 
-    virtual std::shared_ptr<TextBlob> Make() = 0;
+  virtual std::shared_ptr<TextBlob> Make() = 0;
 
-    virtual const TextBlobBuilder::RunBuffer& AllocRunPos(const Font& font, int count,
-        const Rect* bounds) = 0;
+  virtual const TextBlobBuilder::RunBuffer &
+  AllocRunPos(const Font &font, int count, const Rect *bounds) = 0;
 
-    virtual const TextBlobBuilder::RunBuffer& AllocRunRSXform(const Font& font, int count) = 0;
+  virtual const TextBlobBuilder::RunBuffer &AllocRunRSXform(const Font &font,
+                                                            int count) = 0;
 
 protected:
-    TextBlobBuilderImpl() noexcept = default;
+  TextBlobBuilderImpl() noexcept = default;
 };
 } // namespace Drawing
 } // namespace Rosen

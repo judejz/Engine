@@ -36,103 +36,112 @@ extern const double TRANSITION_DEFAULT_WIDTH;
 extern const double TRANSITION_DEFAULT_HEIGHT;
 
 enum class TransitionDirection {
-    TRANSITION_IN,
-    TRANSITION_OUT,
+  TRANSITION_IN,
+  TRANSITION_OUT,
 };
 
 class TransitionTweenOption : public virtual AceType {
-    DECLARE_ACE_TYPE(TransitionTweenOption, AceType)
+  DECLARE_ACE_TYPE(TransitionTweenOption, AceType)
 public:
-    TransitionTweenOption(bool isRightToLeft, const WeakPtr<PipelineContext>& context);
-    ~TransitionTweenOption() override = default;
-    const TweenOption& GetTransitionContentInOption() const;
-    const TweenOption& GetTransitionContentOutOption() const;
-    const TweenOption& GetTransitionBackgroundInOption() const;
-    const TweenOption& GetTransitionBackgroundOutOption() const;
-    const TweenOption& GetTransitionFrontDecorationOption() const;
-    const TweenOption& GetSharedTransitionFrontDecorationOption() const;
-    const TweenOption& GetSharedInOption() const;
-    const TweenOption& GetSharedOutOption() const;
+  TransitionTweenOption(bool isRightToLeft,
+                        const WeakPtr<PipelineContext> &context);
+  ~TransitionTweenOption() override = default;
+  const TweenOption &GetTransitionContentInOption() const;
+  const TweenOption &GetTransitionContentOutOption() const;
+  const TweenOption &GetTransitionBackgroundInOption() const;
+  const TweenOption &GetTransitionBackgroundOutOption() const;
+  const TweenOption &GetTransitionFrontDecorationOption() const;
+  const TweenOption &GetSharedTransitionFrontDecorationOption() const;
+  const TweenOption &GetSharedInOption() const;
+  const TweenOption &GetSharedOutOption() const;
 
 protected:
-    double deviceWidth_ = TRANSITION_DEFAULT_WIDTH;   // default device width
-    double deviceHeight_ = TRANSITION_DEFAULT_HEIGHT; // default device height
-    double deviceViewScale_ = 1.0;                    // default device view scale
-    bool isRightToLeft_ = false;                      // default RTL config
-    WindowModal windowModal_ = WindowModal::NORMAL;
-    TweenOption contentInOption_;
-    TweenOption contentOutOption_;
-    TweenOption backgroundInOption_;
-    TweenOption backgroundOutOption_;
-    TweenOption frontDecorationOption_;
-    TweenOption sharedFrontDecorationOption_;
-    TweenOption sharedTransitionInOption_;
-    TweenOption sharedTransitionOutOption_;
+  double deviceWidth_ = TRANSITION_DEFAULT_WIDTH;   // default device width
+  double deviceHeight_ = TRANSITION_DEFAULT_HEIGHT; // default device height
+  double deviceViewScale_ = 1.0;                    // default device view scale
+  bool isRightToLeft_ = false;                      // default RTL config
+  WindowModal windowModal_ = WindowModal::NORMAL;
+  TweenOption contentInOption_;
+  TweenOption contentOutOption_;
+  TweenOption backgroundInOption_;
+  TweenOption backgroundOutOption_;
+  TweenOption frontDecorationOption_;
+  TweenOption sharedFrontDecorationOption_;
+  TweenOption sharedTransitionInOption_;
+  TweenOption sharedTransitionOutOption_;
 };
 
 class TransitionTvTweenOption : public TransitionTweenOption {
-    DECLARE_ACE_TYPE(TransitionTvTweenOption, TransitionTweenOption)
+  DECLARE_ACE_TYPE(TransitionTvTweenOption, TransitionTweenOption)
 public:
-    TransitionTvTweenOption(bool isRightToLeft, const WeakPtr<PipelineContext>& context);
-    ~TransitionTvTweenOption() override = default;
+  TransitionTvTweenOption(bool isRightToLeft,
+                          const WeakPtr<PipelineContext> &context);
+  ~TransitionTvTweenOption() override = default;
 
 private:
-    void CreateTransitionInOption();
-    void CreateTransitionInContentOption();
-    void CreateTransitionInBackgroundOption();
-    void CreateTransitionOutOption();
-    void CreateTransitionOutContentOption();
-    void CreateTransitionOutBackgroundOption();
-    static void CreatTransitionOutOption(TweenOption& option);
+  void CreateTransitionInOption();
+  void CreateTransitionInContentOption();
+  void CreateTransitionInBackgroundOption();
+  void CreateTransitionOutOption();
+  void CreateTransitionOutContentOption();
+  void CreateTransitionOutBackgroundOption();
+  static void CreatTransitionOutOption(TweenOption &option);
 };
 
 class TransitionPhoneTweenOption : public TransitionTweenOption {
-    DECLARE_ACE_TYPE(TransitionPhoneTweenOption, TransitionTweenOption)
+  DECLARE_ACE_TYPE(TransitionPhoneTweenOption, TransitionTweenOption)
 public:
-    TransitionPhoneTweenOption(TransitionEvent event, bool isRightToLeft, const WeakPtr<PipelineContext>& context);
-    TransitionPhoneTweenOption(
-        TransitionEvent event, bool isRightToLeft, const RRect& rrect, const WeakPtr<PipelineContext>& context);
-    ~TransitionPhoneTweenOption() override = default;
+  TransitionPhoneTweenOption(TransitionEvent event, bool isRightToLeft,
+                             const WeakPtr<PipelineContext> &context);
+  TransitionPhoneTweenOption(TransitionEvent event, bool isRightToLeft,
+                             const RRect &rrect,
+                             const WeakPtr<PipelineContext> &context);
+  ~TransitionPhoneTweenOption() override = default;
 
 private:
-    void CreateTransitionInOption(TransitionEvent event);
-    void CreateTransitionOutOption(TransitionEvent event);
-    void CreateDialogModalTransitionInOption(TransitionEvent event);
-    void CreateDialogModalTransitionOutOption(TransitionEvent event);
-    void CreateCardTransitionOutOption(TransitionEvent event);
-    void CreateCardTransitionInOption(TransitionEvent event, const RRect& rrect);
-    void CreateCornerAnimationInOption(TransitionEvent event, const RRect& rrect);
-    void CreateCardOpacityAnimationInOption(TransitionEvent event);
+  void CreateTransitionInOption(TransitionEvent event);
+  void CreateTransitionOutOption(TransitionEvent event);
+  void CreateDialogModalTransitionInOption(TransitionEvent event);
+  void CreateDialogModalTransitionOutOption(TransitionEvent event);
+  void CreateCardTransitionOutOption(TransitionEvent event);
+  void CreateCardTransitionInOption(TransitionEvent event, const RRect &rrect);
+  void CreateCornerAnimationInOption(TransitionEvent event, const RRect &rrect);
+  void CreateCardOpacityAnimationInOption(TransitionEvent event);
 };
 
 class TransitionWatchTweenOption : public TransitionTweenOption {
-    DECLARE_ACE_TYPE(TransitionWatchTweenOption, TransitionTweenOption)
+  DECLARE_ACE_TYPE(TransitionWatchTweenOption, TransitionTweenOption)
 public:
-    TransitionWatchTweenOption(TransitionEvent event, bool isRightToLeft, const WeakPtr<PipelineContext>& context);
-    ~TransitionWatchTweenOption() override = default;
+  TransitionWatchTweenOption(TransitionEvent event, bool isRightToLeft,
+                             const WeakPtr<PipelineContext> &context);
+  ~TransitionWatchTweenOption() override = default;
 
 private:
-    void CreateTransitionInOption(TransitionEvent event);
-    void CreateTransitionOutOption(TransitionEvent event);
+  void CreateTransitionInOption(TransitionEvent event);
+  void CreateTransitionOutOption(TransitionEvent event);
 };
 
 class TransitionDeclarativeTweenOption final : public TransitionTweenOption {
-    DECLARE_ACE_TYPE(TransitionDeclarativeTweenOption, TransitionTweenOption)
+  DECLARE_ACE_TYPE(TransitionDeclarativeTweenOption, TransitionTweenOption)
 public:
-    TransitionDeclarativeTweenOption(bool isRightToLeft, const WeakPtr<PipelineContext>& context)
-        : TransitionTweenOption(isRightToLeft, context)
-    {}
-    virtual ~TransitionDeclarativeTweenOption() = default;
+  TransitionDeclarativeTweenOption(bool isRightToLeft,
+                                   const WeakPtr<PipelineContext> &context)
+      : TransitionTweenOption(isRightToLeft, context) {}
+  virtual ~TransitionDeclarativeTweenOption() = default;
 
-    void CreateSlideEffectAnimation(
-        TweenOption& tweenOption, SlideEffect effect, PageTransitionType type, TransitionDirection direction);
+  void CreateSlideEffectAnimation(TweenOption &tweenOption, SlideEffect effect,
+                                  PageTransitionType type,
+                                  TransitionDirection direction);
 };
 
 class TransitionTweenOptionFactory {
 public:
-    static void CreateSharedTweenOption(SharedTransitionEffectType type, TweenOption& option);
-    static RefPtr<TransitionTweenOption> CreateTransitionTweenOption(DeviceType deviceType, TransitionEvent event,
-        bool isRightToLeft, const RRect& rect, const WeakPtr<PipelineContext>& context);
+  static void CreateSharedTweenOption(SharedTransitionEffectType type,
+                                      TweenOption &option);
+  static RefPtr<TransitionTweenOption>
+  CreateTransitionTweenOption(DeviceType deviceType, TransitionEvent event,
+                              bool isRightToLeft, const RRect &rect,
+                              const WeakPtr<PipelineContext> &context);
 };
 
 } // namespace OHOS::Ace

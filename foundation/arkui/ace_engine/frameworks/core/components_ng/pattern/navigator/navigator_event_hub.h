@@ -23,61 +23,41 @@ namespace OHOS::Ace::NG {
 class InspectorFilter;
 
 class NavigatorEventHub : public EventHub {
-    DECLARE_ACE_TYPE(NavigatorEventHub, EventHub)
+  DECLARE_ACE_TYPE(NavigatorEventHub, EventHub)
 
 public:
-    NavigatorEventHub() = default;
-    ~NavigatorEventHub() override = default;
+  NavigatorEventHub() = default;
+  ~NavigatorEventHub() override = default;
 
-    void SetUrl(const std::string& url)
-    {
-        url_ = url;
-    }
+  void SetUrl(const std::string &url) { url_ = url; }
 
-    std::string GetUrl()
-    {
-        return url_;
-    }
+  std::string GetUrl() { return url_; }
 
-    void SetParams(const std::string& params)
-    {
-        params_ = params;
-    }
+  void SetParams(const std::string &params) { params_ = params; }
 
-    std::string GetParams()
-    {
-        return params_;
-    }
+  std::string GetParams() { return params_; }
 
-    void SetActive(bool active);
-    bool GetActive() const
-    {
-        return active_;
-    }
+  void SetActive(bool active);
+  bool GetActive() const { return active_; }
 
-    void SetType(NavigatorType type)
-    {
-        type_ = type;
-    }
+  void SetType(NavigatorType type) { type_ = type; }
 
-    NavigatorType GetType()
-    {
-        return type_;
-    }
+  NavigatorType GetType() { return type_; }
 
-    void NavigatePage();
+  void NavigatePage();
 
-    std::string GetNavigatorType() const;
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override;
+  std::string GetNavigatorType() const;
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override;
 
 private:
-    std::string url_;
-    std::string params_;
-    NavigatorType type_ = NavigatorType::PUSH;
-    // navigate page if active_
-    bool active_ = false;
+  std::string url_;
+  std::string params_;
+  NavigatorType type_ = NavigatorType::PUSH;
+  // navigate page if active_
+  bool active_ = false;
 
-    ACE_DISALLOW_COPY_AND_MOVE(NavigatorEventHub);
+  ACE_DISALLOW_COPY_AND_MOVE(NavigatorEventHub);
 };
 } // namespace OHOS::Ace::NG
 

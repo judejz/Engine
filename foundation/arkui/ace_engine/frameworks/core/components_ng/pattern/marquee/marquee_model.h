@@ -27,28 +27,31 @@
 namespace OHOS::Ace {
 class ACE_FORCE_EXPORT MarqueeModel {
 public:
-    static MarqueeModel* GetInstance();
-    virtual ~MarqueeModel() = default;
+  static MarqueeModel *GetInstance();
+  virtual ~MarqueeModel() = default;
 
-    virtual void Create() = 0;
-    virtual void SetValue(const std::optional<std::string>& value) = 0;
-    virtual void SetPlayerStatus(const std::optional<bool>& playerStatus) = 0;
-    virtual void SetScrollAmount(const std::optional<double>& scrollAmount) = 0;
-    virtual void SetLoop(const std::optional<int32_t>& loop) = 0;
-    virtual void SetDirection(const std::optional<MarqueeDirection>& direction) = 0;
-    virtual void SetTextColor(const std::optional<Color>& textColor) = 0;
-    virtual void SetFontSize(const std::optional<Dimension>& fontSize) = 0;
-    virtual void SetFontWeight(const std::optional<FontWeight>& fontWeight) = 0;
-    virtual void SetFontFamily(const std::optional<std::vector<std::string>>& fontFamilies) = 0;
-    virtual void SetAllowScale(const std::optional<bool>& allowScale) = 0;
-    virtual void SetOnStart(std::function<void()>&& onChange) = 0;
-    virtual void SetOnBounce(std::function<void()>&& onChange) = 0;
-    virtual void SetOnFinish(std::function<void()>&& onChange) = 0;
-    virtual void SetMarqueeUpdateStrategy(const std::optional<MarqueeUpdateStrategy>& marqueeUpdateStrategy) {};
+  virtual void Create() = 0;
+  virtual void SetValue(const std::optional<std::string> &value) = 0;
+  virtual void SetPlayerStatus(const std::optional<bool> &playerStatus) = 0;
+  virtual void SetScrollAmount(const std::optional<double> &scrollAmount) = 0;
+  virtual void SetLoop(const std::optional<int32_t> &loop) = 0;
+  virtual void
+  SetDirection(const std::optional<MarqueeDirection> &direction) = 0;
+  virtual void SetTextColor(const std::optional<Color> &textColor) = 0;
+  virtual void SetFontSize(const std::optional<Dimension> &fontSize) = 0;
+  virtual void SetFontWeight(const std::optional<FontWeight> &fontWeight) = 0;
+  virtual void SetFontFamily(
+      const std::optional<std::vector<std::string>> &fontFamilies) = 0;
+  virtual void SetAllowScale(const std::optional<bool> &allowScale) = 0;
+  virtual void SetOnStart(std::function<void()> &&onChange) = 0;
+  virtual void SetOnBounce(std::function<void()> &&onChange) = 0;
+  virtual void SetOnFinish(std::function<void()> &&onChange) = 0;
+  virtual void SetMarqueeUpdateStrategy(
+      const std::optional<MarqueeUpdateStrategy> &marqueeUpdateStrategy){};
 
 private:
-    static std::unique_ptr<MarqueeModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<MarqueeModel> instance_;
+  static std::mutex mutex_;
 };
 } // namespace OHOS::Ace
 

@@ -24,47 +24,48 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT ShapePaintMethod : public NodePaintMethod {
-    DECLARE_ACE_TYPE(ShapePaintMethod, NodePaintMethod)
+  DECLARE_ACE_TYPE(ShapePaintMethod, NodePaintMethod)
 public:
-    ShapePaintMethod() = default;
-    ShapePaintMethod(
-        const RefPtr<ShapePaintProperty>& shapePaintProperty,
-        const RefPtr<ShapeOverlayModifier>& shapeOverlayModifier)
-        : propertiesFromAncestor_(shapePaintProperty), shapeOverlayModifier_(shapeOverlayModifier)
-    {}
-    ~ShapePaintMethod() override = default;
+  ShapePaintMethod() = default;
+  ShapePaintMethod(const RefPtr<ShapePaintProperty> &shapePaintProperty,
+                   const RefPtr<ShapeOverlayModifier> &shapeOverlayModifier)
+      : propertiesFromAncestor_(shapePaintProperty),
+        shapeOverlayModifier_(shapeOverlayModifier) {}
+  ~ShapePaintMethod() override = default;
 
-    RefPtr<Modifier> GetOverlayModifier(PaintWrapper* paintWrapper) override
-    {
-        CHECK_NULL_RETURN(paintWrapper, nullptr);
-        CHECK_NULL_RETURN(shapeOverlayModifier_, nullptr);
-        auto shapePaintProperty = DynamicCast<ShapePaintProperty>(paintWrapper->GetPaintProperty()->Clone());
-        CHECK_NULL_RETURN(shapePaintProperty, nullptr);
-        auto renderContext = paintWrapper->GetRenderContext();
-        CHECK_NULL_RETURN(renderContext, nullptr);
+  RefPtr<Modifier> GetOverlayModifier(PaintWrapper *paintWrapper) override {
+    CHECK_NULL_RETURN(paintWrapper, nullptr);
+    CHECK_NULL_RETURN(shapeOverlayModifier_, nullptr);
+    auto shapePaintProperty = DynamicCast<ShapePaintProperty>(
+        paintWrapper->GetPaintProperty()->Clone());
+    CHECK_NULL_RETURN(shapePaintProperty, nullptr);
+    auto renderContext = paintWrapper->GetRenderContext();
+    CHECK_NULL_RETURN(renderContext, nullptr);
 
-        auto offset = paintWrapper->GetContentOffset();
-        float width = paintWrapper->GetContentSize().Width();
-        float height = paintWrapper->GetContentSize().Height();
-        float deltaWidth = shapePaintProperty->HasStrokeWidth()
-                               ? ShapeOverlayModifier::SHAPE_OVERLAY_SIZE_FACTOR *
-                                     shapePaintProperty->GetStrokeWidthValue().ConvertToPx()
-                               : ShapeOverlayModifier::SHAPE_OVERLAY_SIZE_DEFAULT;
-        auto scale = renderContext->GetTransformScaleValue({ 1.0f, 1.0f });
-        RectF rect { 0.0f, 0.0f, 0.0f, 0.0f };
-        static const double diff = 1e-10;
-        if (!NearZero(scale.x, diff) && !NearZero(scale.y, diff)) {
-            rect = { offset.GetX() - deltaWidth, offset.GetY() - deltaWidth, (width + deltaWidth * 2) / scale.x,
-                (height + deltaWidth * 2) / scale.y };
-        }
-        shapeOverlayModifier_->SetBoundsRect(rect);
-        return shapeOverlayModifier_;
+    auto offset = paintWrapper->GetContentOffset();
+    float width = paintWrapper->GetContentSize().Width();
+    float height = paintWrapper->GetContentSize().Height();
+    float deltaWidth =
+        shapePaintProperty->HasStrokeWidth()
+            ? ShapeOverlayModifier::SHAPE_OVERLAY_SIZE_FACTOR *
+                  shapePaintProperty->GetStrokeWidthValue().ConvertToPx()
+            : ShapeOverlayModifier::SHAPE_OVERLAY_SIZE_DEFAULT;
+    auto scale = renderContext->GetTransformScaleValue({1.0f, 1.0f});
+    RectF rect{0.0f, 0.0f, 0.0f, 0.0f};
+    static const double diff = 1e-10;
+    if (!NearZero(scale.x, diff) && !NearZero(scale.y, diff)) {
+      rect = {offset.GetX() - deltaWidth, offset.GetY() - deltaWidth,
+              (width + deltaWidth * 2) / scale.x,
+              (height + deltaWidth * 2) / scale.y};
     }
+    shapeOverlayModifier_->SetBoundsRect(rect);
+    return shapeOverlayModifier_;
+  }
 
 protected:
-    RefPtr<ShapePaintProperty> propertiesFromAncestor_;
-    RefPtr<ShapeOverlayModifier> shapeOverlayModifier_;
-    ACE_DISALLOW_COPY_AND_MOVE(ShapePaintMethod);
+  RefPtr<ShapePaintProperty> propertiesFromAncestor_;
+  RefPtr<ShapeOverlayModifier> shapeOverlayModifier_;
+  ACE_DISALLOW_COPY_AND_MOVE(ShapePaintMethod);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SHAPE_PAINT_METHOD_H

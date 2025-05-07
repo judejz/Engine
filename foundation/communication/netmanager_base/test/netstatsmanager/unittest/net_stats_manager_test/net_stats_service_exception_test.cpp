@@ -38,52 +38,45 @@ namespace {
 using namespace testing::ext;
 class NetStatsServiceExceptionTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
-    static inline std::shared_ptr<NetStatsService> instance_ = nullptr;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
+  static inline std::shared_ptr<NetStatsService> instance_ = nullptr;
 };
 
-void NetStatsServiceExceptionTest::SetUpTestCase()
-{
-    instance_ = std::make_shared<NetStatsService>();
+void NetStatsServiceExceptionTest::SetUpTestCase() {
+  instance_ = std::make_shared<NetStatsService>();
 }
 
-void NetStatsServiceExceptionTest::TearDownTestCase()
-{
-    instance_ = nullptr;
-}
+void NetStatsServiceExceptionTest::TearDownTestCase() { instance_ = nullptr; }
 
 void NetStatsServiceExceptionTest::SetUp() {}
 
 void NetStatsServiceExceptionTest::TearDown() {}
 
-HWTEST_F(NetStatsServiceExceptionTest, DumpTest001, TestSize.Level1)
-{
-    int32_t testFd = 1001;
-    std::vector<std::u16string> mockArgs;
+HWTEST_F(NetStatsServiceExceptionTest, DumpTest001, TestSize.Level1) {
+  int32_t testFd = 1001;
+  std::vector<std::u16string> mockArgs;
 
-    mockArgs.push_back(std::u16string(u"mockArg1"));
-    mockArgs.push_back(std::u16string(u"mockArg2"));
-    mockArgs.push_back(std::u16string(u"mockArg3"));
-    mockArgs.push_back(std::u16string(u"mockArg4"));
-    auto result = instance_->Dump(testFd, mockArgs);
-    DTEST_LOG << "Dump result: " << result << std::endl;
-    EXPECT_GE(result, -1);
+  mockArgs.push_back(std::u16string(u"mockArg1"));
+  mockArgs.push_back(std::u16string(u"mockArg2"));
+  mockArgs.push_back(std::u16string(u"mockArg3"));
+  mockArgs.push_back(std::u16string(u"mockArg4"));
+  auto result = instance_->Dump(testFd, mockArgs);
+  DTEST_LOG << "Dump result: " << result << std::endl;
+  EXPECT_GE(result, -1);
 }
 
-HWTEST_F(NetStatsServiceExceptionTest, GetDumpMessageTest001, TestSize.Level1)
-{
-    std::string mockMessage;
-    instance_->GetDumpMessage(mockMessage);
-    EXPECT_FALSE(mockMessage.empty());
+HWTEST_F(NetStatsServiceExceptionTest, GetDumpMessageTest001, TestSize.Level1) {
+  std::string mockMessage;
+  instance_->GetDumpMessage(mockMessage);
+  EXPECT_FALSE(mockMessage.empty());
 }
 
-HWTEST_F(NetStatsServiceExceptionTest, InitTest001, TestSize.Level1)
-{
-    auto result = instance_->Init();
-    EXPECT_FALSE(result);
+HWTEST_F(NetStatsServiceExceptionTest, InitTest001, TestSize.Level1) {
+  auto result = instance_->Init();
+  EXPECT_FALSE(result);
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

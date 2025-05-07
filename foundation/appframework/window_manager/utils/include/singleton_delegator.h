@@ -22,32 +22,28 @@
 
 namespace OHOS {
 namespace Rosen {
-template<class T>
-class SingletonDelegator {
+template <class T> class SingletonDelegator {
 public:
-    SingletonDelegator()
-    {
-        nameT = __PRETTY_FUNCTION__;
-        nameT = nameT.substr(nameT.find("T = "));
-        nameT = nameT.substr(sizeof("T ="), nameT.length() - sizeof("T = "));
-        SingletonContainer::GetInstance().AddSingleton(nameT, &T::GetInstance());
-    }
-    ~SingletonDelegator() = default;
+  SingletonDelegator() {
+    nameT = __PRETTY_FUNCTION__;
+    nameT = nameT.substr(nameT.find("T = "));
+    nameT = nameT.substr(sizeof("T ="), nameT.length() - sizeof("T = "));
+    SingletonContainer::GetInstance().AddSingleton(nameT, &T::GetInstance());
+  }
+  ~SingletonDelegator() = default;
 
-    template<class S>
-    S& Dep()
-    {
-        std::string nameS = __PRETTY_FUNCTION__;
-        nameS = nameS.substr(nameS.find("S = "));
-        nameS = nameS.substr(sizeof("S ="), nameS.length() - sizeof("S = "));
+  template <class S> S &Dep() {
+    std::string nameS = __PRETTY_FUNCTION__;
+    nameS = nameS.substr(nameS.find("S = "));
+    nameS = nameS.substr(sizeof("S ="), nameS.length() - sizeof("S = "));
 
-        auto ret = SingletonContainer::Get<S>();
-        SingletonContainer::GetInstance().DependOn(nameT, nameS);
-        return ret;
-    }
+    auto ret = SingletonContainer::Get<S>();
+    SingletonContainer::GetInstance().DependOn(nameT, nameS);
+    return ret;
+  }
 
 private:
-    std::string nameT;
+  std::string nameT;
 };
 } // namespace Rosen
 } // namespace OHOS

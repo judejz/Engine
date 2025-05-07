@@ -34,85 +34,85 @@
 namespace OHOS {
 namespace Rosen {
 namespace {
-const uint8_t* g_data = nullptr;
+const uint8_t *g_data = nullptr;
 size_t g_size = 0;
 size_t g_pos;
 } // namespace
 
-template<class T>
-T GetData()
-{
-    T object {};
-    size_t objectSize = sizeof(object);
-    if (g_data == nullptr || objectSize > g_size - g_pos) {
-        return object;
-    }
-    errno_t ret = memcpy_s(&object, objectSize, g_data + g_pos, objectSize);
-    if (ret != EOK) {
-        return {};
-    }
-    g_pos += objectSize;
+template <class T> T GetData() {
+  T object{};
+  size_t objectSize = sizeof(object);
+  if (g_data == nullptr || objectSize > g_size - g_pos) {
     return object;
+  }
+  errno_t ret = memcpy_s(&object, objectSize, g_data + g_pos, objectSize);
+  if (ret != EOK) {
+    return {};
+  }
+  g_pos += objectSize;
+  return object;
 }
-bool DoSomethingInterestingWithMyAPI(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoSomethingInterestingWithMyAPI(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    auto drawCmdList = Drawing::DrawCmdList::CreateFromData({ nullptr, 0 }, false);
-    DrawableV2::RSPropertyDrawable rsPropertyDrawable(std::move(drawCmdList));
-    rsPropertyDrawable.OnSync();
+  auto drawCmdList = Drawing::DrawCmdList::CreateFromData({nullptr, 0}, false);
+  DrawableV2::RSPropertyDrawable rsPropertyDrawable(std::move(drawCmdList));
+  rsPropertyDrawable.OnSync();
 
-    int width = GetData<int>();
-    int height = GetData<int>();
-    float blurRadiusX = GetData<float>();
-    float blurRadiusY = GetData<float>();
-    DrawableV2::RSPropertyDrawCmdListUpdater rsPropertyDrawCmdListUpdater(width, height, &rsPropertyDrawable);
-    rsPropertyDrawCmdListUpdater.GetRecordingCanvas();
+  int width = GetData<int>();
+  int height = GetData<int>();
+  float blurRadiusX = GetData<float>();
+  float blurRadiusY = GetData<float>();
+  DrawableV2::RSPropertyDrawCmdListUpdater rsPropertyDrawCmdListUpdater(
+      width, height, &rsPropertyDrawable);
+  rsPropertyDrawCmdListUpdater.GetRecordingCanvas();
 
-    uint64_t id = GetData<uint64_t>();
-    RSRenderNode node(id);
-    DrawableV2::RSFrameOffsetDrawable rsFrameOffsetDrawable(std::move(drawCmdList));
-    DrawableV2::RSFrameOffsetDrawable::OnGenerate(node);
-    rsFrameOffsetDrawable.OnUpdate(node);
+  uint64_t id = GetData<uint64_t>();
+  RSRenderNode node(id);
+  DrawableV2::RSFrameOffsetDrawable rsFrameOffsetDrawable(
+      std::move(drawCmdList));
+  DrawableV2::RSFrameOffsetDrawable::OnGenerate(node);
+  rsFrameOffsetDrawable.OnUpdate(node);
 
-    DrawableV2::RSClipToBoundsDrawable rsClipToBoundsDrawable(std::move(drawCmdList));
-    DrawableV2::RSClipToBoundsDrawable::OnGenerate(node);
-    rsClipToBoundsDrawable.OnUpdate(node);
+  DrawableV2::RSClipToBoundsDrawable rsClipToBoundsDrawable(
+      std::move(drawCmdList));
+  DrawableV2::RSClipToBoundsDrawable::OnGenerate(node);
+  rsClipToBoundsDrawable.OnUpdate(node);
 
-    DrawableV2::RSClipToFrameDrawable rsClipToFrameDrawable(std::move(drawCmdList));
-    DrawableV2::RSClipToFrameDrawable::OnGenerate(node);
-    rsClipToFrameDrawable.OnUpdate(node);
+  DrawableV2::RSClipToFrameDrawable rsClipToFrameDrawable(
+      std::move(drawCmdList));
+  DrawableV2::RSClipToFrameDrawable::OnGenerate(node);
+  rsClipToFrameDrawable.OnUpdate(node);
 
-    auto rsFilter = RSFilter::CreateBlurFilter(blurRadiusX, blurRadiusY);
-    DrawableV2::RSFilterDrawable rsFilterDrawable;
-    rsFilterDrawable.IsForeground();
-    rsFilterDrawable.MarkFilterRegionChanged();
-    rsFilterDrawable.MarkFilterRegionInteractWithDirty();
-    rsFilterDrawable.MarkFilterRegionIsLargeArea();
-    rsFilterDrawable.MarkFilterForceUseCache();
-    rsFilterDrawable.MarkFilterForceClearCache();
-    rsFilterDrawable.MarkRotationChanged();
-    rsFilterDrawable.MarkNodeIsOccluded(true);
-    rsFilterDrawable.IsFilterCacheValid();
-    rsFilterDrawable.NeedPendingPurge();
-    rsFilterDrawable.OnSync();
-    rsFilterDrawable.GetFilterCachedRegion();
-    return true;
+  auto rsFilter = RSFilter::CreateBlurFilter(blurRadiusX, blurRadiusY);
+  DrawableV2::RSFilterDrawable rsFilterDrawable;
+  rsFilterDrawable.IsForeground();
+  rsFilterDrawable.MarkFilterRegionChanged();
+  rsFilterDrawable.MarkFilterRegionInteractWithDirty();
+  rsFilterDrawable.MarkFilterRegionIsLargeArea();
+  rsFilterDrawable.MarkFilterForceUseCache();
+  rsFilterDrawable.MarkFilterForceClearCache();
+  rsFilterDrawable.MarkRotationChanged();
+  rsFilterDrawable.MarkNodeIsOccluded(true);
+  rsFilterDrawable.IsFilterCacheValid();
+  rsFilterDrawable.NeedPendingPurge();
+  rsFilterDrawable.OnSync();
+  rsFilterDrawable.GetFilterCachedRegion();
+  return true;
 }
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::DoSomethingInterestingWithMyAPI(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::DoSomethingInterestingWithMyAPI(data, size);
+  return 0;
 }

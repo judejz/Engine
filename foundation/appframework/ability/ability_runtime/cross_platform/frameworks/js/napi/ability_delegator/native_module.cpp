@@ -13,17 +13,19 @@
  * limitations under the License.
  */
 
+#include "js_ability_delegator_registry.h"
 #include "napi/native_api.h"
 #include "native_engine/native_engine.h"
-#include "js_ability_delegator_registry.h"
 
 static napi_module _module = {
     .nm_modname = "app.ability.abilityDelegatorRegistry",
-    .nm_filename = "app/ability/libabilitydelegator.so/ability_delegator_registry.js",
-    .nm_register_func = OHOS::AbilityDelegatorJs::JsAbilityDelegatorRegistryInit,
+    .nm_filename =
+        "app/ability/libabilitydelegator.so/ability_delegator_registry.js",
+    .nm_register_func =
+        OHOS::AbilityDelegatorJs::JsAbilityDelegatorRegistryInit,
 };
 
-extern "C" __attribute__((constructor)) void NAPI_application_AbilityDelegatorRegistry_AutoRegister()
-{
-    napi_module_register(&_module);
+extern "C" __attribute__((constructor)) void
+NAPI_application_AbilityDelegatorRegistry_AutoRegister() {
+  napi_module_register(&_module);
 }

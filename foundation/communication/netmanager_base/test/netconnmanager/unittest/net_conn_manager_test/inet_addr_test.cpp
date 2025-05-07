@@ -27,35 +27,34 @@ const std::string ADDRESS = "127.0.0.1";
 const std::string NET_MASK = "0x80000000";
 const std::string HOST_NAME = "127.0.0.1";
 constexpr uint8_t PORT = 0;
-INetAddr GetINetAddrData()
-{
-    typedef enum {
-        UNKNOWN = 0x00,
-        IPV4 = 0x01,
-        IPV6 = 0x02,
-    } IpType;
+INetAddr GetINetAddrData() {
+  typedef enum {
+    UNKNOWN = 0x00,
+    IPV4 = 0x01,
+    IPV6 = 0x02,
+  } IpType;
 
-    INetAddr info;
-    info.type_ = IpType::UNKNOWN;
-    info.family_ = FAMILY;
-    info.prefixlen_ = PRE_FIX_LEN;
-    info.address_ = ADDRESS;
-    info.netMask_ = NET_MASK;
-    info.hostName_ = HOST_NAME;
-    info.port_ = PORT;
-    return info;
+  INetAddr info;
+  info.type_ = IpType::UNKNOWN;
+  info.family_ = FAMILY;
+  info.prefixlen_ = PRE_FIX_LEN;
+  info.address_ = ADDRESS;
+  info.netMask_ = NET_MASK;
+  info.hostName_ = HOST_NAME;
+  info.port_ = PORT;
+  return info;
 }
 } // namespace
 
 class INetAddrTest : public testing::Test {
 public:
-    static void SetUpTestCase();
+  static void SetUpTestCase();
 
-    static void TearDownTestCase();
+  static void TearDownTestCase();
 
-    void SetUp();
+  void SetUp();
 
-    void TearDown();
+  void TearDown();
 };
 
 void INetAddrTest::SetUpTestCase() {}
@@ -66,15 +65,14 @@ void INetAddrTest::SetUp() {}
 
 void INetAddrTest::TearDown() {}
 
-HWTEST_F(INetAddrTest, INetAddrTest001, TestSize.Level1)
-{
-    Parcel parcel;
-    INetAddr addr = GetINetAddrData();
-    EXPECT_TRUE(addr.Marshalling(parcel));
+HWTEST_F(INetAddrTest, INetAddrTest001, TestSize.Level1) {
+  Parcel parcel;
+  INetAddr addr = GetINetAddrData();
+  EXPECT_TRUE(addr.Marshalling(parcel));
 
-    INetAddr result;
-    sptr<INetAddr> iNetAddr = INetAddr::Unmarshalling(parcel);
-    EXPECT_NE(iNetAddr, nullptr);
+  INetAddr result;
+  sptr<INetAddr> iNetAddr = INetAddr::Unmarshalling(parcel);
+  EXPECT_NE(iNetAddr, nullptr);
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

@@ -20,37 +20,40 @@
 namespace OHOS {
 namespace Rosen {
 int RSSurfaceOcclusionChangeCallbackStub::OnRemoteRequest(
-    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
-{
-    if (!securityManager_.IsInterfaceCodeAccessible(code)) {
-        RS_LOGE("RSSurfaceOcclusionChangeCallbackStub::OnRemoteRequest "
-                "no permission to access codeID=%{public}u.", code);
-        return ERR_INVALID_STATE;
-    }
+    uint32_t code, MessageParcel &data, MessageParcel &reply,
+    MessageOption &option) {
+  if (!securityManager_.IsInterfaceCodeAccessible(code)) {
+    RS_LOGE("RSSurfaceOcclusionChangeCallbackStub::OnRemoteRequest "
+            "no permission to access codeID=%{public}u.",
+            code);
+    return ERR_INVALID_STATE;
+  }
 
-    auto token = data.ReadInterfaceToken();
-    if (token != RSISurfaceOcclusionChangeCallback::GetDescriptor()) {
-        return ERR_INVALID_STATE;
-    }
+  auto token = data.ReadInterfaceToken();
+  if (token != RSISurfaceOcclusionChangeCallback::GetDescriptor()) {
+    return ERR_INVALID_STATE;
+  }
 
-    int ret = ERR_NONE;
-    switch (code) {
-        case static_cast<uint32_t>(
-            RSISurfaceOcclusionChangeCallbackInterfaceCode::ON_SURFACE_OCCLUSION_VISIBLE_CHANGED): {
-            float visibleAreaRatio = data.ReadFloat();
-            OnSurfaceOcclusionVisibleChanged(visibleAreaRatio);
-            break;
-        }
-        default: {
-            ret = IPCObjectStub::OnRemoteRequest(code, data, reply, option);
-            break;
-        }
-    }
+  int ret = ERR_NONE;
+  switch (code) {
+  case static_cast<uint32_t>(RSISurfaceOcclusionChangeCallbackInterfaceCode::
+                                 ON_SURFACE_OCCLUSION_VISIBLE_CHANGED): {
+    float visibleAreaRatio = data.ReadFloat();
+    OnSurfaceOcclusionVisibleChanged(visibleAreaRatio);
+    break;
+  }
+  default: {
+    ret = IPCObjectStub::OnRemoteRequest(code, data, reply, option);
+    break;
+  }
+  }
 
-    return ret;
+  return ret;
 }
 
-const RSInterfaceCodeSecurityManager RSSurfaceOcclusionChangeCallbackStub::securityManager_ = \
-    RSInterfaceCodeSecurityManager::CreateInstance<RSISurfaceOcclusionChangeCallbackInterfaceCodeAccessVerifier>();
+const RSInterfaceCodeSecurityManager
+    RSSurfaceOcclusionChangeCallbackStub::securityManager_ =
+        RSInterfaceCodeSecurityManager::CreateInstance<
+            RSISurfaceOcclusionChangeCallbackInterfaceCodeAccessVerifier>();
 } // namespace Rosen
 } // namespace OHOS

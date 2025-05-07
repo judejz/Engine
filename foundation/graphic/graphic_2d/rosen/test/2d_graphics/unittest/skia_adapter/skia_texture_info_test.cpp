@@ -15,8 +15,8 @@
 
 #include <cstddef>
 
-#include "gtest/gtest.h"
 #include "skia_adapter/skia_texture_info.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -26,10 +26,10 @@ namespace Rosen {
 namespace Drawing {
 class SkiaTextureInfoTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void SkiaTextureInfoTest::SetUpTestCase() {}
@@ -43,12 +43,13 @@ void SkiaTextureInfoTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaTextureInfoTest, ConvertToGrSurfaceOrigin001, TestSize.Level1)
-{
-    GrSurfaceOrigin orign1 = SkiaTextureInfo::ConvertToGrSurfaceOrigin(TextureOrigin::TOP_LEFT);
-    EXPECT_EQ(orign1, GrSurfaceOrigin::kTopLeft_GrSurfaceOrigin);
-    GrSurfaceOrigin orign2 = SkiaTextureInfo::ConvertToGrSurfaceOrigin(TextureOrigin::BOTTOM_LEFT);
-    EXPECT_EQ(orign2, GrSurfaceOrigin::kBottomLeft_GrSurfaceOrigin);
+HWTEST_F(SkiaTextureInfoTest, ConvertToGrSurfaceOrigin001, TestSize.Level1) {
+  GrSurfaceOrigin orign1 =
+      SkiaTextureInfo::ConvertToGrSurfaceOrigin(TextureOrigin::TOP_LEFT);
+  EXPECT_EQ(orign1, GrSurfaceOrigin::kTopLeft_GrSurfaceOrigin);
+  GrSurfaceOrigin orign2 =
+      SkiaTextureInfo::ConvertToGrSurfaceOrigin(TextureOrigin::BOTTOM_LEFT);
+  EXPECT_EQ(orign2, GrSurfaceOrigin::kBottomLeft_GrSurfaceOrigin);
 }
 
 #ifdef RS_ENABLE_VK
@@ -58,10 +59,9 @@ HWTEST_F(SkiaTextureInfoTest, ConvertToGrSurfaceOrigin001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaTextureInfoTest, ConvertToGrBackendVKTexture001, TestSize.Level1)
-{
-    TextureInfo info;
-    SkiaTextureInfo::ConvertToGrBackendVKTexture(info);
+HWTEST_F(SkiaTextureInfoTest, ConvertToGrBackendVKTexture001, TestSize.Level1) {
+  TextureInfo info;
+  SkiaTextureInfo::ConvertToGrBackendVKTexture(info);
 }
 #endif
 
@@ -71,15 +71,14 @@ HWTEST_F(SkiaTextureInfoTest, ConvertToGrBackendVKTexture001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaTextureInfoTest, ConvertToTextureInfo001, TestSize.Level1)
-{
-    GrMockTextureInfo mockInfo;
-    GrBackendTexture texture(1280, 720, GrMipmapped::kNo, mockInfo);
-    TextureInfo textureInfo = SkiaTextureInfo::ConvertToTextureInfo(texture);
+HWTEST_F(SkiaTextureInfoTest, ConvertToTextureInfo001, TestSize.Level1) {
+  GrMockTextureInfo mockInfo;
+  GrBackendTexture texture(1280, 720, GrMipmapped::kNo, mockInfo);
+  TextureInfo textureInfo = SkiaTextureInfo::ConvertToTextureInfo(texture);
 
-    EXPECT_EQ(textureInfo.GetWidth(), 1280);
-    EXPECT_EQ(textureInfo.GetHeight(), 720);
-    EXPECT_FALSE(textureInfo.GetIsMipMapped());
+  EXPECT_EQ(textureInfo.GetWidth(), 1280);
+  EXPECT_EQ(textureInfo.GetHeight(), 720);
+  EXPECT_FALSE(textureInfo.GetIsMipMapped());
 }
 } // namespace Drawing
 } // namespace Rosen

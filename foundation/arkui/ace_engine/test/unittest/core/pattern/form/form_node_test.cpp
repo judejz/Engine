@@ -14,8 +14,8 @@
  */
 
 #include <cstddef>
-#include <optional>
 #include <memory>
+#include <optional>
 
 #include "gtest/gtest.h"
 
@@ -37,32 +37,31 @@ using namespace testing::ext;
 namespace OHOS::Ace::NG {
 class FormNodeTest : public testing::Test {
 public:
-    static void SetUpTestSuite();
-    static void TearDownTestSuite();
+  static void SetUpTestSuite();
+  static void TearDownTestSuite();
+
 protected:
-    static RefPtr<FormNode> CreateFromNode();
+  static RefPtr<FormNode> CreateFromNode();
 };
 
-void FormNodeTest::SetUpTestSuite()
-{
-    MockPipelineContext::SetUp();
-    MockContainer::SetUp();
+void FormNodeTest::SetUpTestSuite() {
+  MockPipelineContext::SetUp();
+  MockContainer::SetUp();
 }
 
-void FormNodeTest::TearDownTestSuite()
-{
-    MockPipelineContext::TearDown();
-    MockContainer::TearDown();
+void FormNodeTest::TearDownTestSuite() {
+  MockPipelineContext::TearDown();
+  MockContainer::TearDown();
 }
 
-RefPtr<FormNode> FormNodeTest::CreateFromNode()
-{
-    auto* stack = ViewStackProcessor::GetInstance();
-    auto formNode = FormNode::GetOrCreateFormNode(
-        "FormComponent", stack->ClaimNodeId(), []() { return AceType::MakeRefPtr<FormPattern>(); });
-    auto pattern = formNode->GetPattern<FormPattern>();
-    pattern->frameNode_ = formNode;
-    return formNode;
+RefPtr<FormNode> FormNodeTest::CreateFromNode() {
+  auto *stack = ViewStackProcessor::GetInstance();
+  auto formNode = FormNode::GetOrCreateFormNode(
+      "FormComponent", stack->ClaimNodeId(),
+      []() { return AceType::MakeRefPtr<FormPattern>(); });
+  auto pattern = formNode->GetPattern<FormPattern>();
+  pattern->frameNode_ = formNode;
+  return formNode;
 }
 
 /**
@@ -70,63 +69,69 @@ RefPtr<FormNode> FormNodeTest::CreateFromNode()
  * @tc.desc: TouchTest
  * @tc.type: FUNC
  */
-HWTEST_F(FormNodeTest, FormNodeTest_001, TestSize.Level1)
-{
-    PointF globalPoint;
-    PointF parentLocalPoint;
-    PointF parentRevertPoint;
-    TouchRestrict touchRestrict;
-    touchRestrict.hitTestType = SourceType::MOUSE;
-    TouchTestResult result;
-    int32_t touchId = 0;
-    ResponseLinkResult responseLinkResult;
-    bool isDispatch = false;
-    auto formNode = CreateFromNode();
-    auto res = formNode->TouchTest(globalPoint, parentLocalPoint,
-        parentRevertPoint, touchRestrict, result, touchId, responseLinkResult, isDispatch);
-    EXPECT_EQ(res, HitTestResult::OUT_OF_REGION);
-  
-    touchRestrict.hitTestType = SourceType::NONE;
-    res = formNode->TouchTest(globalPoint, parentLocalPoint,
-        parentRevertPoint, touchRestrict, result, touchId, responseLinkResult, isDispatch);
-    EXPECT_EQ(res, HitTestResult::OUT_OF_REGION);
+HWTEST_F(FormNodeTest, FormNodeTest_001, TestSize.Level1) {
+  PointF globalPoint;
+  PointF parentLocalPoint;
+  PointF parentRevertPoint;
+  TouchRestrict touchRestrict;
+  touchRestrict.hitTestType = SourceType::MOUSE;
+  TouchTestResult result;
+  int32_t touchId = 0;
+  ResponseLinkResult responseLinkResult;
+  bool isDispatch = false;
+  auto formNode = CreateFromNode();
+  auto res = formNode->TouchTest(globalPoint, parentLocalPoint,
+                                 parentRevertPoint, touchRestrict, result,
+                                 touchId, responseLinkResult, isDispatch);
+  EXPECT_EQ(res, HitTestResult::OUT_OF_REGION);
 
-    PipelineContext* contextBak = formNode->GetContext();
-    formNode->context_ = nullptr;
-    res = formNode->TouchTest(globalPoint, parentLocalPoint,
-        parentRevertPoint, touchRestrict, result, touchId, responseLinkResult, isDispatch);
-    EXPECT_EQ(res, HitTestResult::OUT_OF_REGION);
-    formNode->context_ = contextBak;
+  touchRestrict.hitTestType = SourceType::NONE;
+  res = formNode->TouchTest(globalPoint, parentLocalPoint, parentRevertPoint,
+                            touchRestrict, result, touchId, responseLinkResult,
+                            isDispatch);
+  EXPECT_EQ(res, HitTestResult::OUT_OF_REGION);
 
-    auto patternBak = formNode->GetPattern<FormPattern>();
-    formNode->pattern_ = nullptr;
-    res = formNode->TouchTest(globalPoint, parentLocalPoint,
-        parentRevertPoint, touchRestrict, result, touchId, responseLinkResult, isDispatch);
-    EXPECT_EQ(res, HitTestResult::OUT_OF_REGION);
-    formNode->pattern_ = patternBak;
+  PipelineContext *contextBak = formNode->GetContext();
+  formNode->context_ = nullptr;
+  res = formNode->TouchTest(globalPoint, parentLocalPoint, parentRevertPoint,
+                            touchRestrict, result, touchId, responseLinkResult,
+                            isDispatch);
+  EXPECT_EQ(res, HitTestResult::OUT_OF_REGION);
+  formNode->context_ = contextBak;
 
-    auto pattern = formNode->GetPattern<FormPattern>();
-    WeakPtr<PipelineContext> context = WeakPtr<PipelineContext>();
-    auto subContainer = AceType::MakeRefPtr<MockSubContainer>(context);
-    ASSERT_NE(subContainer, nullptr);
-    subContainer->instanceId_ = 0;
+  auto patternBak = formNode->GetPattern<FormPattern>();
+  formNode->pattern_ = nullptr;
+  res = formNode->TouchTest(globalPoint, parentLocalPoint, parentRevertPoint,
+                            touchRestrict, result, touchId, responseLinkResult,
+                            isDispatch);
+  EXPECT_EQ(res, HitTestResult::OUT_OF_REGION);
+  formNode->pattern_ = patternBak;
 
-    EXPECT_EQ(pattern->subContainer_, nullptr);
-    res = formNode->TouchTest(globalPoint, parentLocalPoint,
-        parentRevertPoint, touchRestrict, result, touchId, responseLinkResult, isDispatch);
-    EXPECT_EQ(res, HitTestResult::OUT_OF_REGION);
-    pattern->subContainer_ = subContainer;
+  auto pattern = formNode->GetPattern<FormPattern>();
+  WeakPtr<PipelineContext> context = WeakPtr<PipelineContext>();
+  auto subContainer = AceType::MakeRefPtr<MockSubContainer>(context);
+  ASSERT_NE(subContainer, nullptr);
+  subContainer->instanceId_ = 0;
 
-    FrontendType uiSyntaxBak = FrontendType::JS_CARD;
-    pattern->subContainer_->uiSyntax_ = FrontendType::ETS_CARD;
-    res = formNode->TouchTest(globalPoint, parentLocalPoint,
-        parentRevertPoint, touchRestrict, result, touchId, responseLinkResult, isDispatch);
-    EXPECT_EQ(res, HitTestResult::OUT_OF_REGION);
-    pattern->subContainer_->uiSyntax_ = uiSyntaxBak;
+  EXPECT_EQ(pattern->subContainer_, nullptr);
+  res = formNode->TouchTest(globalPoint, parentLocalPoint, parentRevertPoint,
+                            touchRestrict, result, touchId, responseLinkResult,
+                            isDispatch);
+  EXPECT_EQ(res, HitTestResult::OUT_OF_REGION);
+  pattern->subContainer_ = subContainer;
 
-    res = formNode->TouchTest(globalPoint, parentLocalPoint,
-        parentRevertPoint, touchRestrict, result, touchId, responseLinkResult, isDispatch);
-    EXPECT_EQ(res, HitTestResult::OUT_OF_REGION);
+  FrontendType uiSyntaxBak = FrontendType::JS_CARD;
+  pattern->subContainer_->uiSyntax_ = FrontendType::ETS_CARD;
+  res = formNode->TouchTest(globalPoint, parentLocalPoint, parentRevertPoint,
+                            touchRestrict, result, touchId, responseLinkResult,
+                            isDispatch);
+  EXPECT_EQ(res, HitTestResult::OUT_OF_REGION);
+  pattern->subContainer_->uiSyntax_ = uiSyntaxBak;
+
+  res = formNode->TouchTest(globalPoint, parentLocalPoint, parentRevertPoint,
+                            touchRestrict, result, touchId, responseLinkResult,
+                            isDispatch);
+  EXPECT_EQ(res, HitTestResult::OUT_OF_REGION);
 }
 
 /**
@@ -134,19 +139,18 @@ HWTEST_F(FormNodeTest, FormNodeTest_001, TestSize.Level1)
  * @tc.desc: OnAccessibilityDumpChildInfo
  * @tc.type: FUNC
  */
-HWTEST_F(FormNodeTest, FormNodeTest_002, TestSize.Level1)
-{
-    RefPtr<FrameNode> formNode = CreateFromNode();
-    auto pattern = formNode->GetPattern<FormPattern>();
-    ASSERT_NE(pattern, nullptr);
+HWTEST_F(FormNodeTest, FormNodeTest_002, TestSize.Level1) {
+  RefPtr<FrameNode> formNode = CreateFromNode();
+  auto pattern = formNode->GetPattern<FormPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    std::vector<std::string> params;
-    std::vector<std::string> info;
-    pattern->OnAccessibilityDumpChildInfo(params, info);
-    ASSERT_NE(pattern->formManagerBridge_, nullptr);
-    pattern->UpdateStaticCard();
-    auto retRef = pattern->GetAccessibilitySessionAdapter();
-    ASSERT_NE(retRef, nullptr);
+  std::vector<std::string> params;
+  std::vector<std::string> info;
+  pattern->OnAccessibilityDumpChildInfo(params, info);
+  ASSERT_NE(pattern->formManagerBridge_, nullptr);
+  pattern->UpdateStaticCard();
+  auto retRef = pattern->GetAccessibilitySessionAdapter();
+  ASSERT_NE(retRef, nullptr);
 }
 
 /**
@@ -154,43 +158,42 @@ HWTEST_F(FormNodeTest, FormNodeTest_002, TestSize.Level1)
  * @tc.desc: GetFormOffset
  * @tc.type: FUNC
  */
-HWTEST_F(FormNodeTest, FormNodeTest_003, TestSize.Level1)
-{
-    auto formNode = CreateFromNode();
-    EXPECT_NE(formNode, nullptr);
+HWTEST_F(FormNodeTest, FormNodeTest_003, TestSize.Level1) {
+  auto formNode = CreateFromNode();
+  EXPECT_NE(formNode, nullptr);
 
-    auto pattern = formNode->GetPattern<FormPattern>();
-    ASSERT_NE(pattern, nullptr);
-    WeakPtr<PipelineBase> context = WeakPtr<PipelineBase>();
-    formNode->renderContext_ = nullptr;
-    pattern->frameNode_ = formNode;
+  auto pattern = formNode->GetPattern<FormPattern>();
+  ASSERT_NE(pattern, nullptr);
+  WeakPtr<PipelineBase> context = WeakPtr<PipelineBase>();
+  formNode->renderContext_ = nullptr;
+  pattern->frameNode_ = formNode;
 
-    OffsetF res = formNode->GetFormOffset();
-    EXPECT_EQ(res, OffsetF());
+  OffsetF res = formNode->GetFormOffset();
+  EXPECT_EQ(res, OffsetF());
 }
 
 /**
  * @tc.name: FormNodeTest_004
- * @tc.desc: OnAccessibilityChildTreeRegister and  OnAccessibilityChildTreeDeregister
+ * @tc.desc: OnAccessibilityChildTreeRegister and
+ * OnAccessibilityChildTreeDeregister
  * @tc.type: FUNC
  */
-HWTEST_F(FormNodeTest, FormNodeTest_004, TestSize.Level1)
-{
-    RefPtr<FormNode> formNode = CreateFromNode();
-    auto pattern = formNode->GetPattern<FormPattern>();
-    ASSERT_NE(pattern, nullptr);
+HWTEST_F(FormNodeTest, FormNodeTest_004, TestSize.Level1) {
+  RefPtr<FormNode> formNode = CreateFromNode();
+  auto pattern = formNode->GetPattern<FormPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    std::vector<std::string> infos;
-    std::string tmpStr = "action";
-    infos.emplace_back(tmpStr);
-    pattern->SetFormLinkInfos(infos);
-    uint32_t windowId = 0;
-    int32_t treeId = 0;
-    formNode->OnAccessibilityChildTreeRegister(windowId, treeId);
-    ASSERT_NE(pattern->formManagerBridge_, nullptr);
+  std::vector<std::string> infos;
+  std::string tmpStr = "action";
+  infos.emplace_back(tmpStr);
+  pattern->SetFormLinkInfos(infos);
+  uint32_t windowId = 0;
+  int32_t treeId = 0;
+  formNode->OnAccessibilityChildTreeRegister(windowId, treeId);
+  ASSERT_NE(pattern->formManagerBridge_, nullptr);
 
-    formNode->OnAccessibilityChildTreeDeregister();
-    ASSERT_NE(pattern->formManagerBridge_, nullptr);
+  formNode->OnAccessibilityChildTreeDeregister();
+  ASSERT_NE(pattern->formManagerBridge_, nullptr);
 }
 
 /**
@@ -198,23 +201,22 @@ HWTEST_F(FormNodeTest, FormNodeTest_004, TestSize.Level1)
  * @tc.desc: OnDetachFromMainTree
  * @tc.type: FUNC
  */
-HWTEST_F(FormNodeTest, FormNodeTest_005, TestSize.Level1)
-{
-    auto formNode = CreateFromNode();
-    auto focusHub = formNode->GetFocusHub();
-    EXPECT_EQ(focusHub, nullptr);
+HWTEST_F(FormNodeTest, FormNodeTest_005, TestSize.Level1) {
+  auto formNode = CreateFromNode();
+  auto focusHub = formNode->GetFocusHub();
+  EXPECT_EQ(focusHub, nullptr);
 
-    auto formNode1 = CreateFromNode();
-    formNode->AddChild(formNode1);
-    formNode1->OnDetachFromMainTree(true);
-    auto root = formNode1->GetParent();
-    EXPECT_EQ(root, 1);
+  auto formNode1 = CreateFromNode();
+  formNode->AddChild(formNode1);
+  formNode1->OnDetachFromMainTree(true);
+  auto root = formNode1->GetParent();
+  EXPECT_EQ(root, 1);
 
-    auto formNode2 = CreateFromNode();
-    formNode->AddChild(formNode2);
-    formNode2->OnDetachFromMainTree(false);
-    root = formNode2->GetParent();
-    EXPECT_NE(root, 0);
+  auto formNode2 = CreateFromNode();
+  formNode->AddChild(formNode2);
+  formNode2->OnDetachFromMainTree(false);
+  root = formNode2->GetParent();
+  EXPECT_NE(root, 0);
 }
 
 /**
@@ -222,16 +224,16 @@ HWTEST_F(FormNodeTest, FormNodeTest_005, TestSize.Level1)
  * @tc.desc: OnSetAccessibilityChildTree
  * @tc.type: FUNC
  */
-HWTEST_F(FormNodeTest, FormNodeTest_006, TestSize.Level1)
-{
-    auto formNode = CreateFromNode();
-    int32_t childWindowId = 1;
-    int32_t childTreeId = 2;
-    formNode->OnSetAccessibilityChildTree(childWindowId, childTreeId);
-    auto accessibilityProperty = formNode->GetAccessibilityProperty<AccessibilityProperty>();
-    ASSERT_NE(accessibilityProperty, nullptr);
-    EXPECT_EQ(accessibilityProperty->GetChildWindowId(), childWindowId);
-    EXPECT_EQ(accessibilityProperty->GetChildTreeId(), childTreeId);
+HWTEST_F(FormNodeTest, FormNodeTest_006, TestSize.Level1) {
+  auto formNode = CreateFromNode();
+  int32_t childWindowId = 1;
+  int32_t childTreeId = 2;
+  formNode->OnSetAccessibilityChildTree(childWindowId, childTreeId);
+  auto accessibilityProperty =
+      formNode->GetAccessibilityProperty<AccessibilityProperty>();
+  ASSERT_NE(accessibilityProperty, nullptr);
+  EXPECT_EQ(accessibilityProperty->GetChildWindowId(), childWindowId);
+  EXPECT_EQ(accessibilityProperty->GetChildTreeId(), childTreeId);
 }
 
 /**
@@ -239,15 +241,14 @@ HWTEST_F(FormNodeTest, FormNodeTest_006, TestSize.Level1)
  * @tc.desc: OnAccessibilityDumpChildInfo
  * @tc.type: FUNC
  */
-HWTEST_F(FormNodeTest, FormNodeTest_007, TestSize.Level1)
-{
-    RefPtr<FrameNode> formNode = CreateFromNode();
-    auto pattern = formNode->GetPattern<FormPattern>();
-    ASSERT_NE(pattern, nullptr);
+HWTEST_F(FormNodeTest, FormNodeTest_007, TestSize.Level1) {
+  RefPtr<FrameNode> formNode = CreateFromNode();
+  auto pattern = formNode->GetPattern<FormPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    std::vector<std::string> params;
-    std::vector<std::string> info;
-    pattern->OnAccessibilityDumpChildInfo(params, info);
-    ASSERT_NE(pattern->formManagerBridge_, nullptr);
+  std::vector<std::string> params;
+  std::vector<std::string> info;
+  pattern->OnAccessibilityDumpChildInfo(params, info);
+  ASSERT_NE(pattern->formManagerBridge_, nullptr);
 }
 } // namespace OHOS::Ace::NG

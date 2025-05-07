@@ -17,17 +17,16 @@
 
 namespace OHOS {
 namespace Preferences {
-    char* MallocCString(const std::string& origin)
-    {
-        if (origin.empty()) {
-            return nullptr;
-        }
-        auto len = origin.length() + 1;
-        char* res = static_cast<char*>(malloc(len * sizeof(char)));
-        if (res == nullptr) {
-            return nullptr;
-        }
-        return std::char_traits<char>::copy(res, origin.c_str(), len);
-    }
+char *MallocCString(const std::string &origin) {
+  if (origin.empty()) {
+    return nullptr;
+  }
+  auto len = origin.length() + 1;
+  char *res = static_cast<char *>(malloc(len * sizeof(char)));
+  if (res == nullptr) {
+    return nullptr;
+  }
+  return std::char_traits<char>::copy(res, origin.c_str(), len);
 }
-}
+} // namespace Preferences
+} // namespace OHOS

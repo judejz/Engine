@@ -18,7 +18,8 @@
 #include <map>
 #include <mutex>
 
-#if !defined(WINDOWS_PLATFORM) and !defined(MAC_PLATFORM) and !defined(IOS_PLATFORM) and !defined(LINUX_PLATFORM)
+#if !defined(WINDOWS_PLATFORM) and !defined(MAC_PLATFORM) and                  \
+    !defined(IOS_PLATFORM) and !defined(LINUX_PLATFORM)
 #include <malloc.h>
 #endif
 
@@ -28,11 +29,11 @@
 
 namespace OHOS::Ace {
 
-void PurgeMallocCache()
-{
-#if !defined(WINDOWS_PLATFORM) and !defined(MAC_PLATFORM) and !defined(IOS_PLATFORM) and !defined(LINUX_PLATFORM)
+void PurgeMallocCache() {
+#if !defined(WINDOWS_PLATFORM) and !defined(MAC_PLATFORM) and                  \
+    !defined(IOS_PLATFORM) and !defined(LINUX_PLATFORM)
 #if defined(__BIONIC__)
-    mallopt(M_PURGE, 0);
+  mallopt(M_PURGE, 0);
 #endif
 #endif
 }
@@ -41,93 +42,92 @@ bool MemoryMonitor::isEnable_ = SystemProperties::GetIsUseMemoryMonitor();
 
 class MemoryMonitorImpl : public MemoryMonitor {
 public:
-    void Add(void* ptr) final
-    {
-        std::lock_guard<std::mutex> lock(mutex_);
-        auto result = memoryMap_.emplace(ptr, MemInfo());
-        if (!result.second) {
-            return;
-        }
-
-        count_++;
+  void Add(void *ptr) final {
+    std::lock_guard<std::mutex> lock(mutex_);
+    auto result = memoryMap_.emplace(ptr, MemInfo());
+    if (!result.second) {
+      return;
     }
 
-    void Remove(void* ptr) final
-    {
-        std::lock_guard<std::mutex> lock(mutex_);
-        auto it = memoryMap_.find(ptr);
-        if (it == memoryMap_.end()) {
-            return;
-        }
-        count_--;
+    count_++;
+  }
 
-        if (it->second.size > 0) {
-            total_ -= it->second.size;
-            auto& info = typeMap_[it->second.typeName];
-            info.count--;
-            info.total -= it->second.size;
-        }
-        memoryMap_.erase(it);
+  void Remove(void *ptr) final {
+    std::lock_guard<std::mutex> lock(mutex_);
+    auto it = memoryMap_.find(ptr);
+    if (it == memoryMap_.end()) {
+      return;
+    }
+    count_--;
+
+    if (it->second.size > 0) {
+      total_ -= it->second.size;
+      auto &info = typeMap_[it->second.typeName];
+      info.count--;
+      info.total -= it->second.size;
+    }
+    memoryMap_.erase(it);
+  }
+
+  void Update(void *ptr, size_t size, const std::string &typeName) final {
+    std::lock_guard<std::mutex> lock(mutex_);
+    auto it = memoryMap_.find(ptr);
+    if (it == memoryMap_.end()) {
+      return;
     }
 
-    void Update(void* ptr, size_t size, const std::string& typeName) final
-    {
-        std::lock_guard<std::mutex> lock(mutex_);
-        auto it = memoryMap_.find(ptr);
-        if (it == memoryMap_.end()) {
-            return;
-        }
+    it->second.size = size;
+    it->second.typeName = typeName;
 
-        it->second.size = size;
-        it->second.typeName = typeName;
+    total_ += size;
+    auto &info = typeMap_[typeName];
+    info.count++;
+    info.total += size;
+  }
 
-        total_ += size;
-        auto& info = typeMap_[typeName];
-        info.count++;
-        info.total += size;
+  void Dump() const final {
+    if (!IsEnable()) {
+      DumpLog::GetInstance().Print(
+          0,
+          "Set `persist.ace.memorymonitor.enabled = 1` to enable this feature");
+      return;
     }
-
-    void Dump() const final
-    {
-        if (!IsEnable()) {
-            DumpLog::GetInstance().Print(0, "Set `persist.ace.memorymonitor.enabled = 1` to enable this feature");
-            return;
-        }
-        std::lock_guard<std::mutex> lock(mutex_);
-        std::string out = "total = " + std::to_string(total_) + ", count = " + std::to_string(count_);
-        DumpLog::GetInstance().Print(0, out);
-        for (auto&& [typeName, info] : typeMap_) {
-            if (info.total == 0) {
-                continue;
-            }
-            out = typeName + ": total = " + std::to_string(info.total) + ", count = " + std::to_string(info.count);
-            DumpLog::GetInstance().Print(1, out);
-        }
+    std::lock_guard<std::mutex> lock(mutex_);
+    std::string out = "total = " + std::to_string(total_) +
+                      ", count = " + std::to_string(count_);
+    DumpLog::GetInstance().Print(0, out);
+    for (auto &&[typeName, info] : typeMap_) {
+      if (info.total == 0) {
+        continue;
+      }
+      out = typeName + ": total = " + std::to_string(info.total) +
+            ", count = " + std::to_string(info.count);
+      DumpLog::GetInstance().Print(1, out);
     }
+  }
 
 private:
-    struct MemInfo {
-        size_t size = 0;
-        std::string typeName = "Unknown";
-    };
+  struct MemInfo {
+    size_t size = 0;
+    std::string typeName = "Unknown";
+  };
 
-    struct TypeInfo {
-        size_t count = 0;
-        size_t total = 0;
-    };
+  struct TypeInfo {
+    size_t count = 0;
+    size_t total = 0;
+  };
 
-    std::map<void*, MemInfo> memoryMap_;
-    std::map<std::string, TypeInfo> typeMap_;
-    size_t total_ = 0;
-    size_t count_ = 0;
+  std::map<void *, MemInfo> memoryMap_;
+  std::map<std::string, TypeInfo> typeMap_;
+  size_t total_ = 0;
+  size_t count_ = 0;
 
-    mutable std::mutex mutex_;
+  mutable std::mutex mutex_;
 };
 
-MemoryMonitor& MemoryMonitor::GetInstance()
-{
-    static MemoryMonitorImpl instance;
-    return instance;
+MemoryMonitor &MemoryMonitor::GetInstance() {
+  static MemoryMonitorImpl instance;
+  return instance;
 }
 
 } // namespace OHOS::Ace

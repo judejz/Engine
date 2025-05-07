@@ -23,62 +23,58 @@ namespace OHOS::Ace::NG {
 
 SvgPolygon::SvgPolygon(bool isClose) : SvgGraphic(), isClose_(isClose) {}
 
-RefPtr<SvgNode> SvgPolygon::CreatePolygon()
-{
-    return AceType::MakeRefPtr<SvgPolygon>(true);
+RefPtr<SvgNode> SvgPolygon::CreatePolygon() {
+  return AceType::MakeRefPtr<SvgPolygon>(true);
 }
 
-RefPtr<SvgNode> SvgPolygon::CreatePolyline()
-{
-    return AceType::MakeRefPtr<SvgPolygon>(false);
+RefPtr<SvgNode> SvgPolygon::CreatePolyline() {
+  return AceType::MakeRefPtr<SvgPolygon>(false);
 }
 
 #ifndef USE_ROSEN_DRAWING
-SkPath SvgPolygon::AsPath(const Size& viewPort) const
-{
-    SkPath path;
-    if (polyAttr_.points.empty()) {
-        return path;
-    }
-    std::vector<SkPoint> skPoints;
-
-    RosenSvgPainter::StringToPoints(polyAttr_.points.c_str(), skPoints);
-    if (skPoints.empty()) {
-        return SkPath();
-    }
-    path.addPoly(&skPoints[0], skPoints.size(), isClose_);
-    if (attributes_.clipState.IsEvenodd()) {
-        path.setFillType(SkPathFillType::kEvenOdd);
-    }
+SkPath SvgPolygon::AsPath(const Size &viewPort) const {
+  SkPath path;
+  if (polyAttr_.points.empty()) {
     return path;
+  }
+  std::vector<SkPoint> skPoints;
+
+  RosenSvgPainter::StringToPoints(polyAttr_.points.c_str(), skPoints);
+  if (skPoints.empty()) {
+    return SkPath();
+  }
+  path.addPoly(&skPoints[0], skPoints.size(), isClose_);
+  if (attributes_.clipState.IsEvenodd()) {
+    path.setFillType(SkPathFillType::kEvenOdd);
+  }
+  return path;
 }
 #else
-RSRecordingPath SvgPolygon::AsPath(const Size& viewPort) const
-{
-    RSRecordingPath path;
-    if (polyAttr_.points.empty()) {
-        return path;
-    }
-    std::vector<RSPoint> rsPoints;
-    RosenSvgPainter::StringToPoints(polyAttr_.points.c_str(), rsPoints);
-    if (rsPoints.empty()) {
-        return RSRecordingPath();
-    }
-    path.AddPoly(rsPoints, rsPoints.size(), isClose_);
-    if (attributes_.clipState.IsEvenodd()) {
-        path.SetFillStyle(RSPathFillType::EVENTODD);
-    }
+RSRecordingPath SvgPolygon::AsPath(const Size &viewPort) const {
+  RSRecordingPath path;
+  if (polyAttr_.points.empty()) {
     return path;
+  }
+  std::vector<RSPoint> rsPoints;
+  RosenSvgPainter::StringToPoints(polyAttr_.points.c_str(), rsPoints);
+  if (rsPoints.empty()) {
+    return RSRecordingPath();
+  }
+  path.AddPoly(rsPoints, rsPoints.size(), isClose_);
+  if (attributes_.clipState.IsEvenodd()) {
+    path.SetFillStyle(RSPathFillType::EVENTODD);
+  }
+  return path;
 }
 #endif
 
-bool SvgPolygon::ParseAndSetSpecializedAttr(const std::string& name, const std::string& value)
-{
-    if (name == DOM_SVG_POINTS) {
-        polyAttr_.points = value;
-        return true;
-    }
-    return false;
+bool SvgPolygon::ParseAndSetSpecializedAttr(const std::string &name,
+                                            const std::string &value) {
+  if (name == DOM_SVG_POINTS) {
+    polyAttr_.points = value;
+    return true;
+  }
+  return false;
 }
 
 } // namespace OHOS::Ace::NG

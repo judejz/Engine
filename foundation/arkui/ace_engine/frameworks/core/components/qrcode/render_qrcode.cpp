@@ -21,65 +21,63 @@ namespace {
 constexpr uint32_t QRCODE_START_INDEX = 0;
 constexpr uint32_t QRCODE_VALUE_MAX_LENGTH = 256;
 
+} // namespace
+
+void RenderQrcode::Update(const RefPtr<Component> &component) {
+  qrcode_ = AceType::DynamicCast<QrcodeComponent>(component);
+  if (!qrcode_) {
+    LOGE("Update error, qrcode component is null");
+    return;
+  }
+  value_ = qrcode_->GetValue();
+  if (value_.empty()) {
+    return;
+  }
+  if (value_.size() > QRCODE_VALUE_MAX_LENGTH) {
+    value_ = value_.substr(QRCODE_START_INDEX, QRCODE_VALUE_MAX_LENGTH);
+  }
+  color_ = qrcode_->GetQrcodeColor();
+  backgroundColor_ = qrcode_->GetBackgroundColor();
 }
 
-void RenderQrcode::Update(const RefPtr<Component>& component)
-{
-    qrcode_ = AceType::DynamicCast<QrcodeComponent>(component);
-    if (!qrcode_) {
-        LOGE("Update error, qrcode component is null");
-        return;
+void RenderQrcode::PerformLayout() {
+  if (!qrcode_) {
+    return;
+  }
+  width_ = NormalizePercentToPx(qrcode_->GetQrcodeWidth(), false);
+  height_ = NormalizePercentToPx(qrcode_->GetQrcodeHeight(), true);
+  auto isWidthDefined = qrcode_->IsWidthDefined();
+  auto isHeightDefined = qrcode_->IsHeightDefined();
+  if (isWidthDefined && !isHeightDefined) {
+    height_ = width_;
+  } else if (isHeightDefined && !isWidthDefined) {
+    width_ = height_;
+  } else if (isHeightDefined && isWidthDefined) {
+    if (LessOrEqual(width_, height_)) {
+      height_ = width_;
+    } else {
+      width_ = height_;
     }
-    value_ = qrcode_->GetValue();
-    if (value_.empty()) {
-        return;
-    }
-    if (value_.size() > QRCODE_VALUE_MAX_LENGTH) {
-        value_ = value_.substr(QRCODE_START_INDEX, QRCODE_VALUE_MAX_LENGTH);
-    }
-    color_ = qrcode_->GetQrcodeColor();
-    backgroundColor_ = qrcode_->GetBackgroundColor();
-}
+  }
 
-void RenderQrcode::PerformLayout()
-{
-    if (!qrcode_) {
-        return;
-    }
-    width_ = NormalizePercentToPx(qrcode_->GetQrcodeWidth(), false);
-    height_ = NormalizePercentToPx(qrcode_->GetQrcodeHeight(), true);
-    auto isWidthDefined = qrcode_->IsWidthDefined();
-    auto isHeightDefined = qrcode_->IsHeightDefined();
-    if (isWidthDefined && !isHeightDefined) {
+  auto context = context_.Upgrade();
+  if (context && context->GetIsDeclarative()) {
+    LayoutParam layoutParam = GetLayoutParam();
+    Size maxSize = layoutParam.GetMaxSize();
+    if (maxSize.IsInfinite()) {
+      width_ = 0.0;
+      height_ = 0.0;
+    } else {
+      width_ = maxSize.Width();
+      height_ = maxSize.Height();
+      if (LessOrEqual(width_, height_)) {
         height_ = width_;
-    } else if (isHeightDefined && !isWidthDefined) {
+      } else {
         width_ = height_;
-    } else if (isHeightDefined && isWidthDefined) {
-        if (LessOrEqual(width_, height_)) {
-            height_ = width_;
-        } else {
-            width_ = height_;
-        }
+      }
     }
-
-    auto context = context_.Upgrade();
-    if (context && context->GetIsDeclarative()) {
-        LayoutParam layoutParam = GetLayoutParam();
-        Size maxSize = layoutParam.GetMaxSize();
-        if (maxSize.IsInfinite()) {
-            width_ = 0.0;
-            height_ = 0.0;
-        } else {
-            width_ = maxSize.Width();
-            height_ = maxSize.Height();
-            if (LessOrEqual(width_, height_)) {
-                height_ = width_;
-            } else {
-                width_ = height_;
-            }
-        }
-    }
-    SetLayoutSize(Size(width_, height_));
+  }
+  SetLayoutSize(Size(width_, height_));
 }
 
 } // namespace OHOS::Ace

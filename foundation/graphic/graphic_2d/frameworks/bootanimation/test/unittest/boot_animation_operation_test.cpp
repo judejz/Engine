@@ -23,10 +23,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class BootAnimationOperationTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void BootAnimationOperationTest::SetUpTestCase() {}
@@ -39,11 +39,11 @@ void BootAnimationOperationTest::TearDown() {}
  * @tc.desc: Verify the SetSoundEnable
  * @tc.type:FUNC
  */
-HWTEST_F(BootAnimationOperationTest, BootAnimationOperationTest_001, TestSize.Level1)
-{
-    BootAnimationOperation operation;
-    operation.SetSoundEnable(true);
-    EXPECT_EQ(operation.isSoundEnabled_, true);
+HWTEST_F(BootAnimationOperationTest, BootAnimationOperationTest_001,
+         TestSize.Level1) {
+  BootAnimationOperation operation;
+  operation.SetSoundEnable(true);
+  EXPECT_EQ(operation.isSoundEnabled_, true);
 }
 
 /**
@@ -51,11 +51,11 @@ HWTEST_F(BootAnimationOperationTest, BootAnimationOperationTest_001, TestSize.Le
  * @tc.desc: Verify the SetSoundEnable
  * @tc.type:FUNC
  */
-HWTEST_F(BootAnimationOperationTest, BootAnimationOperationTest_002, TestSize.Level1)
-{
-    BootAnimationOperation operation;
-    operation.SetSoundEnable(false);
-    EXPECT_EQ(operation.isSoundEnabled_, false);
+HWTEST_F(BootAnimationOperationTest, BootAnimationOperationTest_002,
+         TestSize.Level1) {
+  BootAnimationOperation operation;
+  operation.SetSoundEnable(false);
+  EXPECT_EQ(operation.isSoundEnabled_, false);
 }
 
 /**
@@ -63,11 +63,11 @@ HWTEST_F(BootAnimationOperationTest, BootAnimationOperationTest_002, TestSize.Le
  * @tc.desc: Verify the InitRsDisplayNode
  * @tc.type:FUNC
  */
-HWTEST_F(BootAnimationOperationTest, BootAnimationOperationTest_003, TestSize.Level1)
-{
-    BootAnimationOperation operation;
-    operation.InitRsDisplayNode();
-    ASSERT_NE(nullptr, operation.rsDisplayNode_);
+HWTEST_F(BootAnimationOperationTest, BootAnimationOperationTest_003,
+         TestSize.Level1) {
+  BootAnimationOperation operation;
+  operation.InitRsDisplayNode();
+  ASSERT_NE(nullptr, operation.rsDisplayNode_);
 }
 
 /**
@@ -75,12 +75,12 @@ HWTEST_F(BootAnimationOperationTest, BootAnimationOperationTest_003, TestSize.Le
  * @tc.desc: Verify the InitRsSurfaceNode
  * @tc.type:FUNC
  */
-HWTEST_F(BootAnimationOperationTest, BootAnimationOperationTest_004, TestSize.Level1)
-{
-    BootAnimationOperation operation;
-    int32_t degree = 0;
-    operation.InitRsSurfaceNode(degree);
-    ASSERT_NE(nullptr, operation.rsSurfaceNode_);
+HWTEST_F(BootAnimationOperationTest, BootAnimationOperationTest_004,
+         TestSize.Level1) {
+  BootAnimationOperation operation;
+  int32_t degree = 0;
+  operation.InitRsSurfaceNode(degree);
+  ASSERT_NE(nullptr, operation.rsSurfaceNode_);
 }
 
 /**
@@ -88,13 +88,13 @@ HWTEST_F(BootAnimationOperationTest, BootAnimationOperationTest_004, TestSize.Le
  * @tc.desc: Verify the InitRsSurface
  * @tc.type:FUNC
  */
-HWTEST_F(BootAnimationOperationTest, BootAnimationOperationTest_005, TestSize.Level1)
-{
-    BootAnimationOperation operation;
-    int32_t degree = 0;
-    operation.InitRsSurfaceNode(degree);
-    operation.InitRsSurface();
-    ASSERT_NE(nullptr, operation.rsSurface_);
+HWTEST_F(BootAnimationOperationTest, BootAnimationOperationTest_005,
+         TestSize.Level1) {
+  BootAnimationOperation operation;
+  int32_t degree = 0;
+  operation.InitRsSurfaceNode(degree);
+  operation.InitRsSurface();
+  ASSERT_NE(nullptr, operation.rsSurface_);
 }
 
 /**
@@ -102,12 +102,12 @@ HWTEST_F(BootAnimationOperationTest, BootAnimationOperationTest_005, TestSize.Le
  * @tc.desc: Verify the IsBootVideoEnabled
  * @tc.type:FUNC
  */
-HWTEST_F(BootAnimationOperationTest, BootAnimationOperationTest_006, TestSize.Level1)
-{
-    BootAnimationOperation operation;
-    BootAnimationConfig config;
-    config.picZipPath = "abc";
-    EXPECT_EQ(false, operation.IsBootVideoEnabled(config));
+HWTEST_F(BootAnimationOperationTest, BootAnimationOperationTest_006,
+         TestSize.Level1) {
+  BootAnimationOperation operation;
+  BootAnimationConfig config;
+  config.picZipPath = "abc";
+  EXPECT_EQ(false, operation.IsBootVideoEnabled(config));
 }
 
 /**
@@ -115,11 +115,11 @@ HWTEST_F(BootAnimationOperationTest, BootAnimationOperationTest_006, TestSize.Le
  * @tc.desc: Verify the IsBootVideoEnabled
  * @tc.type:FUNC
  */
-HWTEST_F(BootAnimationOperationTest, BootAnimationOperationTest_007, TestSize.Level1)
-{
-    BootAnimationOperation operation;
-    BootAnimationConfig config;
-    config.videoDefaultPath = "abc";
-    EXPECT_EQ(true, operation.IsBootVideoEnabled(config));
+HWTEST_F(BootAnimationOperationTest, BootAnimationOperationTest_007,
+         TestSize.Level1) {
+  BootAnimationOperation operation;
+  BootAnimationConfig config;
+  config.videoDefaultPath = "abc";
+  EXPECT_EQ(true, operation.IsBootVideoEnabled(config));
 }
-}
+} // namespace OHOS::Rosen

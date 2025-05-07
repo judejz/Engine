@@ -23,60 +23,31 @@ namespace Drawing {
 Camera3D::Camera3D() noexcept : impl_(ImplFactory::CreateCameraImpl()) {}
 Camera3D::~Camera3D() {}
 
-void Camera3D::Save()
-{
-    impl_->Save();
+void Camera3D::Save() { impl_->Save(); }
+
+void Camera3D::Restore() { impl_->Restore(); }
+
+void Camera3D::Translate(scalar x, scalar y, scalar z) {
+  impl_->Translate(x, y, z);
 }
 
-void Camera3D::Restore()
-{
-    impl_->Restore();
+void Camera3D::RotateXDegrees(scalar deg) { impl_->RotateX(deg); }
+
+void Camera3D::RotateYDegrees(scalar deg) { impl_->RotateY(deg); }
+
+void Camera3D::RotateZDegrees(scalar deg) { impl_->RotateZ(deg); }
+
+void Camera3D::SetCameraPos(scalar x, scalar y, scalar z) {
+  impl_->SetCameraPos(x, y, z);
 }
 
-void Camera3D::Translate(scalar x, scalar y, scalar z)
-{
-    impl_->Translate(x, y, z);
-}
+scalar Camera3D::GetCameraPosX() const { return impl_->GetCameraPosX(); }
 
-void Camera3D::RotateXDegrees(scalar deg)
-{
-    impl_->RotateX(deg);
-}
+scalar Camera3D::GetCameraPosY() const { return impl_->GetCameraPosY(); }
 
-void Camera3D::RotateYDegrees(scalar deg)
-{
-    impl_->RotateY(deg);
-}
+scalar Camera3D::GetCameraPosZ() const { return impl_->GetCameraPosZ(); }
 
-void Camera3D::RotateZDegrees(scalar deg)
-{
-    impl_->RotateZ(deg);
-}
-
-void Camera3D::SetCameraPos(scalar x, scalar y, scalar z)
-{
-    impl_->SetCameraPos(x, y, z);
-}
-
-scalar Camera3D::GetCameraPosX() const
-{
-    return impl_->GetCameraPosX();
-}
-
-scalar Camera3D::GetCameraPosY() const
-{
-    return impl_->GetCameraPosY();
-}
-
-scalar Camera3D::GetCameraPosZ() const
-{
-    return impl_->GetCameraPosZ();
-}
-
-void Camera3D::ApplyToMatrix(Matrix& m)
-{
-    impl_->ApplyToMatrix(m);
-}
+void Camera3D::ApplyToMatrix(Matrix &m) { impl_->ApplyToMatrix(m); }
 } // namespace Drawing
 } // namespace Rosen
 } // namespace OHOS

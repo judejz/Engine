@@ -22,40 +22,39 @@
 namespace OHOS::Ace {
 
 class SvgTextComponent : public ComponentGroup {
-    DECLARE_ACE_TYPE(SvgTextComponent, ComponentGroup);
+  DECLARE_ACE_TYPE(SvgTextComponent, ComponentGroup);
 
 public:
-    SvgTextComponent();
-    explicit SvgTextComponent(const std::list<RefPtr<Component>>& children);
-    ~SvgTextComponent() override = default;
-    void InitDeclaration();
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Element> CreateElement() override;
-    const std::string& GetTextData() const;
-    void SetTextData(const std::string& textData);
-    void SetX(const Dimension& x);
-    const Dimension& GetX() const;
-    void SetY(const Dimension& y);
-    const Dimension& GetY() const;
-    void SetDx(const Dimension& dx);
-    const Dimension& GetDx() const;
-    void SetDy(const Dimension& dy);
-    const Dimension& GetDy() const;
-    void SetHasX(bool hasX);
-    bool GetHasX() const;
-    void SetHasY(bool hasY);
-    bool GetHasY() const;
-    void SetRotate(double rotate);
-    double GetRotate() const;
-    void SetDeclaration(const RefPtr<SvgTextDeclaration>& declaration);
+  SvgTextComponent();
+  explicit SvgTextComponent(const std::list<RefPtr<Component>> &children);
+  ~SvgTextComponent() override = default;
+  void InitDeclaration();
+  RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
+  const std::string &GetTextData() const;
+  void SetTextData(const std::string &textData);
+  void SetX(const Dimension &x);
+  const Dimension &GetX() const;
+  void SetY(const Dimension &y);
+  const Dimension &GetY() const;
+  void SetDx(const Dimension &dx);
+  const Dimension &GetDx() const;
+  void SetDy(const Dimension &dy);
+  const Dimension &GetDy() const;
+  void SetHasX(bool hasX);
+  bool GetHasX() const;
+  void SetHasY(bool hasY);
+  bool GetHasY() const;
+  void SetRotate(double rotate);
+  double GetRotate() const;
+  void SetDeclaration(const RefPtr<SvgTextDeclaration> &declaration);
 
-    const RefPtr<SvgTextDeclaration>& GetDeclaration() const
-    {
-        return declaration_;
-    }
+  const RefPtr<SvgTextDeclaration> &GetDeclaration() const {
+    return declaration_;
+  }
 
 private:
-    RefPtr<SvgTextDeclaration> declaration_;
+  RefPtr<SvgTextDeclaration> declaration_;
 };
 
 } // namespace OHOS::Ace

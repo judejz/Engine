@@ -22,41 +22,38 @@ namespace OHOS::Ace::Framework {
 
 class JSColumn : public JSFlex {
 public:
-    static void Create(const JSCallbackInfo& info);
-    static void CreateWithWrap(const JSCallbackInfo& info);
-    static void JSBind(BindingTarget globalObj);
-    static void SetInspectorTag(const std::string& inspectorTag);
-    static void ClearInspectorTag();
-    static void SetAlignItems(int32_t value);
-    static void SetJustifyContent(int32_t value);
-    static void SetReverse(const JSCallbackInfo& info);
+  static void Create(const JSCallbackInfo &info);
+  static void CreateWithWrap(const JSCallbackInfo &info);
+  static void JSBind(BindingTarget globalObj);
+  static void SetInspectorTag(const std::string &inspectorTag);
+  static void ClearInspectorTag();
+  static void SetAlignItems(int32_t value);
+  static void SetJustifyContent(int32_t value);
+  static void SetReverse(const JSCallbackInfo &info);
+
 private:
-    static std::string inspectorTag_;
+  static std::string inspectorTag_;
 };
 
 class HorizontalAlignDeclaration : public AlignDeclaration {
-    DECLARE_ACE_TYPE(HorizontalAlignDeclaration, AlignDeclaration);
+  DECLARE_ACE_TYPE(HorizontalAlignDeclaration, AlignDeclaration);
 
 public:
-    explicit HorizontalAlignDeclaration(HorizontalAlign align) : align_(align) {}
-    ~HorizontalAlignDeclaration() override = default;
+  explicit HorizontalAlignDeclaration(HorizontalAlign align) : align_(align) {}
+  ~HorizontalAlignDeclaration() override = default;
 
-    static void ConstructorCallback(const JSCallbackInfo& args);
-    static void DestructorCallback(HorizontalAlignDeclaration* obj);
+  static void ConstructorCallback(const JSCallbackInfo &args);
+  static void DestructorCallback(HorizontalAlignDeclaration *obj);
 
-    HorizontalAlign GetHorizontalAlign() const override
-    {
-        return align_;
-    }
+  HorizontalAlign GetHorizontalAlign() const override { return align_; }
 
-    DeclarationType GetDeclarationType() override
-    {
-        return DeclarationType::HORIZONTAL;
-    }
+  DeclarationType GetDeclarationType() override {
+    return DeclarationType::HORIZONTAL;
+  }
 
 private:
-    HorizontalAlignDeclaration() = default;
-    HorizontalAlign align_ { HorizontalAlign::CENTER };
+  HorizontalAlignDeclaration() = default;
+  HorizontalAlign align_{HorizontalAlign::CENTER};
 };
 
 } // namespace OHOS::Ace::Framework

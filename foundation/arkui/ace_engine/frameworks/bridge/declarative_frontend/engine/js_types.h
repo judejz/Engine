@@ -38,15 +38,12 @@ using JSExecutionContext = JsiExecutionContext;
 using JSObjTemplate = JsiObjTemplate;
 using JSDate = JsiDate;
 
-template<class T>
-inline auto ToJSValue(T&& val)
-{
-    return JsiValueConvertor::toJsiValue(std::forward<T>(val));
+template <class T> inline auto ToJSValue(T &&val) {
+  return JsiValueConvertor::toJsiValue(std::forward<T>(val));
 };
 
-inline const panda::ecmascript::EcmaVM* GetEcmaVm()
-{
-    return JsiValueConvertor::getEcmaVm();
+inline const panda::ecmascript::EcmaVM *GetEcmaVm() {
+  return JsiValueConvertor::getEcmaVm();
 }
 
 Local<JSValueRef> JsStopPropagation(panda::JsiRuntimeCallInfo *info);

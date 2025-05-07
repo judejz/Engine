@@ -22,30 +22,30 @@
 namespace OHOS::Ace {
 
 class ListItemGroupElement : public ListItemElement {
-    DECLARE_ACE_TYPE(ListItemGroupElement, ListItemElement);
+  DECLARE_ACE_TYPE(ListItemGroupElement, ListItemElement);
 
 public:
-    void PerformBuild() override;
-    void ApplyRenderChild(const RefPtr<RenderElement>& renderChild) override;
+  void PerformBuild() override;
+  void ApplyRenderChild(const RefPtr<RenderElement> &renderChild) override;
 
-    bool RequestNextFocus(bool vertical, bool reverse, const Rect& rect) override;
-    void HandleOnFocus() override;
-    void HandleOnBlur() override;
-    RefPtr<Component> GetPrimary();
+  bool RequestNextFocus(bool vertical, bool reverse, const Rect &rect) override;
+  void HandleOnFocus() override;
+  void HandleOnBlur() override;
+  RefPtr<Component> GetPrimary();
 
-    bool OnKeyEvent(const KeyEvent& keyEvent) override;
-    int32_t GetItemGroupFocusIndex();
-    void ItemFocus(int32_t itemIndex);
+  bool OnKeyEvent(const KeyEvent &keyEvent) override;
+  int32_t GetItemGroupFocusIndex();
+  void ItemFocus(int32_t itemIndex);
 
 private:
-    void OnFocus() override;
-    RefPtr<RenderNode> CreateRenderNode() override;
-    void MoveItemToViewPort(const RefPtr<Element>& listItem, bool reverse);
-    bool TraverseFocusNode(int32_t currentFocusIndex, bool reverse);
-    void AddItemGroupFocusIndex(int32_t groupFocusIndex);
-    int32_t GetNextFocusIndex(bool vertical, bool reverse);
-    RefPtr<RenderListItemGroup> renderItemGroup_;
-    double size_ = 0.0;
+  void OnFocus() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
+  void MoveItemToViewPort(const RefPtr<Element> &listItem, bool reverse);
+  bool TraverseFocusNode(int32_t currentFocusIndex, bool reverse);
+  void AddItemGroupFocusIndex(int32_t groupFocusIndex);
+  int32_t GetNextFocusIndex(bool vertical, bool reverse);
+  RefPtr<RenderListItemGroup> renderItemGroup_;
+  double size_ = 0.0;
 };
 
 } // namespace OHOS::Ace

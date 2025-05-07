@@ -13,13 +13,13 @@
  * limitations under the License.
  */
 
-#include "base/utils/utils.h"
 #include "core/common/anr_thread.h"
+#include "base/utils/utils.h"
 
 #include "xcollie/watchdog.h"
 
 namespace OHOS::Ace {
-namespace  {
+namespace {
 constexpr uint64_t SECOND_TO_MILLISECOND = 1000;
 } // namespace
 
@@ -27,15 +27,16 @@ void AnrThread::Start() {}
 
 void AnrThread::Stop() {}
 
-bool AnrThread::PostTaskToTaskRunner(Task&& task, uint32_t delayTime, const std::string& name)
-{
-    CHECK_NULL_RETURN(task, false);
-    if (delayTime > 0) {
-        OHOS::HiviewDFX::Watchdog::GetInstance().RunOneShotTask(
-            name, std::move(task), delayTime * SECOND_TO_MILLISECOND);
-    } else {
-        OHOS::HiviewDFX::Watchdog::GetInstance().RunOneShotTask(name, std::move(task));
-    }
-    return true;
+bool AnrThread::PostTaskToTaskRunner(Task &&task, uint32_t delayTime,
+                                     const std::string &name) {
+  CHECK_NULL_RETURN(task, false);
+  if (delayTime > 0) {
+    OHOS::HiviewDFX::Watchdog::GetInstance().RunOneShotTask(
+        name, std::move(task), delayTime * SECOND_TO_MILLISECOND);
+  } else {
+    OHOS::HiviewDFX::Watchdog::GetInstance().RunOneShotTask(name,
+                                                            std::move(task));
+  }
+  return true;
 }
 } // namespace OHOS::Ace

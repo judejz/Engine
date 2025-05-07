@@ -23,51 +23,40 @@ namespace OHOS::Ace::Framework {
 
 class JSCanvasPath : public Referenced {
 public:
-    JSCanvasPath();
-    ~JSCanvasPath() override = default;
-    static void DestructorInterceptor(void* env, void* controller, void* data) {}
-    void JsPath2DSetTransform(const JSCallbackInfo& args);
-    void JsPath2DMoveTo(const JSCallbackInfo& args);
-    void JsPath2DLineTo(const JSCallbackInfo& args);
-    void JsPath2DArc(const JSCallbackInfo& args);
-    void JsPath2DArcTo(const JSCallbackInfo& args);
-    void JsPath2DQuadraticCurveTo(const JSCallbackInfo& args);
-    void JsPath2DBezierCurveTo(const JSCallbackInfo& args);
-    void JsPath2DEllipse(const JSCallbackInfo& args);
-    void JsPath2DRect(const JSCallbackInfo& args);
-    void JsPath2DClosePath(const JSCallbackInfo& args);
-    RefPtr<CanvasPath2D> GetCanvasPath2d() const
-    {
-        return path2d_;
-    }
-    void SetCanvasPath2d(RefPtr<CanvasPath2D> path2d)
-    {
-        path2d_ = path2d;
-    }
+  JSCanvasPath();
+  ~JSCanvasPath() override = default;
+  static void DestructorInterceptor(void *env, void *controller, void *data) {}
+  void JsPath2DSetTransform(const JSCallbackInfo &args);
+  void JsPath2DMoveTo(const JSCallbackInfo &args);
+  void JsPath2DLineTo(const JSCallbackInfo &args);
+  void JsPath2DArc(const JSCallbackInfo &args);
+  void JsPath2DArcTo(const JSCallbackInfo &args);
+  void JsPath2DQuadraticCurveTo(const JSCallbackInfo &args);
+  void JsPath2DBezierCurveTo(const JSCallbackInfo &args);
+  void JsPath2DEllipse(const JSCallbackInfo &args);
+  void JsPath2DRect(const JSCallbackInfo &args);
+  void JsPath2DClosePath(const JSCallbackInfo &args);
+  RefPtr<CanvasPath2D> GetCanvasPath2d() const { return path2d_; }
+  void SetCanvasPath2d(RefPtr<CanvasPath2D> path2d) { path2d_ = path2d; }
 
-    void SetUnit(CanvasUnit unit)
-    {
-        unit_ = unit;
-    }
+  void SetUnit(CanvasUnit unit) { unit_ = unit; }
 
-    CanvasUnit GetUnit()
-    {
-        return unit_;
-    }
+  CanvasUnit GetUnit() { return unit_; }
 
-    double GetDensity()
-    {
-        double density = PipelineBase::GetCurrentDensity();
-        return ((GetUnit() == CanvasUnit::DEFAULT) && !NearZero(density)) ? density : 1.0;
-    }
+  double GetDensity() {
+    double density = PipelineBase::GetCurrentDensity();
+    return ((GetUnit() == CanvasUnit::DEFAULT) && !NearZero(density)) ? density
+                                                                      : 1.0;
+  }
 
-    ACE_DISALLOW_COPY_AND_MOVE(JSCanvasPath);
+  ACE_DISALLOW_COPY_AND_MOVE(JSCanvasPath);
+
 protected:
-    void SetPathSize(const JSCallbackInfo& info);
-    size_t lastPathSize_ = 0;
-    panda::CopyableGlobal<panda::JSValueRef> pathCmdObj_;
-    RefPtr<CanvasPath2D> path2d_;
-    CanvasUnit unit_ = CanvasUnit::DEFAULT;
+  void SetPathSize(const JSCallbackInfo &info);
+  size_t lastPathSize_ = 0;
+  panda::CopyableGlobal<panda::JSValueRef> pathCmdObj_;
+  RefPtr<CanvasPath2D> path2d_;
+  CanvasUnit unit_ = CanvasUnit::DEFAULT;
 };
 
 } // namespace OHOS::Ace::Framework

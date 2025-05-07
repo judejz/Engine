@@ -16,9 +16,9 @@
 #ifndef OHOS_ROSEN_JS_FONTCOLLECTION_H
 #define OHOS_ROSEN_JS_FONTCOLLECTION_H
 
+#include <memory>
 #include <native_engine/native_engine.h>
 #include <native_engine/native_value.h>
-#include <memory>
 
 #include "font_collection.h"
 #include "napi_common.h"
@@ -27,31 +27,35 @@
 namespace OHOS::Rosen {
 class JsFontCollection final {
 public:
-    JsFontCollection();
+  JsFontCollection();
 
-    static napi_value Init(napi_env env, napi_value exportObj);
-    static napi_value Constructor(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void* nativeObject, void* finalize);
-    static napi_value LoadFontSync(napi_env env, napi_callback_info info);
-    static napi_value GetGlobalInstance(napi_env env, napi_callback_info info);
-    static napi_value ClearCaches(napi_env env, napi_callback_info info);
-    static napi_value LoadFontAsync(napi_env env, napi_callback_info info);
+  static napi_value Init(napi_env env, napi_value exportObj);
+  static napi_value Constructor(napi_env env, napi_callback_info info);
+  static void Destructor(napi_env env, void *nativeObject, void *finalize);
+  static napi_value LoadFontSync(napi_env env, napi_callback_info info);
+  static napi_value GetGlobalInstance(napi_env env, napi_callback_info info);
+  static napi_value ClearCaches(napi_env env, napi_callback_info info);
+  static napi_value LoadFontAsync(napi_env env, napi_callback_info info);
 
-    std::shared_ptr<FontCollection> GetFontCollection();
+  std::shared_ptr<FontCollection> GetFontCollection();
+
 private:
-    static thread_local napi_ref constructor_;
-    napi_value OnLoadFont(napi_env env, napi_callback_info info);
-    napi_value OnClearCaches(napi_env env, napi_callback_info info);
-    std::unique_ptr<Global::Resource::ResourceManager> GetResourManager(const std::string& moudleName);
-    bool SpiltAbsoluteFontPath(std::string& absolutePath);
-    bool ParseResourcePath(const std::string familyName, ResourceInfo& info);
-    bool ParseResourceType(napi_env env, napi_value value, ResourceInfo& info);
-    bool GetResourcePartData(napi_env env, ResourceInfo& info, napi_value paramsNApi,
-        napi_value bundleNameNApi, napi_value moduleNameNApi);
-    bool GetFontFileProperties(const std::string path, const std::string familyName);
-    napi_value OnLoadFontAsync(napi_env env, napi_callback_info info);
+  static thread_local napi_ref constructor_;
+  napi_value OnLoadFont(napi_env env, napi_callback_info info);
+  napi_value OnClearCaches(napi_env env, napi_callback_info info);
+  std::unique_ptr<Global::Resource::ResourceManager>
+  GetResourManager(const std::string &moudleName);
+  bool SpiltAbsoluteFontPath(std::string &absolutePath);
+  bool ParseResourcePath(const std::string familyName, ResourceInfo &info);
+  bool ParseResourceType(napi_env env, napi_value value, ResourceInfo &info);
+  bool GetResourcePartData(napi_env env, ResourceInfo &info,
+                           napi_value paramsNApi, napi_value bundleNameNApi,
+                           napi_value moduleNameNApi);
+  bool GetFontFileProperties(const std::string path,
+                             const std::string familyName);
+  napi_value OnLoadFontAsync(napi_env env, napi_callback_info info);
 
-    std::shared_ptr<FontCollection> fontcollection_ = nullptr;
+  std::shared_ptr<FontCollection> fontcollection_ = nullptr;
 };
 } // namespace OHOS::Rosen
 #endif // OHOS_ROSEN_JS_FONTCOLLECTION_H

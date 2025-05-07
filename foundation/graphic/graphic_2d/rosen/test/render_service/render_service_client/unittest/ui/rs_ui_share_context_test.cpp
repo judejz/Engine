@@ -13,18 +13,18 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "ui/rs_ui_share_context.h"
+#include "gtest/gtest.h"
 using namespace testing;
 using namespace testing::ext;
 
 namespace OHOS::Rosen {
 class RSUIShareContextTest : public testing::Test {
 public:
-    static void SetUpTestCase() {}
-    static void TearDownTestCase() {}
-    void SetUp() override {}
-    void TearDown() override {}
+  static void SetUpTestCase() {}
+  static void TearDownTestCase() {}
+  void SetUp() override {}
+  void TearDown() override {}
 };
 
 /**
@@ -32,10 +32,9 @@ public:
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSUIShareContextTest, GetInstance001, TestSize.Level1)
-{
-    auto& rs = RSUIShareContext::GetInstance();
-    (void)(rs);
+HWTEST_F(RSUIShareContextTest, GetInstance001, TestSize.Level1) {
+  auto &rs = RSUIShareContext::GetInstance();
+  (void)(rs);
 }
 
 /**
@@ -43,9 +42,8 @@ HWTEST_F(RSUIShareContextTest, GetInstance001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSUIShareContextTest, GetRsRenderContext001, TestSize.Level1)
-{
-    auto context = RSUIShareContext::GetInstance().GetRsRenderContext();
-    (void)(context);
+HWTEST_F(RSUIShareContextTest, GetRsRenderContext001, TestSize.Level1) {
+  auto context = RSUIShareContext::GetInstance().GetRsRenderContext();
+  (void)(context);
 }
 } // namespace OHOS::Rosen

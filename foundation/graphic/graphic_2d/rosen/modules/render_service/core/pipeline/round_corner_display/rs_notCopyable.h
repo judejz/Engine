@@ -18,9 +18,9 @@
 
 class RsNotCopyable {
 protected:
-    RsNotCopyable() = default;
-    ~RsNotCopyable() = default;
-    RsNotCopyable(const RsNotCopyable&) = delete;
-    RsNotCopyable& operator=(const RsNotCopyable&) = delete;
+  RsNotCopyable() = default;
+  ~RsNotCopyable() = default;
+  RsNotCopyable(const RsNotCopyable &) = delete;
+  RsNotCopyable &operator=(const RsNotCopyable &) = delete;
 };
 #endif

@@ -16,65 +16,60 @@
 #ifndef SKIAVERTICES_H
 #define SKIAVERTICES_H
 
-#include "include/core/SkVertices.h"
 #include "impl_interface/vertices_impl.h"
+#include "include/core/SkVertices.h"
 
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
 class SkiaVertices : public VerticesImpl {
 public:
+  static inline constexpr AdapterType TYPE = AdapterType::SKIA_ADAPTER;
+
+  SkiaVertices() noexcept;
+  explicit SkiaVertices(sk_sp<SkVertices> vertices) noexcept;
+  ~SkiaVertices() override {}
+
+  AdapterType GetType() const override { return AdapterType::SKIA_ADAPTER; }
+
+  bool MakeCopy(VertexMode mode, int vertexCount, const Point positions[],
+                const Point texs[], const ColorQuad colors[], int indexCount,
+                const uint16_t indices[]) override;
+
+  bool MakeCopy(VertexMode mode, int vertexCount, const Point positions[],
+                const Point texs[], const ColorQuad colors[]) override;
+
+  const sk_sp<SkVertices> GetVertices() const;
+
+  std::shared_ptr<Data> Serialize() const override;
+  bool Deserialize(std::shared_ptr<Data> data) override;
+
+  class SkiaBuilder : public VerticesImpl::BuilderImpl {
+  public:
     static inline constexpr AdapterType TYPE = AdapterType::SKIA_ADAPTER;
 
-    SkiaVertices() noexcept;
-    explicit SkiaVertices(sk_sp<SkVertices> vertices) noexcept;
-    ~SkiaVertices() override {}
+    SkiaBuilder() noexcept {}
+    ~SkiaBuilder() override {}
 
-    AdapterType GetType() const override
-    {
-        return AdapterType::SKIA_ADAPTER;
-    }
+    AdapterType GetType() const override { return AdapterType::SKIA_ADAPTER; }
 
-    bool MakeCopy(VertexMode mode, int vertexCount,
-        const Point positions[], const Point texs[], const ColorQuad colors[],
-        int indexCount, const uint16_t indices[]) override;
+    void Init(VertexMode mode, int vertexCount, int indexCount,
+              uint32_t flags) override;
+    bool IsValid() override;
 
-    bool MakeCopy(VertexMode mode, int vertexCount,
-        const Point positions[], const Point texs[], const ColorQuad colors[]) override;
+    Point *Positions() override;
+    uint16_t *Indices() override;
+    Point *TexCoords() override;
+    ColorQuad *Colors() override;
 
-    const sk_sp<SkVertices> GetVertices() const;
+    std::shared_ptr<VerticesImpl> Detach() override;
 
-    std::shared_ptr<Data> Serialize() const override;
-    bool Deserialize(std::shared_ptr<Data> data) override;
-
-    class SkiaBuilder : public VerticesImpl::BuilderImpl {
-    public:
-        static inline constexpr AdapterType TYPE = AdapterType::SKIA_ADAPTER;
-
-        SkiaBuilder() noexcept {}
-        ~SkiaBuilder() override {}
-
-        AdapterType GetType() const override
-        {
-            return AdapterType::SKIA_ADAPTER;
-        }
-
-        void Init(VertexMode mode, int vertexCount, int indexCount, uint32_t flags) override;
-        bool IsValid() override;
-
-        Point* Positions() override;
-        uint16_t* Indices() override;
-        Point* TexCoords() override;
-        ColorQuad* Colors() override;
-
-        std::shared_ptr<VerticesImpl> Detach() override;
-    
-    private:
-        std::shared_ptr<SkVertices::Builder> skiaVerticesBuilder_;
-    };
+  private:
+    std::shared_ptr<SkVertices::Builder> skiaVerticesBuilder_;
+  };
 
 private:
-    sk_sp<SkVertices> skiaVertices_;
+  sk_sp<SkVertices> skiaVertices_;
 };
 } // namespace Drawing
 } // namespace Rosen

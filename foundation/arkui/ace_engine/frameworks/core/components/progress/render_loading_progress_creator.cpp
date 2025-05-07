@@ -16,16 +16,15 @@
 #include "rosen_render_loading_progress.h"
 
 namespace OHOS::Ace {
-RefPtr<RenderNode> RenderLoadingProgress::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderLoadingProgress::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderLoadingProgress>();
+    return AceType::MakeRefPtr<RosenRenderLoadingProgress>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 } // namespace OHOS::Ace

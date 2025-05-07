@@ -20,41 +20,38 @@
 
 namespace OHOS {
 namespace AudioStandard {
-InterruptGroupInfo::InterruptGroupInfo()
-{
+InterruptGroupInfo::InterruptGroupInfo() {}
+
+InterruptGroupInfo::InterruptGroupInfo(int32_t interruptGroupId,
+                                       int32_t mappingId, std::string groupName,
+                                       std::string networkId, ConnectType type)
+    : interruptGroupId_(interruptGroupId), mappingId_(mappingId),
+      groupName_(groupName), networkId_(networkId), connectType_(type) {}
+
+InterruptGroupInfo::~InterruptGroupInfo() {}
+
+bool InterruptGroupInfo::Marshalling(Parcel &parcel) const {
+  parcel.WriteInt32(interruptGroupId_);
+  parcel.WriteInt32(mappingId_);
+  parcel.WriteString(groupName_);
+  parcel.WriteString(networkId_);
+  parcel.WriteInt32(connectType_);
+  return true;
 }
 
-InterruptGroupInfo::InterruptGroupInfo(int32_t interruptGroupId, int32_t mappingId, std::string groupName,
-    std::string networkId, ConnectType type) : interruptGroupId_(interruptGroupId), mappingId_(mappingId),
-    groupName_(groupName), networkId_(networkId), connectType_(type)
-{}
+sptr<InterruptGroupInfo> InterruptGroupInfo::Unmarshalling(Parcel &in) {
+  sptr<InterruptGroupInfo> interruptGroupInfo =
+      new (std::nothrow) InterruptGroupInfo();
+  if (interruptGroupInfo == nullptr) {
+    return nullptr;
+  }
 
-InterruptGroupInfo::~InterruptGroupInfo()
-{}
-
-bool InterruptGroupInfo::Marshalling(Parcel &parcel) const
-{
-    parcel.WriteInt32(interruptGroupId_);
-    parcel.WriteInt32(mappingId_);
-    parcel.WriteString(groupName_);
-    parcel.WriteString(networkId_);
-    parcel.WriteInt32(connectType_);
-    return true;
-}
-
-sptr<InterruptGroupInfo> InterruptGroupInfo::Unmarshalling(Parcel &in)
-{
-    sptr<InterruptGroupInfo> interruptGroupInfo = new(std::nothrow) InterruptGroupInfo();
-    if (interruptGroupInfo == nullptr) {
-        return nullptr;
-    }
-
-    interruptGroupInfo->interruptGroupId_ = in.ReadInt32();
-    interruptGroupInfo->mappingId_ = in.ReadInt32();
-    interruptGroupInfo->groupName_ = in.ReadString();
-    interruptGroupInfo->networkId_ = in.ReadString();
-    interruptGroupInfo->connectType_ = static_cast<ConnectType>(in.ReadInt32());
-    return interruptGroupInfo;
+  interruptGroupInfo->interruptGroupId_ = in.ReadInt32();
+  interruptGroupInfo->mappingId_ = in.ReadInt32();
+  interruptGroupInfo->groupName_ = in.ReadString();
+  interruptGroupInfo->networkId_ = in.ReadString();
+  interruptGroupInfo->connectType_ = static_cast<ConnectType>(in.ReadInt32());
+  return interruptGroupInfo;
 }
 } // namespace AudioStandard
 } // namespace OHOS

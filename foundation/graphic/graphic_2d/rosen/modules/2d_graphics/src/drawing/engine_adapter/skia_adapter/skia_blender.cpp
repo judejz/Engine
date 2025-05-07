@@ -20,25 +20,20 @@ namespace Rosen {
 namespace Drawing {
 SkiaBlender::SkiaBlender() noexcept : blender_(nullptr) {}
 
-sk_sp<SkBlender> SkiaBlender::GetBlender() const
-{
-    return blender_;
+sk_sp<SkBlender> SkiaBlender::GetBlender() const { return blender_; }
+
+void SkiaBlender::SetSkBlender(const sk_sp<SkBlender> &skBlender) {
+  blender_ = skBlender;
 }
 
-void SkiaBlender::SetSkBlender(const sk_sp<SkBlender>& skBlender)
-{
-    blender_ = skBlender;
-}
-
-std::shared_ptr<Blender> SkiaBlender::CreateWithBlendMode(BlendMode mode)
-{
-    sk_sp<SkBlender> skBlender = SkBlender::Mode(static_cast<SkBlendMode>(mode));
-    if (!skBlender) {
-        return nullptr;
-    }
-    auto blender = std::make_shared<Blender>();
-    blender->GetImpl<SkiaBlender>()->SetSkBlender(skBlender);
-    return blender;
+std::shared_ptr<Blender> SkiaBlender::CreateWithBlendMode(BlendMode mode) {
+  sk_sp<SkBlender> skBlender = SkBlender::Mode(static_cast<SkBlendMode>(mode));
+  if (!skBlender) {
+    return nullptr;
+  }
+  auto blender = std::make_shared<Blender>();
+  blender->GetImpl<SkiaBlender>()->SetSkBlender(skBlender);
+  return blender;
 }
 } // namespace Drawing
 } // namespace Rosen

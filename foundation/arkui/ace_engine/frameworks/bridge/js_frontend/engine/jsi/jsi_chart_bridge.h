@@ -22,36 +22,31 @@
 namespace OHOS::Ace::Framework {
 
 class JsiChartBridge : virtual public AceType {
-    DECLARE_ACE_TYPE(JsiChartBridge, AceType)
+  DECLARE_ACE_TYPE(JsiChartBridge, AceType)
 
 public:
-    void GetAttrOptionsObject(const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& valObject);
+  void GetAttrOptionsObject(const shared_ptr<JsRuntime> &runtime,
+                            const shared_ptr<JsValue> &valObject);
 
-    void ParseAttrSegmentArray(const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& valArray);
+  void ParseAttrSegmentArray(const shared_ptr<JsRuntime> &runtime,
+                             const shared_ptr<JsValue> &valArray);
 
-    void ParseAttrSingleSegment(const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& valArray);
+  void ParseAttrSingleSegment(const shared_ptr<JsRuntime> &runtime,
+                              const shared_ptr<JsValue> &valArray);
 
-    void GetAttrDatasets(const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& valArray);
+  void GetAttrDatasets(const shared_ptr<JsRuntime> &runtime,
+                       const shared_ptr<JsValue> &valArray);
 
-    const ChartOptions& GetChartOptions() const
-    {
-        return chartOptions_;
-    }
+  const ChartOptions &GetChartOptions() const { return chartOptions_; }
 
-    const std::vector<MainChart>& GetDatasets() const
-    {
-        return datasets_;
-    }
+  const std::vector<MainChart> &GetDatasets() const { return datasets_; }
 
-    const std::vector<Segment>& GetSegments() const
-    {
-        return segments_;
-    }
+  const std::vector<Segment> &GetSegments() const { return segments_; }
 
 private:
-    ChartOptions chartOptions_;
-    std::vector<Segment> segments_;
-    std::vector<MainChart> datasets_;
+  ChartOptions chartOptions_;
+  std::vector<Segment> segments_;
+  std::vector<MainChart> datasets_;
 };
 
 } // namespace OHOS::Ace::Framework

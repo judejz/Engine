@@ -23,7 +23,7 @@ static napi_module _module = {
     .nm_modname = "graphics.sendableColorSpaceManager",
 };
 
-extern "C" __attribute__((constructor)) void NAPI_application_Sendable_ColorSpaceManager_AotoRegister(void)
-{
-    napi_module_register(&_module);
+extern "C" __attribute__((constructor)) void
+NAPI_application_Sendable_ColorSpaceManager_AotoRegister(void) {
+  napi_module_register(&_module);
 }

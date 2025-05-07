@@ -27,65 +27,79 @@
 namespace OHOS::Ace::NG {
 class ACE_EXPORT DatePickerModelNG : public DatePickerModel {
 public:
-    void CreateDatePicker(RefPtr<PickerTheme> theme) override;
-    void CreateTimePicker(RefPtr<PickerTheme> theme) override {};
-    void SetStartDate(const PickerDate& value) override;
-    void SetEndDate(const PickerDate& value) override;
-    void SetSelectedDate(const PickerDate& value) override;
-    void SetShowLunar(bool lunar) override;
-    void SetOnChange(DateChangeEvent&& onChange) override;
-    void SetOnDateChange(DateChangeEvent&& onChange) override;
-    void SetSelectedTime(const PickerTime& selectedTime) override {};
-    void SetHour24(bool value) override {};
-    void SetDisappearTextStyle(const RefPtr<PickerTheme>& theme, const PickerTextStyle& value) override;
-    void SetNormalTextStyle(const RefPtr<PickerTheme>& theme, const PickerTextStyle& value) override;
-    void SetSelectedTextStyle(const RefPtr<PickerTheme>& theme, const PickerTextStyle& value) override;
-    void HasUserDefinedDisappearFontFamily(bool isUserDefined) override;
-    void HasUserDefinedNormalFontFamily(bool isUserDefined) override;
-    void HasUserDefinedSelectedFontFamily(bool isUserDefined) override;
-    void SetBackgroundColor(const Color& color) override;
-    static void SetStartDate(FrameNode* frameNode, const PickerDate& value);
-    static void SetEndDate(FrameNode* frameNode, const PickerDate& value);
-    static void SetSelectedDate(FrameNode* frameNode, const PickerDate& value);
-    static void SetOnDateChange(FrameNode* frameNode, DateChangeEvent&& onChange);
-    static RefPtr<FrameNode> CreateFrameNode(int32_t nodeId);
-    void SetChangeEvent(DateChangeEvent&& onChange) override;
-    static void SetSelectedTextStyle(
-        FrameNode* frameNode, const RefPtr<PickerTheme>& theme, const PickerTextStyle& value);
-    static void SetNormalTextStyle(
-        FrameNode* frameNode, const RefPtr<PickerTheme>& theme, const PickerTextStyle& value);
-    static void SetDisappearTextStyle(
-        FrameNode* frameNode, const RefPtr<PickerTheme>& theme, const PickerTextStyle& value);
-    static void SetShowLunar(FrameNode* frameNode, bool lunar);
-    static void SetBackgroundColor(FrameNode* frameNode, const Color& color);
-    static PickerTextStyle getSelectedTextStyle(FrameNode* frameNode);
-    static PickerTextStyle getNormalTextStyle(FrameNode* frameNode);
-    static PickerTextStyle getDisappearTextStyle(FrameNode* frameNode);
-    static int32_t getLunar(FrameNode* frameNode);
-    static LunarDate getStartDate(FrameNode* frameNode);
-    static LunarDate getEndDate(FrameNode* frameNode);
-    static LunarDate getSelectedDate(FrameNode* frameNode);
-    static uint32_t getBackgroundColor(FrameNode* frameNode);
-    static void SetDefaultAttributes(RefPtr<FrameNode>& frameNode, const RefPtr<PickerTheme>& pickerTheme);
-    static const Dimension ConvertFontScaleValue(const Dimension& fontSizeValue);
+  void CreateDatePicker(RefPtr<PickerTheme> theme) override;
+  void CreateTimePicker(RefPtr<PickerTheme> theme) override{};
+  void SetStartDate(const PickerDate &value) override;
+  void SetEndDate(const PickerDate &value) override;
+  void SetSelectedDate(const PickerDate &value) override;
+  void SetShowLunar(bool lunar) override;
+  void SetOnChange(DateChangeEvent &&onChange) override;
+  void SetOnDateChange(DateChangeEvent &&onChange) override;
+  void SetSelectedTime(const PickerTime &selectedTime) override{};
+  void SetHour24(bool value) override{};
+  void SetDisappearTextStyle(const RefPtr<PickerTheme> &theme,
+                             const PickerTextStyle &value) override;
+  void SetNormalTextStyle(const RefPtr<PickerTheme> &theme,
+                          const PickerTextStyle &value) override;
+  void SetSelectedTextStyle(const RefPtr<PickerTheme> &theme,
+                            const PickerTextStyle &value) override;
+  void HasUserDefinedDisappearFontFamily(bool isUserDefined) override;
+  void HasUserDefinedNormalFontFamily(bool isUserDefined) override;
+  void HasUserDefinedSelectedFontFamily(bool isUserDefined) override;
+  void SetBackgroundColor(const Color &color) override;
+  static void SetStartDate(FrameNode *frameNode, const PickerDate &value);
+  static void SetEndDate(FrameNode *frameNode, const PickerDate &value);
+  static void SetSelectedDate(FrameNode *frameNode, const PickerDate &value);
+  static void SetOnDateChange(FrameNode *frameNode, DateChangeEvent &&onChange);
+  static RefPtr<FrameNode> CreateFrameNode(int32_t nodeId);
+  void SetChangeEvent(DateChangeEvent &&onChange) override;
+  static void SetSelectedTextStyle(FrameNode *frameNode,
+                                   const RefPtr<PickerTheme> &theme,
+                                   const PickerTextStyle &value);
+  static void SetNormalTextStyle(FrameNode *frameNode,
+                                 const RefPtr<PickerTheme> &theme,
+                                 const PickerTextStyle &value);
+  static void SetDisappearTextStyle(FrameNode *frameNode,
+                                    const RefPtr<PickerTheme> &theme,
+                                    const PickerTextStyle &value);
+  static void SetShowLunar(FrameNode *frameNode, bool lunar);
+  static void SetBackgroundColor(FrameNode *frameNode, const Color &color);
+  static PickerTextStyle getSelectedTextStyle(FrameNode *frameNode);
+  static PickerTextStyle getNormalTextStyle(FrameNode *frameNode);
+  static PickerTextStyle getDisappearTextStyle(FrameNode *frameNode);
+  static int32_t getLunar(FrameNode *frameNode);
+  static LunarDate getStartDate(FrameNode *frameNode);
+  static LunarDate getEndDate(FrameNode *frameNode);
+  static LunarDate getSelectedDate(FrameNode *frameNode);
+  static uint32_t getBackgroundColor(FrameNode *frameNode);
+  static void SetDefaultAttributes(RefPtr<FrameNode> &frameNode,
+                                   const RefPtr<PickerTheme> &pickerTheme);
+  static const Dimension ConvertFontScaleValue(const Dimension &fontSizeValue);
+
 private:
-    static RefPtr<FrameNode> CreateStackNode();
-    static RefPtr<FrameNode> CreateColumnNode();
-    static RefPtr<FrameNode> CreateButtonNode();
-    void createMonthOrDayColumnNode(const RefPtr<FrameNode>& columnNode,
-        const RefPtr<FrameNode>& dateNode, Color buttonBackgroundColor);
-    void createYearColumnNode(const RefPtr<FrameNode>& columnNode, const RefPtr<FrameNode>& dateNode);
-    std::string dateOrder = "";
-    std::string dateTimeOrder = "";
+  static RefPtr<FrameNode> CreateStackNode();
+  static RefPtr<FrameNode> CreateColumnNode();
+  static RefPtr<FrameNode> CreateButtonNode();
+  void createMonthOrDayColumnNode(const RefPtr<FrameNode> &columnNode,
+                                  const RefPtr<FrameNode> &dateNode,
+                                  Color buttonBackgroundColor);
+  void createYearColumnNode(const RefPtr<FrameNode> &columnNode,
+                            const RefPtr<FrameNode> &dateNode);
+  std::string dateOrder = "";
+  std::string dateTimeOrder = "";
 };
 
 class ACE_EXPORT DatePickerDialogModelNG : public DatePickerDialogModel {
 public:
-    void SetDatePickerDialogShow(PickerDialogInfo& pickerDialog, NG::DatePickerSettingData& settingData,
-        std::function<void()>&& onCancel, std::function<void(const std::string&)>&& onAccept,
-        std::function<void(const std::string&)>&& onChange, std::function<void(const std::string&)>&& onDateAccept,
-        std::function<void(const std::string&)>&& onDateChange, DatePickerType pickerType,
-        PickerDialogEvent& pickerDialogEvent, const std::vector<ButtonInfo>& buttonInfos) override;
+  void SetDatePickerDialogShow(
+      PickerDialogInfo &pickerDialog, NG::DatePickerSettingData &settingData,
+      std::function<void()> &&onCancel,
+      std::function<void(const std::string &)> &&onAccept,
+      std::function<void(const std::string &)> &&onChange,
+      std::function<void(const std::string &)> &&onDateAccept,
+      std::function<void(const std::string &)> &&onDateChange,
+      DatePickerType pickerType, PickerDialogEvent &pickerDialogEvent,
+      const std::vector<ButtonInfo> &buttonInfos) override;
 };
 } // namespace OHOS::Ace::NG
 

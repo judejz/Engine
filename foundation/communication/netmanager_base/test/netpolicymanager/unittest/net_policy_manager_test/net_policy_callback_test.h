@@ -27,49 +27,35 @@ namespace OHOS {
 namespace NetManagerStandard {
 class NetPolicyCallbackTest : public NetPolicyCallbackStub {
 public:
-    NetPolicyCallbackTest();
-    ~NetPolicyCallbackTest() override;
-    int32_t NetUidPolicyChange(uint32_t uid, uint32_t policy) override;
-    int32_t NetUidRuleChange(uint32_t uid, uint32_t rule) override;
-    int32_t NetQuotaPolicyChange(const std::vector<NetQuotaPolicy> &quotaPolicies) override;
-    int32_t NetMeteredIfacesChange(std::vector<std::string> &ifaces) override;
-    int32_t NetBackgroundPolicyChange(bool isBackgroundPolicyAllow) override;
-    void WaitFor(int32_t timeoutSecond);
+  NetPolicyCallbackTest();
+  ~NetPolicyCallbackTest() override;
+  int32_t NetUidPolicyChange(uint32_t uid, uint32_t policy) override;
+  int32_t NetUidRuleChange(uint32_t uid, uint32_t rule) override;
+  int32_t NetQuotaPolicyChange(
+      const std::vector<NetQuotaPolicy> &quotaPolicies) override;
+  int32_t NetMeteredIfacesChange(std::vector<std::string> &ifaces) override;
+  int32_t NetBackgroundPolicyChange(bool isBackgroundPolicyAllow) override;
+  void WaitFor(int32_t timeoutSecond);
 
-    uint32_t GetPolicy() const
-    {
-        return uidPolicy_;
-    }
-    uint32_t GetUid() const
-    {
-        return uid_;
-    }
+  uint32_t GetPolicy() const { return uidPolicy_; }
+  uint32_t GetUid() const { return uid_; }
 
-    uint32_t GetRule() const
-    {
-        return rule_;
-    }
+  uint32_t GetRule() const { return rule_; }
 
-    bool GetBackgroundPolicy() const
-    {
-        return isBackgroundPolicyAllow_;
-    }
+  bool GetBackgroundPolicy() const { return isBackgroundPolicyAllow_; }
 
-    uint32_t GetQuotaPoliciesSize() const
-    {
-        return quotaPoliciesSize_;
-    }
+  uint32_t GetQuotaPoliciesSize() const { return quotaPoliciesSize_; }
 
 private:
-    void NotifyAll();
-    uint32_t uidPolicy_ = 0;
-    uint32_t uid_ = 0;
-    uint32_t rule_ = 1 << 7;
-    bool isBackgroundPolicyAllow_ = true;
-    std::mutex callbackMutex_;
-    std::condition_variable cv_;
+  void NotifyAll();
+  uint32_t uidPolicy_ = 0;
+  uint32_t uid_ = 0;
+  uint32_t rule_ = 1 << 7;
+  bool isBackgroundPolicyAllow_ = true;
+  std::mutex callbackMutex_;
+  std::condition_variable cv_;
 
-    uint32_t quotaPoliciesSize_ = 0;
+  uint32_t quotaPoliciesSize_ = 0;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

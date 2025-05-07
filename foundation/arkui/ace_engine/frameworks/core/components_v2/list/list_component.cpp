@@ -23,42 +23,51 @@
 
 namespace OHOS::Ace::V2 {
 
-RefPtr<RenderNode> ListComponent::CreateRenderNode()
-{
-    return RenderList::Create();
+RefPtr<RenderNode> ListComponent::CreateRenderNode() {
+  return RenderList::Create();
 }
 
-RefPtr<Element> ListComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<ListElement>();
+RefPtr<Element> ListComponent::CreateElement() {
+  return AceType::MakeRefPtr<ListElement>();
 }
 
-uint32_t ListComponent::Compare(const RefPtr<Component>& component) const
-{
-    auto list = AceType::DynamicCast<ListComponent>(component);
-    if (!list) {
-        return static_cast<uint32_t>(UpdateRenderType::LAYOUT);
-    }
-    uint32_t updateType = static_cast<uint32_t>(UpdateRenderType::NONE);
-    updateType |= static_cast<uint32_t>(list->GetSpace() == propSpace_ ?
-        UpdateRenderType::NONE : UpdateRenderType::LAYOUT);
-    updateType |= static_cast<uint32_t>(list->GetDirection() == propDirection_ ? UpdateRenderType::NONE :
-        UpdateRenderType::LAYOUT);
-    updateType |= static_cast<uint32_t>(list->GetItemDivider()->strokeWidth == itemDivider_->strokeWidth ?
-        UpdateRenderType::NONE : UpdateRenderType::LAYOUT);
-    updateType |= static_cast<uint32_t>(list->GetEditMode() == list->GetEditMode() ?
-        UpdateRenderType::NONE : UpdateRenderType::LAYOUT);
-    updateType |= static_cast<uint32_t>(list->GetItemDivider()->startMargin == itemDivider_->startMargin ?
-        UpdateRenderType::NONE : UpdateRenderType::LAYOUT);
-    updateType |= static_cast<uint32_t>(list->GetItemDivider()->endMargin == itemDivider_->endMargin ?
-        UpdateRenderType::NONE : UpdateRenderType::LAYOUT);
-    updateType |= static_cast<uint32_t>(list->GetSticky() == GetSticky() ?
-        UpdateRenderType::NONE : UpdateRenderType::LAYOUT);
-    if (updateType == static_cast<uint32_t>(UpdateRenderType::LAYOUT)) {
-        return updateType;
-    }
-    updateType |= static_cast<uint32_t>(list->GetItemDivider()->color == itemDivider_->color ?
-        UpdateRenderType::NONE : UpdateRenderType::PAINT);
+uint32_t ListComponent::Compare(const RefPtr<Component> &component) const {
+  auto list = AceType::DynamicCast<ListComponent>(component);
+  if (!list) {
+    return static_cast<uint32_t>(UpdateRenderType::LAYOUT);
+  }
+  uint32_t updateType = static_cast<uint32_t>(UpdateRenderType::NONE);
+  updateType |= static_cast<uint32_t>(list->GetSpace() == propSpace_
+                                          ? UpdateRenderType::NONE
+                                          : UpdateRenderType::LAYOUT);
+  updateType |= static_cast<uint32_t>(list->GetDirection() == propDirection_
+                                          ? UpdateRenderType::NONE
+                                          : UpdateRenderType::LAYOUT);
+  updateType |= static_cast<uint32_t>(list->GetItemDivider()->strokeWidth ==
+                                              itemDivider_->strokeWidth
+                                          ? UpdateRenderType::NONE
+                                          : UpdateRenderType::LAYOUT);
+  updateType |= static_cast<uint32_t>(list->GetEditMode() == list->GetEditMode()
+                                          ? UpdateRenderType::NONE
+                                          : UpdateRenderType::LAYOUT);
+  updateType |= static_cast<uint32_t>(list->GetItemDivider()->startMargin ==
+                                              itemDivider_->startMargin
+                                          ? UpdateRenderType::NONE
+                                          : UpdateRenderType::LAYOUT);
+  updateType |= static_cast<uint32_t>(list->GetItemDivider()->endMargin ==
+                                              itemDivider_->endMargin
+                                          ? UpdateRenderType::NONE
+                                          : UpdateRenderType::LAYOUT);
+  updateType |= static_cast<uint32_t>(list->GetSticky() == GetSticky()
+                                          ? UpdateRenderType::NONE
+                                          : UpdateRenderType::LAYOUT);
+  if (updateType == static_cast<uint32_t>(UpdateRenderType::LAYOUT)) {
     return updateType;
+  }
+  updateType |=
+      static_cast<uint32_t>(list->GetItemDivider()->color == itemDivider_->color
+                                ? UpdateRenderType::NONE
+                                : UpdateRenderType::PAINT);
+  return updateType;
 }
 } // namespace OHOS::Ace::V2

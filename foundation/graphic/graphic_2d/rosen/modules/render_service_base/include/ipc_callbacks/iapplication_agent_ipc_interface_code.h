@@ -21,7 +21,7 @@
 namespace OHOS {
 namespace Rosen {
 enum class IApplicationAgentInterfaceCode : CodeUnderlyingType {
-    COMMIT_TRANSACTION,
+  COMMIT_TRANSACTION,
 };
 } // namespace Rosen
 } // namespace OHOS

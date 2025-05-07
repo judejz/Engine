@@ -23,32 +23,30 @@ extern const char _binary_ability_abc_start[];
 extern const char _binary_ability_js_end[];
 extern const char _binary_ability_abc_end[];
 #else
-extern const char* _binary_ability_js_end;
-extern const char* _binary_ability_abc_end;
+extern const char *_binary_ability_js_end;
+extern const char *_binary_ability_abc_end;
 #endif
 
-extern "C" __attribute__((visibility("default"))) void NAPI_app_ability_UIAbility_GetJSCode(
-    const char** buf, int* bufLen)
-{
-    if (buf != nullptr) {
-        *buf = _binary_ability_js_start;
-    }
+extern "C" __attribute__((visibility("default"))) void
+NAPI_app_ability_UIAbility_GetJSCode(const char **buf, int *bufLen) {
+  if (buf != nullptr) {
+    *buf = _binary_ability_js_start;
+  }
 
-    if (bufLen != nullptr) {
-        *bufLen = _binary_ability_js_end - _binary_ability_js_start;
-    }
+  if (bufLen != nullptr) {
+    *bufLen = _binary_ability_js_end - _binary_ability_js_start;
+  }
 }
 
 // ability JS register
-extern "C" __attribute__((visibility("default"))) void NAPI_app_ability_UIAbility_GetABCCode(
-    const char** buf, int* buflen)
-{
-    if (buf != nullptr) {
-        *buf = _binary_ability_abc_start;
-    }
-    if (buflen != nullptr) {
-        *buflen = _binary_ability_abc_end - _binary_ability_abc_start;
-    }
+extern "C" __attribute__((visibility("default"))) void
+NAPI_app_ability_UIAbility_GetABCCode(const char **buf, int *buflen) {
+  if (buf != nullptr) {
+    *buf = _binary_ability_abc_start;
+  }
+  if (buflen != nullptr) {
+    *buflen = _binary_ability_abc_end - _binary_ability_abc_start;
+  }
 }
 
 static napi_module_with_js _module = {
@@ -59,7 +57,7 @@ static napi_module_with_js _module = {
     .nm_get_abc_code = NAPI_app_ability_UIAbility_GetABCCode,
 };
 
-extern "C" __attribute__((constructor)) void NAPI_app_ability_UIAbility_AutoRegister()
-{
-    napi_module_with_js_register(&_module);
+extern "C" __attribute__((constructor)) void
+NAPI_app_ability_UIAbility_AutoRegister() {
+  napi_module_with_js_register(&_module);
 }

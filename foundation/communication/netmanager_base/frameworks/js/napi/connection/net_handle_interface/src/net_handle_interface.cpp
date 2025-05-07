@@ -15,48 +15,54 @@
 
 #include "net_handle_interface.h"
 
-#include "connection_async_work.h"
-#include "module_template.h"
 #include "bindsocket_context.h"
+#include "connection_async_work.h"
 #include "getaddressbyname_context.h"
+#include "module_template.h"
 
 namespace OHOS {
 namespace NetManagerStandard {
 
-napi_value NetHandleInterface::GetAddressesByName(napi_env env, napi_callback_info info)
-{
-    return ModuleTemplate::Interface<GetAddressByNameContext>(
-        env, info, FUNCTION_GET_ADDRESSES_BY_NAME,
-        [](napi_env theEnv, napi_value thisVal, GetAddressByNameContext *context) -> bool {
-            context->netId_ = NapiUtils::GetInt32Property(theEnv, thisVal, PROPERTY_NET_ID);
-            return true;
-        },
-    ConnectionAsyncWork::NetHandleAsyncWork::ExecGetAddressesByName,
-        ConnectionAsyncWork::NetHandleAsyncWork::GetAddressesByNameCallback);
+napi_value NetHandleInterface::GetAddressesByName(napi_env env,
+                                                  napi_callback_info info) {
+  return ModuleTemplate::Interface<GetAddressByNameContext>(
+      env, info, FUNCTION_GET_ADDRESSES_BY_NAME,
+      [](napi_env theEnv, napi_value thisVal,
+         GetAddressByNameContext *context) -> bool {
+        context->netId_ =
+            NapiUtils::GetInt32Property(theEnv, thisVal, PROPERTY_NET_ID);
+        return true;
+      },
+      ConnectionAsyncWork::NetHandleAsyncWork::ExecGetAddressesByName,
+      ConnectionAsyncWork::NetHandleAsyncWork::GetAddressesByNameCallback);
 }
 
-napi_value NetHandleInterface::GetAddressByName(napi_env env, napi_callback_info info)
-{
-    return ModuleTemplate::Interface<GetAddressByNameContext>(
-        env, info, FUNCTION_GET_ADDRESSES_BY_NAME,
-        [](napi_env theEnv, napi_value thisVal, GetAddressByNameContext *context) -> bool {
-            context->netId_ = NapiUtils::GetInt32Property(theEnv, thisVal, PROPERTY_NET_ID);
-            return true;
-        },
-        ConnectionAsyncWork::NetHandleAsyncWork::ExecGetAddressByName,
-        ConnectionAsyncWork::NetHandleAsyncWork::GetAddressByNameCallback);
+napi_value NetHandleInterface::GetAddressByName(napi_env env,
+                                                napi_callback_info info) {
+  return ModuleTemplate::Interface<GetAddressByNameContext>(
+      env, info, FUNCTION_GET_ADDRESSES_BY_NAME,
+      [](napi_env theEnv, napi_value thisVal,
+         GetAddressByNameContext *context) -> bool {
+        context->netId_ =
+            NapiUtils::GetInt32Property(theEnv, thisVal, PROPERTY_NET_ID);
+        return true;
+      },
+      ConnectionAsyncWork::NetHandleAsyncWork::ExecGetAddressByName,
+      ConnectionAsyncWork::NetHandleAsyncWork::GetAddressByNameCallback);
 }
 
-napi_value NetHandleInterface::BindSocket(napi_env env, napi_callback_info info)
-{
-    return ModuleTemplate::Interface<BindSocketContext>(
-        env, info, FUNCTION_BIND_SOCKET,
-        [](napi_env theEnv, napi_value thisVal, BindSocketContext *context) -> bool {
-            context->netId_ = NapiUtils::GetInt32Property(theEnv, thisVal, PROPERTY_NET_ID);
-            return true;
-        },
-        ConnectionAsyncWork::NetHandleAsyncWork::ExecBindSocket,
-        ConnectionAsyncWork::NetHandleAsyncWork::BindSocketCallback);
+napi_value NetHandleInterface::BindSocket(napi_env env,
+                                          napi_callback_info info) {
+  return ModuleTemplate::Interface<BindSocketContext>(
+      env, info, FUNCTION_BIND_SOCKET,
+      [](napi_env theEnv, napi_value thisVal,
+         BindSocketContext *context) -> bool {
+        context->netId_ =
+            NapiUtils::GetInt32Property(theEnv, thisVal, PROPERTY_NET_ID);
+        return true;
+      },
+      ConnectionAsyncWork::NetHandleAsyncWork::ExecBindSocket,
+      ConnectionAsyncWork::NetHandleAsyncWork::BindSocketCallback);
 }
 
 } // namespace NetManagerStandard

@@ -27,36 +27,39 @@
  */
 class ModuleLoadChecker {
 public:
-    ModuleLoadChecker() = default;
-    virtual ~ModuleLoadChecker() = default;
+  ModuleLoadChecker() = default;
+  virtual ~ModuleLoadChecker() = default;
 
-    /**
-     * @brief Check whether the module is allowed to be loaded
-     *
-     * @param moduleName module name
-     * @return true The module can be loaded
-     * @return false The module cannot be loaded
-     */
-    bool CheckModuleLoadable(const char* moduleName, std::unique_ptr<ApiAllowListChecker>& apiAllowListChecker);
+  /**
+   * @brief Check whether the module is allowed to be loaded
+   *
+   * @param moduleName module name
+   * @return true The module can be loaded
+   * @return false The module cannot be loaded
+   */
+  bool CheckModuleLoadable(
+      const char *moduleName,
+      std::unique_ptr<ApiAllowListChecker> &apiAllowListChecker);
 
-    /**
-     * @brief Whether loadable rules only work for disk case
-     *
-     * @return true Disk check only
-     * @return false Check both cache and disk
-     */
-    bool DiskCheckOnly();
+  /**
+   * @brief Whether loadable rules only work for disk case
+   *
+   * @return true Disk check only
+   * @return false Check both cache and disk
+   */
+  bool DiskCheckOnly();
 
-    /**
-     * @brief Set the moudle checker delegate
-     *
-     * @param moduleCheckerDelegate
-     */
-    void SetDelegate(const std::shared_ptr<ModuleCheckerDelegate>& moduleCheckerDelegate);
+  /**
+   * @brief Set the moudle checker delegate
+   *
+   * @param moduleCheckerDelegate
+   */
+  void SetDelegate(
+      const std::shared_ptr<ModuleCheckerDelegate> &moduleCheckerDelegate);
 
 private:
-    std::shared_mutex moduleCheckerDelegateMutex_;
-    std::shared_ptr<ModuleCheckerDelegate> moduleCheckerDelegate_ = nullptr;
+  std::shared_mutex moduleCheckerDelegateMutex_;
+  std::shared_ptr<ModuleCheckerDelegate> moduleCheckerDelegate_ = nullptr;
 };
 
 #endif /* FOUNDATION_ACE_NAPI_MODULE_MANAGER_MODULE_LOAD_CHECKER_H */

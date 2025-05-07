@@ -17,53 +17,62 @@
 #define RS_CORE_PIPELINE_UNI_RENDER_PROCESSOR_H
 
 #include "rs_base_render_util.h"
-#include "rs_processor.h"
 #include "rs_composer_adapter.h"
+#include "rs_processor.h"
 #include "rs_uni_render_composer_adapter.h"
 
 namespace OHOS {
 namespace Rosen {
 class RSUniRenderProcessor : public RSProcessor {
 public:
-    static inline constexpr RSProcessorType Type = RSProcessorType::UNIRENDER_PROCESSOR;
-    RSProcessorType GetType() const override
-    {
-        return Type;
-    }
-    
-    RSUniRenderProcessor();
-    ~RSUniRenderProcessor() noexcept override;
+  static inline constexpr RSProcessorType Type =
+      RSProcessorType::UNIRENDER_PROCESSOR;
+  RSProcessorType GetType() const override { return Type; }
 
-    bool Init(RSDisplayRenderNode& node, int32_t offsetX, int32_t offsetY, ScreenId mirroredId,
-              std::shared_ptr<RSBaseRenderEngine> renderEngine) override;
-    void CreateLayer(const RSSurfaceRenderNode& node, RSSurfaceRenderParams& params) override;
-    void CreateUIFirstLayer(DrawableV2::RSSurfaceRenderNodeDrawable& drawable, RSSurfaceRenderParams& params) override;
-    void ProcessSurface(RSSurfaceRenderNode& node) override;
-    void ProcessDisplaySurface(RSDisplayRenderNode& node) override;
-    void ProcessRcdSurface(RSRcdSurfaceRenderNode& node) override;
-    void PostProcess() override;
+  RSUniRenderProcessor();
+  ~RSUniRenderProcessor() noexcept override;
+
+  bool Init(RSDisplayRenderNode &node, int32_t offsetX, int32_t offsetY,
+            ScreenId mirroredId,
+            std::shared_ptr<RSBaseRenderEngine> renderEngine) override;
+  void CreateLayer(const RSSurfaceRenderNode &node,
+                   RSSurfaceRenderParams &params) override;
+  void CreateUIFirstLayer(DrawableV2::RSSurfaceRenderNodeDrawable &drawable,
+                          RSSurfaceRenderParams &params) override;
+  void ProcessSurface(RSSurfaceRenderNode &node) override;
+  void ProcessDisplaySurface(RSDisplayRenderNode &node) override;
+  void ProcessRcdSurface(RSRcdSurfaceRenderNode &node) override;
+  void PostProcess() override;
 #ifdef OHOS_BUILD_ENABLE_MAGICCURSOR
-    std::vector<LayerInfoPtr> GetLayers() const;
+  std::vector<LayerInfoPtr> GetLayers() const;
 #endif
 
-    // called by render thread
-    bool InitForRenderThread(DrawableV2::RSDisplayRenderNodeDrawable& node, ScreenId mirroredId,
-        std::shared_ptr<RSBaseRenderEngine> renderEngine) override;
-    void CreateLayerForRenderThread(DrawableV2::RSSurfaceRenderNodeDrawable& surfaceDrawable) override;
-    void ProcessSurfaceForRenderThread(DrawableV2::RSSurfaceRenderNodeDrawable& surfaceDrawable) override;
-    void ProcessDisplaySurfaceForRenderThread(DrawableV2::RSDisplayRenderNodeDrawable& displayDrawable) override;
+  // called by render thread
+  bool InitForRenderThread(
+      DrawableV2::RSDisplayRenderNodeDrawable &node, ScreenId mirroredId,
+      std::shared_ptr<RSBaseRenderEngine> renderEngine) override;
+  void CreateLayerForRenderThread(
+      DrawableV2::RSSurfaceRenderNodeDrawable &surfaceDrawable) override;
+  void ProcessSurfaceForRenderThread(
+      DrawableV2::RSSurfaceRenderNodeDrawable &surfaceDrawable) override;
+  void ProcessDisplaySurfaceForRenderThread(
+      DrawableV2::RSDisplayRenderNodeDrawable &displayDrawable) override;
 
 private:
 #ifdef USE_VIDEO_PROCESSING_ENGINE
-    void DealWithHdr(RSSurfaceRenderNode& node, LayerInfoPtr& layer, sptr<SurfaceBuffer> buffer);
+  void DealWithHdr(RSSurfaceRenderNode &node, LayerInfoPtr &layer,
+                   sptr<SurfaceBuffer> buffer);
 #endif
-    bool GetForceClientForDRM(RSSurfaceRenderParams& params);
-    LayerInfoPtr GetLayerInfo(RSSurfaceRenderParams& params, sptr<SurfaceBuffer>& buffer,
-        sptr<SurfaceBuffer>& prebuffer, const sptr<IConsumerSurface>& consumer, const sptr<SyncFence>& acquireFence);
-    std::unique_ptr<RSUniRenderComposerAdapter> uniComposerAdapter_;
-    std::vector<LayerInfoPtr> layers_;
-    size_t layerNum_ = 0;
-    bool isPhone_ = false;
+  bool GetForceClientForDRM(RSSurfaceRenderParams &params);
+  LayerInfoPtr GetLayerInfo(RSSurfaceRenderParams &params,
+                            sptr<SurfaceBuffer> &buffer,
+                            sptr<SurfaceBuffer> &prebuffer,
+                            const sptr<IConsumerSurface> &consumer,
+                            const sptr<SyncFence> &acquireFence);
+  std::unique_ptr<RSUniRenderComposerAdapter> uniComposerAdapter_;
+  std::vector<LayerInfoPtr> layers_;
+  size_t layerNum_ = 0;
+  bool isPhone_ = false;
 };
 } // namespace Rosen
 } // namespace OHOS

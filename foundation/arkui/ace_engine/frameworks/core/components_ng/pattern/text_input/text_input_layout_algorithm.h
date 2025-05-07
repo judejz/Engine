@@ -22,46 +22,49 @@
 namespace OHOS::Ace::NG {
 class TextFieldPattern;
 class TextInputLayoutAlgorithm : public TextFieldLayoutAlgorithm {
-    DECLARE_ACE_TYPE(TextInputLayoutAlgorithm, TextFieldLayoutAlgorithm);
+  DECLARE_ACE_TYPE(TextInputLayoutAlgorithm, TextFieldLayoutAlgorithm);
 
 public:
-    TextInputLayoutAlgorithm() = default;
-    ~TextInputLayoutAlgorithm() override = default;
+  TextInputLayoutAlgorithm() = default;
+  ~TextInputLayoutAlgorithm() override = default;
 
-    void Measure(LayoutWrapper* layoutWrapper) override;
-    std::optional<SizeF> MeasureContent(
-        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper) override;
-    void Layout(LayoutWrapper* layoutWrapper) override;
-    float GetDefaultHeightByType(LayoutWrapper* layoutWrapper);
+  void Measure(LayoutWrapper *layoutWrapper) override;
+  std::optional<SizeF>
+  MeasureContent(const LayoutConstraintF &contentConstraint,
+                 LayoutWrapper *layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
+  float GetDefaultHeightByType(LayoutWrapper *layoutWrapper);
+
 protected:
-    bool CreateParagraphEx(const TextStyle& textStyle, const std::string& content,
-        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper) override;
-    LayoutConstraintF BuildLayoutConstraintWithoutResponseArea(const LayoutConstraintF& contentConstraint,
-        LayoutWrapper* layoutWrapper);
+  bool CreateParagraphEx(const TextStyle &textStyle, const std::string &content,
+                         const LayoutConstraintF &contentConstraint,
+                         LayoutWrapper *layoutWrapper) override;
+  LayoutConstraintF BuildLayoutConstraintWithoutResponseArea(
+      const LayoutConstraintF &contentConstraint, LayoutWrapper *layoutWrapper);
 
 private:
-    struct UpdateContentPositionParams {
-        bool isRTL = false;
-        OffsetF offsetBase = OffsetF(0.0f, 0.0f);
-        SizeT<float> size = SizeT<float>(0.0f, 0.0f);
-        SizeT<float> contentSize = SizeT<float>(0.0f, 0.0f);
-        Alignment align = Alignment::CENTER;
-        RefPtr<TextInputResponseArea> responseArea = nullptr;
-        RefPtr<TextInputResponseArea> cleanResponseArea = nullptr;
-    };
+  struct UpdateContentPositionParams {
+    bool isRTL = false;
+    OffsetF offsetBase = OffsetF(0.0f, 0.0f);
+    SizeT<float> size = SizeT<float>(0.0f, 0.0f);
+    SizeT<float> contentSize = SizeT<float>(0.0f, 0.0f);
+    Alignment align = Alignment::CENTER;
+    RefPtr<TextInputResponseArea> responseArea = nullptr;
+    RefPtr<TextInputResponseArea> cleanResponseArea = nullptr;
+  };
 
-    struct UpdateTextRectParams {
-        RefPtr<TextFieldLayoutProperty> layoutProperty = nullptr;
-        RefPtr<TextFieldPattern> pattern = nullptr;
-        SizeT<float> contentSize = SizeT<float>(0.0f, 0.0f);
-        bool isRTL = false;
-        RefPtr<TextInputResponseArea> responseArea = nullptr;
-        RefPtr<TextInputResponseArea> cleanResponseArea = nullptr;
-        OffsetF contentOffset = OffsetF(0.0f, 0.0f);
-    };
-    void UpdateContentPosition(const UpdateContentPositionParams& params,
-        const std::unique_ptr<GeometryProperty>& content);
-    void UpdateTextRect(const UpdateTextRectParams& params);
+  struct UpdateTextRectParams {
+    RefPtr<TextFieldLayoutProperty> layoutProperty = nullptr;
+    RefPtr<TextFieldPattern> pattern = nullptr;
+    SizeT<float> contentSize = SizeT<float>(0.0f, 0.0f);
+    bool isRTL = false;
+    RefPtr<TextInputResponseArea> responseArea = nullptr;
+    RefPtr<TextInputResponseArea> cleanResponseArea = nullptr;
+    OffsetF contentOffset = OffsetF(0.0f, 0.0f);
+  };
+  void UpdateContentPosition(const UpdateContentPositionParams &params,
+                             const std::unique_ptr<GeometryProperty> &content);
+  void UpdateTextRect(const UpdateTextRectParams &params);
 };
 } // namespace OHOS::Ace::NG
 

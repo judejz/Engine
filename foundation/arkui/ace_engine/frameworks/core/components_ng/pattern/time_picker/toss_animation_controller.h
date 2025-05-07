@@ -25,61 +25,55 @@ namespace OHOS::Ace::NG {
 class TimePickerColumnPattern;
 
 class TimePickerTossAnimationController : public virtual AceType {
-    DECLARE_ACE_TYPE(TimePickerTossAnimationController, AceType);
+  DECLARE_ACE_TYPE(TimePickerTossAnimationController, AceType);
 
 public:
-    TimePickerTossAnimationController() = default;
-    ~TimePickerTossAnimationController() = default;
+  TimePickerTossAnimationController() = default;
+  ~TimePickerTossAnimationController() = default;
 
-    void SetColumn(const WeakPtr<TimePickerColumnPattern>& value)
-    {
-        column_ = value;
-    }
+  void SetColumn(const WeakPtr<TimePickerColumnPattern> &value) {
+    column_ = value;
+  }
 
-    void SetPipelineContext(const WeakPtr<PipelineContext>& pipeline)
-    {
-        pipeline_ = pipeline;
-    }
+  void SetPipelineContext(const WeakPtr<PipelineContext> &pipeline) {
+    pipeline_ = pipeline;
+  }
 
-    void SetStart(double y);
+  void SetStart(double y);
 
-    void SetEnd(double y);
+  void SetEnd(double y);
 
-    bool Play();
+  bool Play();
 
-    RefPtr<NodeAnimatablePropertyFloat> GetTossNodeAnimation()
-    {
-        return property_;
-    }
+  RefPtr<NodeAnimatablePropertyFloat> GetTossNodeAnimation() {
+    return property_;
+  }
 
-    void StartSpringMotion();
+  void StartSpringMotion();
 
-    RefPtr<Curve> UpdatePlayAnimationValue();
+  RefPtr<Curve> UpdatePlayAnimationValue();
 
-    void StopTossAnimation();
+  void StopTossAnimation();
 
-    double GetTossEndPosition()
-    {
-        return end_;
-    }
+  double GetTossEndPosition() { return end_; }
 
 private:
-    double GetCurrentTime() const;
-    void CreatePropertyCallback();
+  double GetCurrentTime() const;
+  void CreatePropertyCallback();
 
-    double yStart_ = 0.0;
-    double yEnd_ = 0.0;
-    double timeStart_ = 0.0;
-    double timeEnd_ = 0.0;
-    double speed_ = 0.0;
-    int32_t showCount_ = 0;
-    double end_ = 0.0;
-    WeakPtr<TimePickerColumnPattern> column_;
-    WeakPtr<PipelineContext> pipeline_;
+  double yStart_ = 0.0;
+  double yEnd_ = 0.0;
+  double timeStart_ = 0.0;
+  double timeEnd_ = 0.0;
+  double speed_ = 0.0;
+  int32_t showCount_ = 0;
+  double end_ = 0.0;
+  WeakPtr<TimePickerColumnPattern> column_;
+  WeakPtr<PipelineContext> pipeline_;
 
-    RefPtr<NodeAnimatablePropertyFloat> property_;
+  RefPtr<NodeAnimatablePropertyFloat> property_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(TimePickerTossAnimationController);
+  ACE_DISALLOW_COPY_AND_MOVE(TimePickerTossAnimationController);
 };
 } // namespace OHOS::Ace::NG
 

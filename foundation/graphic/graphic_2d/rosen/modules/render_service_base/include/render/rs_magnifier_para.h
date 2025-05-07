@@ -22,28 +22,28 @@ namespace Rosen {
 
 class RSB_EXPORT RSMagnifierParams {
 public:
-    float factor_ = 0.f;
-    float width_ = 0.f;
-    float height_ = 0.f;
-    float cornerRadius_ = 0.f;
-    float borderWidth_ = 0.f;
-    float offsetX_ = 0.f;
-    float offsetY_ = 0.f;
+  float factor_ = 0.f;
+  float width_ = 0.f;
+  float height_ = 0.f;
+  float cornerRadius_ = 0.f;
+  float borderWidth_ = 0.f;
+  float offsetX_ = 0.f;
+  float offsetY_ = 0.f;
 
-    float shadowOffsetX_ = 0.f;
-    float shadowOffsetY_ = 0.f;
-    float shadowSize_ = 0.f;
-    float shadowStrength_ = 0.f;
+  float shadowOffsetX_ = 0.f;
+  float shadowOffsetY_ = 0.f;
+  float shadowSize_ = 0.f;
+  float shadowStrength_ = 0.f;
 
-    // rgba
-    uint32_t gradientMaskColor1_ = 0x00000000;
-    uint32_t gradientMaskColor2_ = 0x00000000;
-    uint32_t outerContourColor1_ = 0x00000000;
-    uint32_t outerContourColor2_ = 0x00000000;
+  // rgba
+  uint32_t gradientMaskColor1_ = 0x00000000;
+  uint32_t gradientMaskColor2_ = 0x00000000;
+  uint32_t outerContourColor1_ = 0x00000000;
+  uint32_t outerContourColor2_ = 0x00000000;
 
-    explicit RSMagnifierParams() {}
+  explicit RSMagnifierParams() {}
 
-    ~RSMagnifierParams() = default;
+  ~RSMagnifierParams() = default;
 };
 
 } // namespace Rosen

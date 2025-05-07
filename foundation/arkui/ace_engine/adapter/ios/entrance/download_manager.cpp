@@ -15,59 +15,56 @@
 
 #include "base/network/download_manager.h"
 
+#include "ace_download_bridge.h"
+#include "base/log/log.h"
+#include "base/utils/utils.h"
 #include <memory>
 #include <mutex>
 #include <optional>
-#include "base/log/log.h"
-#include "base/utils/utils.h"
-#include "ace_download_bridge.h"
 
 namespace OHOS::Ace {
 std::unique_ptr<DownloadManager> DownloadManager::instance_ = nullptr;
 std::mutex DownloadManager::mutex_;
 class DownloadManagerImpl final : public DownloadManager {
 public:
-    bool Download(const std::string& url, std::vector<uint8_t>& dataOut) override
-    {
-        return Platform::AceDownloadBridge::download(url, dataOut);
-    }
+  bool Download(const std::string &url,
+                std::vector<uint8_t> &dataOut) override {
+    return Platform::AceDownloadBridge::download(url, dataOut);
+  }
 
-    bool Download(const std::string& url, const std::shared_ptr<DownloadResult>& result) override
-    {
-        return false;
-    }
+  bool Download(const std::string &url,
+                const std::shared_ptr<DownloadResult> &result) override {
+    return false;
+  }
 
-    bool DownloadAsync(
-        DownloadCallback&& downloadCallback, const std::string& url, int32_t instanceId, int32_t nodeId) override
-    {
-        return false;
-    }
+  bool DownloadAsync(DownloadCallback &&downloadCallback,
+                     const std::string &url, int32_t instanceId,
+                     int32_t nodeId) override {
+    return false;
+  }
 
-    bool DownloadSync(
-        DownloadCallback&& downloadCallback, const std::string& url, int32_t instanceId, int32_t nodeId) override
-    {
-        return false;
-    }
+  bool DownloadSync(DownloadCallback &&downloadCallback, const std::string &url,
+                    int32_t instanceId, int32_t nodeId) override {
+    return false;
+  }
 
-    bool RemoveDownloadTask(const std::string& url, int32_t nodeId) override
-    {
-        return false;
-    }
+  bool RemoveDownloadTask(const std::string &url, int32_t nodeId) override {
+    return false;
+  }
 
-    DownloadManagerImpl() = default;
+  DownloadManagerImpl() = default;
 
-    ~DownloadManagerImpl() = default;
+  ~DownloadManagerImpl() = default;
 };
 
-DownloadManager* DownloadManager::GetInstance()
-{
+DownloadManager *DownloadManager::GetInstance() {
+  if (!instance_) {
+    std::lock_guard<std::mutex> lock(mutex_);
     if (!instance_) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (!instance_) {
-            instance_.reset(new DownloadManagerImpl());
-        }
+      instance_.reset(new DownloadManagerImpl());
     }
-    return instance_.get();
+  }
+  return instance_.get();
 }
 
 } // namespace OHOS::Ace

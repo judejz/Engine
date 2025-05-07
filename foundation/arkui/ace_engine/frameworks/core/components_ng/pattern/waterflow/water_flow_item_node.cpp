@@ -20,34 +20,35 @@
 
 namespace OHOS::Ace::NG {
 RefPtr<FrameNode> WaterFlowItemNode::GetOrCreateFlowItem(
-    const std::string& tag, int32_t nodeId, const std::function<RefPtr<Pattern>(void)>& patternCreator)
-{
-    auto node = GetFrameNode(tag, nodeId);
-    if (node) {
-        return node;
-    }
-    auto pattern = patternCreator ? patternCreator() : MakeRefPtr<Pattern>();
-    node = MakeRefPtr<WaterFlowItemNode>(tag, nodeId, pattern);
-    node->InitializePatternAndContext();
-    ElementRegister::GetInstance()->AddUINode(node);
+    const std::string &tag, int32_t nodeId,
+    const std::function<RefPtr<Pattern>(void)> &patternCreator) {
+  auto node = GetFrameNode(tag, nodeId);
+  if (node) {
     return node;
+  }
+  auto pattern = patternCreator ? patternCreator() : MakeRefPtr<Pattern>();
+  node = MakeRefPtr<WaterFlowItemNode>(tag, nodeId, pattern);
+  node->InitializePatternAndContext();
+  ElementRegister::GetInstance()->AddUINode(node);
+  return node;
 }
 
-bool WaterFlowItemNode::RequestParentDirty()
-{
-    auto parent = GetAncestorNodeOfFrame();
-    CHECK_NULL_RETURN(parent, false);
-    parent->MarkDirtyNode(PROPERTY_UPDATE_BY_CHILD_REQUEST);
-    auto pattern = parent->GetPattern<WaterFlowPattern>();
-    CHECK_NULL_RETURN(pattern, true);
-    // record index of dirty child, but only when using TOP_DOWN layout with sections
-    if ((pattern->GetLayoutMode() == WaterFlowLayoutMode::TOP_DOWN && pattern->GetSections()) ||
-        SystemProperties::WaterFlowUseSegmentedLayout()) {
-        auto idx = parent->GetChildTrueIndex(Claim(this));
-        if (idx > -1) {
-            parent->ChildrenUpdatedFrom(idx);
-        }
+bool WaterFlowItemNode::RequestParentDirty() {
+  auto parent = GetAncestorNodeOfFrame();
+  CHECK_NULL_RETURN(parent, false);
+  parent->MarkDirtyNode(PROPERTY_UPDATE_BY_CHILD_REQUEST);
+  auto pattern = parent->GetPattern<WaterFlowPattern>();
+  CHECK_NULL_RETURN(pattern, true);
+  // record index of dirty child, but only when using TOP_DOWN layout with
+  // sections
+  if ((pattern->GetLayoutMode() == WaterFlowLayoutMode::TOP_DOWN &&
+       pattern->GetSections()) ||
+      SystemProperties::WaterFlowUseSegmentedLayout()) {
+    auto idx = parent->GetChildTrueIndex(Claim(this));
+    if (idx > -1) {
+      parent->ChildrenUpdatedFrom(idx);
     }
-    return true;
+  }
+  return true;
 }
 } // namespace OHOS::Ace::NG

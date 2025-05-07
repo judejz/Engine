@@ -27,34 +27,35 @@
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT TabsComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(TabsComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(TabsComposedElement, InspectorComposedElement)
 
 public:
-    explicit TabsComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~TabsComposedElement() override = default;
+  explicit TabsComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~TabsComposedElement() override = default;
 
-    void Dump() override;
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
+  void Dump() override;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
 
-    std::string GetBarPosition() const;
-    std::string GetIndex() const;
-    std::string GetVertical() const;
-    bool GetScrollable() const override;
-    std::string GetBarMode() const;
-    std::string GetBarWidth() const;
-    std::string GetBarHeight() const;
-    float GetAnimationDuration() const;
+  std::string GetBarPosition() const;
+  std::string GetIndex() const;
+  std::string GetVertical() const;
+  bool GetScrollable() const override;
+  std::string GetBarMode() const;
+  std::string GetBarWidth() const;
+  std::string GetBarHeight() const;
+  float GetAnimationDuration() const;
 
-    AceType::IdType GetTargetTypeId() const override
-    {
-        return TabsElement::TypeId();
-    }
+  AceType::IdType GetTargetTypeId() const override {
+    return TabsElement::TypeId();
+  }
 
 private:
-    RefPtr<RenderFlex> GetRenderFlex() const;
-    RefPtr<RenderTabBar> GetRenderTabBar(const RefPtr<RenderNode>& node) const;
-    RefPtr<RenderTabContent> GetRenderTabContent(const RefPtr<RenderNode>& node) const;
-    RefPtr<RenderBox> GetRenderBox(const RefPtr<RenderNode>& node) const;
+  RefPtr<RenderFlex> GetRenderFlex() const;
+  RefPtr<RenderTabBar> GetRenderTabBar(const RefPtr<RenderNode> &node) const;
+  RefPtr<RenderTabContent>
+  GetRenderTabContent(const RefPtr<RenderNode> &node) const;
+  RefPtr<RenderBox> GetRenderBox(const RefPtr<RenderNode> &node) const;
 };
 
 } // namespace OHOS::Ace::V2

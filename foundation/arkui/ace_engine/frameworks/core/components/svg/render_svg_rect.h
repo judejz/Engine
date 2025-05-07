@@ -21,57 +21,39 @@
 namespace OHOS::Ace {
 
 class RenderSvgRect : public RenderSvgBase {
-    DECLARE_ACE_TYPE(RenderSvgRect, RenderSvgBase);
+  DECLARE_ACE_TYPE(RenderSvgRect, RenderSvgBase);
 
 public:
-    static RefPtr<RenderNode> Create();
+  static RefPtr<RenderNode> Create();
 
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
-    bool PrepareSelfAnimation(const RefPtr<SvgAnimate>& svgAnimate) override;
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
+  bool PrepareSelfAnimation(const RefPtr<SvgAnimate> &svgAnimate) override;
 
-    const Dimension& GetX() const
-    {
-        return x_;
-    }
+  const Dimension &GetX() const { return x_; }
 
-    const Dimension& GetY() const
-    {
-        return y_;
-    }
+  const Dimension &GetY() const { return y_; }
 
-    const Dimension& GetRx() const
-    {
-        return rx_;
-    }
+  const Dimension &GetRx() const { return rx_; }
 
-    const Dimension& GetRy() const
-    {
-        return ry_;
-    }
+  const Dimension &GetRy() const { return ry_; }
 
-    const Dimension& GetWidth() const
-    {
-        return width_;
-    }
+  const Dimension &GetWidth() const { return width_; }
 
-    const Dimension& GetHeight() const
-    {
-        return height_;
-    }
+  const Dimension &GetHeight() const { return height_; }
 
 protected:
-    Dimension x_;
-    Dimension y_;
-    Dimension rx_;
-    Dimension ry_;
-    Dimension width_ = Dimension(-1.0);
-    Dimension height_ = Dimension(-1.0);
+  Dimension x_;
+  Dimension y_;
+  Dimension rx_;
+  Dimension ry_;
+  Dimension width_ = Dimension(-1.0);
+  Dimension height_ = Dimension(-1.0);
 
 private:
-    void PrepareAnimations(const RefPtr<Component>& component);
-    bool SetProperty(const std::string& attributeName, const Dimension& value);
-    bool GetProperty(const std::string& attrName, Dimension& dimension) const;
+  void PrepareAnimations(const RefPtr<Component> &component);
+  bool SetProperty(const std::string &attributeName, const Dimension &value);
+  bool GetProperty(const std::string &attrName, Dimension &dimension) const;
 };
 
 } // namespace OHOS::Ace

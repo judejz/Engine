@@ -33,89 +33,106 @@ constexpr Dimension DEFAULT_PADDING = 3.0_vp;
 
 } // namespace
 
-void RosenRenderWatchSlider::Paint(RenderContext& context, const Offset& offset)
-{
-    UpdatePosition(offset);
+void RosenRenderWatchSlider::Paint(RenderContext &context,
+                                   const Offset &offset) {
+  UpdatePosition(offset);
 #ifndef USE_ROSEN_DRAWING
-    SkCanvas* canvas = static_cast<RosenRenderContext*>(&context)->GetCanvas();
+  SkCanvas *canvas = static_cast<RosenRenderContext *>(&context)->GetCanvas();
 #else
-    RSCanvas* canvas = static_cast<RosenRenderContext*>(&context)->GetCanvas();
+  RSCanvas *canvas = static_cast<RosenRenderContext *>(&context)->GetCanvas();
 #endif
 
-    if (!canvas) {
-        LOGE("Paint canvas is null");
-        return;
-    }
-    double topX = offset.GetX() + GetLayoutSize().Width() / 2.0 - NormalizeToPx(THICKNESS) / 2.0;
-    double topY = offset.GetY() + NormalizeToPx(DEFAULT_PADDING);
+  if (!canvas) {
+    LOGE("Paint canvas is null");
+    return;
+  }
+  double topX = offset.GetX() + GetLayoutSize().Width() / 2.0 -
+                NormalizeToPx(THICKNESS) / 2.0;
+  double topY = offset.GetY() + NormalizeToPx(DEFAULT_PADDING);
 #ifndef USE_ROSEN_DRAWING
-    SkRect bottomClipRect = { topX, topY, topX + NormalizeToPx(THICKNESS),
-        topY + GetLayoutSize().Height() - 2.0 * NormalizeToPx(DEFAULT_PADDING) };
-    SkRRect bottomClipLayer =
-        SkRRect::MakeRectXY(bottomClipRect, NormalizeToPx(THICKNESS) / 2.0, NormalizeToPx(THICKNESS) / 2.0);
-    canvas->clipRRect(bottomClipLayer, SkClipOp::kIntersect, true);
-    SkPaint paint;
-    paint.setColor(backgroundColor_.GetValue());
-    canvas->drawRect({ topX, topY, topX + NormalizeToPx(THICKNESS),
-                         topY + GetLayoutSize().Height() - 2.0 * NormalizeToPx(DEFAULT_PADDING) },
-        paint);
-    paint.setColor(selectColor_.GetValue());
+  SkRect bottomClipRect = {topX, topY, topX + NormalizeToPx(THICKNESS),
+                           topY + GetLayoutSize().Height() -
+                               2.0 * NormalizeToPx(DEFAULT_PADDING)};
+  SkRRect bottomClipLayer =
+      SkRRect::MakeRectXY(bottomClipRect, NormalizeToPx(THICKNESS) / 2.0,
+                          NormalizeToPx(THICKNESS) / 2.0);
+  canvas->clipRRect(bottomClipLayer, SkClipOp::kIntersect, true);
+  SkPaint paint;
+  paint.setColor(backgroundColor_.GetValue());
+  canvas->drawRect(
+      {topX, topY, topX + NormalizeToPx(THICKNESS),
+       topY + GetLayoutSize().Height() - 2.0 * NormalizeToPx(DEFAULT_PADDING)},
+      paint);
+  paint.setColor(selectColor_.GetValue());
 #else
-    RSRect bottomClipRect(topX, topY, topX + NormalizeToPx(THICKNESS),
-        topY + GetLayoutSize().Height() - 2.0 * NormalizeToPx(DEFAULT_PADDING));
-    RSRoundRect bottomClipLayer(
-        bottomClipRect, NormalizeToPx(THICKNESS) / 2.0, NormalizeToPx(THICKNESS) / 2.0);
-    canvas->ClipRoundRect(bottomClipLayer, RSClipOp::INTERSECT, true);
-    RSPen pen;
-    pen.SetColor(backgroundColor_.GetValue());
+  RSRect bottomClipRect(topX, topY, topX + NormalizeToPx(THICKNESS),
+                        topY + GetLayoutSize().Height() -
+                            2.0 * NormalizeToPx(DEFAULT_PADDING));
+  RSRoundRect bottomClipLayer(bottomClipRect, NormalizeToPx(THICKNESS) / 2.0,
+                              NormalizeToPx(THICKNESS) / 2.0);
+  canvas->ClipRoundRect(bottomClipLayer, RSClipOp::INTERSECT, true);
+  RSPen pen;
+  pen.SetColor(backgroundColor_.GetValue());
+  canvas->AttachPen(pen);
+  canvas->DrawRect(RSRect(topX, topY, topX + NormalizeToPx(THICKNESS),
+                          topY + GetLayoutSize().Height() -
+                              2.0 * NormalizeToPx(DEFAULT_PADDING)));
+  canvas->DetachPen();
+  pen.SetColor(selectColor_.GetValue());
+#endif
+  double maxRegion = 0.0;
+  if (!NearEqual(max_, min_)) {
+    maxRegion =
+        (GetLayoutSize().Height() - 2.0 * NormalizeToPx(DEFAULT_PADDING)) *
+        ((max_ - value_) / (max_ - min_));
+  }
+#ifndef USE_ROSEN_DRAWING
+  canvas->drawRect(
+      {topX, topY + maxRegion, topX + NormalizeToPx(THICKNESS),
+       topY + GetLayoutSize().Height() - 2.0 * NormalizeToPx(DEFAULT_PADDING)},
+      paint);
+#else
+  canvas->AttachPen(pen);
+  canvas->DrawRect(RSRect(
+      topX, topY + maxRegion, topX + NormalizeToPx(THICKNESS),
+      topY + GetLayoutSize().Height() - 2.0 * NormalizeToPx(DEFAULT_PADDING)));
+  canvas->DetachPen();
+#endif
+  double trackLength =
+      GetLayoutSize().Height() - 2.0 * NormalizeToPx(DEFAULT_PADDING);
+  if (!isContinuous_) {
+#ifndef USE_ROSEN_DRAWING
+    paint.setColor(Color::BLACK.GetValue());
+    // equally divided track into three pieces. each block takes 1/4
+    canvas->drawRect({topX, topY + trackLength * 0.25,
+                      topX + NormalizeToPx(THICKNESS),
+                      topY + trackLength * 0.25 + 2.0},
+                     paint);
+    canvas->drawRect({topX, topY + trackLength * 0.5,
+                      topX + NormalizeToPx(THICKNESS),
+                      topY + trackLength * 0.5 + 2.0},
+                     paint);
+    canvas->drawRect({topX, topY + trackLength * 0.75,
+                      topX + NormalizeToPx(THICKNESS),
+                      topY + trackLength * 0.75 + 2.0},
+                     paint);
+#else
+    pen.SetColor(Color::BLACK.GetValue());
+    // equally divided track into three pieces. each block takes 1/4
     canvas->AttachPen(pen);
-    canvas->DrawRect(RSRect(topX, topY, topX + NormalizeToPx(THICKNESS),
-        topY + GetLayoutSize().Height() - 2.0 * NormalizeToPx(DEFAULT_PADDING)));
-    canvas->DetachPen();
-    pen.SetColor(selectColor_.GetValue());
-#endif
-    double maxRegion = 0.0;
-    if (!NearEqual(max_, min_)) {
-        maxRegion =
-            (GetLayoutSize().Height() - 2.0 * NormalizeToPx(DEFAULT_PADDING)) * ((max_ - value_) / (max_ - min_));
-    }
-#ifndef USE_ROSEN_DRAWING
-    canvas->drawRect({ topX, topY + maxRegion, topX + NormalizeToPx(THICKNESS),
-                         topY + GetLayoutSize().Height() - 2.0 * NormalizeToPx(DEFAULT_PADDING) },
-        paint);
-#else
-    canvas->AttachPen(pen);
-    canvas->DrawRect(RSRect(topX, topY + maxRegion, topX + NormalizeToPx(THICKNESS),
-        topY + GetLayoutSize().Height() - 2.0 * NormalizeToPx(DEFAULT_PADDING)));
+    canvas->DrawRect(RSRect(topX, topY + trackLength * 0.25,
+                            topX + NormalizeToPx(THICKNESS),
+                            topY + trackLength * 0.25 + 2.0));
+    canvas->DrawRect(RSRect(topX, topY + trackLength * 0.5,
+                            topX + NormalizeToPx(THICKNESS),
+                            topY + trackLength * 0.5 + 2.0));
+    canvas->DrawRect(RSRect(topX, topY + trackLength * 0.75,
+                            topX + NormalizeToPx(THICKNESS),
+                            topY + trackLength * 0.75 + 2.0));
     canvas->DetachPen();
 #endif
-    double trackLength = GetLayoutSize().Height() - 2.0 * NormalizeToPx(DEFAULT_PADDING);
-    if (!isContinuous_) {
-#ifndef USE_ROSEN_DRAWING
-        paint.setColor(Color::BLACK.GetValue());
-        // equally divided track into three pieces. each block takes 1/4
-        canvas->drawRect(
-            { topX, topY + trackLength * 0.25, topX + NormalizeToPx(THICKNESS), topY + trackLength * 0.25 + 2.0 },
-            paint);
-        canvas->drawRect(
-            { topX, topY + trackLength * 0.5, topX + NormalizeToPx(THICKNESS), topY + trackLength * 0.5 + 2.0 }, paint);
-        canvas->drawRect(
-            { topX, topY + trackLength * 0.75, topX + NormalizeToPx(THICKNESS), topY + trackLength * 0.75 + 2.0 },
-            paint);
-#else
-        pen.SetColor(Color::BLACK.GetValue());
-        // equally divided track into three pieces. each block takes 1/4
-        canvas->AttachPen(pen);
-        canvas->DrawRect(RSRect(
-            topX, topY + trackLength * 0.25, topX + NormalizeToPx(THICKNESS), topY + trackLength * 0.25 + 2.0));
-        canvas->DrawRect(RSRect(
-            topX, topY + trackLength * 0.5, topX + NormalizeToPx(THICKNESS), topY + trackLength * 0.5 + 2.0));
-        canvas->DrawRect(RSRect(
-            topX, topY + trackLength * 0.75, topX + NormalizeToPx(THICKNESS), topY + trackLength * 0.75 + 2.0));
-        canvas->DetachPen();
-#endif
-    }
-    bottomIcon_->RenderWithContext(context, bottomIconPosition_);
-    topIcon_->RenderWithContext(context, topIconPosition_);
+  }
+  bottomIcon_->RenderWithContext(context, bottomIconPosition_);
+  topIcon_->RenderWithContext(context, topIconPosition_);
 }
 } // namespace OHOS::Ace

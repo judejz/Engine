@@ -25,341 +25,353 @@ public:
 
 /**
  * @tc.name: testUnderlineColor007
- * @tc.desc: test testInput underlineColor detailed, TextInput is more other properties 3
+ * @tc.desc: test testInput underlineColor detailed, TextInput is more other
+ * properties 3
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldUXTest, testUnderlineColor007, TestSize.Level1)
-{
-    /**
-     * @tc.steps: Create Text filed node
-     */
-    CreateTextField("", "", [](TextFieldModelNG model) {
-        model.SetShowUnderline(true);
-        model.SetMaxLength(10);
-        model.SetMaxLines(5);
-        model.SetFontSize(Dimension(20));
-        model.SetShowError("error", false);
+HWTEST_F(TextFieldUXTest, testUnderlineColor007, TestSize.Level1) {
+  /**
+   * @tc.steps: Create Text filed node
+   */
+  CreateTextField("", "", [](TextFieldModelNG model) {
+    model.SetShowUnderline(true);
+    model.SetMaxLength(10);
+    model.SetMaxLines(5);
+    model.SetFontSize(Dimension(20));
+    model.SetShowError("error", false);
 
     /**
      * @tc.step: step1. Set UnderlineColor is null
      */
-        UserUnderlineColor userColor;
-        model.SetUserUnderlineColor(userColor);
-    });
-    frameNode_->MarkModifyDone();
-
-    /**
-     * @tc.expected: UserUnderlineColor is null
-     */
-    EXPECT_EQ(pattern_->GetUserUnderlineColor().normal, std::nullopt);
-    EXPECT_EQ(pattern_->GetUserUnderlineColor().typing, std::nullopt);
-    EXPECT_EQ(pattern_->GetUserUnderlineColor().error, std::nullopt);
-    EXPECT_EQ(pattern_->GetUserUnderlineColor().disable, std::nullopt);
-
-    /**
-     * @tc.step: step2. Set userUnderlineColor.normal is GREEN
-     */
     UserUnderlineColor userColor;
-    userColor.normal = Color::GREEN;
-    pattern_->SetUserUnderlineColor(userColor);
-    UserUnderlineColor userColorRes = pattern_->GetUserUnderlineColor();
+    model.SetUserUnderlineColor(userColor);
+  });
+  frameNode_->MarkModifyDone();
 
-    /**
-     * @tc.expected: UserUnderlineColor.normal is GREEN
-     */
-    EXPECT_EQ(userColorRes.typing, std::nullopt);
-    EXPECT_EQ(userColorRes.normal, Color::GREEN);
-    EXPECT_EQ(userColorRes.error, std::nullopt);
-    EXPECT_EQ(userColorRes.disable, std::nullopt);
+  /**
+   * @tc.expected: UserUnderlineColor is null
+   */
+  EXPECT_EQ(pattern_->GetUserUnderlineColor().normal, std::nullopt);
+  EXPECT_EQ(pattern_->GetUserUnderlineColor().typing, std::nullopt);
+  EXPECT_EQ(pattern_->GetUserUnderlineColor().error, std::nullopt);
+  EXPECT_EQ(pattern_->GetUserUnderlineColor().disable, std::nullopt);
 
-    EXPECT_NE(layoutProperty_, nullptr);
-    auto theme = GetTheme();
-    EXPECT_NE(theme, nullptr);
+  /**
+   * @tc.step: step2. Set userUnderlineColor.normal is GREEN
+   */
+  UserUnderlineColor userColor;
+  userColor.normal = Color::GREEN;
+  pattern_->SetUserUnderlineColor(userColor);
+  UserUnderlineColor userColorRes = pattern_->GetUserUnderlineColor();
 
-    /**
-     * @tc.expected: CurrentUnderlineColor is theme->GetErrorUnderlineColor()
-     */
+  /**
+   * @tc.expected: UserUnderlineColor.normal is GREEN
+   */
+  EXPECT_EQ(userColorRes.typing, std::nullopt);
+  EXPECT_EQ(userColorRes.normal, Color::GREEN);
+  EXPECT_EQ(userColorRes.error, std::nullopt);
+  EXPECT_EQ(userColorRes.disable, std::nullopt);
 
-    EXPECT_EQ(pattern_->GetUnderlineColor(), theme->GetErrorUnderlineColor());
+  EXPECT_NE(layoutProperty_, nullptr);
+  auto theme = GetTheme();
+  EXPECT_NE(theme, nullptr);
 
-    /**
-     * @tc.step: step3. Set SetOnFocus
-     * @tc.expected: CurrentUnderlineColor is theme->GetErrorUnderlineColor()
-     */
-    pattern_->SetShowKeyBoardOnFocus(true);
-    EXPECT_EQ(pattern_->GetUnderlineColor(), theme->GetErrorUnderlineColor());
-    pattern_->SetShowKeyBoardOnFocus(false);
+  /**
+   * @tc.expected: CurrentUnderlineColor is theme->GetErrorUnderlineColor()
+   */
 
-    /**
-     * @tc.step: step4. Set userUnderlineColor.typing is GREEN
-     */
-    userColor.normal = std::nullopt;
-    userColor.typing = Color::GREEN;
-    pattern_->SetUserUnderlineColor(userColor);
-    userColorRes = pattern_->GetUserUnderlineColor();
+  EXPECT_EQ(pattern_->GetUnderlineColor(), theme->GetErrorUnderlineColor());
 
-    /**
-     * @tc.expected: UserUnderlineColor.typing is GREEN
-     */
-    EXPECT_EQ(userColorRes.typing, Color::GREEN);
-    EXPECT_EQ(userColorRes.normal, std::nullopt);
-    EXPECT_EQ(userColorRes.error, std::nullopt);
-    EXPECT_EQ(userColorRes.disable, std::nullopt);
+  /**
+   * @tc.step: step3. Set SetOnFocus
+   * @tc.expected: CurrentUnderlineColor is theme->GetErrorUnderlineColor()
+   */
+  pattern_->SetShowKeyBoardOnFocus(true);
+  EXPECT_EQ(pattern_->GetUnderlineColor(), theme->GetErrorUnderlineColor());
+  pattern_->SetShowKeyBoardOnFocus(false);
 
-    /**
-     * @tc.expected: CurrentUnderlineColor is theme->GetErrorUnderlineColor()
-     */
-    EXPECT_EQ(pattern_->GetUnderlineColor(), theme->GetErrorUnderlineColor());
+  /**
+   * @tc.step: step4. Set userUnderlineColor.typing is GREEN
+   */
+  userColor.normal = std::nullopt;
+  userColor.typing = Color::GREEN;
+  pattern_->SetUserUnderlineColor(userColor);
+  userColorRes = pattern_->GetUserUnderlineColor();
 
-    /**
-     * @tc.step: step5. Set SetOnFocus
-     * @tc.expected: CurrentUnderlineColor is GetErrorUnderlineColor
-     */
-    pattern_->SetShowKeyBoardOnFocus(true);
-    EXPECT_EQ(pattern_->GetUnderlineColor(), theme->GetErrorUnderlineColor());
-    pattern_->SetShowKeyBoardOnFocus(false);
+  /**
+   * @tc.expected: UserUnderlineColor.typing is GREEN
+   */
+  EXPECT_EQ(userColorRes.typing, Color::GREEN);
+  EXPECT_EQ(userColorRes.normal, std::nullopt);
+  EXPECT_EQ(userColorRes.error, std::nullopt);
+  EXPECT_EQ(userColorRes.disable, std::nullopt);
 
-    /**
-     * @tc.step: step6. Set userUnderlineColor.error is GREEN
-     */
-    userColor.typing = std::nullopt;
-    userColor.error = Color::GREEN;
-    pattern_->SetUserUnderlineColor(userColor);
-    userColorRes = pattern_->GetUserUnderlineColor();
+  /**
+   * @tc.expected: CurrentUnderlineColor is theme->GetErrorUnderlineColor()
+   */
+  EXPECT_EQ(pattern_->GetUnderlineColor(), theme->GetErrorUnderlineColor());
 
-    /**
-     * @tc.expected: UserUnderlineColor.error is GREEN
-     */
-    EXPECT_EQ(userColorRes.typing, std::nullopt);
-    EXPECT_EQ(userColorRes.normal, std::nullopt);
-    EXPECT_EQ(userColorRes.error, Color::GREEN);
-    EXPECT_EQ(userColorRes.disable, std::nullopt);
+  /**
+   * @tc.step: step5. Set SetOnFocus
+   * @tc.expected: CurrentUnderlineColor is GetErrorUnderlineColor
+   */
+  pattern_->SetShowKeyBoardOnFocus(true);
+  EXPECT_EQ(pattern_->GetUnderlineColor(), theme->GetErrorUnderlineColor());
+  pattern_->SetShowKeyBoardOnFocus(false);
 
-    /**
-     * @tc.expected: CurrentUnderlineColor is theme->GetErrorUnderlineColor()
-     */
-    EXPECT_EQ(pattern_->GetUnderlineColor(), theme->GetErrorUnderlineColor());
+  /**
+   * @tc.step: step6. Set userUnderlineColor.error is GREEN
+   */
+  userColor.typing = std::nullopt;
+  userColor.error = Color::GREEN;
+  pattern_->SetUserUnderlineColor(userColor);
+  userColorRes = pattern_->GetUserUnderlineColor();
 
-    /**
-     * @tc.step: step7. Set SetOnFocus
-     * @tc.expected: CurrentUnderlineColor is theme->GetErrorUnderlineColor()
-     */
-    pattern_->SetShowKeyBoardOnFocus(true);
-    EXPECT_EQ(pattern_->GetUnderlineColor(), theme->GetErrorUnderlineColor());
-    pattern_->SetShowKeyBoardOnFocus(false);
+  /**
+   * @tc.expected: UserUnderlineColor.error is GREEN
+   */
+  EXPECT_EQ(userColorRes.typing, std::nullopt);
+  EXPECT_EQ(userColorRes.normal, std::nullopt);
+  EXPECT_EQ(userColorRes.error, Color::GREEN);
+  EXPECT_EQ(userColorRes.disable, std::nullopt);
 
-    /**
-     * @tc.step: step8. Set userUnderlineColor.disable is GREEN
-     */
-    userColor.error = std::nullopt;
-    userColor.disable = Color::GREEN;
-    pattern_->SetUserUnderlineColor(userColor);
-    userColorRes = pattern_->GetUserUnderlineColor();
+  /**
+   * @tc.expected: CurrentUnderlineColor is theme->GetErrorUnderlineColor()
+   */
+  EXPECT_EQ(pattern_->GetUnderlineColor(), theme->GetErrorUnderlineColor());
 
-    /**
-     * @tc.expected: UserUnderlineColor.disable is GREEN
-     */
-    EXPECT_EQ(userColorRes.typing, std::nullopt);
-    EXPECT_EQ(userColorRes.normal, std::nullopt);
-    EXPECT_EQ(userColorRes.error, std::nullopt);
-    EXPECT_EQ(userColorRes.disable, Color::GREEN);
+  /**
+   * @tc.step: step7. Set SetOnFocus
+   * @tc.expected: CurrentUnderlineColor is theme->GetErrorUnderlineColor()
+   */
+  pattern_->SetShowKeyBoardOnFocus(true);
+  EXPECT_EQ(pattern_->GetUnderlineColor(), theme->GetErrorUnderlineColor());
+  pattern_->SetShowKeyBoardOnFocus(false);
 
-    /**
-     * @tc.expected: CurrentUnderlineColor is theme->GetErrorUnderlineColor()
-     */
-    EXPECT_EQ(pattern_->GetUnderlineColor(), theme->GetErrorUnderlineColor());
+  /**
+   * @tc.step: step8. Set userUnderlineColor.disable is GREEN
+   */
+  userColor.error = std::nullopt;
+  userColor.disable = Color::GREEN;
+  pattern_->SetUserUnderlineColor(userColor);
+  userColorRes = pattern_->GetUserUnderlineColor();
 
-    /**
-     * @tc.step: step9. Set SetOnFocus
-     * @tc.expected: CurrentUnderlineColor is theme->GetErrorUnderlineColor()
-     */
-    pattern_->SetShowKeyBoardOnFocus(true);
-    EXPECT_EQ(pattern_->GetUnderlineColor(), theme->GetErrorUnderlineColor());
-    pattern_->SetShowKeyBoardOnFocus(false);
+  /**
+   * @tc.expected: UserUnderlineColor.disable is GREEN
+   */
+  EXPECT_EQ(userColorRes.typing, std::nullopt);
+  EXPECT_EQ(userColorRes.normal, std::nullopt);
+  EXPECT_EQ(userColorRes.error, std::nullopt);
+  EXPECT_EQ(userColorRes.disable, Color::GREEN);
 
-    /**
-     * @tc.step: step10. Set userUnderlineColor.normal is BLUE and userUnderlineColor.typing is GREEN
-     */
-    userColor.normal = Color::BLUE;
-    userColor.typing = Color::GREEN;
-    userColor.error = std::nullopt;
-    userColor.disable = std::nullopt;
-    pattern_->SetUserUnderlineColor(userColor);
-    userColorRes = pattern_->GetUserUnderlineColor();
+  /**
+   * @tc.expected: CurrentUnderlineColor is theme->GetErrorUnderlineColor()
+   */
+  EXPECT_EQ(pattern_->GetUnderlineColor(), theme->GetErrorUnderlineColor());
 
-    /**
-     * @tc.expected: userUnderlineColor.normal is BLUE and userUnderlineColor.typing is GREEN
-     */
-    EXPECT_EQ(userColorRes.typing, Color::GREEN);
-    EXPECT_EQ(userColorRes.normal, Color::BLUE);
-    EXPECT_EQ(userColorRes.error, std::nullopt);
-    EXPECT_EQ(userColorRes.disable, std::nullopt);
+  /**
+   * @tc.step: step9. Set SetOnFocus
+   * @tc.expected: CurrentUnderlineColor is theme->GetErrorUnderlineColor()
+   */
+  pattern_->SetShowKeyBoardOnFocus(true);
+  EXPECT_EQ(pattern_->GetUnderlineColor(), theme->GetErrorUnderlineColor());
+  pattern_->SetShowKeyBoardOnFocus(false);
 
-    /**
-     * @tc.expected: CurrentUnderlineColor is theme->GetErrorUnderlineColor()
-     */
-    EXPECT_EQ(pattern_->GetUnderlineColor(), theme->GetErrorUnderlineColor());
+  /**
+   * @tc.step: step10. Set userUnderlineColor.normal is BLUE and
+   * userUnderlineColor.typing is GREEN
+   */
+  userColor.normal = Color::BLUE;
+  userColor.typing = Color::GREEN;
+  userColor.error = std::nullopt;
+  userColor.disable = std::nullopt;
+  pattern_->SetUserUnderlineColor(userColor);
+  userColorRes = pattern_->GetUserUnderlineColor();
 
-    /**
-     * @tc.step: step11. Set SetOnFocus
-     * @tc.expected: CurrentUnderlineColor is theme->GetErrorUnderlineColor()
-     */
-    pattern_->SetShowKeyBoardOnFocus(true);
-    EXPECT_EQ(pattern_->GetUnderlineColor(), theme->GetErrorUnderlineColor());
-    pattern_->SetShowKeyBoardOnFocus(false);
+  /**
+   * @tc.expected: userUnderlineColor.normal is BLUE and
+   * userUnderlineColor.typing is GREEN
+   */
+  EXPECT_EQ(userColorRes.typing, Color::GREEN);
+  EXPECT_EQ(userColorRes.normal, Color::BLUE);
+  EXPECT_EQ(userColorRes.error, std::nullopt);
+  EXPECT_EQ(userColorRes.disable, std::nullopt);
 
-    /**
-     * @tc.step: step12. Set userUnderlineColor.typing is BLUE and userUnderlineColor.error is GREEN
-     */
-    userColor.normal = std::nullopt;
-    userColor.error = Color::GREEN;
-    userColor.typing = Color::BLUE;
-    userColor.disable = std::nullopt;
-    pattern_->SetUserUnderlineColor(userColor);
-    userColorRes = pattern_->GetUserUnderlineColor();
+  /**
+   * @tc.expected: CurrentUnderlineColor is theme->GetErrorUnderlineColor()
+   */
+  EXPECT_EQ(pattern_->GetUnderlineColor(), theme->GetErrorUnderlineColor());
 
-    /**
-     * @tc.expected: userUnderlineColor.typing is BLUE and userUnderlineColor.error is GREEN
-     */
-    EXPECT_EQ(userColorRes.typing, Color::BLUE);
-    EXPECT_EQ(userColorRes.normal, std::nullopt);
-    EXPECT_EQ(userColorRes.error, Color::GREEN);
-    EXPECT_EQ(userColorRes.disable, std::nullopt);
+  /**
+   * @tc.step: step11. Set SetOnFocus
+   * @tc.expected: CurrentUnderlineColor is theme->GetErrorUnderlineColor()
+   */
+  pattern_->SetShowKeyBoardOnFocus(true);
+  EXPECT_EQ(pattern_->GetUnderlineColor(), theme->GetErrorUnderlineColor());
+  pattern_->SetShowKeyBoardOnFocus(false);
 
-    /**
-     * @tc.expected: CurrentUnderlineColor is theme->GetErrorUnderlineColor()
-     */
-    EXPECT_EQ(pattern_->GetUnderlineColor(), theme->GetErrorUnderlineColor());
+  /**
+   * @tc.step: step12. Set userUnderlineColor.typing is BLUE and
+   * userUnderlineColor.error is GREEN
+   */
+  userColor.normal = std::nullopt;
+  userColor.error = Color::GREEN;
+  userColor.typing = Color::BLUE;
+  userColor.disable = std::nullopt;
+  pattern_->SetUserUnderlineColor(userColor);
+  userColorRes = pattern_->GetUserUnderlineColor();
 
-    /**
-     * @tc.step: step13. Set SetOnFocus
-     * @tc.expected: CurrentUnderlineColor is theme->GetErrorUnderlineColor()
-     */
-    pattern_->SetShowKeyBoardOnFocus(true);
-    EXPECT_EQ(pattern_->GetUnderlineColor(), theme->GetErrorUnderlineColor());
-    pattern_->SetShowKeyBoardOnFocus(false);
+  /**
+   * @tc.expected: userUnderlineColor.typing is BLUE and
+   * userUnderlineColor.error is GREEN
+   */
+  EXPECT_EQ(userColorRes.typing, Color::BLUE);
+  EXPECT_EQ(userColorRes.normal, std::nullopt);
+  EXPECT_EQ(userColorRes.error, Color::GREEN);
+  EXPECT_EQ(userColorRes.disable, std::nullopt);
 
-    /**
-     * @tc.step: step12. Set userUnderlineColor.typing is BLUE and userUnderlineColor.disable is GREEN
-     */
-    userColor.normal = std::nullopt;
-    userColor.error = std::nullopt;
-    userColor.typing = Color::BLUE;
-    userColor.disable = Color::GREEN;
-    pattern_->SetUserUnderlineColor(userColor);
-    userColorRes = pattern_->GetUserUnderlineColor();
+  /**
+   * @tc.expected: CurrentUnderlineColor is theme->GetErrorUnderlineColor()
+   */
+  EXPECT_EQ(pattern_->GetUnderlineColor(), theme->GetErrorUnderlineColor());
 
-    /**
-     * @tc.expected: userUnderlineColor.typing is BLUE and userUnderlineColor.disable is GREEN
-     */
-    EXPECT_EQ(userColorRes.typing, Color::BLUE);
-    EXPECT_EQ(userColorRes.normal, std::nullopt);
-    EXPECT_EQ(userColorRes.error, std::nullopt);
-    EXPECT_EQ(userColorRes.disable, Color::GREEN);
+  /**
+   * @tc.step: step13. Set SetOnFocus
+   * @tc.expected: CurrentUnderlineColor is theme->GetErrorUnderlineColor()
+   */
+  pattern_->SetShowKeyBoardOnFocus(true);
+  EXPECT_EQ(pattern_->GetUnderlineColor(), theme->GetErrorUnderlineColor());
+  pattern_->SetShowKeyBoardOnFocus(false);
 
-    /**
-     * @tc.expected: CurrentUnderlineColor is theme->GetErrorUnderlineColor()
-     */
-    EXPECT_EQ(pattern_->GetUnderlineColor(), theme->GetErrorUnderlineColor());
+  /**
+   * @tc.step: step12. Set userUnderlineColor.typing is BLUE and
+   * userUnderlineColor.disable is GREEN
+   */
+  userColor.normal = std::nullopt;
+  userColor.error = std::nullopt;
+  userColor.typing = Color::BLUE;
+  userColor.disable = Color::GREEN;
+  pattern_->SetUserUnderlineColor(userColor);
+  userColorRes = pattern_->GetUserUnderlineColor();
 
-    /**
-     * @tc.step: step13. Set SetOnFocus
-     * @tc.expected: CurrentUnderlineColor is theme->GetErrorUnderlineColor()
-     */
-    pattern_->SetShowKeyBoardOnFocus(true);
-    EXPECT_EQ(pattern_->GetUnderlineColor(), theme->GetErrorUnderlineColor());
-    pattern_->SetShowKeyBoardOnFocus(false);
+  /**
+   * @tc.expected: userUnderlineColor.typing is BLUE and
+   * userUnderlineColor.disable is GREEN
+   */
+  EXPECT_EQ(userColorRes.typing, Color::BLUE);
+  EXPECT_EQ(userColorRes.normal, std::nullopt);
+  EXPECT_EQ(userColorRes.error, std::nullopt);
+  EXPECT_EQ(userColorRes.disable, Color::GREEN);
 
-    /**
-     * @tc.step: step14. Set userUnderlineColor.typing is BLUE and userUnderlineColor.disable is GREEN
-     */
-    userColor.normal = std::nullopt;
-    userColor.error = std::nullopt;
-    userColor.typing = Color::BLUE;
-    userColor.disable = Color::GREEN;
-    pattern_->SetUserUnderlineColor(userColor);
-    userColorRes = pattern_->GetUserUnderlineColor();
+  /**
+   * @tc.expected: CurrentUnderlineColor is theme->GetErrorUnderlineColor()
+   */
+  EXPECT_EQ(pattern_->GetUnderlineColor(), theme->GetErrorUnderlineColor());
 
-    /**
-     * @tc.expected: userUnderlineColor.typing is BLUE and userUnderlineColor.disable is GREEN
-     */
-    EXPECT_EQ(userColorRes.typing, Color::BLUE);
-    EXPECT_EQ(userColorRes.normal, std::nullopt);
-    EXPECT_EQ(userColorRes.disable, Color::GREEN);
-    EXPECT_EQ(userColorRes.error, std::nullopt);
+  /**
+   * @tc.step: step13. Set SetOnFocus
+   * @tc.expected: CurrentUnderlineColor is theme->GetErrorUnderlineColor()
+   */
+  pattern_->SetShowKeyBoardOnFocus(true);
+  EXPECT_EQ(pattern_->GetUnderlineColor(), theme->GetErrorUnderlineColor());
+  pattern_->SetShowKeyBoardOnFocus(false);
 
-    /**
-     * @tc.expected: CurrentUnderlineColor is theme->GetErrorUnderlineColor()
-     */
-    EXPECT_EQ(pattern_->GetUnderlineColor(), theme->GetErrorUnderlineColor());
+  /**
+   * @tc.step: step14. Set userUnderlineColor.typing is BLUE and
+   * userUnderlineColor.disable is GREEN
+   */
+  userColor.normal = std::nullopt;
+  userColor.error = std::nullopt;
+  userColor.typing = Color::BLUE;
+  userColor.disable = Color::GREEN;
+  pattern_->SetUserUnderlineColor(userColor);
+  userColorRes = pattern_->GetUserUnderlineColor();
 
-    /**
-     * @tc.step: step15. Set SetOnFocus
-     * @tc.expected: CurrentUnderlineColor is theme->GetErrorUnderlineColor()
-     */
-    pattern_->SetShowKeyBoardOnFocus(true);
-    EXPECT_EQ(pattern_->GetUnderlineColor(), theme->GetErrorUnderlineColor());
-    pattern_->SetShowKeyBoardOnFocus(false);
+  /**
+   * @tc.expected: userUnderlineColor.typing is BLUE and
+   * userUnderlineColor.disable is GREEN
+   */
+  EXPECT_EQ(userColorRes.typing, Color::BLUE);
+  EXPECT_EQ(userColorRes.normal, std::nullopt);
+  EXPECT_EQ(userColorRes.disable, Color::GREEN);
+  EXPECT_EQ(userColorRes.error, std::nullopt);
 
-    /**
-     * @tc.step: step16. Set userUnderlineColor.typing is BLUE and userUnderlineColor.disable is GREEN and
-     *                userUnderlineColor.error is WHITE and userUnderlineColor.normal is BLACK
-     */
-    userColor.normal = Color::BLACK;
-    userColor.error = Color::WHITE;
-    userColor.typing = Color::BLUE;
-    userColor.disable = Color::GREEN;
-    pattern_->SetUserUnderlineColor(userColor);
-    userColorRes = pattern_->GetUserUnderlineColor();
+  /**
+   * @tc.expected: CurrentUnderlineColor is theme->GetErrorUnderlineColor()
+   */
+  EXPECT_EQ(pattern_->GetUnderlineColor(), theme->GetErrorUnderlineColor());
 
-    /**
-     * @tc.expected: userUnderlineColor.typing is BLUE and userUnderlineColor.disable is GREEN and
-     *                userUnderlineColor.error is WHITE and userUnderlineColor.normal is BLACK
-     */
-    EXPECT_EQ(userColorRes.typing, Color::BLUE);
-    EXPECT_EQ(userColorRes.normal, Color::BLACK);
-    EXPECT_EQ(userColorRes.disable, Color::GREEN);
-    EXPECT_EQ(userColorRes.error, Color::WHITE);
+  /**
+   * @tc.step: step15. Set SetOnFocus
+   * @tc.expected: CurrentUnderlineColor is theme->GetErrorUnderlineColor()
+   */
+  pattern_->SetShowKeyBoardOnFocus(true);
+  EXPECT_EQ(pattern_->GetUnderlineColor(), theme->GetErrorUnderlineColor());
+  pattern_->SetShowKeyBoardOnFocus(false);
 
-    /**
-     * @tc.expected: CurrentUnderlineColor is theme->GetErrorUnderlineColor()
-     */
-    EXPECT_EQ(pattern_->GetUnderlineColor(), theme->GetErrorUnderlineColor());
+  /**
+   * @tc.step: step16. Set userUnderlineColor.typing is BLUE and
+   * userUnderlineColor.disable is GREEN and userUnderlineColor.error is WHITE
+   * and userUnderlineColor.normal is BLACK
+   */
+  userColor.normal = Color::BLACK;
+  userColor.error = Color::WHITE;
+  userColor.typing = Color::BLUE;
+  userColor.disable = Color::GREEN;
+  pattern_->SetUserUnderlineColor(userColor);
+  userColorRes = pattern_->GetUserUnderlineColor();
 
-    /**
-     * @tc.step: step17. Set SetOnFocus
-     * @tc.expected: CurrentUnderlineColor is theme->GetErrorUnderlineColor()
-     */
-    pattern_->SetShowKeyBoardOnFocus(true);
-    EXPECT_EQ(pattern_->GetUnderlineColor(), theme->GetErrorUnderlineColor());
-    pattern_->SetShowKeyBoardOnFocus(false);
+  /**
+   * @tc.expected: userUnderlineColor.typing is BLUE and
+   * userUnderlineColor.disable is GREEN and userUnderlineColor.error is WHITE
+   * and userUnderlineColor.normal is BLACK
+   */
+  EXPECT_EQ(userColorRes.typing, Color::BLUE);
+  EXPECT_EQ(userColorRes.normal, Color::BLACK);
+  EXPECT_EQ(userColorRes.disable, Color::GREEN);
+  EXPECT_EQ(userColorRes.error, Color::WHITE);
 
-    eventHub_->SetEnabled(false);
-    
-    /**
-     * @tc.step: step18. Set userUnderlineColor.typing is BLUE and userUnderlineColor.disable is GREEN and
-     *                userUnderlineColor.error is WHITE and userUnderlineColor.normal is BLACK
-     */
-    userColor.normal = Color::BLACK;
-    userColor.error = Color::WHITE;
-    userColor.typing = Color::BLUE;
-    userColor.disable = Color::GREEN;
-    pattern_->SetUserUnderlineColor(userColor);
-    userColorRes = pattern_->GetUserUnderlineColor();
+  /**
+   * @tc.expected: CurrentUnderlineColor is theme->GetErrorUnderlineColor()
+   */
+  EXPECT_EQ(pattern_->GetUnderlineColor(), theme->GetErrorUnderlineColor());
 
-    /**
-     * @tc.expected: userUnderlineColor.typing is BLUE and userUnderlineColor.disable is GREEN and
-     *                userUnderlineColor.error is WHITE and userUnderlineColor.normal is BLACK
-     */
-    EXPECT_EQ(userColorRes.typing, Color::BLUE);
-    EXPECT_EQ(userColorRes.normal, Color::BLACK);
-    EXPECT_EQ(userColorRes.disable, Color::GREEN);
-    EXPECT_EQ(userColorRes.error, Color::WHITE);
+  /**
+   * @tc.step: step17. Set SetOnFocus
+   * @tc.expected: CurrentUnderlineColor is theme->GetErrorUnderlineColor()
+   */
+  pattern_->SetShowKeyBoardOnFocus(true);
+  EXPECT_EQ(pattern_->GetUnderlineColor(), theme->GetErrorUnderlineColor());
+  pattern_->SetShowKeyBoardOnFocus(false);
 
-    /**
-     * @tc.expected: CurrentUnderlineColor is Color::GREEN
-     */
-    EXPECT_EQ(pattern_->GetUnderlineColor(), theme->GetErrorUnderlineColor());
+  eventHub_->SetEnabled(false);
+
+  /**
+   * @tc.step: step18. Set userUnderlineColor.typing is BLUE and
+   * userUnderlineColor.disable is GREEN and userUnderlineColor.error is WHITE
+   * and userUnderlineColor.normal is BLACK
+   */
+  userColor.normal = Color::BLACK;
+  userColor.error = Color::WHITE;
+  userColor.typing = Color::BLUE;
+  userColor.disable = Color::GREEN;
+  pattern_->SetUserUnderlineColor(userColor);
+  userColorRes = pattern_->GetUserUnderlineColor();
+
+  /**
+   * @tc.expected: userUnderlineColor.typing is BLUE and
+   * userUnderlineColor.disable is GREEN and userUnderlineColor.error is WHITE
+   * and userUnderlineColor.normal is BLACK
+   */
+  EXPECT_EQ(userColorRes.typing, Color::BLUE);
+  EXPECT_EQ(userColorRes.normal, Color::BLACK);
+  EXPECT_EQ(userColorRes.disable, Color::GREEN);
+  EXPECT_EQ(userColorRes.error, Color::WHITE);
+
+  /**
+   * @tc.expected: CurrentUnderlineColor is Color::GREEN
+   */
+  EXPECT_EQ(pattern_->GetUnderlineColor(), theme->GetErrorUnderlineColor());
 }
 
 /**
@@ -367,18 +379,17 @@ HWTEST_F(TextFieldUXTest, testUnderlineColor007, TestSize.Level1)
  * @tc.desc: Test TextInputTypeToString
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldUXTest, TextInputTypeToString007, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Initialize show number icon text input.
-     */
-    CreateTextField("", "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::URL);
-    });
+HWTEST_F(TextFieldUXTest, TextInputTypeToString007, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Initialize show number icon text input.
+   */
+  CreateTextField("", "", [](TextFieldModelNG model) {
+    model.SetType(TextInputType::URL);
+  });
 
-    /**
-     * @tc.steps: step2. Call TextInputTypeToString.
-     */
-    EXPECT_EQ(pattern_->TextInputTypeToString(), "InputType.URL");
+  /**
+   * @tc.steps: step2. Call TextInputTypeToString.
+   */
+  EXPECT_EQ(pattern_->TextInputTypeToString(), "InputType.URL");
 }
 } // namespace OHOS::Ace::NG

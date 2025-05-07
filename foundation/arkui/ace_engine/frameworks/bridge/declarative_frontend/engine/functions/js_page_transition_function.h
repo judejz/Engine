@@ -23,17 +23,15 @@
 namespace OHOS::Ace::Framework {
 
 class JsPageTransitionFunction : public JsFunction {
-    DECLARE_ACE_TYPE(JsPageTransitionFunction, JsFunction)
+  DECLARE_ACE_TYPE(JsPageTransitionFunction, JsFunction)
 
 public:
-    explicit JsPageTransitionFunction(const JSRef<JSFunc>& jsFunction) : JsFunction(JSRef<JSObject>(), jsFunction) {}
+  explicit JsPageTransitionFunction(const JSRef<JSFunc> &jsFunction)
+      : JsFunction(JSRef<JSObject>(), jsFunction) {}
 
-    ~JsPageTransitionFunction() override {};
-    void Execute() override
-    {
-        ExecuteJS();
-    }
-    void Execute(RouteType routeType, float progress);
+  ~JsPageTransitionFunction() override{};
+  void Execute() override { ExecuteJS(); }
+  void Execute(RouteType routeType, float progress);
 };
 
 } // namespace OHOS::Ace::Framework

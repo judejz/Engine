@@ -27,55 +27,53 @@
 #include "core/components_ng/render/adapter/svg_canvas_image.h"
 
 namespace OHOS::Ace::NG {
-RefPtr<SvgImageObject> SvgImageObject::Create(const ImageSourceInfo& src, const RefPtr<ImageData>& data)
-{
-    auto obj = AceType::MakeRefPtr<SvgImageObject>(src, SizeF());
-    if (!obj->MakeSvgDom(data, src)) {
-        return nullptr;
-    }
-    return obj;
+RefPtr<SvgImageObject> SvgImageObject::Create(const ImageSourceInfo &src,
+                                              const RefPtr<ImageData> &data) {
+  auto obj = AceType::MakeRefPtr<SvgImageObject>(src, SizeF());
+  if (!obj->MakeSvgDom(data, src)) {
+    return nullptr;
+  }
+  return obj;
 }
 
-RefPtr<SvgDomBase> SvgImageObject::GetSVGDom() const
-{
-    return svgDomBase_;
+RefPtr<SvgDomBase> SvgImageObject::GetSVGDom() const { return svgDomBase_; }
+
+std::string SvgImageObject::GetDumpInfo() {
+  CHECK_NULL_RETURN(svgDomBase_, "");
+  return svgDomBase_->GetDumpInfo();
 }
 
-std::string SvgImageObject::GetDumpInfo()
-{
-    CHECK_NULL_RETURN(svgDomBase_, "");
-    return svgDomBase_->GetDumpInfo();
+void SvgImageObject::MakeCanvasImage(const RefPtr<ImageLoadingContext> &ctx,
+                                     const SizeF & /*resizeTarget*/,
+                                     bool /*forceResize*/, bool /*syncLoad*/,
+                                     bool /*loadInVipChannel*/) {
+  CHECK_NULL_VOID(GetSVGDom());
+  // just set svgDom to canvasImage
+  auto canvasImage = MakeRefPtr<SvgCanvasImage>(GetSVGDom());
+  ctx->SuccessCallback(canvasImage);
 }
 
-void SvgImageObject::MakeCanvasImage(const RefPtr<ImageLoadingContext>& ctx, const SizeF& /*resizeTarget*/,
-    bool /*forceResize*/, bool /*syncLoad*/, bool /*loadInVipChannel*/)
-{
-    CHECK_NULL_VOID(GetSVGDom());
-    // just set svgDom to canvasImage
-    auto canvasImage = MakeRefPtr<SvgCanvasImage>(GetSVGDom());
-    ctx->SuccessCallback(canvasImage);
-}
-
-bool SvgImageObject::MakeSvgDom(const RefPtr<ImageData>& data, const ImageSourceInfo& src)
-{
+bool SvgImageObject::MakeSvgDom(const RefPtr<ImageData> &data,
+                                const ImageSourceInfo &src) {
 #ifndef USE_ROSEN_DRAWING
-    auto skiaImageData = DynamicCast<SkiaImageData>(data);
-    CHECK_NULL_RETURN(skiaImageData, false);
-    svgDomBase_ = skiaImageData->MakeSvgDom(src.GetFillColor());
+  auto skiaImageData = DynamicCast<SkiaImageData>(data);
+  CHECK_NULL_RETURN(skiaImageData, false);
+  svgDomBase_ = skiaImageData->MakeSvgDom(src.GetFillColor());
 #else
-    auto rosenImageData = DynamicCast<DrawingImageData>(data);
-    CHECK_NULL_RETURN(rosenImageData, false);
-    // update SVGSkiaDom
-    svgDomBase_ = rosenImageData->MakeSvgDom(src);
+  auto rosenImageData = DynamicCast<DrawingImageData>(data);
+  CHECK_NULL_RETURN(rosenImageData, false);
+  // update SVGSkiaDom
+  svgDomBase_ = rosenImageData->MakeSvgDom(src);
 #endif
-    CHECK_NULL_RETURN(svgDomBase_, false);
-    imageSize_ = svgDomBase_->GetContainerSize();
-    if (imageSize_.IsNonPositive()) {
-        TAG_LOGI(AceLogTag::ACE_IMAGE,
-            "[Engine Log] [Image] %{private}s doesn't have an intrinsic size. The developer must set a size for it.",
-            GetSourceInfo().ToString().c_str());
-    }
-    return true;
+  CHECK_NULL_RETURN(svgDomBase_, false);
+  imageSize_ = svgDomBase_->GetContainerSize();
+  if (imageSize_.IsNonPositive()) {
+    TAG_LOGI(AceLogTag::ACE_IMAGE,
+             "[Engine Log] [Image] %{private}s doesn't have an intrinsic size. "
+             "The developer must set a size for it.",
+             GetSourceInfo().ToString().c_str());
+  }
+  return true;
 }
 
 } // namespace OHOS::Ace::NG

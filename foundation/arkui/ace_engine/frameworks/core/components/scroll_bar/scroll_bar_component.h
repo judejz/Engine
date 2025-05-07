@@ -25,18 +25,19 @@
 namespace OHOS::Ace {
 
 class ACE_EXPORT ScrollBarComponent : public SoleChildComponent {
-    DECLARE_ACE_TYPE(ScrollBarComponent, SoleChildComponent);
+  DECLARE_ACE_TYPE(ScrollBarComponent, SoleChildComponent);
 
 public:
-    explicit ScrollBarComponent(const RefPtr<Component>& child) : SoleChildComponent(child) {}
-    ~ScrollBarComponent() override = default;
+  explicit ScrollBarComponent(const RefPtr<Component> &child)
+      : SoleChildComponent(child) {}
+  ~ScrollBarComponent() override = default;
 
-    RefPtr<Element> CreateElement() override;
-    RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
 
-    ACE_DEFINE_COMPONENT_PROP(Axis, Axis, Axis::VERTICAL);
-    ACE_DEFINE_COMPONENT_PROP(DisplayMode, DisplayMode, DisplayMode::AUTO);
-    ACE_DEFINE_COMPONENT_PROP(ScrollBarProxy, RefPtr<ScrollBarProxy>);
+  ACE_DEFINE_COMPONENT_PROP(Axis, Axis, Axis::VERTICAL);
+  ACE_DEFINE_COMPONENT_PROP(DisplayMode, DisplayMode, DisplayMode::AUTO);
+  ACE_DEFINE_COMPONENT_PROP(ScrollBarProxy, RefPtr<ScrollBarProxy>);
 };
 
 } // namespace OHOS::Ace

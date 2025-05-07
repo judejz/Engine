@@ -23,87 +23,88 @@
 
 namespace OHOS::Ace::NG {
 namespace {
-ArkUI_Uint32 GetLoadingProgressColor(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_RETURN(frameNode, 0x0);
-    return LoadingProgressModelNG::GetColor(frameNode);
+ArkUI_Uint32 GetLoadingProgressColor(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_RETURN(frameNode, 0x0);
+  return LoadingProgressModelNG::GetColor(frameNode);
 }
 
-void SetLoadingProgressColor(ArkUINodeHandle node, uint32_t colorValue)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    LoadingProgressModelNG::SetColor(frameNode, Color(colorValue));
+void SetLoadingProgressColor(ArkUINodeHandle node, uint32_t colorValue) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  LoadingProgressModelNG::SetColor(frameNode, Color(colorValue));
 }
 
-void ResetLoadingProgressColor(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    if (Container::GreatOrEqualAPIVersion(PlatformVersion::VERSION_TEN)) {
-        auto pipelineContext = frameNode->GetContext();
-        CHECK_NULL_VOID(pipelineContext);
-        auto theme = pipelineContext->GetTheme<ProgressTheme>();
-        CHECK_NULL_VOID(theme);
-        LoadingProgressModelNG::SetColor(frameNode, theme->GetLoadingColor());
-    }
+void ResetLoadingProgressColor(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  if (Container::GreatOrEqualAPIVersion(PlatformVersion::VERSION_TEN)) {
+    auto pipelineContext = frameNode->GetContext();
+    CHECK_NULL_VOID(pipelineContext);
+    auto theme = pipelineContext->GetTheme<ProgressTheme>();
+    CHECK_NULL_VOID(theme);
+    LoadingProgressModelNG::SetColor(frameNode, theme->GetLoadingColor());
+  }
 }
 
-ArkUI_Bool GetEnableLoading(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_RETURN(frameNode, ERROR_CODE_PARAM_INVALID);
-    return LoadingProgressModelNG::GetEnableLoading(frameNode);
+ArkUI_Bool GetEnableLoading(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_RETURN(frameNode, ERROR_CODE_PARAM_INVALID);
+  return LoadingProgressModelNG::GetEnableLoading(frameNode);
 }
 
-void SetEnableLoading(ArkUINodeHandle node, ArkUI_Bool enableLoadingValue)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    LoadingProgressModelNG::SetEnableLoading(frameNode, enableLoadingValue);
+void SetEnableLoading(ArkUINodeHandle node, ArkUI_Bool enableLoadingValue) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  LoadingProgressModelNG::SetEnableLoading(frameNode, enableLoadingValue);
 }
 
-void ResetEnableLoading(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    LoadingProgressModelNG::SetEnableLoading(frameNode, true);
+void ResetEnableLoading(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  LoadingProgressModelNG::SetEnableLoading(frameNode, true);
 }
 
-void SetLoadingProgressForegroundColor(ArkUINodeHandle node, ArkUI_Uint32 colorValue)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    LoadingProgressModelNG::SetForegroundColor(frameNode, Color(colorValue));
+void SetLoadingProgressForegroundColor(ArkUINodeHandle node,
+                                       ArkUI_Uint32 colorValue) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  LoadingProgressModelNG::SetForegroundColor(frameNode, Color(colorValue));
 }
 
-void ResetLoadingProgressForegroundColor(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
+void ResetLoadingProgressForegroundColor(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
 }
 } // namespace
 
 namespace NodeModifier {
-const ArkUILoadingProgressModifier* GetLoadingProgressModifier()
-{
-    static const ArkUILoadingProgressModifier modifier = {
-        GetLoadingProgressColor, SetLoadingProgressColor, ResetLoadingProgressColor,
-        GetEnableLoading, SetEnableLoading, ResetEnableLoading,
-        SetLoadingProgressForegroundColor, ResetLoadingProgressForegroundColor };
+const ArkUILoadingProgressModifier *GetLoadingProgressModifier() {
+  static const ArkUILoadingProgressModifier modifier = {
+      GetLoadingProgressColor,
+      SetLoadingProgressColor,
+      ResetLoadingProgressColor,
+      GetEnableLoading,
+      SetEnableLoading,
+      ResetEnableLoading,
+      SetLoadingProgressForegroundColor,
+      ResetLoadingProgressForegroundColor};
 
-    return &modifier;
+  return &modifier;
 }
 
-const CJUILoadingProgressModifier* GetCJUILoadingProgressModifier()
-{
-    static const CJUILoadingProgressModifier modifier = {
-        GetLoadingProgressColor, SetLoadingProgressColor, ResetLoadingProgressColor,
-        GetEnableLoading, SetEnableLoading, ResetEnableLoading,
-        SetLoadingProgressForegroundColor, ResetLoadingProgressForegroundColor };
+const CJUILoadingProgressModifier *GetCJUILoadingProgressModifier() {
+  static const CJUILoadingProgressModifier modifier = {
+      GetLoadingProgressColor,
+      SetLoadingProgressColor,
+      ResetLoadingProgressColor,
+      GetEnableLoading,
+      SetEnableLoading,
+      ResetEnableLoading,
+      SetLoadingProgressForegroundColor,
+      ResetLoadingProgressForegroundColor};
 
-    return &modifier;
+  return &modifier;
 }
 } // namespace NodeModifier
 } // namespace OHOS::Ace::NG

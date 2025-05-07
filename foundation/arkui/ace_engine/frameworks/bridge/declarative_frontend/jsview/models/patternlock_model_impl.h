@@ -22,20 +22,21 @@ namespace OHOS::Ace::Framework {
 
 class ACE_EXPORT PatternLockModelImpl : public OHOS::Ace::PatternLockModel {
 public:
-    RefPtr<V2::PatternLockController> Create() override;
-    void SetPatternComplete(std::function<void(const BaseEventInfo* info)>&& onComplete) override;
-    void SetDotConnect(std::function<void(int32_t)>&& onDotConnect) override {};
-    void SetSelectedColor(const Color& selectedColor) override;
-    void SetAutoReset(bool isAutoReset) override;
-    void SetPathColor(const Color& pathColor) override;
-    void SetActiveColor(const Color& activeColor) override;
-    void SetRegularColor(const Color& regularColor) override;
-    void SetCircleRadius(const Dimension& radius) override;
-    void SetSideLength(const Dimension& sideLength) override;
-    void SetStrokeWidth(const Dimension& lineWidth) override;
-    void SetActiveCircleColor(const Color& activeCircleColor) override;
-    void SetActiveCircleRadius(const Dimension& activeCircleRadius) override;
-    void SetEnableWaveEffect(bool enableWaveEffect) override;
+  RefPtr<V2::PatternLockController> Create() override;
+  void SetPatternComplete(
+      std::function<void(const BaseEventInfo *info)> &&onComplete) override;
+  void SetDotConnect(std::function<void(int32_t)> &&onDotConnect) override{};
+  void SetSelectedColor(const Color &selectedColor) override;
+  void SetAutoReset(bool isAutoReset) override;
+  void SetPathColor(const Color &pathColor) override;
+  void SetActiveColor(const Color &activeColor) override;
+  void SetRegularColor(const Color &regularColor) override;
+  void SetCircleRadius(const Dimension &radius) override;
+  void SetSideLength(const Dimension &sideLength) override;
+  void SetStrokeWidth(const Dimension &lineWidth) override;
+  void SetActiveCircleColor(const Color &activeCircleColor) override;
+  void SetActiveCircleRadius(const Dimension &activeCircleRadius) override;
+  void SetEnableWaveEffect(bool enableWaveEffect) override;
 };
 
 } // namespace OHOS::Ace::Framework

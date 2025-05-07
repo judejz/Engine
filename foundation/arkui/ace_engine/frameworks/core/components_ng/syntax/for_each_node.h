@@ -29,70 +29,65 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT ForEachNode : public ForEachBaseNode {
-    DECLARE_ACE_TYPE(ForEachNode, ForEachBaseNode);
+  DECLARE_ACE_TYPE(ForEachNode, ForEachBaseNode);
 
 public:
-    static RefPtr<ForEachNode> GetOrCreateForEachNode(int32_t nodeId);
-    static RefPtr<ForEachNode> GetOrCreateRepeatNode(int32_t nodeId);
+  static RefPtr<ForEachNode> GetOrCreateForEachNode(int32_t nodeId);
+  static RefPtr<ForEachNode> GetOrCreateRepeatNode(int32_t nodeId);
 
-    explicit ForEachNode(int32_t nodeId) : ForEachBaseNode(V2::JS_FOR_EACH_ETS_TAG, nodeId) {}
+  explicit ForEachNode(int32_t nodeId)
+      : ForEachBaseNode(V2::JS_FOR_EACH_ETS_TAG, nodeId) {}
 
-    ~ForEachNode() override = default;
+  ~ForEachNode() override = default;
 
-    bool IsAtomicNode() const override
-    {
-        return false;
-    }
+  bool IsAtomicNode() const override { return false; }
 
-    void CreateTempItems();
+  void CreateTempItems();
 
-    void CollectRemovingIds(std::list<int32_t>& removedElmtId);
+  void CollectRemovingIds(std::list<int32_t> &removedElmtId);
 
-    void CompareAndUpdateChildren();
+  void CompareAndUpdateChildren();
 
-    void FlushUpdateAndMarkDirty() override;
+  void FlushUpdateAndMarkDirty() override;
 
-    // RepeatNode only
-    void FinishRepeatRender(std::list<int32_t>& removedElmtId);
+  // RepeatNode only
+  void FinishRepeatRender(std::list<int32_t> &removedElmtId);
 
-    // RepeatNode only
-    void MoveChild(uint32_t fromIndex);
+  // RepeatNode only
+  void MoveChild(uint32_t fromIndex);
 
-    const std::list<std::string>& GetTempIds() const
-    {
-        return tempIds_;
-    }
+  const std::list<std::string> &GetTempIds() const { return tempIds_; }
 
-    void SetIds(std::list<std::string>&& ids)
-    {
-        ids_ = std::move(ids);
-    }
+  void SetIds(std::list<std::string> &&ids) { ids_ = std::move(ids); }
 
-    void SetOnMove(std::function<void(int32_t, int32_t)>&& onMove);
-    void MoveData(int32_t from, int32_t to) override;
-    RefPtr<FrameNode> GetFrameNode(int32_t index) override;
-    void InitDragManager(const RefPtr<UINode>& childNode);
-    void InitAllChildrenDragManager(bool init);
-    void MappingChildWithId(std::unordered_set<std::string>& oldIdsSet, std::list<RefPtr<UINode>>& additionalChildComps,
-        std::map<std::string, RefPtr<UINode>>& oldNodeByIdMap);
+  void SetOnMove(std::function<void(int32_t, int32_t)> &&onMove);
+  void MoveData(int32_t from, int32_t to) override;
+  RefPtr<FrameNode> GetFrameNode(int32_t index) override;
+  void InitDragManager(const RefPtr<UINode> &childNode);
+  void InitAllChildrenDragManager(bool init);
+  void
+  MappingChildWithId(std::unordered_set<std::string> &oldIdsSet,
+                     std::list<RefPtr<UINode>> &additionalChildComps,
+                     std::map<std::string, RefPtr<UINode>> &oldNodeByIdMap);
+
 private:
-    std::list<std::string> ids_;
+  std::list<std::string> ids_;
 
-    // temp items use to compare each update.
-    std::list<std::string> tempIds_;
-    std::list<RefPtr<UINode>> tempChildren_;
-    std::unordered_set<std::string> tempOldIdsSet_;
+  // temp items use to compare each update.
+  std::list<std::string> tempIds_;
+  std::list<RefPtr<UINode>> tempChildren_;
+  std::unordered_set<std::string> tempOldIdsSet_;
 
-    // create map id -> Node
-    std::map<std::string, RefPtr<UINode>> oldNodeByIdMap_;
+  // create map id -> Node
+  std::map<std::string, RefPtr<UINode>> oldNodeByIdMap_;
 
-    // RepeatNode only
-    std::vector<RefPtr<UINode>> tempChildrenOfRepeat_;
+  // RepeatNode only
+  std::vector<RefPtr<UINode>> tempChildrenOfRepeat_;
 
-    // true when this is actually RepeatNode (not "ForEach")
-    bool isThisRepeatNode_ = false;
+  // true when this is actually RepeatNode (not "ForEach")
+  bool isThisRepeatNode_ = false;
 
-    ACE_DISALLOW_COPY_AND_MOVE(ForEachNode);
+  ACE_DISALLOW_COPY_AND_MOVE(ForEachNode);
 };
 
 } // namespace OHOS::Ace::NG

@@ -16,29 +16,32 @@
 #ifndef OHOS_IPC_IREMOTE_STUB_H
 #define OHOS_IPC_IREMOTE_STUB_H
 
-#include <string>
-#include "iremote_broker.h"
 #include "ipc_object_stub.h"
+#include "iremote_broker.h"
+#include <string>
 
 namespace OHOS {
-template <typename INTERFACE> class IRemoteStub : public IPCObjectStub, public INTERFACE {
+template <typename INTERFACE>
+class IRemoteStub : public IPCObjectStub, public INTERFACE {
 public:
-    IRemoteStub();
-    virtual ~IRemoteStub() = default;
-    sptr<IRemoteObject> AsObject() override;
-    sptr<IRemoteBroker> AsInterface() override;
+  IRemoteStub();
+  virtual ~IRemoteStub() = default;
+  sptr<IRemoteObject> AsObject() override;
+  sptr<IRemoteBroker> AsInterface() override;
 };
 
-template <typename INTERFACE> IRemoteStub<INTERFACE>::IRemoteStub() : IPCObjectStub(INTERFACE::GetDescriptor()) {}
+template <typename INTERFACE>
+IRemoteStub<INTERFACE>::IRemoteStub()
+    : IPCObjectStub(INTERFACE::GetDescriptor()) {}
 
-template <typename INTERFACE> sptr<IRemoteBroker> IRemoteStub<INTERFACE>::AsInterface()
-{
-    return this;
+template <typename INTERFACE>
+sptr<IRemoteBroker> IRemoteStub<INTERFACE>::AsInterface() {
+  return this;
 }
 
-template <typename INTERFACE> sptr<IRemoteObject> IRemoteStub<INTERFACE>::AsObject()
-{
-    return this;
+template <typename INTERFACE>
+sptr<IRemoteObject> IRemoteStub<INTERFACE>::AsObject() {
+  return this;
 }
 } // namespace OHOS
 #endif // OHOS_IPC_IREMOTE_STUB_H

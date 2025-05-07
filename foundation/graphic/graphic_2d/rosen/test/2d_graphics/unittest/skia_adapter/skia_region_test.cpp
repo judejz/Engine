@@ -13,11 +13,11 @@
  * limitations under the License.
  */
 
-#include <cstddef>
-#include "gtest/gtest.h"
 #include "skia_adapter/skia_region.h"
-#include "utils/region.h"
 #include "utils/rect.h"
+#include "utils/region.h"
+#include "gtest/gtest.h"
+#include <cstddef>
 
 using namespace testing;
 using namespace testing::ext;
@@ -27,10 +27,10 @@ namespace Rosen {
 namespace Drawing {
 class SkiaRegionTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void SkiaRegionTest::SetUpTestCase() {}
@@ -44,12 +44,11 @@ void SkiaRegionTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaRegionTest, SetPath001, TestSize.Level1)
-{
-    std::shared_ptr<SkiaRegion> skiaRegion = std::make_shared<SkiaRegion>();
-    Path path;
-    Region region;
-    skiaRegion->SetPath(path, region);
+HWTEST_F(SkiaRegionTest, SetPath001, TestSize.Level1) {
+  std::shared_ptr<SkiaRegion> skiaRegion = std::make_shared<SkiaRegion>();
+  Path path;
+  Region region;
+  skiaRegion->SetPath(path, region);
 }
 
 /**
@@ -58,12 +57,11 @@ HWTEST_F(SkiaRegionTest, SetPath001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaRegionTest, GetBoundaryPath001, TestSize.Level1)
-{
-    std::shared_ptr<SkiaRegion> skiaRegion = std::make_shared<SkiaRegion>();
-    Path path;
-    skiaRegion->GetBoundaryPath(&path);
-    skiaRegion->GetBoundaryPath(nullptr);
+HWTEST_F(SkiaRegionTest, GetBoundaryPath001, TestSize.Level1) {
+  std::shared_ptr<SkiaRegion> skiaRegion = std::make_shared<SkiaRegion>();
+  Path path;
+  skiaRegion->GetBoundaryPath(&path);
+  skiaRegion->GetBoundaryPath(nullptr);
 }
 
 /**
@@ -72,12 +70,11 @@ HWTEST_F(SkiaRegionTest, GetBoundaryPath001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaRegionTest, IsIntersects001, TestSize.Level1)
-{
-    std::shared_ptr<SkiaRegion> skiaRegion = std::make_shared<SkiaRegion>();
-    Region region;
-    auto ret = skiaRegion->IsIntersects(region);
-    EXPECT_TRUE(!ret);
+HWTEST_F(SkiaRegionTest, IsIntersects001, TestSize.Level1) {
+  std::shared_ptr<SkiaRegion> skiaRegion = std::make_shared<SkiaRegion>();
+  Region region;
+  auto ret = skiaRegion->IsIntersects(region);
+  EXPECT_TRUE(!ret);
 }
 
 /**
@@ -86,11 +83,10 @@ HWTEST_F(SkiaRegionTest, IsIntersects001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaRegionTest, Clone001, TestSize.Level1)
-{
-    std::shared_ptr<SkiaRegion> skiaRegion = std::make_shared<SkiaRegion>();
-    Region region;
-    skiaRegion->Clone(region);
+HWTEST_F(SkiaRegionTest, Clone001, TestSize.Level1) {
+  std::shared_ptr<SkiaRegion> skiaRegion = std::make_shared<SkiaRegion>();
+  Region region;
+  skiaRegion->Clone(region);
 }
 
 /**
@@ -99,10 +95,9 @@ HWTEST_F(SkiaRegionTest, Clone001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaRegionTest, Deserialize001, TestSize.Level1)
-{
-    std::shared_ptr<SkiaRegion> skiaRegion = std::make_shared<SkiaRegion>();
-    skiaRegion->Deserialize(nullptr);
+HWTEST_F(SkiaRegionTest, Deserialize001, TestSize.Level1) {
+  std::shared_ptr<SkiaRegion> skiaRegion = std::make_shared<SkiaRegion>();
+  skiaRegion->Deserialize(nullptr);
 }
 
 /**
@@ -111,15 +106,14 @@ HWTEST_F(SkiaRegionTest, Deserialize001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaRegionTest, Contains001, TestSize.Level1)
-{
-    std::shared_ptr<SkiaRegion> skiaRegion = std::make_shared<SkiaRegion>();
-    RectI rect(0, 100, 100, 200);
-    skiaRegion->SetRect(rect);
-    auto ret = skiaRegion->Contains(300, 300); // 300, 300 is point
-    EXPECT_FALSE(ret);
-    ret = skiaRegion->Contains(50, 150); // 50, 100 is point
-    EXPECT_TRUE(ret);
+HWTEST_F(SkiaRegionTest, Contains001, TestSize.Level1) {
+  std::shared_ptr<SkiaRegion> skiaRegion = std::make_shared<SkiaRegion>();
+  RectI rect(0, 100, 100, 200);
+  skiaRegion->SetRect(rect);
+  auto ret = skiaRegion->Contains(300, 300); // 300, 300 is point
+  EXPECT_FALSE(ret);
+  ret = skiaRegion->Contains(50, 150); // 50, 100 is point
+  EXPECT_TRUE(ret);
 }
 } // namespace Drawing
 } // namespace Rosen

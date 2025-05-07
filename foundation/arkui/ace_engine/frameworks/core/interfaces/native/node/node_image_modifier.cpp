@@ -16,8 +16,8 @@
 
 #include <cstdint>
 
-#include "base/utils/utils.h"
 #include "base/image/drawing_color_filter.h"
+#include "base/utils/utils.h"
 #include "core/components/common/properties/alignment.h"
 #include "core/components/image/image_component.h"
 #include "core/components/image/image_theme.h"
@@ -43,7 +43,8 @@ constexpr bool DEFAULT_DRAGGABLE = false;
 constexpr bool DEFAULT_IMAGE_SENSITIVE = false;
 constexpr ArkUI_Float32 DEFAULT_IMAGE_EDGE_ANTIALIASING = 0;
 constexpr ImageResizableSlice DEFAULT_IMAGE_SLICE;
-const std::vector<float> DEFAULT_COLOR_FILTER = { 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0 };
+const std::vector<float> DEFAULT_COLOR_FILTER = {1, 0, 0, 0, 0, 0, 1, 0, 0, 0,
+                                                 0, 0, 1, 0, 0, 0, 0, 0, 1, 0};
 constexpr int32_t LOAD_ERROR_CODE = 401;
 constexpr int32_t IMAGE_LOAD_STATUS_INDEX = 0;
 constexpr int32_t IMAGE_WIDTH_INDEX = 1;
@@ -57,889 +58,965 @@ constexpr int32_t IMAGE_CONTENT_HEIGHT_INDEX = 8;
 constexpr uint32_t MAX_COLOR_FILTER_SIZE = 20;
 constexpr uint32_t ERROR_UINT_CODE = -1;
 constexpr int32_t DEFAULT_FALSE = 0;
-const std::vector<ResizableOption> directions = { ResizableOption::TOP, ResizableOption::RIGHT,
-    ResizableOption::BOTTOM, ResizableOption::LEFT };
+const std::vector<ResizableOption> directions = {
+    ResizableOption::TOP, ResizableOption::RIGHT, ResizableOption::BOTTOM,
+    ResizableOption::LEFT};
 std::string g_strValue;
 
-bool SetCalcDimension(std::optional<CalcDimension>& optDimension, const ArkUIStringAndFloat* options,
-    ArkUI_Int32 optionsLength, ArkUI_Int32 offset)
-{
-    if ((options == nullptr) || (offset < 0) || ((offset + NUM_3) > optionsLength)) {
-        return false;
+bool SetCalcDimension(std::optional<CalcDimension> &optDimension,
+                      const ArkUIStringAndFloat *options,
+                      ArkUI_Int32 optionsLength, ArkUI_Int32 offset) {
+  if ((options == nullptr) || (offset < 0) ||
+      ((offset + NUM_3) > optionsLength)) {
+    return false;
+  }
+  auto hasValue = options[offset];
+  auto value = options[offset + NUM_1];
+  auto unit = options[offset + NUM_2];
+  if (static_cast<bool>(hasValue.value)) {
+    auto unitValue = static_cast<DimensionUnit>(unit.value);
+    if (unitValue == DimensionUnit::CALC) {
+      std::string str;
+      if (value.valueStr != nullptr) {
+        str = value.valueStr;
+      }
+      CalcDimension calcDimension(str, unitValue);
+      optDimension = calcDimension;
+    } else {
+      CalcDimension calcDimension(value.value, unitValue);
+      optDimension = calcDimension;
     }
-    auto hasValue = options[offset];
-    auto value = options[offset + NUM_1];
-    auto unit = options[offset + NUM_2];
-    if (static_cast<bool>(hasValue.value)) {
-        auto unitValue = static_cast<DimensionUnit>(unit.value);
-        if (unitValue == DimensionUnit::CALC) {
-            std::string str;
-            if (value.valueStr != nullptr) {
-                str = value.valueStr;
-            }
-            CalcDimension calcDimension(str, unitValue);
-            optDimension = calcDimension;
-        } else {
-            CalcDimension calcDimension(value.value, unitValue);
-            optDimension = calcDimension;
-        }
+  }
+  return true;
+}
+
+void SetResizableFromVec(ImageResizableSlice &resizable,
+                         const ArkUIStringAndFloat *options) {
+  for (unsigned int index = 0; index < RESIZEABLE_VEC_LENGTH; index += NUM_3) {
+    std::optional<CalcDimension> optDimension;
+    SetCalcDimension(optDimension, options, RESIZEABLE_VEC_LENGTH, index);
+    if (optDimension.has_value()) {
+      auto direction = directions[index / NUM_3];
+      resizable.SetEdgeSlice(direction, optDimension.value());
     }
-    return true;
+  }
 }
 
-void SetResizableFromVec(ImageResizableSlice& resizable, const ArkUIStringAndFloat* options)
-{
-    for (unsigned int index = 0; index < RESIZEABLE_VEC_LENGTH; index += NUM_3) {
-        std::optional<CalcDimension> optDimension;
-        SetCalcDimension(optDimension, options, RESIZEABLE_VEC_LENGTH, index);
-        if (optDimension.has_value()) {
-            auto direction = directions[index / NUM_3];
-            resizable.SetEdgeSlice(direction, optDimension.value());
-        }
-    }
+void SetImageSrc(ArkUINodeHandle node, const char *value) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  std::string src(value);
+  ImageModelNG::InitImage(frameNode, src);
 }
 
-void SetImageSrc(ArkUINodeHandle node, const char* value)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    std::string src(value);
-    ImageModelNG::InitImage(frameNode, src);
+const char *GetImageSrc(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_RETURN(frameNode, nullptr);
+  g_strValue = ImageModelNG::GetSrc(frameNode).GetSrc();
+  return g_strValue.c_str();
 }
 
-const char* GetImageSrc(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_RETURN(frameNode, nullptr);
-    g_strValue = ImageModelNG::GetSrc(frameNode).GetSrc();
-    return g_strValue.c_str();
+void SetCopyOption(ArkUINodeHandle node, ArkUI_Int32 copyOption) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  auto copyOptions = static_cast<CopyOptions>(copyOption);
+  if (copyOptions < CopyOptions::None ||
+      copyOptions > CopyOptions::Distributed) {
+    copyOptions = DEFAULT_IMAGE_COPYOPTION;
+  }
+  ImageModelNG::SetCopyOption(frameNode, copyOptions);
 }
 
-void SetCopyOption(ArkUINodeHandle node, ArkUI_Int32 copyOption)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    auto copyOptions = static_cast<CopyOptions>(copyOption);
-    if (copyOptions < CopyOptions::None || copyOptions > CopyOptions::Distributed) {
-        copyOptions = DEFAULT_IMAGE_COPYOPTION;
-    }
-    ImageModelNG::SetCopyOption(frameNode, copyOptions);
+void SetImageShowSrc(ArkUINodeHandle node, ArkUI_CharPtr src,
+                     ArkUI_CharPtr bundleName, ArkUI_CharPtr moduleName,
+                     ArkUI_Bool isUriPureNumber) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageModelNG::SetInitialSrc(frameNode, src, bundleName, moduleName,
+                              isUriPureNumber);
 }
 
-void SetImageShowSrc(ArkUINodeHandle node, ArkUI_CharPtr src, ArkUI_CharPtr bundleName, ArkUI_CharPtr moduleName,
-    ArkUI_Bool isUriPureNumber)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageModelNG::SetInitialSrc(frameNode, src, bundleName, moduleName, isUriPureNumber);
+void ResetCopyOption(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageModelNG::SetCopyOption(frameNode, DEFAULT_IMAGE_COPYOPTION);
 }
 
-void ResetCopyOption(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageModelNG::SetCopyOption(frameNode, DEFAULT_IMAGE_COPYOPTION);
+void SetAutoResize(ArkUINodeHandle node, ArkUI_Bool autoResize) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageModelNG::SetAutoResize(frameNode, autoResize);
 }
 
-void SetAutoResize(ArkUINodeHandle node, ArkUI_Bool autoResize)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageModelNG::SetAutoResize(frameNode, autoResize);
+int32_t GetAutoResize(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_RETURN(frameNode, true);
+  return ImageModelNG::GetAutoResize(frameNode);
 }
 
-int32_t GetAutoResize(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_RETURN(frameNode, true);
-    return ImageModelNG::GetAutoResize(frameNode);
+void ResetAutoResize(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageModelNG::ResetAutoResize(frameNode);
 }
 
-void ResetAutoResize(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageModelNG::ResetAutoResize(frameNode);
+void SetObjectRepeat(ArkUINodeHandle node, ArkUI_Int32 imageRepeat) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  auto repeat = static_cast<ImageRepeat>(imageRepeat);
+  if (repeat < ImageRepeat::NO_REPEAT || repeat > ImageRepeat::REPEAT) {
+    repeat = ImageRepeat::NO_REPEAT;
+  }
+  ImageModelNG::SetImageRepeat(frameNode, repeat);
 }
 
-void SetObjectRepeat(ArkUINodeHandle node, ArkUI_Int32 imageRepeat)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    auto repeat = static_cast<ImageRepeat>(imageRepeat);
-    if (repeat < ImageRepeat::NO_REPEAT || repeat > ImageRepeat::REPEAT) {
-        repeat = ImageRepeat::NO_REPEAT;
-    }
-    ImageModelNG::SetImageRepeat(frameNode, repeat);
+int32_t GetObjectRepeat(ArkUINodeHandle node) {
+  int32_t defaultObjectRepeat = static_cast<int32_t>(ImageRepeat::NO_REPEAT);
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_RETURN(frameNode, defaultObjectRepeat);
+  return static_cast<int32_t>(ImageModelNG::GetObjectRepeat(frameNode));
 }
 
-int32_t GetObjectRepeat(ArkUINodeHandle node)
-{
-    int32_t defaultObjectRepeat = static_cast<int32_t>(ImageRepeat::NO_REPEAT);
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_RETURN(frameNode, defaultObjectRepeat);
-    return static_cast<int32_t>(ImageModelNG::GetObjectRepeat(frameNode));
+void ResetObjectRepeat(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageModelNG::SetImageRepeat(frameNode, ImageRepeat::NO_REPEAT);
 }
 
-void ResetObjectRepeat(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageModelNG::SetImageRepeat(frameNode, ImageRepeat::NO_REPEAT);
+void SetRenderMode(ArkUINodeHandle node, ArkUI_Int32 imageRenderMode) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  auto renderMode = static_cast<ImageRenderMode>(imageRenderMode);
+  if (renderMode < ImageRenderMode::ORIGINAL ||
+      renderMode > ImageRenderMode::TEMPLATE) {
+    renderMode = ImageRenderMode::ORIGINAL;
+  }
+  ImageModelNG::SetImageRenderMode(frameNode, renderMode);
 }
 
-void SetRenderMode(ArkUINodeHandle node, ArkUI_Int32 imageRenderMode)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    auto renderMode = static_cast<ImageRenderMode>(imageRenderMode);
-    if (renderMode < ImageRenderMode::ORIGINAL || renderMode > ImageRenderMode::TEMPLATE) {
-        renderMode = ImageRenderMode::ORIGINAL;
-    }
-    ImageModelNG::SetImageRenderMode(frameNode, renderMode);
+void ResetRenderMode(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageModelNG::SetImageRenderMode(frameNode, ImageRenderMode::ORIGINAL);
 }
 
-void ResetRenderMode(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageModelNG::SetImageRenderMode(frameNode, ImageRenderMode::ORIGINAL);
+int32_t GetRenderMode(ArkUINodeHandle node) {
+  int32_t defaultRenderMode = static_cast<int32_t>(ImageRenderMode::ORIGINAL);
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_RETURN(frameNode, defaultRenderMode);
+  return static_cast<int32_t>(ImageModelNG::GetImageRenderMode(frameNode));
 }
 
-int32_t GetRenderMode(ArkUINodeHandle node)
-{
-    int32_t defaultRenderMode = static_cast<int32_t>(ImageRenderMode::ORIGINAL);
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_RETURN(frameNode, defaultRenderMode);
-    return static_cast<int32_t>(ImageModelNG::GetImageRenderMode(frameNode));
+void SetSyncLoad(ArkUINodeHandle node, ArkUI_Bool syncLoadValue) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageModelNG::SetSyncMode(frameNode, syncLoadValue);
 }
 
-void SetSyncLoad(ArkUINodeHandle node, ArkUI_Bool syncLoadValue)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageModelNG::SetSyncMode(frameNode, syncLoadValue);
+void ResetSyncLoad(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageModelNG::SetSyncMode(frameNode, DEFAULT_SYNC_LOAD_VALUE);
 }
 
-void ResetSyncLoad(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageModelNG::SetSyncMode(frameNode, DEFAULT_SYNC_LOAD_VALUE);
+void SetObjectFit(ArkUINodeHandle node, ArkUI_Int32 objectFitNumber) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageFit objectFitValue = static_cast<ImageFit>(objectFitNumber);
+  ImageModelNG::SetImageFit(frameNode, objectFitValue);
 }
 
-void SetObjectFit(ArkUINodeHandle node, ArkUI_Int32 objectFitNumber)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageFit objectFitValue = static_cast<ImageFit>(objectFitNumber);
-    ImageModelNG::SetImageFit(frameNode, objectFitValue);
+int32_t GetObjectFit(ArkUINodeHandle node) {
+  int32_t defaultObjectFit = static_cast<int32_t>(ImageFit::COVER);
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_RETURN(frameNode, defaultObjectFit);
+  return static_cast<int32_t>(ImageModelNG::GetObjectFit(frameNode));
 }
 
-int32_t GetObjectFit(ArkUINodeHandle node)
-{
-    int32_t defaultObjectFit = static_cast<int32_t>(ImageFit::COVER);
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_RETURN(frameNode, defaultObjectFit);
-    return static_cast<int32_t>(ImageModelNG::GetObjectFit(frameNode));
+void ResetObjectFit(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageModelNG::SetImageFit(frameNode, DEFAULT_OBJECT_FIT_VALUE);
 }
 
-void ResetObjectFit(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageModelNG::SetImageFit(frameNode, DEFAULT_OBJECT_FIT_VALUE);
+void SetFitOriginalSize(ArkUINodeHandle node, ArkUI_Bool fitOriginalSizeValue) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageModelNG::SetFitOriginSize(frameNode, fitOriginalSizeValue);
 }
 
-void SetFitOriginalSize(ArkUINodeHandle node, ArkUI_Bool fitOriginalSizeValue)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageModelNG::SetFitOriginSize(frameNode, fitOriginalSizeValue);
+void ResetFitOriginalSize(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageModelNG::SetFitOriginSize(frameNode, DEFAULT_FIT_ORIGINAL_SIZE);
 }
 
-void ResetFitOriginalSize(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageModelNG::SetFitOriginSize(frameNode, DEFAULT_FIT_ORIGINAL_SIZE);
+void SetSourceSize(ArkUINodeHandle node, ArkUI_Float32 width,
+                   ArkUI_Float32 height) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  CalcDimension widthObj(width, DimensionUnit::VP);
+  CalcDimension heightObj(height, DimensionUnit::VP);
+  ImageModelNG::SetImageSourceSize(
+      frameNode, std::pair<CalcDimension, CalcDimension>(widthObj, heightObj));
 }
 
-void SetSourceSize(ArkUINodeHandle node, ArkUI_Float32 width, ArkUI_Float32 height)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    CalcDimension widthObj(width, DimensionUnit::VP);
-    CalcDimension heightObj(height, DimensionUnit::VP);
-    ImageModelNG::SetImageSourceSize(frameNode, std::pair<CalcDimension, CalcDimension>(widthObj, heightObj));
+void ResetSourceSize(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageModelNG::SetImageSourceSize(frameNode,
+                                   std::pair<CalcDimension, CalcDimension>());
 }
 
-void ResetSourceSize(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageModelNG::SetImageSourceSize(frameNode, std::pair<CalcDimension, CalcDimension>());
+void SetMatchTextDirection(ArkUINodeHandle node, ArkUI_Uint32 value) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageModelNG::SetMatchTextDirection(frameNode, static_cast<bool>(value));
 }
 
-void SetMatchTextDirection(ArkUINodeHandle node, ArkUI_Uint32 value)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageModelNG::SetMatchTextDirection(frameNode, static_cast<bool>(value));
+void ResetMatchTextDirection(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageModelNG::SetMatchTextDirection(frameNode, false);
 }
 
-void ResetMatchTextDirection(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageModelNG::SetMatchTextDirection(frameNode, false);
+void SetFillColor(ArkUINodeHandle node, ArkUI_Uint32 value) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageModelNG::SetImageFill(frameNode, Color(value));
 }
 
-void SetFillColor(ArkUINodeHandle node, ArkUI_Uint32 value)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageModelNG::SetImageFill(frameNode, Color(value));
+void ResetFillColor(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  auto pipelineContext = frameNode->GetContext();
+  CHECK_NULL_VOID(pipelineContext);
+  auto theme = pipelineContext->GetTheme<ImageTheme>();
+  CHECK_NULL_VOID(theme);
+  ImageModelNG::SetImageFill(frameNode, theme->GetFillColor());
 }
 
-void ResetFillColor(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    auto pipelineContext = frameNode->GetContext();
-    CHECK_NULL_VOID(pipelineContext);
-    auto theme = pipelineContext->GetTheme<ImageTheme>();
-    CHECK_NULL_VOID(theme);
-    ImageModelNG::SetImageFill(frameNode, theme->GetFillColor());
+void SetAlt(ArkUINodeHandle node, const char *src, const char *bundleName,
+            const char *moduleName) {
+  if (ImageSourceInfo::ResolveURIType(src) == SrcType::NETWORK) {
+    return;
+  }
+
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageModelNG::SetAlt(frameNode, ImageSourceInfo{src, bundleName, moduleName});
 }
 
-void SetAlt(ArkUINodeHandle node, const char* src, const char* bundleName, const char* moduleName)
-{
-    if (ImageSourceInfo::ResolveURIType(src) == SrcType::NETWORK) {
-        return;
-    }
-
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageModelNG::SetAlt(frameNode, ImageSourceInfo { src, bundleName, moduleName });
+const char *GetAlt(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_RETURN(frameNode, nullptr);
+  g_strValue = ImageModelNG::GetAlt(frameNode).GetSrc();
+  return g_strValue.c_str();
 }
 
-const char* GetAlt(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_RETURN(frameNode, nullptr);
-    g_strValue = ImageModelNG::GetAlt(frameNode).GetSrc();
-    return g_strValue.c_str();
+void ResetAlt(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageModelNG::ResetImageAlt(frameNode);
 }
 
-void ResetAlt(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageModelNG::ResetImageAlt(frameNode);
+void SetImageInterpolation(ArkUINodeHandle node, ArkUI_Int32 value) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  auto interpolation = static_cast<Ace::ImageInterpolation>(value);
+  if (interpolation < Ace::ImageInterpolation::NONE ||
+      interpolation > Ace::ImageInterpolation::HIGH) {
+    interpolation = Ace::ImageInterpolation::NONE;
+  }
+  ImageModelNG::SetImageInterpolation(frameNode, interpolation);
 }
 
-void SetImageInterpolation(ArkUINodeHandle node, ArkUI_Int32 value)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    auto interpolation = static_cast<Ace::ImageInterpolation>(value);
-    if (interpolation < Ace::ImageInterpolation::NONE || interpolation > Ace::ImageInterpolation::HIGH) {
-        interpolation = Ace::ImageInterpolation::NONE;
-    }
-    ImageModelNG::SetImageInterpolation(frameNode, interpolation);
+int32_t GetImageInterpolation(ArkUINodeHandle node) {
+  int32_t defaultInterpolation = static_cast<int32_t>(ImageInterpolation::NONE);
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_RETURN(frameNode, defaultInterpolation);
+  return static_cast<int32_t>(ImageModelNG::GetInterpolation(frameNode));
 }
 
-int32_t GetImageInterpolation(ArkUINodeHandle node)
-{
-    int32_t defaultInterpolation = static_cast<int32_t>(ImageInterpolation::NONE);
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_RETURN(frameNode, defaultInterpolation);
-    return static_cast<int32_t>(ImageModelNG::GetInterpolation(frameNode));
+void ResetImageInterpolation(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageModelNG::ResetImageInterpolation(frameNode);
 }
 
-void ResetImageInterpolation(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageModelNG::ResetImageInterpolation(frameNode);
+void SetColorFilter(ArkUINodeHandle node, const ArkUI_Float32 *array,
+                    int length) {
+  CHECK_NULL_VOID(array);
+  if (length != COLOR_FILTER_MATRIX_SIZE) {
+    return;
+  }
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageModelNG::SetColorFilterMatrix(frameNode,
+                                     std::vector<float>(array, array + length));
 }
 
-void SetColorFilter(ArkUINodeHandle node, const ArkUI_Float32* array, int length)
-{
-    CHECK_NULL_VOID(array);
-    if (length != COLOR_FILTER_MATRIX_SIZE) {
-        return;
-    }
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageModelNG::SetColorFilterMatrix(frameNode, std::vector<float>(array, array + length));
+void GetColorFilter(ArkUINodeHandle node, ArkUIFilterColorType *colorFilter) {
+  CHECK_NULL_VOID(colorFilter);
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  auto filterFloatArray = ImageModelNG::GetColorFilter(frameNode);
+  colorFilter->filterSize = filterFloatArray.size() < MAX_COLOR_FILTER_SIZE
+                                ? static_cast<int32_t>(filterFloatArray.size())
+                                : static_cast<int32_t>(MAX_COLOR_FILTER_SIZE);
+  for (size_t i = 0; i < static_cast<size_t>(colorFilter->filterSize) &&
+                     i < MAX_COLOR_FILTER_SIZE;
+       i++) {
+    *(colorFilter->filterArray + i) = filterFloatArray[i];
+  }
 }
 
-void GetColorFilter(ArkUINodeHandle node, ArkUIFilterColorType* colorFilter)
-{
-    CHECK_NULL_VOID(colorFilter);
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    auto filterFloatArray = ImageModelNG::GetColorFilter(frameNode);
-    colorFilter->filterSize = filterFloatArray.size() < MAX_COLOR_FILTER_SIZE
-                                  ? static_cast<int32_t>(filterFloatArray.size())
-                                  : static_cast<int32_t>(MAX_COLOR_FILTER_SIZE);
-    for (size_t i = 0; i < static_cast<size_t>(colorFilter->filterSize) && i < MAX_COLOR_FILTER_SIZE; i++) {
-        *(colorFilter->filterArray+i) = filterFloatArray[i];
-    }
+void ResetColorFilter(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageModelNG::SetColorFilterMatrix(frameNode, DEFAULT_COLOR_FILTER);
 }
 
-void ResetColorFilter(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageModelNG::SetColorFilterMatrix(frameNode, DEFAULT_COLOR_FILTER);
+void SetDrawingColorFilter(ArkUINodeHandle node, void *colorFilter) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  auto filter =
+      reinterpret_cast<OHOS::Rosen::Drawing::ColorFilter *>(colorFilter);
+  auto filterPtr = std::make_shared<OHOS::Rosen::Drawing::ColorFilter>(*filter);
+  auto drawingColorFilter =
+      DrawingColorFilter::CreateDrawingColorFilterFromNative(
+          static_cast<void *>(&filterPtr));
+  ImageModelNG::SetDrawingColorFilter(frameNode, drawingColorFilter);
 }
 
-void SetDrawingColorFilter(ArkUINodeHandle node, void* colorFilter)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    auto filter = reinterpret_cast<OHOS::Rosen::Drawing::ColorFilter*>(colorFilter);
-    auto filterPtr = std::make_shared<OHOS::Rosen::Drawing::ColorFilter>(*filter);
-    auto drawingColorFilter = DrawingColorFilter::CreateDrawingColorFilterFromNative(static_cast<void*>(&filterPtr));
-    ImageModelNG::SetDrawingColorFilter(frameNode, drawingColorFilter);
+void *GetDrawingColorFilter(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_RETURN(frameNode, nullptr);
+  auto drawingColorFilter = ImageModelNG::GetDrawingColorFilter(frameNode);
+  CHECK_NULL_RETURN(drawingColorFilter, nullptr);
+  auto filterSptr =
+      reinterpret_cast<std::shared_ptr<OHOS::Rosen::Drawing::ColorFilter> *>(
+          drawingColorFilter->GetDrawingColorFilterSptrAddr());
+  CHECK_NULL_RETURN(filterSptr, nullptr);
+  return (*filterSptr).get();
 }
 
-void* GetDrawingColorFilter(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_RETURN(frameNode, nullptr);
-    auto drawingColorFilter = ImageModelNG::GetDrawingColorFilter(frameNode);
-    CHECK_NULL_RETURN(drawingColorFilter, nullptr);
-    auto filterSptr = reinterpret_cast<std::shared_ptr<OHOS::Rosen::Drawing::ColorFilter>*>(
-        drawingColorFilter->GetDrawingColorFilterSptrAddr());
-    CHECK_NULL_RETURN(filterSptr, nullptr);
-    return (*filterSptr).get();
+void SetImageSyncLoad(ArkUINodeHandle node, ArkUI_Bool syncLoadValue) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageModelNG::SetSyncMode(frameNode, syncLoadValue);
 }
 
-void SetImageSyncLoad(ArkUINodeHandle node, ArkUI_Bool syncLoadValue)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageModelNG::SetSyncMode(frameNode, syncLoadValue);
+void ResetImageSyncLoad(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageModelNG::SetSyncMode(frameNode, DEFAULT_SYNC_LOAD_VALUE);
 }
 
-void ResetImageSyncLoad(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageModelNG::SetSyncMode(frameNode, DEFAULT_SYNC_LOAD_VALUE);
+void SetImageObjectFit(ArkUINodeHandle node, ArkUI_Int32 objectFitNumber) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageFit objectFitValue = static_cast<ImageFit>(objectFitNumber);
+  ImageModelNG::SetImageFit(frameNode, objectFitValue);
 }
 
-void SetImageObjectFit(ArkUINodeHandle node, ArkUI_Int32 objectFitNumber)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageFit objectFitValue = static_cast<ImageFit>(objectFitNumber);
-    ImageModelNG::SetImageFit(frameNode, objectFitValue);
+void ResetImageObjectFit(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageModelNG::SetImageFit(frameNode, DEFAULT_OBJECT_FIT_VALUE);
 }
 
-void ResetImageObjectFit(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageModelNG::SetImageFit(frameNode, DEFAULT_OBJECT_FIT_VALUE);
+void SetImageFitOriginalSize(ArkUINodeHandle node,
+                             ArkUI_Bool fitOriginalSizeValue) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageModelNG::SetFitOriginSize(frameNode, fitOriginalSizeValue);
 }
 
-void SetImageFitOriginalSize(ArkUINodeHandle node, ArkUI_Bool fitOriginalSizeValue)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageModelNG::SetFitOriginSize(frameNode, fitOriginalSizeValue);
+void ResetImageFitOriginalSize(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageModelNG::SetFitOriginSize(frameNode, DEFAULT_FIT_ORIGINAL_SIZE);
 }
 
-void ResetImageFitOriginalSize(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageModelNG::SetFitOriginSize(frameNode, DEFAULT_FIT_ORIGINAL_SIZE);
+void SetImageDraggable(ArkUINodeHandle node, ArkUI_Bool value) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageModelNG::SetDraggable(frameNode, value);
 }
 
-void SetImageDraggable(ArkUINodeHandle node, ArkUI_Bool value)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageModelNG::SetDraggable(frameNode, value);
+void ResetImageDraggable(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageModelNG::SetDraggable(frameNode, DEFAULT_DRAGGABLE);
 }
 
-void ResetImageDraggable(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageModelNG::SetDraggable(frameNode, DEFAULT_DRAGGABLE);
-}
-
-int32_t GetImageDraggable(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_RETURN(frameNode, DEFAULT_DRAGGABLE);
-    return ImageModelNG::GetDraggable(frameNode);
+int32_t GetImageDraggable(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_RETURN(frameNode, DEFAULT_DRAGGABLE);
+  return ImageModelNG::GetDraggable(frameNode);
 }
 
 /**
  * @param values radius values
  * value[0] : radius value for TopLeft，value[1] : radius value for TopRight
- * value[2] : radius value for BottomLeft，value[3] : radius value for BottomRight
+ * value[2] : radius value for BottomLeft，value[3] : radius value for
+ * BottomRight
  * @param units radius units
  * units[0]: radius unit for TopLeft ,units[1] : radius unit for TopRight
  * units[2]: radius unit for BottomLeft, units[3] : radius unit for TopRight
  */
-void SetImageBorderRadius(ArkUINodeHandle node, const ArkUI_Float32* values, const int* units, ArkUI_Int32 length)
-{
-    GetArkUINodeModifiers()->getCommonModifier()->setBorderRadius(node, values, units, length);
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageModelNG::SetBackBorder(frameNode);
+void SetImageBorderRadius(ArkUINodeHandle node, const ArkUI_Float32 *values,
+                          const int *units, ArkUI_Int32 length) {
+  GetArkUINodeModifiers()->getCommonModifier()->setBorderRadius(node, values,
+                                                                units, length);
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageModelNG::SetBackBorder(frameNode);
 }
 
-
-void ResetImageBorderRadius(ArkUINodeHandle node)
-{
-    GetArkUINodeModifiers()->getCommonModifier()->resetBorderRadius(node);
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageModelNG::SetBackBorder(frameNode);
+void ResetImageBorderRadius(ArkUINodeHandle node) {
+  GetArkUINodeModifiers()->getCommonModifier()->resetBorderRadius(node);
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageModelNG::SetBackBorder(frameNode);
 }
 
-void SetImageBorder(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageModelNG::SetBackBorder(frameNode);
+void SetImageBorder(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageModelNG::SetBackBorder(frameNode);
 }
 
-void ResetImageBorder(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageModelNG::SetBackBorder(frameNode);
+void ResetImageBorder(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageModelNG::SetBackBorder(frameNode);
 }
 
-void SetImageOpacity(ArkUINodeHandle node, ArkUI_Float32 opacity)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    auto opacityValue = static_cast<float>(opacity);
-    if ((LessNotEqual(opacityValue, 0.0)) || GreatNotEqual(opacityValue, 1.0)) {
-        opacityValue = 0.0f;
+void SetImageOpacity(ArkUINodeHandle node, ArkUI_Float32 opacity) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  auto opacityValue = static_cast<float>(opacity);
+  if ((LessNotEqual(opacityValue, 0.0)) || GreatNotEqual(opacityValue, 1.0)) {
+    opacityValue = 0.0f;
+  }
+  ViewAbstract::SetOpacity(frameNode, opacityValue);
+}
+
+void ResetImageOpacity(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ViewAbstract::SetOpacity(frameNode, 0.0f);
+}
+
+void SetEdgeAntialiasing(ArkUINodeHandle node, ArkUI_Float32 edgeAntialiasing) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageModelNG::SetSmoothEdge(frameNode, edgeAntialiasing);
+}
+
+void ResetEdgeAntialiasing(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageModelNG::SetSmoothEdge(frameNode, DEFAULT_IMAGE_EDGE_ANTIALIASING);
+}
+
+void SetResizable(ArkUINodeHandle node, const ArkUIStringAndFloat *options) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageResizableSlice resizable;
+  SetResizableFromVec(resizable, options);
+  ImageModelNG::SetResizableSlice(frameNode, resizable);
+}
+
+void ResetResizable(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageModelNG::SetResizableSlice(frameNode, DEFAULT_IMAGE_SLICE);
+}
+
+int32_t GetFitOriginalSize(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_RETURN(frameNode, DEFAULT_FALSE);
+  return ImageModelNG::GetFitOriginalSize(frameNode);
+}
+
+uint32_t GetFillColor(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_RETURN(frameNode, ERROR_UINT_CODE);
+  return ImageModelNG::GetFillColor(frameNode);
+}
+
+void SetPixelMap(ArkUINodeHandle node, void *drawableDescriptor) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageModelNG::SetPixelMap(frameNode, drawableDescriptor);
+}
+
+void SetPixelMapArray(ArkUINodeHandle node, void *animatedDrawableDescriptor) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageModelNG::SetPixelMapArray(frameNode, animatedDrawableDescriptor);
+}
+
+void SetResourceSrc(ArkUINodeHandle node, void *resource) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageModelNG::SetResource(frameNode, resource);
+}
+
+void SetImageResizable(ArkUINodeHandle node, ArkUI_Float32 left,
+                       ArkUI_Float32 top, ArkUI_Float32 right,
+                       ArkUI_Float32 bottom) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageResizableSlice resizable;
+  Dimension leftDimension(left, DimensionUnit::VP);
+  resizable.SetEdgeSlice(ResizableOption::LEFT, leftDimension);
+  Dimension topDimension(top, DimensionUnit::VP);
+  resizable.SetEdgeSlice(ResizableOption::TOP, topDimension);
+  Dimension rightDimension(right, DimensionUnit::VP);
+  resizable.SetEdgeSlice(ResizableOption::RIGHT, rightDimension);
+  Dimension bottomDimension(bottom, DimensionUnit::VP);
+  resizable.SetEdgeSlice(ResizableOption::BOTTOM, bottomDimension);
+  ImageModelNG::SetResizableSlice(frameNode, resizable);
+}
+
+void GetImageResizable(ArkUINodeHandle node, ArkUI_Float32 *arrayValue,
+                       ArkUI_Int32 size) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  auto resizable = ImageModelNG::GetResizableSlice(frameNode);
+  if (0 < size) {
+    arrayValue[0] = resizable.left.Value();
+  }
+  if (NUM_1 < size) {
+    arrayValue[NUM_1] = resizable.top.Value();
+  }
+  if (NUM_2 < size) {
+    arrayValue[NUM_2] = resizable.right.Value();
+  }
+  if (NUM_3 < size) {
+    arrayValue[NUM_3] = resizable.bottom.Value();
+  }
+}
+
+void SetDynamicRangeMode(ArkUINodeHandle node, ArkUI_Int32 dynamicRangeMode) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  DynamicRangeMode dynamicRangeModeValue =
+      static_cast<DynamicRangeMode>(dynamicRangeMode);
+  if (dynamicRangeModeValue < DynamicRangeMode::HIGH ||
+      dynamicRangeModeValue > DynamicRangeMode::STANDARD) {
+    dynamicRangeModeValue = DynamicRangeMode::STANDARD;
+  }
+  ImageModelNG::SetDynamicRangeMode(frameNode, dynamicRangeModeValue);
+}
+
+void SetAltSourceInfo(ArkUINodeHandle node,
+                      const ArkUIImageSourceInfo *sourceInfo) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  CHECK_NULL_VOID(sourceInfo);
+  if (sourceInfo->url) {
+    if (ImageSourceInfo::ResolveURIType(sourceInfo->url) == SrcType::NETWORK) {
+      return;
     }
-    ViewAbstract::SetOpacity(frameNode, opacityValue);
+    ImageModelNG::SetAlt(frameNode, ImageSourceInfo{sourceInfo->url, "", ""});
+    return;
+  }
+  if (sourceInfo->resource) {
+    ImageModelNG::SetAltResource(frameNode, sourceInfo->resource);
+    return;
+  }
+  if (sourceInfo->pixelMap) {
+    ImageModelNG::SetAltPixelMap(frameNode, sourceInfo->pixelMap);
+    return;
+  }
 }
 
-void ResetImageOpacity(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ViewAbstract::SetOpacity(frameNode, 0.0f);
+void ResetDynamicRangeMode(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageModelNG::SetDynamicRangeMode(frameNode, DynamicRangeMode::STANDARD);
 }
 
-void SetEdgeAntialiasing(ArkUINodeHandle node, ArkUI_Float32 edgeAntialiasing)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageModelNG::SetSmoothEdge(frameNode, edgeAntialiasing);
+void SetEnhancedImageQuality(ArkUINodeHandle node, ArkUI_Int32 imageQuality) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  AIImageQuality imageQualityValue = static_cast<AIImageQuality>(imageQuality);
+  if (imageQualityValue < AIImageQuality::NONE ||
+      imageQualityValue > AIImageQuality::HIGH) {
+    imageQualityValue = AIImageQuality::NONE;
+  }
+  ImageModelNG::SetEnhancedImageQuality(frameNode, imageQualityValue);
 }
 
-void ResetEdgeAntialiasing(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageModelNG::SetSmoothEdge(frameNode, DEFAULT_IMAGE_EDGE_ANTIALIASING);
+void ResetEnhancedImageQuality(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageModelNG::SetEnhancedImageQuality(frameNode, AIImageQuality::NONE);
 }
 
-void SetResizable(ArkUINodeHandle node, const ArkUIStringAndFloat* options)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageResizableSlice resizable;
-    SetResizableFromVec(resizable, options);
-    ImageModelNG::SetResizableSlice(frameNode, resizable);
+void EnableAnalyzer(ArkUINodeHandle node, ArkUI_Bool enable) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageModelNG::EnableAnalyzer(frameNode, enable);
 }
 
-void ResetResizable(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageModelNG::SetResizableSlice(frameNode, DEFAULT_IMAGE_SLICE);
+void SetImagePrivacySensitve(ArkUINodeHandle node, ArkUI_Int32 sensitive) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  frameNode->SetPrivacySensitive(static_cast<bool>(sensitive));
+  frameNode->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
 }
 
-int32_t GetFitOriginalSize(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_RETURN(frameNode, DEFAULT_FALSE);
-    return ImageModelNG::GetFitOriginalSize(frameNode);
+void ResetImagePrivacySensitve(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  frameNode->SetPrivacySensitive(DEFAULT_IMAGE_SENSITIVE);
+  frameNode->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
 }
 
-uint32_t GetFillColor(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_RETURN(frameNode, ERROR_UINT_CODE);
-    return ImageModelNG::GetFillColor(frameNode);
+void AnalyzerConfig(ArkUINodeHandle node, void *config) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageModelNG::SetImageAnalyzerConfig(frameNode, config);
 }
 
-void SetPixelMap(ArkUINodeHandle node, void* drawableDescriptor)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageModelNG::SetPixelMap(frameNode, drawableDescriptor);
+void ResetImageContent(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageModelNG::ResetImage(frameNode);
 }
 
-void SetPixelMapArray(ArkUINodeHandle node, void* animatedDrawableDescriptor)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageModelNG::SetPixelMapArray(frameNode, animatedDrawableDescriptor);
+void ResetImageSrc(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageModelNG::ResetImageSrc(frameNode);
 }
 
-void SetResourceSrc(ArkUINodeHandle node, void* resource)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageModelNG::SetResource(frameNode, resource);
+void SetInitialPixelMap(ArkUINodeHandle node, ArkUI_Int64 pixelMap) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  void *rawPtr = reinterpret_cast<void *>(pixelMap);
+  CHECK_NULL_VOID(rawPtr);
+  RefPtr<PixelMap> pixelMapRef = PixelMap::CreatePixelMap(rawPtr);
+  ImageModelNG::SetInitialPixelMap(frameNode, pixelMapRef);
 }
 
-void SetImageResizable(ArkUINodeHandle node, ArkUI_Float32 left, ArkUI_Float32 top,
-    ArkUI_Float32 right, ArkUI_Float32 bottom)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageResizableSlice resizable;
-    Dimension leftDimension(left, DimensionUnit::VP);
-    resizable.SetEdgeSlice(ResizableOption::LEFT, leftDimension);
-    Dimension topDimension(top, DimensionUnit::VP);
-    resizable.SetEdgeSlice(ResizableOption::TOP, topDimension);
-    Dimension rightDimension(right, DimensionUnit::VP);
-    resizable.SetEdgeSlice(ResizableOption::RIGHT, rightDimension);
-    Dimension bottomDimension(bottom, DimensionUnit::VP);
-    resizable.SetEdgeSlice(ResizableOption::BOTTOM, bottomDimension);
-    ImageModelNG::SetResizableSlice(frameNode, resizable);
+void SetOnComplete(ArkUINodeHandle node, void *callback) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  if (callback) {
+    auto onComplete =
+        reinterpret_cast<std::function<void(const LoadImageSuccessEvent &)> *>(
+            callback);
+    ImageModelNG::SetOnComplete(frameNode, std::move(*onComplete));
+  } else {
+    ImageModelNG::SetOnComplete(frameNode, nullptr);
+  }
 }
 
-void GetImageResizable(ArkUINodeHandle node, ArkUI_Float32* arrayValue, ArkUI_Int32 size)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    auto resizable = ImageModelNG::GetResizableSlice(frameNode);
-    if (0 < size) {
-        arrayValue[0] = resizable.left.Value();
-    }
-    if (NUM_1 < size) {
-        arrayValue[NUM_1] = resizable.top.Value();
-    }
-    if (NUM_2 < size) {
-        arrayValue[NUM_2] = resizable.right.Value();
-    }
-    if (NUM_3 < size) {
-        arrayValue[NUM_3] = resizable.bottom.Value();
-    }
-}
-
-void SetDynamicRangeMode(ArkUINodeHandle node, ArkUI_Int32 dynamicRangeMode)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    DynamicRangeMode dynamicRangeModeValue = static_cast<DynamicRangeMode>(dynamicRangeMode);
-    if (dynamicRangeModeValue < DynamicRangeMode::HIGH || dynamicRangeModeValue > DynamicRangeMode::STANDARD) {
-        dynamicRangeModeValue = DynamicRangeMode::STANDARD;
-    }
-    ImageModelNG::SetDynamicRangeMode(frameNode, dynamicRangeModeValue);
-}
-
-void SetAltSourceInfo(ArkUINodeHandle node, const ArkUIImageSourceInfo* sourceInfo)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    CHECK_NULL_VOID(sourceInfo);
-    if (sourceInfo->url) {
-        if (ImageSourceInfo::ResolveURIType(sourceInfo->url) == SrcType::NETWORK) {
-            return;
-        }
-        ImageModelNG::SetAlt(frameNode, ImageSourceInfo { sourceInfo->url, "", "" });
-        return;
-    }
-    if (sourceInfo->resource) {
-        ImageModelNG::SetAltResource(frameNode, sourceInfo->resource);
-        return;
-    }
-    if (sourceInfo->pixelMap) {
-        ImageModelNG::SetAltPixelMap(frameNode, sourceInfo->pixelMap);
-        return;
-    }
-}
-
-void ResetDynamicRangeMode(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageModelNG::SetDynamicRangeMode(frameNode, DynamicRangeMode::STANDARD);
-}
- 
-void SetEnhancedImageQuality(ArkUINodeHandle node, ArkUI_Int32 imageQuality)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    AIImageQuality imageQualityValue = static_cast<AIImageQuality>(imageQuality);
-    if (imageQualityValue < AIImageQuality::NONE || imageQualityValue > AIImageQuality::HIGH) {
-        imageQualityValue = AIImageQuality::NONE;
-    }
-    ImageModelNG::SetEnhancedImageQuality(frameNode, imageQualityValue);
-}
- 
-void ResetEnhancedImageQuality(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageModelNG::SetEnhancedImageQuality(frameNode, AIImageQuality::NONE);
-}
-
-void EnableAnalyzer(ArkUINodeHandle node, ArkUI_Bool enable)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageModelNG::EnableAnalyzer(frameNode, enable);
-}
-
-void SetImagePrivacySensitve(ArkUINodeHandle node, ArkUI_Int32 sensitive)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    frameNode->SetPrivacySensitive(static_cast<bool>(sensitive));
-    frameNode->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
-}
-
-void ResetImagePrivacySensitve(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    frameNode->SetPrivacySensitive(DEFAULT_IMAGE_SENSITIVE);
-    frameNode->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
-}
-
-void AnalyzerConfig(ArkUINodeHandle node, void* config)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageModelNG::SetImageAnalyzerConfig(frameNode, config);
-}
-
-void ResetImageContent(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageModelNG::ResetImage(frameNode);
-}
-
-void ResetImageSrc(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageModelNG::ResetImageSrc(frameNode);
-}
-
-void SetInitialPixelMap(ArkUINodeHandle node, ArkUI_Int64 pixelMap)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    void* rawPtr = reinterpret_cast<void*>(pixelMap);
-    CHECK_NULL_VOID(rawPtr);
-    RefPtr<PixelMap> pixelMapRef = PixelMap::CreatePixelMap(rawPtr);
-    ImageModelNG::SetInitialPixelMap(frameNode, pixelMapRef);
-}
-
-void SetOnComplete(ArkUINodeHandle node, void* callback)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    if (callback) {
-        auto onComplete = reinterpret_cast<std::function<void(const LoadImageSuccessEvent&)>*>(callback);
-        ImageModelNG::SetOnComplete(frameNode, std::move(*onComplete));
-    } else {
-        ImageModelNG::SetOnComplete(frameNode, nullptr);
-    }
-}
-
-void SetOnError(ArkUINodeHandle node, void* callback)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    if (callback) {
-        auto onError = reinterpret_cast<std::function<void(const LoadImageFailEvent&)>*>(callback);
-        ImageModelNG::SetOnError(frameNode, std::move(*onError));
-    } else {
-        ImageModelNG::SetOnError(frameNode, nullptr);
-    }
-}
-
-void ResetOnError(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
+void SetOnError(ArkUINodeHandle node, void *callback) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  if (callback) {
+    auto onError =
+        reinterpret_cast<std::function<void(const LoadImageFailEvent &)> *>(
+            callback);
+    ImageModelNG::SetOnError(frameNode, std::move(*onError));
+  } else {
     ImageModelNG::SetOnError(frameNode, nullptr);
+  }
 }
 
-void SetImageOnFinish(ArkUINodeHandle node, void* callback)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    if (callback) {
-        auto onFinish = reinterpret_cast<std::function<void()>*>(callback);
-        ImageModelNG::SetOnSvgPlayFinish(frameNode, std::move(*onFinish));
-    } else {
-        ImageModelNG::SetOnSvgPlayFinish(frameNode, nullptr);
-    }
+void ResetOnError(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageModelNG::SetOnError(frameNode, nullptr);
 }
 
-void ResetImageOnFinish(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
+void SetImageOnFinish(ArkUINodeHandle node, void *callback) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  if (callback) {
+    auto onFinish = reinterpret_cast<std::function<void()> *>(callback);
+    ImageModelNG::SetOnSvgPlayFinish(frameNode, std::move(*onFinish));
+  } else {
     ImageModelNG::SetOnSvgPlayFinish(frameNode, nullptr);
+  }
+}
+
+void ResetImageOnFinish(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageModelNG::SetOnSvgPlayFinish(frameNode, nullptr);
 }
 
 } // namespace
 
 namespace NodeModifier {
-const ArkUIImageModifier* GetImageModifier()
-{
-    static const ArkUIImageModifier modifier = {
-        SetImageSrc, SetImageShowSrc, SetCopyOption, ResetCopyOption, SetAutoResize,
-        ResetAutoResize, SetObjectRepeat, ResetObjectRepeat, SetRenderMode, ResetRenderMode, SetSyncLoad, ResetSyncLoad,
-        SetObjectFit, ResetObjectFit, SetFitOriginalSize, ResetFitOriginalSize, SetSourceSize, ResetSourceSize,
-        SetMatchTextDirection, ResetMatchTextDirection, SetFillColor, ResetFillColor, SetAlt, ResetAlt,
-        SetImageInterpolation, ResetImageInterpolation, SetColorFilter, ResetColorFilter, SetImageSyncLoad,
-        ResetImageSyncLoad, SetImageObjectFit, ResetImageObjectFit, SetImageFitOriginalSize, ResetImageFitOriginalSize,
-        SetImageDraggable, ResetImageDraggable, SetImageBorderRadius, ResetImageBorderRadius, SetImageBorder,
-        ResetImageBorder, SetImageOpacity, ResetImageOpacity, SetEdgeAntialiasing, ResetEdgeAntialiasing, SetResizable,
-        ResetResizable, SetDynamicRangeMode, ResetDynamicRangeMode, SetEnhancedImageQuality,
-        ResetEnhancedImageQuality, GetImageSrc, GetAutoResize, GetObjectRepeat, GetObjectFit,
-        GetImageInterpolation, GetColorFilter, GetAlt, GetImageDraggable, GetRenderMode, SetImageResizable,
-        GetImageResizable, GetFitOriginalSize, GetFillColor, SetPixelMap, SetPixelMapArray, SetResourceSrc,
-        EnableAnalyzer, SetImagePrivacySensitve, ResetImagePrivacySensitve, AnalyzerConfig, SetDrawingColorFilter,
-        GetDrawingColorFilter, ResetImageContent, ResetImageSrc, SetInitialPixelMap, SetAltSourceInfo,
-        SetOnComplete, SetOnError, ResetOnError, SetImageOnFinish, ResetImageOnFinish
-    };
-    return &modifier;
+const ArkUIImageModifier *GetImageModifier() {
+  static const ArkUIImageModifier modifier = {SetImageSrc,
+                                              SetImageShowSrc,
+                                              SetCopyOption,
+                                              ResetCopyOption,
+                                              SetAutoResize,
+                                              ResetAutoResize,
+                                              SetObjectRepeat,
+                                              ResetObjectRepeat,
+                                              SetRenderMode,
+                                              ResetRenderMode,
+                                              SetSyncLoad,
+                                              ResetSyncLoad,
+                                              SetObjectFit,
+                                              ResetObjectFit,
+                                              SetFitOriginalSize,
+                                              ResetFitOriginalSize,
+                                              SetSourceSize,
+                                              ResetSourceSize,
+                                              SetMatchTextDirection,
+                                              ResetMatchTextDirection,
+                                              SetFillColor,
+                                              ResetFillColor,
+                                              SetAlt,
+                                              ResetAlt,
+                                              SetImageInterpolation,
+                                              ResetImageInterpolation,
+                                              SetColorFilter,
+                                              ResetColorFilter,
+                                              SetImageSyncLoad,
+                                              ResetImageSyncLoad,
+                                              SetImageObjectFit,
+                                              ResetImageObjectFit,
+                                              SetImageFitOriginalSize,
+                                              ResetImageFitOriginalSize,
+                                              SetImageDraggable,
+                                              ResetImageDraggable,
+                                              SetImageBorderRadius,
+                                              ResetImageBorderRadius,
+                                              SetImageBorder,
+                                              ResetImageBorder,
+                                              SetImageOpacity,
+                                              ResetImageOpacity,
+                                              SetEdgeAntialiasing,
+                                              ResetEdgeAntialiasing,
+                                              SetResizable,
+                                              ResetResizable,
+                                              SetDynamicRangeMode,
+                                              ResetDynamicRangeMode,
+                                              SetEnhancedImageQuality,
+                                              ResetEnhancedImageQuality,
+                                              GetImageSrc,
+                                              GetAutoResize,
+                                              GetObjectRepeat,
+                                              GetObjectFit,
+                                              GetImageInterpolation,
+                                              GetColorFilter,
+                                              GetAlt,
+                                              GetImageDraggable,
+                                              GetRenderMode,
+                                              SetImageResizable,
+                                              GetImageResizable,
+                                              GetFitOriginalSize,
+                                              GetFillColor,
+                                              SetPixelMap,
+                                              SetPixelMapArray,
+                                              SetResourceSrc,
+                                              EnableAnalyzer,
+                                              SetImagePrivacySensitve,
+                                              ResetImagePrivacySensitve,
+                                              AnalyzerConfig,
+                                              SetDrawingColorFilter,
+                                              GetDrawingColorFilter,
+                                              ResetImageContent,
+                                              ResetImageSrc,
+                                              SetInitialPixelMap,
+                                              SetAltSourceInfo,
+                                              SetOnComplete,
+                                              SetOnError,
+                                              ResetOnError,
+                                              SetImageOnFinish,
+                                              ResetImageOnFinish};
+  return &modifier;
 }
 
-const CJUIImageModifier* GetCJUIImageModifier()
-{
-    static const CJUIImageModifier modifier = {
-        SetImageSrc, SetImageShowSrc, SetCopyOption, ResetCopyOption, SetAutoResize,
-        ResetAutoResize, SetObjectRepeat, ResetObjectRepeat, SetRenderMode, ResetRenderMode, SetSyncLoad, ResetSyncLoad,
-        SetObjectFit, ResetObjectFit, SetFitOriginalSize, ResetFitOriginalSize, SetSourceSize, ResetSourceSize,
-        SetMatchTextDirection, ResetMatchTextDirection, SetFillColor, ResetFillColor, SetAlt, ResetAlt,
-        SetImageInterpolation, ResetImageInterpolation, SetColorFilter, ResetColorFilter, SetImageSyncLoad,
-        ResetImageSyncLoad, SetImageObjectFit, ResetImageObjectFit, SetImageFitOriginalSize, ResetImageFitOriginalSize,
-        SetImageDraggable, ResetImageDraggable, SetImageBorderRadius, ResetImageBorderRadius, SetImageBorder,
-        ResetImageBorder, SetImageOpacity, ResetImageOpacity, SetEdgeAntialiasing, ResetEdgeAntialiasing, SetResizable,
-        ResetResizable, SetDynamicRangeMode, ResetDynamicRangeMode, SetEnhancedImageQuality,
-        ResetEnhancedImageQuality, GetImageSrc, GetAutoResize, GetObjectRepeat, GetObjectFit,
-        GetImageInterpolation, GetColorFilter, GetAlt, GetImageDraggable, GetRenderMode, SetImageResizable,
-        GetImageResizable, GetFitOriginalSize, GetFillColor, SetPixelMap, SetPixelMapArray, SetResourceSrc,
-        EnableAnalyzer, SetImagePrivacySensitve, ResetImagePrivacySensitve, AnalyzerConfig, SetDrawingColorFilter,
-        GetDrawingColorFilter, ResetImageSrc, SetInitialPixelMap, SetOnComplete, SetOnError,
-        ResetOnError, SetImageOnFinish, ResetImageOnFinish };
-    return &modifier;
+const CJUIImageModifier *GetCJUIImageModifier() {
+  static const CJUIImageModifier modifier = {SetImageSrc,
+                                             SetImageShowSrc,
+                                             SetCopyOption,
+                                             ResetCopyOption,
+                                             SetAutoResize,
+                                             ResetAutoResize,
+                                             SetObjectRepeat,
+                                             ResetObjectRepeat,
+                                             SetRenderMode,
+                                             ResetRenderMode,
+                                             SetSyncLoad,
+                                             ResetSyncLoad,
+                                             SetObjectFit,
+                                             ResetObjectFit,
+                                             SetFitOriginalSize,
+                                             ResetFitOriginalSize,
+                                             SetSourceSize,
+                                             ResetSourceSize,
+                                             SetMatchTextDirection,
+                                             ResetMatchTextDirection,
+                                             SetFillColor,
+                                             ResetFillColor,
+                                             SetAlt,
+                                             ResetAlt,
+                                             SetImageInterpolation,
+                                             ResetImageInterpolation,
+                                             SetColorFilter,
+                                             ResetColorFilter,
+                                             SetImageSyncLoad,
+                                             ResetImageSyncLoad,
+                                             SetImageObjectFit,
+                                             ResetImageObjectFit,
+                                             SetImageFitOriginalSize,
+                                             ResetImageFitOriginalSize,
+                                             SetImageDraggable,
+                                             ResetImageDraggable,
+                                             SetImageBorderRadius,
+                                             ResetImageBorderRadius,
+                                             SetImageBorder,
+                                             ResetImageBorder,
+                                             SetImageOpacity,
+                                             ResetImageOpacity,
+                                             SetEdgeAntialiasing,
+                                             ResetEdgeAntialiasing,
+                                             SetResizable,
+                                             ResetResizable,
+                                             SetDynamicRangeMode,
+                                             ResetDynamicRangeMode,
+                                             SetEnhancedImageQuality,
+                                             ResetEnhancedImageQuality,
+                                             GetImageSrc,
+                                             GetAutoResize,
+                                             GetObjectRepeat,
+                                             GetObjectFit,
+                                             GetImageInterpolation,
+                                             GetColorFilter,
+                                             GetAlt,
+                                             GetImageDraggable,
+                                             GetRenderMode,
+                                             SetImageResizable,
+                                             GetImageResizable,
+                                             GetFitOriginalSize,
+                                             GetFillColor,
+                                             SetPixelMap,
+                                             SetPixelMapArray,
+                                             SetResourceSrc,
+                                             EnableAnalyzer,
+                                             SetImagePrivacySensitve,
+                                             ResetImagePrivacySensitve,
+                                             AnalyzerConfig,
+                                             SetDrawingColorFilter,
+                                             GetDrawingColorFilter,
+                                             ResetImageSrc,
+                                             SetInitialPixelMap,
+                                             SetOnComplete,
+                                             SetOnError,
+                                             ResetOnError,
+                                             SetImageOnFinish,
+                                             ResetImageOnFinish};
+  return &modifier;
 }
 
-void SetImageOnComplete(ArkUINodeHandle node, void* extraParam)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    auto onEvent = [node, extraParam](const LoadImageSuccessEvent& info) {
-        ArkUINodeEvent event;
-        event.kind = COMPONENT_ASYNC_EVENT;
-        event.extraParam = reinterpret_cast<intptr_t>(extraParam);
-        event.componentAsyncEvent.subKind = ON_IMAGE_COMPLETE;
-        event.componentAsyncEvent.data[IMAGE_LOAD_STATUS_INDEX].i32 = info.GetLoadingStatus();
-        event.componentAsyncEvent.data[IMAGE_WIDTH_INDEX].f32 = info.GetWidth();
-        event.componentAsyncEvent.data[IMAGE_HEIGHT_INDEX].f32 = info.GetHeight();
-        event.componentAsyncEvent.data[IMAGE_COMPONENT_WIDTH_INDEX].f32 = info.GetComponentWidth();
-        event.componentAsyncEvent.data[IMAGE_COMPONENT_HEIGHT_INDEX].f32 = info.GetComponentHeight();
-        event.componentAsyncEvent.data[IMAGE_CONTENT_OFFSET_X_INDEX].f32 = info.GetContentOffsetX();
-        event.componentAsyncEvent.data[IMAGE_CONTENT_OFFSET_Y_INDEX].f32 = info.GetContentOffsetY();
-        event.componentAsyncEvent.data[IMAGE_CONTENT_WIDTH_INDEX].f32 = info.GetContentWidth();
-        event.componentAsyncEvent.data[IMAGE_CONTENT_HEIGHT_INDEX].f32 = info.GetContentHeight();
-        SendArkUIAsyncEvent(&event);
-    };
-    ImageModelNG::SetOnComplete(frameNode, std::move(onEvent));
+void SetImageOnComplete(ArkUINodeHandle node, void *extraParam) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  auto onEvent = [node, extraParam](const LoadImageSuccessEvent &info) {
+    ArkUINodeEvent event;
+    event.kind = COMPONENT_ASYNC_EVENT;
+    event.extraParam = reinterpret_cast<intptr_t>(extraParam);
+    event.componentAsyncEvent.subKind = ON_IMAGE_COMPLETE;
+    event.componentAsyncEvent.data[IMAGE_LOAD_STATUS_INDEX].i32 =
+        info.GetLoadingStatus();
+    event.componentAsyncEvent.data[IMAGE_WIDTH_INDEX].f32 = info.GetWidth();
+    event.componentAsyncEvent.data[IMAGE_HEIGHT_INDEX].f32 = info.GetHeight();
+    event.componentAsyncEvent.data[IMAGE_COMPONENT_WIDTH_INDEX].f32 =
+        info.GetComponentWidth();
+    event.componentAsyncEvent.data[IMAGE_COMPONENT_HEIGHT_INDEX].f32 =
+        info.GetComponentHeight();
+    event.componentAsyncEvent.data[IMAGE_CONTENT_OFFSET_X_INDEX].f32 =
+        info.GetContentOffsetX();
+    event.componentAsyncEvent.data[IMAGE_CONTENT_OFFSET_Y_INDEX].f32 =
+        info.GetContentOffsetY();
+    event.componentAsyncEvent.data[IMAGE_CONTENT_WIDTH_INDEX].f32 =
+        info.GetContentWidth();
+    event.componentAsyncEvent.data[IMAGE_CONTENT_HEIGHT_INDEX].f32 =
+        info.GetContentHeight();
+    SendArkUIAsyncEvent(&event);
+  };
+  ImageModelNG::SetOnComplete(frameNode, std::move(onEvent));
 }
 
-void SetImageOnError(ArkUINodeHandle node, void* extraParam)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    auto onEvent = [node, extraParam](const LoadImageFailEvent& info) {
-        ArkUINodeEvent event;
-        event.kind = COMPONENT_ASYNC_EVENT;
-        event.extraParam = reinterpret_cast<intptr_t>(extraParam);
-        event.componentAsyncEvent.subKind = ON_IMAGE_ERROR;
-        event.componentAsyncEvent.data[0].i32 = LOAD_ERROR_CODE;
-        SendArkUIAsyncEvent(&event);
-    };
-    ImageModelNG::SetOnError(frameNode, std::move(onEvent));
+void SetImageOnError(ArkUINodeHandle node, void *extraParam) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  auto onEvent = [node, extraParam](const LoadImageFailEvent &info) {
+    ArkUINodeEvent event;
+    event.kind = COMPONENT_ASYNC_EVENT;
+    event.extraParam = reinterpret_cast<intptr_t>(extraParam);
+    event.componentAsyncEvent.subKind = ON_IMAGE_ERROR;
+    event.componentAsyncEvent.data[0].i32 = LOAD_ERROR_CODE;
+    SendArkUIAsyncEvent(&event);
+  };
+  ImageModelNG::SetOnError(frameNode, std::move(onEvent));
 }
 
-void SetImageOnSvgPlayFinish(ArkUINodeHandle node, void* extraParam)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    auto onSvgPlayFinishEvent = [node, extraParam]() {
-        ArkUINodeEvent event;
-        event.kind = COMPONENT_ASYNC_EVENT;
-        event.extraParam = reinterpret_cast<intptr_t>(extraParam);
-        event.componentAsyncEvent.subKind = ON_IMAGE_SVG_PLAY_FINISH;
-        SendArkUIAsyncEvent(&event);
-    };
-    ImageModelNG::SetOnSvgPlayFinish(frameNode, std::move(onSvgPlayFinishEvent));
+void SetImageOnSvgPlayFinish(ArkUINodeHandle node, void *extraParam) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  auto onSvgPlayFinishEvent = [node, extraParam]() {
+    ArkUINodeEvent event;
+    event.kind = COMPONENT_ASYNC_EVENT;
+    event.extraParam = reinterpret_cast<intptr_t>(extraParam);
+    event.componentAsyncEvent.subKind = ON_IMAGE_SVG_PLAY_FINISH;
+    SendArkUIAsyncEvent(&event);
+  };
+  ImageModelNG::SetOnSvgPlayFinish(frameNode, std::move(onSvgPlayFinishEvent));
 }
 
-void SetImageOnDownloadProgress(ArkUINodeHandle node, void* extraParam)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    auto onDownloadProgress = [node, extraParam](const uint32_t& dlNow, const uint32_t& dlTotal) {
-        ArkUINodeEvent event;
-        event.kind = COMPONENT_ASYNC_EVENT;
-        event.extraParam = reinterpret_cast<intptr_t>(extraParam);
-        event.componentAsyncEvent.subKind = ON_IMAGE_DOWNLOAD_PROGRESS;
-        event.componentAsyncEvent.data[0].u32 = dlNow;
-        event.componentAsyncEvent.data[1].u32 = dlTotal;
-        SendArkUIAsyncEvent(&event);
-    };
-    ImageModelNG::SetOnDownloadProgress(frameNode, std::move(onDownloadProgress));
+void SetImageOnDownloadProgress(ArkUINodeHandle node, void *extraParam) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  auto onDownloadProgress = [node, extraParam](const uint32_t &dlNow,
+                                               const uint32_t &dlTotal) {
+    ArkUINodeEvent event;
+    event.kind = COMPONENT_ASYNC_EVENT;
+    event.extraParam = reinterpret_cast<intptr_t>(extraParam);
+    event.componentAsyncEvent.subKind = ON_IMAGE_DOWNLOAD_PROGRESS;
+    event.componentAsyncEvent.data[0].u32 = dlNow;
+    event.componentAsyncEvent.data[1].u32 = dlTotal;
+    SendArkUIAsyncEvent(&event);
+  };
+  ImageModelNG::SetOnDownloadProgress(frameNode, std::move(onDownloadProgress));
 }
 
-void ResetImageOnComplete(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageModelNG::SetOnComplete(frameNode, nullptr);
+void ResetImageOnComplete(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageModelNG::SetOnComplete(frameNode, nullptr);
 }
-void ResetImageOnError(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageModelNG::SetOnError(frameNode, nullptr);
+void ResetImageOnError(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageModelNG::SetOnError(frameNode, nullptr);
 }
-void ResetImageOnSvgPlayFinish(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageModelNG::SetOnSvgPlayFinish(frameNode, nullptr);
+void ResetImageOnSvgPlayFinish(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageModelNG::SetOnSvgPlayFinish(frameNode, nullptr);
 }
-void ResetImageOnDownloadProgress(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ImageModelNG::SetOnDownloadProgress(frameNode, nullptr);
+void ResetImageOnDownloadProgress(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ImageModelNG::SetOnDownloadProgress(frameNode, nullptr);
 }
 } // namespace NodeModifier
 } // namespace OHOS::Ace::NG

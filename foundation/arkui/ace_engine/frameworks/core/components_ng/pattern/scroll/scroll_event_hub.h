@@ -22,104 +22,83 @@ namespace OHOS::Ace::NG {
 
 // which edge is reached
 enum class ScrollEdge {
-    TOP = 0,
-    LEFT,
-    BOTTOM,
-    RIGHT,
+  TOP = 0,
+  LEFT,
+  BOTTOM,
+  RIGHT,
 };
 
 struct TwoDimensionScrollResult {
-    Dimension xOffset;
-    Dimension yOffset;
+  Dimension xOffset;
+  Dimension yOffset;
 
-    bool operator==(const TwoDimensionScrollResult& scrollRes) const
-    {
-        return xOffset == scrollRes.xOffset && yOffset == scrollRes.yOffset;
-    }
+  bool operator==(const TwoDimensionScrollResult &scrollRes) const {
+    return xOffset == scrollRes.xOffset && yOffset == scrollRes.yOffset;
+  }
 };
 
 using ScrollEvent = std::function<void(Dimension, Dimension)>;
-using ScrollEventWithState = std::function<void(Dimension, Dimension, ScrollState)>;
-using ScrollEventWithReturn = std::function<TwoDimensionScrollResult(Dimension, Dimension, ScrollState, ScrollSource)>;
+using ScrollEventWithState =
+    std::function<void(Dimension, Dimension, ScrollState)>;
+using ScrollEventWithReturn = std::function<TwoDimensionScrollResult(
+    Dimension, Dimension, ScrollState, ScrollSource)>;
 using ScrollEdgeEvent = std::function<void(ScrollEdge)>;
 using ScrollEndEvent = std::function<void()>;
 
 class ScrollEventHub : public ScrollableEventHub {
-    DECLARE_ACE_TYPE(ScrollEventHub, ScrollableEventHub)
+  DECLARE_ACE_TYPE(ScrollEventHub, ScrollableEventHub)
 
 public:
-    ScrollEventHub() = default;
-    ~ScrollEventHub() override = default;
+  ScrollEventHub() = default;
+  ~ScrollEventHub() override = default;
 
-    const ScrollEvent& GetOnScrollEvent()
-    {
-        return onScroll_;
-    }
+  const ScrollEvent &GetOnScrollEvent() { return onScroll_; }
 
-    void SetOnScroll(ScrollEvent&& onScroll)
-    {
-        onScroll_ = std::move(onScroll);
-    }
+  void SetOnScroll(ScrollEvent &&onScroll) { onScroll_ = std::move(onScroll); }
 
-    const ScrollEventWithReturn& GetOnWillScrollEvent() const
-    {
-        return onWillScroll_;
-    }
+  const ScrollEventWithReturn &GetOnWillScrollEvent() const {
+    return onWillScroll_;
+  }
 
-    void SetOnWillScrollEvent(ScrollEventWithReturn&& onWillScroll)
-    {
-        onWillScroll_ = std::move(onWillScroll);
-    }
+  void SetOnWillScrollEvent(ScrollEventWithReturn &&onWillScroll) {
+    onWillScroll_ = std::move(onWillScroll);
+  }
 
-    const ScrollEventWithState& GetOnDidScrollEvent() const
-    {
-        return onDidScroll_;
-    }
+  const ScrollEventWithState &GetOnDidScrollEvent() const {
+    return onDidScroll_;
+  }
 
-    void SetOnDidScrollEvent(ScrollEventWithState&& onDidScroll)
-    {
-        onDidScroll_ = std::move(onDidScroll);
-    }
+  void SetOnDidScrollEvent(ScrollEventWithState &&onDidScroll) {
+    onDidScroll_ = std::move(onDidScroll);
+  }
 
-    const ScrollEdgeEvent& GetScrollEdgeEvent()
-    {
-        return onScrollEdge_;
-    }
+  const ScrollEdgeEvent &GetScrollEdgeEvent() { return onScrollEdge_; }
 
-    void SetOnScrollEdge(ScrollEdgeEvent&& event)
-    {
-        onScrollEdge_ = std::move(event);
-    }
+  void SetOnScrollEdge(ScrollEdgeEvent &&event) {
+    onScrollEdge_ = std::move(event);
+  }
 
-    const ScrollEndEvent& GetScrollEndEvent()
-    {
-        return onScrollEnd_;
-    }
+  const ScrollEndEvent &GetScrollEndEvent() { return onScrollEnd_; }
 
-    void SetOnScrollEnd(ScrollEndEvent&& event)
-    {
-        onScrollEnd_ = std::move(event);
-    }
+  void SetOnScrollEnd(ScrollEndEvent &&event) {
+    onScrollEnd_ = std::move(event);
+  }
 
-    const OnScrollBeginEvent& GetScrollBeginEvent()
-    {
-        return onScrollBegin_;
-    }
+  const OnScrollBeginEvent &GetScrollBeginEvent() { return onScrollBegin_; }
 
-    void SetOnScrollBegin(OnScrollBeginEvent&& event)
-    {
-        onScrollBegin_ = std::move(event);
-    }
+  void SetOnScrollBegin(OnScrollBeginEvent &&event) {
+    onScrollBegin_ = std::move(event);
+  }
 
 private:
-    ScrollEvent onScroll_;
-    ScrollEventWithReturn onWillScroll_;
-    ScrollEventWithState onDidScroll_;
-    OnScrollBeginEvent onScrollBegin_;
-    ScrollEndEvent onScrollEnd_;
-    ScrollEdgeEvent onScrollEdge_;
+  ScrollEvent onScroll_;
+  ScrollEventWithReturn onWillScroll_;
+  ScrollEventWithState onDidScroll_;
+  OnScrollBeginEvent onScrollBegin_;
+  ScrollEndEvent onScrollEnd_;
+  ScrollEdgeEvent onScrollEdge_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(ScrollEventHub);
+  ACE_DISALLOW_COPY_AND_MOVE(ScrollEventHub);
 };
 
 } // namespace OHOS::Ace::NG

@@ -16,20 +16,20 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_COMMON_VIEW_COMMON_VIEW_MODEL_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_COMMON_VIEW_COMMON_VIEW_MODEL_H
 
-#include <mutex>
 #include "base/memory/ace_type.h"
+#include <mutex>
 
 namespace OHOS::Ace {
 class CommonViewModel {
 public:
-    static CommonViewModel* GetInstance();
-    virtual ~CommonViewModel() = default;
+  static CommonViewModel *GetInstance();
+  virtual ~CommonViewModel() = default;
 
-    virtual void Create(bool isLayoutNode) = 0;
+  virtual void Create(bool isLayoutNode) = 0;
 
 private:
-    static std::unique_ptr<CommonViewModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<CommonViewModel> instance_;
+  static std::mutex mutex_;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_COMMON_VIEW_COMMON_VIEW_MODEL_H

@@ -24,11 +24,11 @@
 #include "drawing_types.h"
 #include "gtest/gtest.h"
 
-#include "effect/color_filter.h"
-#include "effect/filter.h"
+#include "drawing_matrix.h"
 #include "drawing_path.h"
 #include "drawing_rect.h"
-#include "drawing_matrix.h"
+#include "effect/color_filter.h"
+#include "effect/filter.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -38,10 +38,10 @@ namespace Rosen {
 namespace Drawing {
 class NativeDrawingPenTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void NativeDrawingPenTest::SetUpTestCase() {}
@@ -49,9 +49,8 @@ void NativeDrawingPenTest::TearDownTestCase() {}
 void NativeDrawingPenTest::SetUp() {}
 void NativeDrawingPenTest::TearDown() {}
 
-static Filter* CastToFilter(OH_Drawing_Filter* cFilter)
-{
-    return reinterpret_cast<Filter*>(cFilter);
+static Filter *CastToFilter(OH_Drawing_Filter *cFilter) {
+  return reinterpret_cast<Filter *>(cFilter);
 }
 
 /*
@@ -60,11 +59,11 @@ static Filter* CastToFilter(OH_Drawing_Filter* cFilter)
  * @tc.type: FUNC
  * @tc.require: AR000GTO5R
  */
-HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_penCreate001, TestSize.Level1)
-{
-    OH_Drawing_Pen* pen = OH_Drawing_PenCreate();
-    EXPECT_EQ(pen == nullptr, false);
-    OH_Drawing_PenDestroy(pen);
+HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_penCreate001,
+         TestSize.Level1) {
+  OH_Drawing_Pen *pen = OH_Drawing_PenCreate();
+  EXPECT_EQ(pen == nullptr, false);
+  OH_Drawing_PenDestroy(pen);
 }
 
 /*
@@ -73,14 +72,14 @@ HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_penCreate001, TestSize.Level
  * @tc.type: FUNC
  * @tc.require: AR000GTO5R
  */
-HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_penSetAntiAlias002, TestSize.Level1)
-{
-    OH_Drawing_Pen* pen1 = OH_Drawing_PenCreate();
-    OH_Drawing_PenSetAntiAlias(pen1, true);
-    EXPECT_EQ(OH_Drawing_PenIsAntiAlias(pen1), true);
-    OH_Drawing_PenSetAntiAlias(pen1, false);
-    EXPECT_EQ(OH_Drawing_PenIsAntiAlias(pen1), false);
-    OH_Drawing_PenDestroy(pen1);
+HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_penSetAntiAlias002,
+         TestSize.Level1) {
+  OH_Drawing_Pen *pen1 = OH_Drawing_PenCreate();
+  OH_Drawing_PenSetAntiAlias(pen1, true);
+  EXPECT_EQ(OH_Drawing_PenIsAntiAlias(pen1), true);
+  OH_Drawing_PenSetAntiAlias(pen1, false);
+  EXPECT_EQ(OH_Drawing_PenIsAntiAlias(pen1), false);
+  OH_Drawing_PenDestroy(pen1);
 }
 
 /*
@@ -89,12 +88,12 @@ HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_penSetAntiAlias002, TestSize
  * @tc.type: FUNC
  * @tc.require: AR000GTO5R
  */
-HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_penSetColor003, TestSize.Level1)
-{
-    OH_Drawing_Pen* pen2 = OH_Drawing_PenCreate();
-    OH_Drawing_PenSetColor(pen2, OH_Drawing_ColorSetArgb(0xFF, 0xFF, 0x00, 0x00));
-    EXPECT_EQ(OH_Drawing_PenGetColor(pen2), 0xFFFF0000);
-    OH_Drawing_PenDestroy(pen2);
+HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_penSetColor003,
+         TestSize.Level1) {
+  OH_Drawing_Pen *pen2 = OH_Drawing_PenCreate();
+  OH_Drawing_PenSetColor(pen2, OH_Drawing_ColorSetArgb(0xFF, 0xFF, 0x00, 0x00));
+  EXPECT_EQ(OH_Drawing_PenGetColor(pen2), 0xFFFF0000);
+  OH_Drawing_PenDestroy(pen2);
 }
 
 /*
@@ -103,12 +102,12 @@ HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_penSetColor003, TestSize.Lev
  * @tc.type: FUNC
  * @tc.require: AR000GTO5R
  */
-HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_penSetWidth004, TestSize.Level1)
-{
-    OH_Drawing_Pen* pen3 = OH_Drawing_PenCreate();
-    OH_Drawing_PenSetWidth(pen3, 10);
-    EXPECT_EQ(OH_Drawing_PenGetWidth(pen3), 10);
-    OH_Drawing_PenDestroy(pen3);
+HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_penSetWidth004,
+         TestSize.Level1) {
+  OH_Drawing_Pen *pen3 = OH_Drawing_PenCreate();
+  OH_Drawing_PenSetWidth(pen3, 10);
+  EXPECT_EQ(OH_Drawing_PenGetWidth(pen3), 10);
+  OH_Drawing_PenDestroy(pen3);
 }
 
 /*
@@ -117,70 +116,82 @@ HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_penSetWidth004, TestSize.Lev
  * @tc.type: FUNC
  * @tc.require: AR000GTO5R
  */
-HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_penSetMiterLimit005, TestSize.Level1)
-{
-    OH_Drawing_Pen* pen4 = OH_Drawing_PenCreate();
-    OH_Drawing_PenSetMiterLimit(pen4, 5);
-    EXPECT_EQ(OH_Drawing_PenGetMiterLimit(pen4), 5);
-    OH_Drawing_PenDestroy(pen4);
+HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_penSetMiterLimit005,
+         TestSize.Level1) {
+  OH_Drawing_Pen *pen4 = OH_Drawing_PenCreate();
+  OH_Drawing_PenSetMiterLimit(pen4, 5);
+  EXPECT_EQ(OH_Drawing_PenGetMiterLimit(pen4), 5);
+  OH_Drawing_PenDestroy(pen4);
 }
 
 /*
  * @tc.name: NativeDrawingPenTest_penSetCap006
- * @tc.desc: test for the get and set methods about the line cap style for a pen.
+ * @tc.desc: test for the get and set methods about the line cap style for a
+ * pen.
  * @tc.type: FUNC
  * @tc.require: AR000GTO5R
  */
-HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_penSetCap006, TestSize.Level1)
-{
-    OH_Drawing_Pen* pen5 = OH_Drawing_PenCreate();
-    EXPECT_EQ(OH_Drawing_PenGetCap(nullptr), OH_Drawing_PenLineCapStyle::LINE_FLAT_CAP);
-    EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
-    OH_Drawing_PenSetCap(pen5, OH_Drawing_PenLineCapStyle::LINE_SQUARE_CAP);
-    EXPECT_EQ(OH_Drawing_PenGetCap(pen5), OH_Drawing_PenLineCapStyle::LINE_SQUARE_CAP);
-    OH_Drawing_PenSetCap(pen5, OH_Drawing_PenLineCapStyle::LINE_FLAT_CAP);
-    EXPECT_EQ(OH_Drawing_PenGetCap(pen5), OH_Drawing_PenLineCapStyle::LINE_FLAT_CAP);
-    OH_Drawing_PenSetCap(pen5, OH_Drawing_PenLineCapStyle::LINE_ROUND_CAP);
-    EXPECT_EQ(OH_Drawing_PenGetCap(pen5), OH_Drawing_PenLineCapStyle::LINE_ROUND_CAP);
-    OH_Drawing_PenDestroy(pen5);
+HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_penSetCap006,
+         TestSize.Level1) {
+  OH_Drawing_Pen *pen5 = OH_Drawing_PenCreate();
+  EXPECT_EQ(OH_Drawing_PenGetCap(nullptr),
+            OH_Drawing_PenLineCapStyle::LINE_FLAT_CAP);
+  EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
+  OH_Drawing_PenSetCap(pen5, OH_Drawing_PenLineCapStyle::LINE_SQUARE_CAP);
+  EXPECT_EQ(OH_Drawing_PenGetCap(pen5),
+            OH_Drawing_PenLineCapStyle::LINE_SQUARE_CAP);
+  OH_Drawing_PenSetCap(pen5, OH_Drawing_PenLineCapStyle::LINE_FLAT_CAP);
+  EXPECT_EQ(OH_Drawing_PenGetCap(pen5),
+            OH_Drawing_PenLineCapStyle::LINE_FLAT_CAP);
+  OH_Drawing_PenSetCap(pen5, OH_Drawing_PenLineCapStyle::LINE_ROUND_CAP);
+  EXPECT_EQ(OH_Drawing_PenGetCap(pen5),
+            OH_Drawing_PenLineCapStyle::LINE_ROUND_CAP);
+  OH_Drawing_PenDestroy(pen5);
 }
 
 /*
  * @tc.name: NativeDrawingPenTest_penSetJoin007
- * @tc.desc: test for the get and set methods about the line join style for a pen.
+ * @tc.desc: test for the get and set methods about the line join style for a
+ * pen.
  * @tc.type: FUNC
  * @tc.require: AR000GTO5R
  */
-HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_penSetJoin007, TestSize.Level1)
-{
-    OH_Drawing_Pen* pen6 = OH_Drawing_PenCreate();
-    OH_Drawing_PenSetJoin(pen6, OH_Drawing_PenLineJoinStyle::LINE_ROUND_JOIN);
-    EXPECT_EQ(OH_Drawing_PenGetJoin(pen6), OH_Drawing_PenLineJoinStyle::LINE_ROUND_JOIN);
-    OH_Drawing_PenSetJoin(pen6, OH_Drawing_PenLineJoinStyle::LINE_MITER_JOIN);
-    EXPECT_EQ(OH_Drawing_PenGetJoin(pen6), OH_Drawing_PenLineJoinStyle::LINE_MITER_JOIN);
-    OH_Drawing_PenSetJoin(pen6, OH_Drawing_PenLineJoinStyle::LINE_BEVEL_JOIN);
-    EXPECT_EQ(OH_Drawing_PenGetJoin(pen6), OH_Drawing_PenLineJoinStyle::LINE_BEVEL_JOIN);
-    OH_Drawing_PenDestroy(pen6);
+HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_penSetJoin007,
+         TestSize.Level1) {
+  OH_Drawing_Pen *pen6 = OH_Drawing_PenCreate();
+  OH_Drawing_PenSetJoin(pen6, OH_Drawing_PenLineJoinStyle::LINE_ROUND_JOIN);
+  EXPECT_EQ(OH_Drawing_PenGetJoin(pen6),
+            OH_Drawing_PenLineJoinStyle::LINE_ROUND_JOIN);
+  OH_Drawing_PenSetJoin(pen6, OH_Drawing_PenLineJoinStyle::LINE_MITER_JOIN);
+  EXPECT_EQ(OH_Drawing_PenGetJoin(pen6),
+            OH_Drawing_PenLineJoinStyle::LINE_MITER_JOIN);
+  OH_Drawing_PenSetJoin(pen6, OH_Drawing_PenLineJoinStyle::LINE_BEVEL_JOIN);
+  EXPECT_EQ(OH_Drawing_PenGetJoin(pen6),
+            OH_Drawing_PenLineJoinStyle::LINE_BEVEL_JOIN);
+  OH_Drawing_PenDestroy(pen6);
 }
 
 /*
  * @tc.name: NativeDrawingPenTest_penSetBlendMode008
- * @tc.desc: test for the get and set methods about the line join style for a pen.
+ * @tc.desc: test for the get and set methods about the line join style for a
+ * pen.
  * @tc.type: FUNC
  * @tc.require: AR000GTO5R
  */
-HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_penSetBlendMode008, TestSize.Level1)
-{
-    OH_Drawing_Pen* pen8 = OH_Drawing_PenCreate();
-    EXPECT_NE(pen8, nullptr);
-    OH_Drawing_PenSetBlendMode(pen8, OH_Drawing_BlendMode::BLEND_MODE_SRC);
-    OH_Drawing_PenSetBlendMode(nullptr, OH_Drawing_BlendMode::BLEND_MODE_SRC);
-    EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
-    OH_Drawing_PenSetBlendMode(pen8, (OH_Drawing_BlendMode)(BLEND_MODE_LUMINOSITY + 1));
-    EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE);
-    OH_Drawing_PenSetBlendMode(pen8, (OH_Drawing_BlendMode)(BLEND_MODE_CLEAR - 1));
-    EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE);
-    OH_Drawing_PenDestroy(pen8);
+HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_penSetBlendMode008,
+         TestSize.Level1) {
+  OH_Drawing_Pen *pen8 = OH_Drawing_PenCreate();
+  EXPECT_NE(pen8, nullptr);
+  OH_Drawing_PenSetBlendMode(pen8, OH_Drawing_BlendMode::BLEND_MODE_SRC);
+  OH_Drawing_PenSetBlendMode(nullptr, OH_Drawing_BlendMode::BLEND_MODE_SRC);
+  EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
+  OH_Drawing_PenSetBlendMode(pen8,
+                             (OH_Drawing_BlendMode)(BLEND_MODE_LUMINOSITY + 1));
+  EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE);
+  OH_Drawing_PenSetBlendMode(pen8,
+                             (OH_Drawing_BlendMode)(BLEND_MODE_CLEAR - 1));
+  EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE);
+  OH_Drawing_PenDestroy(pen8);
 }
 
 /*
@@ -189,25 +200,27 @@ HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_penSetBlendMode008, TestSize
  * @tc.type: FUNC
  * @tc.require: AR000GTO5R
  */
-HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_penReset009, TestSize.Level1)
-{
-    OH_Drawing_Pen* pen9 = OH_Drawing_PenCreate();
-    OH_Drawing_PenSetAntiAlias(pen9, true);
-    OH_Drawing_PenSetColor(pen9, OH_Drawing_ColorSetArgb(0xFF, 0xFF, 0x00, 0x00));
-    OH_Drawing_PenSetWidth(pen9, 10);
-    OH_Drawing_PenSetMiterLimit(pen9, 5);
-    OH_Drawing_PenSetCap(pen9, OH_Drawing_PenLineCapStyle::LINE_ROUND_CAP);
-    OH_Drawing_PenSetJoin(pen9, OH_Drawing_PenLineJoinStyle::LINE_BEVEL_JOIN);
+HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_penReset009,
+         TestSize.Level1) {
+  OH_Drawing_Pen *pen9 = OH_Drawing_PenCreate();
+  OH_Drawing_PenSetAntiAlias(pen9, true);
+  OH_Drawing_PenSetColor(pen9, OH_Drawing_ColorSetArgb(0xFF, 0xFF, 0x00, 0x00));
+  OH_Drawing_PenSetWidth(pen9, 10);
+  OH_Drawing_PenSetMiterLimit(pen9, 5);
+  OH_Drawing_PenSetCap(pen9, OH_Drawing_PenLineCapStyle::LINE_ROUND_CAP);
+  OH_Drawing_PenSetJoin(pen9, OH_Drawing_PenLineJoinStyle::LINE_BEVEL_JOIN);
 
-    OH_Drawing_PenReset(pen9);
-    EXPECT_EQ(OH_Drawing_PenIsAntiAlias(pen9), false);
-    EXPECT_EQ(OH_Drawing_PenGetColor(pen9), 0xFF000000);
-    EXPECT_EQ(OH_Drawing_PenGetWidth(pen9), 0);
-    EXPECT_EQ(OH_Drawing_PenGetMiterLimit(pen9), -1);
-    EXPECT_EQ(OH_Drawing_PenGetCap(pen9), OH_Drawing_PenLineCapStyle::LINE_FLAT_CAP);
-    EXPECT_EQ(OH_Drawing_PenGetJoin(pen9), OH_Drawing_PenLineJoinStyle::LINE_MITER_JOIN);
+  OH_Drawing_PenReset(pen9);
+  EXPECT_EQ(OH_Drawing_PenIsAntiAlias(pen9), false);
+  EXPECT_EQ(OH_Drawing_PenGetColor(pen9), 0xFF000000);
+  EXPECT_EQ(OH_Drawing_PenGetWidth(pen9), 0);
+  EXPECT_EQ(OH_Drawing_PenGetMiterLimit(pen9), -1);
+  EXPECT_EQ(OH_Drawing_PenGetCap(pen9),
+            OH_Drawing_PenLineCapStyle::LINE_FLAT_CAP);
+  EXPECT_EQ(OH_Drawing_PenGetJoin(pen9),
+            OH_Drawing_PenLineJoinStyle::LINE_MITER_JOIN);
 
-    OH_Drawing_PenDestroy(pen9);
+  OH_Drawing_PenDestroy(pen9);
 }
 
 /*
@@ -216,33 +229,37 @@ HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_penReset009, TestSize.Level1
  * @tc.type: FUNC
  * @tc.require: AR000GTO5R
  */
-HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_penGetFilter010, TestSize.Level1)
-{
-    OH_Drawing_Pen* pen9 = OH_Drawing_PenCreate();
-    EXPECT_NE(pen9, nullptr);
-    OH_Drawing_Filter* cFilter_ = OH_Drawing_FilterCreate();
-    EXPECT_NE(cFilter_, nullptr);
+HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_penGetFilter010,
+         TestSize.Level1) {
+  OH_Drawing_Pen *pen9 = OH_Drawing_PenCreate();
+  EXPECT_NE(pen9, nullptr);
+  OH_Drawing_Filter *cFilter_ = OH_Drawing_FilterCreate();
+  EXPECT_NE(cFilter_, nullptr);
 
-    OH_Drawing_ColorFilter* colorFilterTmp = OH_Drawing_ColorFilterCreateLinearToSrgbGamma();
-    OH_Drawing_FilterSetColorFilter(cFilter_, nullptr);
-    OH_Drawing_FilterGetColorFilter(cFilter_, colorFilterTmp);
-    EXPECT_EQ((reinterpret_cast<ColorFilter*>(colorFilterTmp))->GetType(), ColorFilter::FilterType::NO_TYPE);
+  OH_Drawing_ColorFilter *colorFilterTmp =
+      OH_Drawing_ColorFilterCreateLinearToSrgbGamma();
+  OH_Drawing_FilterSetColorFilter(cFilter_, nullptr);
+  OH_Drawing_FilterGetColorFilter(cFilter_, colorFilterTmp);
+  EXPECT_EQ((reinterpret_cast<ColorFilter *>(colorFilterTmp))->GetType(),
+            ColorFilter::FilterType::NO_TYPE);
 
-    OH_Drawing_Filter* tmpFilter_ = OH_Drawing_FilterCreate();
-    EXPECT_NE(cFilter_, nullptr);
-    EXPECT_NE(tmpFilter_, nullptr);
-    OH_Drawing_ColorFilter* cColorFilter_ = OH_Drawing_ColorFilterCreateBlendMode(0xFF0000FF, BLEND_MODE_COLOR);
-    OH_Drawing_FilterSetColorFilter(cFilter_, cColorFilter_);
-    OH_Drawing_PenSetFilter(pen9, cFilter_);
-    OH_Drawing_PenGetFilter(pen9, tmpFilter_);
+  OH_Drawing_Filter *tmpFilter_ = OH_Drawing_FilterCreate();
+  EXPECT_NE(cFilter_, nullptr);
+  EXPECT_NE(tmpFilter_, nullptr);
+  OH_Drawing_ColorFilter *cColorFilter_ =
+      OH_Drawing_ColorFilterCreateBlendMode(0xFF0000FF, BLEND_MODE_COLOR);
+  OH_Drawing_FilterSetColorFilter(cFilter_, cColorFilter_);
+  OH_Drawing_PenSetFilter(pen9, cFilter_);
+  OH_Drawing_PenGetFilter(pen9, tmpFilter_);
 
-    EXPECT_NE(CastToFilter(tmpFilter_)->GetColorFilter(), nullptr);
-    EXPECT_EQ(CastToFilter(tmpFilter_)->GetColorFilter()->GetType(), ColorFilter::FilterType::BLEND_MODE);
-    OH_Drawing_FilterDestroy(cFilter_);
-    OH_Drawing_FilterDestroy(tmpFilter_);
-    OH_Drawing_ColorFilterDestroy(cColorFilter_);
-    OH_Drawing_ColorFilterDestroy(colorFilterTmp);
-    OH_Drawing_PenDestroy(pen9);
+  EXPECT_NE(CastToFilter(tmpFilter_)->GetColorFilter(), nullptr);
+  EXPECT_EQ(CastToFilter(tmpFilter_)->GetColorFilter()->GetType(),
+            ColorFilter::FilterType::BLEND_MODE);
+  OH_Drawing_FilterDestroy(cFilter_);
+  OH_Drawing_FilterDestroy(tmpFilter_);
+  OH_Drawing_ColorFilterDestroy(cColorFilter_);
+  OH_Drawing_ColorFilterDestroy(colorFilterTmp);
+  OH_Drawing_PenDestroy(pen9);
 }
 
 /*
@@ -251,17 +268,18 @@ HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_penGetFilter010, TestSize.Le
  * @tc.type: FUNC
  * @tc.require: AR000GTO5R
  */
-HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenSetShadowLayer011, TestSize.Level1)
-{
-    // blurRadius:3.f, offset:(-3.f, 3.f), shadowColor:green
-    OH_Drawing_ShadowLayer* shadowLayer = OH_Drawing_ShadowLayerCreate(3.f, -3.f, 3.f, 0xFF00FF00);
-    EXPECT_NE(shadowLayer, nullptr);
-    OH_Drawing_Pen* pen = OH_Drawing_PenCreate();
-    OH_Drawing_PenSetShadowLayer(nullptr, shadowLayer);
-    OH_Drawing_PenSetShadowLayer(pen, nullptr);
-    OH_Drawing_PenSetShadowLayer(pen, shadowLayer);
-    OH_Drawing_ShadowLayerDestroy(shadowLayer);
-    OH_Drawing_PenDestroy(pen);
+HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenSetShadowLayer011,
+         TestSize.Level1) {
+  // blurRadius:3.f, offset:(-3.f, 3.f), shadowColor:green
+  OH_Drawing_ShadowLayer *shadowLayer =
+      OH_Drawing_ShadowLayerCreate(3.f, -3.f, 3.f, 0xFF00FF00);
+  EXPECT_NE(shadowLayer, nullptr);
+  OH_Drawing_Pen *pen = OH_Drawing_PenCreate();
+  OH_Drawing_PenSetShadowLayer(nullptr, shadowLayer);
+  OH_Drawing_PenSetShadowLayer(pen, nullptr);
+  OH_Drawing_PenSetShadowLayer(pen, shadowLayer);
+  OH_Drawing_ShadowLayerDestroy(shadowLayer);
+  OH_Drawing_PenDestroy(pen);
 }
 
 /*
@@ -270,13 +288,13 @@ HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenSetShadowLayer011, TestSi
  * @tc.type: FUNC
  * @tc.require: AR000GTO5R
  */
-HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenCopy012, TestSize.Level1)
-{
-    OH_Drawing_Pen* pen = OH_Drawing_PenCreate();
-    EXPECT_NE(OH_Drawing_PenCopy(pen), nullptr);
-    pen = nullptr;
-    EXPECT_EQ(OH_Drawing_PenCopy(pen), nullptr);
-    OH_Drawing_PenDestroy(pen);
+HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenCopy012,
+         TestSize.Level1) {
+  OH_Drawing_Pen *pen = OH_Drawing_PenCreate();
+  EXPECT_NE(OH_Drawing_PenCopy(pen), nullptr);
+  pen = nullptr;
+  EXPECT_EQ(OH_Drawing_PenCopy(pen), nullptr);
+  OH_Drawing_PenDestroy(pen);
 }
 
 /*
@@ -285,25 +303,26 @@ HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenCopy012, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: AR000GTO5R
  */
-HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenGetFillPath013, TestSize.Level1)
-{
-    OH_Drawing_Pen *pen = OH_Drawing_PenCreate();
-    OH_Drawing_PenSetWidth(pen, 10); // 10: width of pen
-    OH_Drawing_Path *dst = OH_Drawing_PathCreate();
-    OH_Drawing_Rect *rect = OH_Drawing_RectCreate(10, 10, 20, 20); // rect left[10], top[10], right[20], bottom[20]
-    OH_Drawing_Matrix *matrix = OH_Drawing_MatrixCreate();
-    EXPECT_FALSE(OH_Drawing_PenGetFillPath(pen, nullptr, dst, rect, matrix));
+HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenGetFillPath013,
+         TestSize.Level1) {
+  OH_Drawing_Pen *pen = OH_Drawing_PenCreate();
+  OH_Drawing_PenSetWidth(pen, 10); // 10: width of pen
+  OH_Drawing_Path *dst = OH_Drawing_PathCreate();
+  OH_Drawing_Rect *rect = OH_Drawing_RectCreate(
+      10, 10, 20, 20); // rect left[10], top[10], right[20], bottom[20]
+  OH_Drawing_Matrix *matrix = OH_Drawing_MatrixCreate();
+  EXPECT_FALSE(OH_Drawing_PenGetFillPath(pen, nullptr, dst, rect, matrix));
 
-    OH_Drawing_Path *src = OH_Drawing_PathCreate();
-    OH_Drawing_PathMoveTo(src, 10, 10); // 10: point's x, 10 point's y
-    OH_Drawing_PathLineTo(src, 20, 20); // 20: point's x, 20 point's y
-    EXPECT_TRUE(OH_Drawing_PenGetFillPath(pen, src, dst, rect, matrix));
+  OH_Drawing_Path *src = OH_Drawing_PathCreate();
+  OH_Drawing_PathMoveTo(src, 10, 10); // 10: point's x, 10 point's y
+  OH_Drawing_PathLineTo(src, 20, 20); // 20: point's x, 20 point's y
+  EXPECT_TRUE(OH_Drawing_PenGetFillPath(pen, src, dst, rect, matrix));
 
-    OH_Drawing_PenDestroy(pen);
-    OH_Drawing_PathDestroy(src);
-    OH_Drawing_PathDestroy(dst);
-    OH_Drawing_RectDestroy(rect);
-    OH_Drawing_MatrixDestroy(matrix);
+  OH_Drawing_PenDestroy(pen);
+  OH_Drawing_PathDestroy(src);
+  OH_Drawing_PathDestroy(dst);
+  OH_Drawing_RectDestroy(rect);
+  OH_Drawing_MatrixDestroy(matrix);
 }
 
 /*
@@ -312,10 +331,10 @@ HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenGetFillPath013, TestSize.
  * @tc.type: FUNC
  * @tc.require: AR000GTO5R
  */
-HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenIsAntiAlias, TestSize.Level1)
-{
-    ASSERT_TRUE(OH_Drawing_PenIsAntiAlias(nullptr) == false);
-    EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
+HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenIsAntiAlias,
+         TestSize.Level1) {
+  ASSERT_TRUE(OH_Drawing_PenIsAntiAlias(nullptr) == false);
+  EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
 }
 
 /*
@@ -324,10 +343,10 @@ HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenIsAntiAlias, TestSize.Lev
  * @tc.type: FUNC
  * @tc.require: AR000GTO5R
  */
-HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenSetAntiAlias, TestSize.Level1)
-{
-    OH_Drawing_PenSetAntiAlias(nullptr, false);
-    EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
+HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenSetAntiAlias,
+         TestSize.Level1) {
+  OH_Drawing_PenSetAntiAlias(nullptr, false);
+  EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
 }
 
 /*
@@ -336,10 +355,10 @@ HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenSetAntiAlias, TestSize.Le
  * @tc.type: FUNC
  * @tc.require: AR000GTO5R
  */
-HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenGetColor, TestSize.Level1)
-{
-    ASSERT_TRUE(OH_Drawing_PenGetColor(nullptr) == 0);
-    EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
+HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenGetColor,
+         TestSize.Level1) {
+  ASSERT_TRUE(OH_Drawing_PenGetColor(nullptr) == 0);
+  EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
 }
 
 /*
@@ -348,10 +367,10 @@ HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenGetColor, TestSize.Level1
  * @tc.type: FUNC
  * @tc.require: AR000GTO5R
  */
-HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenSetColor, TestSize.Level1)
-{
-    OH_Drawing_PenSetColor(nullptr, 0xFFFFFFFF);
-    EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
+HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenSetColor,
+         TestSize.Level1) {
+  OH_Drawing_PenSetColor(nullptr, 0xFFFFFFFF);
+  EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
 }
 
 /*
@@ -360,10 +379,10 @@ HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenSetColor, TestSize.Level1
  * @tc.type: FUNC
  * @tc.require: AR000GTO5R
  */
-HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenGetAlpha, TestSize.Level1)
-{
-    ASSERT_TRUE(OH_Drawing_PenGetAlpha(nullptr) == 0);
-    EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
+HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenGetAlpha,
+         TestSize.Level1) {
+  ASSERT_TRUE(OH_Drawing_PenGetAlpha(nullptr) == 0);
+  EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
 }
 
 /*
@@ -372,12 +391,12 @@ HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenGetAlpha, TestSize.Level1
  * @tc.type: FUNC
  * @tc.require: AR000GTO5R
  */
-HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenGetAlpha002, TestSize.Level1)
-{
-    OH_Drawing_Pen* pen = OH_Drawing_PenCreate();
-    OH_Drawing_PenSetAlpha(pen, 0xFF);
-    ASSERT_TRUE(OH_Drawing_PenGetAlpha(pen) == 0xFF);
-    OH_Drawing_PenDestroy(pen);
+HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenGetAlpha002,
+         TestSize.Level1) {
+  OH_Drawing_Pen *pen = OH_Drawing_PenCreate();
+  OH_Drawing_PenSetAlpha(pen, 0xFF);
+  ASSERT_TRUE(OH_Drawing_PenGetAlpha(pen) == 0xFF);
+  OH_Drawing_PenDestroy(pen);
 }
 
 /*
@@ -386,10 +405,10 @@ HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenGetAlpha002, TestSize.Lev
  * @tc.type: FUNC
  * @tc.require: AR000GTO5R
  */
-HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenSetAlpha, TestSize.Level1)
-{
-    OH_Drawing_PenSetAlpha(nullptr, 0xFF);
-    EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
+HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenSetAlpha,
+         TestSize.Level1) {
+  OH_Drawing_PenSetAlpha(nullptr, 0xFF);
+  EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
 }
 
 /*
@@ -398,12 +417,12 @@ HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenSetAlpha, TestSize.Level1
  * @tc.type: FUNC
  * @tc.require: AR000GTO5R
  */
-HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenSetAlpha002, TestSize.Level1)
-{
-    OH_Drawing_Pen* pen = OH_Drawing_PenCreate();
-    OH_Drawing_PenSetAlpha(pen, 0xFF);
-    EXPECT_EQ(OH_Drawing_PenGetAlpha(pen), 0xFF);
-    OH_Drawing_PenDestroy(pen);
+HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenSetAlpha002,
+         TestSize.Level1) {
+  OH_Drawing_Pen *pen = OH_Drawing_PenCreate();
+  OH_Drawing_PenSetAlpha(pen, 0xFF);
+  EXPECT_EQ(OH_Drawing_PenGetAlpha(pen), 0xFF);
+  OH_Drawing_PenDestroy(pen);
 }
 
 /*
@@ -412,10 +431,10 @@ HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenSetAlpha002, TestSize.Lev
  * @tc.type: FUNC
  * @tc.require: AR000GTO5R
  */
-HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenGetWidth, TestSize.Level1)
-{
-    EXPECT_EQ(OH_Drawing_PenGetWidth(nullptr), 0);
-    EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
+HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenGetWidth,
+         TestSize.Level1) {
+  EXPECT_EQ(OH_Drawing_PenGetWidth(nullptr), 0);
+  EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
 }
 
 /*
@@ -424,10 +443,10 @@ HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenGetWidth, TestSize.Level1
  * @tc.type: FUNC
  * @tc.require: AR000GTO5R
  */
-HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenSetWidth, TestSize.Level1)
-{
-    OH_Drawing_PenSetWidth(nullptr, 10);
-    EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
+HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenSetWidth,
+         TestSize.Level1) {
+  OH_Drawing_PenSetWidth(nullptr, 10);
+  EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
 }
 
 /*
@@ -436,10 +455,10 @@ HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenSetWidth, TestSize.Level1
  * @tc.type: FUNC
  * @tc.require: AR000GTO5R
  */
-HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenGetMiterLimit, TestSize.Level1)
-{
-    OH_Drawing_PenGetMiterLimit(nullptr);
-    EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
+HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenGetMiterLimit,
+         TestSize.Level1) {
+  OH_Drawing_PenGetMiterLimit(nullptr);
+  EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
 }
 
 /*
@@ -448,10 +467,10 @@ HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenGetMiterLimit, TestSize.L
  * @tc.type: FUNC
  * @tc.require: AR000GTO5R
  */
-HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenSetMiterLimit, TestSize.Level1)
-{
-    OH_Drawing_PenSetMiterLimit(nullptr, 0);
-    EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
+HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenSetMiterLimit,
+         TestSize.Level1) {
+  OH_Drawing_PenSetMiterLimit(nullptr, 0);
+  EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
 }
 
 /*
@@ -460,10 +479,10 @@ HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenSetMiterLimit, TestSize.L
  * @tc.type: FUNC
  * @tc.require: AR000GTO5R
  */
-HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenSetCap, TestSize.Level1)
-{
-    OH_Drawing_PenSetCap(nullptr, OH_Drawing_PenLineCapStyle::LINE_FLAT_CAP);
-    EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
+HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenSetCap,
+         TestSize.Level1) {
+  OH_Drawing_PenSetCap(nullptr, OH_Drawing_PenLineCapStyle::LINE_FLAT_CAP);
+  EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
 }
 
 /*
@@ -472,10 +491,11 @@ HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenSetCap, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: AR000GTO5R
  */
-HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenGetJoin001, TestSize.Level1)
-{
-    ASSERT_TRUE(OH_Drawing_PenGetJoin(nullptr) == OH_Drawing_PenLineJoinStyle::LINE_MITER_JOIN);
-    EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
+HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenGetJoin001,
+         TestSize.Level1) {
+  ASSERT_TRUE(OH_Drawing_PenGetJoin(nullptr) ==
+              OH_Drawing_PenLineJoinStyle::LINE_MITER_JOIN);
+  EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
 }
 
 /*
@@ -484,10 +504,10 @@ HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenGetJoin001, TestSize.Leve
  * @tc.type: FUNC
  * @tc.require: AR000GTO5R
  */
-HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenSetJoin001, TestSize.Level1)
-{
-    OH_Drawing_PenSetJoin(nullptr, OH_Drawing_PenLineJoinStyle::LINE_MITER_JOIN);
-    EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
+HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenSetJoin001,
+         TestSize.Level1) {
+  OH_Drawing_PenSetJoin(nullptr, OH_Drawing_PenLineJoinStyle::LINE_MITER_JOIN);
+  EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
 }
 
 /*
@@ -496,10 +516,10 @@ HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenSetJoin001, TestSize.Leve
  * @tc.type: FUNC
  * @tc.require: AR000GTO5R
  */
-HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenSetShaderEffect001, TestSize.Level1)
-{
-    OH_Drawing_PenSetShaderEffect(nullptr, nullptr);
-    EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
+HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenSetShaderEffect001,
+         TestSize.Level1) {
+  OH_Drawing_PenSetShaderEffect(nullptr, nullptr);
+  EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
 }
 
 /*
@@ -508,18 +528,18 @@ HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenSetShaderEffect001, TestS
  * @tc.type: FUNC
  * @tc.require: AR000GTO5R
  */
-HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenSetShaderEffect002, TestSize.Level1)
-{
-    OH_Drawing_Pen* pen = OH_Drawing_PenCreate();
-    OH_Drawing_Point* point = OH_Drawing_PointCreate(100, 100); // point 100,100
-    uint32_t colors[] = { 0xFFFF0000, 0xFF00FF00, 0xFF0000FF };
-    float pos[] = { 0, 0.5, 1.0 };
-    OH_Drawing_ShaderEffect* effect =
-        OH_Drawing_ShaderEffectCreateRadialGradient(point, 100, colors, pos, 3, OH_Drawing_TileMode::CLAMP);
-    OH_Drawing_PenSetShaderEffect(pen, effect);
-    OH_Drawing_PointDestroy(point);
-    OH_Drawing_ShaderEffectDestroy(effect);
-    OH_Drawing_PenDestroy(pen);
+HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenSetShaderEffect002,
+         TestSize.Level1) {
+  OH_Drawing_Pen *pen = OH_Drawing_PenCreate();
+  OH_Drawing_Point *point = OH_Drawing_PointCreate(100, 100); // point 100,100
+  uint32_t colors[] = {0xFFFF0000, 0xFF00FF00, 0xFF0000FF};
+  float pos[] = {0, 0.5, 1.0};
+  OH_Drawing_ShaderEffect *effect = OH_Drawing_ShaderEffectCreateRadialGradient(
+      point, 100, colors, pos, 3, OH_Drawing_TileMode::CLAMP);
+  OH_Drawing_PenSetShaderEffect(pen, effect);
+  OH_Drawing_PointDestroy(point);
+  OH_Drawing_ShaderEffectDestroy(effect);
+  OH_Drawing_PenDestroy(pen);
 }
 
 /*
@@ -528,10 +548,10 @@ HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenSetShaderEffect002, TestS
  * @tc.type: FUNC
  * @tc.require: AR000GTO5R
  */
-HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenSetShadowLayer001, TestSize.Level1)
-{
-    OH_Drawing_PenSetShadowLayer(nullptr, nullptr);
-    EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
+HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenSetShadowLayer001,
+         TestSize.Level1) {
+  OH_Drawing_PenSetShadowLayer(nullptr, nullptr);
+  EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
 }
 
 /*
@@ -540,17 +560,18 @@ HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenSetShadowLayer001, TestSi
  * @tc.type: FUNC
  * @tc.require: AR000GTO5R
  */
-HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenSetShadowLayer002, TestSize.Level1)
-{
-    OH_Drawing_Pen* pen = OH_Drawing_PenCreate();
-    float blurRadius = 10;
-    float x = 100;
-    float y = 100;
-    uint32_t color = 0xFF00FF00;
-    OH_Drawing_ShadowLayer* shadowLayer = OH_Drawing_ShadowLayerCreate(blurRadius, x, y, color);
-    OH_Drawing_PenSetShadowLayer(pen, shadowLayer);
-    OH_Drawing_ShadowLayerDestroy(shadowLayer);
-    OH_Drawing_PenDestroy(pen);
+HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenSetShadowLayer002,
+         TestSize.Level1) {
+  OH_Drawing_Pen *pen = OH_Drawing_PenCreate();
+  float blurRadius = 10;
+  float x = 100;
+  float y = 100;
+  uint32_t color = 0xFF00FF00;
+  OH_Drawing_ShadowLayer *shadowLayer =
+      OH_Drawing_ShadowLayerCreate(blurRadius, x, y, color);
+  OH_Drawing_PenSetShadowLayer(pen, shadowLayer);
+  OH_Drawing_ShadowLayerDestroy(shadowLayer);
+  OH_Drawing_PenDestroy(pen);
 }
 
 /*
@@ -559,10 +580,10 @@ HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenSetShadowLayer002, TestSi
  * @tc.type: FUNC
  * @tc.require: AR000GTO5R
  */
-HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenSetFilter001, TestSize.Level1)
-{
-    OH_Drawing_PenSetFilter(nullptr, nullptr);
-    EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
+HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenSetFilter001,
+         TestSize.Level1) {
+  OH_Drawing_PenSetFilter(nullptr, nullptr);
+  EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
 }
 
 /*
@@ -571,14 +592,14 @@ HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenSetFilter001, TestSize.Le
  * @tc.type: FUNC
  * @tc.require: AR000GTO5R
  */
-HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenSetFilter002, TestSize.Level1)
-{
-    OH_Drawing_Pen* pen = OH_Drawing_PenCreate();
-    OH_Drawing_PenSetFilter(pen, nullptr);
-    OH_Drawing_Filter* cFilter = nullptr;
-    OH_Drawing_PenGetFilter(pen, cFilter);
-    EXPECT_EQ(cFilter, nullptr);
-    OH_Drawing_PenDestroy(pen);
+HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenSetFilter002,
+         TestSize.Level1) {
+  OH_Drawing_Pen *pen = OH_Drawing_PenCreate();
+  OH_Drawing_PenSetFilter(pen, nullptr);
+  OH_Drawing_Filter *cFilter = nullptr;
+  OH_Drawing_PenGetFilter(pen, cFilter);
+  EXPECT_EQ(cFilter, nullptr);
+  OH_Drawing_PenDestroy(pen);
 }
 
 /*
@@ -587,16 +608,16 @@ HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenSetFilter002, TestSize.Le
  * @tc.type: FUNC
  * @tc.require: AR000GTO5R
  */
-HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenSetFilter003, TestSize.Level1)
-{
-    OH_Drawing_Pen* pen = OH_Drawing_PenCreate();
-    OH_Drawing_Filter* filter = OH_Drawing_FilterCreate();
-    OH_Drawing_PenSetFilter(pen, filter);
-    OH_Drawing_Filter* cFilter = nullptr;
-    OH_Drawing_PenGetFilter(pen, cFilter);
-    ASSERT_TRUE(cFilter == nullptr);
-    OH_Drawing_FilterDestroy(filter);
-    OH_Drawing_PenDestroy(pen);
+HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenSetFilter003,
+         TestSize.Level1) {
+  OH_Drawing_Pen *pen = OH_Drawing_PenCreate();
+  OH_Drawing_Filter *filter = OH_Drawing_FilterCreate();
+  OH_Drawing_PenSetFilter(pen, filter);
+  OH_Drawing_Filter *cFilter = nullptr;
+  OH_Drawing_PenGetFilter(pen, cFilter);
+  ASSERT_TRUE(cFilter == nullptr);
+  OH_Drawing_FilterDestroy(filter);
+  OH_Drawing_PenDestroy(pen);
 }
 
 /*
@@ -605,10 +626,10 @@ HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenSetFilter003, TestSize.Le
  * @tc.type: FUNC
  * @tc.require: AR000GTO5R
  */
-HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenGetFilter001, TestSize.Level1)
-{
-    OH_Drawing_PenGetFilter(nullptr, nullptr);
-    EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
+HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenGetFilter001,
+         TestSize.Level1) {
+  OH_Drawing_PenGetFilter(nullptr, nullptr);
+  EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
 }
 
 /*
@@ -617,11 +638,11 @@ HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenGetFilter001, TestSize.Le
  * @tc.type: FUNC
  * @tc.require: AR000GTO5R
  */
-HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenGetFilter002, TestSize.Level1)
-{
-    OH_Drawing_Pen* pen = OH_Drawing_PenCreate();
-    OH_Drawing_PenGetFilter(pen, nullptr);
-    OH_Drawing_PenDestroy(pen);
+HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenGetFilter002,
+         TestSize.Level1) {
+  OH_Drawing_Pen *pen = OH_Drawing_PenCreate();
+  OH_Drawing_PenGetFilter(pen, nullptr);
+  OH_Drawing_PenDestroy(pen);
 }
 
 /*
@@ -630,14 +651,14 @@ HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenGetFilter002, TestSize.Le
  * @tc.type: FUNC
  * @tc.require: AR000GTO5R
  */
-HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenGetFilter003, TestSize.Level1)
-{
-    OH_Drawing_Pen* pen = OH_Drawing_PenCreate();
-    OH_Drawing_Filter* filter = nullptr;
-    OH_Drawing_PenGetFilter(pen, filter);
-    ASSERT_TRUE(filter == nullptr);
-    OH_Drawing_FilterDestroy(filter);
-    OH_Drawing_PenDestroy(pen);
+HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenGetFilter003,
+         TestSize.Level1) {
+  OH_Drawing_Pen *pen = OH_Drawing_PenCreate();
+  OH_Drawing_Filter *filter = nullptr;
+  OH_Drawing_PenGetFilter(pen, filter);
+  ASSERT_TRUE(filter == nullptr);
+  OH_Drawing_FilterDestroy(filter);
+  OH_Drawing_PenDestroy(pen);
 }
 
 /*
@@ -646,10 +667,9 @@ HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenGetFilter003, TestSize.Le
  * @tc.type: FUNC
  * @tc.require: AR000GTO5R
  */
-HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenReset, TestSize.Level1)
-{
-    OH_Drawing_PenReset(nullptr);
-    EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
+HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenReset, TestSize.Level1) {
+  OH_Drawing_PenReset(nullptr);
+  EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
 }
 
 } // namespace Drawing

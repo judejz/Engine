@@ -21,10 +21,10 @@
 namespace OHOS::Ace {
 
 class RosenRenderRefresh : public RenderRefresh {
-    DECLARE_ACE_TYPE(RosenRenderRefresh, RenderRefresh);
+  DECLARE_ACE_TYPE(RosenRenderRefresh, RenderRefresh);
 
 public:
-    void Paint(RenderContext& context, const Offset& offset) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
 
 private:
 };

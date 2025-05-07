@@ -22,20 +22,20 @@
 namespace OHOS::Ace::Framework {
 
 class ACE_EXPORT DOMSvgEllipse final : public DOMSvgBase {
-    DECLARE_ACE_TYPE(DOMSvgEllipse, DOMSvgBase);
+  DECLARE_ACE_TYPE(DOMSvgEllipse, DOMSvgBase);
 
 public:
-    DOMSvgEllipse(NodeId nodeId, const std::string& nodeName);
-    ~DOMSvgEllipse() override = default;
+  DOMSvgEllipse(NodeId nodeId, const std::string &nodeName);
+  ~DOMSvgEllipse() override = default;
 
 protected:
-    void OnMounted(const RefPtr<DOMNode>& parentNode) override;
-    void OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot) override;
-    void PrepareSpecializedComponent() override;
-    RefPtr<Component> GetSpecializedComponent() override;
+  void OnMounted(const RefPtr<DOMNode> &parentNode) override;
+  void OnChildNodeAdded(const RefPtr<DOMNode> &child, int32_t slot) override;
+  void PrepareSpecializedComponent() override;
+  RefPtr<Component> GetSpecializedComponent() override;
 
 private:
-    RefPtr<SvgEllipseComponent> ellipseComponent_;
+  RefPtr<SvgEllipseComponent> ellipseComponent_;
 };
 
 } // namespace OHOS::Ace::Framework

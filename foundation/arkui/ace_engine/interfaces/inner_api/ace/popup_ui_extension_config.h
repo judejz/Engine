@@ -21,63 +21,63 @@
 
 namespace OHOS::Ace {
 enum class PopupPlacement {
-    LEFT,
-    RIGHT,
-    TOP,
-    BOTTOM,
-    TOP_LEFT,
-    TOP_RIGHT,
-    BOTTOM_LEFT,
-    BOTTOM_RIGHT,
-    LEFT_TOP,
-    LEFT_BOTTOM,
-    RIGHT_TOP,
-    RIGHT_BOTTOM,
-    NONE,
+  LEFT,
+  RIGHT,
+  TOP,
+  BOTTOM,
+  TOP_LEFT,
+  TOP_RIGHT,
+  BOTTOM_LEFT,
+  BOTTOM_RIGHT,
+  LEFT_TOP,
+  LEFT_BOTTOM,
+  RIGHT_TOP,
+  RIGHT_BOTTOM,
+  NONE,
 };
 
 enum class PopupDimensionUnit {
-    PX = 0,
-    VP,
-    FP,
-    PERCENT,
-    LPX,
-    AUTO,
-    CALC,
+  PX = 0,
+  VP,
+  FP,
+  PERCENT,
+  LPX,
+  AUTO,
+  CALC,
 };
 
 struct PopupOffset {
-    PopupDimensionUnit unit = PopupDimensionUnit::PX;
-    double deltaX = 0.0;
-    double deltaY = 0.0;
+  PopupDimensionUnit unit = PopupDimensionUnit::PX;
+  double deltaX = 0.0;
+  double deltaY = 0.0;
 };
 
 struct PopupSize {
-    PopupDimensionUnit unit = PopupDimensionUnit::PX;
-    double width = 0.0;
-    double height = 0.0;
+  PopupDimensionUnit unit = PopupDimensionUnit::PX;
+  double width = 0.0;
+  double height = 0.0;
 };
 
 struct PopupLength {
-    PopupDimensionUnit unit = PopupDimensionUnit::PX;
-    double length = 0.0;
+  PopupDimensionUnit unit = PopupDimensionUnit::PX;
+  double length = 0.0;
 };
 
 struct CustomPopupUIExtensionConfig {
-    bool isShowInSubWindow = true;
-    bool isFocusable = true;
-    std::int32_t nodeId = -1;
-    std::string inspectorId;
-    std::optional<bool> isAutoCancel;
-    std::optional<bool> isEnableArrow;
-    std::optional<PopupSize> targetSize;
-    std::optional<PopupOffset> targetOffset;
-    std::optional<PopupLength> targetSpace;
-    std::optional<PopupLength> arrowOffset;
-    std::optional<PopupPlacement> placement;
-    std::optional<int32_t> backgroundColor;
-    std::optional<int32_t> maskColor;
-    std::function<void(const std::string&)> onStateChange;
+  bool isShowInSubWindow = true;
+  bool isFocusable = true;
+  std::int32_t nodeId = -1;
+  std::string inspectorId;
+  std::optional<bool> isAutoCancel;
+  std::optional<bool> isEnableArrow;
+  std::optional<PopupSize> targetSize;
+  std::optional<PopupOffset> targetOffset;
+  std::optional<PopupLength> targetSpace;
+  std::optional<PopupLength> arrowOffset;
+  std::optional<PopupPlacement> placement;
+  std::optional<int32_t> backgroundColor;
+  std::optional<int32_t> maskColor;
+  std::function<void(const std::string &)> onStateChange;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_INTERFACE_INNERKITS_ACE_POPUP_CONFIG_H

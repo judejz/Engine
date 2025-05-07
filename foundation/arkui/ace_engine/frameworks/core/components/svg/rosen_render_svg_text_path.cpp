@@ -21,129 +21,130 @@
 
 namespace OHOS::Ace {
 
-RefPtr<RenderNode> RosenRenderSvgTextPath::Create()
-{
-    return AceType::MakeRefPtr<RosenRenderSvgTextPath>();
+RefPtr<RenderNode> RosenRenderSvgTextPath::Create() {
+  return AceType::MakeRefPtr<RosenRenderSvgTextPath>();
 }
 
-void RosenRenderSvgTextPath::Paint(RenderContext& context, const Offset& offset)
-{
-    // The element text is the general entry for text rendering
+void RosenRenderSvgTextPath::Paint(RenderContext &context,
+                                   const Offset &offset) {
+  // The element text is the general entry for text rendering
+  return;
+}
+
+Offset RosenRenderSvgTextPath::PaintTextPath(RenderContext &context,
+                                             const Offset &offset) {
+  double length = RosenSvgPainter::GetPathLength(path_);
+  double startOffset = ConvertDimensionToPx(startOffset_, length);
+  PathOffset pathOffset = {offset, startOffset, startOffset, path_};
+  DrawTextPath(context, pathOffset);
+
+  return RosenSvgPainter::GetPathOffset(path_, pathOffset.current);
+}
+
+Offset RosenRenderSvgTextPath::MeasureTextPathBounds(const Offset &offset,
+                                                     Rect &bounds) {
+  double length = RosenSvgPainter::GetPathLength(path_);
+  double startOffset = ConvertDimensionToPx(startOffset_, length);
+  PathOffset pathOffset = {offset, startOffset, startOffset, path_};
+
+  if (!pathOffset.path.empty()) {
+    if (!textData_.empty()) {
+      pathOffset.current = OnMeasureTextPathBounds(pathOffset, bounds);
+    }
+    const auto &children = GetChildren();
+    if (!children.empty()) {
+      for (const auto &child : children) {
+        auto textSpan = AceType::DynamicCast<RosenRenderSvgTspan>(child);
+        if (textSpan) {
+          textSpan->MeasureTextPathBounds(pathOffset, bounds);
+        }
+      }
+    }
+  }
+
+  return RosenSvgPainter::GetPathOffset(path_, pathOffset.current);
+}
+
+Rect RosenRenderSvgTextPath::GetPaintBounds(const Offset &offset) {
+  Rect bounds;
+  MeasureTextPathBounds(Offset(), bounds);
+  return bounds;
+}
+
+void RosenRenderSvgTextPath::DrawTextPath(RenderContext &context,
+                                          PathOffset &pathOffset) {
+  if (pathOffset.path.empty()) {
+    LOGW("draw path is emtpy.");
     return;
-}
+  }
 
-Offset RosenRenderSvgTextPath::PaintTextPath(RenderContext& context, const Offset& offset)
-{
-    double length = RosenSvgPainter::GetPathLength(path_);
-    double startOffset = ConvertDimensionToPx(startOffset_, length);
-    PathOffset pathOffset = { offset, startOffset, startOffset, path_ };
-    DrawTextPath(context, pathOffset);
-
-    return RosenSvgPainter::GetPathOffset(path_, pathOffset.current);
-}
-
-Offset RosenRenderSvgTextPath::MeasureTextPathBounds(const Offset& offset, Rect& bounds)
-{
-    double length = RosenSvgPainter::GetPathLength(path_);
-    double startOffset = ConvertDimensionToPx(startOffset_, length);
-    PathOffset pathOffset = { offset, startOffset, startOffset, path_ };
-
-    if (!pathOffset.path.empty()) {
-        if (!textData_.empty()) {
-            pathOffset.current = OnMeasureTextPathBounds(pathOffset, bounds);
-        }
-        const auto& children = GetChildren();
-        if (!children.empty()) {
-            for (const auto& child : children) {
-                auto textSpan = AceType::DynamicCast<RosenRenderSvgTspan>(child);
-                if (textSpan) {
-                    textSpan->MeasureTextPathBounds(pathOffset, bounds);
-                }
-            }
-        }
-    }
-
-    return RosenSvgPainter::GetPathOffset(path_, pathOffset.current);
-}
-
-Rect RosenRenderSvgTextPath::GetPaintBounds(const Offset& offset)
-{
-    Rect bounds;
-    MeasureTextPathBounds(Offset(), bounds);
-    return bounds;
-}
-
-void RosenRenderSvgTextPath::DrawTextPath(RenderContext& context, PathOffset& pathOffset)
-{
-    if (pathOffset.path.empty()) {
-        LOGW("draw path is emtpy.");
-        return;
-    }
-
-    auto canvas = static_cast<RosenRenderContext*>(&context)->GetCanvas();
-    if (!canvas) {
-        LOGE("Paint canvas is null");
-        return;
-    }
+  auto canvas = static_cast<RosenRenderContext *>(&context)->GetCanvas();
+  if (!canvas) {
+    LOGE("Paint canvas is null");
+    return;
+  }
 
 #ifndef USE_ROSEN_DRAWING
-    SkAutoCanvasRestore save(canvas, true);
+  SkAutoCanvasRestore save(canvas, true);
 #else
-    RSAutoCanvasRestore save(*canvas, true);
+  RSAutoCanvasRestore save(*canvas, true);
 #endif
-    PaintMaskLayer(context, pathOffset.svg, pathOffset.svg);
+  PaintMaskLayer(context, pathOffset.svg, pathOffset.svg);
 
-    if (!textData_.empty()) {
-        pathOffset.current = OnDrawTextPath(context, pathOffset);
-    }
+  if (!textData_.empty()) {
+    pathOffset.current = OnDrawTextPath(context, pathOffset);
+  }
 
-    const auto& children = GetChildren();
-    if (!children.empty()) {
-        for (const auto& child : children) {
-            auto textSpan = AceType::DynamicCast<RosenRenderSvgTspan>(child);
-            if (textSpan) {
-                textSpan->DrawTextPath(context, pathOffset);
-            }
-        }
+  const auto &children = GetChildren();
+  if (!children.empty()) {
+    for (const auto &child : children) {
+      auto textSpan = AceType::DynamicCast<RosenRenderSvgTspan>(child);
+      if (textSpan) {
+        textSpan->DrawTextPath(context, pathOffset);
+      }
     }
+  }
 }
 
-double RosenRenderSvgTextPath::OnDrawTextPath(RenderContext& context, const PathOffset& pathOffset)
-{
-    double offset = pathOffset.current;
-    auto canvas = static_cast<RosenRenderContext*>(&context)->GetCanvas();
-    if (!canvas) {
-        LOGE("Paint canvas is null");
-        return offset;
-    }
-
-    SvgTextInfo svgTextInfo = { fillState_, strokeState_, textStyle_, textData_, opacity_ };
-    PathDrawInfo pathDrawInfo = { pathOffset.path, pathOffset.current, 0.0 };
-    offset = RosenSvgPainter::UpdateTextPath(canvas, svgTextInfo, pathDrawInfo);
+double RosenRenderSvgTextPath::OnDrawTextPath(RenderContext &context,
+                                              const PathOffset &pathOffset) {
+  double offset = pathOffset.current;
+  auto canvas = static_cast<RosenRenderContext *>(&context)->GetCanvas();
+  if (!canvas) {
+    LOGE("Paint canvas is null");
     return offset;
+  }
+
+  SvgTextInfo svgTextInfo = {fillState_, strokeState_, textStyle_, textData_,
+                             opacity_};
+  PathDrawInfo pathDrawInfo = {pathOffset.path, pathOffset.current, 0.0};
+  offset = RosenSvgPainter::UpdateTextPath(canvas, svgTextInfo, pathDrawInfo);
+  return offset;
 }
 
-double RosenRenderSvgTextPath::OnMeasureTextPathBounds(const PathOffset& pathOffset, Rect& bounds)
-{
-    SvgTextInfo svgTextInfo = { fillState_, strokeState_, textStyle_, textData_, opacity_ };
-    PathDrawInfo pathDrawInfo = { pathOffset.path, pathOffset.current, 0.0 };
-    double offset = RosenSvgPainter::MeasureTextPathBounds(svgTextInfo, pathDrawInfo, bounds);
-    return offset;
+double
+RosenRenderSvgTextPath::OnMeasureTextPathBounds(const PathOffset &pathOffset,
+                                                Rect &bounds) {
+  SvgTextInfo svgTextInfo = {fillState_, strokeState_, textStyle_, textData_,
+                             opacity_};
+  PathDrawInfo pathDrawInfo = {pathOffset.path, pathOffset.current, 0.0};
+  double offset =
+      RosenSvgPainter::MeasureTextPathBounds(svgTextInfo, pathDrawInfo, bounds);
+  return offset;
 }
 
-void RosenRenderSvgTextPath::OnNotifyRender()
-{
-    // notify parent node of text to render.
-    RefPtr<RenderSvgBase> node = nullptr;
-    auto parent = AceType::DynamicCast<RenderSvgText>(GetParent().Upgrade());
-    if (parent != nullptr) {
-        // text set render mark.
-        parent->MarkNeedRender(true);
-        return;
-    }
+void RosenRenderSvgTextPath::OnNotifyRender() {
+  // notify parent node of text to render.
+  RefPtr<RenderSvgBase> node = nullptr;
+  auto parent = AceType::DynamicCast<RenderSvgText>(GetParent().Upgrade());
+  if (parent != nullptr) {
+    // text set render mark.
+    parent->MarkNeedRender(true);
+    return;
+  }
 
-    // textpath has no parent node of text, set render mark.
-    MarkNeedRender(true);
+  // textpath has no parent node of text, set render mark.
+  MarkNeedRender(true);
 }
 
 } // namespace OHOS::Ace

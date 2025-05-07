@@ -27,14 +27,14 @@ NS_ASSUME_NONNULL_BEGIN
  *
  * @since 10
  */
-@property (nonatomic, strong) NSString* methodName;
+@property(nonatomic, strong) NSString *methodName;
 
 /**
  * Add parameters of the ArkUI method in order of parameters
  *
  * @since 10
  */
-@property (nonatomic, strong) NSArray* parameter;
+@property(nonatomic, strong) NSArray *parameter;
 
 /**
  * Initializes MethodData
@@ -43,8 +43,8 @@ NS_ASSUME_NONNULL_BEGIN
  * @param parameter method call parameters.
  * @since 10
  */
-- (instancetype)initMethodWithName:(NSString* _Nonnull)methodName
-                        parameter:(NSArray* _Nullable)parameter;
+- (instancetype)initMethodWithName:(NSString *_Nonnull)methodName
+                         parameter:(NSArray *_Nullable)parameter;
 
 @end
 

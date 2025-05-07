@@ -23,44 +23,37 @@ namespace OHOS {
 namespace Rosen {
 class WebGLTransformFeedback final : public NExporter, public WebGLObject {
 public:
-    inline static const std::string className = "WebGLTransformFeedback";
-    inline static const int objectType = WEBGL_OBJECT_TRANSFORM_FEEDBACK;
-    inline static const uint32_t DEFAULT_TRANSFORM_FEEDBACK = 0;
+  inline static const std::string className = "WebGLTransformFeedback";
+  inline static const int objectType = WEBGL_OBJECT_TRANSFORM_FEEDBACK;
+  inline static const uint32_t DEFAULT_TRANSFORM_FEEDBACK = 0;
 
-    bool Export(napi_env env, napi_value exports) override;
-    std::string GetClassName() override;
-    static napi_value Constructor(napi_env env, napi_callback_info info);
-    static NVal CreateObjectInstance(napi_env env, WebGLTransformFeedback** instance)
-    {
-        return WebGLObject::CreateObjectInstance<WebGLTransformFeedback>(env, instance);
-    }
+  bool Export(napi_env env, napi_value exports) override;
+  std::string GetClassName() override;
+  static napi_value Constructor(napi_env env, napi_callback_info info);
+  static NVal CreateObjectInstance(napi_env env,
+                                   WebGLTransformFeedback **instance) {
+    return WebGLObject::CreateObjectInstance<WebGLTransformFeedback>(env,
+                                                                     instance);
+  }
 
-    void SetTransformFeedback(uint32_t transformFeedback)
-    {
-        transformFeedback_ = transformFeedback;
-    }
+  void SetTransformFeedback(uint32_t transformFeedback) {
+    transformFeedback_ = transformFeedback;
+  }
 
-    uint32_t GetTransformFeedback() const
-    {
-        return transformFeedback_;
-    }
+  uint32_t GetTransformFeedback() const { return transformFeedback_; }
 
-    GLenum GetTarget() const
-    {
-        return target_;
-    }
+  GLenum GetTarget() const { return target_; }
 
-    void SetTarget(GLenum target)
-    {
-        target_ = target;
-    }
+  void SetTarget(GLenum target) { target_ = target; }
 
-    explicit WebGLTransformFeedback() : transformFeedback_(0) {};
-    WebGLTransformFeedback(napi_env env, napi_value exports) : NExporter(env, exports), transformFeedback_(0) {};
-    ~WebGLTransformFeedback() {};
+  explicit WebGLTransformFeedback() : transformFeedback_(0){};
+  WebGLTransformFeedback(napi_env env, napi_value exports)
+      : NExporter(env, exports), transformFeedback_(0){};
+  ~WebGLTransformFeedback(){};
+
 private:
-    uint32_t transformFeedback_;
-    GLenum target_ { 0 };
+  uint32_t transformFeedback_;
+  GLenum target_{0};
 };
 } // namespace Rosen
 } // namespace OHOS

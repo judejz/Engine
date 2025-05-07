@@ -26,61 +26,62 @@
 #include "error_code.h"
 #include "logger.h"
 
-
 namespace OHOS {
 namespace UDMF {
 struct NapiErrorCode {
-    int32_t status;
-    int32_t jsCode;
-    const char *message;
+  int32_t status;
+  int32_t jsCode;
+  const char *message;
 };
 
 const std::optional<NapiErrorCode> GetErrorCode(int32_t errorCode);
-Status GenerateNapiError(Status error, int32_t &errCode, std::string &errMessage);
-void ThrowNapiError(napi_env env, int32_t errCode, const std::string &errMessage, bool isParamsCheck = true);
+Status GenerateNapiError(Status error, int32_t &errCode,
+                         std::string &errMessage);
+void ThrowNapiError(napi_env env, int32_t errCode,
+                    const std::string &errMessage, bool isParamsCheck = true);
 napi_value GenerateErrorMsg(napi_env env, NapiErrorCode jsInfo);
 
-#define ASSERT_ERR(env, assertion, errorcode, message) \
-    do {                                               \
-        if (!(assertion)) {                            \
-            ThrowNapiError(env, errorcode, message);   \
-            return nullptr;                            \
-        }                                              \
-    } while (0)
+#define ASSERT_ERR(env, assertion, errorcode, message)                         \
+  do {                                                                         \
+    if (!(assertion)) {                                                        \
+      ThrowNapiError(env, errorcode, message);                                 \
+      return nullptr;                                                          \
+    }                                                                          \
+  } while (0)
 
-#define ASSERT_ERR_VOID(env, assertion, errorcode, message) \
-    do {                                                    \
-        if (!(assertion)) {                                 \
-            ThrowNapiError(env, errorcode, message);        \
-            return;                                         \
-        }                                                   \
-    } while (0)
+#define ASSERT_ERR_VOID(env, assertion, errorcode, message)                    \
+  do {                                                                         \
+    if (!(assertion)) {                                                        \
+      ThrowNapiError(env, errorcode, message);                                 \
+      return;                                                                  \
+    }                                                                          \
+  } while (0)
 
-#define ASSERT_ERR_STATUS(env, assertion, errorcode, message) \
-    do {                                                    \
-        if (!(assertion)) {                                 \
-            ThrowNapiError(env, errorcode, message);        \
-            return napi_generic_failure;                    \
-        }                                                   \
-    } while (0)
+#define ASSERT_ERR_STATUS(env, assertion, errorcode, message)                  \
+  do {                                                                         \
+    if (!(assertion)) {                                                        \
+      ThrowNapiError(env, errorcode, message);                                 \
+      return napi_generic_failure;                                             \
+    }                                                                          \
+  } while (0)
 
-#define ASSERT_BUSINESS_ERR(ctxt, assertion, errorcode, message) \
-    do {                                                         \
-        if (!(assertion)) {                                      \
-            (ctxt)->isThrowError = true;                         \
-            ThrowNapiError((ctxt)->env, errorcode, message);     \
-            return;                                              \
-        }                                                        \
-    } while (0)
+#define ASSERT_BUSINESS_ERR(ctxt, assertion, errorcode, message)               \
+  do {                                                                         \
+    if (!(assertion)) {                                                        \
+      (ctxt)->isThrowError = true;                                             \
+      ThrowNapiError((ctxt)->env, errorcode, message);                         \
+      return;                                                                  \
+    }                                                                          \
+  } while (0)
 
-#define ASSERT_BUSINESS_ERR_VOID(ctxt, assertion, errorCode, message)  \
-    do {                                                               \
-        if (!(assertion)) {                                            \
-            (ctxt)->isThrowError = true;                               \
-            ThrowNapiError((ctxt)->env, errorCode, message, false);    \
-            return nullptr;                                            \
-        }                                                              \
-    } while (0)
+#define ASSERT_BUSINESS_ERR_VOID(ctxt, assertion, errorCode, message)          \
+  do {                                                                         \
+    if (!(assertion)) {                                                        \
+      (ctxt)->isThrowError = true;                                             \
+      ThrowNapiError((ctxt)->env, errorCode, message, false);                  \
+      return nullptr;                                                          \
+    }                                                                          \
+  } while (0)
 } // namespace UDMF
 } // namespace OHOS
 #endif // UDMF_ERROR_UTILS_H

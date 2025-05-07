@@ -21,24 +21,21 @@
 
 namespace OHOS::Ace::NG {
 class ToggleButtonAccessibilityProperty : public AccessibilityProperty {
-    DECLARE_ACE_TYPE(ToggleButtonAccessibilityProperty, AccessibilityProperty);
+  DECLARE_ACE_TYPE(ToggleButtonAccessibilityProperty, AccessibilityProperty);
 
 public:
-    ToggleButtonAccessibilityProperty() = default;
+  ToggleButtonAccessibilityProperty() = default;
 
-    ~ToggleButtonAccessibilityProperty() override = default;
+  ~ToggleButtonAccessibilityProperty() override = default;
 
-    bool IsCheckable() const override;
+  bool IsCheckable() const override;
 
-    bool IsChecked() const override;
+  bool IsChecked() const override;
 
-    std::string GetHintText() const override
-    {
-        return V2::BUTTON_ETS_TAG;
-    }
+  std::string GetHintText() const override { return V2::BUTTON_ETS_TAG; }
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(ToggleButtonAccessibilityProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(ToggleButtonAccessibilityProperty);
 };
 } // namespace OHOS::Ace::NG
 

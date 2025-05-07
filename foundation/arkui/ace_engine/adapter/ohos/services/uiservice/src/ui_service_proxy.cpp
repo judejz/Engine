@@ -22,123 +22,137 @@
 
 namespace OHOS {
 namespace Ace {
-UIServiceProxy::UIServiceProxy(const sptr<IRemoteObject>& remote) : IRemoteProxy<IUIService>(remote) {}
+UIServiceProxy::UIServiceProxy(const sptr<IRemoteObject> &remote)
+    : IRemoteProxy<IUIService>(remote) {}
 UIServiceProxy::~UIServiceProxy() {}
 
-void UIServiceProxy::OnPushCallBack(const AAFwk::Want& want, const std::string& name, const std::string& jsonPath,
-    const std::string& data, const std::string& extraData)
-{
-    auto remote = Remote();
-    if (remote == nullptr) {
-        return;
-    }
+void UIServiceProxy::OnPushCallBack(const AAFwk::Want &want,
+                                    const std::string &name,
+                                    const std::string &jsonPath,
+                                    const std::string &data,
+                                    const std::string &extraData) {
+  auto remote = Remote();
+  if (remote == nullptr) {
+    return;
+  }
 
-    OHOS::MessageParcel dataParcel;
-    OHOS::MessageParcel reply;
-    OHOS::MessageOption option(MessageOption::TF_ASYNC);
+  OHOS::MessageParcel dataParcel;
+  OHOS::MessageParcel reply;
+  OHOS::MessageOption option(MessageOption::TF_ASYNC);
 
-    if (!dataParcel.WriteInterfaceToken(UIServiceProxy::GetDescriptor())) {
-        LOGW("%{public}s dataParcel.WriteInterfaceToken(GetDescriptor()) return false",
-            __func__);
-        return;
-    }
-    if (!dataParcel.WriteParcelable(&want)) {
-        return;
-    }
-    if (!dataParcel.WriteString(name)) {
-        return;
-    }
-    if (!dataParcel.WriteString(jsonPath)) {
-        return;
-    }
-    if (!dataParcel.WriteString(data)) {
-        return;
-    }
-    if (!dataParcel.WriteString(extraData)) {
-        return;
-    }
-    int32_t result = remote->SendRequest(IUIService::UI_SERVICE_PUSH_CALL_BACK, dataParcel, reply, option);
-    if (result == ERR_NONE) {
-        LOGI("%{public}s SendRequest ok, retval is %d", __func__, reply.ReadInt32());
-        return;
-    } else {
-        LOGW("%{public}s SendRequest error, result=%{public}d", __func__, result);
-        return;
-    }
+  if (!dataParcel.WriteInterfaceToken(UIServiceProxy::GetDescriptor())) {
+    LOGW("%{public}s dataParcel.WriteInterfaceToken(GetDescriptor()) return "
+         "false",
+         __func__);
+    return;
+  }
+  if (!dataParcel.WriteParcelable(&want)) {
+    return;
+  }
+  if (!dataParcel.WriteString(name)) {
+    return;
+  }
+  if (!dataParcel.WriteString(jsonPath)) {
+    return;
+  }
+  if (!dataParcel.WriteString(data)) {
+    return;
+  }
+  if (!dataParcel.WriteString(extraData)) {
+    return;
+  }
+  int32_t result = remote->SendRequest(IUIService::UI_SERVICE_PUSH_CALL_BACK,
+                                       dataParcel, reply, option);
+  if (result == ERR_NONE) {
+    LOGI("%{public}s SendRequest ok, retval is %d", __func__,
+         reply.ReadInt32());
+    return;
+  } else {
+    LOGW("%{public}s SendRequest error, result=%{public}d", __func__, result);
+    return;
+  }
 }
 
-void UIServiceProxy::OnRequestCallBack(const AAFwk::Want& want, const std::string& name, const std::string& data)
-{
-    auto remote = Remote();
-    if (remote == nullptr) {
-        return;
-    }
+void UIServiceProxy::OnRequestCallBack(const AAFwk::Want &want,
+                                       const std::string &name,
+                                       const std::string &data) {
+  auto remote = Remote();
+  if (remote == nullptr) {
+    return;
+  }
 
-    OHOS::MessageParcel dataParcel;
-    OHOS::MessageParcel reply;
-    OHOS::MessageOption option(MessageOption::TF_ASYNC);
+  OHOS::MessageParcel dataParcel;
+  OHOS::MessageParcel reply;
+  OHOS::MessageOption option(MessageOption::TF_ASYNC);
 
-    if (!dataParcel.WriteInterfaceToken(UIServiceProxy::GetDescriptor())) {
-        LOGW("%{public}s dataParcel.WriteInterfaceToken(GetDescriptor()) return false",
-            __func__);
-        return;
-    }
-    if (!dataParcel.WriteParcelable(&want)) {
-        return;
-    }
-    if (!dataParcel.WriteString(name)) {
-        return;
-    }
-    if (!dataParcel.WriteString(data)) {
-        return;
-    }
-    int32_t result = remote->SendRequest(IUIService::UI_SERVICE_REQUEST_CALL_BACK, dataParcel, reply, option);
-    if (result == ERR_NONE) {
-        LOGI("%{public}s SendRequest ok, retval is %d", __func__, reply.ReadInt32());
-        return;
-    } else {
-        LOGW("%{public}s SendRequest error, result=%{public}d", __func__, result);
-        return;
-    }
+  if (!dataParcel.WriteInterfaceToken(UIServiceProxy::GetDescriptor())) {
+    LOGW("%{public}s dataParcel.WriteInterfaceToken(GetDescriptor()) return "
+         "false",
+         __func__);
+    return;
+  }
+  if (!dataParcel.WriteParcelable(&want)) {
+    return;
+  }
+  if (!dataParcel.WriteString(name)) {
+    return;
+  }
+  if (!dataParcel.WriteString(data)) {
+    return;
+  }
+  int32_t result = remote->SendRequest(IUIService::UI_SERVICE_REQUEST_CALL_BACK,
+                                       dataParcel, reply, option);
+  if (result == ERR_NONE) {
+    LOGI("%{public}s SendRequest ok, retval is %d", __func__,
+         reply.ReadInt32());
+    return;
+  } else {
+    LOGW("%{public}s SendRequest error, result=%{public}d", __func__, result);
+    return;
+  }
 }
 
-void UIServiceProxy::OnReturnRequest(
-    const AAFwk::Want& want, const std::string& source, const std::string& data, const std::string& extraData)
-{
-    auto remote = Remote();
-    if (remote == nullptr) {
-        return;
-    }
+void UIServiceProxy::OnReturnRequest(const AAFwk::Want &want,
+                                     const std::string &source,
+                                     const std::string &data,
+                                     const std::string &extraData) {
+  auto remote = Remote();
+  if (remote == nullptr) {
+    return;
+  }
 
-    OHOS::MessageParcel dataParcel;
-    OHOS::MessageParcel reply;
-    OHOS::MessageOption option(MessageOption::TF_ASYNC);
+  OHOS::MessageParcel dataParcel;
+  OHOS::MessageParcel reply;
+  OHOS::MessageOption option(MessageOption::TF_ASYNC);
 
-    if (!dataParcel.WriteInterfaceToken(UIServiceProxy::GetDescriptor())) {
-        LOGW("%{public}s dataParcel.WriteInterfaceToken(GetDescriptor()) return false",
-            __func__);
-        return;
-    }
-    if (!dataParcel.WriteParcelable(&want)) {
-        return;
-    }
-    if (!dataParcel.WriteString(source)) {
-        return;
-    }
-    if (!dataParcel.WriteString(data)) {
-        return;
-    }
-    if (!dataParcel.WriteString(extraData)) {
-        return;
-    }
-    int32_t result = remote->SendRequest(IUIService::UI_SERVICE_RETURN_REQUEST, dataParcel, reply, option);
-    if (result == ERR_NONE) {
-        LOGI("%{public}s SendRequest ok, retval is %d", __func__, reply.ReadInt32());
-        return;
-    } else {
-        LOGW("%{public}s SendRequest error, result=%{public}d", __func__, result);
-        return;
-    }
+  if (!dataParcel.WriteInterfaceToken(UIServiceProxy::GetDescriptor())) {
+    LOGW("%{public}s dataParcel.WriteInterfaceToken(GetDescriptor()) return "
+         "false",
+         __func__);
+    return;
+  }
+  if (!dataParcel.WriteParcelable(&want)) {
+    return;
+  }
+  if (!dataParcel.WriteString(source)) {
+    return;
+  }
+  if (!dataParcel.WriteString(data)) {
+    return;
+  }
+  if (!dataParcel.WriteString(extraData)) {
+    return;
+  }
+  int32_t result = remote->SendRequest(IUIService::UI_SERVICE_RETURN_REQUEST,
+                                       dataParcel, reply, option);
+  if (result == ERR_NONE) {
+    LOGI("%{public}s SendRequest ok, retval is %d", __func__,
+         reply.ReadInt32());
+    return;
+  } else {
+    LOGW("%{public}s SendRequest error, result=%{public}d", __func__, result);
+    return;
+  }
 }
 } // namespace Ace
 } // namespace OHOS

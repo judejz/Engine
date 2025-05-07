@@ -27,15 +27,15 @@ namespace OHOS {
 namespace NetManagerStandard {
 class GetUidRxBytesContext final : public BaseContext {
 public:
-    GetUidRxBytesContext() = delete;
-    explicit GetUidRxBytesContext(napi_env env, EventManager *manager);
-    void ParseParams(napi_value *params, size_t paramsCount);
+  GetUidRxBytesContext() = delete;
+  explicit GetUidRxBytesContext(napi_env env, EventManager *manager);
+  void ParseParams(napi_value *params, size_t paramsCount);
 
-    uint32_t uid_ = 0;
-    uint64_t bytes64_ = 0;
+  uint32_t uid_ = 0;
+  uint64_t bytes64_ = 0;
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+  bool CheckParamsType(napi_value *params, size_t paramsCount);
 };
 
 using GetUidTxBytesContext = GetUidRxBytesContext;

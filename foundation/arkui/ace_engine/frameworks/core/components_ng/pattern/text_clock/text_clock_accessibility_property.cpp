@@ -20,12 +20,11 @@
 #include "core/components_ng/pattern/text_clock/text_clock_pattern.h"
 
 namespace OHOS::Ace::NG {
-std::string TextClockAccessibilityProperty::GetText() const
-{
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, "");
-    auto textLayoutProperty = frameNode->GetLayoutProperty<TextLayoutProperty>();
-    CHECK_NULL_RETURN(textLayoutProperty, "");
-    return textLayoutProperty->GetContentValue("");
+std::string TextClockAccessibilityProperty::GetText() const {
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, "");
+  auto textLayoutProperty = frameNode->GetLayoutProperty<TextLayoutProperty>();
+  CHECK_NULL_RETURN(textLayoutProperty, "");
+  return textLayoutProperty->GetContentValue("");
 }
 } // namespace OHOS::Ace::NG

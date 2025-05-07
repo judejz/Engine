@@ -24,23 +24,26 @@
 namespace OHOS::Ace {
 
 class JsMessageDispatcher : public virtual AceType {
-    DECLARE_ACE_TYPE(JsMessageDispatcher, AceType);
+  DECLARE_ACE_TYPE(JsMessageDispatcher, AceType);
 
 public:
-    JsMessageDispatcher() = default;
-    ~JsMessageDispatcher() override = default;
+  JsMessageDispatcher() = default;
+  ~JsMessageDispatcher() override = default;
 
 #if defined(PREVIEW)
-    virtual void CallCurlFunction(const RequestData requestData, int32_t callbackId) const = 0;
+  virtual void CallCurlFunction(const RequestData requestData,
+                                int32_t callbackId) const = 0;
 #endif
 
-    virtual void Dispatch(const std::string& channel, std::vector<uint8_t>&& data, int32_t id,
-        bool replyToComponent = false) const = 0;
+  virtual void Dispatch(const std::string &channel, std::vector<uint8_t> &&data,
+                        int32_t id, bool replyToComponent = false) const = 0;
 
-    virtual void DispatchSync(
-        const std::string& group, std::vector<uint8_t>&& data, uint8_t** resData, int64_t& position) const = 0;
+  virtual void DispatchSync(const std::string &group,
+                            std::vector<uint8_t> &&data, uint8_t **resData,
+                            int64_t &position) const = 0;
 
-    virtual void DispatchPluginError(int32_t callbackId, int32_t errorCode, std::string&& errorMessage) const = 0;
+  virtual void DispatchPluginError(int32_t callbackId, int32_t errorCode,
+                                   std::string &&errorMessage) const = 0;
 };
 
 } // namespace OHOS::Ace

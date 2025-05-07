@@ -24,33 +24,34 @@ namespace OHOS {
 namespace nmd {
 class FwmarkClient {
 public:
-    FwmarkClient();
-    ~FwmarkClient();
+  FwmarkClient();
+  ~FwmarkClient();
 
-    /**
-     * Binds {@code fd} to the network designated by {@code netId}.
-     *
-     * @param socketFd
-     * @param netId
-     *
-     * @return Return the return value of the netsys interface call
-     */
-    int32_t BindSocket(int32_t fd, uint32_t netId);
+  /**
+   * Binds {@code fd} to the network designated by {@code netId}.
+   *
+   * @param socketFd
+   * @param netId
+   *
+   * @return Return the return value of the netsys interface call
+   */
+  int32_t BindSocket(int32_t fd, uint32_t netId);
 
-    /**
-     * Protect {@code socketFd} to the network bypass VPN.
-     *
-     * @param socketFd
-     */
-    int32_t ProtectFromVpn(int32_t socketFd);
+  /**
+   * Protect {@code socketFd} to the network bypass VPN.
+   *
+   * @param socketFd
+   */
+  int32_t ProtectFromVpn(int32_t socketFd);
 
 private:
-    // Sends |data| to the fwmark network, along with |fd| as ancillary data using cmsg(3).
-    int32_t Send(FwmarkCommand *data, int32_t fd);
-    int32_t HandleError(int32_t ret, int32_t errorCode, int32_t sock);
+  // Sends |data| to the fwmark network, along with |fd| as ancillary data using
+  // cmsg(3).
+  int32_t Send(FwmarkCommand *data, int32_t fd);
+  int32_t HandleError(int32_t ret, int32_t errorCode, int32_t sock);
 };
 #ifdef __cplusplus
-    extern "C" int32_t BindSocket(int32_t fd, uint32_t netId);
+extern "C" int32_t BindSocket(int32_t fd, uint32_t netId);
 #endif
 } // namespace nmd
 } // namespace OHOS

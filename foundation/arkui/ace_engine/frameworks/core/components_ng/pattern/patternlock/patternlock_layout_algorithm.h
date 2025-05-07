@@ -22,21 +22,22 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT PatternLockLayoutAlgorithm : public BoxLayoutAlgorithm {
-    DECLARE_ACE_TYPE(PatternLockLayoutAlgorithm, BoxLayoutAlgorithm);
+  DECLARE_ACE_TYPE(PatternLockLayoutAlgorithm, BoxLayoutAlgorithm);
 
 public:
-    PatternLockLayoutAlgorithm() = default;
+  PatternLockLayoutAlgorithm() = default;
 
-    ~PatternLockLayoutAlgorithm() override = default;
+  ~PatternLockLayoutAlgorithm() override = default;
 
-    std::optional<SizeF> MeasureContent(
-        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper) override;
+  std::optional<SizeF>
+  MeasureContent(const LayoutConstraintF &contentConstraint,
+                 LayoutWrapper *layoutWrapper) override;
 
 private:
-    Dimension sideLength_;
-    void InitializeParam();
+  Dimension sideLength_;
+  void InitializeParam();
 
-    ACE_DISALLOW_COPY_AND_MOVE(PatternLockLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(PatternLockLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 

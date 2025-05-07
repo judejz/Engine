@@ -17,47 +17,32 @@
 
 #include "core/common/ai/image_analyzer_mgr.h"
 namespace OHOS::Ace {
-ImageAnalyzerMgr& ImageAnalyzerMgr::GetInstance()
-{
-    static ImageAnalyzerMgr instance;
-    return instance;
+ImageAnalyzerMgr &ImageAnalyzerMgr::GetInstance() {
+  static ImageAnalyzerMgr instance;
+  return instance;
 }
 
 ImageAnalyzerMgr::ImageAnalyzerMgr() {}
 
-bool ImageAnalyzerMgr::IsImageAnalyzerSupported()
-{
-    return false;
-}
-void ImageAnalyzerMgr::BuildNodeFunc(
-    void* pixelMap, void* config, ImageAnalyzerInnerConfig* uiConfig, void** overlayData)
-{
-}
-void ImageAnalyzerMgr::UpdateImage(
-    void** overlayData, void* pixelMap, void* config, ImageAnalyzerInnerConfig* uiConfig)
-{
-}
-void ImageAnalyzerMgr::UpdateConfig(void** overlayData, void* config)
-{
-}
-void ImageAnalyzerMgr::UpdateInnerConfig(void** overlayData, ImageAnalyzerInnerConfig* config)
-{
-}
-void ImageAnalyzerMgr::Release(void** overlayData)
-{
-}
-void ImageAnalyzerMgr::UpdatePressOverlay(void** overlayData, ImageAnalyzerInnerConfig* config)
-{
-}
-void ImageAnalyzerMgr::UpdateOverlayStatus(void** overlayData, ImageAnalyzerInnerConfig* config)
-{
-}
+bool ImageAnalyzerMgr::IsImageAnalyzerSupported() { return false; }
+void ImageAnalyzerMgr::BuildNodeFunc(void *pixelMap, void *config,
+                                     ImageAnalyzerInnerConfig *uiConfig,
+                                     void **overlayData) {}
+void ImageAnalyzerMgr::UpdateImage(void **overlayData, void *pixelMap,
+                                   void *config,
+                                   ImageAnalyzerInnerConfig *uiConfig) {}
+void ImageAnalyzerMgr::UpdateConfig(void **overlayData, void *config) {}
+void ImageAnalyzerMgr::UpdateInnerConfig(void **overlayData,
+                                         ImageAnalyzerInnerConfig *config) {}
+void ImageAnalyzerMgr::Release(void **overlayData) {}
+void ImageAnalyzerMgr::UpdatePressOverlay(void **overlayData,
+                                          ImageAnalyzerInnerConfig *config) {}
+void ImageAnalyzerMgr::UpdateOverlayStatus(void **overlayData,
+                                           ImageAnalyzerInnerConfig *config) {}
 
-void ImageAnalyzerMgr::UpdateOverlayActiveStatus(void** overlayData, bool status)
-{
-}
+void ImageAnalyzerMgr::UpdateOverlayActiveStatus(void **overlayData,
+                                                 bool status) {}
 
-void ImageAnalyzerMgr::UpdateAIButtonConfig(void** overlayData, AIButtonConfig* config)
-{
-}
-}
+void ImageAnalyzerMgr::UpdateAIButtonConfig(void **overlayData,
+                                            AIButtonConfig *config) {}
+} // namespace OHOS::Ace

@@ -20,39 +20,37 @@
 
 namespace OHOS::Ace::Framework {
 
-JSRenderingContextSettings::JSRenderingContextSettings()
-{
+JSRenderingContextSettings::JSRenderingContextSettings() {}
+
+void JSRenderingContextSettings::Constructor(const JSCallbackInfo &args) {
+  auto jsRenderingContextSettings =
+      Referenced::MakeRefPtr<JSRenderingContextSettings>();
+  jsRenderingContextSettings->IncRefCount();
+  args.SetReturnValue(Referenced::RawPtr(jsRenderingContextSettings));
+  bool anti = false;
+  bool alpha = false;
+  if (args.Length() > 0) {
+    JSViewAbstract::ParseJsBool(args[0], anti);
+  }
+  if (args.Length() > 1) {
+    JSViewAbstract::ParseJsBool(args[1], alpha);
+  }
+  jsRenderingContextSettings->SetAntialias(anti);
+  jsRenderingContextSettings->SetAlpha(alpha);
 }
 
-void JSRenderingContextSettings::Constructor(const JSCallbackInfo& args)
-{
-    auto jsRenderingContextSettings = Referenced::MakeRefPtr<JSRenderingContextSettings>();
-    jsRenderingContextSettings->IncRefCount();
-    args.SetReturnValue(Referenced::RawPtr(jsRenderingContextSettings));
-    bool anti = false;
-    bool alpha = false;
-    if (args.Length() > 0) {
-        JSViewAbstract::ParseJsBool(args[0], anti);
-    }
-    if (args.Length() > 1) {
-        JSViewAbstract::ParseJsBool(args[1], alpha);
-    }
-    jsRenderingContextSettings->SetAntialias(anti);
-    jsRenderingContextSettings->SetAlpha(alpha);
+void JSRenderingContextSettings::Destructor(
+    JSRenderingContextSettings *controller) {
+  if (controller != nullptr) {
+    controller->DecRefCount();
+  }
 }
 
-void JSRenderingContextSettings::Destructor(JSRenderingContextSettings* controller)
-{
-    if (controller != nullptr) {
-        controller->DecRefCount();
-    }
-}
-
-void JSRenderingContextSettings::JSBind(BindingTarget globalObj)
-{
-    JSClass<JSRenderingContextSettings>::Declare("RenderingContextSettings");
-    JSClass<JSRenderingContextSettings>::Bind(globalObj, JSRenderingContextSettings::Constructor,
-        JSRenderingContextSettings::Destructor);
+void JSRenderingContextSettings::JSBind(BindingTarget globalObj) {
+  JSClass<JSRenderingContextSettings>::Declare("RenderingContextSettings");
+  JSClass<JSRenderingContextSettings>::Bind(
+      globalObj, JSRenderingContextSettings::Constructor,
+      JSRenderingContextSettings::Destructor);
 }
 
 } // namespace OHOS::Ace::Framework

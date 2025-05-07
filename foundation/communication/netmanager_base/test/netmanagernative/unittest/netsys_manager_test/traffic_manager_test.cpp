@@ -25,10 +25,10 @@ using namespace testing::ext;
 
 class TrafficManagerTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
 };
 
 void TrafficManagerTest::SetUpTestCase() {}
@@ -39,30 +39,26 @@ void TrafficManagerTest::SetUp() {}
 
 void TrafficManagerTest::TearDown() {}
 
-HWTEST_F(TrafficManagerTest, GetInterfaceTraffic001, TestSize.Level1)
-{
-    std::string ifName = "test0";
-    TrafficStatsParcel tmpData = TrafficManager::GetInterfaceTraffic(ifName);
-    EXPECT_EQ(tmpData.rxBytes, 0);
+HWTEST_F(TrafficManagerTest, GetInterfaceTraffic001, TestSize.Level1) {
+  std::string ifName = "test0";
+  TrafficStatsParcel tmpData = TrafficManager::GetInterfaceTraffic(ifName);
+  EXPECT_EQ(tmpData.rxBytes, 0);
 }
 
-HWTEST_F(TrafficManagerTest, GetInterfaceTraffic002, TestSize.Level1)
-{
-    std::string ifName = "eth0";
-    TrafficStatsParcel tmpData = TrafficManager::GetInterfaceTraffic(ifName);
-    EXPECT_GE(tmpData.rxBytes, 0);
+HWTEST_F(TrafficManagerTest, GetInterfaceTraffic002, TestSize.Level1) {
+  std::string ifName = "eth0";
+  TrafficStatsParcel tmpData = TrafficManager::GetInterfaceTraffic(ifName);
+  EXPECT_GE(tmpData.rxBytes, 0);
 }
 
-HWTEST_F(TrafficManagerTest, GetAllTxTraffic001, TestSize.Level1)
-{
-    long allTxBytes = TrafficManager::GetAllTxTraffic();
-    EXPECT_GE(allTxBytes, 0);
+HWTEST_F(TrafficManagerTest, GetAllTxTraffic001, TestSize.Level1) {
+  long allTxBytes = TrafficManager::GetAllTxTraffic();
+  EXPECT_GE(allTxBytes, 0);
 }
 
-HWTEST_F(TrafficManagerTest, GetAllRxTraffic001, TestSize.Level1)
-{
-    long allRxBytes = TrafficManager::GetAllRxTraffic();
-    EXPECT_GE(allRxBytes, 0);
+HWTEST_F(TrafficManagerTest, GetAllRxTraffic001, TestSize.Level1) {
+  long allRxBytes = TrafficManager::GetAllRxTraffic();
+  EXPECT_GE(allRxBytes, 0);
 }
 } // namespace nmd
 } // namespace OHOS

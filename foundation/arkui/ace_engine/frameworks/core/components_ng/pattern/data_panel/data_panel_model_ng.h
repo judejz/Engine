@@ -16,35 +16,41 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_DATA_PANEL_MODEL_NG_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_DATA_PANEL_MODEL_NG_H
 
-#include "core/components_ng/pattern/data_panel/data_panel_model.h"
 #include "core/components_ng/base/common_configuration.h"
+#include "core/components_ng/pattern/data_panel/data_panel_model.h"
 
 namespace OHOS::Ace::NG {
 class DataPanelConfiguration : public CommonConfiguration {
-    public:
-        DataPanelConfiguration(std::vector<double>& values, double maxValue, bool enabled)
-            : CommonConfiguration(enabled), values_(values), maxValue_(maxValue)
-        {}
-        std::vector<double>& values_;
-        double maxValue_;
+public:
+  DataPanelConfiguration(std::vector<double> &values, double maxValue,
+                         bool enabled)
+      : CommonConfiguration(enabled), values_(values), maxValue_(maxValue) {}
+  std::vector<double> &values_;
+  double maxValue_;
 };
-using DataPanelMakeCallback =
-    std::function<RefPtr<FrameNode>(const DataPanelConfiguration& dataPanelConfiguration)>;
+using DataPanelMakeCallback = std::function<RefPtr<FrameNode>(
+    const DataPanelConfiguration &dataPanelConfiguration)>;
 class ACE_EXPORT DataPanelModelNG : public OHOS::Ace::DataPanelModel {
 public:
-    void Create(const std::vector<double>& values, double max, int32_t dataPanelType) override;
-    void SetEffect(bool isCloseEffect) override;
-    void SetValueColors(const std::vector<Gradient>& valueColors) override;
-    void SetTrackBackground(const Color& trackBackgroundColor) override;
-    void SetStrokeWidth(const Dimension& strokeWidth) override;
-    void SetShadowOption(const DataPanelShadow& shadowOption) override;
+  void Create(const std::vector<double> &values, double max,
+              int32_t dataPanelType) override;
+  void SetEffect(bool isCloseEffect) override;
+  void SetValueColors(const std::vector<Gradient> &valueColors) override;
+  void SetTrackBackground(const Color &trackBackgroundColor) override;
+  void SetStrokeWidth(const Dimension &strokeWidth) override;
+  void SetShadowOption(const DataPanelShadow &shadowOption) override;
 
-    static void SetCloseEffect(FrameNode* frameNode, bool isClose);
-    static void SetTrackBackground(FrameNode* frameNode, const Color& trackBackgroundColor);
-    static void SetStrokeWidth(FrameNode* frameNode, const Dimension& strokeWidth);
-    static void SetShadowOption(FrameNode* frameNode, const DataPanelShadow& shadowOption);
-    static void SetValueColors(FrameNode* frameNode, const std::vector<Gradient>& valueColors);
-    static void SetBuilderFunc(FrameNode* frameNode, NG::DataPanelMakeCallback&& jsMake);
+  static void SetCloseEffect(FrameNode *frameNode, bool isClose);
+  static void SetTrackBackground(FrameNode *frameNode,
+                                 const Color &trackBackgroundColor);
+  static void SetStrokeWidth(FrameNode *frameNode,
+                             const Dimension &strokeWidth);
+  static void SetShadowOption(FrameNode *frameNode,
+                              const DataPanelShadow &shadowOption);
+  static void SetValueColors(FrameNode *frameNode,
+                             const std::vector<Gradient> &valueColors);
+  static void SetBuilderFunc(FrameNode *frameNode,
+                             NG::DataPanelMakeCallback &&jsMake);
 };
 } // namespace OHOS::Ace::NG
 

@@ -13,60 +13,61 @@
  * limitations under the License.
  */
 
-#include "base/utils/utils.h"
 #include "storage_impl.h"
+#include "base/utils/utils.h"
 
 namespace OHOS::Ace {
-std::shared_ptr<NativePreferences::Preferences> StorageImpl::GetPreference(const std::string& fileName)
-{
-    auto it = preferences_.find(fileName);
-    if (it != preferences_.end()) {
-        return it->second;
-    }
-    auto pref = NativePreferences::PreferencesHelper::GetPreferences(fileName, errCode_);
-    preferences_.insert(std::make_pair(fileName, pref));
-    return pref;
+std::shared_ptr<NativePreferences::Preferences>
+StorageImpl::GetPreference(const std::string &fileName) {
+  auto it = preferences_.find(fileName);
+  if (it != preferences_.end()) {
+    return it->second;
+  }
+  auto pref =
+      NativePreferences::PreferencesHelper::GetPreferences(fileName, errCode_);
+  preferences_.insert(std::make_pair(fileName, pref));
+  return pref;
 }
 
-void StorageImpl::SetString(const std::string& key, const std::string& value)
-{
-    std::shared_ptr<NativePreferences::Preferences> pref = GetPreference(fileName_);
-    CHECK_NULL_VOID(pref);
-    TAG_LOGD(AceLogTag::ACE_STATE_MGMT, "Set preference with key %{public}s, value %{public}s",
-        key.c_str(), value.c_str());
-    pref->PutString(key, value);
-    pref->Flush();
+void StorageImpl::SetString(const std::string &key, const std::string &value) {
+  std::shared_ptr<NativePreferences::Preferences> pref =
+      GetPreference(fileName_);
+  CHECK_NULL_VOID(pref);
+  TAG_LOGD(AceLogTag::ACE_STATE_MGMT,
+           "Set preference with key %{public}s, value %{public}s", key.c_str(),
+           value.c_str());
+  pref->PutString(key, value);
+  pref->Flush();
 }
 
-std::string StorageImpl::GetString(const std::string& key)
-{
-    std::shared_ptr<NativePreferences::Preferences> pref = GetPreference(fileName_);
-    CHECK_NULL_RETURN(pref, "");
-    LOGD("Get preference with key %{public}s", key.c_str());
-    return pref->GetString(key, "");
+std::string StorageImpl::GetString(const std::string &key) {
+  std::shared_ptr<NativePreferences::Preferences> pref =
+      GetPreference(fileName_);
+  CHECK_NULL_RETURN(pref, "");
+  LOGD("Get preference with key %{public}s", key.c_str());
+  return pref->GetString(key, "");
 }
 
-void StorageImpl::Clear()
-{
-    std::shared_ptr<NativePreferences::Preferences> pref = GetPreference(fileName_);
-    CHECK_NULL_VOID(pref);
-    pref->Clear();
-    LOGD("StorageImpl: Clear preferences");
-    NativePreferences::PreferencesHelper::DeletePreferences(fileName_);
-    preferences_.erase(fileName_);
+void StorageImpl::Clear() {
+  std::shared_ptr<NativePreferences::Preferences> pref =
+      GetPreference(fileName_);
+  CHECK_NULL_VOID(pref);
+  pref->Clear();
+  LOGD("StorageImpl: Clear preferences");
+  NativePreferences::PreferencesHelper::DeletePreferences(fileName_);
+  preferences_.erase(fileName_);
 }
 
-void StorageImpl::Delete(const std::string& key)
-{
-    std::shared_ptr<NativePreferences::Preferences> pref = GetPreference(fileName_);
-    CHECK_NULL_VOID(pref);
-    LOGD("StorageImpl: Delete preference with key %{public}s", key.c_str());
-    pref->Delete(key);
-    pref->FlushSync();
+void StorageImpl::Delete(const std::string &key) {
+  std::shared_ptr<NativePreferences::Preferences> pref =
+      GetPreference(fileName_);
+  CHECK_NULL_VOID(pref);
+  LOGD("StorageImpl: Delete preference with key %{public}s", key.c_str());
+  pref->Delete(key);
+  pref->FlushSync();
 }
 
-RefPtr<Storage> StorageProxyImpl::GetStorage() const
-{
-    return AceType::MakeRefPtr<StorageImpl>();
+RefPtr<Storage> StorageProxyImpl::GetStorage() const {
+  return AceType::MakeRefPtr<StorageImpl>();
 }
 } // namespace OHOS::Ace

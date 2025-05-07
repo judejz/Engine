@@ -20,62 +20,57 @@
 #include <unordered_map>
 
 namespace OHOS::Rosen {
-template<typename ValueType>
-class HgmLRUCache {
+template <typename ValueType> class HgmLRUCache {
 public:
-    using Value = ValueType;
-    explicit HgmLRUCache(uint32_t capacity) : capacity_(capacity) {}
-    virtual ~HgmLRUCache() = default;
+  using Value = ValueType;
+  explicit HgmLRUCache(uint32_t capacity) : capacity_(capacity) {}
+  virtual ~HgmLRUCache() = default;
 
-    bool Existed(Value value) const
-    {
-        return searchHelper_.find(value) != searchHelper_.end();
+  bool Existed(Value value) const {
+    return searchHelper_.find(value) != searchHelper_.end();
+  }
+
+  void Put(Value value) {
+    if (capacity_ == 0) {
+      return;
     }
+    if (auto iter = searchHelper_.find(value); iter != searchHelper_.end()) {
+      // exist: move to head
+      valueCache_.erase(iter->second);
+      valueCache_.push_front(value);
+      searchHelper_[value] = valueCache_.begin();
+    } else if (valueCache_.size() >= capacity_) {
+      // full: remove least recently used
+      searchHelper_.erase(valueCache_.back());
+      valueCache_.pop_back();
 
-    void Put(Value value)
-    {
-        if (capacity_ == 0) {
-            return;
-        }
-        if (auto iter = searchHelper_.find(value); iter != searchHelper_.end()) {
-            // exist: move to head
-            valueCache_.erase(iter->second);
-            valueCache_.push_front(value);
-            searchHelper_[value] = valueCache_.begin();
-        } else if (valueCache_.size() >= capacity_) {
-            // full: remove least recently used
-            searchHelper_.erase(valueCache_.back());
-            valueCache_.pop_back();
-
-            valueCache_.push_front(value);
-            searchHelper_[value] = valueCache_.begin();
-        } else {
-            // add
-            valueCache_.push_front(value);
-            searchHelper_[value] = valueCache_.begin();
-        }
+      valueCache_.push_front(value);
+      searchHelper_[value] = valueCache_.begin();
+    } else {
+      // add
+      valueCache_.push_front(value);
+      searchHelper_[value] = valueCache_.begin();
     }
+  }
 
-    void Erase(Value value)
-    {
-        if (auto iter = searchHelper_.find(value); iter != searchHelper_.end()) {
-            valueCache_.erase(iter->second);
-            searchHelper_.erase(iter);
-        }
+  void Erase(Value value) {
+    if (auto iter = searchHelper_.find(value); iter != searchHelper_.end()) {
+      valueCache_.erase(iter->second);
+      searchHelper_.erase(iter);
     }
+  }
 
-    void Clear()
-    {
-        valueCache_.clear();
-        searchHelper_.clear();
-    }
+  void Clear() {
+    valueCache_.clear();
+    searchHelper_.clear();
+  }
 
-    size_t Size() { return valueCache_.size(); }
+  size_t Size() { return valueCache_.size(); }
 
 private:
-    uint32_t capacity_;
-    typename std::list<Value> valueCache_;
-    std::unordered_map<Value, typename std::list<Value>::iterator> searchHelper_;
+  uint32_t capacity_;
+  typename std::list<Value> valueCache_;
+  std::unordered_map<Value, typename std::list<Value>::iterator> searchHelper_;
 };
-}
+} // namespace OHOS::Rosen
 #endif // HGM_LRU_CACHE_H

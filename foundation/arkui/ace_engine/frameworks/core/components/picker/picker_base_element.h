@@ -22,12 +22,12 @@
 namespace OHOS::Ace {
 
 class PickerBaseElement : public SoleChildElement, public FlushEvent {
-    DECLARE_ACE_TYPE(PickerBaseElement, SoleChildElement, FlushEvent);
+  DECLARE_ACE_TYPE(PickerBaseElement, SoleChildElement, FlushEvent);
 
 public:
-    void Update() override;
-    void OnPostFlush() override;
-    void PerformBuild() override;
+  void Update() override;
+  void OnPostFlush() override;
+  void PerformBuild() override;
 };
 
 } // namespace OHOS::Ace

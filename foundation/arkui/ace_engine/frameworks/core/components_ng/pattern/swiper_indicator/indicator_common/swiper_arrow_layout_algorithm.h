@@ -25,14 +25,14 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT SwiperArrowLayoutAlgorithm : public BoxLayoutAlgorithm {
-    DECLARE_ACE_TYPE(SwiperArrowLayoutAlgorithm, BoxLayoutAlgorithm);
+  DECLARE_ACE_TYPE(SwiperArrowLayoutAlgorithm, BoxLayoutAlgorithm);
 
 public:
-    SwiperArrowLayoutAlgorithm() = default;
-    ~SwiperArrowLayoutAlgorithm() override = default;
+  SwiperArrowLayoutAlgorithm() = default;
+  ~SwiperArrowLayoutAlgorithm() override = default;
 
-    void Measure(LayoutWrapper* layoutWrapper) override;
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  void Measure(LayoutWrapper *layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SWIPER_INDICATOR_SWIPER_ARROW_LAYOUT_ALGORITHM_H

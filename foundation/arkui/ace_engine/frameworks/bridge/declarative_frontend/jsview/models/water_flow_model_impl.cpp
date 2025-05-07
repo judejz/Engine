@@ -19,97 +19,87 @@
 #include "core/components_v2/water_flow/water_flow_component.h"
 
 namespace OHOS::Ace::Framework {
-void WaterFlowModelImpl::Create()
-{
-    std::list<RefPtr<Component>> componentChildren;
-    auto waterflowComponent = AceType::MakeRefPtr<V2::WaterFlowComponent>(componentChildren);
+void WaterFlowModelImpl::Create() {
+  std::list<RefPtr<Component>> componentChildren;
+  auto waterflowComponent =
+      AceType::MakeRefPtr<V2::WaterFlowComponent>(componentChildren);
+  CHECK_NULL_VOID(waterflowComponent);
+  ViewStackProcessor::GetInstance()->Push(waterflowComponent);
+}
+
+void WaterFlowModelImpl::SetFooter(std::function<void()> &&footer) {
+  if (footer) {
+    auto waterflowComponent = AceType::DynamicCast<V2::WaterFlowComponent>(
+        ViewStackProcessor::GetInstance()->GetMainComponent());
     CHECK_NULL_VOID(waterflowComponent);
-    ViewStackProcessor::GetInstance()->Push(waterflowComponent);
+    ScopedViewStackProcessor builderViewStackProcessor;
+    footer();
+    RefPtr<Component> customComponent =
+        ViewStackProcessor::GetInstance()->Finish();
+    waterflowComponent->SetFooterComponent(customComponent);
+  }
 }
 
-void WaterFlowModelImpl::SetFooter(std::function<void()>&& footer)
-{
-    if (footer) {
-        auto waterflowComponent =
-            AceType::DynamicCast<V2::WaterFlowComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-        CHECK_NULL_VOID(waterflowComponent);
-        ScopedViewStackProcessor builderViewStackProcessor;
-        footer();
-        RefPtr<Component> customComponent = ViewStackProcessor::GetInstance()->Finish();
-        waterflowComponent->SetFooterComponent(customComponent);
-    }
+RefPtr<ScrollControllerBase> WaterFlowModelImpl::CreateScrollController() {
+  return AceType::MakeRefPtr<V2::WaterFlowPositionController>();
 }
 
-RefPtr<ScrollControllerBase> WaterFlowModelImpl::CreateScrollController()
-{
-    return AceType::MakeRefPtr<V2::WaterFlowPositionController>();
+RefPtr<ScrollProxy> WaterFlowModelImpl::CreateScrollBarProxy() {
+  return AceType::MakeRefPtr<ScrollBarProxy>();
 }
 
-RefPtr<ScrollProxy> WaterFlowModelImpl::CreateScrollBarProxy()
-{
-    return AceType::MakeRefPtr<ScrollBarProxy>();
+void WaterFlowModelImpl::SetScroller(RefPtr<ScrollControllerBase> scroller,
+                                     RefPtr<ScrollProxy> proxy) {
+  auto waterflowScroller =
+      AceType::DynamicCast<V2::WaterFlowPositionController>(scroller);
+  JSViewSetProperty(&V2::WaterFlowComponent::SetController, waterflowScroller);
+  auto scrollBarProxy = AceType::DynamicCast<ScrollBarProxy>(proxy);
+  JSViewSetProperty(&V2::WaterFlowComponent::SetScrollBarProxy, scrollBarProxy);
 }
 
-void WaterFlowModelImpl::SetScroller(RefPtr<ScrollControllerBase> scroller, RefPtr<ScrollProxy> proxy)
-{
-    auto waterflowScroller = AceType::DynamicCast<V2::WaterFlowPositionController>(scroller);
-    JSViewSetProperty(&V2::WaterFlowComponent::SetController, waterflowScroller);
-    auto scrollBarProxy = AceType::DynamicCast<ScrollBarProxy>(proxy);
-    JSViewSetProperty(&V2::WaterFlowComponent::SetScrollBarProxy, scrollBarProxy);
+void WaterFlowModelImpl::SetColumnsTemplate(const std::string &value) {
+  JSViewSetProperty(&V2::WaterFlowComponent::SetColumnsArgs, value);
 }
 
-void WaterFlowModelImpl::SetColumnsTemplate(const std::string& value)
-{
-    JSViewSetProperty(&V2::WaterFlowComponent::SetColumnsArgs, value);
+void WaterFlowModelImpl::SetRowsTemplate(const std::string &value) {
+  JSViewSetProperty(&V2::WaterFlowComponent::SetRowsArgs, value);
 }
 
-void WaterFlowModelImpl::SetRowsTemplate(const std::string& value)
-{
-    JSViewSetProperty(&V2::WaterFlowComponent::SetRowsArgs, value);
+void WaterFlowModelImpl::SetItemMinWidth(const Dimension &minWidth) {
+  JSViewSetProperty(&V2::WaterFlowComponent::SetMinWidth, minWidth);
 }
 
-void WaterFlowModelImpl::SetItemMinWidth(const Dimension& minWidth)
-{
-    JSViewSetProperty(&V2::WaterFlowComponent::SetMinWidth, minWidth);
+void WaterFlowModelImpl::SetItemMinHeight(const Dimension &minHeight) {
+  JSViewSetProperty(&V2::WaterFlowComponent::SetMinHeight, minHeight);
 }
 
-void WaterFlowModelImpl::SetItemMinHeight(const Dimension& minHeight)
-{
-    JSViewSetProperty(&V2::WaterFlowComponent::SetMinHeight, minHeight);
+void WaterFlowModelImpl::SetItemMaxWidth(const Dimension &maxWidth) {
+  JSViewSetProperty(&V2::WaterFlowComponent::SetMaxWidth, maxWidth);
 }
 
-void WaterFlowModelImpl::SetItemMaxWidth(const Dimension& maxWidth)
-{
-    JSViewSetProperty(&V2::WaterFlowComponent::SetMaxWidth, maxWidth);
+void WaterFlowModelImpl::SetItemMaxHeight(const Dimension &maxHeight) {
+  JSViewSetProperty(&V2::WaterFlowComponent::SetMaxHeight, maxHeight);
 }
 
-void WaterFlowModelImpl::SetItemMaxHeight(const Dimension& maxHeight)
-{
-    JSViewSetProperty(&V2::WaterFlowComponent::SetMaxHeight, maxHeight);
+void WaterFlowModelImpl::SetColumnsGap(const Dimension &value) {
+  JSViewSetProperty(&V2::WaterFlowComponent::SetColumnsGap, value);
 }
 
-void WaterFlowModelImpl::SetColumnsGap(const Dimension& value)
-{
-    JSViewSetProperty(&V2::WaterFlowComponent::SetColumnsGap, value);
+void WaterFlowModelImpl::SetRowsGap(const Dimension &value) {
+  JSViewSetProperty(&V2::WaterFlowComponent::SetRowsGap, value);
 }
 
-void WaterFlowModelImpl::SetRowsGap(const Dimension& value)
-{
-    JSViewSetProperty(&V2::WaterFlowComponent::SetRowsGap, value);
+void WaterFlowModelImpl::SetLayoutDirection(FlexDirection value) {
+  JSViewSetProperty(&V2::WaterFlowComponent::SetLayoutDirection, value);
 }
 
-void WaterFlowModelImpl::SetLayoutDirection(FlexDirection value)
-{
-    JSViewSetProperty(&V2::WaterFlowComponent::SetLayoutDirection, value);
+void WaterFlowModelImpl::SetOnReachStart(OnReachEvent &&onReachStart) {
+  JSViewSetProperty(&V2::WaterFlowComponent::SetOnReachStart,
+                    std::move(onReachStart));
 }
 
-void WaterFlowModelImpl::SetOnReachStart(OnReachEvent&& onReachStart)
-{
-    JSViewSetProperty(&V2::WaterFlowComponent::SetOnReachStart, std::move(onReachStart));
-}
-
-void WaterFlowModelImpl::SetOnReachEnd(OnReachEvent&& onReachEnd)
-{
-    JSViewSetProperty(&V2::WaterFlowComponent::SetOnReachEnd, std::move(onReachEnd));
+void WaterFlowModelImpl::SetOnReachEnd(OnReachEvent &&onReachEnd) {
+  JSViewSetProperty(&V2::WaterFlowComponent::SetOnReachEnd,
+                    std::move(onReachEnd));
 }
 } // namespace OHOS::Ace::Framework

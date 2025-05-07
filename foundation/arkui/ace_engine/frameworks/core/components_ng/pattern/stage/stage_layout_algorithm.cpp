@@ -20,25 +20,25 @@
 #include "core/pipeline_ng/pipeline_context.h"
 
 namespace OHOS::Ace::NG {
-void StageLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
-{
-    // apply safe area to page nodes
-    auto layoutConstraint = layoutWrapper->GetLayoutProperty()->CreateChildConstraint();
-    auto pipeline = PipelineContext::GetCurrentContext();
-    childInsets_ = pipeline->GetSafeArea();
-    LayoutWrapper::ApplySafeArea(childInsets_, layoutConstraint);
-    for (auto&& child : layoutWrapper->GetAllChildrenWithBuild()) {
-        child->Measure(layoutConstraint);
-    }
-    PerformMeasureSelf(layoutWrapper);
+void StageLayoutAlgorithm::Measure(LayoutWrapper *layoutWrapper) {
+  // apply safe area to page nodes
+  auto layoutConstraint =
+      layoutWrapper->GetLayoutProperty()->CreateChildConstraint();
+  auto pipeline = PipelineContext::GetCurrentContext();
+  childInsets_ = pipeline->GetSafeArea();
+  LayoutWrapper::ApplySafeArea(childInsets_, layoutConstraint);
+  for (auto &&child : layoutWrapper->GetAllChildrenWithBuild()) {
+    child->Measure(layoutConstraint);
+  }
+  PerformMeasureSelf(layoutWrapper);
 }
 
-void StageLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
-{
-    PerformLayout(layoutWrapper);
-    for (auto&& child : layoutWrapper->GetAllChildrenWithBuild()) {
-        child->GetGeometryNode()->SetFrameOffset(OffsetF(childInsets_.left_.Length(), childInsets_.top_.Length()));
-        child->Layout();
-    }
+void StageLayoutAlgorithm::Layout(LayoutWrapper *layoutWrapper) {
+  PerformLayout(layoutWrapper);
+  for (auto &&child : layoutWrapper->GetAllChildrenWithBuild()) {
+    child->GetGeometryNode()->SetFrameOffset(
+        OffsetF(childInsets_.left_.Length(), childInsets_.top_.Length()));
+    child->Layout();
+  }
 }
 } // namespace OHOS::Ace::NG

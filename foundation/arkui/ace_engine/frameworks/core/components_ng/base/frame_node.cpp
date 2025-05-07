@@ -15,9 +15,9 @@
 
 #include "core/components_ng/base/frame_node.h"
 
-#include <cstdint>
 #include "base/geometry/ng/rect_t.h"
 #include "core/pipeline/base/element_register.h"
+#include <cstdint>
 
 #if !defined(PREVIEW) && !defined(ACE_UNITTEST) && defined(OHOS_PLATFORM)
 #include "interfaces/inner_api/ui_session/ui_session_manager.h"
@@ -106,5004 +106,5141 @@ constexpr int32_t MIN_OPINC_AREA = 10000;
 } // namespace
 namespace OHOS::Ace::NG {
 
-const std::set<std::string> FrameNode::layoutTags_ = { "Flex", "Stack", "Row", "Column", "WindowScene", "root",
-    "__Common__", "Swiper", "Grid", "GridItem", "page", "stage", "FormComponent", "Tabs", "TabContent" };
+const std::set<std::string> FrameNode::layoutTags_ = {
+    "Flex", "Stack",      "Row",           "Column", "WindowScene",
+    "root", "__Common__", "Swiper",        "Grid",   "GridItem",
+    "page", "stage",      "FormComponent", "Tabs",   "TabContent"};
 
 class FrameNode::FrameProxy final : public RecursiveLock {
 public:
-    struct FrameChildNode {
-        RefPtr<UINode> node;
-        uint32_t startIndex = 0;
-        uint32_t count = 0;
-    };
+  struct FrameChildNode {
+    RefPtr<UINode> node;
+    uint32_t startIndex = 0;
+    uint32_t count = 0;
+  };
 
-    void Lock() override
-    {
-        ++inUse_;
-    }
+  void Lock() override { ++inUse_; }
 
-    void Unlock() override
-    {
-        --inUse_;
-        if (!inUse_ && delayReset_) {
-            auto it = &hostNode_->frameProxy_;
-            while ((*it)) {
-                if (this == (*it)->prevFrameProxy_.get()) {
-                    auto me = std::move((*it)->prevFrameProxy_);
-                    (*it)->prevFrameProxy_ = std::move(me->prevFrameProxy_);
-                    break;
-                }
-                it = &(*it)->prevFrameProxy_;
-            }
+  void Unlock() override {
+    --inUse_;
+    if (!inUse_ && delayReset_) {
+      auto it = &hostNode_->frameProxy_;
+      while ((*it)) {
+        if (this == (*it)->prevFrameProxy_.get()) {
+          auto me = std::move((*it)->prevFrameProxy_);
+          (*it)->prevFrameProxy_ = std::move(me->prevFrameProxy_);
+          break;
         }
+        it = &(*it)->prevFrameProxy_;
+      }
     }
+  }
 
-    RecursionGuard GetGuard()
-    {
-        return RecursionGuard(*this);
+  RecursionGuard GetGuard() { return RecursionGuard(*this); }
+
+  explicit FrameProxy(FrameNode *frameNode) : hostNode_(frameNode) {
+    prevFrameProxy_ = std::move(hostNode_->frameProxy_);
+    if (prevFrameProxy_ && !prevFrameProxy_->needResetChild_) {
+      children_ = prevFrameProxy_->children_;
+      cursor_ = children_.end();
+      if (prevFrameProxy_->cursor_ != prevFrameProxy_->children_.end()) {
+        cursor_ = std::find_if(
+            children_.begin(), children_.end(), [this](FrameChildNode &node) {
+              return prevFrameProxy_->cursor_->node == node.node;
+            });
+      }
     }
+  }
 
-    explicit FrameProxy(FrameNode* frameNode) : hostNode_(frameNode)
-    {
-        prevFrameProxy_ = std::move(hostNode_->frameProxy_);
-        if (prevFrameProxy_ && !prevFrameProxy_->needResetChild_) {
-            children_ = prevFrameProxy_->children_;
-            cursor_ = children_.end();
-            if (prevFrameProxy_->cursor_ != prevFrameProxy_->children_.end()) {
-                cursor_ = std::find_if(children_.begin(), children_.end(),
-                    [this](FrameChildNode& node) { return prevFrameProxy_->cursor_->node == node.node; });
-            }
-        }
+  void Build() {
+    if (hostNode_ == nullptr || !children_.empty()) {
+      return;
     }
+    totalCount_ = 0;
+    auto children = hostNode_->GetChildren();
+    int32_t startIndex = 0;
+    int32_t count = 0;
+    for (const auto &child : children) {
+      count = child->FrameCount();
+      child->SetNodeIndexOffset(startIndex, count);
+      children_.push_back({child, startIndex, count});
+      startIndex += count;
+      totalCount_ += count;
+    }
+    cursor_ = children_.begin();
+  }
 
-    void Build()
-    {
-        if (hostNode_ == nullptr || !children_.empty()) {
-            return;
-        }
-        totalCount_ = 0;
-        auto children = hostNode_->GetChildren();
-        int32_t startIndex = 0;
-        int32_t count = 0;
-        for (const auto& child : children) {
-            count = child->FrameCount();
-            child->SetNodeIndexOffset(startIndex, count);
-            children_.push_back({ child, startIndex, count });
-            startIndex += count;
-            totalCount_ += count;
-        }
+  static void
+  AddFrameNode(const RefPtr<UINode> &UiNode,
+               std::list<RefPtr<LayoutWrapper>> &allFrameNodeChildren,
+               std::map<uint32_t, RefPtr<LayoutWrapper>> &partFrameNodeChildren,
+               uint32_t &count) {
+    auto frameNode = AceType::DynamicCast<FrameNode>(UiNode);
+    if (frameNode) {
+      allFrameNodeChildren.emplace_back(frameNode);
+      partFrameNodeChildren[count++] = frameNode;
+      return;
+    }
+    auto lazyForEachNode = AceType::DynamicCast<LazyForEachNode>(UiNode);
+    auto repeatVirtualScrollNode =
+        AceType::DynamicCast<RepeatVirtualScrollNode>(UiNode);
+    if (lazyForEachNode) {
+      lazyForEachNode->BuildAllChildren();
+    } else if (repeatVirtualScrollNode) {
+      TAG_LOGE(AceLogTag::ACE_REPEAT,
+               "repeatVirtualScroll not support in non scoll container!");
+    } else {
+      auto customNode = AceType::DynamicCast<CustomNode>(UiNode);
+      if (customNode) {
+        customNode->Render();
+      }
+    }
+    for (const auto &child : UiNode->GetChildren()) {
+      auto frameNode = AceType::DynamicCast<FrameNode>(child);
+      if (frameNode) {
+        allFrameNodeChildren.emplace_back(frameNode);
+        partFrameNodeChildren[count++] = frameNode;
+        continue;
+      }
+      AddFrameNode(child, allFrameNodeChildren, partFrameNodeChildren, count);
+    }
+  }
+
+  ChildrenListWithGuard GetAllFrameChildren() {
+    auto guard = GetGuard();
+    if (allFrameNodeChildren_.empty()) {
+      Build();
+      uint32_t count = 0;
+      for (const auto &child : children_) {
+        AddFrameNode(child.node, allFrameNodeChildren_, partFrameNodeChildren_,
+                     count);
+      }
+    }
+    return ChildrenListWithGuard(allFrameNodeChildren_, *this);
+  }
+
+  ChildrenListWithGuard GetCurrentFrameChildren() {
+    auto guard = GetGuard();
+    return ChildrenListWithGuard(allFrameNodeChildren_, *this);
+  }
+
+  RefPtr<LayoutWrapper> FindFrameNodeByIndex(uint32_t index, bool needBuild,
+                                             bool isCache,
+                                             bool addToRenderTree) {
+    while (cursor_ != children_.end()) {
+      if (cursor_->startIndex > index) {
+        cursor_--;
+        continue;
+      }
+
+      if (cursor_->startIndex + cursor_->count > index) {
+        auto frameNode =
+            AceType::DynamicCast<FrameNode>(cursor_->node->GetFrameChildByIndex(
+                index - cursor_->startIndex, needBuild, isCache,
+                addToRenderTree));
+        return frameNode;
+      }
+      cursor_++;
+      if (cursor_ == children_.end()) {
         cursor_ = children_.begin();
-    }
-
-    static void AddFrameNode(const RefPtr<UINode>& UiNode, std::list<RefPtr<LayoutWrapper>>& allFrameNodeChildren,
-        std::map<uint32_t, RefPtr<LayoutWrapper>>& partFrameNodeChildren, uint32_t& count)
-    {
-        auto frameNode = AceType::DynamicCast<FrameNode>(UiNode);
-        if (frameNode) {
-            allFrameNodeChildren.emplace_back(frameNode);
-            partFrameNodeChildren[count++] = frameNode;
-            return;
-        }
-        auto lazyForEachNode = AceType::DynamicCast<LazyForEachNode>(UiNode);
-        auto repeatVirtualScrollNode = AceType::DynamicCast<RepeatVirtualScrollNode>(UiNode);
-        if (lazyForEachNode) {
-            lazyForEachNode->BuildAllChildren();
-        } else if (repeatVirtualScrollNode) {
-            TAG_LOGE(AceLogTag::ACE_REPEAT, "repeatVirtualScroll not support in non scoll container!");
-        } else {
-            auto customNode = AceType::DynamicCast<CustomNode>(UiNode);
-            if (customNode) {
-                customNode->Render();
-            }
-        }
-        for (const auto& child : UiNode->GetChildren()) {
-            auto frameNode = AceType::DynamicCast<FrameNode>(child);
-            if (frameNode) {
-                allFrameNodeChildren.emplace_back(frameNode);
-                partFrameNodeChildren[count++] = frameNode;
-                continue;
-            }
-            AddFrameNode(child, allFrameNodeChildren, partFrameNodeChildren, count);
-        }
-    }
-
-    ChildrenListWithGuard GetAllFrameChildren()
-    {
-        auto guard = GetGuard();
-        if (allFrameNodeChildren_.empty()) {
-            Build();
-            uint32_t count = 0;
-            for (const auto& child : children_) {
-                AddFrameNode(child.node, allFrameNodeChildren_, partFrameNodeChildren_, count);
-            }
-        }
-        return ChildrenListWithGuard(allFrameNodeChildren_, *this);
-    }
-
-    ChildrenListWithGuard GetCurrentFrameChildren()
-    {
-        auto guard = GetGuard();
-        return ChildrenListWithGuard(allFrameNodeChildren_, *this);
-    }
-
-    RefPtr<LayoutWrapper> FindFrameNodeByIndex(uint32_t index, bool needBuild, bool isCache, bool addToRenderTree)
-    {
-        while (cursor_ != children_.end()) {
-            if (cursor_->startIndex > index) {
-                cursor_--;
-                continue;
-            }
-
-            if (cursor_->startIndex + cursor_->count > index) {
-                auto frameNode = AceType::DynamicCast<FrameNode>(cursor_->node->GetFrameChildByIndex(
-                    index - cursor_->startIndex, needBuild, isCache, addToRenderTree));
-                return frameNode;
-            }
-            cursor_++;
-            if (cursor_ == children_.end()) {
-                cursor_ = children_.begin();
-                return nullptr;
-            }
-        }
         return nullptr;
+      }
     }
+    return nullptr;
+  }
 
-    RefPtr<LayoutWrapper> GetFrameNodeByIndex(uint32_t index, bool needBuild, bool isCache, bool addToRenderTree)
-    {
-        auto itor = partFrameNodeChildren_.find(index);
-        if (itor == partFrameNodeChildren_.end()) {
-            Build();
-            auto child = FindFrameNodeByIndex(index, needBuild, isCache, addToRenderTree);
-            if (child && !isCache) {
-                partFrameNodeChildren_[index] = child;
-            }
-            return child;
-        }
-        return itor->second;
+  RefPtr<LayoutWrapper> GetFrameNodeByIndex(uint32_t index, bool needBuild,
+                                            bool isCache,
+                                            bool addToRenderTree) {
+    auto itor = partFrameNodeChildren_.find(index);
+    if (itor == partFrameNodeChildren_.end()) {
+      Build();
+      auto child =
+          FindFrameNodeByIndex(index, needBuild, isCache, addToRenderTree);
+      if (child && !isCache) {
+        partFrameNodeChildren_[index] = child;
+      }
+      return child;
     }
+    return itor->second;
+  }
 
-    /**
-     * @brief Find child's index in parent's map. Only works on children that are already created and recorded.
-     *
-     * @param target child LayoutWrapper
-     * @return index of children
-     */
-    int32_t GetChildIndex(const RefPtr<LayoutWrapper>& target) const
-    {
-        for (auto it : partFrameNodeChildren_) {
-            if (it.second == target) {
-                return it.first;
-            }
-        }
-        return -1;
+  /**
+   * @brief Find child's index in parent's map. Only works on children that are
+   * already created and recorded.
+   *
+   * @param target child LayoutWrapper
+   * @return index of children
+   */
+  int32_t GetChildIndex(const RefPtr<LayoutWrapper> &target) const {
+    for (auto it : partFrameNodeChildren_) {
+      if (it.second == target) {
+        return it.first;
+      }
     }
+    return -1;
+  }
 
-    void ResetChildren(bool needResetChild = false)
-    {
-        if (inUse_) {
-            LOGF(
-                "[%{public}d:%{public}s] reset children while in use", hostNode_->GetId(), hostNode_->GetTag().c_str());
-            if (SystemProperties::GetLayoutDetectEnabled()) {
-                abort();
-            } else {
-                LogBacktrace();
-            }
-            delayReset_ = true;
-            needResetChild_ = needResetChild;
-            hostNode_->frameProxy_ = std::make_unique<FrameProxy>(hostNode_);
-            return;
-        }
-        auto guard = GetGuard();
-        delayReset_ = false;
-        allFrameNodeChildren_.clear();
-        partFrameNodeChildren_.clear();
-        totalCount_ = 0;
-        if (needResetChild) {
-            children_.clear();
-            cursor_ = children_.begin();
-        }
+  void ResetChildren(bool needResetChild = false) {
+    if (inUse_) {
+      LOGF("[%{public}d:%{public}s] reset children while in use",
+           hostNode_->GetId(), hostNode_->GetTag().c_str());
+      if (SystemProperties::GetLayoutDetectEnabled()) {
+        abort();
+      } else {
+        LogBacktrace();
+      }
+      delayReset_ = true;
+      needResetChild_ = needResetChild;
+      hostNode_->frameProxy_ = std::make_unique<FrameProxy>(hostNode_);
+      return;
     }
+    auto guard = GetGuard();
+    delayReset_ = false;
+    allFrameNodeChildren_.clear();
+    partFrameNodeChildren_.clear();
+    totalCount_ = 0;
+    if (needResetChild) {
+      children_.clear();
+      cursor_ = children_.begin();
+    }
+  }
 
-    void RemoveChildInRenderTree(uint32_t index)
-    {
-        auto itor = partFrameNodeChildren_.find(index);
-        if (itor == partFrameNodeChildren_.end()) {
-            return;
-        }
-        itor->second->SetActive(false);
-        partFrameNodeChildren_.erase(itor);
-        while (cursor_ != children_.end()) {
-            if (cursor_->startIndex > index) {
-                cursor_--;
-                continue;
-            }
-            if (cursor_->startIndex + cursor_->count > index) {
-                cursor_->node->DoRemoveChildInRenderTree(index - cursor_->startIndex);
-                return;
-            }
-            cursor_++;
-            if (cursor_ == children_.end()) {
-                cursor_ = children_.begin();
-                return;
-            }
-        }
+  void RemoveChildInRenderTree(uint32_t index) {
+    auto itor = partFrameNodeChildren_.find(index);
+    if (itor == partFrameNodeChildren_.end()) {
+      return;
     }
+    itor->second->SetActive(false);
+    partFrameNodeChildren_.erase(itor);
+    while (cursor_ != children_.end()) {
+      if (cursor_->startIndex > index) {
+        cursor_--;
+        continue;
+      }
+      if (cursor_->startIndex + cursor_->count > index) {
+        cursor_->node->DoRemoveChildInRenderTree(index - cursor_->startIndex);
+        return;
+      }
+      cursor_++;
+      if (cursor_ == children_.end()) {
+        cursor_ = children_.begin();
+        return;
+      }
+    }
+  }
 
-    void SetActiveChildRange(int32_t start, int32_t end, int32_t cacheStart, int32_t cacheEnd)
-    {
-        for (auto itor = partFrameNodeChildren_.begin(); itor != partFrameNodeChildren_.end();) {
-            int32_t index = itor->first;
-            if ((start <= end && index >= start && index <= end) || (start > end && (index <= end || start <= index))) {
-                itor++;
-            } else {
-                itor = partFrameNodeChildren_.erase(itor);
-            }
-        }
-        auto guard = GetGuard();
-        for (const auto& child : children_) {
-            child.node->DoSetActiveChildRange(start - child.startIndex, end - child.startIndex, cacheStart, cacheEnd);
-        }
+  void SetActiveChildRange(int32_t start, int32_t end, int32_t cacheStart,
+                           int32_t cacheEnd) {
+    for (auto itor = partFrameNodeChildren_.begin();
+         itor != partFrameNodeChildren_.end();) {
+      int32_t index = itor->first;
+      if ((start <= end && index >= start && index <= end) ||
+          (start > end && (index <= end || start <= index))) {
+        itor++;
+      } else {
+        itor = partFrameNodeChildren_.erase(itor);
+      }
     }
+    auto guard = GetGuard();
+    for (const auto &child : children_) {
+      child.node->DoSetActiveChildRange(start - child.startIndex,
+                                        end - child.startIndex, cacheStart,
+                                        cacheEnd);
+    }
+  }
 
-    void SetActiveChildRange(
-        const std::optional<ActiveChildSets>& activeChildSets, const std::optional<ActiveChildRange>& activeChildRange)
-    {
-        if (!activeChildSets.has_value()) {
-            return;
-        }
-        for (auto itor = partFrameNodeChildren_.begin(); itor != partFrameNodeChildren_.end();) {
-            int32_t index = itor->first;
-            if (activeChildSets->activeItems.find(index) != activeChildSets->activeItems.end()) {
-                itor++;
-            } else {
-                itor = partFrameNodeChildren_.erase(itor);
-            }
-        }
-        auto guard = GetGuard();
-        // repeat node will use active node sets, V1 node(as lazyforeach) will still use active ndoe range.
-        for (const auto& child : children_) {
-            if (child.node->GetTag() == V2::JS_REPEAT_ETS_TAG) {
-                child.node->DoSetActiveChildRange(
-                    activeChildSets->activeItems, activeChildSets->cachedItems, child.startIndex);
-            } else if (activeChildRange.has_value()) {
-                child.node->DoSetActiveChildRange(activeChildRange->start - child.startIndex,
-                    activeChildRange->end - child.startIndex, activeChildRange->cacheStart, activeChildRange->cacheEnd);
-            }
-        }
+  void
+  SetActiveChildRange(const std::optional<ActiveChildSets> &activeChildSets,
+                      const std::optional<ActiveChildRange> &activeChildRange) {
+    if (!activeChildSets.has_value()) {
+      return;
     }
+    for (auto itor = partFrameNodeChildren_.begin();
+         itor != partFrameNodeChildren_.end();) {
+      int32_t index = itor->first;
+      if (activeChildSets->activeItems.find(index) !=
+          activeChildSets->activeItems.end()) {
+        itor++;
+      } else {
+        itor = partFrameNodeChildren_.erase(itor);
+      }
+    }
+    auto guard = GetGuard();
+    // repeat node will use active node sets, V1 node(as lazyforeach) will still
+    // use active ndoe range.
+    for (const auto &child : children_) {
+      if (child.node->GetTag() == V2::JS_REPEAT_ETS_TAG) {
+        child.node->DoSetActiveChildRange(activeChildSets->activeItems,
+                                          activeChildSets->cachedItems,
+                                          child.startIndex);
+      } else if (activeChildRange.has_value()) {
+        child.node->DoSetActiveChildRange(
+            activeChildRange->start - child.startIndex,
+            activeChildRange->end - child.startIndex,
+            activeChildRange->cacheStart, activeChildRange->cacheEnd);
+      }
+    }
+  }
 
-    void RecycleItemsByIndex(uint32_t start, uint32_t end)
-    {
-        for (auto it = partFrameNodeChildren_.begin(); it != partFrameNodeChildren_.end();) {
-            if (it->first >= start && it->first < end) {
-                it = partFrameNodeChildren_.erase(it);
-            } else {
-                it++;
-            }
-        }
+  void RecycleItemsByIndex(uint32_t start, uint32_t end) {
+    for (auto it = partFrameNodeChildren_.begin();
+         it != partFrameNodeChildren_.end();) {
+      if (it->first >= start && it->first < end) {
+        it = partFrameNodeChildren_.erase(it);
+      } else {
+        it++;
+      }
     }
+  }
 
-    void RemoveAllChildInRenderTreeAfterReset()
-    {
-        Build();
-        auto guard = GetGuard();
-        for (const auto& child : children_) {
-            child.node->DoRemoveChildInRenderTree(0, true);
-        }
+  void RemoveAllChildInRenderTreeAfterReset() {
+    Build();
+    auto guard = GetGuard();
+    for (const auto &child : children_) {
+      child.node->DoRemoveChildInRenderTree(0, true);
     }
+  }
 
-    void RemoveAllChildInRenderTree()
-    {
-        SetAllChildrenInactive();
-        ResetChildren();
-        hostNode_->frameProxy_->RemoveAllChildInRenderTreeAfterReset();
-    }
+  void RemoveAllChildInRenderTree() {
+    SetAllChildrenInactive();
+    ResetChildren();
+    hostNode_->frameProxy_->RemoveAllChildInRenderTreeAfterReset();
+  }
 
-    uint32_t GetTotalCount()
-    {
-        return totalCount_;
-    }
+  uint32_t GetTotalCount() { return totalCount_; }
 
-    void SetAllChildrenInactive()
-    {
-        auto guard = GetGuard();
-        for (const auto& child : partFrameNodeChildren_) {
-            child.second->SetActive(false);
-        }
+  void SetAllChildrenInactive() {
+    auto guard = GetGuard();
+    for (const auto &child : partFrameNodeChildren_) {
+      child.second->SetActive(false);
     }
+  }
 
-    std::string Dump()
-    {
-        if (totalCount_ == 0) {
-            return "totalCount is 0";
-        }
-        std::string info = "FrameChildNode:[";
-        auto guard = GetGuard();
-        for (const auto& child : children_) {
-            info += std::to_string(child.node->GetId());
-            info += "-";
-            info += std::to_string(child.startIndex);
-            info += "-";
-            info += std::to_string(child.count);
-            info += ",";
-        }
-        info += "] partFrameNodeChildren:[";
-        for (const auto& child : partFrameNodeChildren_) {
-            info += std::to_string(child.second->GetHostNode()->GetId());
-            info += ",";
-        }
-        info += "] TotalCount:";
-        info += std::to_string(totalCount_);
-        return info;
+  std::string Dump() {
+    if (totalCount_ == 0) {
+      return "totalCount is 0";
     }
+    std::string info = "FrameChildNode:[";
+    auto guard = GetGuard();
+    for (const auto &child : children_) {
+      info += std::to_string(child.node->GetId());
+      info += "-";
+      info += std::to_string(child.startIndex);
+      info += "-";
+      info += std::to_string(child.count);
+      info += ",";
+    }
+    info += "] partFrameNodeChildren:[";
+    for (const auto &child : partFrameNodeChildren_) {
+      info += std::to_string(child.second->GetHostNode()->GetId());
+      info += ",";
+    }
+    info += "] TotalCount:";
+    info += std::to_string(totalCount_);
+    return info;
+  }
 
-    void SetCacheCount(int32_t cacheCount, const std::optional<LayoutConstraintF>& itemConstraint)
-    {
-        auto guard = GetGuard();
-        for (const auto& child : children_) {
-            child.node->OnSetCacheCount(cacheCount, itemConstraint);
-        }
+  void SetCacheCount(int32_t cacheCount,
+                     const std::optional<LayoutConstraintF> &itemConstraint) {
+    auto guard = GetGuard();
+    for (const auto &child : children_) {
+      child.node->OnSetCacheCount(cacheCount, itemConstraint);
     }
+  }
 
 private:
-    std::list<FrameChildNode> children_;
-    std::list<FrameChildNode>::iterator cursor_ = children_.begin();
-    std::list<RefPtr<LayoutWrapper>> allFrameNodeChildren_;
-    std::map<uint32_t, RefPtr<LayoutWrapper>> partFrameNodeChildren_;
-    std::unique_ptr<FrameProxy> prevFrameProxy_;
-    int32_t totalCount_ = 0;
-    FrameNode* hostNode_ { nullptr };
-    uint32_t inUse_ = 0;
-    bool delayReset_ = false;
-    bool needResetChild_ = false;
+  std::list<FrameChildNode> children_;
+  std::list<FrameChildNode>::iterator cursor_ = children_.begin();
+  std::list<RefPtr<LayoutWrapper>> allFrameNodeChildren_;
+  std::map<uint32_t, RefPtr<LayoutWrapper>> partFrameNodeChildren_;
+  std::unique_ptr<FrameProxy> prevFrameProxy_;
+  int32_t totalCount_ = 0;
+  FrameNode *hostNode_{nullptr};
+  uint32_t inUse_ = 0;
+  bool delayReset_ = false;
+  bool needResetChild_ = false;
 }; // namespace OHOS::Ace::NG
 
-FrameNode::FrameNode(
-    const std::string& tag, int32_t nodeId, const RefPtr<Pattern>& pattern, bool isRoot, bool isLayoutNode)
-    : UINode(tag, nodeId, isRoot), LayoutWrapper(WeakClaim(this)), pattern_(pattern)
-{
-    isLayoutNode_ = isLayoutNode;
-    frameProxy_ = std::make_unique<FrameProxy>(this);
-    renderContext_->InitContext(IsRootNode(), pattern_->GetContextParam(), isLayoutNode);
-    paintProperty_ = pattern->CreatePaintProperty();
-    layoutProperty_ = pattern->CreateLayoutProperty();
-    eventHub_ = pattern->CreateEventHub();
-    accessibilityProperty_ = pattern->CreateAccessibilityProperty();
-    // first create make layout property dirty.
-    layoutProperty_->UpdatePropertyChangeFlag(PROPERTY_UPDATE_MEASURE);
-    layoutProperty_->SetHost(WeakClaim(this));
-    layoutSeperately_ = true;
+FrameNode::FrameNode(const std::string &tag, int32_t nodeId,
+                     const RefPtr<Pattern> &pattern, bool isRoot,
+                     bool isLayoutNode)
+    : UINode(tag, nodeId, isRoot), LayoutWrapper(WeakClaim(this)),
+      pattern_(pattern) {
+  isLayoutNode_ = isLayoutNode;
+  frameProxy_ = std::make_unique<FrameProxy>(this);
+  renderContext_->InitContext(IsRootNode(), pattern_->GetContextParam(),
+                              isLayoutNode);
+  paintProperty_ = pattern->CreatePaintProperty();
+  layoutProperty_ = pattern->CreateLayoutProperty();
+  eventHub_ = pattern->CreateEventHub();
+  accessibilityProperty_ = pattern->CreateAccessibilityProperty();
+  // first create make layout property dirty.
+  layoutProperty_->UpdatePropertyChangeFlag(PROPERTY_UPDATE_MEASURE);
+  layoutProperty_->SetHost(WeakClaim(this));
+  layoutSeperately_ = true;
 }
 
-FrameNode::~FrameNode()
-{
-    ResetPredictNodes();
-    for (const auto& destroyCallback : destroyCallbacks_) {
-        destroyCallback();
-    }
+FrameNode::~FrameNode() {
+  ResetPredictNodes();
+  for (const auto &destroyCallback : destroyCallbacks_) {
+    destroyCallback();
+  }
 
-    if (removeCustomProperties_) {
-        removeCustomProperties_();
-        removeCustomProperties_ = nullptr;
-    }
+  if (removeCustomProperties_) {
+    removeCustomProperties_();
+    removeCustomProperties_ = nullptr;
+  }
 
-    pattern_->DetachFromFrameNode(this);
-    if (IsOnMainTree()) {
-        OnDetachFromMainTree(false);
+  pattern_->DetachFromFrameNode(this);
+  if (IsOnMainTree()) {
+    OnDetachFromMainTree(false);
+  }
+  TriggerVisibleAreaChangeCallback(0, true);
+  CleanVisibleAreaUserCallback();
+  CleanVisibleAreaInnerCallback();
+  if (eventHub_) {
+    eventHub_->ClearOnAreaChangedInnerCallbacks();
+  }
+  auto pipeline = PipelineContext::GetCurrentContext();
+  if (pipeline) {
+    pipeline->RemoveOnAreaChangeNode(GetId());
+    pipeline->RemoveVisibleAreaChangeNode(GetId());
+    pipeline->ChangeMouseStyle(GetId(), MouseFormat::DEFAULT);
+    pipeline->FreeMouseStyleHoldNode(GetId());
+    pipeline->RemoveStoredNode(GetRestoreId());
+    auto dragManager = pipeline->GetDragDropManager();
+    if (dragManager) {
+      dragManager->RemoveDragFrameNode(GetId());
+      dragManager->UnRegisterDragStatusListener(GetId());
     }
-    TriggerVisibleAreaChangeCallback(0, true);
-    CleanVisibleAreaUserCallback();
-    CleanVisibleAreaInnerCallback();
-    if (eventHub_) {
-        eventHub_->ClearOnAreaChangedInnerCallbacks();
+    auto frameRateManager = pipeline->GetFrameRateManager();
+    if (frameRateManager) {
+      frameRateManager->RemoveNodeRate(GetId());
     }
-    auto pipeline = PipelineContext::GetCurrentContext();
-    if (pipeline) {
-        pipeline->RemoveOnAreaChangeNode(GetId());
-        pipeline->RemoveVisibleAreaChangeNode(GetId());
-        pipeline->ChangeMouseStyle(GetId(), MouseFormat::DEFAULT);
-        pipeline->FreeMouseStyleHoldNode(GetId());
-        pipeline->RemoveStoredNode(GetRestoreId());
-        auto dragManager = pipeline->GetDragDropManager();
-        if (dragManager) {
-            dragManager->RemoveDragFrameNode(GetId());
-            dragManager->UnRegisterDragStatusListener(GetId());
-        }
-        auto frameRateManager = pipeline->GetFrameRateManager();
-        if (frameRateManager) {
-            frameRateManager->RemoveNodeRate(GetId());
-        }
-        pipeline->RemoveChangedFrameNode(GetId());
-        pipeline->RemoveFrameNodeChangeListener(GetId());
-    }
-    FireOnNodeDestroyCallback();
+    pipeline->RemoveChangedFrameNode(GetId());
+    pipeline->RemoveFrameNodeChangeListener(GetId());
+  }
+  FireOnNodeDestroyCallback();
 }
 
-RefPtr<FrameNode> FrameNode::CreateFrameNodeWithTree(
-    const std::string& tag, int32_t nodeId, const RefPtr<Pattern>& pattern)
-{
-    auto newChild = CreateFrameNode(tag, nodeId, pattern, true);
-    newChild->SetDepth(1);
-    return newChild;
+RefPtr<FrameNode>
+FrameNode::CreateFrameNodeWithTree(const std::string &tag, int32_t nodeId,
+                                   const RefPtr<Pattern> &pattern) {
+  auto newChild = CreateFrameNode(tag, nodeId, pattern, true);
+  newChild->SetDepth(1);
+  return newChild;
 }
 
 RefPtr<FrameNode> FrameNode::GetOrCreateFrameNode(
-    const std::string& tag, int32_t nodeId, const std::function<RefPtr<Pattern>(void)>& patternCreator)
-{
-    auto frameNode = GetFrameNode(tag, nodeId);
-    if (frameNode) {
-        return frameNode;
-    }
-    auto pattern = patternCreator ? patternCreator() : MakeRefPtr<Pattern>();
-    return CreateFrameNode(tag, nodeId, pattern);
-}
-
-RefPtr<FrameNode> FrameNode::GetOrCreateCommonNode(const std::string& tag, int32_t nodeId, bool isLayoutNode,
-    const std::function<RefPtr<Pattern>(void)>& patternCreator)
-{
-    auto commonNode = GetFrameNode(tag, nodeId);
-    if (commonNode) {
-        commonNode->isLayoutNode_ = isLayoutNode;
-        return commonNode;
-    }
-    auto pattern = patternCreator ? patternCreator() : MakeRefPtr<Pattern>();
-    return CreateCommonNode(tag, nodeId, isLayoutNode, pattern);
-}
-
-RefPtr<FrameNode> FrameNode::GetFrameNode(const std::string& tag, int32_t nodeId)
-{
-    auto frameNode = ElementRegister::GetInstance()->GetSpecificItemById<FrameNode>(nodeId);
-    CHECK_NULL_RETURN(frameNode, nullptr);
-    if (frameNode->GetTag() != tag) {
-        ElementRegister::GetInstance()->RemoveItemSilently(nodeId);
-        auto parent = frameNode->GetParent();
-        if (parent) {
-            parent->RemoveChild(frameNode);
-        }
-        return nullptr;
-    }
+    const std::string &tag, int32_t nodeId,
+    const std::function<RefPtr<Pattern>(void)> &patternCreator) {
+  auto frameNode = GetFrameNode(tag, nodeId);
+  if (frameNode) {
     return frameNode;
+  }
+  auto pattern = patternCreator ? patternCreator() : MakeRefPtr<Pattern>();
+  return CreateFrameNode(tag, nodeId, pattern);
 }
 
-RefPtr<FrameNode> FrameNode::CreateFrameNode(
-    const std::string& tag, int32_t nodeId, const RefPtr<Pattern>& pattern, bool isRoot)
-{
-    auto frameNode = MakeRefPtr<FrameNode>(tag, nodeId, pattern, isRoot);
-    ElementRegister::GetInstance()->AddUINode(frameNode);
-    frameNode->InitializePatternAndContext();
-    return frameNode;
+RefPtr<FrameNode> FrameNode::GetOrCreateCommonNode(
+    const std::string &tag, int32_t nodeId, bool isLayoutNode,
+    const std::function<RefPtr<Pattern>(void)> &patternCreator) {
+  auto commonNode = GetFrameNode(tag, nodeId);
+  if (commonNode) {
+    commonNode->isLayoutNode_ = isLayoutNode;
+    return commonNode;
+  }
+  auto pattern = patternCreator ? patternCreator() : MakeRefPtr<Pattern>();
+  return CreateCommonNode(tag, nodeId, isLayoutNode, pattern);
 }
 
-RefPtr<FrameNode> FrameNode::CreateCommonNode(
-    const std::string& tag, int32_t nodeId, bool isLayoutNode, const RefPtr<Pattern>& pattern, bool isRoot)
-{
-    auto frameNode = MakeRefPtr<FrameNode>(tag, nodeId, pattern, isRoot, isLayoutNode);
-    ElementRegister::GetInstance()->AddUINode(frameNode);
-    frameNode->InitializePatternAndContext();
-    return frameNode;
-}
-
-bool FrameNode::GetIsLayoutNode()
-{
-    return isLayoutNode_;
-}
-
-bool FrameNode::GetIsFind()
-{
-    return isFind_;
-}
-
-void FrameNode::SetIsFind(bool isFind)
-{
-    isFind_ = isFind;
-}
-
-void FrameNode::GetOneDepthVisibleFrame(std::list<RefPtr<FrameNode>>& children)
-{
-    GenerateOneDepthVisibleFrameWithTransition(children);
-    if (overlayNode_) {
-        children.emplace_back(overlayNode_);
+RefPtr<FrameNode> FrameNode::GetFrameNode(const std::string &tag,
+                                          int32_t nodeId) {
+  auto frameNode =
+      ElementRegister::GetInstance()->GetSpecificItemById<FrameNode>(nodeId);
+  CHECK_NULL_RETURN(frameNode, nullptr);
+  if (frameNode->GetTag() != tag) {
+    ElementRegister::GetInstance()->RemoveItemSilently(nodeId);
+    auto parent = frameNode->GetParent();
+    if (parent) {
+      parent->RemoveChild(frameNode);
     }
+    return nullptr;
+  }
+  return frameNode;
 }
 
-void FrameNode::GetOneDepthVisibleFrameWithOffset(std::list<RefPtr<FrameNode>>& children, OffsetF& offset)
-{
-    offset += GetGeometryNode()->GetFrameOffset();
-    GenerateOneDepthVisibleFrameWithOffset(children, offset);
-    if (overlayNode_) {
-        children.emplace_back(overlayNode_);
-    }
+RefPtr<FrameNode> FrameNode::CreateFrameNode(const std::string &tag,
+                                             int32_t nodeId,
+                                             const RefPtr<Pattern> &pattern,
+                                             bool isRoot) {
+  auto frameNode = MakeRefPtr<FrameNode>(tag, nodeId, pattern, isRoot);
+  ElementRegister::GetInstance()->AddUINode(frameNode);
+  frameNode->InitializePatternAndContext();
+  return frameNode;
 }
 
-bool FrameNode::IsSupportDrawModifier()
-{
-    CHECK_NULL_RETURN(pattern_, false);
-    return pattern_->IsSupportDrawModifier();
+RefPtr<FrameNode> FrameNode::CreateCommonNode(const std::string &tag,
+                                              int32_t nodeId, bool isLayoutNode,
+                                              const RefPtr<Pattern> &pattern,
+                                              bool isRoot) {
+  auto frameNode =
+      MakeRefPtr<FrameNode>(tag, nodeId, pattern, isRoot, isLayoutNode);
+  ElementRegister::GetInstance()->AddUINode(frameNode);
+  frameNode->InitializePatternAndContext();
+  return frameNode;
 }
 
-void FrameNode::ProcessOffscreenNode(const RefPtr<FrameNode>& node)
-{
-    CHECK_NULL_VOID(node);
-    node->ProcessOffscreenTask();
-    node->MarkModifyDone();
-    node->UpdateLayoutPropertyFlag();
-    node->SetActive();
-    node->isLayoutDirtyMarked_ = true;
-    auto pipeline = PipelineContext::GetCurrentContext();
-    if (pipeline) {
-        pipeline->FlushUITaskWithSingleDirtyNode(node);
-    }
-    auto predictLayoutNode = std::move(node->predictLayoutNode_);
-    for (auto& node : predictLayoutNode) {
-        auto frameNode = node.Upgrade();
-        if (frameNode && pipeline) {
-            pipeline->FlushUITaskWithSingleDirtyNode(frameNode);
-        }
-    }
-    if (pipeline) {
-        pipeline->FlushSyncGeometryNodeTasks();
-    }
+bool FrameNode::GetIsLayoutNode() { return isLayoutNode_; }
 
-    auto paintProperty = node->GetPaintProperty<PaintProperty>();
-    auto wrapper = node->CreatePaintWrapper();
-    if (wrapper != nullptr) {
-        wrapper->FlushRender();
-    }
-    paintProperty->CleanDirty();
-    CHECK_NULL_VOID(pipeline);
-    pipeline->FlushMessages();
-    node->SetActive(false);
+bool FrameNode::GetIsFind() { return isFind_; }
+
+void FrameNode::SetIsFind(bool isFind) { isFind_ = isFind; }
+
+void FrameNode::GetOneDepthVisibleFrame(
+    std::list<RefPtr<FrameNode>> &children) {
+  GenerateOneDepthVisibleFrameWithTransition(children);
+  if (overlayNode_) {
+    children.emplace_back(overlayNode_);
+  }
 }
 
-void FrameNode::InitializePatternAndContext()
-{
-    eventHub_->AttachHost(WeakClaim(this));
-    pattern_->AttachToFrameNode(WeakClaim(this));
-    accessibilityProperty_->SetHost(WeakClaim(this));
-    renderContext_->SetRequestFrame([weak = WeakClaim(this)] {
-        auto frameNode = weak.Upgrade();
-        CHECK_NULL_VOID(frameNode);
-        if (frameNode->IsOnMainTree()) {
-            auto context = frameNode->GetContext();
-            CHECK_NULL_VOID(context);
-            context->RequestFrame();
-            return;
-        }
-        frameNode->hasPendingRequest_ = true;
-    });
-    renderContext_->SetHostNode(WeakClaim(this));
-    // Initialize FocusHub
-    if (pattern_->GetFocusPattern().GetFocusType() != FocusType::DISABLE) {
-        GetOrCreateFocusHub();
-    }
+void FrameNode::GetOneDepthVisibleFrameWithOffset(
+    std::list<RefPtr<FrameNode>> &children, OffsetF &offset) {
+  offset += GetGeometryNode()->GetFrameOffset();
+  GenerateOneDepthVisibleFrameWithOffset(children, offset);
+  if (overlayNode_) {
+    children.emplace_back(overlayNode_);
+  }
 }
 
-void FrameNode::DumpSafeAreaInfo()
-{
-    if (layoutProperty_->GetSafeAreaExpandOpts()) {
-        DumpLog::GetInstance().AddDesc(layoutProperty_->GetSafeAreaExpandOpts()->ToString());
+bool FrameNode::IsSupportDrawModifier() {
+  CHECK_NULL_RETURN(pattern_, false);
+  return pattern_->IsSupportDrawModifier();
+}
+
+void FrameNode::ProcessOffscreenNode(const RefPtr<FrameNode> &node) {
+  CHECK_NULL_VOID(node);
+  node->ProcessOffscreenTask();
+  node->MarkModifyDone();
+  node->UpdateLayoutPropertyFlag();
+  node->SetActive();
+  node->isLayoutDirtyMarked_ = true;
+  auto pipeline = PipelineContext::GetCurrentContext();
+  if (pipeline) {
+    pipeline->FlushUITaskWithSingleDirtyNode(node);
+  }
+  auto predictLayoutNode = std::move(node->predictLayoutNode_);
+  for (auto &node : predictLayoutNode) {
+    auto frameNode = node.Upgrade();
+    if (frameNode && pipeline) {
+      pipeline->FlushUITaskWithSingleDirtyNode(frameNode);
     }
-    if (layoutProperty_->GetSafeAreaInsets()) {
-        DumpLog::GetInstance().AddDesc(layoutProperty_->GetSafeAreaInsets()->ToString());
+  }
+  if (pipeline) {
+    pipeline->FlushSyncGeometryNodeTasks();
+  }
+
+  auto paintProperty = node->GetPaintProperty<PaintProperty>();
+  auto wrapper = node->CreatePaintWrapper();
+  if (wrapper != nullptr) {
+    wrapper->FlushRender();
+  }
+  paintProperty->CleanDirty();
+  CHECK_NULL_VOID(pipeline);
+  pipeline->FlushMessages();
+  node->SetActive(false);
+}
+
+void FrameNode::InitializePatternAndContext() {
+  eventHub_->AttachHost(WeakClaim(this));
+  pattern_->AttachToFrameNode(WeakClaim(this));
+  accessibilityProperty_->SetHost(WeakClaim(this));
+  renderContext_->SetRequestFrame([weak = WeakClaim(this)] {
+    auto frameNode = weak.Upgrade();
+    CHECK_NULL_VOID(frameNode);
+    if (frameNode->IsOnMainTree()) {
+      auto context = frameNode->GetContext();
+      CHECK_NULL_VOID(context);
+      context->RequestFrame();
+      return;
     }
-    if (SelfOrParentExpansive()) {
-        DumpLog::GetInstance().AddDesc(std::string("selfAdjust: ")
-                                           .append(geometryNode_->GetSelfAdjust().ToString().c_str())
-                                           .append(",parentAdjust: ")
-                                           .append(geometryNode_->GetParentAdjust().ToString().c_str()));
+    frameNode->hasPendingRequest_ = true;
+  });
+  renderContext_->SetHostNode(WeakClaim(this));
+  // Initialize FocusHub
+  if (pattern_->GetFocusPattern().GetFocusType() != FocusType::DISABLE) {
+    GetOrCreateFocusHub();
+  }
+}
+
+void FrameNode::DumpSafeAreaInfo() {
+  if (layoutProperty_->GetSafeAreaExpandOpts()) {
+    DumpLog::GetInstance().AddDesc(
+        layoutProperty_->GetSafeAreaExpandOpts()->ToString());
+  }
+  if (layoutProperty_->GetSafeAreaInsets()) {
+    DumpLog::GetInstance().AddDesc(
+        layoutProperty_->GetSafeAreaInsets()->ToString());
+  }
+  if (SelfOrParentExpansive()) {
+    DumpLog::GetInstance().AddDesc(
+        std::string("selfAdjust: ")
+            .append(geometryNode_->GetSelfAdjust().ToString().c_str())
+            .append(",parentAdjust: ")
+            .append(geometryNode_->GetParentAdjust().ToString().c_str()));
+  }
+  CHECK_NULL_VOID(GetTag() == V2::PAGE_ETS_TAG);
+  auto pipeline = GetContext();
+  CHECK_NULL_VOID(pipeline);
+  auto manager = pipeline->GetSafeAreaManager();
+  CHECK_NULL_VOID(manager);
+  DumpLog::GetInstance().AddDesc(
+      std::string("ignoreSafeArea: ")
+          .append(std::to_string(manager->IsIgnoreAsfeArea()))
+          .append(std::string(", isNeedAvoidWindow: ").c_str())
+          .append(std::to_string(manager->IsNeedAvoidWindow()))
+          .append(std::string(", isFullScreen: ").c_str())
+          .append(std::to_string(manager->IsFullScreen()))
+          .append(std::string(", isKeyboardAvoidMode").c_str())
+          .append(std::to_string(manager->KeyboardSafeAreaEnabled()))
+          .append(std::string(", isUseCutout").c_str())
+          .append(std::to_string(pipeline->GetUseCutout())));
+}
+
+void FrameNode::DumpAlignRulesInfo() {
+  auto &flexItemProperties = layoutProperty_->GetFlexItemProperty();
+  CHECK_NULL_VOID(flexItemProperties);
+  auto rulesToString = flexItemProperties->AlignRulesToString();
+  CHECK_NULL_VOID(!rulesToString.empty());
+  DumpLog::GetInstance().AddDesc(
+      std::string("AlignRules: ").append(rulesToString));
+}
+
+void FrameNode::DumpExtensionHandlerInfo() {
+  if (!extensionHandler_) {
+    return;
+  }
+  DumpLog::GetInstance().AddDesc(
+      std::string("ExtensionHandler: HasCustomerMeasure: ")
+          .append(extensionHandler_->HasCustomerMeasure() ? "true" : "false")
+          .append(", HasCustomerLayout: ")
+          .append(extensionHandler_->HasCustomerLayout() ? "true" : "false"));
+}
+
+void FrameNode::DumpCommonInfo() {
+  DumpLog::GetInstance().AddDesc(
+      std::string("FrameRect: ")
+          .append(geometryNode_->GetFrameRect().ToString()));
+  DumpLog::GetInstance().AddDesc(
+      std::string("PaintRect without transform: ")
+          .append(renderContext_->GetPaintRectWithoutTransform().ToString()));
+  if (renderContext_->GetBackgroundColor()->ColorToString().compare(
+          "#00000000") != 0) {
+    DumpLog::GetInstance().AddDesc(
+        std::string("BackgroundColor: ")
+            .append(renderContext_->GetBackgroundColor()->ColorToString()));
+  }
+  if (geometryNode_->GetParentLayoutConstraint().has_value())
+    DumpLog::GetInstance().AddDesc(
+        std::string("ParentLayoutConstraint: ")
+            .append(
+                geometryNode_->GetParentLayoutConstraint().value().ToString()));
+  if (!(NearZero(GetOffsetRelativeToWindow().GetY()) &&
+        NearZero(GetOffsetRelativeToWindow().GetX()))) {
+    DumpLog::GetInstance().AddDesc(
+        std::string("top: ")
+            .append(std::to_string(GetOffsetRelativeToWindow().GetY()))
+            .append(" left: ")
+            .append(std::to_string(GetOffsetRelativeToWindow().GetX())));
+  }
+  if (static_cast<int32_t>(IsActive()) != 1) {
+    DumpLog::GetInstance().AddDesc(
+        std::string("Active: ")
+            .append(std::to_string(static_cast<int32_t>(IsActive()))));
+  }
+  if (IsFreeze()) {
+    DumpLog::GetInstance().AddDesc(
+        std::string("Freeze: ")
+            .append(std::to_string(static_cast<int32_t>(IsFreeze()))));
+  }
+  if (static_cast<int32_t>(layoutProperty_->GetVisibility().value_or(
+          VisibleType::VISIBLE)) != 0) {
+    DumpLog::GetInstance().AddDesc(
+        std::string("Visible: ")
+            .append(std::to_string(
+                static_cast<int32_t>(layoutProperty_->GetVisibility().value_or(
+                    VisibleType::VISIBLE)))));
+  }
+  if (layoutProperty_->GetPaddingProperty()) {
+    DumpLog::GetInstance().AddDesc(
+        std::string("Padding: ")
+            .append(layoutProperty_->GetPaddingProperty()->ToString().c_str()));
+  }
+  if (layoutProperty_->GetBorderWidthProperty()) {
+    DumpLog::GetInstance().AddDesc(
+        std::string("Border: ")
+            .append(
+                layoutProperty_->GetBorderWidthProperty()->ToString().c_str()));
+  }
+  if (layoutProperty_->GetMarginProperty()) {
+    DumpLog::GetInstance().AddDesc(
+        std::string("Margin: ")
+            .append(layoutProperty_->GetMarginProperty()->ToString().c_str()));
+  }
+  if (layoutProperty_->GetLayoutRect()) {
+    DumpLog::GetInstance().AddDesc(
+        std::string("LayoutRect: ")
+            .append(
+                layoutProperty_->GetLayoutRect().value().ToString().c_str()));
+  }
+  DumpExtensionHandlerInfo();
+  DumpSafeAreaInfo();
+  if (layoutProperty_->GetCalcLayoutConstraint()) {
+    DumpLog::GetInstance().AddDesc(
+        std::string("User defined constraint: ")
+            .append(layoutProperty_->GetCalcLayoutConstraint()
+                        ->ToString()
+                        .c_str()));
+  }
+  if (!propInspectorId_->empty()) {
+    DumpLog::GetInstance().AddDesc(
+        std::string("compid: ").append(propInspectorId_.value_or("")));
+  }
+  if (layoutProperty_->GetPaddingProperty() ||
+      layoutProperty_->GetBorderWidthProperty() ||
+      layoutProperty_->GetMarginProperty() ||
+      layoutProperty_->GetCalcLayoutConstraint()) {
+    DumpLog::GetInstance().AddDesc(
+        std::string("ContentConstraint: ")
+            .append(layoutProperty_->GetContentLayoutConstraint().has_value()
+                        ? layoutProperty_->GetContentLayoutConstraint()
+                              .value()
+                              .ToString()
+                        : "NA"));
+  }
+  DumpAlignRulesInfo();
+  DumpDragInfo();
+  DumpOverlayInfo();
+  if (frameProxy_->Dump().compare("totalCount is 0") != 0) {
+    DumpLog::GetInstance().AddDesc(
+        std::string("FrameProxy: ").append(frameProxy_->Dump().c_str()));
+  }
+}
+
+void FrameNode::DumpDragInfo() {
+  DumpLog::GetInstance().AddDesc("------------start print dragInfo");
+  DumpLog::GetInstance().AddDesc(std::string("Draggable: ")
+                                     .append(draggable_ ? "true" : "false")
+                                     .append(" UserSet: ")
+                                     .append(userSet_ ? "true" : "false")
+                                     .append(" CustomerSet: ")
+                                     .append(customerSet_ ? "true" : "false"));
+  auto dragPreviewStr = std::string("DragPreview: Has customNode: ")
+                            .append(dragPreviewInfo_.customNode ? "YES" : "NO");
+  dragPreviewStr.append(" Has pixelMap: ")
+      .append(dragPreviewInfo_.pixelMap ? "YES" : "NO");
+  dragPreviewStr.append(" extraInfo: ")
+      .append(dragPreviewInfo_.extraInfo.c_str());
+  dragPreviewStr.append(" inspectorId: ")
+      .append(dragPreviewInfo_.inspectorId.c_str());
+  DumpLog::GetInstance().AddDesc(dragPreviewStr);
+  auto eventHub = GetEventHub<EventHub>();
+  DumpLog::GetInstance().AddDesc(
+      std::string("Event: ")
+          .append("OnDragStart: ")
+          .append(eventHub->HasOnDragStart() ? "YES" : "NO")
+          .append(" OnDragEnter: ")
+          .append(eventHub->HasOnDragEnter() ? "YES" : "NO")
+          .append(" OnDragLeave: ")
+          .append(eventHub->HasOnDragLeave() ? "YES" : "NO")
+          .append(" OnDragMove: ")
+          .append(eventHub->HasOnDragMove() ? "YES" : "NO")
+          .append(" OnDrop: ")
+          .append(eventHub->HasOnDrop() ? "YES" : "NO")
+          .append(" OnDragEnd: ")
+          .append(eventHub->HasOnDragEnd() ? "YES" : "NO"));
+  DumpLog::GetInstance().AddDesc(
+      std::string("DefaultOnDragStart: ")
+          .append(eventHub->HasDefaultOnDragStart() ? "YES" : "NO")
+          .append(" CustomerOnDragEnter: ")
+          .append(eventHub->HasCustomerOnDragEnter() ? "YES" : "NO")
+          .append(" CustomerOnDragLeave: ")
+          .append(eventHub->HasCustomerOnDragLeave() ? "YES" : "NO")
+          .append(" CustomerOnDragMove: ")
+          .append(eventHub->HasCustomerOnDragMove() ? "YES" : "NO")
+          .append(" CustomerOnDrop: ")
+          .append(eventHub->HasCustomerOnDrop() ? "YES" : "NO")
+          .append(" CustomerOnDragEnd: ")
+          .append(eventHub->HasCustomerOnDragEnd() ? "YES" : "NO"));
+  DumpLog::GetInstance().AddDesc("------------end print dragInfo");
+}
+
+void FrameNode::DumpOnSizeChangeInfo() {
+  for (auto it = onSizeChangeDumpInfos.rbegin();
+       it != onSizeChangeDumpInfos.rend(); ++it) {
+    DumpLog::GetInstance().AddDesc(
+        std::string("onSizeChange Time: ")
+            .append(ConvertTimestampToStr(it->onSizeChangeTimeStamp))
+            .append(" lastFrameRect: ")
+            .append(it->lastFrameRect.ToString())
+            .append(" currFrameRect: ")
+            .append(it->currFrameRect.ToString()));
+  }
+}
+
+void FrameNode::DumpOverlayInfo() {
+  if (!layoutProperty_->IsOverlayNode()) {
+    return;
+  }
+  DumpLog::GetInstance().AddDesc(
+      std::string("IsOverlayNode: ").append(std::string("true")));
+  Dimension offsetX, offsetY;
+  layoutProperty_->GetOverlayOffset(offsetX, offsetY);
+  DumpLog::GetInstance().AddDesc(std::string("OverlayOffset: ")
+                                     .append(offsetX.ToString())
+                                     .append(std::string(", "))
+                                     .append(offsetY.ToString()));
+}
+
+void FrameNode::DumpInfo() {
+  DumpCommonInfo();
+  DumpOnSizeChangeInfo();
+  if (pattern_) {
+    pattern_->DumpInfo();
+  }
+  if (renderContext_) {
+    renderContext_->DumpInfo();
+  }
+}
+
+void FrameNode::DumpAdvanceInfo() {
+  DumpCommonInfo();
+  DumpOnSizeChangeInfo();
+  if (pattern_) {
+    pattern_->DumpInfo();
+    pattern_->DumpAdvanceInfo();
+  }
+  if (renderContext_) {
+    renderContext_->DumpInfo();
+    renderContext_->DumpAdvanceInfo();
+  }
+}
+
+void FrameNode::DumpViewDataPageNode(RefPtr<ViewDataWrap> viewDataWrap,
+                                     bool needsRecordData) {
+  if (pattern_) {
+    pattern_->DumpViewDataPageNode(viewDataWrap, needsRecordData);
+  }
+}
+
+bool FrameNode::CheckAutoSave() {
+  if (pattern_) {
+    return pattern_->CheckAutoSave();
+  }
+  return false;
+}
+
+void FrameNode::MouseToJsonValue(std::unique_ptr<JsonValue> &json,
+                                 const InspectorFilter &filter) const {
+  std::string hoverEffect = "HoverEffect.Auto";
+  /* no fixed attr below, just return */
+  if (filter.IsFastFilter()) {
+    return;
+  }
+  auto inputEventHub = GetOrCreateInputEventHub();
+  if (inputEventHub) {
+    hoverEffect = inputEventHub->GetHoverEffectStr();
+  }
+  json->PutExtAttr("hoverEffect", hoverEffect.c_str(), filter);
+}
+
+void FrameNode::TouchToJsonValue(std::unique_ptr<JsonValue> &json,
+                                 const InspectorFilter &filter) const {
+  bool touchable = true;
+  bool monopolizeEvents = false;
+  std::string hitTestMode = "HitTestMode.Default";
+  /* no fixed attr below, just return */
+  if (filter.IsFastFilter()) {
+    return;
+  }
+  auto gestureEventHub = GetOrCreateGestureEventHub();
+  std::vector<DimensionRect> responseRegion;
+  std::vector<DimensionRect> mouseResponseRegion;
+  if (gestureEventHub) {
+    touchable = gestureEventHub->GetTouchable();
+    hitTestMode = gestureEventHub->GetHitTestModeStr();
+    responseRegion = gestureEventHub->GetResponseRegion();
+    mouseResponseRegion = gestureEventHub->GetMouseResponseRegion();
+    monopolizeEvents = gestureEventHub->GetMonopolizeEvents();
+  }
+  json->PutExtAttr("touchable", touchable, filter);
+  json->PutExtAttr("hitTestBehavior", hitTestMode.c_str(), filter);
+  json->PutExtAttr("monopolizeEvents", monopolizeEvents, filter);
+  auto jsArr = JsonUtil::CreateArray(true);
+  for (int32_t i = 0; i < static_cast<int32_t>(responseRegion.size()); ++i) {
+    auto iStr = std::to_string(i);
+    jsArr->Put(iStr.c_str(), responseRegion[i].ToJsonString().c_str());
+  }
+  json->PutExtAttr("responseRegion", jsArr, filter);
+  for (int32_t i = 0; i < static_cast<int32_t>(mouseResponseRegion.size());
+       ++i) {
+    auto iStr = std::to_string(i);
+    jsArr->Put(iStr.c_str(), mouseResponseRegion[i].ToJsonString().c_str());
+  }
+  json->PutExtAttr("mouseResponseRegion", jsArr, filter);
+}
+
+void FrameNode::GeometryNodeToJsonValue(std::unique_ptr<JsonValue> &json,
+                                        const InspectorFilter &filter) const {
+  bool hasIdealWidth = false;
+  bool hasIdealHeight = false;
+  /* no fixed attr below, just return */
+  if (filter.IsFastFilter()) {
+    return;
+  }
+  if (layoutProperty_ && layoutProperty_->GetCalcLayoutConstraint()) {
+    auto selfIdealSize =
+        layoutProperty_->GetCalcLayoutConstraint()->selfIdealSize;
+    hasIdealWidth =
+        selfIdealSize.has_value() && selfIdealSize.value().Width().has_value();
+    hasIdealHeight =
+        selfIdealSize.has_value() && selfIdealSize.value().Height().has_value();
+  }
+
+  auto jsonSize = json->GetValue("size");
+  if (!hasIdealWidth) {
+    auto idealWidthVpStr = std::to_string(
+        Dimension(geometryNode_->GetFrameSize().Width()).ConvertToVp());
+    auto widthStr =
+        (idealWidthVpStr.substr(0, idealWidthVpStr.find(".") + SUBSTR_LENGTH) +
+         DIMENSION_UNIT_VP);
+    json->PutExtAttr("width", widthStr.c_str(), filter);
+    if (jsonSize) {
+      jsonSize->Put("width", widthStr.c_str());
     }
-    CHECK_NULL_VOID(GetTag() == V2::PAGE_ETS_TAG);
+  }
+
+  if (!hasIdealHeight) {
+    auto idealHeightVpStr = std::to_string(
+        Dimension(geometryNode_->GetFrameSize().Height()).ConvertToVp());
+    auto heightStr = (idealHeightVpStr.substr(0, idealHeightVpStr.find(".") +
+                                                     SUBSTR_LENGTH) +
+                      DIMENSION_UNIT_VP);
+    json->PutExtAttr("height", heightStr.c_str(), filter);
+    if (jsonSize) {
+      jsonSize->Put("height", heightStr.c_str());
+    }
+  }
+}
+
+void FrameNode::ToJsonValue(std::unique_ptr<JsonValue> &json,
+                            const InspectorFilter &filter) const {
+  if (renderContext_) {
+    renderContext_->ToJsonValue(json, filter);
+  }
+  // scrollable in AccessibilityProperty
+  ACE_PROPERTY_TO_JSON_VALUE(accessibilityProperty_, AccessibilityProperty);
+  ACE_PROPERTY_TO_JSON_VALUE(layoutProperty_, LayoutProperty);
+  ACE_PROPERTY_TO_JSON_VALUE(paintProperty_, PaintProperty);
+  ACE_PROPERTY_TO_JSON_VALUE(pattern_, Pattern);
+  if (eventHub_) {
+    eventHub_->ToJsonValue(json, filter);
+  }
+  FocusHub::ToJsonValue(GetFocusHub(), json, filter);
+  MouseToJsonValue(json, filter);
+  TouchToJsonValue(json, filter);
+  if (Container::LessThanAPIVersion(PlatformVersion::VERSION_ELEVEN)) {
+#if defined(PREVIEW)
+    GeometryNodeToJsonValue(json, filter);
+#endif
+  } else {
+    GeometryNodeToJsonValue(json, filter);
+  }
+  json->PutFixedAttr("id", propInspectorId_.value_or("").c_str(), filter,
+                     FIXED_ATTR_ID);
+}
+
+void FrameNode::FromJson(const std::unique_ptr<JsonValue> &json) {
+  if (renderContext_) {
+    renderContext_->FromJson(json);
+  }
+  accessibilityProperty_->FromJson(json);
+  layoutProperty_->FromJson(json);
+  paintProperty_->FromJson(json);
+  pattern_->FromJson(json);
+  if (eventHub_) {
+    eventHub_->FromJson(json);
+  }
+}
+
+void FrameNode::UpdateGeometryTransition() {
+  const auto &geometryTransition = layoutProperty_->GetGeometryTransition();
+  if (geometryTransition) {
+    layoutProperty_->UpdateGeometryTransition("");
+    layoutProperty_->UpdateGeometryTransition(geometryTransition->GetId());
+    MarkDirtyNode();
+  }
+  auto children = GetChildren();
+  for (const auto &child : children) {
+    child->UpdateGeometryTransition();
+  }
+}
+
+void FrameNode::OnAttachToMainTree(bool recursive) {
+  eventHub_->FireOnAttach();
+  eventHub_->FireOnAppear();
+  renderContext_->OnNodeAppear(recursive);
+  pattern_->OnAttachToMainTree();
+
+  // node may have been measured before AttachToMainTree
+  if (geometryNode_->GetParentLayoutConstraint().has_value() &&
+      !UseOffscreenProcess()) {
+    layoutProperty_->UpdatePropertyChangeFlag(PROPERTY_UPDATE_MEASURE_SELF);
+  }
+  UINode::OnAttachToMainTree(recursive);
+  auto context = GetContext();
+  CHECK_NULL_VOID(context);
+  auto predictLayoutNode = std::move(predictLayoutNode_);
+  for (auto &node : predictLayoutNode) {
+    auto frameNode = node.Upgrade();
+    if (frameNode && frameNode->isLayoutDirtyMarked_) {
+      context->AddDirtyLayoutNode(frameNode);
+    }
+  }
+
+  if (isPropertyDiffMarked_) {
+    context->AddDirtyPropertyNode(Claim(this));
+  }
+  if (!hasPendingRequest_) {
+    return;
+  }
+  context->RequestFrame();
+  hasPendingRequest_ = false;
+}
+
+void FrameNode::OnAttachToBuilderNode(NodeStatus nodeStatus) {
+  pattern_->OnAttachToBuilderNode(nodeStatus);
+}
+
+void FrameNode::OnConfigurationUpdate(
+    const ConfigurationChange &configurationChange) {
+  if (configurationChange.languageUpdate) {
+    pattern_->OnLanguageConfigurationUpdate();
+    MarkModifyDone();
+    MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
+  }
+  if (configurationChange.colorModeUpdate) {
+    pattern_->OnColorConfigurationUpdate();
+    if (colorModeUpdateCallback_) {
+      // copy it first in case of changing colorModeUpdateCallback_ in the
+      // callback
+      auto cb = colorModeUpdateCallback_;
+      cb();
+    }
+    MarkModifyDone();
+    MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
+    if (ndkColorModeUpdateCallback_ &&
+        colorMode_ != SystemProperties::GetColorMode()) {
+      auto colorModeChange = ndkColorModeUpdateCallback_;
+      colorModeChange(SystemProperties::GetColorMode() == ColorMode::DARK);
+      colorMode_ = SystemProperties::GetColorMode();
+    }
+  }
+  if (configurationChange.directionUpdate) {
+    pattern_->OnDirectionConfigurationUpdate();
+    MarkModifyDone();
+    MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
+  }
+  if (configurationChange.dpiUpdate) {
+    pattern_->OnDpiConfigurationUpdate();
+    MarkModifyDone();
+    MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
+  }
+  if (configurationChange.fontUpdate) {
+    pattern_->OnFontConfigurationUpdate();
+    MarkModifyDone();
+    MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
+  }
+  if (configurationChange.iconUpdate) {
+    pattern_->OnIconConfigurationUpdate();
+    MarkModifyDone();
+    MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
+  }
+  if (configurationChange.skinUpdate) {
+    MarkModifyDone();
+    MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
+  }
+  if (configurationChange.fontScaleUpdate) {
+    pattern_->OnFontScaleConfigurationUpdate();
+    MarkModifyDone();
+    MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
+  }
+  if (configurationChange.fontScaleUpdate ||
+      configurationChange.fontWeightScaleUpdate) {
+    if (ndkFontUpdateCallback_) {
+      auto fontChangeCallback = ndkFontUpdateCallback_;
+      auto pipeline = GetContextWithCheck();
+      CHECK_NULL_VOID(pipeline);
+      fontChangeCallback(pipeline->GetFontScale(),
+                         pipeline->GetFontWeightScale());
+    }
+  }
+}
+
+void FrameNode::NotifyVisibleChange(VisibleType preVisibility,
+                                    VisibleType currentVisibility) {
+  if ((preVisibility != currentVisibility &&
+       (preVisibility == VisibleType::GONE ||
+        currentVisibility == VisibleType::GONE)) &&
+      SelfExpansive()) {
+    MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
+  }
+  pattern_->OnVisibleChange(currentVisibility == VisibleType::VISIBLE);
+  UpdateChildrenVisible(preVisibility, currentVisibility);
+}
+
+void FrameNode::TryVisibleChangeOnDescendant(VisibleType preVisibility,
+                                             VisibleType currentVisibility) {
+  auto layoutProperty = GetLayoutProperty();
+  if (layoutProperty && layoutProperty->GetVisibilityValue(
+                            VisibleType::VISIBLE) != VisibleType::VISIBLE) {
+    return;
+  }
+  NotifyVisibleChange(preVisibility, currentVisibility);
+}
+
+void FrameNode::OnDetachFromMainTree(bool recursive) {
+  auto focusHub = GetFocusHub();
+  if (focusHub) {
+    auto focusView = focusHub->GetFirstChildFocusView();
+    if (focusView) {
+      focusView->FocusViewClose();
+    }
+    focusHub->RemoveSelf();
+  }
+  pattern_->OnDetachFromMainTree();
+  eventHub_->FireOnDetach();
+  eventHub_->FireOnDisappear();
+  CHECK_NULL_VOID(renderContext_);
+  renderContext_->OnNodeDisappear(recursive);
+}
+
+void FrameNode::SwapDirtyLayoutWrapperOnMainThread(
+    const RefPtr<LayoutWrapper> &dirty) {
+  CHECK_NULL_VOID(dirty);
+
+  // update new layout constrain.
+  layoutProperty_->UpdateLayoutConstraint(dirty->GetLayoutProperty());
+
+  // active change flag judge.
+  SetActive(dirty->IsActive());
+  if (!isActive_) {
+    return;
+  }
+
+  // update layout size.
+  bool frameSizeChange =
+      geometryNode_->GetFrameSize() != dirty->GetGeometryNode()->GetFrameSize();
+  bool frameOffsetChange = geometryNode_->GetFrameOffset() !=
+                           dirty->GetGeometryNode()->GetFrameOffset();
+  bool contentSizeChange = geometryNode_->GetContentSize() !=
+                           dirty->GetGeometryNode()->GetContentSize();
+  bool contentOffsetChange = geometryNode_->GetContentOffset() !=
+                             dirty->GetGeometryNode()->GetContentOffset();
+
+  SetGeometryNode(dirty->GetGeometryNode());
+
+  const auto &geometryTransition = layoutProperty_->GetGeometryTransition();
+  if (geometryTransition != nullptr &&
+      geometryTransition->IsRunning(WeakClaim(this))) {
+    geometryTransition->DidLayout(dirty);
+    if (geometryTransition->IsNodeOutAndActive(WeakClaim(this))) {
+      isLayoutDirtyMarked_ = true;
+    }
+  } else if (frameSizeChange || frameOffsetChange || HasPositionProp() ||
+             (pattern_->GetContextParam().has_value() && contentSizeChange)) {
+    renderContext_->SyncGeometryProperties(RawPtr(dirty->GetGeometryNode()));
+  }
+
+  // clean layout flag.
+  layoutProperty_->CleanDirty();
+  DirtySwapConfig config{frameSizeChange, frameOffsetChange, contentSizeChange,
+                         contentOffsetChange};
+  // check if need to paint content.
+  auto layoutAlgorithmWrapper =
+      DynamicCast<LayoutAlgorithmWrapper>(dirty->GetLayoutAlgorithm());
+  CHECK_NULL_VOID(layoutAlgorithmWrapper);
+  config.skipMeasure =
+      layoutAlgorithmWrapper->SkipMeasure() || dirty->SkipMeasureContent();
+  config.skipLayout = layoutAlgorithmWrapper->SkipLayout();
+  if ((config.skipMeasure == false) && (config.skipLayout == false) &&
+      GetInspectorId().has_value()) {
     auto pipeline = GetContext();
     CHECK_NULL_VOID(pipeline);
-    auto manager = pipeline->GetSafeAreaManager();
-    CHECK_NULL_VOID(manager);
-    DumpLog::GetInstance().AddDesc(std::string("ignoreSafeArea: ")
-                                       .append(std::to_string(manager->IsIgnoreAsfeArea()))
-                                       .append(std::string(", isNeedAvoidWindow: ").c_str())
-                                       .append(std::to_string(manager->IsNeedAvoidWindow()))
-                                       .append(std::string(", isFullScreen: ").c_str())
-                                       .append(std::to_string(manager->IsFullScreen()))
-                                       .append(std::string(", isKeyboardAvoidMode").c_str())
-                                       .append(std::to_string(manager->KeyboardSafeAreaEnabled()))
-                                       .append(std::string(", isUseCutout").c_str())
-                                       .append(std::to_string(pipeline->GetUseCutout())));
-}
+    pipeline->OnLayoutCompleted(GetInspectorId()->c_str());
+  }
+  auto needRerender = pattern_->OnDirtyLayoutWrapperSwap(dirty, config);
+  needRerender = needRerender ||
+                 pattern_->OnDirtyLayoutWrapperSwap(dirty, config.skipMeasure,
+                                                    config.skipLayout);
+  if (needRerender ||
+      CheckNeedRender(paintProperty_->GetPropertyChangeFlag())) {
+    MarkDirtyNode(true, true, PROPERTY_UPDATE_RENDER);
+  }
 
-void FrameNode::DumpAlignRulesInfo()
-{
-    auto& flexItemProperties = layoutProperty_->GetFlexItemProperty();
-    CHECK_NULL_VOID(flexItemProperties);
-    auto rulesToString = flexItemProperties->AlignRulesToString();
-    CHECK_NULL_VOID(!rulesToString.empty());
-    DumpLog::GetInstance().AddDesc(std::string("AlignRules: ").append(rulesToString));
-}
-
-void FrameNode::DumpExtensionHandlerInfo()
-{
-    if (!extensionHandler_) {
-        return;
+  // update border.
+  if (layoutProperty_->GetBorderWidthProperty()) {
+    if (!renderContext_->HasBorderColor()) {
+      BorderColorProperty borderColorProperty;
+      borderColorProperty.SetColor(Color::BLACK);
+      renderContext_->UpdateBorderColor(borderColorProperty);
     }
-    DumpLog::GetInstance().AddDesc(std::string("ExtensionHandler: HasCustomerMeasure: ")
-                                       .append(extensionHandler_->HasCustomerMeasure() ? "true" : "false")
-                                       .append(", HasCustomerLayout: ")
-                                       .append(extensionHandler_->HasCustomerLayout() ? "true" : "false"));
-}
-
-void FrameNode::DumpCommonInfo()
-{
-    DumpLog::GetInstance().AddDesc(std::string("FrameRect: ").append(geometryNode_->GetFrameRect().ToString()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("PaintRect without transform: ").append(renderContext_->GetPaintRectWithoutTransform().ToString()));
-    if (renderContext_->GetBackgroundColor()->ColorToString().compare("#00000000") != 0) {
-        DumpLog::GetInstance().AddDesc(
-            std::string("BackgroundColor: ").append(renderContext_->GetBackgroundColor()->ColorToString()));
+    if (!renderContext_->HasBorderStyle()) {
+      BorderStyleProperty borderStyleProperty;
+      borderStyleProperty.SetBorderStyle(BorderStyle::SOLID);
+      renderContext_->UpdateBorderStyle(borderStyleProperty);
     }
-    if (geometryNode_->GetParentLayoutConstraint().has_value())
-        DumpLog::GetInstance().AddDesc(std::string("ParentLayoutConstraint: ")
-                                           .append(geometryNode_->GetParentLayoutConstraint().value().ToString()));
-    if (!(NearZero(GetOffsetRelativeToWindow().GetY()) && NearZero(GetOffsetRelativeToWindow().GetX()))) {
-        DumpLog::GetInstance().AddDesc(std::string("top: ")
-                                           .append(std::to_string(GetOffsetRelativeToWindow().GetY()))
-                                           .append(" left: ")
-                                           .append(std::to_string(GetOffsetRelativeToWindow().GetX())));
+    if (!renderContext_->HasDashGap()) {
+      BorderWidthProperty dashGapProperty;
+      dashGapProperty.SetBorderWidth(Dimension(-1));
+      renderContext_->UpdateDashGap(dashGapProperty);
     }
-    if (static_cast<int32_t>(IsActive()) != 1) {
-        DumpLog::GetInstance().AddDesc(
-            std::string("Active: ").append(std::to_string(static_cast<int32_t>(IsActive()))));
+    if (!renderContext_->HasDashWidth()) {
+      BorderWidthProperty dashWidthProperty;
+      dashWidthProperty.SetBorderWidth(Dimension(-1));
+      renderContext_->UpdateDashWidth(dashWidthProperty);
     }
-    if (IsFreeze()) {
-        DumpLog::GetInstance().AddDesc(
-            std::string("Freeze: ").append(std::to_string(static_cast<int32_t>(IsFreeze()))));
-    }
-    if (static_cast<int32_t>(layoutProperty_->GetVisibility().value_or(VisibleType::VISIBLE)) != 0) {
-        DumpLog::GetInstance().AddDesc(std::string("Visible: ")
-                                           .append(std::to_string(static_cast<int32_t>(
-                                               layoutProperty_->GetVisibility().value_or(VisibleType::VISIBLE)))));
-    }
-    if (layoutProperty_->GetPaddingProperty()) {
-        DumpLog::GetInstance().AddDesc(
-            std::string("Padding: ").append(layoutProperty_->GetPaddingProperty()->ToString().c_str()));
-    }
-    if (layoutProperty_->GetBorderWidthProperty()) {
-        DumpLog::GetInstance().AddDesc(
-            std::string("Border: ").append(layoutProperty_->GetBorderWidthProperty()->ToString().c_str()));
-    }
-    if (layoutProperty_->GetMarginProperty()) {
-        DumpLog::GetInstance().AddDesc(
-            std::string("Margin: ").append(layoutProperty_->GetMarginProperty()->ToString().c_str()));
-    }
-    if (layoutProperty_->GetLayoutRect()) {
-        DumpLog::GetInstance().AddDesc(
-            std::string("LayoutRect: ").append(layoutProperty_->GetLayoutRect().value().ToString().c_str()));
-    }
-    DumpExtensionHandlerInfo();
-    DumpSafeAreaInfo();
-    if (layoutProperty_->GetCalcLayoutConstraint()) {
-        DumpLog::GetInstance().AddDesc(std::string("User defined constraint: ")
-                                           .append(layoutProperty_->GetCalcLayoutConstraint()->ToString().c_str()));
-    }
-    if (!propInspectorId_->empty()) {
-        DumpLog::GetInstance().AddDesc(std::string("compid: ").append(propInspectorId_.value_or("")));
-    }
-    if (layoutProperty_->GetPaddingProperty() || layoutProperty_->GetBorderWidthProperty() ||
-        layoutProperty_->GetMarginProperty() || layoutProperty_->GetCalcLayoutConstraint()) {
-        DumpLog::GetInstance().AddDesc(
-            std::string("ContentConstraint: ")
-                .append(layoutProperty_->GetContentLayoutConstraint().has_value()
-                            ? layoutProperty_->GetContentLayoutConstraint().value().ToString()
-                            : "NA"));
-    }
-    DumpAlignRulesInfo();
-    DumpDragInfo();
-    DumpOverlayInfo();
-    if (frameProxy_->Dump().compare("totalCount is 0") != 0) {
-        DumpLog::GetInstance().AddDesc(std::string("FrameProxy: ").append(frameProxy_->Dump().c_str()));
-    }
-}
-
-void FrameNode::DumpDragInfo()
-{
-    DumpLog::GetInstance().AddDesc("------------start print dragInfo");
-    DumpLog::GetInstance().AddDesc(std::string("Draggable: ")
-                                       .append(draggable_ ? "true" : "false")
-                                       .append(" UserSet: ")
-                                       .append(userSet_ ? "true" : "false")
-                                       .append(" CustomerSet: ")
-                                       .append(customerSet_ ? "true" : "false"));
-    auto dragPreviewStr =
-        std::string("DragPreview: Has customNode: ").append(dragPreviewInfo_.customNode ? "YES" : "NO");
-    dragPreviewStr.append(" Has pixelMap: ").append(dragPreviewInfo_.pixelMap ? "YES" : "NO");
-    dragPreviewStr.append(" extraInfo: ").append(dragPreviewInfo_.extraInfo.c_str());
-    dragPreviewStr.append(" inspectorId: ").append(dragPreviewInfo_.inspectorId.c_str());
-    DumpLog::GetInstance().AddDesc(dragPreviewStr);
-    auto eventHub = GetEventHub<EventHub>();
-    DumpLog::GetInstance().AddDesc(std::string("Event: ")
-                                       .append("OnDragStart: ")
-                                       .append(eventHub->HasOnDragStart() ? "YES" : "NO")
-                                       .append(" OnDragEnter: ")
-                                       .append(eventHub->HasOnDragEnter() ? "YES" : "NO")
-                                       .append(" OnDragLeave: ")
-                                       .append(eventHub->HasOnDragLeave() ? "YES" : "NO")
-                                       .append(" OnDragMove: ")
-                                       .append(eventHub->HasOnDragMove() ? "YES" : "NO")
-                                       .append(" OnDrop: ")
-                                       .append(eventHub->HasOnDrop() ? "YES" : "NO")
-                                       .append(" OnDragEnd: ")
-                                       .append(eventHub->HasOnDragEnd() ? "YES" : "NO"));
-    DumpLog::GetInstance().AddDesc(std::string("DefaultOnDragStart: ")
-                                       .append(eventHub->HasDefaultOnDragStart() ? "YES" : "NO")
-                                       .append(" CustomerOnDragEnter: ")
-                                       .append(eventHub->HasCustomerOnDragEnter() ? "YES" : "NO")
-                                       .append(" CustomerOnDragLeave: ")
-                                       .append(eventHub->HasCustomerOnDragLeave() ? "YES" : "NO")
-                                       .append(" CustomerOnDragMove: ")
-                                       .append(eventHub->HasCustomerOnDragMove() ? "YES" : "NO")
-                                       .append(" CustomerOnDrop: ")
-                                       .append(eventHub->HasCustomerOnDrop() ? "YES" : "NO")
-                                       .append(" CustomerOnDragEnd: ")
-                                       .append(eventHub->HasCustomerOnDragEnd() ? "YES" : "NO"));
-    DumpLog::GetInstance().AddDesc("------------end print dragInfo");
-}
-
-void FrameNode::DumpOnSizeChangeInfo()
-{
-    for (auto it = onSizeChangeDumpInfos.rbegin(); it != onSizeChangeDumpInfos.rend(); ++it) {
-        DumpLog::GetInstance().AddDesc(std::string("onSizeChange Time: ")
-                                           .append(ConvertTimestampToStr(it->onSizeChangeTimeStamp))
-                                           .append(" lastFrameRect: ")
-                                           .append(it->lastFrameRect.ToString())
-                                           .append(" currFrameRect: ")
-                                           .append(it->currFrameRect.ToString()));
-    }
-}
-
-void FrameNode::DumpOverlayInfo()
-{
-    if (!layoutProperty_->IsOverlayNode()) {
-        return;
-    }
-    DumpLog::GetInstance().AddDesc(std::string("IsOverlayNode: ").append(std::string("true")));
-    Dimension offsetX, offsetY;
-    layoutProperty_->GetOverlayOffset(offsetX, offsetY);
-    DumpLog::GetInstance().AddDesc(
-        std::string("OverlayOffset: ").append(offsetX.ToString()).append(std::string(", ")).append(offsetY.ToString()));
-}
-
-void FrameNode::DumpInfo()
-{
-    DumpCommonInfo();
-    DumpOnSizeChangeInfo();
-    if (pattern_) {
-        pattern_->DumpInfo();
-    }
-    if (renderContext_) {
-        renderContext_->DumpInfo();
-    }
-}
-
-void FrameNode::DumpAdvanceInfo()
-{
-    DumpCommonInfo();
-    DumpOnSizeChangeInfo();
-    if (pattern_) {
-        pattern_->DumpInfo();
-        pattern_->DumpAdvanceInfo();
-    }
-    if (renderContext_) {
-        renderContext_->DumpInfo();
-        renderContext_->DumpAdvanceInfo();
-    }
-}
-
-void FrameNode::DumpViewDataPageNode(RefPtr<ViewDataWrap> viewDataWrap, bool needsRecordData)
-{
-    if (pattern_) {
-        pattern_->DumpViewDataPageNode(viewDataWrap, needsRecordData);
-    }
-}
-
-bool FrameNode::CheckAutoSave()
-{
-    if (pattern_) {
-        return pattern_->CheckAutoSave();
-    }
-    return false;
-}
-
-void FrameNode::MouseToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const
-{
-    std::string hoverEffect = "HoverEffect.Auto";
-    /* no fixed attr below, just return */
-    if (filter.IsFastFilter()) {
-        return;
-    }
-    auto inputEventHub = GetOrCreateInputEventHub();
-    if (inputEventHub) {
-        hoverEffect = inputEventHub->GetHoverEffectStr();
-    }
-    json->PutExtAttr("hoverEffect", hoverEffect.c_str(), filter);
-}
-
-void FrameNode::TouchToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const
-{
-    bool touchable = true;
-    bool monopolizeEvents = false;
-    std::string hitTestMode = "HitTestMode.Default";
-    /* no fixed attr below, just return */
-    if (filter.IsFastFilter()) {
-        return;
-    }
-    auto gestureEventHub = GetOrCreateGestureEventHub();
-    std::vector<DimensionRect> responseRegion;
-    std::vector<DimensionRect> mouseResponseRegion;
-    if (gestureEventHub) {
-        touchable = gestureEventHub->GetTouchable();
-        hitTestMode = gestureEventHub->GetHitTestModeStr();
-        responseRegion = gestureEventHub->GetResponseRegion();
-        mouseResponseRegion = gestureEventHub->GetMouseResponseRegion();
-        monopolizeEvents = gestureEventHub->GetMonopolizeEvents();
-    }
-    json->PutExtAttr("touchable", touchable, filter);
-    json->PutExtAttr("hitTestBehavior", hitTestMode.c_str(), filter);
-    json->PutExtAttr("monopolizeEvents", monopolizeEvents, filter);
-    auto jsArr = JsonUtil::CreateArray(true);
-    for (int32_t i = 0; i < static_cast<int32_t>(responseRegion.size()); ++i) {
-        auto iStr = std::to_string(i);
-        jsArr->Put(iStr.c_str(), responseRegion[i].ToJsonString().c_str());
-    }
-    json->PutExtAttr("responseRegion", jsArr, filter);
-    for (int32_t i = 0; i < static_cast<int32_t>(mouseResponseRegion.size()); ++i) {
-        auto iStr = std::to_string(i);
-        jsArr->Put(iStr.c_str(), mouseResponseRegion[i].ToJsonString().c_str());
-    }
-    json->PutExtAttr("mouseResponseRegion", jsArr, filter);
-}
-
-void FrameNode::GeometryNodeToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const
-{
-    bool hasIdealWidth = false;
-    bool hasIdealHeight = false;
-    /* no fixed attr below, just return */
-    if (filter.IsFastFilter()) {
-        return;
-    }
-    if (layoutProperty_ && layoutProperty_->GetCalcLayoutConstraint()) {
-        auto selfIdealSize = layoutProperty_->GetCalcLayoutConstraint()->selfIdealSize;
-        hasIdealWidth = selfIdealSize.has_value() && selfIdealSize.value().Width().has_value();
-        hasIdealHeight = selfIdealSize.has_value() && selfIdealSize.value().Height().has_value();
-    }
-
-    auto jsonSize = json->GetValue("size");
-    if (!hasIdealWidth) {
-        auto idealWidthVpStr = std::to_string(Dimension(geometryNode_->GetFrameSize().Width()).ConvertToVp());
-        auto widthStr = (idealWidthVpStr.substr(0, idealWidthVpStr.find(".") + SUBSTR_LENGTH) + DIMENSION_UNIT_VP);
-        json->PutExtAttr("width", widthStr.c_str(), filter);
-        if (jsonSize) {
-            jsonSize->Put("width", widthStr.c_str());
-        }
-    }
-
-    if (!hasIdealHeight) {
-        auto idealHeightVpStr = std::to_string(Dimension(geometryNode_->GetFrameSize().Height()).ConvertToVp());
-        auto heightStr = (idealHeightVpStr.substr(0, idealHeightVpStr.find(".") + SUBSTR_LENGTH) + DIMENSION_UNIT_VP);
-        json->PutExtAttr("height", heightStr.c_str(), filter);
-        if (jsonSize) {
-            jsonSize->Put("height", heightStr.c_str());
-        }
-    }
-}
-
-void FrameNode::ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const
-{
-    if (renderContext_) {
-        renderContext_->ToJsonValue(json, filter);
-    }
-    // scrollable in AccessibilityProperty
-    ACE_PROPERTY_TO_JSON_VALUE(accessibilityProperty_, AccessibilityProperty);
-    ACE_PROPERTY_TO_JSON_VALUE(layoutProperty_, LayoutProperty);
-    ACE_PROPERTY_TO_JSON_VALUE(paintProperty_, PaintProperty);
-    ACE_PROPERTY_TO_JSON_VALUE(pattern_, Pattern);
-    if (eventHub_) {
-        eventHub_->ToJsonValue(json, filter);
-    }
-    FocusHub::ToJsonValue(GetFocusHub(), json, filter);
-    MouseToJsonValue(json, filter);
-    TouchToJsonValue(json, filter);
-    if (Container::LessThanAPIVersion(PlatformVersion::VERSION_ELEVEN)) {
-#if defined(PREVIEW)
-        GeometryNodeToJsonValue(json, filter);
-#endif
+    if (layoutProperty_->GetLayoutConstraint().has_value()) {
+      renderContext_->UpdateBorderWidthF(ConvertToBorderWidthPropertyF(
+          layoutProperty_->GetBorderWidthProperty(),
+          ScaleProperty::CreateScaleProperty(),
+          layoutProperty_->GetLayoutConstraint()->percentReference.Width()));
     } else {
-        GeometryNodeToJsonValue(json, filter);
+      renderContext_->UpdateBorderWidthF(ConvertToBorderWidthPropertyF(
+          layoutProperty_->GetBorderWidthProperty(),
+          ScaleProperty::CreateScaleProperty(),
+          PipelineContext::GetCurrentRootWidth()));
     }
-    json->PutFixedAttr("id", propInspectorId_.value_or("").c_str(), filter, FIXED_ATTR_ID);
+  }
+
+  // update background
+  if (builderFunc_) {
+    auto builderNode = builderFunc_();
+    auto columnNode = FrameNode::CreateFrameNode(
+        V2::COLUMN_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+        AceType::MakeRefPtr<LinearLayoutPattern>(true));
+    if (builderNode) {
+      builderNode->MountToParent(columnNode);
+    }
+    SetBackgroundLayoutConstraint(columnNode);
+    renderContext_->CreateBackgroundPixelMap(columnNode);
+    builderFunc_ = nullptr;
+    backgroundNode_ = columnNode;
+  }
+
+  // update focus state
+  auto focusHub = GetFocusHub();
+  if (focusHub && focusHub->IsCurrentFocus()) {
+    focusHub->ClearFocusState(false);
+    focusHub->PaintFocusState(false);
+  }
+
+  // rebuild child render node.
+  RebuildRenderContextTree();
 }
 
-void FrameNode::FromJson(const std::unique_ptr<JsonValue>& json)
-{
-    if (renderContext_) {
-        renderContext_->FromJson(json);
-    }
-    accessibilityProperty_->FromJson(json);
-    layoutProperty_->FromJson(json);
-    paintProperty_->FromJson(json);
-    pattern_->FromJson(json);
-    if (eventHub_) {
-        eventHub_->FromJson(json);
-    }
+void FrameNode::SetBackgroundLayoutConstraint(
+    const RefPtr<FrameNode> &customNode) {
+  CHECK_NULL_VOID(customNode);
+  LayoutConstraintF layoutConstraint;
+  layoutConstraint.scaleProperty = ScaleProperty::CreateScaleProperty();
+  layoutConstraint.percentReference.SetWidth(
+      geometryNode_->GetFrameSize().Width());
+  layoutConstraint.percentReference.SetHeight(
+      geometryNode_->GetFrameSize().Height());
+  layoutConstraint.maxSize.SetWidth(geometryNode_->GetFrameSize().Width());
+  layoutConstraint.maxSize.SetHeight(geometryNode_->GetFrameSize().Height());
+  customNode->GetGeometryNode()->SetParentLayoutConstraint(layoutConstraint);
 }
 
-void FrameNode::UpdateGeometryTransition()
-{
-    const auto& geometryTransition = layoutProperty_->GetGeometryTransition();
-    if (geometryTransition) {
-        layoutProperty_->UpdateGeometryTransition("");
-        layoutProperty_->UpdateGeometryTransition(geometryTransition->GetId());
-        MarkDirtyNode();
-    }
-    auto children = GetChildren();
-    for (const auto& child : children) {
-        child->UpdateGeometryTransition();
-    }
+void FrameNode::AdjustGridOffset() {
+  if (!isActive_) {
+    return;
+  }
+  if (layoutProperty_->UpdateGridOffset(Claim(this))) {
+    renderContext_->UpdateOffset(OffsetT<Dimension>());
+    renderContext_->UpdateAnchor(OffsetT<Dimension>());
+    renderContext_->SyncGeometryProperties(RawPtr(GetGeometryNode()));
+  }
 }
 
-void FrameNode::OnAttachToMainTree(bool recursive)
-{
-    eventHub_->FireOnAttach();
-    eventHub_->FireOnAppear();
-    renderContext_->OnNodeAppear(recursive);
-    pattern_->OnAttachToMainTree();
-
-    // node may have been measured before AttachToMainTree
-    if (geometryNode_->GetParentLayoutConstraint().has_value() && !UseOffscreenProcess()) {
-        layoutProperty_->UpdatePropertyChangeFlag(PROPERTY_UPDATE_MEASURE_SELF);
-    }
-    UINode::OnAttachToMainTree(recursive);
-    auto context = GetContext();
-    CHECK_NULL_VOID(context);
-    auto predictLayoutNode = std::move(predictLayoutNode_);
-    for (auto& node : predictLayoutNode) {
-        auto frameNode = node.Upgrade();
-        if (frameNode && frameNode->isLayoutDirtyMarked_) {
-            context->AddDirtyLayoutNode(frameNode);
-        }
-    }
-
-    if (isPropertyDiffMarked_) {
-        context->AddDirtyPropertyNode(Claim(this));
-    }
-    if (!hasPendingRequest_) {
-        return;
-    }
-    context->RequestFrame();
-    hasPendingRequest_ = false;
+void FrameNode::ClearUserOnAreaChange() {
+  if (eventHub_) {
+    eventHub_->ClearUserOnAreaChanged();
+  }
 }
 
-void FrameNode::OnAttachToBuilderNode(NodeStatus nodeStatus)
-{
-    pattern_->OnAttachToBuilderNode(nodeStatus);
+void FrameNode::SetOnAreaChangeCallback(OnAreaChangedFunc &&callback) {
+  InitLastArea();
+  eventHub_->SetOnAreaChanged(std::move(callback));
 }
 
-void FrameNode::OnConfigurationUpdate(const ConfigurationChange& configurationChange)
-{
-    if (configurationChange.languageUpdate) {
-        pattern_->OnLanguageConfigurationUpdate();
-        MarkModifyDone();
-        MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
-    }
-    if (configurationChange.colorModeUpdate) {
-        pattern_->OnColorConfigurationUpdate();
-        if (colorModeUpdateCallback_) {
-            // copy it first in case of changing colorModeUpdateCallback_ in the callback
-            auto cb = colorModeUpdateCallback_;
-            cb();
-        }
-        MarkModifyDone();
-        MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
-        if (ndkColorModeUpdateCallback_ && colorMode_ != SystemProperties::GetColorMode()) {
-            auto colorModeChange = ndkColorModeUpdateCallback_;
-            colorModeChange(SystemProperties::GetColorMode() == ColorMode::DARK);
-            colorMode_ = SystemProperties::GetColorMode();
-        }
-    }
-    if (configurationChange.directionUpdate) {
-        pattern_->OnDirectionConfigurationUpdate();
-        MarkModifyDone();
-        MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
-    }
-    if (configurationChange.dpiUpdate) {
-        pattern_->OnDpiConfigurationUpdate();
-        MarkModifyDone();
-        MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
-    }
-    if (configurationChange.fontUpdate) {
-        pattern_->OnFontConfigurationUpdate();
-        MarkModifyDone();
-        MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
-    }
-    if (configurationChange.iconUpdate) {
-        pattern_->OnIconConfigurationUpdate();
-        MarkModifyDone();
-        MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
-    }
-    if (configurationChange.skinUpdate) {
-        MarkModifyDone();
-        MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
-    }
-    if (configurationChange.fontScaleUpdate) {
-        pattern_->OnFontScaleConfigurationUpdate();
-        MarkModifyDone();
-        MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
-    }
-    if (configurationChange.fontScaleUpdate || configurationChange.fontWeightScaleUpdate) {
-        if (ndkFontUpdateCallback_) {
-            auto fontChangeCallback = ndkFontUpdateCallback_;
-            auto pipeline = GetContextWithCheck();
-            CHECK_NULL_VOID(pipeline);
-            fontChangeCallback(pipeline->GetFontScale(), pipeline->GetFontWeightScale());
-        }
-    }
-}
-
-void FrameNode::NotifyVisibleChange(VisibleType preVisibility, VisibleType currentVisibility)
-{
-    if ((preVisibility != currentVisibility &&
-            (preVisibility == VisibleType::GONE || currentVisibility == VisibleType::GONE)) &&
-        SelfExpansive()) {
-        MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
-    }
-    pattern_->OnVisibleChange(currentVisibility == VisibleType::VISIBLE);
-    UpdateChildrenVisible(preVisibility, currentVisibility);
-}
-
-void FrameNode::TryVisibleChangeOnDescendant(VisibleType preVisibility, VisibleType currentVisibility)
-{
-    auto layoutProperty = GetLayoutProperty();
-    if (layoutProperty && layoutProperty->GetVisibilityValue(VisibleType::VISIBLE) != VisibleType::VISIBLE) {
-        return;
-    }
-    NotifyVisibleChange(preVisibility, currentVisibility);
-}
-
-void FrameNode::OnDetachFromMainTree(bool recursive)
-{
-    auto focusHub = GetFocusHub();
-    if (focusHub) {
-        auto focusView = focusHub->GetFirstChildFocusView();
-        if (focusView) {
-            focusView->FocusViewClose();
-        }
-        focusHub->RemoveSelf();
-    }
-    pattern_->OnDetachFromMainTree();
-    eventHub_->FireOnDetach();
-    eventHub_->FireOnDisappear();
-    CHECK_NULL_VOID(renderContext_);
-    renderContext_->OnNodeDisappear(recursive);
-}
-
-void FrameNode::SwapDirtyLayoutWrapperOnMainThread(const RefPtr<LayoutWrapper>& dirty)
-{
-    CHECK_NULL_VOID(dirty);
-
-    // update new layout constrain.
-    layoutProperty_->UpdateLayoutConstraint(dirty->GetLayoutProperty());
-
-    // active change flag judge.
-    SetActive(dirty->IsActive());
-    if (!isActive_) {
-        return;
-    }
-
-    // update layout size.
-    bool frameSizeChange = geometryNode_->GetFrameSize() != dirty->GetGeometryNode()->GetFrameSize();
-    bool frameOffsetChange = geometryNode_->GetFrameOffset() != dirty->GetGeometryNode()->GetFrameOffset();
-    bool contentSizeChange = geometryNode_->GetContentSize() != dirty->GetGeometryNode()->GetContentSize();
-    bool contentOffsetChange = geometryNode_->GetContentOffset() != dirty->GetGeometryNode()->GetContentOffset();
-
-    SetGeometryNode(dirty->GetGeometryNode());
-
-    const auto& geometryTransition = layoutProperty_->GetGeometryTransition();
-    if (geometryTransition != nullptr && geometryTransition->IsRunning(WeakClaim(this))) {
-        geometryTransition->DidLayout(dirty);
-        if (geometryTransition->IsNodeOutAndActive(WeakClaim(this))) {
-            isLayoutDirtyMarked_ = true;
-        }
-    } else if (frameSizeChange || frameOffsetChange || HasPositionProp() ||
-               (pattern_->GetContextParam().has_value() && contentSizeChange)) {
-        renderContext_->SyncGeometryProperties(RawPtr(dirty->GetGeometryNode()));
-    }
-
-    // clean layout flag.
-    layoutProperty_->CleanDirty();
-    DirtySwapConfig config { frameSizeChange, frameOffsetChange, contentSizeChange, contentOffsetChange };
-    // check if need to paint content.
-    auto layoutAlgorithmWrapper = DynamicCast<LayoutAlgorithmWrapper>(dirty->GetLayoutAlgorithm());
-    CHECK_NULL_VOID(layoutAlgorithmWrapper);
-    config.skipMeasure = layoutAlgorithmWrapper->SkipMeasure() || dirty->SkipMeasureContent();
-    config.skipLayout = layoutAlgorithmWrapper->SkipLayout();
-    if ((config.skipMeasure == false) && (config.skipLayout == false) && GetInspectorId().has_value()) {
-        auto pipeline = GetContext();
-        CHECK_NULL_VOID(pipeline);
-        pipeline->OnLayoutCompleted(GetInspectorId()->c_str());
-    }
-    auto needRerender = pattern_->OnDirtyLayoutWrapperSwap(dirty, config);
-    needRerender = needRerender || pattern_->OnDirtyLayoutWrapperSwap(dirty, config.skipMeasure, config.skipLayout);
-    if (needRerender || CheckNeedRender(paintProperty_->GetPropertyChangeFlag())) {
-        MarkDirtyNode(true, true, PROPERTY_UPDATE_RENDER);
-    }
-
-    // update border.
-    if (layoutProperty_->GetBorderWidthProperty()) {
-        if (!renderContext_->HasBorderColor()) {
-            BorderColorProperty borderColorProperty;
-            borderColorProperty.SetColor(Color::BLACK);
-            renderContext_->UpdateBorderColor(borderColorProperty);
-        }
-        if (!renderContext_->HasBorderStyle()) {
-            BorderStyleProperty borderStyleProperty;
-            borderStyleProperty.SetBorderStyle(BorderStyle::SOLID);
-            renderContext_->UpdateBorderStyle(borderStyleProperty);
-        }
-        if (!renderContext_->HasDashGap()) {
-            BorderWidthProperty dashGapProperty;
-            dashGapProperty.SetBorderWidth(Dimension(-1));
-            renderContext_->UpdateDashGap(dashGapProperty);
-        }
-        if (!renderContext_->HasDashWidth()) {
-            BorderWidthProperty dashWidthProperty;
-            dashWidthProperty.SetBorderWidth(Dimension(-1));
-            renderContext_->UpdateDashWidth(dashWidthProperty);
-        }
-        if (layoutProperty_->GetLayoutConstraint().has_value()) {
-            renderContext_->UpdateBorderWidthF(ConvertToBorderWidthPropertyF(layoutProperty_->GetBorderWidthProperty(),
-                ScaleProperty::CreateScaleProperty(),
-                layoutProperty_->GetLayoutConstraint()->percentReference.Width()));
-        } else {
-            renderContext_->UpdateBorderWidthF(ConvertToBorderWidthPropertyF(layoutProperty_->GetBorderWidthProperty(),
-                ScaleProperty::CreateScaleProperty(), PipelineContext::GetCurrentRootWidth()));
-        }
-    }
-
-    // update background
-    if (builderFunc_) {
-        auto builderNode = builderFunc_();
-        auto columnNode = FrameNode::CreateFrameNode(V2::COLUMN_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
-            AceType::MakeRefPtr<LinearLayoutPattern>(true));
-        if (builderNode) {
-            builderNode->MountToParent(columnNode);
-        }
-        SetBackgroundLayoutConstraint(columnNode);
-        renderContext_->CreateBackgroundPixelMap(columnNode);
-        builderFunc_ = nullptr;
-        backgroundNode_ = columnNode;
-    }
-    
-    // update focus state
-    auto focusHub = GetFocusHub();
-    if (focusHub && focusHub->IsCurrentFocus()) {
-        focusHub->ClearFocusState(false);
-        focusHub->PaintFocusState(false);
-    }
-
-    // rebuild child render node.
-    RebuildRenderContextTree();
-}
-
-void FrameNode::SetBackgroundLayoutConstraint(const RefPtr<FrameNode>& customNode)
-{
-    CHECK_NULL_VOID(customNode);
-    LayoutConstraintF layoutConstraint;
-    layoutConstraint.scaleProperty = ScaleProperty::CreateScaleProperty();
-    layoutConstraint.percentReference.SetWidth(geometryNode_->GetFrameSize().Width());
-    layoutConstraint.percentReference.SetHeight(geometryNode_->GetFrameSize().Height());
-    layoutConstraint.maxSize.SetWidth(geometryNode_->GetFrameSize().Width());
-    layoutConstraint.maxSize.SetHeight(geometryNode_->GetFrameSize().Height());
-    customNode->GetGeometryNode()->SetParentLayoutConstraint(layoutConstraint);
-}
-
-void FrameNode::AdjustGridOffset()
-{
-    if (!isActive_) {
-        return;
-    }
-    if (layoutProperty_->UpdateGridOffset(Claim(this))) {
-        renderContext_->UpdateOffset(OffsetT<Dimension>());
-        renderContext_->UpdateAnchor(OffsetT<Dimension>());
-        renderContext_->SyncGeometryProperties(RawPtr(GetGeometryNode()));
-    }
-}
-
-void FrameNode::ClearUserOnAreaChange()
-{
-    if (eventHub_) {
-        eventHub_->ClearUserOnAreaChanged();
-    }
-}
-
-void FrameNode::SetOnAreaChangeCallback(OnAreaChangedFunc&& callback)
-{
-    InitLastArea();
-    eventHub_->SetOnAreaChanged(std::move(callback));
-}
-
-void FrameNode::TriggerOnAreaChangeCallback(uint64_t nanoTimestamp)
-{
-    if (!IsActive()) {
-        return;
-    }
-    if ((eventHub_->HasOnAreaChanged() || eventHub_->HasInnerOnAreaChanged()) && lastFrameRect_ &&
-        lastParentOffsetToWindow_) {
-        auto currFrameRect = geometryNode_->GetFrameRect();
-        if (renderContext_ && renderContext_->GetPositionProperty()) {
-            if (renderContext_->GetPositionProperty()->HasPosition()) {
-                auto renderPosition = ContextPositionConvertToPX(
-                    renderContext_, layoutProperty_->GetLayoutConstraint()->percentReference);
-                currFrameRect.SetOffset(
-                    { static_cast<float>(renderPosition.first), static_cast<float>(renderPosition.second) });
-            }
-        }
-        auto currParentOffsetToWindow = CalculateOffsetRelativeToWindow(nanoTimestamp) - currFrameRect.GetOffset();
-        if (currFrameRect != *lastFrameRect_ || currParentOffsetToWindow != *lastParentOffsetToWindow_) {
-            if (eventHub_->HasInnerOnAreaChanged()) {
-                eventHub_->FireInnerOnAreaChanged(
-                    *lastFrameRect_, *lastParentOffsetToWindow_, currFrameRect, currParentOffsetToWindow);
-            }
-            if (eventHub_->HasOnAreaChanged()) {
-                eventHub_->FireOnAreaChanged(*lastFrameRect_, *lastParentOffsetToWindow_,
-                    GetFrameRectWithSafeArea(true), GetParentGlobalOffsetWithSafeArea(true, true));
-            }
-            *lastFrameRect_ = currFrameRect;
-            *lastParentOffsetToWindow_ = currParentOffsetToWindow;
-        }
-    }
-    pattern_->OnAreaChangedInner();
-}
-
-void FrameNode::SetOnSizeChangeCallback(OnSizeChangedFunc&& callback)
-{
-    if (!lastFrameNodeRect_) {
-        lastFrameNodeRect_ = std::make_unique<RectF>();
-    }
-    eventHub_->SetOnSizeChanged(std::move(callback));
-}
-
-void FrameNode::AddInnerOnSizeChangeCallback(int32_t id, OnSizeChangedFunc&& callback)
-{
-    if (!lastFrameNodeRect_) {
-        lastFrameNodeRect_ = std::make_unique<RectF>();
-    }
-    eventHub_->AddInnerOnSizeChanged(id, std::move(callback));
-}
-
-void FrameNode::SetJSFrameNodeOnSizeChangeCallback(OnSizeChangedFunc&& callback)
-{
-    if (!lastFrameNodeRect_) {
-        lastFrameNodeRect_ = std::make_unique<RectF>();
-    }
-    eventHub_->SetJSFrameNodeOnSizeChangeCallback(std::move(callback));
-}
-
-RectF FrameNode::GetRectWithFrame()
-{
+void FrameNode::TriggerOnAreaChangeCallback(uint64_t nanoTimestamp) {
+  if (!IsActive()) {
+    return;
+  }
+  if ((eventHub_->HasOnAreaChanged() || eventHub_->HasInnerOnAreaChanged()) &&
+      lastFrameRect_ && lastParentOffsetToWindow_) {
     auto currFrameRect = geometryNode_->GetFrameRect();
     if (renderContext_ && renderContext_->GetPositionProperty()) {
-        if (renderContext_->GetPositionProperty()->HasPosition()) {
-            auto renderPosition =
-                ContextPositionConvertToPX(renderContext_, layoutProperty_->GetLayoutConstraint()->percentReference);
-            currFrameRect.SetOffset(
-                { static_cast<float>(renderPosition.first), static_cast<float>(renderPosition.second) });
-        }
+      if (renderContext_->GetPositionProperty()->HasPosition()) {
+        auto renderPosition = ContextPositionConvertToPX(
+            renderContext_,
+            layoutProperty_->GetLayoutConstraint()->percentReference);
+        currFrameRect.SetOffset({static_cast<float>(renderPosition.first),
+                                 static_cast<float>(renderPosition.second)});
+      }
     }
-    return currFrameRect;
+    auto currParentOffsetToWindow =
+        CalculateOffsetRelativeToWindow(nanoTimestamp) -
+        currFrameRect.GetOffset();
+    if (currFrameRect != *lastFrameRect_ ||
+        currParentOffsetToWindow != *lastParentOffsetToWindow_) {
+      if (eventHub_->HasInnerOnAreaChanged()) {
+        eventHub_->FireInnerOnAreaChanged(
+            *lastFrameRect_, *lastParentOffsetToWindow_, currFrameRect,
+            currParentOffsetToWindow);
+      }
+      if (eventHub_->HasOnAreaChanged()) {
+        eventHub_->FireOnAreaChanged(
+            *lastFrameRect_, *lastParentOffsetToWindow_,
+            GetFrameRectWithSafeArea(true),
+            GetParentGlobalOffsetWithSafeArea(true, true));
+      }
+      *lastFrameRect_ = currFrameRect;
+      *lastParentOffsetToWindow_ = currParentOffsetToWindow;
+    }
+  }
+  pattern_->OnAreaChangedInner();
 }
 
-RectF FrameNode::GetRectWithRender()
-{
-    RectF currFrameRect;
-    if (renderContext_) {
-        currFrameRect = renderContext_->GetPaintRectWithoutTransform();
-    }
-    if (renderContext_ && renderContext_->GetPositionProperty()) {
-        if (renderContext_->GetPositionProperty()->HasPosition()) {
-            auto renderPosition =
-                ContextPositionConvertToPX(renderContext_, layoutProperty_->GetLayoutConstraint()->percentReference);
-            currFrameRect.SetOffset(
-                { static_cast<float>(renderPosition.first), static_cast<float>(renderPosition.second) });
-        }
-    }
-    return currFrameRect;
+void FrameNode::SetOnSizeChangeCallback(OnSizeChangedFunc &&callback) {
+  if (!lastFrameNodeRect_) {
+    lastFrameNodeRect_ = std::make_unique<RectF>();
+  }
+  eventHub_->SetOnSizeChanged(std::move(callback));
 }
 
-void FrameNode::TriggerOnSizeChangeCallback()
-{
-    if (!IsActive()) {
-        return;
-    }
-    if ((eventHub_->HasOnSizeChanged() || eventHub_->HasInnerOnSizeChanged()) && lastFrameNodeRect_) {
-        auto currFrameRect = GetRectWithRender();
-        if (currFrameRect.GetSize() != (*lastFrameNodeRect_).GetSize()) {
-            onSizeChangeDumpInfo dumpInfo { GetCurrentTimestamp(), *lastFrameNodeRect_, currFrameRect };
-            if (onSizeChangeDumpInfos.size() >= SIZE_CHANGE_DUMP_SIZE) {
-                onSizeChangeDumpInfos.erase(onSizeChangeDumpInfos.begin());
-            }
-            onSizeChangeDumpInfos.emplace_back(dumpInfo);
-            if (eventHub_->HasOnSizeChanged()) {
-                eventHub_->FireOnSizeChanged(*lastFrameNodeRect_, currFrameRect);
-            }
-            if (eventHub_->HasInnerOnSizeChanged()) {
-                eventHub_->FireInnerOnSizeChanged(*lastFrameNodeRect_, currFrameRect);
-            }
-            eventHub_->FireJSFrameNodeOnSizeChanged(*lastFrameNodeRect_, currFrameRect);
-            *lastFrameNodeRect_ = currFrameRect;
-        }
-    }
+void FrameNode::AddInnerOnSizeChangeCallback(int32_t id,
+                                             OnSizeChangedFunc &&callback) {
+  if (!lastFrameNodeRect_) {
+    lastFrameNodeRect_ = std::make_unique<RectF>();
+  }
+  eventHub_->AddInnerOnSizeChanged(id, std::move(callback));
 }
 
-bool FrameNode::IsFrameDisappear() const
-{
-    auto context = GetContext();
-    CHECK_NULL_RETURN(context, true);
-    bool isFrameDisappear = !context->GetOnShow() || !IsOnMainTree() || !IsVisible();
-    if (isFrameDisappear) {
-        return true;
-    }
-    bool curFrameIsActive = isActive_;
-    bool curIsVisible = IsVisible();
-    auto parent = GetParent();
-    while (parent) {
-        auto parentFrame = AceType::DynamicCast<FrameNode>(parent);
-        if (!parentFrame) {
-            parent = parent->GetParent();
-            continue;
-        }
-        if (!parentFrame->isActive_) {
-            curFrameIsActive = false;
-            break;
-        }
-        if (!parentFrame->IsVisible()) {
-            curIsVisible = false;
-            break;
-        }
-        parent = parent->GetParent();
-    }
-    return !curIsVisible || !curFrameIsActive;
+void FrameNode::SetJSFrameNodeOnSizeChangeCallback(
+    OnSizeChangedFunc &&callback) {
+  if (!lastFrameNodeRect_) {
+    lastFrameNodeRect_ = std::make_unique<RectF>();
+  }
+  eventHub_->SetJSFrameNodeOnSizeChangeCallback(std::move(callback));
 }
 
-bool FrameNode::IsFrameDisappear(uint64_t timestamp)
-{
-    auto context = GetContext();
-    CHECK_NULL_RETURN(context, true);
-    bool isFrameDisappear = !context->GetOnShow() || !AllowVisibleAreaCheck() || !IsVisible();
-    if (isFrameDisappear) {
-        cachedIsFrameDisappear_ = { timestamp, true };
-        return true;
+RectF FrameNode::GetRectWithFrame() {
+  auto currFrameRect = geometryNode_->GetFrameRect();
+  if (renderContext_ && renderContext_->GetPositionProperty()) {
+    if (renderContext_->GetPositionProperty()->HasPosition()) {
+      auto renderPosition = ContextPositionConvertToPX(
+          renderContext_,
+          layoutProperty_->GetLayoutConstraint()->percentReference);
+      currFrameRect.SetOffset({static_cast<float>(renderPosition.first),
+                               static_cast<float>(renderPosition.second)});
     }
-
-    return IsFrameAncestorDisappear(timestamp);
+  }
+  return currFrameRect;
 }
 
-bool FrameNode::IsFrameAncestorDisappear(uint64_t timestamp)
-{
-    bool curFrameIsActive = isActive_;
-    bool curIsVisible = IsVisible();
-    bool result = !curIsVisible || !curFrameIsActive;
-    RefPtr<FrameNode> parentUi = GetAncestorNodeOfFrame();
-    if (!parentUi) {
-        cachedIsFrameDisappear_ = { timestamp, result };
-        return result;
+RectF FrameNode::GetRectWithRender() {
+  RectF currFrameRect;
+  if (renderContext_) {
+    currFrameRect = renderContext_->GetPaintRectWithoutTransform();
+  }
+  if (renderContext_ && renderContext_->GetPositionProperty()) {
+    if (renderContext_->GetPositionProperty()->HasPosition()) {
+      auto renderPosition = ContextPositionConvertToPX(
+          renderContext_,
+          layoutProperty_->GetLayoutConstraint()->percentReference);
+      currFrameRect.SetOffset({static_cast<float>(renderPosition.first),
+                               static_cast<float>(renderPosition.second)});
     }
+  }
+  return currFrameRect;
+}
 
-    auto parentIsFrameDisappear = parentUi->cachedIsFrameDisappear_;
-    if (parentIsFrameDisappear.first == timestamp) {
-        result = result || parentIsFrameDisappear.second;
-        cachedIsFrameDisappear_ = { timestamp, result };
-        return result;
+void FrameNode::TriggerOnSizeChangeCallback() {
+  if (!IsActive()) {
+    return;
+  }
+  if ((eventHub_->HasOnSizeChanged() || eventHub_->HasInnerOnSizeChanged()) &&
+      lastFrameNodeRect_) {
+    auto currFrameRect = GetRectWithRender();
+    if (currFrameRect.GetSize() != (*lastFrameNodeRect_).GetSize()) {
+      onSizeChangeDumpInfo dumpInfo{GetCurrentTimestamp(), *lastFrameNodeRect_,
+                                    currFrameRect};
+      if (onSizeChangeDumpInfos.size() >= SIZE_CHANGE_DUMP_SIZE) {
+        onSizeChangeDumpInfos.erase(onSizeChangeDumpInfos.begin());
+      }
+      onSizeChangeDumpInfos.emplace_back(dumpInfo);
+      if (eventHub_->HasOnSizeChanged()) {
+        eventHub_->FireOnSizeChanged(*lastFrameNodeRect_, currFrameRect);
+      }
+      if (eventHub_->HasInnerOnSizeChanged()) {
+        eventHub_->FireInnerOnSizeChanged(*lastFrameNodeRect_, currFrameRect);
+      }
+      eventHub_->FireJSFrameNodeOnSizeChanged(*lastFrameNodeRect_,
+                                              currFrameRect);
+      *lastFrameNodeRect_ = currFrameRect;
     }
-    result = result || (parentUi->IsFrameAncestorDisappear(timestamp));
-    cachedIsFrameDisappear_ = { timestamp, result };
+  }
+}
+
+bool FrameNode::IsFrameDisappear() const {
+  auto context = GetContext();
+  CHECK_NULL_RETURN(context, true);
+  bool isFrameDisappear =
+      !context->GetOnShow() || !IsOnMainTree() || !IsVisible();
+  if (isFrameDisappear) {
+    return true;
+  }
+  bool curFrameIsActive = isActive_;
+  bool curIsVisible = IsVisible();
+  auto parent = GetParent();
+  while (parent) {
+    auto parentFrame = AceType::DynamicCast<FrameNode>(parent);
+    if (!parentFrame) {
+      parent = parent->GetParent();
+      continue;
+    }
+    if (!parentFrame->isActive_) {
+      curFrameIsActive = false;
+      break;
+    }
+    if (!parentFrame->IsVisible()) {
+      curIsVisible = false;
+      break;
+    }
+    parent = parent->GetParent();
+  }
+  return !curIsVisible || !curFrameIsActive;
+}
+
+bool FrameNode::IsFrameDisappear(uint64_t timestamp) {
+  auto context = GetContext();
+  CHECK_NULL_RETURN(context, true);
+  bool isFrameDisappear =
+      !context->GetOnShow() || !AllowVisibleAreaCheck() || !IsVisible();
+  if (isFrameDisappear) {
+    cachedIsFrameDisappear_ = {timestamp, true};
+    return true;
+  }
+
+  return IsFrameAncestorDisappear(timestamp);
+}
+
+bool FrameNode::IsFrameAncestorDisappear(uint64_t timestamp) {
+  bool curFrameIsActive = isActive_;
+  bool curIsVisible = IsVisible();
+  bool result = !curIsVisible || !curFrameIsActive;
+  RefPtr<FrameNode> parentUi = GetAncestorNodeOfFrame();
+  if (!parentUi) {
+    cachedIsFrameDisappear_ = {timestamp, result};
     return result;
+  }
+
+  auto parentIsFrameDisappear = parentUi->cachedIsFrameDisappear_;
+  if (parentIsFrameDisappear.first == timestamp) {
+    result = result || parentIsFrameDisappear.second;
+    cachedIsFrameDisappear_ = {timestamp, result};
+    return result;
+  }
+  result = result || (parentUi->IsFrameAncestorDisappear(timestamp));
+  cachedIsFrameDisappear_ = {timestamp, result};
+  return result;
 }
 
-void FrameNode::TriggerVisibleAreaChangeCallback(uint64_t timestamp, bool forceDisappear)
-{
-    auto context = GetContext();
-    CHECK_NULL_VOID(context);
-    CHECK_NULL_VOID(eventHub_);
+void FrameNode::TriggerVisibleAreaChangeCallback(uint64_t timestamp,
+                                                 bool forceDisappear) {
+  auto context = GetContext();
+  CHECK_NULL_VOID(context);
+  CHECK_NULL_VOID(eventHub_);
 
-    ProcessThrottledVisibleCallback();
-    auto hasInnerCallback = eventHub_->HasVisibleAreaCallback(false);
-    auto hasUserCallback = eventHub_->HasVisibleAreaCallback(true);
-    if (!hasInnerCallback && !hasUserCallback) {
-        return;
+  ProcessThrottledVisibleCallback();
+  auto hasInnerCallback = eventHub_->HasVisibleAreaCallback(false);
+  auto hasUserCallback = eventHub_->HasVisibleAreaCallback(true);
+  if (!hasInnerCallback && !hasUserCallback) {
+    return;
+  }
+
+  auto &visibleAreaUserRatios = eventHub_->GetVisibleAreaRatios(true);
+  auto &visibleAreaUserCallback = eventHub_->GetVisibleAreaCallback(true);
+  auto &visibleAreaInnerRatios = eventHub_->GetVisibleAreaRatios(false);
+  auto &visibleAreaInnerCallback = eventHub_->GetVisibleAreaCallback(false);
+
+  if (forceDisappear || IsFrameDisappear(timestamp)) {
+    if (!NearEqual(lastInnerVisibleRatio_, VISIBLE_RATIO_MIN)) {
+      ProcessAllVisibleCallback(visibleAreaInnerRatios,
+                                visibleAreaInnerCallback, VISIBLE_RATIO_MIN,
+                                lastInnerVisibleCallbackRatio_, false, true);
+      lastInnerVisibleRatio_ = VISIBLE_RATIO_MIN;
     }
-
-    auto& visibleAreaUserRatios = eventHub_->GetVisibleAreaRatios(true);
-    auto& visibleAreaUserCallback = eventHub_->GetVisibleAreaCallback(true);
-    auto& visibleAreaInnerRatios = eventHub_->GetVisibleAreaRatios(false);
-    auto& visibleAreaInnerCallback = eventHub_->GetVisibleAreaCallback(false);
-
-    if (forceDisappear || IsFrameDisappear(timestamp)) {
-        if (!NearEqual(lastInnerVisibleRatio_, VISIBLE_RATIO_MIN)) {
-            ProcessAllVisibleCallback(visibleAreaInnerRatios, visibleAreaInnerCallback, VISIBLE_RATIO_MIN,
-                lastInnerVisibleCallbackRatio_, false, true);
-            lastInnerVisibleRatio_ = VISIBLE_RATIO_MIN;
-        }
-        if (!NearEqual(lastVisibleRatio_, VISIBLE_RATIO_MIN)) {
-            ProcessAllVisibleCallback(
-                visibleAreaUserRatios, visibleAreaUserCallback, VISIBLE_RATIO_MIN, lastVisibleCallbackRatio_);
-            lastVisibleRatio_ = VISIBLE_RATIO_MIN;
-        }
-        return;
+    if (!NearEqual(lastVisibleRatio_, VISIBLE_RATIO_MIN)) {
+      ProcessAllVisibleCallback(visibleAreaUserRatios, visibleAreaUserCallback,
+                                VISIBLE_RATIO_MIN, lastVisibleCallbackRatio_);
+      lastVisibleRatio_ = VISIBLE_RATIO_MIN;
     }
+    return;
+  }
 
-    if (hasInnerCallback) {
-        auto visibleResult = GetCacheVisibleRect(timestamp);
-        if (isCalculateInnerVisibleRectClip_) {
-            ProcessVisibleAreaChangeEvent(visibleResult.innerVisibleRect, visibleResult.frameRect,
-                visibleAreaInnerRatios, visibleAreaInnerCallback, false);
-        } else {
-            ProcessVisibleAreaChangeEvent(visibleResult.visibleRect, visibleResult.frameRect,
-                visibleAreaInnerRatios, visibleAreaInnerCallback, false);
-        }
-        if (hasUserCallback) {
-            ProcessVisibleAreaChangeEvent(visibleResult.visibleRect, visibleResult.frameRect,
-                visibleAreaUserRatios, visibleAreaUserCallback, true);
-        }
+  if (hasInnerCallback) {
+    auto visibleResult = GetCacheVisibleRect(timestamp);
+    if (isCalculateInnerVisibleRectClip_) {
+      ProcessVisibleAreaChangeEvent(
+          visibleResult.innerVisibleRect, visibleResult.frameRect,
+          visibleAreaInnerRatios, visibleAreaInnerCallback, false);
     } else {
-        auto visibleResult = GetCacheVisibleRect(timestamp);
-        ProcessVisibleAreaChangeEvent(visibleResult.visibleRect, visibleResult.frameRect,
-            visibleAreaUserRatios, visibleAreaUserCallback, true);
+      ProcessVisibleAreaChangeEvent(
+          visibleResult.visibleRect, visibleResult.frameRect,
+          visibleAreaInnerRatios, visibleAreaInnerCallback, false);
     }
+    if (hasUserCallback) {
+      ProcessVisibleAreaChangeEvent(
+          visibleResult.visibleRect, visibleResult.frameRect,
+          visibleAreaUserRatios, visibleAreaUserCallback, true);
+    }
+  } else {
+    auto visibleResult = GetCacheVisibleRect(timestamp);
+    ProcessVisibleAreaChangeEvent(
+        visibleResult.visibleRect, visibleResult.frameRect,
+        visibleAreaUserRatios, visibleAreaUserCallback, true);
+  }
 }
 
-void FrameNode::ProcessVisibleAreaChangeEvent(const RectF& visibleRect, const RectF& frameRect,
-    const std::vector<double>& visibleAreaRatios, VisibleCallbackInfo& visibleAreaCallback, bool isUser)
-{
-    double currentVisibleRatio =
-        std::clamp(CalculateCurrentVisibleRatio(visibleRect, frameRect), VISIBLE_RATIO_MIN, VISIBLE_RATIO_MAX);
-    if (isUser) {
-        if (!NearEqual(currentVisibleRatio, lastVisibleRatio_)) {
-            auto lastVisibleCallbackRatio = lastVisibleCallbackRatio_;
-            ProcessAllVisibleCallback(
-                visibleAreaRatios, visibleAreaCallback, currentVisibleRatio, lastVisibleCallbackRatio);
-            lastVisibleRatio_ = currentVisibleRatio;
-        }
-    } else {
-        if (!NearEqual(currentVisibleRatio, lastInnerVisibleRatio_)) {
-            auto lastVisibleCallbackRatio = lastInnerVisibleCallbackRatio_;
-            ProcessAllVisibleCallback(visibleAreaRatios, visibleAreaCallback, currentVisibleRatio,
-                lastVisibleCallbackRatio, false, true);
-            lastInnerVisibleRatio_ = currentVisibleRatio;
-        }
+void FrameNode::ProcessVisibleAreaChangeEvent(
+    const RectF &visibleRect, const RectF &frameRect,
+    const std::vector<double> &visibleAreaRatios,
+    VisibleCallbackInfo &visibleAreaCallback, bool isUser) {
+  double currentVisibleRatio =
+      std::clamp(CalculateCurrentVisibleRatio(visibleRect, frameRect),
+                 VISIBLE_RATIO_MIN, VISIBLE_RATIO_MAX);
+  if (isUser) {
+    if (!NearEqual(currentVisibleRatio, lastVisibleRatio_)) {
+      auto lastVisibleCallbackRatio = lastVisibleCallbackRatio_;
+      ProcessAllVisibleCallback(visibleAreaRatios, visibleAreaCallback,
+                                currentVisibleRatio, lastVisibleCallbackRatio);
+      lastVisibleRatio_ = currentVisibleRatio;
     }
+  } else {
+    if (!NearEqual(currentVisibleRatio, lastInnerVisibleRatio_)) {
+      auto lastVisibleCallbackRatio = lastInnerVisibleCallbackRatio_;
+      ProcessAllVisibleCallback(visibleAreaRatios, visibleAreaCallback,
+                                currentVisibleRatio, lastVisibleCallbackRatio,
+                                false, true);
+      lastInnerVisibleRatio_ = currentVisibleRatio;
+    }
+  }
 }
 
-double FrameNode::CalculateCurrentVisibleRatio(const RectF& visibleRect, const RectF& renderRect)
-{
-    if (visibleRect.IsEmpty() || renderRect.IsEmpty()) {
-        return 0.0;
-    }
-    return visibleRect.Width() * visibleRect.Height() / (renderRect.Width() * renderRect.Height());
+double FrameNode::CalculateCurrentVisibleRatio(const RectF &visibleRect,
+                                               const RectF &renderRect) {
+  if (visibleRect.IsEmpty() || renderRect.IsEmpty()) {
+    return 0.0;
+  }
+  return visibleRect.Width() * visibleRect.Height() /
+         (renderRect.Width() * renderRect.Height());
 }
 
-void FrameNode::ProcessAllVisibleCallback(const std::vector<double>& visibleAreaUserRatios,
-    VisibleCallbackInfo& visibleAreaUserCallback, double currentVisibleRatio, double lastVisibleRatio,
-    bool isThrottled, bool isInner)
-{
-    bool isHandled = false;
-    bool isVisible = false;
-    double* lastVisibleCallbackRatio = isThrottled ? &lastThrottledVisibleCbRatio_ :
-        (isInner ? &lastInnerVisibleCallbackRatio_ : &lastVisibleCallbackRatio_);
+void FrameNode::ProcessAllVisibleCallback(
+    const std::vector<double> &visibleAreaUserRatios,
+    VisibleCallbackInfo &visibleAreaUserCallback, double currentVisibleRatio,
+    double lastVisibleRatio, bool isThrottled, bool isInner) {
+  bool isHandled = false;
+  bool isVisible = false;
+  double *lastVisibleCallbackRatio =
+      isThrottled ? &lastThrottledVisibleCbRatio_
+                  : (isInner ? &lastInnerVisibleCallbackRatio_
+                             : &lastVisibleCallbackRatio_);
 
-    for (const auto& callbackRatio : visibleAreaUserRatios) {
-        if (GreatNotEqual(currentVisibleRatio, callbackRatio) && LessOrEqual(lastVisibleRatio, callbackRatio)) {
-            *lastVisibleCallbackRatio = currentVisibleRatio;
-            isVisible = true;
-            isHandled = true;
-        } else if (LessNotEqual(currentVisibleRatio, callbackRatio) && GreatOrEqual(lastVisibleRatio, callbackRatio)) {
-            *lastVisibleCallbackRatio = currentVisibleRatio;
-            isVisible = false;
-            isHandled = true;
-        } else if (NearEqual(callbackRatio, VISIBLE_RATIO_MIN) && NearEqual(currentVisibleRatio, callbackRatio)) {
-            *lastVisibleCallbackRatio = VISIBLE_RATIO_MIN;
-            currentVisibleRatio = VISIBLE_RATIO_MIN;
-            isVisible = false;
-            isHandled = true;
-        } else if (NearEqual(callbackRatio, VISIBLE_RATIO_MAX) && NearEqual(currentVisibleRatio, callbackRatio)) {
-            *lastVisibleCallbackRatio = VISIBLE_RATIO_MAX;
-            currentVisibleRatio = VISIBLE_RATIO_MAX;
-            isVisible = true;
-            isHandled = true;
-        }
+  for (const auto &callbackRatio : visibleAreaUserRatios) {
+    if (GreatNotEqual(currentVisibleRatio, callbackRatio) &&
+        LessOrEqual(lastVisibleRatio, callbackRatio)) {
+      *lastVisibleCallbackRatio = currentVisibleRatio;
+      isVisible = true;
+      isHandled = true;
+    } else if (LessNotEqual(currentVisibleRatio, callbackRatio) &&
+               GreatOrEqual(lastVisibleRatio, callbackRatio)) {
+      *lastVisibleCallbackRatio = currentVisibleRatio;
+      isVisible = false;
+      isHandled = true;
+    } else if (NearEqual(callbackRatio, VISIBLE_RATIO_MIN) &&
+               NearEqual(currentVisibleRatio, callbackRatio)) {
+      *lastVisibleCallbackRatio = VISIBLE_RATIO_MIN;
+      currentVisibleRatio = VISIBLE_RATIO_MIN;
+      isVisible = false;
+      isHandled = true;
+    } else if (NearEqual(callbackRatio, VISIBLE_RATIO_MAX) &&
+               NearEqual(currentVisibleRatio, callbackRatio)) {
+      *lastVisibleCallbackRatio = VISIBLE_RATIO_MAX;
+      currentVisibleRatio = VISIBLE_RATIO_MAX;
+      isVisible = true;
+      isHandled = true;
     }
+  }
 
-    auto callback = visibleAreaUserCallback.callback;
-    if (isHandled && callback) {
-        callback(isVisible, currentVisibleRatio);
-    }
+  auto callback = visibleAreaUserCallback.callback;
+  if (isHandled && callback) {
+    callback(isVisible, currentVisibleRatio);
+  }
 }
 
-void FrameNode::ThrottledVisibleTask()
-{
-    CHECK_NULL_VOID(eventHub_);
-    auto& userRatios = eventHub_->GetThrottledVisibleAreaRatios();
-    auto& userCallback = eventHub_->GetThrottledVisibleAreaCallback();
-    CHECK_NULL_VOID(userCallback.callback);
-    if (!throttledCallbackOnTheWay_) {
-        return;
-    }
+void FrameNode::ThrottledVisibleTask() {
+  CHECK_NULL_VOID(eventHub_);
+  auto &userRatios = eventHub_->GetThrottledVisibleAreaRatios();
+  auto &userCallback = eventHub_->GetThrottledVisibleAreaCallback();
+  CHECK_NULL_VOID(userCallback.callback);
+  if (!throttledCallbackOnTheWay_) {
+    return;
+  }
 
-    RectF frameRect;
-    RectF visibleRect;
-    GetVisibleRect(visibleRect, frameRect);
-    double ratio = IsFrameDisappear() ? VISIBLE_RATIO_MIN
-                                      : std::clamp(CalculateCurrentVisibleRatio(visibleRect, frameRect),
-                                          VISIBLE_RATIO_MIN, VISIBLE_RATIO_MAX);
-    if (NearEqual(ratio, lastThrottledVisibleRatio_)) {
-        throttledCallbackOnTheWay_ = false;
-        return;
-    }
-    ProcessAllVisibleCallback(userRatios, userCallback, ratio, lastThrottledVisibleCbRatio_, true);
-    lastThrottledVisibleRatio_ = ratio;
+  RectF frameRect;
+  RectF visibleRect;
+  GetVisibleRect(visibleRect, frameRect);
+  double ratio =
+      IsFrameDisappear()
+          ? VISIBLE_RATIO_MIN
+          : std::clamp(CalculateCurrentVisibleRatio(visibleRect, frameRect),
+                       VISIBLE_RATIO_MIN, VISIBLE_RATIO_MAX);
+  if (NearEqual(ratio, lastThrottledVisibleRatio_)) {
     throttledCallbackOnTheWay_ = false;
-    lastThrottledTriggerTime_ = GetCurrentTimestamp();
+    return;
+  }
+  ProcessAllVisibleCallback(userRatios, userCallback, ratio,
+                            lastThrottledVisibleCbRatio_, true);
+  lastThrottledVisibleRatio_ = ratio;
+  throttledCallbackOnTheWay_ = false;
+  lastThrottledTriggerTime_ = GetCurrentTimestamp();
 }
 
-void FrameNode::ProcessThrottledVisibleCallback()
-{
-    CHECK_NULL_VOID(eventHub_);
-    auto& visibleAreaUserCallback = eventHub_->GetThrottledVisibleAreaCallback();
-    CHECK_NULL_VOID(visibleAreaUserCallback.callback);
+void FrameNode::ProcessThrottledVisibleCallback() {
+  CHECK_NULL_VOID(eventHub_);
+  auto &visibleAreaUserCallback = eventHub_->GetThrottledVisibleAreaCallback();
+  CHECK_NULL_VOID(visibleAreaUserCallback.callback);
 
-    auto task = [weak = WeakClaim(this)]() {
-        auto node = weak.Upgrade();
-        CHECK_NULL_VOID(node);
-        node->ThrottledVisibleTask();
-    };
+  auto task = [weak = WeakClaim(this)]() {
+    auto node = weak.Upgrade();
+    CHECK_NULL_VOID(node);
+    node->ThrottledVisibleTask();
+  };
 
-    auto pipeline = GetContextRefPtr();
-    CHECK_NULL_VOID(pipeline);
-    auto executor = pipeline->GetTaskExecutor();
-    CHECK_NULL_VOID(executor);
+  auto pipeline = GetContextRefPtr();
+  CHECK_NULL_VOID(pipeline);
+  auto executor = pipeline->GetTaskExecutor();
+  CHECK_NULL_VOID(executor);
 
-    if (throttledCallbackOnTheWay_) {
-        return;
-    }
+  if (throttledCallbackOnTheWay_) {
+    return;
+  }
 
-    throttledCallbackOnTheWay_ = true;
-    int64_t interval = GetCurrentTimestamp() - lastThrottledTriggerTime_;
-    if (interval < visibleAreaUserCallback.period) {
-        executor->PostDelayedTask(std::move(task), TaskExecutor::TaskType::UI, visibleAreaUserCallback.period,
-            "ThrottledVisibleChangeCallback", PriorityType::IDLE);
-    } else {
-        executor->PostTask(
-            std::move(task), TaskExecutor::TaskType::UI, "ThrottledVisibleChangeCallback", PriorityType::IDLE);
-    }
+  throttledCallbackOnTheWay_ = true;
+  int64_t interval = GetCurrentTimestamp() - lastThrottledTriggerTime_;
+  if (interval < visibleAreaUserCallback.period) {
+    executor->PostDelayedTask(std::move(task), TaskExecutor::TaskType::UI,
+                              visibleAreaUserCallback.period,
+                              "ThrottledVisibleChangeCallback",
+                              PriorityType::IDLE);
+  } else {
+    executor->PostTask(std::move(task), TaskExecutor::TaskType::UI,
+                       "ThrottledVisibleChangeCallback", PriorityType::IDLE);
+  }
 }
 
-void FrameNode::SetActive(bool active, bool needRebuildRenderContext)
-{
-    bool activeChanged = false;
-    if (active && !isActive_) {
-        pattern_->OnActive();
-        isActive_ = true;
-        activeChanged = true;
+void FrameNode::SetActive(bool active, bool needRebuildRenderContext) {
+  bool activeChanged = false;
+  if (active && !isActive_) {
+    pattern_->OnActive();
+    isActive_ = true;
+    activeChanged = true;
+  }
+  if (!active && isActive_) {
+    pattern_->OnInActive();
+    isActive_ = false;
+    activeChanged = true;
+  }
+  CHECK_NULL_VOID(activeChanged);
+  auto parent = GetAncestorNodeOfFrame();
+  if (parent) {
+    parent->MarkNeedSyncRenderTree();
+    if (needRebuildRenderContext) {
+      auto pipeline = GetContext();
+      CHECK_NULL_VOID(pipeline);
+      auto task = [weak = AceType::WeakClaim(AceType::RawPtr(parent))]() {
+        auto parent = weak.Upgrade();
+        CHECK_NULL_VOID(parent);
+        parent->RebuildRenderContextTree();
+      };
+      pipeline->AddAfterLayoutTask(task);
     }
-    if (!active && isActive_) {
-        pattern_->OnInActive();
-        isActive_ = false;
-        activeChanged = true;
-    }
-    CHECK_NULL_VOID(activeChanged);
-    auto parent = GetAncestorNodeOfFrame();
-    if (parent) {
-        parent->MarkNeedSyncRenderTree();
-        if (needRebuildRenderContext) {
-            auto pipeline = GetContext();
-            CHECK_NULL_VOID(pipeline);
-            auto task = [weak = AceType::WeakClaim(AceType::RawPtr(parent))]() {
-                auto parent = weak.Upgrade();
-                CHECK_NULL_VOID(parent);
-                parent->RebuildRenderContextTree();
-            };
-            pipeline->AddAfterLayoutTask(task);
-        }
-    }
-    if (isActive_ && SystemProperties::GetDeveloperModeOn()) {
-        PaintDebugBoundary(SystemProperties::GetDebugBoundaryEnabled());
-    }
+  }
+  if (isActive_ && SystemProperties::GetDeveloperModeOn()) {
+    PaintDebugBoundary(SystemProperties::GetDebugBoundaryEnabled());
+  }
 }
 
-void FrameNode::SetGeometryNode(const RefPtr<GeometryNode>& node)
-{
-    geometryNode_ = node;
+void FrameNode::SetGeometryNode(const RefPtr<GeometryNode> &node) {
+  geometryNode_ = node;
 }
 
-void FrameNode::CreateLayoutTask(bool forceUseMainThread)
-{
-    if (!isLayoutDirtyMarked_) {
-        return;
+void FrameNode::CreateLayoutTask(bool forceUseMainThread) {
+  if (!isLayoutDirtyMarked_) {
+    return;
+  }
+  SetRootMeasureNode(true);
+  UpdateLayoutPropertyFlag();
+  SetSkipSyncGeometryNode(false);
+  if (layoutProperty_->GetLayoutRect()) {
+    SetActive(true, true);
+    Measure(std::nullopt);
+    Layout();
+  } else {
+    {
+      auto layoutConstraint = GetLayoutConstraint();
+      ACE_SCOPED_TRACE(
+          "CreateTaskMeasure[%s][self:%d][parent:%d][layoutConstraint:%s]",
+          GetTag().c_str(), GetId(),
+          GetAncestorNodeOfFrame() ? GetAncestorNodeOfFrame()->GetId() : 0,
+          layoutConstraint.ToString().c_str());
+      Measure(layoutConstraint);
     }
-    SetRootMeasureNode(true);
-    UpdateLayoutPropertyFlag();
-    SetSkipSyncGeometryNode(false);
-    if (layoutProperty_->GetLayoutRect()) {
-        SetActive(true, true);
-        Measure(std::nullopt);
-        Layout();
-    } else {
-        {
-            auto layoutConstraint = GetLayoutConstraint();
-            ACE_SCOPED_TRACE("CreateTaskMeasure[%s][self:%d][parent:%d][layoutConstraint:%s]", GetTag().c_str(),
-                GetId(), GetAncestorNodeOfFrame() ? GetAncestorNodeOfFrame()->GetId() : 0,
-                layoutConstraint.ToString().c_str());
-            Measure(layoutConstraint);
-        }
-        {
-            ACE_SCOPED_TRACE("CreateTaskLayout[%s][self:%d][parent:%d]", GetTag().c_str(), GetId(),
-                GetAncestorNodeOfFrame() ? GetAncestorNodeOfFrame()->GetId() : 0);
-            Layout();
-        }
+    {
+      ACE_SCOPED_TRACE(
+          "CreateTaskLayout[%s][self:%d][parent:%d]", GetTag().c_str(), GetId(),
+          GetAncestorNodeOfFrame() ? GetAncestorNodeOfFrame()->GetId() : 0);
+      Layout();
     }
-    SetRootMeasureNode(false);
+  }
+  SetRootMeasureNode(false);
 }
 
-std::optional<UITask> FrameNode::CreateRenderTask(bool forceUseMainThread)
-{
-    if (!isRenderDirtyMarked_) {
-        return std::nullopt;
-    }
-    auto wrapper = CreatePaintWrapper();
-    CHECK_NULL_RETURN(wrapper, std::nullopt);
-    auto task = [weak = WeakClaim(this), wrapper, paintProperty = paintProperty_]() {
-        auto self = weak.Upgrade();
-        ACE_SCOPED_TRACE("FrameNode[%s][id:%d]::RenderTask", self->GetTag().c_str(), self->GetId());
-        ArkUIPerfMonitor::GetInstance().RecordRenderNode();
-        wrapper->FlushRender();
-        paintProperty->CleanDirty();
+std::optional<UITask> FrameNode::CreateRenderTask(bool forceUseMainThread) {
+  if (!isRenderDirtyMarked_) {
+    return std::nullopt;
+  }
+  auto wrapper = CreatePaintWrapper();
+  CHECK_NULL_RETURN(wrapper, std::nullopt);
+  auto task = [weak = WeakClaim(this), wrapper,
+               paintProperty = paintProperty_]() {
+    auto self = weak.Upgrade();
+    ACE_SCOPED_TRACE("FrameNode[%s][id:%d]::RenderTask", self->GetTag().c_str(),
+                     self->GetId());
+    ArkUIPerfMonitor::GetInstance().RecordRenderNode();
+    wrapper->FlushRender();
+    paintProperty->CleanDirty();
 
-        if (self->GetInspectorId()) {
-            auto pipeline = PipelineContext::GetCurrentContext();
-            CHECK_NULL_VOID(pipeline);
-            pipeline->SetNeedRenderNode(weak);
-        }
-    };
-    if (forceUseMainThread || wrapper->CheckShouldRunOnMain()) {
-        return UITask(std::move(task), MAIN_TASK);
+    if (self->GetInspectorId()) {
+      auto pipeline = PipelineContext::GetCurrentContext();
+      CHECK_NULL_VOID(pipeline);
+      pipeline->SetNeedRenderNode(weak);
     }
-    return UITask(std::move(task), wrapper->CanRunOnWhichThread());
+  };
+  if (forceUseMainThread || wrapper->CheckShouldRunOnMain()) {
+    return UITask(std::move(task), MAIN_TASK);
+  }
+  return UITask(std::move(task), wrapper->CanRunOnWhichThread());
 }
 
-LayoutConstraintF FrameNode::GetLayoutConstraint() const
-{
-    if (geometryNode_->GetParentLayoutConstraint().has_value()) {
-        return geometryNode_->GetParentLayoutConstraint().value();
-    }
-    LayoutConstraintF layoutConstraint;
-    layoutConstraint.scaleProperty = ScaleProperty::CreateScaleProperty();
-    auto rootWidth = PipelineContext::GetCurrentRootWidth();
-    auto rootHeight = PipelineContext::GetCurrentRootHeight();
-    layoutConstraint.percentReference.SetWidth(rootWidth);
-    layoutConstraint.percentReference.SetHeight(rootHeight);
-    layoutConstraint.maxSize.SetWidth(rootWidth);
-    layoutConstraint.maxSize.SetHeight(rootHeight);
-    return layoutConstraint;
+LayoutConstraintF FrameNode::GetLayoutConstraint() const {
+  if (geometryNode_->GetParentLayoutConstraint().has_value()) {
+    return geometryNode_->GetParentLayoutConstraint().value();
+  }
+  LayoutConstraintF layoutConstraint;
+  layoutConstraint.scaleProperty = ScaleProperty::CreateScaleProperty();
+  auto rootWidth = PipelineContext::GetCurrentRootWidth();
+  auto rootHeight = PipelineContext::GetCurrentRootHeight();
+  layoutConstraint.percentReference.SetWidth(rootWidth);
+  layoutConstraint.percentReference.SetHeight(rootHeight);
+  layoutConstraint.maxSize.SetWidth(rootWidth);
+  layoutConstraint.maxSize.SetHeight(rootHeight);
+  return layoutConstraint;
 }
 
-OffsetF FrameNode::GetParentGlobalOffset() const
-{
-    auto parent = GetAncestorNodeOfFrame();
-    if (!parent) {
-        return { 0.0f, 0.0f };
-    }
-    return parent->geometryNode_->GetParentGlobalOffset();
+OffsetF FrameNode::GetParentGlobalOffset() const {
+  auto parent = GetAncestorNodeOfFrame();
+  if (!parent) {
+    return {0.0f, 0.0f};
+  }
+  return parent->geometryNode_->GetParentGlobalOffset();
 }
 
-void FrameNode::UpdateLayoutPropertyFlag()
-{
-    auto selfFlag = layoutProperty_->GetPropertyChangeFlag();
-    if (!CheckUpdateByChildRequest(selfFlag)) {
-        return;
-    }
+void FrameNode::UpdateLayoutPropertyFlag() {
+  auto selfFlag = layoutProperty_->GetPropertyChangeFlag();
+  if (!CheckUpdateByChildRequest(selfFlag)) {
+    return;
+  }
+  if (CheckForceParentMeasureFlag(selfFlag)) {
+    return;
+  }
+  auto flag = PROPERTY_UPDATE_NORMAL;
+  const auto &children = GetChildren();
+  for (const auto &child : children) {
+    child->UpdateLayoutPropertyFlag();
+    child->AdjustParentLayoutFlag(flag);
     if (CheckForceParentMeasureFlag(selfFlag)) {
-        return;
+      break;
     }
-    auto flag = PROPERTY_UPDATE_NORMAL;
-    const auto& children = GetChildren();
-    for (const auto& child : children) {
-        child->UpdateLayoutPropertyFlag();
-        child->AdjustParentLayoutFlag(flag);
-        if (CheckForceParentMeasureFlag(selfFlag)) {
-            break;
-        }
-    }
-    if (CheckForceParentMeasureFlag(flag)) {
-        layoutProperty_->UpdatePropertyChangeFlag(PROPERTY_UPDATE_MEASURE);
-    }
+  }
+  if (CheckForceParentMeasureFlag(flag)) {
+    layoutProperty_->UpdatePropertyChangeFlag(PROPERTY_UPDATE_MEASURE);
+  }
 }
 
-void FrameNode::ForceUpdateLayoutPropertyFlag(PropertyChangeFlag propertyChangeFlag)
-{
-    layoutProperty_->UpdatePropertyChangeFlag(propertyChangeFlag);
+void FrameNode::ForceUpdateLayoutPropertyFlag(
+    PropertyChangeFlag propertyChangeFlag) {
+  layoutProperty_->UpdatePropertyChangeFlag(propertyChangeFlag);
 }
 
-void FrameNode::AdjustParentLayoutFlag(PropertyChangeFlag& flag)
-{
-    flag = flag | layoutProperty_->GetPropertyChangeFlag();
+void FrameNode::AdjustParentLayoutFlag(PropertyChangeFlag &flag) {
+  flag = flag | layoutProperty_->GetPropertyChangeFlag();
 }
 
-RefPtr<LayoutWrapperNode> FrameNode::CreateLayoutWrapper(bool forceMeasure, bool forceLayout)
-{
-    return UpdateLayoutWrapper(nullptr, forceMeasure, forceLayout);
+RefPtr<LayoutWrapperNode> FrameNode::CreateLayoutWrapper(bool forceMeasure,
+                                                         bool forceLayout) {
+  return UpdateLayoutWrapper(nullptr, forceMeasure, forceLayout);
 }
 
-RefPtr<LayoutWrapperNode> FrameNode::UpdateLayoutWrapper(
-    RefPtr<LayoutWrapperNode> layoutWrapper, bool forceMeasure, bool forceLayout)
-{
-    CHECK_NULL_RETURN(layoutProperty_, nullptr);
-    CHECK_NULL_RETURN(pattern_, nullptr);
-    if (layoutProperty_->GetVisibility().value_or(VisibleType::VISIBLE) == VisibleType::GONE) {
-        if (!layoutWrapper) {
-            layoutWrapper =
-                MakeRefPtr<LayoutWrapperNode>(WeakClaim(this), MakeRefPtr<GeometryNode>(), layoutProperty_->Clone());
-        } else {
-            layoutWrapper->Update(WeakClaim(this), MakeRefPtr<GeometryNode>(), layoutProperty_->Clone());
-        }
-        layoutWrapper->SetLayoutAlgorithm(MakeRefPtr<LayoutAlgorithmWrapper>(nullptr, true, true));
-        isLayoutDirtyMarked_ = false;
-        return layoutWrapper;
-    }
-
-    pattern_->BeforeCreateLayoutWrapper();
-    if (forceMeasure) {
-        layoutProperty_->UpdatePropertyChangeFlag(PROPERTY_UPDATE_MEASURE);
-    }
-    if (forceLayout) {
-        layoutProperty_->UpdatePropertyChangeFlag(PROPERTY_UPDATE_LAYOUT);
-    }
-    auto flag = layoutProperty_->GetPropertyChangeFlag();
-    // It is necessary to copy the layoutProperty property to prevent the layoutProperty property from being
-    // modified during the layout process, resulting in the problem of judging whether the front-end setting value
-    // changes the next time js is executed.
+RefPtr<LayoutWrapperNode>
+FrameNode::UpdateLayoutWrapper(RefPtr<LayoutWrapperNode> layoutWrapper,
+                               bool forceMeasure, bool forceLayout) {
+  CHECK_NULL_RETURN(layoutProperty_, nullptr);
+  CHECK_NULL_RETURN(pattern_, nullptr);
+  if (layoutProperty_->GetVisibility().value_or(VisibleType::VISIBLE) ==
+      VisibleType::GONE) {
     if (!layoutWrapper) {
-        layoutWrapper =
-            MakeRefPtr<LayoutWrapperNode>(WeakClaim(this), geometryNode_->Clone(), layoutProperty_->Clone());
+      layoutWrapper = MakeRefPtr<LayoutWrapperNode>(WeakClaim(this),
+                                                    MakeRefPtr<GeometryNode>(),
+                                                    layoutProperty_->Clone());
     } else {
-        layoutWrapper->Update(WeakClaim(this), geometryNode_->Clone(), layoutProperty_->Clone());
+      layoutWrapper->Update(WeakClaim(this), MakeRefPtr<GeometryNode>(),
+                            layoutProperty_->Clone());
     }
-    do {
-        if (CheckNeedMeasure(flag) || forceMeasure) {
-            layoutWrapper->SetLayoutAlgorithm(MakeRefPtr<LayoutAlgorithmWrapper>(pattern_->CreateLayoutAlgorithm()));
-            bool forceChildMeasure = CheckMeasureFlag(flag) || CheckMeasureSelfAndChildFlag(flag) || forceMeasure;
-            UpdateChildrenLayoutWrapper(layoutWrapper, forceChildMeasure, false);
-            break;
-        }
-        if (CheckNeedLayout(flag) || forceLayout) {
-            layoutWrapper->SetLayoutAlgorithm(
-                MakeRefPtr<LayoutAlgorithmWrapper>(pattern_->CreateLayoutAlgorithm(), true, false));
-            UpdateChildrenLayoutWrapper(layoutWrapper, false, false);
-            break;
-        }
-        layoutWrapper->SetLayoutAlgorithm(MakeRefPtr<LayoutAlgorithmWrapper>(nullptr, true, true));
-    } while (false);
-    // check position flag.
-    layoutWrapper->SetOutOfLayout(renderContext_->HasPosition());
-    layoutWrapper->SetActive(isActive_);
-    layoutWrapper->SetIsOverlayNode(layoutProperty_->IsOverlayNode());
+    layoutWrapper->SetLayoutAlgorithm(
+        MakeRefPtr<LayoutAlgorithmWrapper>(nullptr, true, true));
     isLayoutDirtyMarked_ = false;
     return layoutWrapper;
+  }
+
+  pattern_->BeforeCreateLayoutWrapper();
+  if (forceMeasure) {
+    layoutProperty_->UpdatePropertyChangeFlag(PROPERTY_UPDATE_MEASURE);
+  }
+  if (forceLayout) {
+    layoutProperty_->UpdatePropertyChangeFlag(PROPERTY_UPDATE_LAYOUT);
+  }
+  auto flag = layoutProperty_->GetPropertyChangeFlag();
+  // It is necessary to copy the layoutProperty property to prevent the
+  // layoutProperty property from being modified during the layout process,
+  // resulting in the problem of judging whether the front-end setting value
+  // changes the next time js is executed.
+  if (!layoutWrapper) {
+    layoutWrapper = MakeRefPtr<LayoutWrapperNode>(
+        WeakClaim(this), geometryNode_->Clone(), layoutProperty_->Clone());
+  } else {
+    layoutWrapper->Update(WeakClaim(this), geometryNode_->Clone(),
+                          layoutProperty_->Clone());
+  }
+  do {
+    if (CheckNeedMeasure(flag) || forceMeasure) {
+      layoutWrapper->SetLayoutAlgorithm(MakeRefPtr<LayoutAlgorithmWrapper>(
+          pattern_->CreateLayoutAlgorithm()));
+      bool forceChildMeasure = CheckMeasureFlag(flag) ||
+                               CheckMeasureSelfAndChildFlag(flag) ||
+                               forceMeasure;
+      UpdateChildrenLayoutWrapper(layoutWrapper, forceChildMeasure, false);
+      break;
+    }
+    if (CheckNeedLayout(flag) || forceLayout) {
+      layoutWrapper->SetLayoutAlgorithm(MakeRefPtr<LayoutAlgorithmWrapper>(
+          pattern_->CreateLayoutAlgorithm(), true, false));
+      UpdateChildrenLayoutWrapper(layoutWrapper, false, false);
+      break;
+    }
+    layoutWrapper->SetLayoutAlgorithm(
+        MakeRefPtr<LayoutAlgorithmWrapper>(nullptr, true, true));
+  } while (false);
+  // check position flag.
+  layoutWrapper->SetOutOfLayout(renderContext_->HasPosition());
+  layoutWrapper->SetActive(isActive_);
+  layoutWrapper->SetIsOverlayNode(layoutProperty_->IsOverlayNode());
+  isLayoutDirtyMarked_ = false;
+  return layoutWrapper;
 }
 
-void FrameNode::UpdateChildrenLayoutWrapper(const RefPtr<LayoutWrapperNode>& self, bool forceMeasure, bool forceLayout)
-{
-    const auto& children = GetChildren();
-    for (const auto& child : children) {
-        child->AdjustLayoutWrapperTree(self, forceMeasure, forceLayout);
-    }
+void FrameNode::UpdateChildrenLayoutWrapper(
+    const RefPtr<LayoutWrapperNode> &self, bool forceMeasure,
+    bool forceLayout) {
+  const auto &children = GetChildren();
+  for (const auto &child : children) {
+    child->AdjustLayoutWrapperTree(self, forceMeasure, forceLayout);
+  }
 }
 
-void FrameNode::AdjustLayoutWrapperTree(const RefPtr<LayoutWrapperNode>& parent, bool forceMeasure, bool forceLayout)
-{
-    ACE_DCHECK(parent);
-    CHECK_NULL_VOID(layoutProperty_);
-    const auto& geometryTransition = layoutProperty_->GetGeometryTransition();
-    if (geometryTransition != nullptr && geometryTransition->IsNodeOutAndActive(WeakClaim(this))) {
-        return;
-    }
-    auto layoutWrapper = CreateLayoutWrapper(forceMeasure, forceLayout);
-    parent->AppendChild(layoutWrapper, layoutProperty_->IsOverlayNode());
+void FrameNode::AdjustLayoutWrapperTree(const RefPtr<LayoutWrapperNode> &parent,
+                                        bool forceMeasure, bool forceLayout) {
+  ACE_DCHECK(parent);
+  CHECK_NULL_VOID(layoutProperty_);
+  const auto &geometryTransition = layoutProperty_->GetGeometryTransition();
+  if (geometryTransition != nullptr &&
+      geometryTransition->IsNodeOutAndActive(WeakClaim(this))) {
+    return;
+  }
+  auto layoutWrapper = CreateLayoutWrapper(forceMeasure, forceLayout);
+  parent->AppendChild(layoutWrapper, layoutProperty_->IsOverlayNode());
 }
 
-RefPtr<ContentModifier> FrameNode::GetContentModifier()
-{
-    CHECK_NULL_RETURN(pattern_, nullptr);
-    auto wrapper = CreatePaintWrapper();
-    CHECK_NULL_RETURN(wrapper, nullptr);
-    auto paintMethod = pattern_->CreateNodePaintMethod();
-    if (!paintMethod || extensionHandler_ || renderContext_->GetAccessibilityFocus().value_or(false)) {
-        paintMethod = pattern_->CreateDefaultNodePaintMethod();
-    }
-    CHECK_NULL_RETURN(paintMethod, nullptr);
-    auto contentModifier = DynamicCast<ContentModifier>(paintMethod->GetContentModifier(AceType::RawPtr(wrapper)));
-    return contentModifier;
+RefPtr<ContentModifier> FrameNode::GetContentModifier() {
+  CHECK_NULL_RETURN(pattern_, nullptr);
+  auto wrapper = CreatePaintWrapper();
+  CHECK_NULL_RETURN(wrapper, nullptr);
+  auto paintMethod = pattern_->CreateNodePaintMethod();
+  if (!paintMethod || extensionHandler_ ||
+      renderContext_->GetAccessibilityFocus().value_or(false)) {
+    paintMethod = pattern_->CreateDefaultNodePaintMethod();
+  }
+  CHECK_NULL_RETURN(paintMethod, nullptr);
+  auto contentModifier = DynamicCast<ContentModifier>(
+      paintMethod->GetContentModifier(AceType::RawPtr(wrapper)));
+  return contentModifier;
 }
 
-RefPtr<PaintWrapper> FrameNode::CreatePaintWrapper()
-{
-    pattern_->BeforeCreatePaintWrapper();
-    isRenderDirtyMarked_ = false;
-    auto paintMethod = pattern_->CreateNodePaintMethod();
-    if (paintMethod || extensionHandler_ || renderContext_->GetAccessibilityFocus().value_or(false)) {
-        // It is necessary to copy the layoutProperty property to prevent the paintProperty_ property from being
-        // modified during the paint process, resulting in the problem of judging whether the front-end setting value
-        // changes the next time js is executed.
-        if (!paintMethod) {
-            paintMethod = pattern_->CreateDefaultNodePaintMethod();
-        }
-
-        auto paintWrapper = MakeRefPtr<PaintWrapper>(
-            renderContext_, geometryNode_->Clone(), paintProperty_->Clone(), extensionHandler_);
-        paintWrapper->SetNodePaintMethod(paintMethod);
-        return paintWrapper;
+RefPtr<PaintWrapper> FrameNode::CreatePaintWrapper() {
+  pattern_->BeforeCreatePaintWrapper();
+  isRenderDirtyMarked_ = false;
+  auto paintMethod = pattern_->CreateNodePaintMethod();
+  if (paintMethod || extensionHandler_ ||
+      renderContext_->GetAccessibilityFocus().value_or(false)) {
+    // It is necessary to copy the layoutProperty property to prevent the
+    // paintProperty_ property from being modified during the paint process,
+    // resulting in the problem of judging whether the front-end setting value
+    // changes the next time js is executed.
+    if (!paintMethod) {
+      paintMethod = pattern_->CreateDefaultNodePaintMethod();
     }
-    return nullptr;
+
+    auto paintWrapper =
+        MakeRefPtr<PaintWrapper>(renderContext_, geometryNode_->Clone(),
+                                 paintProperty_->Clone(), extensionHandler_);
+    paintWrapper->SetNodePaintMethod(paintMethod);
+    return paintWrapper;
+  }
+  return nullptr;
 }
 
-void FrameNode::PostIdleTask(std::function<void(int64_t deadline, bool canUseLongPredictTask)>&& task)
-{
-    auto context = GetContext();
-    CHECK_NULL_VOID(context);
-    context->AddPredictTask(std::move(task));
+void FrameNode::PostIdleTask(
+    std::function<void(int64_t deadline, bool canUseLongPredictTask)> &&task) {
+  auto context = GetContext();
+  CHECK_NULL_VOID(context);
+  context->AddPredictTask(std::move(task));
 }
 
-void FrameNode::UpdateLayoutConstraint(const MeasureProperty& calcLayoutConstraint)
-{
-    layoutProperty_->UpdateCalcLayoutProperty(calcLayoutConstraint);
+void FrameNode::UpdateLayoutConstraint(
+    const MeasureProperty &calcLayoutConstraint) {
+  layoutProperty_->UpdateCalcLayoutProperty(calcLayoutConstraint);
 }
 
-void FrameNode::RebuildRenderContextTree()
-{
-    if (!needSyncRenderTree_) {
-        return;
+void FrameNode::RebuildRenderContextTree() {
+  if (!needSyncRenderTree_) {
+    return;
+  }
+  auto pipeline = GetContextRefPtr();
+  if (pipeline && !pipeline->CheckThreadSafe()) {
+    LOGW("RebuildRenderContextTree doesn't run on UI thread!");
+  }
+  frameChildren_.clear();
+  std::list<RefPtr<FrameNode>> children;
+  // generate full children list, including disappear children.
+  GenerateOneDepthVisibleFrameWithTransition(children);
+  if (overlayNode_) {
+    auto property = overlayNode_->GetLayoutProperty();
+    if (property && property->GetVisibilityValue(VisibleType::VISIBLE) ==
+                        VisibleType::VISIBLE) {
+      children.push_back(overlayNode_);
     }
-    auto pipeline = GetContextRefPtr();
-    if (pipeline && !pipeline->CheckThreadSafe()) {
-        LOGW("RebuildRenderContextTree doesn't run on UI thread!");
-    }
-    frameChildren_.clear();
-    std::list<RefPtr<FrameNode>> children;
-    // generate full children list, including disappear children.
-    GenerateOneDepthVisibleFrameWithTransition(children);
-    if (overlayNode_) {
-        auto property = overlayNode_->GetLayoutProperty();
-        if (property && property->GetVisibilityValue(VisibleType::VISIBLE) == VisibleType::VISIBLE) {
-            children.push_back(overlayNode_);
-        }
-    }
-    for (const auto& child : children) {
-        frameChildren_.emplace(child);
-    }
-    renderContext_->RebuildFrame(this, children);
-    pattern_->OnRebuildFrame();
-    needSyncRenderTree_ = false;
+  }
+  for (const auto &child : children) {
+    frameChildren_.emplace(child);
+  }
+  renderContext_->RebuildFrame(this, children);
+  pattern_->OnRebuildFrame();
+  needSyncRenderTree_ = false;
 }
 
-void FrameNode::MarkModifyDone()
-{
-    pattern_->OnModifyDone();
-    auto pipeline = PipelineContext::GetCurrentContextSafely();
-    if (pipeline) {
-        auto privacyManager = pipeline->GetPrivacySensitiveManager();
-        if (privacyManager) {
-            if (IsPrivacySensitive()) {
-                LOGI("store sensitive node, %{public}d", GetId());
-                privacyManager->StoreNode(AceType::WeakClaim(this));
-            } else {
-                privacyManager->RemoveNode(AceType::WeakClaim(this));
-            }
-        }
+void FrameNode::MarkModifyDone() {
+  pattern_->OnModifyDone();
+  auto pipeline = PipelineContext::GetCurrentContextSafely();
+  if (pipeline) {
+    auto privacyManager = pipeline->GetPrivacySensitiveManager();
+    if (privacyManager) {
+      if (IsPrivacySensitive()) {
+        LOGI("store sensitive node, %{public}d", GetId());
+        privacyManager->StoreNode(AceType::WeakClaim(this));
+      } else {
+        privacyManager->RemoveNode(AceType::WeakClaim(this));
+      }
     }
-    if (!isRestoreInfoUsed_) {
-        isRestoreInfoUsed_ = true;
-        int32_t restoreId = GetRestoreId();
-        if (pipeline && restoreId >= 0) {
-            // store distribute node
-            pipeline->StoreNode(restoreId, AceType::WeakClaim(this));
-            // restore distribute node info
-            std::string restoreInfo;
-            if (pipeline->GetRestoreInfo(restoreId, restoreInfo)) {
-                pattern_->OnRestoreInfo(restoreInfo);
-            }
-        }
+  }
+  if (!isRestoreInfoUsed_) {
+    isRestoreInfoUsed_ = true;
+    int32_t restoreId = GetRestoreId();
+    if (pipeline && restoreId >= 0) {
+      // store distribute node
+      pipeline->StoreNode(restoreId, AceType::WeakClaim(this));
+      // restore distribute node info
+      std::string restoreInfo;
+      if (pipeline->GetRestoreInfo(restoreId, restoreInfo)) {
+        pattern_->OnRestoreInfo(restoreInfo);
+      }
     }
-    eventHub_->MarkModifyDone();
-    renderContext_->OnModifyDone();
+  }
+  eventHub_->MarkModifyDone();
+  renderContext_->OnModifyDone();
 #if (defined(__aarch64__) || defined(__x86_64__))
-    if (Recorder::IsCacheAvaliable()) {
-        auto pipeline = PipelineContext::GetCurrentContext();
-        CHECK_NULL_VOID(pipeline);
-        pipeline->AddAfterRenderTask([weak = WeakPtr(pattern_)]() {
-            auto pattern = weak.Upgrade();
-            CHECK_NULL_VOID(pattern);
-            pattern->OnAfterModifyDone();
-        });
-    }
+  if (Recorder::IsCacheAvaliable()) {
+    auto pipeline = PipelineContext::GetCurrentContext();
+    CHECK_NULL_VOID(pipeline);
+    pipeline->AddAfterRenderTask([weak = WeakPtr(pattern_)]() {
+      auto pattern = weak.Upgrade();
+      CHECK_NULL_VOID(pattern);
+      pattern->OnAfterModifyDone();
+    });
+  }
 #endif
 }
 
-void FrameNode::OnMountToParentDone()
-{
-    pattern_->OnMountToParentDone();
-}
+void FrameNode::OnMountToParentDone() { pattern_->OnMountToParentDone(); }
 
-void FrameNode::FlushUpdateAndMarkDirty()
-{
-    MarkDirtyNode();
-}
+void FrameNode::FlushUpdateAndMarkDirty() { MarkDirtyNode(); }
 
-void FrameNode::MarkDirtyNode(PropertyChangeFlag extraFlag)
-{
-    if (IsFreeze()) {
-        // store the flag.
-        layoutProperty_->UpdatePropertyChangeFlag(extraFlag);
-        paintProperty_->UpdatePropertyChangeFlag(extraFlag);
-        return;
-    }
-    if (CheckNeedMakePropertyDiff(extraFlag)) {
-        if (isPropertyDiffMarked_) {
-            return;
-        }
-        auto context = GetContextWithCheck();
-        CHECK_NULL_VOID(context);
-        context->AddDirtyPropertyNode(Claim(this));
-        isPropertyDiffMarked_ = true;
-        return;
-    }
-    MarkDirtyNode(IsMeasureBoundary(), IsRenderBoundary(), extraFlag);
-}
-
-void FrameNode::ProcessFreezeNode()
-{
-    MarkDirtyNode();
-}
-
-void FrameNode::onFreezeStateChange()
-{
-    if (IsFreeze()) {
-        return;
-    }
-    // unlock freeze, mark dirty to process freeze node.
-    auto layoutFlag = layoutProperty_->GetPropertyChangeFlag();
-    auto paintFlag = paintProperty_->GetPropertyChangeFlag();
-    if (CheckNoChanged(layoutFlag | paintFlag)) {
-        return;
-    }
-    auto pipeline = GetContext();
-    CHECK_NULL_VOID(pipeline);
-    pipeline->AddDirtyFreezeNode(this);
-}
-
-RefPtr<FrameNode> FrameNode::GetAncestorNodeOfFrame(bool checkBoundary) const
-{
-    if (checkBoundary && IsWindowBoundary()) {
-        return nullptr;
-    }
-    auto parent = GetParent();
-    while (parent) {
-        auto parentFrame = DynamicCast<FrameNode>(parent);
-        if (parentFrame) {
-            return parentFrame;
-        }
-        parent = parent->GetParent();
-    }
-    return nullptr;
-}
-
-RefPtr<FrameNode> FrameNode::GetPageNode()
-{
-    if (GetTag() == "page") {
-        return Claim(this);
-    }
-    auto parent = GetParent();
-    while (parent && parent->GetTag() != "page") {
-        parent = parent->GetParent();
-    }
-    return AceType::DynamicCast<FrameNode>(parent);
-}
-
-RefPtr<FrameNode> FrameNode::GetFirstAutoFillContainerNode()
-{
-    if (IsAutoFillContainerNode()) {
-        return Claim(this);
-    }
-    auto parent = GetParent();
-    while (parent && !parent->IsAutoFillContainerNode()) {
-        parent = parent->GetParent();
-    }
-    return AceType::DynamicCast<FrameNode>(parent);
-}
-
-void FrameNode::NotifyFillRequestSuccess(
-    RefPtr<ViewDataWrap> viewDataWrap, RefPtr<PageNodeInfoWrap> nodeWrap, AceAutoFillType autoFillType)
-{
-    if (pattern_) {
-        pattern_->NotifyFillRequestSuccess(viewDataWrap, nodeWrap, autoFillType);
-    }
-}
-
-void FrameNode::NotifyFillRequestFailed(int32_t errCode, const std::string& fillContent, bool isPopup)
-{
-    if (pattern_) {
-        pattern_->NotifyFillRequestFailed(errCode, fillContent, isPopup);
-    }
-}
-
-void FrameNode::MarkNeedRenderOnly()
-{
-    MarkNeedRender(IsRenderBoundary());
-}
-
-void FrameNode::MarkNeedRender(bool isRenderBoundary)
-{
-    auto context = GetContext();
-    CHECK_NULL_VOID(context);
-    // If it has dirtyLayoutBox, need to mark dirty after layout done.
-    paintProperty_->UpdatePropertyChangeFlag(PROPERTY_UPDATE_RENDER);
-    if (isRenderDirtyMarked_ || isLayoutDirtyMarked_) {
-        return;
-    }
-    isRenderDirtyMarked_ = true;
-    if (isRenderBoundary) {
-        context->AddDirtyRenderNode(Claim(this));
-        return;
-    }
-    auto parent = GetAncestorNodeOfFrame();
-    if (parent) {
-        parent->MarkDirtyNode(PROPERTY_UPDATE_RENDER_BY_CHILD_REQUEST);
-    }
-}
-
-bool FrameNode::RequestParentDirty()
-{
-    auto parent = GetAncestorNodeOfFrame();
-    CHECK_NULL_RETURN(parent, false);
-    parent->MarkDirtyNode(PROPERTY_UPDATE_BY_CHILD_REQUEST);
-    return true;
-}
-
-void FrameNode::MarkDirtyNode(bool isMeasureBoundary, bool isRenderBoundary, PropertyChangeFlag extraFlag)
-{
+void FrameNode::MarkDirtyNode(PropertyChangeFlag extraFlag) {
+  if (IsFreeze()) {
+    // store the flag.
     layoutProperty_->UpdatePropertyChangeFlag(extraFlag);
     paintProperty_->UpdatePropertyChangeFlag(extraFlag);
-    auto layoutFlag = layoutProperty_->GetPropertyChangeFlag();
-    auto paintFlag = paintProperty_->GetPropertyChangeFlag();
-    if (CheckNoChanged(layoutFlag | paintFlag)) {
-        return;
+    return;
+  }
+  if (CheckNeedMakePropertyDiff(extraFlag)) {
+    if (isPropertyDiffMarked_) {
+      return;
     }
-    auto context = GetContext();
+    auto context = GetContextWithCheck();
     CHECK_NULL_VOID(context);
-
-    if (CheckNeedRequestMeasureAndLayout(layoutFlag)) {
-        if ((!isMeasureBoundary && IsNeedRequestParentMeasure())) {
-            if (RequestParentDirty()) {
-                return;
-            }
-        }
-        if (isLayoutDirtyMarked_) {
-            return;
-        }
-        isLayoutDirtyMarked_ = true;
-        context->AddDirtyLayoutNode(Claim(this));
-        return;
-    }
-    layoutProperty_->CleanDirty();
-    MarkNeedRender(isRenderBoundary);
+    context->AddDirtyPropertyNode(Claim(this));
+    isPropertyDiffMarked_ = true;
+    return;
+  }
+  MarkDirtyNode(IsMeasureBoundary(), IsRenderBoundary(), extraFlag);
 }
 
-bool FrameNode::IsNeedRequestParentMeasure() const
-{
-    auto layoutFlag = layoutProperty_->GetPropertyChangeFlag();
-    if (layoutFlag == PROPERTY_UPDATE_BY_CHILD_REQUEST) {
-        const auto& calcLayoutConstraint = layoutProperty_->GetCalcLayoutConstraint();
-        if (calcLayoutConstraint && calcLayoutConstraint->selfIdealSize &&
-            calcLayoutConstraint->selfIdealSize->IsValid()) {
-            return false;
-        }
-    }
-    return CheckNeedRequestParentMeasure(layoutFlag);
+void FrameNode::ProcessFreezeNode() { MarkDirtyNode(); }
+
+void FrameNode::onFreezeStateChange() {
+  if (IsFreeze()) {
+    return;
+  }
+  // unlock freeze, mark dirty to process freeze node.
+  auto layoutFlag = layoutProperty_->GetPropertyChangeFlag();
+  auto paintFlag = paintProperty_->GetPropertyChangeFlag();
+  if (CheckNoChanged(layoutFlag | paintFlag)) {
+    return;
+  }
+  auto pipeline = GetContext();
+  CHECK_NULL_VOID(pipeline);
+  pipeline->AddDirtyFreezeNode(this);
 }
 
-void FrameNode::OnGenerateOneDepthVisibleFrame(std::list<RefPtr<FrameNode>>& visibleList)
-{
-    if (isLayoutNode_) {
-        UINode::GenerateOneDepthVisibleFrame(visibleList);
-        if (overlayNode_) {
-            visibleList.emplace_back(overlayNode_);
-        }
-        return;
+RefPtr<FrameNode> FrameNode::GetAncestorNodeOfFrame(bool checkBoundary) const {
+  if (checkBoundary && IsWindowBoundary()) {
+    return nullptr;
+  }
+  auto parent = GetParent();
+  while (parent) {
+    auto parentFrame = DynamicCast<FrameNode>(parent);
+    if (parentFrame) {
+      return parentFrame;
     }
-    if (isActive_ && IsVisible()) {
-        visibleList.emplace_back(Claim(this));
-    }
+    parent = parent->GetParent();
+  }
+  return nullptr;
 }
 
-void FrameNode::OnGenerateOneDepthAllFrame(std::list<RefPtr<FrameNode>>& allList)
-{
-    allList.emplace_back(Claim(this));
+RefPtr<FrameNode> FrameNode::GetPageNode() {
+  if (GetTag() == "page") {
+    return Claim(this);
+  }
+  auto parent = GetParent();
+  while (parent && parent->GetTag() != "page") {
+    parent = parent->GetParent();
+  }
+  return AceType::DynamicCast<FrameNode>(parent);
 }
 
-void FrameNode::OnGenerateOneDepthVisibleFrameWithTransition(std::list<RefPtr<FrameNode>>& visibleList)
-{
-    if (isLayoutNode_) {
-        UINode::GenerateOneDepthVisibleFrameWithTransition(visibleList);
-        if (overlayNode_) {
-            visibleList.emplace_back(overlayNode_);
-        }
-        return;
-    }
+RefPtr<FrameNode> FrameNode::GetFirstAutoFillContainerNode() {
+  if (IsAutoFillContainerNode()) {
+    return Claim(this);
+  }
+  auto parent = GetParent();
+  while (parent && !parent->IsAutoFillContainerNode()) {
+    parent = parent->GetParent();
+  }
+  return AceType::DynamicCast<FrameNode>(parent);
+}
 
-    auto context = GetRenderContext();
-    CHECK_NULL_VOID(context);
-    // skip if 1.not active or 2.not visible and has no transition out animation.
-    if (!isActive_ || (!IsVisible() && !context->HasTransitionOutAnimation())) {
+void FrameNode::NotifyFillRequestSuccess(RefPtr<ViewDataWrap> viewDataWrap,
+                                         RefPtr<PageNodeInfoWrap> nodeWrap,
+                                         AceAutoFillType autoFillType) {
+  if (pattern_) {
+    pattern_->NotifyFillRequestSuccess(viewDataWrap, nodeWrap, autoFillType);
+  }
+}
+
+void FrameNode::NotifyFillRequestFailed(int32_t errCode,
+                                        const std::string &fillContent,
+                                        bool isPopup) {
+  if (pattern_) {
+    pattern_->NotifyFillRequestFailed(errCode, fillContent, isPopup);
+  }
+}
+
+void FrameNode::MarkNeedRenderOnly() { MarkNeedRender(IsRenderBoundary()); }
+
+void FrameNode::MarkNeedRender(bool isRenderBoundary) {
+  auto context = GetContext();
+  CHECK_NULL_VOID(context);
+  // If it has dirtyLayoutBox, need to mark dirty after layout done.
+  paintProperty_->UpdatePropertyChangeFlag(PROPERTY_UPDATE_RENDER);
+  if (isRenderDirtyMarked_ || isLayoutDirtyMarked_) {
+    return;
+  }
+  isRenderDirtyMarked_ = true;
+  if (isRenderBoundary) {
+    context->AddDirtyRenderNode(Claim(this));
+    return;
+  }
+  auto parent = GetAncestorNodeOfFrame();
+  if (parent) {
+    parent->MarkDirtyNode(PROPERTY_UPDATE_RENDER_BY_CHILD_REQUEST);
+  }
+}
+
+bool FrameNode::RequestParentDirty() {
+  auto parent = GetAncestorNodeOfFrame();
+  CHECK_NULL_RETURN(parent, false);
+  parent->MarkDirtyNode(PROPERTY_UPDATE_BY_CHILD_REQUEST);
+  return true;
+}
+
+void FrameNode::MarkDirtyNode(bool isMeasureBoundary, bool isRenderBoundary,
+                              PropertyChangeFlag extraFlag) {
+  layoutProperty_->UpdatePropertyChangeFlag(extraFlag);
+  paintProperty_->UpdatePropertyChangeFlag(extraFlag);
+  auto layoutFlag = layoutProperty_->GetPropertyChangeFlag();
+  auto paintFlag = paintProperty_->GetPropertyChangeFlag();
+  if (CheckNoChanged(layoutFlag | paintFlag)) {
+    return;
+  }
+  auto context = GetContext();
+  CHECK_NULL_VOID(context);
+
+  if (CheckNeedRequestMeasureAndLayout(layoutFlag)) {
+    if ((!isMeasureBoundary && IsNeedRequestParentMeasure())) {
+      if (RequestParentDirty()) {
         return;
+      }
     }
+    if (isLayoutDirtyMarked_) {
+      return;
+    }
+    isLayoutDirtyMarked_ = true;
+    context->AddDirtyLayoutNode(Claim(this));
+    return;
+  }
+  layoutProperty_->CleanDirty();
+  MarkNeedRender(isRenderBoundary);
+}
+
+bool FrameNode::IsNeedRequestParentMeasure() const {
+  auto layoutFlag = layoutProperty_->GetPropertyChangeFlag();
+  if (layoutFlag == PROPERTY_UPDATE_BY_CHILD_REQUEST) {
+    const auto &calcLayoutConstraint =
+        layoutProperty_->GetCalcLayoutConstraint();
+    if (calcLayoutConstraint && calcLayoutConstraint->selfIdealSize &&
+        calcLayoutConstraint->selfIdealSize->IsValid()) {
+      return false;
+    }
+  }
+  return CheckNeedRequestParentMeasure(layoutFlag);
+}
+
+void FrameNode::OnGenerateOneDepthVisibleFrame(
+    std::list<RefPtr<FrameNode>> &visibleList) {
+  if (isLayoutNode_) {
+    UINode::GenerateOneDepthVisibleFrame(visibleList);
+    if (overlayNode_) {
+      visibleList.emplace_back(overlayNode_);
+    }
+    return;
+  }
+  if (isActive_ && IsVisible()) {
     visibleList.emplace_back(Claim(this));
+  }
 }
 
-void FrameNode::OnGenerateOneDepthVisibleFrameWithOffset(std::list<RefPtr<FrameNode>>& visibleList, OffsetF& offset)
-{
-    if (isLayoutNode_) {
-        isFind_ = true;
-        offset += GetGeometryNode()->GetFrameOffset();
-        UINode::GenerateOneDepthVisibleFrameWithOffset(visibleList, offset);
-        if (overlayNode_) {
-            visibleList.emplace_back(overlayNode_);
-        }
-        return;
+void FrameNode::OnGenerateOneDepthAllFrame(
+    std::list<RefPtr<FrameNode>> &allList) {
+  allList.emplace_back(Claim(this));
+}
+
+void FrameNode::OnGenerateOneDepthVisibleFrameWithTransition(
+    std::list<RefPtr<FrameNode>> &visibleList) {
+  if (isLayoutNode_) {
+    UINode::GenerateOneDepthVisibleFrameWithTransition(visibleList);
+    if (overlayNode_) {
+      visibleList.emplace_back(overlayNode_);
+    }
+    return;
+  }
+
+  auto context = GetRenderContext();
+  CHECK_NULL_VOID(context);
+  // skip if 1.not active or 2.not visible and has no transition out animation.
+  if (!isActive_ || (!IsVisible() && !context->HasTransitionOutAnimation())) {
+    return;
+  }
+  visibleList.emplace_back(Claim(this));
+}
+
+void FrameNode::OnGenerateOneDepthVisibleFrameWithOffset(
+    std::list<RefPtr<FrameNode>> &visibleList, OffsetF &offset) {
+  if (isLayoutNode_) {
+    isFind_ = true;
+    offset += GetGeometryNode()->GetFrameOffset();
+    UINode::GenerateOneDepthVisibleFrameWithOffset(visibleList, offset);
+    if (overlayNode_) {
+      visibleList.emplace_back(overlayNode_);
+    }
+    return;
+  }
+
+  auto context = GetRenderContext();
+  CHECK_NULL_VOID(context);
+  // skip if 1.not active or 2.not visible and has no transition out animation.
+  if (!isActive_ || (!IsVisible() && !context->HasTransitionOutAnimation())) {
+    return;
+  }
+  visibleList.emplace_back(Claim(this));
+}
+
+bool FrameNode::IsMeasureBoundary() {
+  return isMeasureBoundary_ || pattern_->IsMeasureBoundary();
+}
+
+bool FrameNode::IsRenderBoundary() { return pattern_->IsRenderBoundary(); }
+
+const RefPtr<Pattern> &FrameNode::GetPattern() const { return pattern_; }
+
+bool FrameNode::IsAtomicNode() const { return pattern_->IsAtomicNode(); }
+
+HitTestMode FrameNode::GetHitTestMode() const {
+  auto gestureHub = eventHub_->GetGestureEventHub();
+  return gestureHub ? gestureHub->GetHitTestMode() : HitTestMode::HTMDEFAULT;
+}
+
+void FrameNode::SetHitTestMode(HitTestMode mode) {
+  auto gestureHub = eventHub_->GetOrCreateGestureEventHub();
+  CHECK_NULL_VOID(gestureHub);
+  gestureHub->SetHitTestMode(mode);
+}
+
+bool FrameNode::GetTouchable() const {
+  auto gestureHub = eventHub_->GetGestureEventHub();
+  return gestureHub ? gestureHub->GetTouchable() : true;
+}
+
+bool FrameNode::GetMonopolizeEvents() const {
+  auto gestureHub = eventHub_->GetGestureEventHub();
+  return gestureHub ? gestureHub->GetMonopolizeEvents() : false;
+}
+
+RectF FrameNode::GetPaintRectWithTransform() const {
+  return renderContext_->GetPaintRectWithTransform();
+}
+
+VectorF FrameNode::GetTransformScale() const {
+  return renderContext_->GetTransformScaleValue({1.0f, 1.0f});
+}
+
+bool FrameNode::IsPaintRectWithTransformValid() {
+  auto paintRectWithTransform = renderContext_->GetPaintRectWithTransform();
+  if (NearZero(paintRectWithTransform.Width()) ||
+      NearZero(paintRectWithTransform.Height())) {
+    return true;
+  }
+  return false;
+}
+
+bool FrameNode::IsOutOfTouchTestRegion(const PointF &parentRevertPoint,
+                                       const TouchEvent &touchEvent) {
+  bool isInChildRegion = false;
+  auto paintRect = renderContext_->GetPaintRectWithoutTransform();
+  if (pattern_->IsResponseRegionExpandingNeededForStylus(touchEvent)) {
+    paintRect = pattern_->ExpandDefaultResponseRegion(paintRect);
+  }
+  auto responseRegionList = GetResponseRegionList(
+      paintRect, static_cast<int32_t>(touchEvent.sourceType));
+
+  auto revertPoint = parentRevertPoint;
+  MapPointTo(revertPoint, GetOrRefreshRevertMatrixFromCache());
+  auto subRevertPoint = revertPoint - paintRect.GetOffset();
+  auto clip = renderContext_->GetClipEdge().value_or(false);
+  if (!InResponseRegionList(revertPoint, responseRegionList) ||
+      !GetTouchable() || IsPaintRectWithTransformValid()) {
+    if (clip) {
+      return true;
+    }
+    for (auto iter = frameChildren_.rbegin(); iter != frameChildren_.rend();
+         ++iter) {
+      const auto &child = iter->Upgrade();
+      if (child && !child->IsOutOfTouchTestRegion(subRevertPoint, touchEvent)) {
+        isInChildRegion = true;
+        break;
+      }
+    }
+    if (!isInChildRegion) {
+      return true;
+    }
+  }
+  return false;
+}
+
+void FrameNode::AddJudgeToTargetComponent(
+    RefPtr<TargetComponent> &targetComponent) {
+  auto gestureHub = eventHub_->GetGestureEventHub();
+  if (gestureHub) {
+    auto callback = gestureHub->GetOnGestureJudgeBeginCallback();
+    targetComponent->SetOnGestureJudgeBegin(std::move(callback));
+    auto callbackNative = gestureHub->GetOnGestureJudgeNativeBeginCallback();
+    if (callbackNative) {
+      targetComponent->SetOnGestureJudgeNativeBegin(std::move(callbackNative));
+    }
+    auto gestureRecognizerJudgeCallback =
+        gestureHub->GetOnGestureRecognizerJudgeBegin();
+    targetComponent->SetOnGestureRecognizerJudgeBegin(
+        std::move(gestureRecognizerJudgeCallback));
+  }
+}
+
+HitTestResult FrameNode::TouchTest(const PointF &globalPoint,
+                                   const PointF &parentLocalPoint,
+                                   const PointF &parentRevertPoint,
+                                   TouchRestrict &touchRestrict,
+                                   TouchTestResult &result, int32_t touchId,
+                                   ResponseLinkResult &responseLinkResult,
+                                   bool isDispatch) {
+  if (!isActive_ || !eventHub_->IsEnabled()) {
+    TAG_LOGW(AceLogTag::ACE_UIEVENT,
+             "%{public}s is inActive, need't do touch test", GetTag().c_str());
+    return HitTestResult::OUT_OF_REGION;
+  }
+  auto &translateIds = NGGestureRecognizer::GetGlobalTransIds();
+  auto &translateCfg = NGGestureRecognizer::GetGlobalTransCfg();
+  auto paintRect = renderContext_->GetPaintRectWithTransform();
+  auto origRect = renderContext_->GetPaintRectWithoutTransform();
+  auto localMat = renderContext_->GetLocalTransformMatrix();
+  auto param = renderContext_->GetTrans();
+  if (!touchRestrict.touchEvent.isMouseTouchTest) {
+    localMat_ = localMat;
+  }
+  if (param.empty()) {
+    translateCfg[GetId()] = {.id = GetId(), .localMat = localMat};
+  } else {
+    translateCfg[GetId()] = {param[0], param[1], param[2], param[3],
+                             param[4], param[5], param[6], param[7],
+                             param[8], GetId(),  localMat};
+  }
+
+  if (GetInspectorId().has_value() &&
+      GetInspectorId()->find("SCBScreen-Temp") != std::string::npos &&
+      static_cast<int>(translateCfg[GetId()].degree) != 0) {
+    translateCfg[GetId()].degree = 0.0;
+    translateCfg[GetId()].localMat = Matrix4();
+  }
+  int32_t parentId = -1;
+  auto parent = GetAncestorNodeOfFrame();
+  if (parent) {
+    AncestorNodeInfo ancestorNodeInfo{parent->GetId()};
+    translateIds[GetId()] = ancestorNodeInfo;
+    parentId = parent->GetId();
+  }
+
+  if (pattern_->IsResponseRegionExpandingNeededForStylus(
+          touchRestrict.touchEvent)) {
+    origRect = pattern_->ExpandDefaultResponseRegion(origRect);
+  }
+  auto responseRegionList = GetResponseRegionList(
+      origRect, static_cast<int32_t>(touchRestrict.sourceType));
+  if (SystemProperties::GetDebugEnabled()) {
+    TAG_LOGD(AceLogTag::ACE_UIEVENT,
+             "TouchTest: point is %{public}s in %{public}s, depth: %{public}d",
+             parentRevertPoint.ToString().c_str(), GetTag().c_str(),
+             GetDepth());
+    for (const auto &rect : responseRegionList) {
+      TAG_LOGD(
+          AceLogTag::ACE_UIEVENT,
+          "TouchTest: responseRegionList is %{public}s, point is %{public}s",
+          rect.ToString().c_str(), parentRevertPoint.ToString().c_str());
+    }
+  }
+  {
+    ACE_DEBUG_SCOPED_TRACE("FrameNode::IsOutOfTouchTestRegion");
+    bool isOutOfRegion =
+        IsOutOfTouchTestRegion(parentRevertPoint, touchRestrict.touchEvent);
+    AddFrameNodeSnapshot(!isOutOfRegion, parentId, responseRegionList);
+    if ((!isDispatch) && isOutOfRegion) {
+      return HitTestResult::OUT_OF_REGION;
+    }
+  }
+
+  RefPtr<TargetComponent> targetComponent;
+  if (targetComponent_.Upgrade()) {
+    targetComponent = targetComponent_.Upgrade();
+  } else {
+    targetComponent = MakeRefPtr<TargetComponent>();
+    targetComponent_ = targetComponent;
+  }
+  targetComponent->SetNode(WeakClaim(this));
+  AddJudgeToTargetComponent(targetComponent);
+
+  HitTestResult testResult = HitTestResult::OUT_OF_REGION;
+  bool preventBubbling = false;
+  // Child nodes are repackaged into gesture groups (parallel gesture groups,
+  // exclusive gesture groups, etc.) based on the gesture attributes set by the
+  // current parent node (high and low priority, parallel gestures, etc.), the
+  // newComingTargets is the template object to collect child nodes gesture and
+  // used by gestureHub to pack gesture group.
+  TouchTestResult newComingTargets;
+  auto tmp = parentLocalPoint - paintRect.GetOffset();
+  auto preLocation = tmp;
+  renderContext_->GetPointWithTransform(tmp);
+  const auto localPoint = tmp;
+  auto localTransformOffset = preLocation - localPoint;
+
+  auto revertPoint = parentRevertPoint;
+  MapPointTo(revertPoint, GetOrRefreshRevertMatrixFromCache());
+  auto subRevertPoint = revertPoint - origRect.GetOffset();
+  bool consumed = false;
+
+  HitTestMode onTouchInterceptresult = HitTestMode::HTMDEFAULT;
+  if (touchRestrict.inputEventType != InputEventType::MOUSE_BUTTON) {
+    onTouchInterceptresult = TriggerOnTouchIntercept(touchRestrict.touchEvent);
+  }
+  TouchResult touchRes;
+  if (onTouchInterceptresult != HitTestMode::HTMBLOCK) {
+    std::vector<TouchTestInfo> touchInfos;
+    CollectTouchInfos(globalPoint, subRevertPoint, touchInfos);
+    touchRes = GetOnChildTouchTestRet(touchInfos);
+    if ((touchRes.strategy != TouchTestStrategy::DEFAULT) &&
+        touchRes.id.empty()) {
+      TAG_LOGW(
+          AceLogTag::ACE_UIEVENT,
+          "onChildTouchTest result is: id = %{public}s, strategy = %{public}d.",
+          touchRes.id.c_str(), static_cast<int32_t>(touchRes.strategy));
+      touchRes.strategy = TouchTestStrategy::DEFAULT;
     }
 
-    auto context = GetRenderContext();
-    CHECK_NULL_VOID(context);
-    // skip if 1.not active or 2.not visible and has no transition out animation.
-    if (!isActive_ || (!IsVisible() && !context->HasTransitionOutAnimation())) {
-        return;
+    auto childNode = GetDispatchFrameNode(touchRes);
+    if (childNode != nullptr) {
+      TAG_LOGD(AceLogTag::ACE_UIEVENT,
+               "%{public}s do TouchTest, parameter isDispatch is true.",
+               childNode->GetInspectorId()->c_str());
+      auto hitResult = childNode->TouchTest(
+          globalPoint, localPoint, subRevertPoint, touchRestrict,
+          newComingTargets, touchId, responseLinkResult, true);
+      if (touchRes.strategy == TouchTestStrategy::FORWARD ||
+          touchRes.strategy == TouchTestStrategy::FORWARD_COMPETITION) {
+        touchRestrict.childTouchTestList.emplace_back(touchRes.id);
+      }
+      if (hitResult == HitTestResult::STOP_BUBBLING) {
+        preventBubbling = true;
+        consumed = true;
+      }
+
+      if (hitResult == HitTestResult::BUBBLING) {
+        consumed = true;
+      }
     }
-    visibleList.emplace_back(Claim(this));
-}
+  }
 
-bool FrameNode::IsMeasureBoundary()
-{
-    return isMeasureBoundary_ || pattern_->IsMeasureBoundary();
-}
-
-bool FrameNode::IsRenderBoundary()
-{
-    return pattern_->IsRenderBoundary();
-}
-
-const RefPtr<Pattern>& FrameNode::GetPattern() const
-{
-    return pattern_;
-}
-
-bool FrameNode::IsAtomicNode() const
-{
-    return pattern_->IsAtomicNode();
-}
-
-HitTestMode FrameNode::GetHitTestMode() const
-{
-    auto gestureHub = eventHub_->GetGestureEventHub();
-    return gestureHub ? gestureHub->GetHitTestMode() : HitTestMode::HTMDEFAULT;
-}
-
-void FrameNode::SetHitTestMode(HitTestMode mode)
-{
-    auto gestureHub = eventHub_->GetOrCreateGestureEventHub();
-    CHECK_NULL_VOID(gestureHub);
-    gestureHub->SetHitTestMode(mode);
-}
-
-bool FrameNode::GetTouchable() const
-{
-    auto gestureHub = eventHub_->GetGestureEventHub();
-    return gestureHub ? gestureHub->GetTouchable() : true;
-}
-
-bool FrameNode::GetMonopolizeEvents() const
-{
-    auto gestureHub = eventHub_->GetGestureEventHub();
-    return gestureHub ? gestureHub->GetMonopolizeEvents() : false;
-}
-
-RectF FrameNode::GetPaintRectWithTransform() const
-{
-    return renderContext_->GetPaintRectWithTransform();
-}
-
-VectorF FrameNode::GetTransformScale() const
-{
-    return renderContext_->GetTransformScaleValue({ 1.0f, 1.0f });
-}
-
-bool FrameNode::IsPaintRectWithTransformValid()
-{
-    auto paintRectWithTransform = renderContext_->GetPaintRectWithTransform();
-    if (NearZero(paintRectWithTransform.Width()) || NearZero(paintRectWithTransform.Height())) {
-        return true;
+  for (auto iter = frameChildren_.rbegin(); iter != frameChildren_.rend();
+       ++iter) {
+    if (GetHitTestMode() == HitTestMode::HTMBLOCK) {
+      break;
     }
-    return false;
-}
-
-bool FrameNode::IsOutOfTouchTestRegion(const PointF& parentRevertPoint, const TouchEvent& touchEvent)
-{
-    bool isInChildRegion = false;
-    auto paintRect = renderContext_->GetPaintRectWithoutTransform();
-    if (pattern_->IsResponseRegionExpandingNeededForStylus(touchEvent)) {
-        paintRect = pattern_->ExpandDefaultResponseRegion(paintRect);
+    if (onTouchInterceptresult != HitTestMode::HTMBLOCK) {
+      if (touchRes.strategy == TouchTestStrategy::FORWARD) {
+        break;
+      }
     }
-    auto responseRegionList = GetResponseRegionList(paintRect, static_cast<int32_t>(touchEvent.sourceType));
 
-    auto revertPoint = parentRevertPoint;
-    MapPointTo(revertPoint, GetOrRefreshRevertMatrixFromCache());
-    auto subRevertPoint = revertPoint - paintRect.GetOffset();
-    auto clip = renderContext_->GetClipEdge().value_or(false);
-    if (!InResponseRegionList(revertPoint, responseRegionList) || !GetTouchable() ||
-        IsPaintRectWithTransformValid()) {
-        if (clip) {
-            return true;
-        }
-        for (auto iter = frameChildren_.rbegin(); iter != frameChildren_.rend(); ++iter) {
-            const auto& child = iter->Upgrade();
-            if (child && !child->IsOutOfTouchTestRegion(subRevertPoint, touchEvent)) {
-                isInChildRegion = true;
-                break;
-            }
-        }
-        if (!isInChildRegion) {
-            return true;
-        }
+    const auto &child = iter->Upgrade();
+    if (!child) {
+      continue;
     }
-    return false;
-}
+    if (onTouchInterceptresult != HitTestMode::HTMBLOCK) {
+      std::string id;
+      if (child->GetInspectorId().has_value()) {
+        id = child->GetInspectorId().value();
+      }
+      if (touchRes.strategy == TouchTestStrategy::FORWARD_COMPETITION &&
+          touchRes.id == id) {
+        continue;
+      }
+    }
 
-void FrameNode::AddJudgeToTargetComponent(RefPtr<TargetComponent>& targetComponent)
-{
+    auto childHitResult =
+        child->TouchTest(globalPoint, localPoint, subRevertPoint, touchRestrict,
+                         newComingTargets, touchId, responseLinkResult);
+    if (childHitResult == HitTestResult::STOP_BUBBLING) {
+      preventBubbling = true;
+      consumed = true;
+      if ((child->GetHitTestMode() == HitTestMode::HTMBLOCK) ||
+          (child->GetHitTestMode() == HitTestMode::HTMDEFAULT) ||
+          (child->GetHitTestMode() == HitTestMode::HTMTRANSPARENT_SELF) ||
+          ((child->GetHitTestMode() != HitTestMode::HTMTRANSPARENT) &&
+           IsExclusiveEventForChild())) {
+        break;
+      }
+    }
+
+    // In normal process, the node block the brother node.
+    if (childHitResult == HitTestResult::BUBBLING &&
+        ((child->GetHitTestMode() == HitTestMode::HTMDEFAULT) ||
+         (child->GetHitTestMode() == HitTestMode::HTMTRANSPARENT_SELF) ||
+         ((child->GetHitTestMode() != HitTestMode::HTMTRANSPARENT) &&
+          IsExclusiveEventForChild()))) {
+      consumed = true;
+      break;
+    }
+  }
+
+  // first update HitTestResult by children status.
+  if (consumed) {
+    testResult = preventBubbling ? HitTestResult::STOP_BUBBLING
+                                 : HitTestResult::BUBBLING;
+    consumed = false;
+  } else if (GetHitTestMode() == HitTestMode::HTMBLOCK) {
+    testResult = HitTestResult::STOP_BUBBLING;
+  }
+
+  if (!preventBubbling && (GetHitTestMode() != HitTestMode::HTMNONE) &&
+      (isDispatch || (InResponseRegionList(revertPoint, responseRegionList)))) {
+    pattern_->OnTouchTestHit(touchRestrict.hitTestType);
+    consumed = true;
+    if (touchRestrict.hitTestType == SourceType::TOUCH) {
+      auto gestureHub = eventHub_->GetGestureEventHub();
+      if (gestureHub) {
+        TouchTestResult finalResult;
+        ResponseLinkResult newComingResponseLinkTargets;
+        const auto coordinateOffset =
+            globalPoint - localPoint - localTransformOffset;
+        preventBubbling = gestureHub->ProcessTouchTestHit(
+            coordinateOffset, touchRestrict, newComingTargets, finalResult,
+            touchId, localPoint, targetComponent, newComingResponseLinkTargets);
+        newComingTargets.swap(finalResult);
+        TriggerShouldParallelInnerWith(newComingResponseLinkTargets,
+                                       responseLinkResult);
+        responseLinkResult.splice(responseLinkResult.end(),
+                                  std::move(newComingResponseLinkTargets));
+      }
+    } else if (touchRestrict.hitTestType == SourceType::MOUSE) {
+      auto mouseHub = eventHub_->GetInputEventHub();
+      if (mouseHub) {
+        const auto coordinateOffset = globalPoint - localPoint;
+        preventBubbling =
+            mouseHub->ProcessMouseTestHit(coordinateOffset, newComingTargets);
+      }
+    }
+  }
+
+  result.splice(result.end(), std::move(newComingTargets));
+  if (touchRestrict.hitTestType == SourceType::TOUCH) {
+    // combine into exclusive recognizer group.
     auto gestureHub = eventHub_->GetGestureEventHub();
     if (gestureHub) {
-        auto callback = gestureHub->GetOnGestureJudgeBeginCallback();
-        targetComponent->SetOnGestureJudgeBegin(std::move(callback));
-        auto callbackNative = gestureHub->GetOnGestureJudgeNativeBeginCallback();
-        if (callbackNative) {
-            targetComponent->SetOnGestureJudgeNativeBegin(std::move(callbackNative));
-        }
-        auto gestureRecognizerJudgeCallback = gestureHub->GetOnGestureRecognizerJudgeBegin();
-        targetComponent->SetOnGestureRecognizerJudgeBegin(std::move(gestureRecognizerJudgeCallback));
+      gestureHub->CombineIntoExclusiveRecognizer(globalPoint, localPoint,
+                                                 result, touchId);
     }
-}
+  }
 
-HitTestResult FrameNode::TouchTest(const PointF& globalPoint, const PointF& parentLocalPoint,
-    const PointF& parentRevertPoint, TouchRestrict& touchRestrict, TouchTestResult& result, int32_t touchId,
-    ResponseLinkResult& responseLinkResult, bool isDispatch)
-{
-    if (!isActive_ || !eventHub_->IsEnabled()) {
-        TAG_LOGW(AceLogTag::ACE_UIEVENT, "%{public}s is inActive, need't do touch test", GetTag().c_str());
-        return HitTestResult::OUT_OF_REGION;
-    }
-    auto& translateIds = NGGestureRecognizer::GetGlobalTransIds();
-    auto& translateCfg = NGGestureRecognizer::GetGlobalTransCfg();
-    auto paintRect = renderContext_->GetPaintRectWithTransform();
-    auto origRect = renderContext_->GetPaintRectWithoutTransform();
-    auto localMat = renderContext_->GetLocalTransformMatrix();
-    auto param = renderContext_->GetTrans();
-    if (!touchRestrict.touchEvent.isMouseTouchTest) {
-        localMat_ = localMat;
-    }
-    if (param.empty()) {
-        translateCfg[GetId()] = { .id = GetId(), .localMat = localMat };
-    } else {
-        translateCfg[GetId()] = { param[0], param[1], param[2], param[3], param[4], param[5], param[6], param[7],
-            param[8], GetId(), localMat };
-    }
-
-    if (GetInspectorId().has_value() && GetInspectorId()->find("SCBScreen-Temp") != std::string::npos &&
-        static_cast<int>(translateCfg[GetId()].degree) != 0) {
-        translateCfg[GetId()].degree = 0.0;
-        translateCfg[GetId()].localMat = Matrix4();
-    }
-    int32_t parentId = -1;
-    auto parent = GetAncestorNodeOfFrame();
-    if (parent) {
-        AncestorNodeInfo ancestorNodeInfo { parent->GetId() };
-        translateIds[GetId()] = ancestorNodeInfo;
-        parentId = parent->GetId();
-    }
-
-    if (pattern_->IsResponseRegionExpandingNeededForStylus(touchRestrict.touchEvent)) {
-        origRect = pattern_->ExpandDefaultResponseRegion(origRect);
-    }
-    auto responseRegionList = GetResponseRegionList(origRect, static_cast<int32_t>(touchRestrict.sourceType));
-    if (SystemProperties::GetDebugEnabled()) {
-        TAG_LOGD(AceLogTag::ACE_UIEVENT, "TouchTest: point is %{public}s in %{public}s, depth: %{public}d",
-            parentRevertPoint.ToString().c_str(), GetTag().c_str(), GetDepth());
-        for (const auto& rect : responseRegionList) {
-            TAG_LOGD(AceLogTag::ACE_UIEVENT, "TouchTest: responseRegionList is %{public}s, point is %{public}s",
-                rect.ToString().c_str(), parentRevertPoint.ToString().c_str());
-        }
-    }
-    {
-        ACE_DEBUG_SCOPED_TRACE("FrameNode::IsOutOfTouchTestRegion");
-        bool isOutOfRegion = IsOutOfTouchTestRegion(parentRevertPoint, touchRestrict.touchEvent);
-        AddFrameNodeSnapshot(!isOutOfRegion, parentId, responseRegionList);
-        if ((!isDispatch) && isOutOfRegion) {
-            return HitTestResult::OUT_OF_REGION;
-        }
-    }
-
-    RefPtr<TargetComponent> targetComponent;
-    if (targetComponent_.Upgrade()) {
-        targetComponent = targetComponent_.Upgrade();
-    } else {
-        targetComponent = MakeRefPtr<TargetComponent>();
-        targetComponent_ = targetComponent;
-    }
-    targetComponent->SetNode(WeakClaim(this));
-    AddJudgeToTargetComponent(targetComponent);
-
-    HitTestResult testResult = HitTestResult::OUT_OF_REGION;
-    bool preventBubbling = false;
-    // Child nodes are repackaged into gesture groups (parallel gesture groups, exclusive gesture groups, etc.)
-    // based on the gesture attributes set by the current parent node (high and low priority, parallel gestures,
-    // etc.), the newComingTargets is the template object to collect child nodes gesture and used by gestureHub to
-    // pack gesture group.
-    TouchTestResult newComingTargets;
-    auto tmp = parentLocalPoint - paintRect.GetOffset();
-    auto preLocation = tmp;
-    renderContext_->GetPointWithTransform(tmp);
-    const auto localPoint = tmp;
-    auto localTransformOffset = preLocation - localPoint;
-
-    auto revertPoint = parentRevertPoint;
-    MapPointTo(revertPoint, GetOrRefreshRevertMatrixFromCache());
-    auto subRevertPoint = revertPoint - origRect.GetOffset();
-    bool consumed = false;
-
-    HitTestMode onTouchInterceptresult = HitTestMode::HTMDEFAULT;
-    if (touchRestrict.inputEventType != InputEventType::MOUSE_BUTTON) {
-        onTouchInterceptresult = TriggerOnTouchIntercept(touchRestrict.touchEvent);
-    }
-    TouchResult touchRes;
-    if (onTouchInterceptresult != HitTestMode::HTMBLOCK) {
-        std::vector<TouchTestInfo> touchInfos;
-        CollectTouchInfos(globalPoint, subRevertPoint, touchInfos);
-        touchRes = GetOnChildTouchTestRet(touchInfos);
-        if ((touchRes.strategy != TouchTestStrategy::DEFAULT) && touchRes.id.empty()) {
-            TAG_LOGW(AceLogTag::ACE_UIEVENT, "onChildTouchTest result is: id = %{public}s, strategy = %{public}d.",
-                touchRes.id.c_str(), static_cast<int32_t>(touchRes.strategy));
-            touchRes.strategy = TouchTestStrategy::DEFAULT;
-        }
-
-        auto childNode = GetDispatchFrameNode(touchRes);
-        if (childNode != nullptr) {
-            TAG_LOGD(AceLogTag::ACE_UIEVENT, "%{public}s do TouchTest, parameter isDispatch is true.",
-                childNode->GetInspectorId()->c_str());
-            auto hitResult = childNode->TouchTest(globalPoint, localPoint, subRevertPoint, touchRestrict,
-                newComingTargets, touchId, responseLinkResult, true);
-            if (touchRes.strategy == TouchTestStrategy::FORWARD ||
-                touchRes.strategy == TouchTestStrategy::FORWARD_COMPETITION) {
-                touchRestrict.childTouchTestList.emplace_back(touchRes.id);
-            }
-            if (hitResult == HitTestResult::STOP_BUBBLING) {
-                preventBubbling = true;
-                consumed = true;
-            }
-
-            if (hitResult == HitTestResult::BUBBLING) {
-                consumed = true;
-            }
-        }
-    }
-
-    for (auto iter = frameChildren_.rbegin(); iter != frameChildren_.rend(); ++iter) {
-        if (GetHitTestMode() == HitTestMode::HTMBLOCK) {
-            break;
-        }
-        if (onTouchInterceptresult != HitTestMode::HTMBLOCK) {
-            if (touchRes.strategy == TouchTestStrategy::FORWARD) {
-                break;
-            }
-        }
-
-        const auto& child = iter->Upgrade();
-        if (!child) {
-            continue;
-        }
-        if (onTouchInterceptresult != HitTestMode::HTMBLOCK) {
-            std::string id;
-            if (child->GetInspectorId().has_value()) {
-                id = child->GetInspectorId().value();
-            }
-            if (touchRes.strategy == TouchTestStrategy::FORWARD_COMPETITION && touchRes.id == id) {
-                continue;
-            }
-        }
-
-        auto childHitResult = child->TouchTest(
-            globalPoint, localPoint, subRevertPoint, touchRestrict, newComingTargets, touchId, responseLinkResult);
-        if (childHitResult == HitTestResult::STOP_BUBBLING) {
-            preventBubbling = true;
-            consumed = true;
-            if ((child->GetHitTestMode() == HitTestMode::HTMBLOCK) ||
-                (child->GetHitTestMode() == HitTestMode::HTMDEFAULT) ||
-                (child->GetHitTestMode() == HitTestMode::HTMTRANSPARENT_SELF) ||
-                ((child->GetHitTestMode() != HitTestMode::HTMTRANSPARENT) && IsExclusiveEventForChild())) {
-                break;
-            }
-        }
-
-        // In normal process, the node block the brother node.
-        if (childHitResult == HitTestResult::BUBBLING &&
-            ((child->GetHitTestMode() == HitTestMode::HTMDEFAULT) ||
-                (child->GetHitTestMode() == HitTestMode::HTMTRANSPARENT_SELF) ||
-                ((child->GetHitTestMode() != HitTestMode::HTMTRANSPARENT) && IsExclusiveEventForChild()))) {
-            consumed = true;
-            break;
-        }
-    }
-
-    // first update HitTestResult by children status.
-    if (consumed) {
-        testResult = preventBubbling ? HitTestResult::STOP_BUBBLING : HitTestResult::BUBBLING;
-        consumed = false;
-    } else if (GetHitTestMode() == HitTestMode::HTMBLOCK) {
-        testResult = HitTestResult::STOP_BUBBLING;
-    }
-
-    if (!preventBubbling && (GetHitTestMode() != HitTestMode::HTMNONE) &&
-        (isDispatch || (InResponseRegionList(revertPoint, responseRegionList)))) {
-        pattern_->OnTouchTestHit(touchRestrict.hitTestType);
-        consumed = true;
-        if (touchRestrict.hitTestType == SourceType::TOUCH) {
-            auto gestureHub = eventHub_->GetGestureEventHub();
-            if (gestureHub) {
-                TouchTestResult finalResult;
-                ResponseLinkResult newComingResponseLinkTargets;
-                const auto coordinateOffset = globalPoint - localPoint - localTransformOffset;
-                preventBubbling = gestureHub->ProcessTouchTestHit(coordinateOffset, touchRestrict, newComingTargets,
-                    finalResult, touchId, localPoint, targetComponent, newComingResponseLinkTargets);
-                newComingTargets.swap(finalResult);
-                TriggerShouldParallelInnerWith(newComingResponseLinkTargets, responseLinkResult);
-                responseLinkResult.splice(responseLinkResult.end(), std::move(newComingResponseLinkTargets));
-            }
-        } else if (touchRestrict.hitTestType == SourceType::MOUSE) {
-            auto mouseHub = eventHub_->GetInputEventHub();
-            if (mouseHub) {
-                const auto coordinateOffset = globalPoint - localPoint;
-                preventBubbling = mouseHub->ProcessMouseTestHit(coordinateOffset, newComingTargets);
-            }
-        }
-    }
-
-    result.splice(result.end(), std::move(newComingTargets));
-    if (touchRestrict.hitTestType == SourceType::TOUCH) {
-        // combine into exclusive recognizer group.
-        auto gestureHub = eventHub_->GetGestureEventHub();
-        if (gestureHub) {
-            gestureHub->CombineIntoExclusiveRecognizer(globalPoint, localPoint, result, touchId);
-        }
-    }
-
-    // consumed by children and return result.
-    if (!consumed) {
-        return testResult;
-    }
-
-    if (testResult == HitTestResult::OUT_OF_REGION) {
-        // consume only by self.
-        if (preventBubbling) {
-            return HitTestResult::STOP_BUBBLING;
-        }
-        return (GetHitTestMode() == HitTestMode::HTMTRANSPARENT_SELF) ? HitTestResult::SELF_TRANSPARENT
-                                                                      : HitTestResult::BUBBLING;
-    }
-    // consume by self and children.
+  // consumed by children and return result.
+  if (!consumed) {
     return testResult;
-}
+  }
 
-std::vector<RectF> FrameNode::GetResponseRegionList(const RectF& rect, int32_t sourceType)
-{
-    std::vector<RectF> responseRegionList;
-    auto gestureHub = eventHub_->GetGestureEventHub();
-    if (!gestureHub) {
-        responseRegionList.emplace_back(rect);
-        return responseRegionList;
-    }
-    auto scaleProperty = ScaleProperty::CreateScaleProperty();
-    bool isMouseEvent = (static_cast<SourceType>(sourceType) == SourceType::MOUSE);
-    if (isMouseEvent) {
-        if (gestureHub->GetResponseRegion().empty() && (gestureHub->GetMouseResponseRegion().empty())) {
-            responseRegionList.emplace_back(rect);
-            return responseRegionList;
-        }
-    } else {
-        if (gestureHub->GetResponseRegion().empty()) {
-            responseRegionList.emplace_back(rect);
-            return responseRegionList;
-        }
-    }
-
-    if (isMouseEvent && (!gestureHub->GetMouseResponseRegion().empty())) {
-        for (const auto& region : gestureHub->GetMouseResponseRegion()) {
-            auto x = ConvertToPx(region.GetOffset().GetX(), scaleProperty, rect.Width());
-            auto y = ConvertToPx(region.GetOffset().GetY(), scaleProperty, rect.Height());
-            auto width = ConvertToPx(region.GetWidth(), scaleProperty, rect.Width());
-            auto height = ConvertToPx(region.GetHeight(), scaleProperty, rect.Height());
-            if (!x.has_value() || !y.has_value() || !width.has_value() || !height.has_value()) {
-                continue;
-            }
-            RectF mouseRegion(rect.GetOffset().GetX() + x.value(), rect.GetOffset().GetY() + y.value(), width.value(),
-                height.value());
-            responseRegionList.emplace_back(mouseRegion);
-        }
-        return responseRegionList;
-    }
-    for (const auto& region : gestureHub->GetResponseRegion()) {
-        auto x = ConvertToPx(region.GetOffset().GetX(), scaleProperty, rect.Width());
-        auto y = ConvertToPx(region.GetOffset().GetY(), scaleProperty, rect.Height());
-        auto width = ConvertToPx(region.GetWidth(), scaleProperty, rect.Width());
-        auto height = ConvertToPx(region.GetHeight(), scaleProperty, rect.Height());
-        if (!x.has_value() || !y.has_value() || !width.has_value() || !height.has_value()) {
-            continue;
-        }
-        RectF responseRegion(
-            rect.GetOffset().GetX() + x.value(), rect.GetOffset().GetY() + y.value(), width.value(), height.value());
-        responseRegionList.emplace_back(responseRegion);
-    }
-    return responseRegionList;
-}
-
-std::vector<RectF> FrameNode::GetResponseRegionListForRecognizer(int32_t sourceType)
-{
-    auto paintRect = renderContext_->GetPaintRectWithoutTransform();
-    auto responseRegionList = GetResponseRegionList(paintRect, sourceType);
-    return responseRegionList;
-}
-
-bool FrameNode::InResponseRegionList(const PointF& parentLocalPoint, const std::vector<RectF>& responseRegionList) const
-{
-    for (const auto& rect : responseRegionList) {
-        if (rect.IsInRegion(parentLocalPoint)) {
-            return true;
-        }
-    }
-    return false;
-}
-
-HitTestResult FrameNode::MouseTest(const PointF& globalPoint, const PointF& parentLocalPoint,
-    MouseTestResult& onMouseResult, MouseTestResult& onHoverResult, RefPtr<FrameNode>& hoverNode)
-{
-    // unuseable function. do nothing.
-    return HitTestResult::BUBBLING;
-}
-
-HitTestResult FrameNode::AxisTest(
-    const PointF& globalPoint, const PointF& parentLocalPoint, AxisTestResult& onAxisResult)
-{
-    const auto& rect = renderContext_->GetPaintRectWithTransform();
-
-    if (!rect.IsInRegion(parentLocalPoint)) {
-        return HitTestResult::OUT_OF_REGION;
-    }
-
-    bool preventBubbling = false;
-
-    const auto localPoint = parentLocalPoint - rect.GetOffset();
-    const auto& children = GetChildren();
-    for (auto iter = children.rbegin(); iter != children.rend(); ++iter) {
-        auto& child = *iter;
-        auto childHitResult = child->AxisTest(globalPoint, localPoint, onAxisResult);
-        if (childHitResult == HitTestResult::STOP_BUBBLING) {
-            preventBubbling = true;
-        }
-        // In normal process, the node block the brother node.
-        if (childHitResult == HitTestResult::BUBBLING) {
-            // TODO: add hit test mode judge.
-            break;
-        }
-    }
-
-    AxisTestResult axisResult;
-    bool isPrevent = false;
-    auto inputHub = eventHub_->GetInputEventHub();
-    if (inputHub) {
-        const auto coordinateOffset = globalPoint - localPoint;
-        isPrevent = inputHub->ProcessAxisTestHit(coordinateOffset, axisResult);
-    }
-
-    if (!preventBubbling) {
-        preventBubbling = isPrevent;
-        onAxisResult.splice(onAxisResult.end(), std::move(axisResult));
-    }
+  if (testResult == HitTestResult::OUT_OF_REGION) {
+    // consume only by self.
     if (preventBubbling) {
-        return HitTestResult::STOP_BUBBLING;
+      return HitTestResult::STOP_BUBBLING;
     }
-    return HitTestResult::BUBBLING;
+    return (GetHitTestMode() == HitTestMode::HTMTRANSPARENT_SELF)
+               ? HitTestResult::SELF_TRANSPARENT
+               : HitTestResult::BUBBLING;
+  }
+  // consume by self and children.
+  return testResult;
 }
 
-void FrameNode::AnimateHoverEffect(bool isHovered) const
-{
-    auto renderContext = GetRenderContext();
-    if (!renderContext) {
-        return;
+std::vector<RectF> FrameNode::GetResponseRegionList(const RectF &rect,
+                                                    int32_t sourceType) {
+  std::vector<RectF> responseRegionList;
+  auto gestureHub = eventHub_->GetGestureEventHub();
+  if (!gestureHub) {
+    responseRegionList.emplace_back(rect);
+    return responseRegionList;
+  }
+  auto scaleProperty = ScaleProperty::CreateScaleProperty();
+  bool isMouseEvent =
+      (static_cast<SourceType>(sourceType) == SourceType::MOUSE);
+  if (isMouseEvent) {
+    if (gestureHub->GetResponseRegion().empty() &&
+        (gestureHub->GetMouseResponseRegion().empty())) {
+      responseRegionList.emplace_back(rect);
+      return responseRegionList;
     }
-    HoverEffectType animationType = HoverEffectType::UNKNOWN;
-    auto inputEventHub = eventHub_->GetInputEventHub();
-    if (inputEventHub) {
-        animationType = inputEventHub->GetHoverEffect();
-        if (animationType == HoverEffectType::UNKNOWN || animationType == HoverEffectType::AUTO) {
-            animationType = inputEventHub->GetHoverEffectAuto();
-        }
+  } else {
+    if (gestureHub->GetResponseRegion().empty()) {
+      responseRegionList.emplace_back(rect);
+      return responseRegionList;
     }
-    if (animationType == HoverEffectType::SCALE) {
-        renderContext->AnimateHoverEffectScale(isHovered);
-    } else if (animationType == HoverEffectType::BOARD) {
-        renderContext->AnimateHoverEffectBoard(isHovered);
+  }
+
+  if (isMouseEvent && (!gestureHub->GetMouseResponseRegion().empty())) {
+    for (const auto &region : gestureHub->GetMouseResponseRegion()) {
+      auto x =
+          ConvertToPx(region.GetOffset().GetX(), scaleProperty, rect.Width());
+      auto y =
+          ConvertToPx(region.GetOffset().GetY(), scaleProperty, rect.Height());
+      auto width = ConvertToPx(region.GetWidth(), scaleProperty, rect.Width());
+      auto height =
+          ConvertToPx(region.GetHeight(), scaleProperty, rect.Height());
+      if (!x.has_value() || !y.has_value() || !width.has_value() ||
+          !height.has_value()) {
+        continue;
+      }
+      RectF mouseRegion(rect.GetOffset().GetX() + x.value(),
+                        rect.GetOffset().GetY() + y.value(), width.value(),
+                        height.value());
+      responseRegionList.emplace_back(mouseRegion);
     }
-}
-
-RefPtr<FocusHub> FrameNode::GetOrCreateFocusHub() const
-{
-    if (!pattern_) {
-        return eventHub_->GetOrCreateFocusHub();
+    return responseRegionList;
+  }
+  for (const auto &region : gestureHub->GetResponseRegion()) {
+    auto x =
+        ConvertToPx(region.GetOffset().GetX(), scaleProperty, rect.Width());
+    auto y =
+        ConvertToPx(region.GetOffset().GetY(), scaleProperty, rect.Height());
+    auto width = ConvertToPx(region.GetWidth(), scaleProperty, rect.Width());
+    auto height = ConvertToPx(region.GetHeight(), scaleProperty, rect.Height());
+    if (!x.has_value() || !y.has_value() || !width.has_value() ||
+        !height.has_value()) {
+      continue;
     }
-    auto focusPattern = pattern_->GetFocusPattern();
-    return eventHub_->GetOrCreateFocusHub(focusPattern);
+    RectF responseRegion(rect.GetOffset().GetX() + x.value(),
+                         rect.GetOffset().GetY() + y.value(), width.value(),
+                         height.value());
+    responseRegionList.emplace_back(responseRegion);
+  }
+  return responseRegionList;
 }
 
-void FrameNode::OnWindowShow()
-{
-    pattern_->OnWindowShow();
+std::vector<RectF>
+FrameNode::GetResponseRegionListForRecognizer(int32_t sourceType) {
+  auto paintRect = renderContext_->GetPaintRectWithoutTransform();
+  auto responseRegionList = GetResponseRegionList(paintRect, sourceType);
+  return responseRegionList;
 }
 
-void FrameNode::OnWindowHide()
-{
-    pattern_->OnWindowHide();
-}
-
-void FrameNode::OnWindowFocused()
-{
-    pattern_->OnWindowFocused();
-}
-
-void FrameNode::OnWindowUnfocused()
-{
-    pattern_->OnWindowUnfocused();
-}
-
-std::pair<float, float> FrameNode::ContextPositionConvertToPX(
-    const RefPtr<RenderContext>& context, const SizeF& percentReference)
-{
-    std::pair<float, float> position;
-    CHECK_NULL_RETURN(context, position);
-    auto scaleProperty = ScaleProperty::CreateScaleProperty();
-    position.first =
-        ConvertToPx(context->GetPositionProperty()->GetPosition()->GetX(), scaleProperty, percentReference.Width())
-            .value_or(0.0);
-    position.second =
-        ConvertToPx(context->GetPositionProperty()->GetPosition()->GetY(), scaleProperty, percentReference.Height())
-            .value_or(0.0);
-    return position;
-}
-
-void FrameNode::OnPixelRoundFinish(const SizeF& pixelGridRoundSize)
-{
-    CHECK_NULL_VOID(pattern_);
-    pattern_->OnPixelRoundFinish(pixelGridRoundSize);
-}
-
-void FrameNode::OnWindowSizeChanged(int32_t width, int32_t height, WindowSizeChangeReason type)
-{
-    pattern_->OnWindowSizeChanged(width, height, type);
-}
-
-/* @deprecated  This func will be deleted, please use GetTransformRelativeOffset() instead. */
-OffsetF FrameNode::GetOffsetRelativeToWindow() const
-{
-    auto offset = geometryNode_->GetFrameOffset();
-    auto parent = GetAncestorNodeOfFrame(true);
-    if (renderContext_ && renderContext_->GetPositionProperty()) {
-        if (renderContext_->GetPositionProperty()->HasPosition()) {
-            auto renderPosition =
-                ContextPositionConvertToPX(renderContext_, layoutProperty_->GetLayoutConstraint()->percentReference);
-            offset.SetX(static_cast<float>(renderPosition.first));
-            offset.SetY(static_cast<float>(renderPosition.second));
-        }
+bool FrameNode::InResponseRegionList(
+    const PointF &parentLocalPoint,
+    const std::vector<RectF> &responseRegionList) const {
+  for (const auto &rect : responseRegionList) {
+    if (rect.IsInRegion(parentLocalPoint)) {
+      return true;
     }
-    while (parent) {
-        auto parentRenderContext = parent->GetRenderContext();
-        if (parentRenderContext && parentRenderContext->GetPositionProperty()) {
-            if (parentRenderContext->GetPositionProperty()->HasPosition()) {
-                auto parentLayoutProperty = parent->GetLayoutProperty();
-                CHECK_NULL_RETURN(parentLayoutProperty, offset);
-                auto parentRenderContextPosition = ContextPositionConvertToPX(
-                    parentRenderContext, parentLayoutProperty->GetLayoutConstraint()->percentReference);
-                offset.AddX(static_cast<float>(parentRenderContextPosition.first));
-                offset.AddY(static_cast<float>(parentRenderContextPosition.second));
-                parent = parent->GetAncestorNodeOfFrame(true);
-                continue;
-            }
-        }
-        if (parentRenderContext) {
-            offset += parentRenderContext->GetPaintRectWithoutTransform().GetOffset();
-        }
+  }
+  return false;
+}
+
+HitTestResult FrameNode::MouseTest(const PointF &globalPoint,
+                                   const PointF &parentLocalPoint,
+                                   MouseTestResult &onMouseResult,
+                                   MouseTestResult &onHoverResult,
+                                   RefPtr<FrameNode> &hoverNode) {
+  // unuseable function. do nothing.
+  return HitTestResult::BUBBLING;
+}
+
+HitTestResult FrameNode::AxisTest(const PointF &globalPoint,
+                                  const PointF &parentLocalPoint,
+                                  AxisTestResult &onAxisResult) {
+  const auto &rect = renderContext_->GetPaintRectWithTransform();
+
+  if (!rect.IsInRegion(parentLocalPoint)) {
+    return HitTestResult::OUT_OF_REGION;
+  }
+
+  bool preventBubbling = false;
+
+  const auto localPoint = parentLocalPoint - rect.GetOffset();
+  const auto &children = GetChildren();
+  for (auto iter = children.rbegin(); iter != children.rend(); ++iter) {
+    auto &child = *iter;
+    auto childHitResult =
+        child->AxisTest(globalPoint, localPoint, onAxisResult);
+    if (childHitResult == HitTestResult::STOP_BUBBLING) {
+      preventBubbling = true;
+    }
+    // In normal process, the node block the brother node.
+    if (childHitResult == HitTestResult::BUBBLING) {
+      // TODO: add hit test mode judge.
+      break;
+    }
+  }
+
+  AxisTestResult axisResult;
+  bool isPrevent = false;
+  auto inputHub = eventHub_->GetInputEventHub();
+  if (inputHub) {
+    const auto coordinateOffset = globalPoint - localPoint;
+    isPrevent = inputHub->ProcessAxisTestHit(coordinateOffset, axisResult);
+  }
+
+  if (!preventBubbling) {
+    preventBubbling = isPrevent;
+    onAxisResult.splice(onAxisResult.end(), std::move(axisResult));
+  }
+  if (preventBubbling) {
+    return HitTestResult::STOP_BUBBLING;
+  }
+  return HitTestResult::BUBBLING;
+}
+
+void FrameNode::AnimateHoverEffect(bool isHovered) const {
+  auto renderContext = GetRenderContext();
+  if (!renderContext) {
+    return;
+  }
+  HoverEffectType animationType = HoverEffectType::UNKNOWN;
+  auto inputEventHub = eventHub_->GetInputEventHub();
+  if (inputEventHub) {
+    animationType = inputEventHub->GetHoverEffect();
+    if (animationType == HoverEffectType::UNKNOWN ||
+        animationType == HoverEffectType::AUTO) {
+      animationType = inputEventHub->GetHoverEffectAuto();
+    }
+  }
+  if (animationType == HoverEffectType::SCALE) {
+    renderContext->AnimateHoverEffectScale(isHovered);
+  } else if (animationType == HoverEffectType::BOARD) {
+    renderContext->AnimateHoverEffectBoard(isHovered);
+  }
+}
+
+RefPtr<FocusHub> FrameNode::GetOrCreateFocusHub() const {
+  if (!pattern_) {
+    return eventHub_->GetOrCreateFocusHub();
+  }
+  auto focusPattern = pattern_->GetFocusPattern();
+  return eventHub_->GetOrCreateFocusHub(focusPattern);
+}
+
+void FrameNode::OnWindowShow() { pattern_->OnWindowShow(); }
+
+void FrameNode::OnWindowHide() { pattern_->OnWindowHide(); }
+
+void FrameNode::OnWindowFocused() { pattern_->OnWindowFocused(); }
+
+void FrameNode::OnWindowUnfocused() { pattern_->OnWindowUnfocused(); }
+
+std::pair<float, float>
+FrameNode::ContextPositionConvertToPX(const RefPtr<RenderContext> &context,
+                                      const SizeF &percentReference) {
+  std::pair<float, float> position;
+  CHECK_NULL_RETURN(context, position);
+  auto scaleProperty = ScaleProperty::CreateScaleProperty();
+  position.first =
+      ConvertToPx(context->GetPositionProperty()->GetPosition()->GetX(),
+                  scaleProperty, percentReference.Width())
+          .value_or(0.0);
+  position.second =
+      ConvertToPx(context->GetPositionProperty()->GetPosition()->GetY(),
+                  scaleProperty, percentReference.Height())
+          .value_or(0.0);
+  return position;
+}
+
+void FrameNode::OnPixelRoundFinish(const SizeF &pixelGridRoundSize) {
+  CHECK_NULL_VOID(pattern_);
+  pattern_->OnPixelRoundFinish(pixelGridRoundSize);
+}
+
+void FrameNode::OnWindowSizeChanged(int32_t width, int32_t height,
+                                    WindowSizeChangeReason type) {
+  pattern_->OnWindowSizeChanged(width, height, type);
+}
+
+/* @deprecated  This func will be deleted, please use
+ * GetTransformRelativeOffset() instead. */
+OffsetF FrameNode::GetOffsetRelativeToWindow() const {
+  auto offset = geometryNode_->GetFrameOffset();
+  auto parent = GetAncestorNodeOfFrame(true);
+  if (renderContext_ && renderContext_->GetPositionProperty()) {
+    if (renderContext_->GetPositionProperty()->HasPosition()) {
+      auto renderPosition = ContextPositionConvertToPX(
+          renderContext_,
+          layoutProperty_->GetLayoutConstraint()->percentReference);
+      offset.SetX(static_cast<float>(renderPosition.first));
+      offset.SetY(static_cast<float>(renderPosition.second));
+    }
+  }
+  while (parent) {
+    auto parentRenderContext = parent->GetRenderContext();
+    if (parentRenderContext && parentRenderContext->GetPositionProperty()) {
+      if (parentRenderContext->GetPositionProperty()->HasPosition()) {
+        auto parentLayoutProperty = parent->GetLayoutProperty();
+        CHECK_NULL_RETURN(parentLayoutProperty, offset);
+        auto parentRenderContextPosition = ContextPositionConvertToPX(
+            parentRenderContext,
+            parentLayoutProperty->GetLayoutConstraint()->percentReference);
+        offset.AddX(static_cast<float>(parentRenderContextPosition.first));
+        offset.AddY(static_cast<float>(parentRenderContextPosition.second));
         parent = parent->GetAncestorNodeOfFrame(true);
+        continue;
+      }
     }
-
-    return offset;
-}
-
-OffsetF FrameNode::GetPositionToScreen()
-{
-    auto offsetCurrent = GetOffsetRelativeToWindow();
-    auto pipelineContext = GetContext();
-    CHECK_NULL_RETURN(pipelineContext, OffsetF());
-    auto windowOffset = pipelineContext->GetCurrentWindowRect().GetOffset();
-    OffsetF offset(windowOffset.GetX() + offsetCurrent.GetX(), windowOffset.GetY() + offsetCurrent.GetY());
-    return offset;
-}
-
-OffsetF FrameNode::GetPositionToParentWithTransform() const
-{
-    auto context = GetRenderContext();
-    CHECK_NULL_RETURN(context, OffsetF());
-    auto offset = context->GetPaintRectWithoutTransform().GetOffset();
-    PointF pointTmp(offset.GetX(), offset.GetY());
-    context->GetPointTransformRotate(pointTmp);
-    offset.SetX(pointTmp.GetX());
-    offset.SetY(pointTmp.GetY());
-    return offset;
-}
-
-OffsetF FrameNode::GetPositionToScreenWithTransform()
-{
-    auto pipelineContext = GetContext();
-    CHECK_NULL_RETURN(pipelineContext, OffsetF());
-    auto windowOffset = pipelineContext->GetCurrentWindowRect().GetOffset();
-    OffsetF nodeOffset = GetPositionToWindowWithTransform();
-    OffsetF offset(windowOffset.GetX() + nodeOffset.GetX(), windowOffset.GetY() + nodeOffset.GetY());
-    return offset;
-}
-
-OffsetF FrameNode::GetPositionToWindowWithTransform() const
-{
-    auto context = GetRenderContext();
-    CHECK_NULL_RETURN(context, OffsetF());
-    auto offset = context->GetPaintRectWithoutTransform().GetOffset();
-    PointF pointNode(offset.GetX(), offset.GetY());
-    context->GetPointTransformRotate(pointNode);
-    auto parent = GetAncestorNodeOfFrame(true);
-    while (parent) {
-        auto parentRenderContext = parent->GetRenderContext();
-        offset = parentRenderContext->GetPaintRectWithoutTransform().GetOffset();
-        PointF pointTmp(offset.GetX() + pointNode.GetX(), offset.GetY() + pointNode.GetY());
-        parentRenderContext->GetPointTransformRotate(pointTmp);
-        pointNode.SetX(pointTmp.GetX());
-        pointNode.SetY(pointTmp.GetY());
-        parent = parent->GetAncestorNodeOfFrame(true);
+    if (parentRenderContext) {
+      offset += parentRenderContext->GetPaintRectWithoutTransform().GetOffset();
     }
-    offset.SetX(pointNode.GetX());
-    offset.SetY(pointNode.GetY());
-    return offset;
+    parent = parent->GetAncestorNodeOfFrame(true);
+  }
+
+  return offset;
 }
 
-RectF FrameNode::GetTransformRectRelativeToWindow() const
-{
-    auto context = GetRenderContext();
-    CHECK_NULL_RETURN(context, RectF());
-    RectF rect = context->GetPaintRectWithTransform();
-    auto parent = GetAncestorNodeOfFrame(true);
-    while (parent) {
-        rect = ApplyFrameNodeTranformToRect(rect, parent);
-        parent = parent->GetAncestorNodeOfFrame(true);
-    }
-    return rect;
+OffsetF FrameNode::GetPositionToScreen() {
+  auto offsetCurrent = GetOffsetRelativeToWindow();
+  auto pipelineContext = GetContext();
+  CHECK_NULL_RETURN(pipelineContext, OffsetF());
+  auto windowOffset = pipelineContext->GetCurrentWindowRect().GetOffset();
+  OffsetF offset(windowOffset.GetX() + offsetCurrent.GetX(),
+                 windowOffset.GetY() + offsetCurrent.GetY());
+  return offset;
 }
 
-OffsetF FrameNode::GetTransformRelativeOffset() const
-{
-    auto context = GetRenderContext();
-    CHECK_NULL_RETURN(context, OffsetF());
-    auto offset = context->GetPaintRectWithTransform().GetOffset();
-    auto parent = GetAncestorNodeOfFrame(true);
-
-    while (parent) {
-        auto parentRenderContext = parent->GetRenderContext();
-        offset += parentRenderContext->GetPaintRectWithTransform().GetOffset();
-        parent = parent->GetAncestorNodeOfFrame(true);
-    }
-
-    return offset;
+OffsetF FrameNode::GetPositionToParentWithTransform() const {
+  auto context = GetRenderContext();
+  CHECK_NULL_RETURN(context, OffsetF());
+  auto offset = context->GetPaintRectWithoutTransform().GetOffset();
+  PointF pointTmp(offset.GetX(), offset.GetY());
+  context->GetPointTransformRotate(pointTmp);
+  offset.SetX(pointTmp.GetX());
+  offset.SetY(pointTmp.GetY());
+  return offset;
 }
 
-OffsetF FrameNode::GetPaintRectOffset(bool excludeSelf) const
-{
-    auto context = GetRenderContext();
-    CHECK_NULL_RETURN(context, OffsetF());
-    OffsetF offset = excludeSelf ? OffsetF() : context->GetPaintRectWithTransform().GetOffset();
-    auto parent = GetAncestorNodeOfFrame();
-    while (parent) {
-        auto renderContext = parent->GetRenderContext();
-        CHECK_NULL_RETURN(renderContext, OffsetF());
-        offset += renderContext->GetPaintRectWithTransform().GetOffset();
-        parent = parent->GetAncestorNodeOfFrame();
-    }
-    return offset;
+OffsetF FrameNode::GetPositionToScreenWithTransform() {
+  auto pipelineContext = GetContext();
+  CHECK_NULL_RETURN(pipelineContext, OffsetF());
+  auto windowOffset = pipelineContext->GetCurrentWindowRect().GetOffset();
+  OffsetF nodeOffset = GetPositionToWindowWithTransform();
+  OffsetF offset(windowOffset.GetX() + nodeOffset.GetX(),
+                 windowOffset.GetY() + nodeOffset.GetY());
+  return offset;
 }
 
-OffsetF FrameNode::GetPaintRectOffsetNG(bool excludeSelf) const
-{
-    auto context = GetRenderContext();
-    CHECK_NULL_RETURN(context, OffsetF());
-    OffsetF offset = excludeSelf ? OffsetF() : context->GetPaintRectWithoutTransform().GetOffset();
-    Point point = Matrix4::Invert(context->GetRevertMatrix()) * Point(offset.GetX(), offset.GetY());
-    auto parent = GetAncestorNodeOfFrame();
-    while (parent) {
-        auto renderContext = parent->GetRenderContext();
-        CHECK_NULL_RETURN(renderContext, OffsetF());
-        auto parentOffset = renderContext->GetPaintRectWithoutTransform().GetOffset();
-        point = point + Offset(parentOffset.GetX(), parentOffset.GetY());
-        auto parentMatrix = Matrix4::Invert(renderContext->GetRevertMatrix());
-        point = parentMatrix * point;
-        parent = parent->GetAncestorNodeOfFrame();
-    }
-    return OffsetF(point.GetX(), point.GetY());
+OffsetF FrameNode::GetPositionToWindowWithTransform() const {
+  auto context = GetRenderContext();
+  CHECK_NULL_RETURN(context, OffsetF());
+  auto offset = context->GetPaintRectWithoutTransform().GetOffset();
+  PointF pointNode(offset.GetX(), offset.GetY());
+  context->GetPointTransformRotate(pointNode);
+  auto parent = GetAncestorNodeOfFrame(true);
+  while (parent) {
+    auto parentRenderContext = parent->GetRenderContext();
+    offset = parentRenderContext->GetPaintRectWithoutTransform().GetOffset();
+    PointF pointTmp(offset.GetX() + pointNode.GetX(),
+                    offset.GetY() + pointNode.GetY());
+    parentRenderContext->GetPointTransformRotate(pointTmp);
+    pointNode.SetX(pointTmp.GetX());
+    pointNode.SetY(pointTmp.GetY());
+    parent = parent->GetAncestorNodeOfFrame(true);
+  }
+  offset.SetX(pointNode.GetX());
+  offset.SetY(pointNode.GetY());
+  return offset;
 }
 
-OffsetF FrameNode::GetPaintRectCenter(bool checkWindowBoundary) const
-{
-    auto context = GetRenderContext();
-    CHECK_NULL_RETURN(context, OffsetF());
-    auto paintRect = context->GetPaintRectWithoutTransform();
-    auto offset = paintRect.GetOffset();
-    PointF pointNode(offset.GetX() + paintRect.Width() / 2.0f, offset.GetY() + paintRect.Height() / 2.0f);
-    context->GetPointTransformRotate(pointNode);
-    auto parent = GetAncestorNodeOfFrame();
-    while (parent) {
-        if (checkWindowBoundary && parent->IsWindowBoundary()) {
-            break;
-        }
-        auto renderContext = parent->GetRenderContext();
-        CHECK_NULL_RETURN(renderContext, OffsetF());
-        offset = renderContext->GetPaintRectWithoutTransform().GetOffset();
-        pointNode.SetX(offset.GetX() + pointNode.GetX());
-        pointNode.SetY(offset.GetY() + pointNode.GetY());
-        renderContext->GetPointTransformRotate(pointNode);
-        parent = parent->GetAncestorNodeOfFrame();
-    }
-    return OffsetF(pointNode.GetX(), pointNode.GetY());
+RectF FrameNode::GetTransformRectRelativeToWindow() const {
+  auto context = GetRenderContext();
+  CHECK_NULL_RETURN(context, RectF());
+  RectF rect = context->GetPaintRectWithTransform();
+  auto parent = GetAncestorNodeOfFrame(true);
+  while (parent) {
+    rect = ApplyFrameNodeTranformToRect(rect, parent);
+    parent = parent->GetAncestorNodeOfFrame(true);
+  }
+  return rect;
 }
 
-OffsetF FrameNode::GetParentGlobalOffsetDuringLayout() const
-{
-    OffsetF offset {};
-    auto parent = GetAncestorNodeOfFrame();
-    while (parent) {
-        offset += parent->geometryNode_->GetFrameOffset();
-        parent = parent->GetAncestorNodeOfFrame();
-    }
-    return offset;
+OffsetF FrameNode::GetTransformRelativeOffset() const {
+  auto context = GetRenderContext();
+  CHECK_NULL_RETURN(context, OffsetF());
+  auto offset = context->GetPaintRectWithTransform().GetOffset();
+  auto parent = GetAncestorNodeOfFrame(true);
+
+  while (parent) {
+    auto parentRenderContext = parent->GetRenderContext();
+    offset += parentRenderContext->GetPaintRectWithTransform().GetOffset();
+    parent = parent->GetAncestorNodeOfFrame(true);
+  }
+
+  return offset;
 }
 
-std::pair<OffsetF, bool> FrameNode::GetPaintRectGlobalOffsetWithTranslate(bool excludeSelf) const
-{
-    bool error = false;
-    auto context = GetRenderContext();
-    CHECK_NULL_RETURN(context, std::make_pair(OffsetF(), error));
-    OffsetF offset = excludeSelf ? OffsetF() : context->GetPaintRectWithTranslate().first.GetOffset();
-    auto parent = GetAncestorNodeOfFrame();
-    while (parent) {
-        auto renderContext = parent->GetRenderContext();
-        CHECK_NULL_RETURN(renderContext, std::make_pair(OffsetF(), error));
-        auto [rect, err] = renderContext->GetPaintRectWithTranslate();
-        error = error || err;
-        CHECK_NULL_RETURN(rect.IsValid(), std::make_pair(offset + parent->GetPaintRectOffset(), error));
-        offset += rect.GetOffset();
-        parent = parent->GetAncestorNodeOfFrame();
-    }
-    return std::make_pair(offset, error);
+OffsetF FrameNode::GetPaintRectOffset(bool excludeSelf) const {
+  auto context = GetRenderContext();
+  CHECK_NULL_RETURN(context, OffsetF());
+  OffsetF offset = excludeSelf
+                       ? OffsetF()
+                       : context->GetPaintRectWithTransform().GetOffset();
+  auto parent = GetAncestorNodeOfFrame();
+  while (parent) {
+    auto renderContext = parent->GetRenderContext();
+    CHECK_NULL_RETURN(renderContext, OffsetF());
+    offset += renderContext->GetPaintRectWithTransform().GetOffset();
+    parent = parent->GetAncestorNodeOfFrame();
+  }
+  return offset;
 }
 
-OffsetF FrameNode::GetPaintRectOffsetToPage() const
-{
-    auto context = GetRenderContext();
-    CHECK_NULL_RETURN(context, OffsetF());
-    OffsetF offset = context->GetPaintRectWithTransform().GetOffset();
-    auto parent = GetAncestorNodeOfFrame();
-    while (parent && parent->GetTag() != V2::PAGE_ETS_TAG) {
-        auto renderContext = parent->GetRenderContext();
-        CHECK_NULL_RETURN(renderContext, OffsetF());
-        offset += renderContext->GetPaintRectWithTransform().GetOffset();
-        parent = parent->GetAncestorNodeOfFrame();
-    }
-    return (parent && parent->GetTag() == V2::PAGE_ETS_TAG) ? offset : OffsetF();
+OffsetF FrameNode::GetPaintRectOffsetNG(bool excludeSelf) const {
+  auto context = GetRenderContext();
+  CHECK_NULL_RETURN(context, OffsetF());
+  OffsetF offset = excludeSelf
+                       ? OffsetF()
+                       : context->GetPaintRectWithoutTransform().GetOffset();
+  Point point = Matrix4::Invert(context->GetRevertMatrix()) *
+                Point(offset.GetX(), offset.GetY());
+  auto parent = GetAncestorNodeOfFrame();
+  while (parent) {
+    auto renderContext = parent->GetRenderContext();
+    CHECK_NULL_RETURN(renderContext, OffsetF());
+    auto parentOffset =
+        renderContext->GetPaintRectWithoutTransform().GetOffset();
+    point = point + Offset(parentOffset.GetX(), parentOffset.GetY());
+    auto parentMatrix = Matrix4::Invert(renderContext->GetRevertMatrix());
+    point = parentMatrix * point;
+    parent = parent->GetAncestorNodeOfFrame();
+  }
+  return OffsetF(point.GetX(), point.GetY());
 }
 
-std::optional<RectF> FrameNode::GetViewPort() const
-{
-    if (viewPort_.has_value()) {
-        return viewPort_;
+OffsetF FrameNode::GetPaintRectCenter(bool checkWindowBoundary) const {
+  auto context = GetRenderContext();
+  CHECK_NULL_RETURN(context, OffsetF());
+  auto paintRect = context->GetPaintRectWithoutTransform();
+  auto offset = paintRect.GetOffset();
+  PointF pointNode(offset.GetX() + paintRect.Width() / 2.0f,
+                   offset.GetY() + paintRect.Height() / 2.0f);
+  context->GetPointTransformRotate(pointNode);
+  auto parent = GetAncestorNodeOfFrame();
+  while (parent) {
+    if (checkWindowBoundary && parent->IsWindowBoundary()) {
+      break;
     }
-    auto parent = GetAncestorNodeOfFrame();
-    while (parent && parent->GetTag() != V2::PAGE_ETS_TAG) {
-        auto parentViewPort = parent->GetSelfViewPort();
-        if (parentViewPort.has_value()) {
-            return parentViewPort;
-        }
-        parent = parent->GetAncestorNodeOfFrame();
-    }
-    return std::nullopt;
+    auto renderContext = parent->GetRenderContext();
+    CHECK_NULL_RETURN(renderContext, OffsetF());
+    offset = renderContext->GetPaintRectWithoutTransform().GetOffset();
+    pointNode.SetX(offset.GetX() + pointNode.GetX());
+    pointNode.SetY(offset.GetY() + pointNode.GetY());
+    renderContext->GetPointTransformRotate(pointNode);
+    parent = parent->GetAncestorNodeOfFrame();
+  }
+  return OffsetF(pointNode.GetX(), pointNode.GetY());
 }
 
-void FrameNode::OnNotifyMemoryLevel(int32_t level)
-{
-    pattern_->OnNotifyMemoryLevel(level);
+OffsetF FrameNode::GetParentGlobalOffsetDuringLayout() const {
+  OffsetF offset{};
+  auto parent = GetAncestorNodeOfFrame();
+  while (parent) {
+    offset += parent->geometryNode_->GetFrameOffset();
+    parent = parent->GetAncestorNodeOfFrame();
+  }
+  return offset;
 }
 
-int32_t FrameNode::GetAllDepthChildrenCount()
-{
-    int32_t result = 0;
-    std::list<RefPtr<FrameNode>> children;
-    children.emplace_back(Claim(this));
-    while (!children.empty()) {
-        auto& node = children.front();
-        if (!node->IsInternal()) {
-            result++;
-            node->GenerateOneDepthVisibleFrame(children);
-        }
-        children.pop_front();
+std::pair<OffsetF, bool>
+FrameNode::GetPaintRectGlobalOffsetWithTranslate(bool excludeSelf) const {
+  bool error = false;
+  auto context = GetRenderContext();
+  CHECK_NULL_RETURN(context, std::make_pair(OffsetF(), error));
+  OffsetF offset = excludeSelf
+                       ? OffsetF()
+                       : context->GetPaintRectWithTranslate().first.GetOffset();
+  auto parent = GetAncestorNodeOfFrame();
+  while (parent) {
+    auto renderContext = parent->GetRenderContext();
+    CHECK_NULL_RETURN(renderContext, std::make_pair(OffsetF(), error));
+    auto [rect, err] = renderContext->GetPaintRectWithTranslate();
+    error = error || err;
+    CHECK_NULL_RETURN(
+        rect.IsValid(),
+        std::make_pair(offset + parent->GetPaintRectOffset(), error));
+    offset += rect.GetOffset();
+    parent = parent->GetAncestorNodeOfFrame();
+  }
+  return std::make_pair(offset, error);
+}
+
+OffsetF FrameNode::GetPaintRectOffsetToPage() const {
+  auto context = GetRenderContext();
+  CHECK_NULL_RETURN(context, OffsetF());
+  OffsetF offset = context->GetPaintRectWithTransform().GetOffset();
+  auto parent = GetAncestorNodeOfFrame();
+  while (parent && parent->GetTag() != V2::PAGE_ETS_TAG) {
+    auto renderContext = parent->GetRenderContext();
+    CHECK_NULL_RETURN(renderContext, OffsetF());
+    offset += renderContext->GetPaintRectWithTransform().GetOffset();
+    parent = parent->GetAncestorNodeOfFrame();
+  }
+  return (parent && parent->GetTag() == V2::PAGE_ETS_TAG) ? offset : OffsetF();
+}
+
+std::optional<RectF> FrameNode::GetViewPort() const {
+  if (viewPort_.has_value()) {
+    return viewPort_;
+  }
+  auto parent = GetAncestorNodeOfFrame();
+  while (parent && parent->GetTag() != V2::PAGE_ETS_TAG) {
+    auto parentViewPort = parent->GetSelfViewPort();
+    if (parentViewPort.has_value()) {
+      return parentViewPort;
     }
-    return result;
+    parent = parent->GetAncestorNodeOfFrame();
+  }
+  return std::nullopt;
+}
+
+void FrameNode::OnNotifyMemoryLevel(int32_t level) {
+  pattern_->OnNotifyMemoryLevel(level);
+}
+
+int32_t FrameNode::GetAllDepthChildrenCount() {
+  int32_t result = 0;
+  std::list<RefPtr<FrameNode>> children;
+  children.emplace_back(Claim(this));
+  while (!children.empty()) {
+    auto &node = children.front();
+    if (!node->IsInternal()) {
+      result++;
+      node->GenerateOneDepthVisibleFrame(children);
+    }
+    children.pop_front();
+  }
+  return result;
 }
 
 void FrameNode::OnAccessibilityEvent(
-    AccessibilityEventType eventType, WindowsContentChangeTypes windowsContentChangeType) const
-{
-    if (AceApplicationInfo::GetInstance().IsAccessibilityEnabled()) {
-        AccessibilityEvent event;
-        event.type = eventType;
-        event.windowContentChangeTypes = windowsContentChangeType;
-        event.nodeId = GetAccessibilityId();
-        auto pipeline = PipelineContext::GetCurrentContext();
-        CHECK_NULL_VOID(pipeline);
-        pipeline->SendEventToAccessibility(event);
-    }
+    AccessibilityEventType eventType,
+    WindowsContentChangeTypes windowsContentChangeType) const {
+  if (AceApplicationInfo::GetInstance().IsAccessibilityEnabled()) {
+    AccessibilityEvent event;
+    event.type = eventType;
+    event.windowContentChangeTypes = windowsContentChangeType;
+    event.nodeId = GetAccessibilityId();
+    auto pipeline = PipelineContext::GetCurrentContext();
+    CHECK_NULL_VOID(pipeline);
+    pipeline->SendEventToAccessibility(event);
+  }
 }
 
-void FrameNode::OnAccessibilityEventForVirtualNode(AccessibilityEventType eventType, int64_t accessibilityId)
-{
-    if (AceApplicationInfo::GetInstance().IsAccessibilityEnabled()) {
-        AccessibilityEvent event;
-        event.type = eventType;
-        event.windowContentChangeTypes = WindowsContentChangeTypes::CONTENT_CHANGE_TYPE_INVALID;
-        event.nodeId = accessibilityId;
-        auto pipeline = GetContext();
-        CHECK_NULL_VOID(pipeline);
-        pipeline->SendEventToAccessibility(event);
-    }
+void FrameNode::OnAccessibilityEventForVirtualNode(
+    AccessibilityEventType eventType, int64_t accessibilityId) {
+  if (AceApplicationInfo::GetInstance().IsAccessibilityEnabled()) {
+    AccessibilityEvent event;
+    event.type = eventType;
+    event.windowContentChangeTypes =
+        WindowsContentChangeTypes::CONTENT_CHANGE_TYPE_INVALID;
+    event.nodeId = accessibilityId;
+    auto pipeline = GetContext();
+    CHECK_NULL_VOID(pipeline);
+    pipeline->SendEventToAccessibility(event);
+  }
 }
 
-void FrameNode::OnAccessibilityEvent(
-    AccessibilityEventType eventType, std::string beforeText, std::string latestContent)
-{
-    if (AceApplicationInfo::GetInstance().IsAccessibilityEnabled()) {
-        AccessibilityEvent event;
-        event.type = eventType;
-        event.nodeId = GetAccessibilityId();
-        event.beforeText = beforeText;
-        event.latestContent = latestContent;
-        auto pipeline = GetContext();
-        CHECK_NULL_VOID(pipeline);
-        pipeline->SendEventToAccessibilityWithNode(event, Claim(this));
-    }
+void FrameNode::OnAccessibilityEvent(AccessibilityEventType eventType,
+                                     std::string beforeText,
+                                     std::string latestContent) {
+  if (AceApplicationInfo::GetInstance().IsAccessibilityEnabled()) {
+    AccessibilityEvent event;
+    event.type = eventType;
+    event.nodeId = GetAccessibilityId();
+    event.beforeText = beforeText;
+    event.latestContent = latestContent;
+    auto pipeline = GetContext();
+    CHECK_NULL_VOID(pipeline);
+    pipeline->SendEventToAccessibilityWithNode(event, Claim(this));
+  }
 }
 
-void FrameNode::OnRecycle()
-{
-    for (const auto& destroyCallback : destroyCallbacks_) {
-        destroyCallback();
-    }
-    layoutProperty_->ResetGeometryTransition();
-    pattern_->OnRecycle();
-    UINode::OnRecycle();
+void FrameNode::OnRecycle() {
+  for (const auto &destroyCallback : destroyCallbacks_) {
+    destroyCallback();
+  }
+  layoutProperty_->ResetGeometryTransition();
+  pattern_->OnRecycle();
+  UINode::OnRecycle();
 }
 
-void FrameNode::OnReuse()
-{
-    pattern_->OnReuse();
-    UINode::OnReuse();
-    if (SystemProperties::GetDeveloperModeOn()) {
-        PaintDebugBoundary(SystemProperties::GetDebugBoundaryEnabled());
-    }
+void FrameNode::OnReuse() {
+  pattern_->OnReuse();
+  UINode::OnReuse();
+  if (SystemProperties::GetDeveloperModeOn()) {
+    PaintDebugBoundary(SystemProperties::GetDebugBoundaryEnabled());
+  }
 }
 
-bool FrameNode::MarkRemoving()
-{
-    bool pendingRemove = false;
-    if (!layoutProperty_ || !geometryNode_) {
-        return pendingRemove;
-    }
-
-    isRemoving_ = true;
-
-    const auto& geometryTransition = layoutProperty_->GetGeometryTransition();
-    if (geometryTransition != nullptr) {
-        geometryTransition->Build(WeakClaim(this), false);
-        pendingRemove = true;
-    }
-
-    const auto children = GetChildren();
-    for (const auto& child : children) {
-        pendingRemove = child->MarkRemoving() || pendingRemove;
-    }
+bool FrameNode::MarkRemoving() {
+  bool pendingRemove = false;
+  if (!layoutProperty_ || !geometryNode_) {
     return pendingRemove;
+  }
+
+  isRemoving_ = true;
+
+  const auto &geometryTransition = layoutProperty_->GetGeometryTransition();
+  if (geometryTransition != nullptr) {
+    geometryTransition->Build(WeakClaim(this), false);
+    pendingRemove = true;
+  }
+
+  const auto children = GetChildren();
+  for (const auto &child : children) {
+    pendingRemove = child->MarkRemoving() || pendingRemove;
+  }
+  return pendingRemove;
 }
 
-void FrameNode::AddHotZoneRect(const DimensionRect& hotZoneRect) const
-{
-    auto gestureHub = GetOrCreateGestureEventHub();
-    gestureHub->AddResponseRect(hotZoneRect);
+void FrameNode::AddHotZoneRect(const DimensionRect &hotZoneRect) const {
+  auto gestureHub = GetOrCreateGestureEventHub();
+  gestureHub->AddResponseRect(hotZoneRect);
 }
 
-void FrameNode::RemoveLastHotZoneRect() const
-{
-    auto gestureHub = GetOrCreateGestureEventHub();
-    gestureHub->RemoveLastResponseRect();
+void FrameNode::RemoveLastHotZoneRect() const {
+  auto gestureHub = GetOrCreateGestureEventHub();
+  gestureHub->RemoveLastResponseRect();
 }
 
-bool FrameNode::OnRemoveFromParent(bool allowTransition)
-{
-    // kick out transition animation if needed, wont re-entry if already detached.
-    DetachFromMainTree(!allowTransition);
-    auto context = GetRenderContext();
-    CHECK_NULL_RETURN(context, false);
-    if (!allowTransition || RemoveImmediately()) {
-        // directly remove, reset parent and depth
-        ResetParent();
-        return true;
+bool FrameNode::OnRemoveFromParent(bool allowTransition) {
+  // kick out transition animation if needed, wont re-entry if already detached.
+  DetachFromMainTree(!allowTransition);
+  auto context = GetRenderContext();
+  CHECK_NULL_RETURN(context, false);
+  if (!allowTransition || RemoveImmediately()) {
+    // directly remove, reset parent and depth
+    ResetParent();
+    return true;
+  }
+  // delayed remove, will move self into disappearing children
+  return false;
+}
+
+RefPtr<FrameNode> FrameNode::FindChildByPosition(float x, float y) {
+  std::map<int32_t, RefPtr<FrameNode>> hitFrameNodes;
+  std::list<RefPtr<FrameNode>> children;
+  GenerateOneDepthAllFrame(children);
+  for (const auto &child : children) {
+    auto geometryNode = child->GetGeometryNode();
+    if (!geometryNode) {
+      continue;
     }
-    // delayed remove, will move self into disappearing children
-    return false;
-}
 
-RefPtr<FrameNode> FrameNode::FindChildByPosition(float x, float y)
-{
-    std::map<int32_t, RefPtr<FrameNode>> hitFrameNodes;
-    std::list<RefPtr<FrameNode>> children;
-    GenerateOneDepthAllFrame(children);
-    for (const auto& child : children) {
-        auto geometryNode = child->GetGeometryNode();
-        if (!geometryNode) {
-            continue;
-        }
+    auto globalFrameRect = geometryNode->GetFrameRect();
+    globalFrameRect.SetOffset(child->GetOffsetRelativeToWindow());
 
-        auto globalFrameRect = geometryNode->GetFrameRect();
-        globalFrameRect.SetOffset(child->GetOffsetRelativeToWindow());
-
-        if (globalFrameRect.IsInRegion(PointF(x, y))) {
-            hitFrameNodes.insert(std::make_pair(child->GetDepth(), child));
-        }
+    if (globalFrameRect.IsInRegion(PointF(x, y))) {
+      hitFrameNodes.insert(std::make_pair(child->GetDepth(), child));
     }
+  }
 
-    if (hitFrameNodes.empty()) {
-        return nullptr;
-    }
-
-    return hitFrameNodes.rbegin()->second;
-}
-
-RefPtr<NodeAnimatablePropertyBase> FrameNode::GetAnimatablePropertyFloat(const std::string& propertyName) const
-{
-    auto iter = nodeAnimatablePropertyMap_.find(propertyName);
-    if (iter == nodeAnimatablePropertyMap_.end()) {
-        return nullptr;
-    }
-    return iter->second;
-}
-
-RefPtr<FrameNode> FrameNode::FindChildByName(const RefPtr<FrameNode>& parentNode, const std::string& nodeName)
-{
-    CHECK_NULL_RETURN(parentNode, nullptr);
-    const auto& children = parentNode->GetChildren();
-    for (const auto& child : children) {
-        auto childFrameNode = AceType::DynamicCast<FrameNode>(child);
-        if (childFrameNode && childFrameNode->GetInspectorId().value_or("") == nodeName) {
-            return childFrameNode;
-        }
-        auto childFindResult = FindChildByName(childFrameNode, nodeName);
-        if (childFindResult) {
-            return childFindResult;
-        }
-    }
+  if (hitFrameNodes.empty()) {
     return nullptr;
+  }
+
+  return hitFrameNodes.rbegin()->second;
 }
 
-void FrameNode::CreateAnimatablePropertyFloat(const std::string& propertyName, float value,
-    const std::function<void(float)>& onCallbackEvent, const PropertyUnit& propertyType)
-{
-    auto context = GetRenderContext();
-    CHECK_NULL_VOID(context);
-    auto iter = nodeAnimatablePropertyMap_.find(propertyName);
-    if (iter != nodeAnimatablePropertyMap_.end()) {
-        return;
-    }
-    auto property = AceType::MakeRefPtr<NodeAnimatablePropertyFloat>(value, std::move(onCallbackEvent));
-    context->AttachNodeAnimatableProperty(property);
-    if (propertyType == PropertyUnit::PIXEL_POSITION) {
-        property->SetPropertyUnit(propertyType);
-    }
-    nodeAnimatablePropertyMap_.emplace(propertyName, property);
+RefPtr<NodeAnimatablePropertyBase>
+FrameNode::GetAnimatablePropertyFloat(const std::string &propertyName) const {
+  auto iter = nodeAnimatablePropertyMap_.find(propertyName);
+  if (iter == nodeAnimatablePropertyMap_.end()) {
+    return nullptr;
+  }
+  return iter->second;
 }
 
-void FrameNode::DeleteAnimatablePropertyFloat(const std::string& propertyName)
-{
-    auto context = GetRenderContext();
-    CHECK_NULL_VOID(context);
-    RefPtr<NodeAnimatablePropertyBase> propertyRef = GetAnimatablePropertyFloat(propertyName);
-    if (propertyRef) {
-        context->DetachNodeAnimatableProperty(propertyRef);
-        nodeAnimatablePropertyMap_.erase(propertyName);
+RefPtr<FrameNode>
+FrameNode::FindChildByName(const RefPtr<FrameNode> &parentNode,
+                           const std::string &nodeName) {
+  CHECK_NULL_RETURN(parentNode, nullptr);
+  const auto &children = parentNode->GetChildren();
+  for (const auto &child : children) {
+    auto childFrameNode = AceType::DynamicCast<FrameNode>(child);
+    if (childFrameNode &&
+        childFrameNode->GetInspectorId().value_or("") == nodeName) {
+      return childFrameNode;
     }
+    auto childFindResult = FindChildByName(childFrameNode, nodeName);
+    if (childFindResult) {
+      return childFindResult;
+    }
+  }
+  return nullptr;
 }
 
-void FrameNode::UpdateAnimatablePropertyFloat(const std::string& propertyName, float value)
-{
-    auto iter = nodeAnimatablePropertyMap_.find(propertyName);
-    if (iter == nodeAnimatablePropertyMap_.end()) {
-        return;
-    }
-    auto property = AceType::DynamicCast<NodeAnimatablePropertyFloat>(iter->second);
-    CHECK_NULL_VOID(property);
-    property->Set(value);
-    if (AnimationUtils::IsImplicitAnimationOpen()) {
-        AddFrameNodeChangeInfoFlag(FRAME_NODE_CHANGE_START_ANIMATION);
-    }
+void FrameNode::CreateAnimatablePropertyFloat(
+    const std::string &propertyName, float value,
+    const std::function<void(float)> &onCallbackEvent,
+    const PropertyUnit &propertyType) {
+  auto context = GetRenderContext();
+  CHECK_NULL_VOID(context);
+  auto iter = nodeAnimatablePropertyMap_.find(propertyName);
+  if (iter != nodeAnimatablePropertyMap_.end()) {
+    return;
+  }
+  auto property = AceType::MakeRefPtr<NodeAnimatablePropertyFloat>(
+      value, std::move(onCallbackEvent));
+  context->AttachNodeAnimatableProperty(property);
+  if (propertyType == PropertyUnit::PIXEL_POSITION) {
+    property->SetPropertyUnit(propertyType);
+  }
+  nodeAnimatablePropertyMap_.emplace(propertyName, property);
 }
 
-void FrameNode::CreateAnimatableArithmeticProperty(const std::string& propertyName,
-    RefPtr<CustomAnimatableArithmetic>& value,
-    std::function<void(const RefPtr<CustomAnimatableArithmetic>&)>& onCallbackEvent)
-{
-    auto context = GetRenderContext();
-    CHECK_NULL_VOID(context);
-    auto iter = nodeAnimatablePropertyMap_.find(propertyName);
-    if (iter != nodeAnimatablePropertyMap_.end()) {
-        return;
-    }
-    auto property = AceType::MakeRefPtr<NodeAnimatableArithmeticProperty>(value, std::move(onCallbackEvent));
-    context->AttachNodeAnimatableProperty(property);
-    nodeAnimatablePropertyMap_.emplace(propertyName, property);
+void FrameNode::DeleteAnimatablePropertyFloat(const std::string &propertyName) {
+  auto context = GetRenderContext();
+  CHECK_NULL_VOID(context);
+  RefPtr<NodeAnimatablePropertyBase> propertyRef =
+      GetAnimatablePropertyFloat(propertyName);
+  if (propertyRef) {
+    context->DetachNodeAnimatableProperty(propertyRef);
+    nodeAnimatablePropertyMap_.erase(propertyName);
+  }
+}
+
+void FrameNode::UpdateAnimatablePropertyFloat(const std::string &propertyName,
+                                              float value) {
+  auto iter = nodeAnimatablePropertyMap_.find(propertyName);
+  if (iter == nodeAnimatablePropertyMap_.end()) {
+    return;
+  }
+  auto property =
+      AceType::DynamicCast<NodeAnimatablePropertyFloat>(iter->second);
+  CHECK_NULL_VOID(property);
+  property->Set(value);
+  if (AnimationUtils::IsImplicitAnimationOpen()) {
+    AddFrameNodeChangeInfoFlag(FRAME_NODE_CHANGE_START_ANIMATION);
+  }
+}
+
+void FrameNode::CreateAnimatableArithmeticProperty(
+    const std::string &propertyName, RefPtr<CustomAnimatableArithmetic> &value,
+    std::function<void(const RefPtr<CustomAnimatableArithmetic> &)>
+        &onCallbackEvent) {
+  auto context = GetRenderContext();
+  CHECK_NULL_VOID(context);
+  auto iter = nodeAnimatablePropertyMap_.find(propertyName);
+  if (iter != nodeAnimatablePropertyMap_.end()) {
+    return;
+  }
+  auto property = AceType::MakeRefPtr<NodeAnimatableArithmeticProperty>(
+      value, std::move(onCallbackEvent));
+  context->AttachNodeAnimatableProperty(property);
+  nodeAnimatablePropertyMap_.emplace(propertyName, property);
 }
 
 void FrameNode::UpdateAnimatableArithmeticProperty(
-    const std::string& propertyName, RefPtr<CustomAnimatableArithmetic>& value)
-{
-    auto iter = nodeAnimatablePropertyMap_.find(propertyName);
-    if (iter == nodeAnimatablePropertyMap_.end()) {
-        return;
-    }
-    auto property = AceType::DynamicCast<NodeAnimatableArithmeticProperty>(iter->second);
-    CHECK_NULL_VOID(property);
-    property->Set(value);
+    const std::string &propertyName,
+    RefPtr<CustomAnimatableArithmetic> &value) {
+  auto iter = nodeAnimatablePropertyMap_.find(propertyName);
+  if (iter == nodeAnimatablePropertyMap_.end()) {
+    return;
+  }
+  auto property =
+      AceType::DynamicCast<NodeAnimatableArithmeticProperty>(iter->second);
+  CHECK_NULL_VOID(property);
+  property->Set(value);
 }
 
-std::string FrameNode::ProvideRestoreInfo()
-{
-    return pattern_->ProvideRestoreInfo();
+std::string FrameNode::ProvideRestoreInfo() {
+  return pattern_->ProvideRestoreInfo();
 }
 
-bool FrameNode::RemoveImmediately() const
-{
-    auto context = GetRenderContext();
-    CHECK_NULL_RETURN(context, true);
-    // has transition out animation, need to wait for animation end
-    return !context->HasTransitionOutAnimation();
+bool FrameNode::RemoveImmediately() const {
+  auto context = GetRenderContext();
+  CHECK_NULL_RETURN(context, true);
+  // has transition out animation, need to wait for animation end
+  return !context->HasTransitionOutAnimation();
 }
 
-std::vector<RefPtr<FrameNode>> FrameNode::GetNodesById(const std::unordered_set<int32_t>& set)
-{
-    std::vector<RefPtr<FrameNode>> nodes;
-    for (auto nodeId : set) {
-        auto uiNode = ElementRegister::GetInstance()->GetUINodeById(nodeId);
-        if (!uiNode) {
-            continue;
-        }
-        auto frameNode = DynamicCast<FrameNode>(uiNode);
-        if (frameNode) {
-            nodes.emplace_back(frameNode);
-        }
+std::vector<RefPtr<FrameNode>>
+FrameNode::GetNodesById(const std::unordered_set<int32_t> &set) {
+  std::vector<RefPtr<FrameNode>> nodes;
+  for (auto nodeId : set) {
+    auto uiNode = ElementRegister::GetInstance()->GetUINodeById(nodeId);
+    if (!uiNode) {
+      continue;
     }
-    return nodes;
+    auto frameNode = DynamicCast<FrameNode>(uiNode);
+    if (frameNode) {
+      nodes.emplace_back(frameNode);
+    }
+  }
+  return nodes;
 }
 
-std::vector<FrameNode*> FrameNode::GetNodesPtrById(const std::unordered_set<int32_t>& set)
-{
-    std::vector<FrameNode*> nodes;
-    for (auto nodeId : set) {
-        NG::FrameNode* frameNode = ElementRegister::GetInstance()->GetFrameNodePtrById(nodeId);
-        if (!frameNode) {
-            continue;
-        }
-        nodes.emplace_back(frameNode);
+std::vector<FrameNode *>
+FrameNode::GetNodesPtrById(const std::unordered_set<int32_t> &set) {
+  std::vector<FrameNode *> nodes;
+  for (auto nodeId : set) {
+    NG::FrameNode *frameNode =
+        ElementRegister::GetInstance()->GetFrameNodePtrById(nodeId);
+    if (!frameNode) {
+      continue;
     }
-    return nodes;
+    nodes.emplace_back(frameNode);
+  }
+  return nodes;
 }
 
-double FrameNode::GetPreviewScaleVal() const
-{
-    double scale = 1.0;
-    auto maxWidth = DragDropManager::GetMaxWidthBaseOnGridSystem(GetContextRefPtr());
-    auto geometryNode = GetGeometryNode();
-    CHECK_NULL_RETURN(geometryNode, scale);
-    auto width = geometryNode->GetFrameRect().Width();
-    if (GetTag() != V2::WEB_ETS_TAG && width != 0 && width > maxWidth && previewOption_.isScaleEnabled) {
-        scale = maxWidth / width;
-    }
-    return scale;
+double FrameNode::GetPreviewScaleVal() const {
+  double scale = 1.0;
+  auto maxWidth =
+      DragDropManager::GetMaxWidthBaseOnGridSystem(GetContextRefPtr());
+  auto geometryNode = GetGeometryNode();
+  CHECK_NULL_RETURN(geometryNode, scale);
+  auto width = geometryNode->GetFrameRect().Width();
+  if (GetTag() != V2::WEB_ETS_TAG && width != 0 && width > maxWidth &&
+      previewOption_.isScaleEnabled) {
+    scale = maxWidth / width;
+  }
+  return scale;
 }
 
-bool FrameNode::IsPreviewNeedScale() const
-{
-    return GetPreviewScaleVal() < 1.0f;
+bool FrameNode::IsPreviewNeedScale() const {
+  return GetPreviewScaleVal() < 1.0f;
 }
 
-int32_t FrameNode::GetNodeExpectedRate()
-{
-    if (sceneRateMap_.empty()) {
-        return 0;
-    }
-    auto iter = std::max_element(
-        sceneRateMap_.begin(), sceneRateMap_.end(), [](auto a, auto b) { return a.second < b.second; });
-    return iter->second;
+int32_t FrameNode::GetNodeExpectedRate() {
+  if (sceneRateMap_.empty()) {
+    return 0;
+  }
+  auto iter =
+      std::max_element(sceneRateMap_.begin(), sceneRateMap_.end(),
+                       [](auto a, auto b) { return a.second < b.second; });
+  return iter->second;
 }
 
-void FrameNode::AddFRCSceneInfo(const std::string& scene, float speed, SceneStatus status)
-{
-    if (SystemProperties::GetDebugEnabled()) {
-        const std::string sceneStatusStrs[] = { "START", "RUNNING", "END" };
-        LOGD("%{public}s  AddFRCSceneInfo scene:%{public}s   speed:%{public}f  status:%{public}s", GetTag().c_str(),
-            scene.c_str(), std::abs(speed), sceneStatusStrs[static_cast<int32_t>(status)].c_str());
-    }
+void FrameNode::AddFRCSceneInfo(const std::string &scene, float speed,
+                                SceneStatus status) {
+  if (SystemProperties::GetDebugEnabled()) {
+    const std::string sceneStatusStrs[] = {"START", "RUNNING", "END"};
+    LOGD("%{public}s  AddFRCSceneInfo scene:%{public}s   speed:%{public}f  "
+         "status:%{public}s",
+         GetTag().c_str(), scene.c_str(), std::abs(speed),
+         sceneStatusStrs[static_cast<int32_t>(status)].c_str());
+  }
 
-    auto renderContext = GetRenderContext();
-    CHECK_NULL_VOID(renderContext);
-    auto pipelineContext = GetContext();
-    CHECK_NULL_VOID(pipelineContext);
-    auto frameRateManager = pipelineContext->GetFrameRateManager();
-    CHECK_NULL_VOID(frameRateManager);
+  auto renderContext = GetRenderContext();
+  CHECK_NULL_VOID(renderContext);
+  auto pipelineContext = GetContext();
+  CHECK_NULL_VOID(pipelineContext);
+  auto frameRateManager = pipelineContext->GetFrameRateManager();
+  CHECK_NULL_VOID(frameRateManager);
 
-    auto expectedRate = renderContext->CalcExpectedFrameRate(scene, std::abs(speed));
-    auto nodeId = GetId();
-    auto iter = sceneRateMap_.find(scene);
-    switch (status) {
-        case SceneStatus::START: {
-            if (iter == sceneRateMap_.end()) {
-                if (sceneRateMap_.empty()) {
-                    frameRateManager->AddNodeRate(nodeId);
-                }
-                sceneRateMap_.emplace(scene, expectedRate);
-                frameRateManager->UpdateNodeRate(nodeId, GetNodeExpectedRate());
-            }
-            return;
-        }
-        case SceneStatus::RUNNING: {
-            if (iter != sceneRateMap_.end() && iter->second != expectedRate) {
-                iter->second = expectedRate;
-                auto nodeExpectedRate = GetNodeExpectedRate();
-                frameRateManager->UpdateNodeRate(nodeId, nodeExpectedRate);
-            }
-            return;
-        }
-        case SceneStatus::END: {
-            if (iter != sceneRateMap_.end()) {
-                sceneRateMap_.erase(iter);
-                if (sceneRateMap_.empty()) {
-                    frameRateManager->RemoveNodeRate(nodeId);
-                } else {
-                    auto nodeExpectedRate = GetNodeExpectedRate();
-                    frameRateManager->UpdateNodeRate(nodeId, nodeExpectedRate);
-                }
-            }
-            return;
-        }
-        default:
-            return;
+  auto expectedRate =
+      renderContext->CalcExpectedFrameRate(scene, std::abs(speed));
+  auto nodeId = GetId();
+  auto iter = sceneRateMap_.find(scene);
+  switch (status) {
+  case SceneStatus::START: {
+    if (iter == sceneRateMap_.end()) {
+      if (sceneRateMap_.empty()) {
+        frameRateManager->AddNodeRate(nodeId);
+      }
+      sceneRateMap_.emplace(scene, expectedRate);
+      frameRateManager->UpdateNodeRate(nodeId, GetNodeExpectedRate());
     }
+    return;
+  }
+  case SceneStatus::RUNNING: {
+    if (iter != sceneRateMap_.end() && iter->second != expectedRate) {
+      iter->second = expectedRate;
+      auto nodeExpectedRate = GetNodeExpectedRate();
+      frameRateManager->UpdateNodeRate(nodeId, nodeExpectedRate);
+    }
+    return;
+  }
+  case SceneStatus::END: {
+    if (iter != sceneRateMap_.end()) {
+      sceneRateMap_.erase(iter);
+      if (sceneRateMap_.empty()) {
+        frameRateManager->RemoveNodeRate(nodeId);
+      } else {
+        auto nodeExpectedRate = GetNodeExpectedRate();
+        frameRateManager->UpdateNodeRate(nodeId, nodeExpectedRate);
+      }
+    }
+    return;
+  }
+  default:
+    return;
+  }
 }
 
-void FrameNode::GetPercentSensitive()
-{
-    auto res = layoutProperty_->GetPercentSensitive();
-    if (res.first || pattern_->IsNeedPercent()) {
-        if (layoutAlgorithm_) {
-            layoutAlgorithm_->SetPercentWidth(true);
-        }
+void FrameNode::GetPercentSensitive() {
+  auto res = layoutProperty_->GetPercentSensitive();
+  if (res.first || pattern_->IsNeedPercent()) {
+    if (layoutAlgorithm_) {
+      layoutAlgorithm_->SetPercentWidth(true);
     }
-    if (res.second || pattern_->IsNeedPercent()) {
-        if (layoutAlgorithm_) {
-            layoutAlgorithm_->SetPercentHeight(true);
-        }
+  }
+  if (res.second || pattern_->IsNeedPercent()) {
+    if (layoutAlgorithm_) {
+      layoutAlgorithm_->SetPercentHeight(true);
     }
+  }
 }
 
-void FrameNode::UpdatePercentSensitive()
-{
-    bool percentHeight = layoutAlgorithm_ ? layoutAlgorithm_->GetPercentHeight() : true;
-    bool percentWidth = layoutAlgorithm_ ? layoutAlgorithm_->GetPercentWidth() : true;
-    auto res = layoutProperty_->UpdatePercentSensitive(percentHeight, percentWidth);
-    if (res.first) {
-        auto parent = GetAncestorNodeOfFrame();
-        if (parent && parent->layoutAlgorithm_) {
-            parent->layoutAlgorithm_->SetPercentWidth(true);
-        }
+void FrameNode::UpdatePercentSensitive() {
+  bool percentHeight =
+      layoutAlgorithm_ ? layoutAlgorithm_->GetPercentHeight() : true;
+  bool percentWidth =
+      layoutAlgorithm_ ? layoutAlgorithm_->GetPercentWidth() : true;
+  auto res =
+      layoutProperty_->UpdatePercentSensitive(percentHeight, percentWidth);
+  if (res.first) {
+    auto parent = GetAncestorNodeOfFrame();
+    if (parent && parent->layoutAlgorithm_) {
+      parent->layoutAlgorithm_->SetPercentWidth(true);
     }
-    if (res.second) {
-        auto parent = GetAncestorNodeOfFrame();
-        if (parent && parent->layoutAlgorithm_) {
-            parent->layoutAlgorithm_->SetPercentHeight(true);
-        }
+  }
+  if (res.second) {
+    auto parent = GetAncestorNodeOfFrame();
+    if (parent && parent->layoutAlgorithm_) {
+      parent->layoutAlgorithm_->SetPercentHeight(true);
     }
+  }
 }
 
 // This will call child and self measure process.
-void FrameNode::Measure(const std::optional<LayoutConstraintF>& parentConstraint)
-{
-    ACE_LAYOUT_TRACE_BEGIN("Measure[%s][self:%d][parent:%d][key:%s]", GetTag().c_str(), GetId(),
-        GetAncestorNodeOfFrame() ? GetAncestorNodeOfFrame()->GetId() : 0, GetInspectorIdValue("").c_str());
-    ArkUIPerfMonitor::GetInstance().RecordLayoutNode();
-    isLayoutComplete_ = false;
-    if (!oldGeometryNode_) {
-        oldGeometryNode_ = geometryNode_->Clone();
-    }
-    pattern_->BeforeCreateLayoutWrapper();
-    GetLayoutAlgorithm(true);
+void FrameNode::Measure(
+    const std::optional<LayoutConstraintF> &parentConstraint) {
+  ACE_LAYOUT_TRACE_BEGIN(
+      "Measure[%s][self:%d][parent:%d][key:%s]", GetTag().c_str(), GetId(),
+      GetAncestorNodeOfFrame() ? GetAncestorNodeOfFrame()->GetId() : 0,
+      GetInspectorIdValue("").c_str());
+  ArkUIPerfMonitor::GetInstance().RecordLayoutNode();
+  isLayoutComplete_ = false;
+  if (!oldGeometryNode_) {
+    oldGeometryNode_ = geometryNode_->Clone();
+  }
+  pattern_->BeforeCreateLayoutWrapper();
+  GetLayoutAlgorithm(true);
 
-    if (layoutProperty_->GetVisibility().value_or(VisibleType::VISIBLE) == VisibleType::GONE) {
-        layoutAlgorithm_->SetSkipMeasure();
-        layoutAlgorithm_->SetSkipLayout();
-        geometryNode_->SetFrameSize(SizeF());
-        isLayoutDirtyMarked_ = false;
-        ACE_LAYOUT_TRACE_END()
-        return;
-    }
-    if (!isActive_) {
-        layoutProperty_->UpdatePropertyChangeFlag(PROPERTY_UPDATE_MEASURE);
-    }
-
-    if (layoutAlgorithm_->SkipMeasure()) {
-        isLayoutDirtyMarked_ = false;
-        ACE_LAYOUT_TRACE_END()
-        return;
-    }
-
-    const auto& geometryTransition = layoutProperty_->GetGeometryTransition();
-    if (geometryTransition != nullptr && geometryTransition->IsRunning(WeakClaim(this))) {
-        geometryTransition->WillLayout(Claim(this));
-    }
-    auto preConstraint = layoutProperty_->GetLayoutConstraint();
-    auto contentConstraint = layoutProperty_->GetContentLayoutConstraint();
-    layoutProperty_->BuildGridProperty(Claim(this));
-
-    if (layoutProperty_->GetLayoutRect()) {
-        layoutProperty_->UpdateLayoutConstraintWithLayoutRect();
-    } else if (parentConstraint) {
-        ApplyConstraint(*parentConstraint);
-    } else {
-        CreateRootConstraint();
-    }
-
-    layoutProperty_->UpdateContentConstraint();
-    geometryNode_->UpdateMargin(layoutProperty_->CreateMargin());
-    geometryNode_->UpdatePaddingWithBorder(layoutProperty_->CreatePaddingAndBorder());
-
-    isConstraintNotChanged_ = layoutProperty_->ConstraintEqual(preConstraint, contentConstraint);
-
+  if (layoutProperty_->GetVisibility().value_or(VisibleType::VISIBLE) ==
+      VisibleType::GONE) {
+    layoutAlgorithm_->SetSkipMeasure();
+    layoutAlgorithm_->SetSkipLayout();
+    geometryNode_->SetFrameSize(SizeF());
     isLayoutDirtyMarked_ = false;
-
-    if (isConstraintNotChanged_) {
-        if (!CheckNeedForceMeasureAndLayout()) {
-            ACE_SCOPED_TRACE("SkipMeasure [%s][self:%d]", GetTag().c_str(), GetId());
-            layoutAlgorithm_->SetSkipMeasure();
-            ACE_LAYOUT_TRACE_END()
-            return;
-        }
-    } else {
-        contentConstraintChanges_.UpdateFlags(contentConstraint, layoutProperty_->GetContentLayoutConstraint());
-        constraintChanges_.UpdateFlags(preConstraint, layoutProperty_->GetLayoutConstraint());
-    }
-
-    GetPercentSensitive();
-
-    if (extensionHandler_ && !extensionHandler_->HasDrawModifier()) {
-        auto extensionLayoutConstraint =
-            ExtensionLayoutConstraint::Create(GetLayoutProperty()->GetLayoutConstraint().value());
-        extensionHandler_->SetInnerMeasureImpl([this](const ExtensionLayoutConstraint&) {
-            auto size = layoutAlgorithm_->MeasureContent(layoutProperty_->CreateContentConstraint(), this);
-            if (size.has_value()) {
-                geometryNode_->SetContentSize(size.value());
-            }
-            layoutAlgorithm_->Measure(this);
-        });
-        extensionHandler_->Measure(extensionLayoutConstraint);
-    } else {
-        auto size = layoutAlgorithm_->MeasureContent(layoutProperty_->CreateContentConstraint(), this);
-        if (size.has_value()) {
-            geometryNode_->SetContentSize(size.value());
-        }
-        layoutAlgorithm_->Measure(this);
-    }
-
-    if (overlayNode_) {
-        overlayNode_->Measure(layoutProperty_->CreateChildConstraint());
-    }
-    UpdatePercentSensitive();
-    // check aspect radio.
-    if (pattern_ && pattern_->IsNeedAdjustByAspectRatio() && !layoutProperty_->GetLayoutRect()) {
-        const auto& magicItemProperty = layoutProperty_->GetMagicItemProperty();
-        auto aspectRatio = magicItemProperty.GetAspectRatioValue();
-        // Adjust by aspect ratio, firstly pick height based on width. It means that when width, height and
-        // aspectRatio are all set, the height is not used.
-        auto width = geometryNode_->GetFrameSize().Width();
-        auto height = width / aspectRatio;
-        geometryNode_->SetFrameSize(SizeF({ width, height }));
-    }
-
-    layoutProperty_->UpdatePropertyChangeFlag(PROPERTY_UPDATE_LAYOUT);
     ACE_LAYOUT_TRACE_END()
+    return;
+  }
+  if (!isActive_) {
+    layoutProperty_->UpdatePropertyChangeFlag(PROPERTY_UPDATE_MEASURE);
+  }
+
+  if (layoutAlgorithm_->SkipMeasure()) {
+    isLayoutDirtyMarked_ = false;
+    ACE_LAYOUT_TRACE_END()
+    return;
+  }
+
+  const auto &geometryTransition = layoutProperty_->GetGeometryTransition();
+  if (geometryTransition != nullptr &&
+      geometryTransition->IsRunning(WeakClaim(this))) {
+    geometryTransition->WillLayout(Claim(this));
+  }
+  auto preConstraint = layoutProperty_->GetLayoutConstraint();
+  auto contentConstraint = layoutProperty_->GetContentLayoutConstraint();
+  layoutProperty_->BuildGridProperty(Claim(this));
+
+  if (layoutProperty_->GetLayoutRect()) {
+    layoutProperty_->UpdateLayoutConstraintWithLayoutRect();
+  } else if (parentConstraint) {
+    ApplyConstraint(*parentConstraint);
+  } else {
+    CreateRootConstraint();
+  }
+
+  layoutProperty_->UpdateContentConstraint();
+  geometryNode_->UpdateMargin(layoutProperty_->CreateMargin());
+  geometryNode_->UpdatePaddingWithBorder(
+      layoutProperty_->CreatePaddingAndBorder());
+
+  isConstraintNotChanged_ =
+      layoutProperty_->ConstraintEqual(preConstraint, contentConstraint);
+
+  isLayoutDirtyMarked_ = false;
+
+  if (isConstraintNotChanged_) {
+    if (!CheckNeedForceMeasureAndLayout()) {
+      ACE_SCOPED_TRACE("SkipMeasure [%s][self:%d]", GetTag().c_str(), GetId());
+      layoutAlgorithm_->SetSkipMeasure();
+      ACE_LAYOUT_TRACE_END()
+      return;
+    }
+  } else {
+    contentConstraintChanges_.UpdateFlags(
+        contentConstraint, layoutProperty_->GetContentLayoutConstraint());
+    constraintChanges_.UpdateFlags(preConstraint,
+                                   layoutProperty_->GetLayoutConstraint());
+  }
+
+  GetPercentSensitive();
+
+  if (extensionHandler_ && !extensionHandler_->HasDrawModifier()) {
+    auto extensionLayoutConstraint = ExtensionLayoutConstraint::Create(
+        GetLayoutProperty()->GetLayoutConstraint().value());
+    extensionHandler_->SetInnerMeasureImpl(
+        [this](const ExtensionLayoutConstraint &) {
+          auto size = layoutAlgorithm_->MeasureContent(
+              layoutProperty_->CreateContentConstraint(), this);
+          if (size.has_value()) {
+            geometryNode_->SetContentSize(size.value());
+          }
+          layoutAlgorithm_->Measure(this);
+        });
+    extensionHandler_->Measure(extensionLayoutConstraint);
+  } else {
+    auto size = layoutAlgorithm_->MeasureContent(
+        layoutProperty_->CreateContentConstraint(), this);
+    if (size.has_value()) {
+      geometryNode_->SetContentSize(size.value());
+    }
+    layoutAlgorithm_->Measure(this);
+  }
+
+  if (overlayNode_) {
+    overlayNode_->Measure(layoutProperty_->CreateChildConstraint());
+  }
+  UpdatePercentSensitive();
+  // check aspect radio.
+  if (pattern_ && pattern_->IsNeedAdjustByAspectRatio() &&
+      !layoutProperty_->GetLayoutRect()) {
+    const auto &magicItemProperty = layoutProperty_->GetMagicItemProperty();
+    auto aspectRatio = magicItemProperty.GetAspectRatioValue();
+    // Adjust by aspect ratio, firstly pick height based on width. It means that
+    // when width, height and aspectRatio are all set, the height is not used.
+    auto width = geometryNode_->GetFrameSize().Width();
+    auto height = width / aspectRatio;
+    geometryNode_->SetFrameSize(SizeF({width, height}));
+  }
+
+  layoutProperty_->UpdatePropertyChangeFlag(PROPERTY_UPDATE_LAYOUT);
+  ACE_LAYOUT_TRACE_END()
 }
 
 // Called to perform layout children.
-void FrameNode::Layout()
-{
-    ACE_LAYOUT_TRACE_BEGIN("Layout[%s][self:%d][parent:%d][key:%s]", GetTag().c_str(), GetId(),
-        GetAncestorNodeOfFrame() ? GetAncestorNodeOfFrame()->GetId() : 0, GetInspectorIdValue("").c_str());
-    if (layoutProperty_->GetLayoutRect()) {
-        GetGeometryNode()->SetFrameOffset(layoutProperty_->GetLayoutRect().value().GetOffset());
+void FrameNode::Layout() {
+  ACE_LAYOUT_TRACE_BEGIN(
+      "Layout[%s][self:%d][parent:%d][key:%s]", GetTag().c_str(), GetId(),
+      GetAncestorNodeOfFrame() ? GetAncestorNodeOfFrame()->GetId() : 0,
+      GetInspectorIdValue("").c_str());
+  if (layoutProperty_->GetLayoutRect()) {
+    GetGeometryNode()->SetFrameOffset(
+        layoutProperty_->GetLayoutRect().value().GetOffset());
+  }
+  int64_t time = GetSysTimestamp();
+  OffsetNodeToSafeArea();
+  const auto &geometryTransition = layoutProperty_->GetGeometryTransition();
+  if (geometryTransition != nullptr) {
+    if (geometryTransition->IsNodeInAndActive(Claim(this))) {
+      if (IsRootMeasureNode()) {
+        UINode::SetGeometryTransitionInRecursive(true);
+      } else {
+        SetSkipSyncGeometryNode();
+      }
     }
-    int64_t time = GetSysTimestamp();
-    OffsetNodeToSafeArea();
-    const auto& geometryTransition = layoutProperty_->GetGeometryTransition();
-    if (geometryTransition != nullptr) {
-        if (geometryTransition->IsNodeInAndActive(Claim(this))) {
-            if (IsRootMeasureNode()) {
-                UINode::SetGeometryTransitionInRecursive(true);
-            } else {
-                SetSkipSyncGeometryNode();
-            }
-        }
+  }
+  if (CheckNeedLayout(layoutProperty_->GetPropertyChangeFlag())) {
+    if (!layoutProperty_->GetLayoutConstraint()) {
+      const auto &parentLayoutConstraint =
+          geometryNode_->GetParentLayoutConstraint();
+      if (layoutProperty_->GetLayoutRect()) {
+        layoutProperty_->UpdateLayoutConstraintWithLayoutRect();
+      } else if (parentLayoutConstraint) {
+        layoutProperty_->UpdateLayoutConstraint(parentLayoutConstraint.value());
+      } else {
+        LayoutConstraintF layoutConstraint;
+        layoutConstraint.percentReference.SetWidth(
+            PipelineContext::GetCurrentRootWidth());
+        layoutConstraint.percentReference.SetHeight(
+            PipelineContext::GetCurrentRootHeight());
+        layoutProperty_->UpdateLayoutConstraint(layoutConstraint);
+      }
+      layoutProperty_->UpdateContentConstraint();
     }
-    if (CheckNeedLayout(layoutProperty_->GetPropertyChangeFlag())) {
-        if (!layoutProperty_->GetLayoutConstraint()) {
-            const auto& parentLayoutConstraint = geometryNode_->GetParentLayoutConstraint();
-            if (layoutProperty_->GetLayoutRect()) {
-                layoutProperty_->UpdateLayoutConstraintWithLayoutRect();
-            } else if (parentLayoutConstraint) {
-                layoutProperty_->UpdateLayoutConstraint(parentLayoutConstraint.value());
-            } else {
-                LayoutConstraintF layoutConstraint;
-                layoutConstraint.percentReference.SetWidth(PipelineContext::GetCurrentRootWidth());
-                layoutConstraint.percentReference.SetHeight(PipelineContext::GetCurrentRootHeight());
-                layoutProperty_->UpdateLayoutConstraint(layoutConstraint);
-            }
-            layoutProperty_->UpdateContentConstraint();
-        }
 
-        if (extensionHandler_ && !extensionHandler_->HasDrawModifier()) {
-            extensionHandler_->SetInnerLayoutImpl(
-                [this](int32_t, int32_t, int32_t, int32_t) { GetLayoutAlgorithm()->Layout(this); });
-            const auto& rect = geometryNode_->GetFrameRect();
-            extensionHandler_->Layout(rect.Width(), rect.Height(), rect.GetX(), rect.GetY());
-        } else {
+    if (extensionHandler_ && !extensionHandler_->HasDrawModifier()) {
+      extensionHandler_->SetInnerLayoutImpl(
+          [this](int32_t, int32_t, int32_t, int32_t) {
             GetLayoutAlgorithm()->Layout(this);
-        }
-
-        if (overlayNode_) {
-            LayoutOverlay();
-        }
-        time = GetSysTimestamp() - time;
-        AddNodeFlexLayouts();
-        AddNodeLayoutTime(time);
+          });
+      const auto &rect = geometryNode_->GetFrameRect();
+      extensionHandler_->Layout(rect.Width(), rect.Height(), rect.GetX(),
+                                rect.GetY());
     } else {
-        GetLayoutAlgorithm()->SetSkipLayout();
+      GetLayoutAlgorithm()->Layout(this);
     }
 
+    if (overlayNode_) {
+      LayoutOverlay();
+    }
+    time = GetSysTimestamp() - time;
+    AddNodeFlexLayouts();
+    AddNodeLayoutTime(time);
+  } else {
+    GetLayoutAlgorithm()->SetSkipLayout();
+  }
+
+  auto pipeline = GetContext();
+  CHECK_NULL_VOID_LAYOUT_TRACE_END(pipeline);
+  auto stageManager = pipeline->GetStageManager();
+  CHECK_NULL_VOID(stageManager);
+  bool isFocusOnPage = stageManager->CheckPageFocus();
+  bool needSyncRsNode = false;
+  DirtySwapConfig config;
+  bool willSyncGeoProperties = OnLayoutFinish(needSyncRsNode, config);
+  needSyncRsNode |= AvoidKeyboard(isFocusOnPage);
+  if (GetIsGeometryTransitionIn()) {
+    renderContext_->SetFrameWithoutAnimation(
+        renderContext_->GetPaintRectWithoutTransform());
+    SetIsGeometryTransitionIn(false);
+  }
+  // skip wrapping task if node will not sync
+  CHECK_NULL_VOID_LAYOUT_TRACE_END(willSyncGeoProperties);
+  auto task = [weak = WeakClaim(this), needSync = needSyncRsNode,
+               dirtyConfig = config]() {
+    auto frameNode = weak.Upgrade();
+    CHECK_NULL_VOID(frameNode);
+    frameNode->SyncGeometryNode(needSync, dirtyConfig);
+  };
+  pipeline->AddSyncGeometryNodeTask(task);
+  if (SelfOrParentExpansive()) {
     auto pipeline = GetContext();
     CHECK_NULL_VOID_LAYOUT_TRACE_END(pipeline);
-    auto stageManager = pipeline->GetStageManager();
-    CHECK_NULL_VOID(stageManager);
-    bool isFocusOnPage = stageManager->CheckPageFocus();
-    bool needSyncRsNode = false;
-    DirtySwapConfig config;
-    bool willSyncGeoProperties = OnLayoutFinish(needSyncRsNode, config);
-    needSyncRsNode |= AvoidKeyboard(isFocusOnPage);
-    if (GetIsGeometryTransitionIn()) {
-        renderContext_->SetFrameWithoutAnimation(renderContext_->GetPaintRectWithoutTransform());
-        SetIsGeometryTransitionIn(false);
-    }
-    // skip wrapping task if node will not sync
-    CHECK_NULL_VOID_LAYOUT_TRACE_END(willSyncGeoProperties);
-    auto task = [weak = WeakClaim(this), needSync = needSyncRsNode, dirtyConfig = config]() {
-        auto frameNode = weak.Upgrade();
-        CHECK_NULL_VOID(frameNode);
-        frameNode->SyncGeometryNode(needSync, dirtyConfig);
-    };
-    pipeline->AddSyncGeometryNodeTask(task);
-    if (SelfOrParentExpansive()) {
-        auto pipeline = GetContext();
-        CHECK_NULL_VOID_LAYOUT_TRACE_END(pipeline);
-        auto safeAreaManager = pipeline->GetSafeAreaManager();
-        CHECK_NULL_VOID_LAYOUT_TRACE_END(safeAreaManager);
-        safeAreaManager->AddNeedExpandNode(GetHostNode());
-    }
-    // if a node has geo transition but not the root node, add task only but not flush
-    // or add to expand list, self node will be added to expand list in next layout
-    if (geometryTransition != nullptr && !IsRootMeasureNode()) {
-        ACE_LAYOUT_TRACE_END()
-        return;
-    }
-    if (geometryTransition != nullptr) {
-        pipeline->FlushSyncGeometryNodeTasks();
-    }
+    auto safeAreaManager = pipeline->GetSafeAreaManager();
+    CHECK_NULL_VOID_LAYOUT_TRACE_END(safeAreaManager);
+    safeAreaManager->AddNeedExpandNode(GetHostNode());
+  }
+  // if a node has geo transition but not the root node, add task only but not
+  // flush or add to expand list, self node will be added to expand list in next
+  // layout
+  if (geometryTransition != nullptr && !IsRootMeasureNode()) {
     ACE_LAYOUT_TRACE_END()
+    return;
+  }
+  if (geometryTransition != nullptr) {
+    pipeline->FlushSyncGeometryNodeTasks();
+  }
+  ACE_LAYOUT_TRACE_END()
 }
 
-bool FrameNode::SelfExpansive()
-{
-    auto&& opts = GetLayoutProperty()->GetSafeAreaExpandOpts();
-    return opts && (opts->Expansive() || opts->switchToNone);
+bool FrameNode::SelfExpansive() {
+  auto &&opts = GetLayoutProperty()->GetSafeAreaExpandOpts();
+  return opts && (opts->Expansive() || opts->switchToNone);
 }
 
-bool FrameNode::SelfExpansiveToKeyboard()
-{
-    auto && opts = GetLayoutProperty()->GetSafeAreaExpandOpts();
-    return opts && opts->ExpansiveToKeyboard();
+bool FrameNode::SelfExpansiveToKeyboard() {
+  auto &&opts = GetLayoutProperty()->GetSafeAreaExpandOpts();
+  return opts && opts->ExpansiveToKeyboard();
 }
 
-bool FrameNode::ParentExpansive()
-{
-    auto parent = GetAncestorNodeOfFrame();
-    CHECK_NULL_RETURN(parent, false);
-    auto parentLayoutProperty = parent->GetLayoutProperty();
-    CHECK_NULL_RETURN(parentLayoutProperty, false);
-    auto&& parentOpts = parentLayoutProperty->GetSafeAreaExpandOpts();
-    return parentOpts && parentOpts->Expansive();
+bool FrameNode::ParentExpansive() {
+  auto parent = GetAncestorNodeOfFrame();
+  CHECK_NULL_RETURN(parent, false);
+  auto parentLayoutProperty = parent->GetLayoutProperty();
+  CHECK_NULL_RETURN(parentLayoutProperty, false);
+  auto &&parentOpts = parentLayoutProperty->GetSafeAreaExpandOpts();
+  return parentOpts && parentOpts->Expansive();
 }
 
-void FrameNode::UpdateFocusState()
-{
-    auto focusHub = GetFocusHub();
-    if (focusHub && focusHub->IsCurrentFocus()) {
-        focusHub->ClearFocusState();
-        focusHub->PaintFocusState();
-    }
+void FrameNode::UpdateFocusState() {
+  auto focusHub = GetFocusHub();
+  if (focusHub && focusHub->IsCurrentFocus()) {
+    focusHub->ClearFocusState();
+    focusHub->PaintFocusState();
+  }
 }
 
-bool FrameNode::SelfOrParentExpansive()
-{
-    return SelfExpansive() || ParentExpansive();
+bool FrameNode::SelfOrParentExpansive() {
+  return SelfExpansive() || ParentExpansive();
 }
 
-void FrameNode::ProcessAccessibilityVirtualNode()
-{
-    if (!hasAccessibilityVirtualNode_) {
-        return;
-    }
-    auto accessibilityProperty = GetAccessibilityProperty<AccessibilityProperty>();
-    auto virtualNode = accessibilityProperty->GetAccessibilityVirtualNode();
-    auto virtualFrameNode = AceType::DynamicCast<NG::FrameNode>(virtualNode);
-    if (virtualFrameNode) {
-        auto constraint = GetLayoutConstraint();
-        virtualFrameNode->ApplyConstraint(constraint);
-        ProcessOffscreenNode(virtualFrameNode);
-    }
+void FrameNode::ProcessAccessibilityVirtualNode() {
+  if (!hasAccessibilityVirtualNode_) {
+    return;
+  }
+  auto accessibilityProperty =
+      GetAccessibilityProperty<AccessibilityProperty>();
+  auto virtualNode = accessibilityProperty->GetAccessibilityVirtualNode();
+  auto virtualFrameNode = AceType::DynamicCast<NG::FrameNode>(virtualNode);
+  if (virtualFrameNode) {
+    auto constraint = GetLayoutConstraint();
+    virtualFrameNode->ApplyConstraint(constraint);
+    ProcessOffscreenNode(virtualFrameNode);
+  }
 }
 
-bool FrameNode::OnLayoutFinish(bool& needSyncRsNode, DirtySwapConfig& config)
-{
-    auto context = GetContext();
-    if (isLayoutNode_ && context) {
-        context->AddLayoutNode(Claim(this));
-    }
-    isLayoutComplete_ = true;
-    const auto& geometryTransition = layoutProperty_->GetGeometryTransition();
-    bool hasTransition = geometryTransition != nullptr && geometryTransition->IsRunning(WeakClaim(this));
-    if (!isActive_ && !hasTransition) {
-        layoutAlgorithm_.Reset();
-        return false;
-    }
-    if (needSkipSyncGeometryNode_ && (!geometryTransition || !geometryTransition->IsNodeInAndActive(Claim(this)))) {
-        layoutAlgorithm_.Reset();
-        return false;
-    }
-    // update layout size.
-    bool frameSizeChange = true;
-    bool frameOffsetChange = true;
-    bool contentSizeChange = true;
-    bool contentOffsetChange = true;
-    if (oldGeometryNode_) {
-        frameSizeChange = geometryNode_->GetFrameSize() != oldGeometryNode_->GetFrameSize();
-        frameOffsetChange = geometryNode_->GetFrameOffset() != oldGeometryNode_->GetFrameOffset();
-        contentSizeChange = geometryNode_->GetContentSize() != oldGeometryNode_->GetContentSize();
-        contentOffsetChange = geometryNode_->GetContentOffset() != oldGeometryNode_->GetContentOffset();
-        oldGeometryNode_.Reset();
-    }
-
-    // clean layout flag.
-    layoutProperty_->CleanDirty();
-    needSyncRsNode = frameSizeChange || frameOffsetChange ||
-                     (pattern_->GetContextParam().has_value() && contentSizeChange) || HasPositionProp() ||
-                     SelfOrParentExpansive();
-    if (hasTransition) {
-        geometryTransition->DidLayout(Claim(this));
-        if (geometryTransition->IsNodeOutAndActive(WeakClaim(this))) {
-            isLayoutDirtyMarked_ = true;
-        }
-        needSyncRsNode = false;
-    }
-    if (GetTag() != V2::PAGE_ETS_TAG) {
-        renderContext_->SavePaintRect(true, layoutProperty_->GetPixelRound());
-        if (needSyncRsNode) {
-            renderContext_->SyncPartialRsProperties();
-        }
-    }
-    config = { .frameSizeChange = frameSizeChange,
-        .frameOffsetChange = frameOffsetChange,
-        .contentSizeChange = contentSizeChange,
-        .contentOffsetChange = contentOffsetChange };
-    // check if need to paint content.
-    auto layoutAlgorithmWrapper = DynamicCast<LayoutAlgorithmWrapper>(layoutAlgorithm_);
-    CHECK_NULL_RETURN(layoutAlgorithmWrapper, false);
-    config.skipMeasure = layoutAlgorithmWrapper->SkipMeasure();
-    config.skipLayout = layoutAlgorithmWrapper->SkipLayout();
-    if (!config.skipMeasure && !config.skipLayout && GetInspectorId()) {
-        auto pipeline = GetContext();
-        CHECK_NULL_RETURN(pipeline, false);
-        pipeline->OnLayoutCompleted(GetInspectorId()->c_str());
-    }
-    auto needRerender = pattern_->OnDirtyLayoutWrapperSwap(Claim(this), config);
-    needRerender =
-        needRerender || pattern_->OnDirtyLayoutWrapperSwap(Claim(this), config.skipMeasure, config.skipLayout);
-    if (needRerender || (extensionHandler_ && extensionHandler_->NeedRender()) ||
-        CheckNeedRender(paintProperty_->GetPropertyChangeFlag())) {
-        MarkDirtyNode(true, true, PROPERTY_UPDATE_RENDER);
-    }
+bool FrameNode::OnLayoutFinish(bool &needSyncRsNode, DirtySwapConfig &config) {
+  auto context = GetContext();
+  if (isLayoutNode_ && context) {
+    context->AddLayoutNode(Claim(this));
+  }
+  isLayoutComplete_ = true;
+  const auto &geometryTransition = layoutProperty_->GetGeometryTransition();
+  bool hasTransition = geometryTransition != nullptr &&
+                       geometryTransition->IsRunning(WeakClaim(this));
+  if (!isActive_ && !hasTransition) {
     layoutAlgorithm_.Reset();
-    ProcessAccessibilityVirtualNode();
+    return false;
+  }
+  if (needSkipSyncGeometryNode_ &&
+      (!geometryTransition ||
+       !geometryTransition->IsNodeInAndActive(Claim(this)))) {
+    layoutAlgorithm_.Reset();
+    return false;
+  }
+  // update layout size.
+  bool frameSizeChange = true;
+  bool frameOffsetChange = true;
+  bool contentSizeChange = true;
+  bool contentOffsetChange = true;
+  if (oldGeometryNode_) {
+    frameSizeChange =
+        geometryNode_->GetFrameSize() != oldGeometryNode_->GetFrameSize();
+    frameOffsetChange =
+        geometryNode_->GetFrameOffset() != oldGeometryNode_->GetFrameOffset();
+    contentSizeChange =
+        geometryNode_->GetContentSize() != oldGeometryNode_->GetContentSize();
+    contentOffsetChange = geometryNode_->GetContentOffset() !=
+                          oldGeometryNode_->GetContentOffset();
+    oldGeometryNode_.Reset();
+  }
+
+  // clean layout flag.
+  layoutProperty_->CleanDirty();
+  needSyncRsNode =
+      frameSizeChange || frameOffsetChange ||
+      (pattern_->GetContextParam().has_value() && contentSizeChange) ||
+      HasPositionProp() || SelfOrParentExpansive();
+  if (hasTransition) {
+    geometryTransition->DidLayout(Claim(this));
+    if (geometryTransition->IsNodeOutAndActive(WeakClaim(this))) {
+      isLayoutDirtyMarked_ = true;
+    }
+    needSyncRsNode = false;
+  }
+  if (GetTag() != V2::PAGE_ETS_TAG) {
+    renderContext_->SavePaintRect(true, layoutProperty_->GetPixelRound());
+    if (needSyncRsNode) {
+      renderContext_->SyncPartialRsProperties();
+    }
+  }
+  config = {.frameSizeChange = frameSizeChange,
+            .frameOffsetChange = frameOffsetChange,
+            .contentSizeChange = contentSizeChange,
+            .contentOffsetChange = contentOffsetChange};
+  // check if need to paint content.
+  auto layoutAlgorithmWrapper =
+      DynamicCast<LayoutAlgorithmWrapper>(layoutAlgorithm_);
+  CHECK_NULL_RETURN(layoutAlgorithmWrapper, false);
+  config.skipMeasure = layoutAlgorithmWrapper->SkipMeasure();
+  config.skipLayout = layoutAlgorithmWrapper->SkipLayout();
+  if (!config.skipMeasure && !config.skipLayout && GetInspectorId()) {
     auto pipeline = GetContext();
     CHECK_NULL_RETURN(pipeline, false);
-    pipeline->SendUpdateVirtualNodeFocusEvent();
-    return true;
+    pipeline->OnLayoutCompleted(GetInspectorId()->c_str());
+  }
+  auto needRerender = pattern_->OnDirtyLayoutWrapperSwap(Claim(this), config);
+  needRerender =
+      needRerender || pattern_->OnDirtyLayoutWrapperSwap(
+                          Claim(this), config.skipMeasure, config.skipLayout);
+  if (needRerender || (extensionHandler_ && extensionHandler_->NeedRender()) ||
+      CheckNeedRender(paintProperty_->GetPropertyChangeFlag())) {
+    MarkDirtyNode(true, true, PROPERTY_UPDATE_RENDER);
+  }
+  layoutAlgorithm_.Reset();
+  ProcessAccessibilityVirtualNode();
+  auto pipeline = GetContext();
+  CHECK_NULL_RETURN(pipeline, false);
+  pipeline->SendUpdateVirtualNodeFocusEvent();
+  return true;
 }
 
-void FrameNode::SyncGeometryNode(bool needSyncRsNode, const DirtySwapConfig& config)
-{
-    if (SystemProperties::GetSyncDebugTraceEnabled()) {
-        ACE_LAYOUT_TRACE_BEGIN("SyncGeometryNode[%s][self:%d][parent:%d][key:%s]", GetTag().c_str(), GetId(),
-            GetParent() ? GetParent()->GetId() : 0, GetInspectorIdValue("").c_str());
-        ACE_LAYOUT_TRACE_END()
+void FrameNode::SyncGeometryNode(bool needSyncRsNode,
+                                 const DirtySwapConfig &config) {
+  if (SystemProperties::GetSyncDebugTraceEnabled()) {
+    ACE_LAYOUT_TRACE_BEGIN("SyncGeometryNode[%s][self:%d][parent:%d][key:%s]",
+                           GetTag().c_str(), GetId(),
+                           GetParent() ? GetParent()->GetId() : 0,
+                           GetInspectorIdValue("").c_str());
+    ACE_LAYOUT_TRACE_END()
+  }
+
+  // update border.
+  if (layoutProperty_->GetBorderWidthProperty()) {
+    if (!renderContext_->HasBorderColor()) {
+      BorderColorProperty borderColorProperty;
+      borderColorProperty.SetColor(Color::BLACK);
+      renderContext_->UpdateBorderColor(borderColorProperty);
     }
-
-    // update border.
-    if (layoutProperty_->GetBorderWidthProperty()) {
-        if (!renderContext_->HasBorderColor()) {
-            BorderColorProperty borderColorProperty;
-            borderColorProperty.SetColor(Color::BLACK);
-            renderContext_->UpdateBorderColor(borderColorProperty);
-        }
-        if (!renderContext_->HasBorderStyle()) {
-            BorderStyleProperty borderStyleProperty;
-            borderStyleProperty.SetBorderStyle(BorderStyle::SOLID);
-            renderContext_->UpdateBorderStyle(borderStyleProperty);
-        }
-        if (!renderContext_->HasDashGap()) {
-            BorderWidthProperty dashGapProperty;
-            dashGapProperty.SetBorderWidth(Dimension(-1));
-            renderContext_->UpdateDashGap(dashGapProperty);
-        }
-        if (!renderContext_->HasDashWidth()) {
-            BorderWidthProperty dashWidthProperty;
-            dashWidthProperty.SetBorderWidth(Dimension(-1));
-            renderContext_->UpdateDashWidth(dashWidthProperty);
-        }
-        if (layoutProperty_->GetLayoutConstraint().has_value()) {
-            renderContext_->UpdateBorderWidthF(ConvertToBorderWidthPropertyF(layoutProperty_->GetBorderWidthProperty(),
-                ScaleProperty::CreateScaleProperty(),
-                layoutProperty_->GetLayoutConstraint()->percentReference.Width()));
-        } else {
-            renderContext_->UpdateBorderWidthF(ConvertToBorderWidthPropertyF(layoutProperty_->GetBorderWidthProperty(),
-                ScaleProperty::CreateScaleProperty(), PipelineContext::GetCurrentRootWidth()));
-        }
+    if (!renderContext_->HasBorderStyle()) {
+      BorderStyleProperty borderStyleProperty;
+      borderStyleProperty.SetBorderStyle(BorderStyle::SOLID);
+      renderContext_->UpdateBorderStyle(borderStyleProperty);
     }
-
-    pattern_->OnSyncGeometryNode(config);
-    if (needSyncRsNode) {
-        pattern_->BeforeSyncGeometryProperties(config);
-        renderContext_->SyncGeometryProperties(RawPtr(geometryNode_), true, layoutProperty_->GetPixelRound());
-        TriggerOnSizeChangeCallback();
+    if (!renderContext_->HasDashGap()) {
+      BorderWidthProperty dashGapProperty;
+      dashGapProperty.SetBorderWidth(Dimension(-1));
+      renderContext_->UpdateDashGap(dashGapProperty);
     }
-
-    // update background
-    if (builderFunc_) {
-        auto builderNode = builderFunc_();
-        auto columnNode = FrameNode::CreateFrameNode(V2::COLUMN_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
-            AceType::MakeRefPtr<LinearLayoutPattern>(true));
-        if (builderNode) {
-            builderNode->MountToParent(columnNode);
-        }
-        SetBackgroundLayoutConstraint(columnNode);
-        renderContext_->CreateBackgroundPixelMap(columnNode);
-        builderFunc_ = nullptr;
-        backgroundNode_ = columnNode;
+    if (!renderContext_->HasDashWidth()) {
+      BorderWidthProperty dashWidthProperty;
+      dashWidthProperty.SetBorderWidth(Dimension(-1));
+      renderContext_->UpdateDashWidth(dashWidthProperty);
     }
-
-    // update focus state
-    UpdateFocusState();
-
-    // rebuild child render node.
-    if (!isLayoutNode_) {
-        RebuildRenderContextTree();
+    if (layoutProperty_->GetLayoutConstraint().has_value()) {
+      renderContext_->UpdateBorderWidthF(ConvertToBorderWidthPropertyF(
+          layoutProperty_->GetBorderWidthProperty(),
+          ScaleProperty::CreateScaleProperty(),
+          layoutProperty_->GetLayoutConstraint()->percentReference.Width()));
+    } else {
+      renderContext_->UpdateBorderWidthF(ConvertToBorderWidthPropertyF(
+          layoutProperty_->GetBorderWidthProperty(),
+          ScaleProperty::CreateScaleProperty(),
+          PipelineContext::GetCurrentRootWidth()));
     }
+  }
 
-    /* Adjust components' position which have been set grid properties */
-    AdjustGridOffset();
-}
+  pattern_->OnSyncGeometryNode(config);
+  if (needSyncRsNode) {
+    pattern_->BeforeSyncGeometryProperties(config);
+    renderContext_->SyncGeometryProperties(RawPtr(geometryNode_), true,
+                                           layoutProperty_->GetPixelRound());
+    TriggerOnSizeChangeCallback();
+  }
 
-RefPtr<LayoutWrapper> FrameNode::GetOrCreateChildByIndex(uint32_t index, bool addToRenderTree, bool isCache)
-{
-    auto child = frameProxy_->GetFrameNodeByIndex(index, true, isCache, addToRenderTree);
-    if (child) {
-        child->SetSkipSyncGeometryNode(SkipSyncGeometryNode());
-        if (addToRenderTree) {
-            child->SetActive(true);
-        }
+  // update background
+  if (builderFunc_) {
+    auto builderNode = builderFunc_();
+    auto columnNode = FrameNode::CreateFrameNode(
+        V2::COLUMN_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+        AceType::MakeRefPtr<LinearLayoutPattern>(true));
+    if (builderNode) {
+      builderNode->MountToParent(columnNode);
     }
-    return child;
+    SetBackgroundLayoutConstraint(columnNode);
+    renderContext_->CreateBackgroundPixelMap(columnNode);
+    builderFunc_ = nullptr;
+    backgroundNode_ = columnNode;
+  }
+
+  // update focus state
+  UpdateFocusState();
+
+  // rebuild child render node.
+  if (!isLayoutNode_) {
+    RebuildRenderContextTree();
+  }
+
+  /* Adjust components' position which have been set grid properties */
+  AdjustGridOffset();
 }
 
-RefPtr<LayoutWrapper> FrameNode::GetChildByIndex(uint32_t index, bool isCache)
-{
-    return frameProxy_->GetFrameNodeByIndex(index, false, isCache, false);
-}
-
-FrameNode* FrameNode::GetFrameNodeChildByIndex(uint32_t index, bool isCache, bool isExpand)
-{
-    auto frameNode = isExpand ? DynamicCast<FrameNode>(frameProxy_->GetFrameNodeByIndex(index, true, isCache, false))
-                              : DynamicCast<FrameNode>(UINode::GetFrameChildByIndexWithoutExpanded(index));
-    return RawPtr(frameNode);
-}
-
-int32_t FrameNode::GetChildTrueIndex(const RefPtr<LayoutWrapper>& child) const
-{
-    return frameProxy_->GetChildIndex(child);
-}
-
-uint32_t FrameNode::GetChildTrueTotalCount() const
-{
-    return frameProxy_->GetTotalCount();
-}
-
-ChildrenListWithGuard FrameNode::GetAllChildrenWithBuild(bool addToRenderTree)
-{
-    const auto& children = frameProxy_->GetAllFrameChildren();
-    {
-        auto guard = frameProxy_->GetGuard();
-        for (const auto& child : children) {
-            if (addToRenderTree) {
-                child->SetActive(true);
-            }
-            child->SetSkipSyncGeometryNode(SkipSyncGeometryNode());
-        }
+RefPtr<LayoutWrapper> FrameNode::GetOrCreateChildByIndex(uint32_t index,
+                                                         bool addToRenderTree,
+                                                         bool isCache) {
+  auto child =
+      frameProxy_->GetFrameNodeByIndex(index, true, isCache, addToRenderTree);
+  if (child) {
+    child->SetSkipSyncGeometryNode(SkipSyncGeometryNode());
+    if (addToRenderTree) {
+      child->SetActive(true);
     }
-
-    return children;
+  }
+  return child;
 }
 
-void FrameNode::RemoveAllChildInRenderTree()
-{
-    frameProxy_->RemoveAllChildInRenderTree();
+RefPtr<LayoutWrapper> FrameNode::GetChildByIndex(uint32_t index, bool isCache) {
+  return frameProxy_->GetFrameNodeByIndex(index, false, isCache, false);
 }
 
-void FrameNode::SetActiveChildRange(int32_t start, int32_t end, int32_t cacheStart, int32_t cacheEnd)
-{
-    frameProxy_->SetActiveChildRange(start, end, cacheStart, cacheEnd);
+FrameNode *FrameNode::GetFrameNodeChildByIndex(uint32_t index, bool isCache,
+                                               bool isExpand) {
+  auto frameNode =
+      isExpand ? DynamicCast<FrameNode>(frameProxy_->GetFrameNodeByIndex(
+                     index, true, isCache, false))
+               : DynamicCast<FrameNode>(
+                     UINode::GetFrameChildByIndexWithoutExpanded(index));
+  return RawPtr(frameNode);
+}
+
+int32_t FrameNode::GetChildTrueIndex(const RefPtr<LayoutWrapper> &child) const {
+  return frameProxy_->GetChildIndex(child);
+}
+
+uint32_t FrameNode::GetChildTrueTotalCount() const {
+  return frameProxy_->GetTotalCount();
+}
+
+ChildrenListWithGuard FrameNode::GetAllChildrenWithBuild(bool addToRenderTree) {
+  const auto &children = frameProxy_->GetAllFrameChildren();
+  {
+    auto guard = frameProxy_->GetGuard();
+    for (const auto &child : children) {
+      if (addToRenderTree) {
+        child->SetActive(true);
+      }
+      child->SetSkipSyncGeometryNode(SkipSyncGeometryNode());
+    }
+  }
+
+  return children;
+}
+
+void FrameNode::RemoveAllChildInRenderTree() {
+  frameProxy_->RemoveAllChildInRenderTree();
+}
+
+void FrameNode::SetActiveChildRange(int32_t start, int32_t end,
+                                    int32_t cacheStart, int32_t cacheEnd) {
+  frameProxy_->SetActiveChildRange(start, end, cacheStart, cacheEnd);
 }
 
 void FrameNode::SetActiveChildRange(
-    const std::optional<ActiveChildSets>& activeChildSets, const std::optional<ActiveChildRange>& activeChildRange)
-{
-    frameProxy_->SetActiveChildRange(activeChildSets, activeChildRange);
+    const std::optional<ActiveChildSets> &activeChildSets,
+    const std::optional<ActiveChildRange> &activeChildRange) {
+  frameProxy_->SetActiveChildRange(activeChildSets, activeChildRange);
 }
 
-void FrameNode::RecycleItemsByIndex(int32_t start, int32_t end)
-{
-    frameProxy_->RecycleItemsByIndex(start, end);
+void FrameNode::RecycleItemsByIndex(int32_t start, int32_t end) {
+  frameProxy_->RecycleItemsByIndex(start, end);
 }
 
-void FrameNode::RemoveChildInRenderTree(uint32_t index)
-{
-    frameProxy_->RemoveChildInRenderTree(index);
+void FrameNode::RemoveChildInRenderTree(uint32_t index) {
+  frameProxy_->RemoveChildInRenderTree(index);
 }
 
-bool FrameNode::SkipMeasureContent() const
-{
-    return layoutAlgorithm_->SkipMeasure();
+bool FrameNode::SkipMeasureContent() const {
+  return layoutAlgorithm_->SkipMeasure();
 }
 
-bool FrameNode::CheckNeedForceMeasureAndLayout()
-{
-    PropertyChangeFlag flag = layoutProperty_->GetPropertyChangeFlag();
-    return CheckNeedMeasure(flag) || CheckNeedLayout(flag);
+bool FrameNode::CheckNeedForceMeasureAndLayout() {
+  PropertyChangeFlag flag = layoutProperty_->GetPropertyChangeFlag();
+  return CheckNeedMeasure(flag) || CheckNeedLayout(flag);
 }
 
-OffsetF FrameNode::GetOffsetInScreen()
-{
-    auto frameOffset = GetPaintRectOffset();
-    auto pipelineContext = PipelineContext::GetCurrentContext();
-    CHECK_NULL_RETURN(pipelineContext, OffsetF(0.0f, 0.0f));
-    auto window = pipelineContext->GetWindow();
-    CHECK_NULL_RETURN(window, OffsetF(0.0f, 0.0f));
-    auto windowOffset = window->GetCurrentWindowRect().GetOffset();
-    frameOffset += OffsetT<float> { windowOffset.GetX(), windowOffset.GetY() };
-    return frameOffset;
+OffsetF FrameNode::GetOffsetInScreen() {
+  auto frameOffset = GetPaintRectOffset();
+  auto pipelineContext = PipelineContext::GetCurrentContext();
+  CHECK_NULL_RETURN(pipelineContext, OffsetF(0.0f, 0.0f));
+  auto window = pipelineContext->GetWindow();
+  CHECK_NULL_RETURN(window, OffsetF(0.0f, 0.0f));
+  auto windowOffset = window->GetCurrentWindowRect().GetOffset();
+  frameOffset += OffsetT<float>{windowOffset.GetX(), windowOffset.GetY()};
+  return frameOffset;
 }
 
-OffsetF FrameNode::GetOffsetInSubwindow(const OffsetF& subwindowOffset)
-{
-    auto frameOffset = GetOffsetInScreen();
-    frameOffset -= subwindowOffset;
-    return frameOffset;
+OffsetF FrameNode::GetOffsetInSubwindow(const OffsetF &subwindowOffset) {
+  auto frameOffset = GetOffsetInScreen();
+  frameOffset -= subwindowOffset;
+  return frameOffset;
 }
 
-RefPtr<PixelMap> FrameNode::GetPixelMap()
-{
-    auto gestureHub = GetOrCreateGestureEventHub();
-    CHECK_NULL_RETURN(gestureHub, nullptr);
-    RefPtr<PixelMap> pixelMap = gestureHub->GetPixelMap();
-    // if gesture already have pixel map return directly
-    if (pixelMap) {
-        return pixelMap;
-    }
-    CHECK_NULL_RETURN(renderContext_, nullptr);
-    pixelMap = renderContext_->GetThumbnailPixelMap();
-    gestureHub->SetPixelMap(pixelMap);
+RefPtr<PixelMap> FrameNode::GetPixelMap() {
+  auto gestureHub = GetOrCreateGestureEventHub();
+  CHECK_NULL_RETURN(gestureHub, nullptr);
+  RefPtr<PixelMap> pixelMap = gestureHub->GetPixelMap();
+  // if gesture already have pixel map return directly
+  if (pixelMap) {
     return pixelMap;
+  }
+  CHECK_NULL_RETURN(renderContext_, nullptr);
+  pixelMap = renderContext_->GetThumbnailPixelMap();
+  gestureHub->SetPixelMap(pixelMap);
+  return pixelMap;
 }
 
-float FrameNode::GetBaselineDistance() const
-{
-    const auto& children = frameProxy_->GetAllFrameChildren();
-    if (children.empty()) {
-        return geometryNode_->GetBaselineDistance();
+float FrameNode::GetBaselineDistance() const {
+  const auto &children = frameProxy_->GetAllFrameChildren();
+  if (children.empty()) {
+    return geometryNode_->GetBaselineDistance();
+  }
+  float distance = 0.0;
+  {
+    auto guard = frameProxy_->GetGuard();
+    for (const auto &child : children) {
+      float childBaseline = child->GetBaselineDistance();
+      distance = NearZero(distance) ? childBaseline
+                                    : std::min(distance, childBaseline);
     }
-    float distance = 0.0;
-    {
-        auto guard = frameProxy_->GetGuard();
-        for (const auto& child : children) {
-            float childBaseline = child->GetBaselineDistance();
-            distance = NearZero(distance) ? childBaseline : std::min(distance, childBaseline);
-        }
-    }
-    return distance;
+  }
+  return distance;
 }
 
-void FrameNode::MarkNeedSyncRenderTree(bool needRebuild)
-{
-    if (needRebuild) {
-        frameProxy_->ResetChildren(true);
-    }
-    needSyncRenderTree_ = true;
+void FrameNode::MarkNeedSyncRenderTree(bool needRebuild) {
+  if (needRebuild) {
+    frameProxy_->ResetChildren(true);
+  }
+  needSyncRenderTree_ = true;
 }
 
-RefPtr<UINode> FrameNode::GetFrameChildByIndex(uint32_t index, bool needBuild, bool isCache, bool addToRenderTree)
-{
-    if (index != 0) {
-        return nullptr;
-    }
-    return Claim(this);
+RefPtr<UINode> FrameNode::GetFrameChildByIndex(uint32_t index, bool needBuild,
+                                               bool isCache,
+                                               bool addToRenderTree) {
+  if (index != 0) {
+    return nullptr;
+  }
+  return Claim(this);
 }
 
-RefPtr<UINode> FrameNode::GetFrameChildByIndexWithoutExpanded(uint32_t index)
-{
-    return GetFrameChildByIndex(index, false);
+RefPtr<UINode> FrameNode::GetFrameChildByIndexWithoutExpanded(uint32_t index) {
+  return GetFrameChildByIndex(index, false);
 }
 
-const RefPtr<LayoutAlgorithmWrapper>& FrameNode::GetLayoutAlgorithm(bool needReset)
-{
-    if ((!layoutAlgorithm_ || (needReset && layoutAlgorithm_->IsExpire())) && pattern_) {
-        layoutAlgorithm_ = MakeRefPtr<LayoutAlgorithmWrapper>(pattern_->CreateLayoutAlgorithm());
-    }
-    if (needReset) {
-        layoutAlgorithm_->SetNeedMeasure();
-    }
-    return layoutAlgorithm_;
+const RefPtr<LayoutAlgorithmWrapper> &
+FrameNode::GetLayoutAlgorithm(bool needReset) {
+  if ((!layoutAlgorithm_ || (needReset && layoutAlgorithm_->IsExpire())) &&
+      pattern_) {
+    layoutAlgorithm_ =
+        MakeRefPtr<LayoutAlgorithmWrapper>(pattern_->CreateLayoutAlgorithm());
+  }
+  if (needReset) {
+    layoutAlgorithm_->SetNeedMeasure();
+  }
+  return layoutAlgorithm_;
 }
 
-void FrameNode::SetCacheCount(int32_t cacheCount, const std::optional<LayoutConstraintF>& itemConstraint)
-{
-    frameProxy_->SetCacheCount(cacheCount, itemConstraint);
+void FrameNode::SetCacheCount(
+    int32_t cacheCount,
+    const std::optional<LayoutConstraintF> &itemConstraint) {
+  frameProxy_->SetCacheCount(cacheCount, itemConstraint);
 }
 
-void FrameNode::LayoutOverlay()
-{
-    auto size = geometryNode_->GetFrameSize();
-    auto align = Alignment::TOP_LEFT;
-    Dimension offsetX, offsetY;
-    auto childLayoutProperty = overlayNode_->GetLayoutProperty();
-    childLayoutProperty->GetOverlayOffset(offsetX, offsetY);
-    auto offset = OffsetF(offsetX.ConvertToPx(), offsetY.ConvertToPx());
-    if (childLayoutProperty->GetPositionProperty()) {
-        align = childLayoutProperty->GetPositionProperty()->GetAlignment().value_or(align);
-    }
+void FrameNode::LayoutOverlay() {
+  auto size = geometryNode_->GetFrameSize();
+  auto align = Alignment::TOP_LEFT;
+  Dimension offsetX, offsetY;
+  auto childLayoutProperty = overlayNode_->GetLayoutProperty();
+  childLayoutProperty->GetOverlayOffset(offsetX, offsetY);
+  auto offset = OffsetF(offsetX.ConvertToPx(), offsetY.ConvertToPx());
+  if (childLayoutProperty->GetPositionProperty()) {
+    align = childLayoutProperty->GetPositionProperty()->GetAlignment().value_or(
+        align);
+  }
 
-    auto childSize = overlayNode_->GetGeometryNode()->GetMarginFrameSize();
-    auto translate = Alignment::GetAlignPosition(size, childSize, align) + offset;
-    overlayNode_->GetGeometryNode()->SetMarginFrameOffset(translate);
-    overlayNode_->Layout();
+  auto childSize = overlayNode_->GetGeometryNode()->GetMarginFrameSize();
+  auto translate = Alignment::GetAlignPosition(size, childSize, align) + offset;
+  overlayNode_->GetGeometryNode()->SetMarginFrameOffset(translate);
+  overlayNode_->Layout();
 }
 
-void FrameNode::DoRemoveChildInRenderTree(uint32_t index, bool isAll)
-{
-    isActive_ = false;
-    SetActive(false);
+void FrameNode::DoRemoveChildInRenderTree(uint32_t index, bool isAll) {
+  isActive_ = false;
+  SetActive(false);
 }
 
-void FrameNode::DoSetActiveChildRange(int32_t start, int32_t end, int32_t cacheStart, int32_t cacheEnd)
-{
-    if (start <= end) {
-        if (start > 0 || end < 0) {
-            SetActive(false);
-            SetJSViewActive(false);
-        } else {
-            SetJSViewActive(true);
-        }
+void FrameNode::DoSetActiveChildRange(int32_t start, int32_t end,
+                                      int32_t cacheStart, int32_t cacheEnd) {
+  if (start <= end) {
+    if (start > 0 || end < 0) {
+      SetActive(false);
+      SetJSViewActive(false);
     } else {
-        if (end < 0 && start > 0) {
-            SetActive(false);
-            SetJSViewActive(false);
-        } else {
-            SetJSViewActive(true);
-        }
+      SetJSViewActive(true);
     }
-}
-
-void FrameNode::OnInspectorIdUpdate(const std::string& id)
-{
-    renderContext_->UpdateNodeName(id);
-    ElementRegister::GetInstance()->AddFrameNodeByInspectorId(id, AceType::WeakClaim(this));
-    auto parent = GetAncestorNodeOfFrame();
-    if (parent && parent->GetTag() == V2::RELATIVE_CONTAINER_ETS_TAG) {
-        parent->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
-    }
-    if (Recorder::EventRecorder::Get().IsExposureRecordEnable()) {
-        if (exposureProcessor_) {
-            return;
-        }
-        auto* context = GetContext();
-        CHECK_NULL_VOID(context);
-        context->AddAfterRenderTask([weak = WeakClaim(this), inspectorId = id]() {
-            auto host = weak.Upgrade();
-            CHECK_NULL_VOID(host);
-            auto pageUrl = Recorder::GetPageUrlByNode(host);
-            host->exposureProcessor_ = MakeRefPtr<Recorder::ExposureProcessor>(pageUrl, inspectorId);
-            if (!host->exposureProcessor_->IsNeedRecord()) {
-                return;
-            }
-            host->RecordExposureInner();
-        });
-    }
-}
-
-void FrameNode::SetExposureProcessor(const RefPtr<Recorder::ExposureProcessor>& processor)
-{
-    if (exposureProcessor_ && exposureProcessor_->isListening()) {
-        return;
+  } else {
+    if (end < 0 && start > 0) {
+      SetActive(false);
+      SetJSViewActive(false);
     } else {
-        exposureProcessor_ = MakeRefPtr<Recorder::ExposureProcessor>(processor);
-        exposureProcessor_->SetContainerId(processor->GetContainerId());
+      SetJSViewActive(true);
     }
-    exposureProcessor_->OnVisibleChange(true, "");
-    RecordExposureInner();
+  }
 }
 
-void FrameNode::RecordExposureInner()
-{
-    auto pipeline = GetContext();
-    if (!pipeline) {
-        auto piplineRef = PipelineContext::GetContextByContainerId(exposureProcessor_->GetContainerId());
-        if (!piplineRef) {
-            pipeline = piplineRef.GetRawPtr();
-        }
+void FrameNode::OnInspectorIdUpdate(const std::string &id) {
+  renderContext_->UpdateNodeName(id);
+  ElementRegister::GetInstance()->AddFrameNodeByInspectorId(
+      id, AceType::WeakClaim(this));
+  auto parent = GetAncestorNodeOfFrame();
+  if (parent && parent->GetTag() == V2::RELATIVE_CONTAINER_ETS_TAG) {
+    parent->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
+  }
+  if (Recorder::EventRecorder::Get().IsExposureRecordEnable()) {
+    if (exposureProcessor_) {
+      return;
     }
-    CHECK_NULL_VOID(pipeline);
-    auto callback = [weak = WeakClaim(RawPtr(exposureProcessor_)), weakNode = WeakClaim(this)](
-                        bool visible, double ratio) {
-        auto processor = weak.Upgrade();
-        CHECK_NULL_VOID(processor);
-        if (!visible) {
-            auto host = weakNode.Upgrade();
-            auto param = host ? host->GetAutoEventParamValue("") : "";
-            processor->OnVisibleChange(false, param);
-        } else {
-            processor->OnVisibleChange(visible);
-        }
-    };
-    std::vector<double> ratios = { exposureProcessor_->GetRatio() };
-    pipeline->AddVisibleAreaChangeNode(Claim(this), ratios, callback, false);
-    exposureProcessor_->SetListenState(true);
-}
-
-void FrameNode::AddFrameNodeSnapshot(bool isHit, int32_t parentId, std::vector<RectF> responseRegionList)
-{
-    auto context = PipelineContext::GetCurrentContext();
+    auto *context = GetContext();
     CHECK_NULL_VOID(context);
-    auto eventMgr = context->GetEventManager();
-    CHECK_NULL_VOID(eventMgr);
-
-    FrameNodeSnapshot info = { .nodeId = GetId(),
-        .parentNodeId = parentId,
-        .tag = GetTag(),
-        .comId = propInspectorId_.value_or(""),
-        .monopolizeEvents = GetMonopolizeEvents(),
-        .isHit = isHit,
-        .hitTestMode = static_cast<int32_t>(GetHitTestMode()),
-        .responseRegionList = responseRegionList };
-    eventMgr->GetEventTreeRecord().AddFrameNodeSnapshot(std::move(info));
+    context->AddAfterRenderTask([weak = WeakClaim(this), inspectorId = id]() {
+      auto host = weak.Upgrade();
+      CHECK_NULL_VOID(host);
+      auto pageUrl = Recorder::GetPageUrlByNode(host);
+      host->exposureProcessor_ =
+          MakeRefPtr<Recorder::ExposureProcessor>(pageUrl, inspectorId);
+      if (!host->exposureProcessor_->IsNeedRecord()) {
+        return;
+      }
+      host->RecordExposureInner();
+    });
+  }
 }
 
-int32_t FrameNode::GetUiExtensionId()
-{
-    if (pattern_) {
-        return pattern_->GetUiExtensionId();
-    }
-    return -1;
+void FrameNode::SetExposureProcessor(
+    const RefPtr<Recorder::ExposureProcessor> &processor) {
+  if (exposureProcessor_ && exposureProcessor_->isListening()) {
+    return;
+  } else {
+    exposureProcessor_ = MakeRefPtr<Recorder::ExposureProcessor>(processor);
+    exposureProcessor_->SetContainerId(processor->GetContainerId());
+  }
+  exposureProcessor_->OnVisibleChange(true, "");
+  RecordExposureInner();
 }
 
-int64_t FrameNode::WrapExtensionAbilityId(int64_t extensionOffset, int64_t abilityId)
-{
-    if (pattern_) {
-        return pattern_->WrapExtensionAbilityId(extensionOffset, abilityId);
+void FrameNode::RecordExposureInner() {
+  auto pipeline = GetContext();
+  if (!pipeline) {
+    auto piplineRef = PipelineContext::GetContextByContainerId(
+        exposureProcessor_->GetContainerId());
+    if (!piplineRef) {
+      pipeline = piplineRef.GetRawPtr();
     }
-    return -1;
+  }
+  CHECK_NULL_VOID(pipeline);
+  auto callback = [weak = WeakClaim(RawPtr(exposureProcessor_)),
+                   weakNode = WeakClaim(this)](bool visible, double ratio) {
+    auto processor = weak.Upgrade();
+    CHECK_NULL_VOID(processor);
+    if (!visible) {
+      auto host = weakNode.Upgrade();
+      auto param = host ? host->GetAutoEventParamValue("") : "";
+      processor->OnVisibleChange(false, param);
+    } else {
+      processor->OnVisibleChange(visible);
+    }
+  };
+  std::vector<double> ratios = {exposureProcessor_->GetRatio()};
+  pipeline->AddVisibleAreaChangeNode(Claim(this), ratios, callback, false);
+  exposureProcessor_->SetListenState(true);
+}
+
+void FrameNode::AddFrameNodeSnapshot(bool isHit, int32_t parentId,
+                                     std::vector<RectF> responseRegionList) {
+  auto context = PipelineContext::GetCurrentContext();
+  CHECK_NULL_VOID(context);
+  auto eventMgr = context->GetEventManager();
+  CHECK_NULL_VOID(eventMgr);
+
+  FrameNodeSnapshot info = {.nodeId = GetId(),
+                            .parentNodeId = parentId,
+                            .tag = GetTag(),
+                            .comId = propInspectorId_.value_or(""),
+                            .monopolizeEvents = GetMonopolizeEvents(),
+                            .isHit = isHit,
+                            .hitTestMode =
+                                static_cast<int32_t>(GetHitTestMode()),
+                            .responseRegionList = responseRegionList};
+  eventMgr->GetEventTreeRecord().AddFrameNodeSnapshot(std::move(info));
+}
+
+int32_t FrameNode::GetUiExtensionId() {
+  if (pattern_) {
+    return pattern_->GetUiExtensionId();
+  }
+  return -1;
+}
+
+int64_t FrameNode::WrapExtensionAbilityId(int64_t extensionOffset,
+                                          int64_t abilityId) {
+  if (pattern_) {
+    return pattern_->WrapExtensionAbilityId(extensionOffset, abilityId);
+  }
+  return -1;
 }
 
 void FrameNode::SearchExtensionElementInfoByAccessibilityIdNG(
-    int64_t elementId, int32_t mode, int64_t offset, std::list<Accessibility::AccessibilityElementInfo>& output)
-{
-    if (pattern_) {
-        pattern_->SearchExtensionElementInfoByAccessibilityId(elementId, mode, offset, output);
-    }
+    int64_t elementId, int32_t mode, int64_t offset,
+    std::list<Accessibility::AccessibilityElementInfo> &output) {
+  if (pattern_) {
+    pattern_->SearchExtensionElementInfoByAccessibilityId(elementId, mode,
+                                                          offset, output);
+  }
 }
 
-void FrameNode::SearchElementInfosByTextNG(int64_t elementId, const std::string& text, int64_t offset,
-    std::list<Accessibility::AccessibilityElementInfo>& output)
-{
-    if (pattern_) {
-        pattern_->SearchElementInfosByText(elementId, text, offset, output);
-    }
+void FrameNode::SearchElementInfosByTextNG(
+    int64_t elementId, const std::string &text, int64_t offset,
+    std::list<Accessibility::AccessibilityElementInfo> &output) {
+  if (pattern_) {
+    pattern_->SearchElementInfosByText(elementId, text, offset, output);
+  }
 }
 
 void FrameNode::FindFocusedExtensionElementInfoNG(
-    int64_t elementId, int32_t focusType, int64_t offset, Accessibility::AccessibilityElementInfo& output)
-{
-    if (pattern_) {
-        pattern_->FindFocusedElementInfo(elementId, focusType, offset, output);
-    }
+    int64_t elementId, int32_t focusType, int64_t offset,
+    Accessibility::AccessibilityElementInfo &output) {
+  if (pattern_) {
+    pattern_->FindFocusedElementInfo(elementId, focusType, offset, output);
+  }
 }
 
 void FrameNode::FocusMoveSearchNG(
-    int64_t elementId, int32_t direction, int64_t offset, Accessibility::AccessibilityElementInfo& output)
-{
-    if (pattern_) {
-        pattern_->FocusMoveSearch(elementId, direction, offset, output);
-    }
+    int64_t elementId, int32_t direction, int64_t offset,
+    Accessibility::AccessibilityElementInfo &output) {
+  if (pattern_) {
+    pattern_->FocusMoveSearch(elementId, direction, offset, output);
+  }
 }
 
 bool FrameNode::TransferExecuteAction(
-    int64_t elementId, const std::map<std::string, std::string>& actionArguments, int32_t action, int64_t offset)
-{
-    bool isExecuted = false;
-    if (pattern_) {
-        isExecuted = pattern_->TransferExecuteAction(elementId, actionArguments, action, offset);
-    }
-    return isExecuted;
+    int64_t elementId,
+    const std::map<std::string, std::string> &actionArguments, int32_t action,
+    int64_t offset) {
+  bool isExecuted = false;
+  if (pattern_) {
+    isExecuted = pattern_->TransferExecuteAction(elementId, actionArguments,
+                                                 action, offset);
+  }
+  return isExecuted;
 }
 
-TouchResult FrameNode::GetOnChildTouchTestRet(const std::vector<TouchTestInfo>& touchInfo)
-{
-    TouchResult res;
-    res.strategy = TouchTestStrategy::DEFAULT;
+TouchResult
+FrameNode::GetOnChildTouchTestRet(const std::vector<TouchTestInfo> &touchInfo) {
+  TouchResult res;
+  res.strategy = TouchTestStrategy::DEFAULT;
 
-    auto func = GetOnTouchTestFunc();
-    if (func == nullptr) {
-        return res;
-    }
-    return func(touchInfo);
+  auto func = GetOnTouchTestFunc();
+  if (func == nullptr) {
+    return res;
+  }
+  return func(touchInfo);
 }
 
-OnChildTouchTestFunc FrameNode::GetOnTouchTestFunc()
-{
-    auto gestureHub = eventHub_->GetGestureEventHub();
-    if (gestureHub == nullptr) {
-        return nullptr;
-    }
-    auto& func = gestureHub->GetOnTouchTestFunc();
-    return func;
-}
-
-void FrameNode::CollectTouchInfos(
-    const PointF& globalPoint, const PointF& parentRevertPoint, std::vector<TouchTestInfo>& touchInfos)
-{
-    if (GetOnTouchTestFunc() == nullptr) {
-        return;
-    }
-
-    for (auto iter = frameChildren_.rbegin(); iter != frameChildren_.rend(); ++iter) {
-        const auto& child = iter->Upgrade();
-        if (!child) {
-            continue;
-        }
-
-        TouchTestInfo info;
-        if (!child->GetInspectorId().has_value()) {
-            continue;
-        }
-        info.id = child->GetInspectorId().value();
-        info.windowPoint = globalPoint;
-        info.currentCmpPoint = parentRevertPoint;
-
-        auto renderContext = child->GetRenderContext();
-        CHECK_NULL_VOID(renderContext);
-        auto origRect = renderContext->GetPaintRectWithoutTransform();
-        auto revertPoint = parentRevertPoint;
-        renderContext->GetPointWithRevert(revertPoint);
-        auto subRevertPoint = revertPoint - origRect.GetOffset();
-        info.subCmpPoint = subRevertPoint;
-
-        info.subRect = child->GetGeometryNode()->GetFrameRect();
-
-        touchInfos.emplace_back(info);
-    }
-}
-
-RefPtr<FrameNode> FrameNode::GetDispatchFrameNode(const TouchResult& touchRes)
-{
-    if (touchRes.strategy != TouchTestStrategy::FORWARD_COMPETITION &&
-        touchRes.strategy != TouchTestStrategy::FORWARD) {
-        return nullptr;
-    }
-
-    for (auto iter = frameChildren_.rbegin(); iter != frameChildren_.rend(); ++iter) {
-        const auto& child = iter->Upgrade();
-        if (!child) {
-            continue;
-        }
-        std::string id = child->GetInspectorId().value_or("");
-        if ((!touchRes.id.empty()) && (touchRes.id == id)) {
-            return child;
-        }
-    }
+OnChildTouchTestFunc FrameNode::GetOnTouchTestFunc() {
+  auto gestureHub = eventHub_->GetGestureEventHub();
+  if (gestureHub == nullptr) {
     return nullptr;
+  }
+  auto &func = gestureHub->GetOnTouchTestFunc();
+  return func;
 }
 
-OffsetF FrameNode::CalculateCachedTransformRelativeOffset(uint64_t nanoTimestamp)
-{
-    auto context = GetRenderContext();
-    CHECK_NULL_RETURN(context, OffsetF());
-    auto offset = context->GetPaintRectWithTransform().GetOffset();
+void FrameNode::CollectTouchInfos(const PointF &globalPoint,
+                                  const PointF &parentRevertPoint,
+                                  std::vector<TouchTestInfo> &touchInfos) {
+  if (GetOnTouchTestFunc() == nullptr) {
+    return;
+  }
 
-    auto parent = GetAncestorNodeOfFrame(true);
-    if (parent) {
-        auto parentTimestampOffset = parent->GetCachedTransformRelativeOffset();
-        if (parentTimestampOffset.first == nanoTimestamp) {
-            auto result = offset + parentTimestampOffset.second;
-            SetCachedTransformRelativeOffset({ nanoTimestamp, result });
-            return result;
-        } else {
-            auto result = offset + parent->CalculateCachedTransformRelativeOffset(nanoTimestamp);
-            SetCachedTransformRelativeOffset({ nanoTimestamp, result });
-            return result;
-        }
-    } else {
-        SetCachedTransformRelativeOffset({ nanoTimestamp, offset });
-        return offset;
+  for (auto iter = frameChildren_.rbegin(); iter != frameChildren_.rend();
+       ++iter) {
+    const auto &child = iter->Upgrade();
+    if (!child) {
+      continue;
     }
 
+    TouchTestInfo info;
+    if (!child->GetInspectorId().has_value()) {
+      continue;
+    }
+    info.id = child->GetInspectorId().value();
+    info.windowPoint = globalPoint;
+    info.currentCmpPoint = parentRevertPoint;
+
+    auto renderContext = child->GetRenderContext();
+    CHECK_NULL_VOID(renderContext);
+    auto origRect = renderContext->GetPaintRectWithoutTransform();
+    auto revertPoint = parentRevertPoint;
+    renderContext->GetPointWithRevert(revertPoint);
+    auto subRevertPoint = revertPoint - origRect.GetOffset();
+    info.subCmpPoint = subRevertPoint;
+
+    info.subRect = child->GetGeometryNode()->GetFrameRect();
+
+    touchInfos.emplace_back(info);
+  }
+}
+
+RefPtr<FrameNode> FrameNode::GetDispatchFrameNode(const TouchResult &touchRes) {
+  if (touchRes.strategy != TouchTestStrategy::FORWARD_COMPETITION &&
+      touchRes.strategy != TouchTestStrategy::FORWARD) {
+    return nullptr;
+  }
+
+  for (auto iter = frameChildren_.rbegin(); iter != frameChildren_.rend();
+       ++iter) {
+    const auto &child = iter->Upgrade();
+    if (!child) {
+      continue;
+    }
+    std::string id = child->GetInspectorId().value_or("");
+    if ((!touchRes.id.empty()) && (touchRes.id == id)) {
+      return child;
+    }
+  }
+  return nullptr;
+}
+
+OffsetF
+FrameNode::CalculateCachedTransformRelativeOffset(uint64_t nanoTimestamp) {
+  auto context = GetRenderContext();
+  CHECK_NULL_RETURN(context, OffsetF());
+  auto offset = context->GetPaintRectWithTransform().GetOffset();
+
+  auto parent = GetAncestorNodeOfFrame(true);
+  if (parent) {
+    auto parentTimestampOffset = parent->GetCachedTransformRelativeOffset();
+    if (parentTimestampOffset.first == nanoTimestamp) {
+      auto result = offset + parentTimestampOffset.second;
+      SetCachedTransformRelativeOffset({nanoTimestamp, result});
+      return result;
+    } else {
+      auto result = offset + parent->CalculateCachedTransformRelativeOffset(
+                                 nanoTimestamp);
+      SetCachedTransformRelativeOffset({nanoTimestamp, result});
+      return result;
+    }
+  } else {
+    SetCachedTransformRelativeOffset({nanoTimestamp, offset});
     return offset;
+  }
+
+  return offset;
 }
 
-OffsetF FrameNode::CalculateOffsetRelativeToWindow(uint64_t nanoTimestamp)
-{
-    auto currOffset = geometryNode_->GetFrameOffset();
-    if (renderContext_ && renderContext_->GetPositionProperty()) {
-        if (renderContext_->GetPositionProperty()->HasPosition()) {
-            auto renderPosition =
-                ContextPositionConvertToPX(renderContext_, layoutProperty_->GetLayoutConstraint()->percentReference);
-            currOffset.SetX(static_cast<float>(renderPosition.first));
-            currOffset.SetY(static_cast<float>(renderPosition.second));
-        }
+OffsetF FrameNode::CalculateOffsetRelativeToWindow(uint64_t nanoTimestamp) {
+  auto currOffset = geometryNode_->GetFrameOffset();
+  if (renderContext_ && renderContext_->GetPositionProperty()) {
+    if (renderContext_->GetPositionProperty()->HasPosition()) {
+      auto renderPosition = ContextPositionConvertToPX(
+          renderContext_,
+          layoutProperty_->GetLayoutConstraint()->percentReference);
+      currOffset.SetX(static_cast<float>(renderPosition.first));
+      currOffset.SetY(static_cast<float>(renderPosition.second));
     }
+  }
 
-    auto parent = GetAncestorNodeOfFrame(true);
-    if (parent) {
-        auto parentTimestampOffset = parent->GetCachedGlobalOffset();
-        if (parentTimestampOffset.first == nanoTimestamp) {
-            auto result = currOffset + parentTimestampOffset.second;
-            SetCachedGlobalOffset({ nanoTimestamp, result });
-            return result;
-        } else {
-            auto result = currOffset + parent->CalculateOffsetRelativeToWindow(nanoTimestamp);
-            SetCachedGlobalOffset({ nanoTimestamp, result });
-            return result;
-        }
+  auto parent = GetAncestorNodeOfFrame(true);
+  if (parent) {
+    auto parentTimestampOffset = parent->GetCachedGlobalOffset();
+    if (parentTimestampOffset.first == nanoTimestamp) {
+      auto result = currOffset + parentTimestampOffset.second;
+      SetCachedGlobalOffset({nanoTimestamp, result});
+      return result;
     } else {
-        SetCachedGlobalOffset({ nanoTimestamp, currOffset });
-        return currOffset;
+      auto result =
+          currOffset + parent->CalculateOffsetRelativeToWindow(nanoTimestamp);
+      SetCachedGlobalOffset({nanoTimestamp, result});
+      return result;
     }
+  } else {
+    SetCachedGlobalOffset({nanoTimestamp, currOffset});
+    return currOffset;
+  }
 }
 
-RefPtr<FrameNode> FrameNode::GetNodeContainer()
-{
-    if (GetTag() == V2::NODE_CONTAINER_ETS_TAG) {
-        return Claim(this);
-    }
-    auto parent = GetParent();
-    while (parent && parent->GetTag() != V2::NODE_CONTAINER_ETS_TAG) {
-        parent = parent->GetParent();
-    }
-    return AceType::DynamicCast<FrameNode>(parent);
+RefPtr<FrameNode> FrameNode::GetNodeContainer() {
+  if (GetTag() == V2::NODE_CONTAINER_ETS_TAG) {
+    return Claim(this);
+  }
+  auto parent = GetParent();
+  while (parent && parent->GetTag() != V2::NODE_CONTAINER_ETS_TAG) {
+    parent = parent->GetParent();
+  }
+  return AceType::DynamicCast<FrameNode>(parent);
 }
 
-void FrameNode::InitLastArea()
-{
-    if (!lastFrameRect_) {
-        lastFrameRect_ = std::make_unique<RectF>();
+void FrameNode::InitLastArea() {
+  if (!lastFrameRect_) {
+    lastFrameRect_ = std::make_unique<RectF>();
+  }
+  if (!lastParentOffsetToWindow_) {
+    lastParentOffsetToWindow_ = std::make_unique<OffsetF>();
+  }
+}
+
+bool FrameNode::SetParentLayoutConstraint(const SizeF &size) const {
+  LayoutConstraintF layoutConstraint;
+  layoutConstraint.UpdatePercentReference(size);
+  layoutConstraint.UpdateMaxSizeWithCheck(size);
+  layoutConstraint.UpdateIllegalParentIdealSizeWithCheck(OptionalSize(size));
+  layoutProperty_->UpdateParentLayoutConstraint(layoutConstraint);
+  return true;
+}
+
+void FrameNode::ForceSyncGeometryNode() {
+  CHECK_NULL_VOID(renderContext_);
+  oldGeometryNode_.Reset();
+  renderContext_->SavePaintRect();
+  renderContext_->SyncGeometryProperties(RawPtr(geometryNode_));
+}
+
+const std::pair<uint64_t, OffsetF> &FrameNode::GetCachedGlobalOffset() const {
+  return cachedGlobalOffset_;
+}
+
+void FrameNode::SetCachedGlobalOffset(
+    const std::pair<uint64_t, OffsetF> &timestampOffset) {
+  cachedGlobalOffset_ = timestampOffset;
+}
+const std::pair<uint64_t, OffsetF> &
+FrameNode::GetCachedTransformRelativeOffset() const {
+  return cachedTransformRelativeOffset_;
+}
+
+void FrameNode::SetCachedTransformRelativeOffset(
+    const std::pair<uint64_t, OffsetF> &timestampOffset) {
+  cachedTransformRelativeOffset_ = timestampOffset;
+}
+
+void FrameNode::PaintDebugBoundary(bool flag) {
+  if (!isActive_) {
+    return;
+  }
+  if (renderContext_) {
+    renderContext_->PaintDebugBoundary(flag);
+  }
+}
+
+HitTestMode FrameNode::TriggerOnTouchIntercept(const TouchEvent &touchEvent) {
+  auto gestureHub = eventHub_->GetGestureEventHub();
+  CHECK_NULL_RETURN(gestureHub, HitTestMode::HTMDEFAULT);
+  auto onTouchIntercept = gestureHub->GetOnTouchIntercept();
+  CHECK_NULL_RETURN(onTouchIntercept, HitTestMode::HTMDEFAULT);
+  TouchEventInfo event("touchEvent");
+  event.SetTimeStamp(touchEvent.time);
+  event.SetDeviceId(touchEvent.deviceId);
+  event.SetPointerEvent(touchEvent.pointerEvent);
+  TouchLocationInfo changedInfo("onTouch", touchEvent.originalId);
+  PointF lastLocalPoint(touchEvent.x, touchEvent.y);
+  NGGestureRecognizer::Transform(lastLocalPoint, Claim(this), false, false);
+  auto localX = static_cast<float>(lastLocalPoint.GetX());
+  auto localY = static_cast<float>(lastLocalPoint.GetY());
+  changedInfo.SetLocalLocation(Offset(localX, localY));
+  changedInfo.SetGlobalLocation(Offset(touchEvent.x, touchEvent.y));
+  changedInfo.SetScreenLocation(Offset(touchEvent.screenX, touchEvent.screenY));
+  changedInfo.SetTouchType(touchEvent.type);
+  changedInfo.SetForce(touchEvent.force);
+  if (touchEvent.tiltX.has_value()) {
+    changedInfo.SetTiltX(touchEvent.tiltX.value());
+  }
+  if (touchEvent.tiltY.has_value()) {
+    changedInfo.SetTiltY(touchEvent.tiltY.value());
+  }
+  changedInfo.SetSourceTool(touchEvent.sourceTool);
+  event.AddChangedTouchLocationInfo(std::move(changedInfo));
+
+  AddTouchEventAllFingersInfo(event, touchEvent);
+  event.SetSourceDevice(touchEvent.sourceType);
+  event.SetForce(touchEvent.force);
+  if (touchEvent.tiltX.has_value()) {
+    event.SetTiltX(touchEvent.tiltX.value());
+  }
+  if (touchEvent.tiltY.has_value()) {
+    event.SetTiltY(touchEvent.tiltY.value());
+  }
+  event.SetSourceTool(touchEvent.sourceTool);
+  auto result = onTouchIntercept(event);
+  SetHitTestMode(result);
+  return result;
+}
+
+void FrameNode::AddTouchEventAllFingersInfo(TouchEventInfo &event,
+                                            const TouchEvent &touchEvent) {
+  // all fingers collection
+  for (const auto &item : touchEvent.pointers) {
+    float globalX = item.x;
+    float globalY = item.y;
+    float screenX = item.screenX;
+    float screenY = item.screenY;
+    PointF localPoint(globalX, globalY);
+    NGGestureRecognizer::Transform(localPoint, Claim(this), false, false);
+    auto localX = static_cast<float>(localPoint.GetX());
+    auto localY = static_cast<float>(localPoint.GetY());
+    TouchLocationInfo info("onTouch", item.originalId);
+    info.SetGlobalLocation(Offset(globalX, globalY));
+    info.SetLocalLocation(Offset(localX, localY));
+    info.SetScreenLocation(Offset(screenX, screenY));
+    info.SetTouchType(touchEvent.type);
+    info.SetForce(item.force);
+    if (item.tiltX.has_value()) {
+      info.SetTiltX(item.tiltX.value());
     }
-    if (!lastParentOffsetToWindow_) {
-        lastParentOffsetToWindow_ = std::make_unique<OffsetF>();
+    if (item.tiltY.has_value()) {
+      info.SetTiltY(item.tiltY.value());
     }
+    info.SetSourceTool(item.sourceTool);
+    event.AddTouchLocationInfo(std::move(info));
+  }
 }
 
-bool FrameNode::SetParentLayoutConstraint(const SizeF& size) const
-{
-    LayoutConstraintF layoutConstraint;
-    layoutConstraint.UpdatePercentReference(size);
-    layoutConstraint.UpdateMaxSizeWithCheck(size);
-    layoutConstraint.UpdateIllegalParentIdealSizeWithCheck(OptionalSize(size));
-    layoutProperty_->UpdateParentLayoutConstraint(layoutConstraint);
-    return true;
+void FrameNode::ChangeSensitiveStyle(bool isSensitive) {
+  pattern_->OnSensitiveStyleChange(isSensitive);
 }
 
-void FrameNode::ForceSyncGeometryNode()
-{
-    CHECK_NULL_VOID(renderContext_);
-    oldGeometryNode_.Reset();
-    renderContext_->SavePaintRect();
-    renderContext_->SyncGeometryProperties(RawPtr(geometryNode_));
+void FrameNode::AttachContext(PipelineContext *context, bool recursive) {
+  UINode::AttachContext(context, recursive);
+  eventHub_->OnAttachContext(context);
+  pattern_->OnAttachContext(context);
 }
 
-const std::pair<uint64_t, OffsetF>& FrameNode::GetCachedGlobalOffset() const
-{
-    return cachedGlobalOffset_;
+void FrameNode::DetachContext(bool recursive) {
+  CHECK_NULL_VOID(context_);
+  pattern_->OnDetachContext(context_);
+  eventHub_->OnDetachContext(context_);
+  UINode::DetachContext(recursive);
 }
 
-void FrameNode::SetCachedGlobalOffset(const std::pair<uint64_t, OffsetF>& timestampOffset)
-{
-    cachedGlobalOffset_ = timestampOffset;
-}
-const std::pair<uint64_t, OffsetF>& FrameNode::GetCachedTransformRelativeOffset() const
-{
-    return cachedTransformRelativeOffset_;
-}
-
-void FrameNode::SetCachedTransformRelativeOffset(const std::pair<uint64_t, OffsetF>& timestampOffset)
-{
-    cachedTransformRelativeOffset_ = timestampOffset;
-}
-
-void FrameNode::PaintDebugBoundary(bool flag)
-{
-    if (!isActive_) {
-        return;
-    }
-    if (renderContext_) {
-        renderContext_->PaintDebugBoundary(flag);
-    }
-}
-
-HitTestMode FrameNode::TriggerOnTouchIntercept(const TouchEvent& touchEvent)
-{
-    auto gestureHub = eventHub_->GetGestureEventHub();
-    CHECK_NULL_RETURN(gestureHub, HitTestMode::HTMDEFAULT);
-    auto onTouchIntercept = gestureHub->GetOnTouchIntercept();
-    CHECK_NULL_RETURN(onTouchIntercept, HitTestMode::HTMDEFAULT);
-    TouchEventInfo event("touchEvent");
-    event.SetTimeStamp(touchEvent.time);
-    event.SetDeviceId(touchEvent.deviceId);
-    event.SetPointerEvent(touchEvent.pointerEvent);
-    TouchLocationInfo changedInfo("onTouch", touchEvent.originalId);
-    PointF lastLocalPoint(touchEvent.x, touchEvent.y);
-    NGGestureRecognizer::Transform(lastLocalPoint, Claim(this), false, false);
-    auto localX = static_cast<float>(lastLocalPoint.GetX());
-    auto localY = static_cast<float>(lastLocalPoint.GetY());
-    changedInfo.SetLocalLocation(Offset(localX, localY));
-    changedInfo.SetGlobalLocation(Offset(touchEvent.x, touchEvent.y));
-    changedInfo.SetScreenLocation(Offset(touchEvent.screenX, touchEvent.screenY));
-    changedInfo.SetTouchType(touchEvent.type);
-    changedInfo.SetForce(touchEvent.force);
-    if (touchEvent.tiltX.has_value()) {
-        changedInfo.SetTiltX(touchEvent.tiltX.value());
-    }
-    if (touchEvent.tiltY.has_value()) {
-        changedInfo.SetTiltY(touchEvent.tiltY.value());
-    }
-    changedInfo.SetSourceTool(touchEvent.sourceTool);
-    event.AddChangedTouchLocationInfo(std::move(changedInfo));
-
-    AddTouchEventAllFingersInfo(event, touchEvent);
-    event.SetSourceDevice(touchEvent.sourceType);
-    event.SetForce(touchEvent.force);
-    if (touchEvent.tiltX.has_value()) {
-        event.SetTiltX(touchEvent.tiltX.value());
-    }
-    if (touchEvent.tiltY.has_value()) {
-        event.SetTiltY(touchEvent.tiltY.value());
-    }
-    event.SetSourceTool(touchEvent.sourceTool);
-    auto result = onTouchIntercept(event);
-    SetHitTestMode(result);
-    return result;
-}
-
-void FrameNode::AddTouchEventAllFingersInfo(TouchEventInfo& event, const TouchEvent& touchEvent)
-{
-    // all fingers collection
-    for (const auto& item : touchEvent.pointers) {
-        float globalX = item.x;
-        float globalY = item.y;
-        float screenX = item.screenX;
-        float screenY = item.screenY;
-        PointF localPoint(globalX, globalY);
-        NGGestureRecognizer::Transform(localPoint, Claim(this), false, false);
-        auto localX = static_cast<float>(localPoint.GetX());
-        auto localY = static_cast<float>(localPoint.GetY());
-        TouchLocationInfo info("onTouch", item.originalId);
-        info.SetGlobalLocation(Offset(globalX, globalY));
-        info.SetLocalLocation(Offset(localX, localY));
-        info.SetScreenLocation(Offset(screenX, screenY));
-        info.SetTouchType(touchEvent.type);
-        info.SetForce(item.force);
-        if (item.tiltX.has_value()) {
-            info.SetTiltX(item.tiltX.value());
-        }
-        if (item.tiltY.has_value()) {
-            info.SetTiltY(item.tiltY.value());
-        }
-        info.SetSourceTool(item.sourceTool);
-        event.AddTouchLocationInfo(std::move(info));
-    }
-}
-
-void FrameNode::ChangeSensitiveStyle(bool isSensitive)
-{
-    pattern_->OnSensitiveStyleChange(isSensitive);
-}
-
-void FrameNode::AttachContext(PipelineContext* context, bool recursive)
-{
-    UINode::AttachContext(context, recursive);
-    eventHub_->OnAttachContext(context);
-    pattern_->OnAttachContext(context);
-}
-
-void FrameNode::DetachContext(bool recursive)
-{
-    CHECK_NULL_VOID(context_);
-    pattern_->OnDetachContext(context_);
-    eventHub_->OnDetachContext(context_);
-    UINode::DetachContext(recursive);
-}
-
-RectF FrameNode::ApplyFrameNodeTranformToRect(const RectF& rect, const RefPtr<FrameNode>& parent) const
-{
-    RectF newRect = rect;
-    if (!parent) {
-        return newRect;
-    }
-
-    auto parentRenderContext = parent->GetRenderContext();
-    if (!parentRenderContext) {
-        return newRect;
-    }
-
-    auto parentScale = parentRenderContext->GetTransformScale();
-    auto offset = rect.GetOffset();
-    if (parentScale) {
-        newRect.SetWidth(rect.Width() * parentScale.value().x);
-        newRect.SetHeight(rect.Height() * parentScale.value().y);
-        offset = OffsetF(offset.GetX() * parentScale.value().x, offset.GetY() * parentScale.value().y);
-    }
-    offset += parentRenderContext->GetPaintRectWithTransform().GetOffset();
-    newRect.SetOffset(offset);
+RectF FrameNode::ApplyFrameNodeTranformToRect(
+    const RectF &rect, const RefPtr<FrameNode> &parent) const {
+  RectF newRect = rect;
+  if (!parent) {
     return newRect;
+  }
+
+  auto parentRenderContext = parent->GetRenderContext();
+  if (!parentRenderContext) {
+    return newRect;
+  }
+
+  auto parentScale = parentRenderContext->GetTransformScale();
+  auto offset = rect.GetOffset();
+  if (parentScale) {
+    newRect.SetWidth(rect.Width() * parentScale.value().x);
+    newRect.SetHeight(rect.Height() * parentScale.value().y);
+    offset = OffsetF(offset.GetX() * parentScale.value().x,
+                     offset.GetY() * parentScale.value().y);
+  }
+  offset += parentRenderContext->GetPaintRectWithTransform().GetOffset();
+  newRect.SetOffset(offset);
+  return newRect;
 }
 
-void FrameNode::GetVisibleRect(RectF& visibleRect, RectF& frameRect) const
-{
-    visibleRect = GetPaintRectWithTransform();
-    frameRect = visibleRect;
-    RefPtr<FrameNode> parentUi = GetAncestorNodeOfFrame(true);
-    if (!parentUi) {
-        visibleRect.SetWidth(0.0f);
-        visibleRect.SetHeight(0.0f);
-        return;
+void FrameNode::GetVisibleRect(RectF &visibleRect, RectF &frameRect) const {
+  visibleRect = GetPaintRectWithTransform();
+  frameRect = visibleRect;
+  RefPtr<FrameNode> parentUi = GetAncestorNodeOfFrame(true);
+  if (!parentUi) {
+    visibleRect.SetWidth(0.0f);
+    visibleRect.SetHeight(0.0f);
+    return;
+  }
+  while (parentUi) {
+    visibleRect = ApplyFrameNodeTranformToRect(visibleRect, parentUi);
+    auto parentRect = parentUi->GetPaintRectWithTransform();
+    visibleRect = visibleRect.Constrain(parentRect);
+    if (visibleRect.IsEmpty()) {
+      return;
     }
-    while (parentUi) {
-        visibleRect = ApplyFrameNodeTranformToRect(visibleRect, parentUi);
-        auto parentRect = parentUi->GetPaintRectWithTransform();
-        visibleRect = visibleRect.Constrain(parentRect);
-        if (visibleRect.IsEmpty()) {
-            return;
-        }
-        frameRect = ApplyFrameNodeTranformToRect(frameRect, parentUi);
-        parentUi = parentUi->GetAncestorNodeOfFrame(true);
+    frameRect = ApplyFrameNodeTranformToRect(frameRect, parentUi);
+    parentUi = parentUi->GetAncestorNodeOfFrame(true);
+  }
+}
+
+bool FrameNode::AllowVisibleAreaCheck() const {
+  return IsOnMainTree() || (pattern_ && pattern_->AllowVisibleAreaCheck());
+}
+
+void FrameNode::GetVisibleRectWithClip(RectF &visibleRect,
+                                       RectF &visibleInnerRect,
+                                       RectF &frameRect) const {
+  visibleRect = GetPaintRectWithTransform();
+  frameRect = visibleRect;
+  visibleInnerRect = visibleRect;
+  RefPtr<FrameNode> parentUi = GetAncestorNodeOfFrame(true);
+  if (!AllowVisibleAreaCheck() || !parentUi || IsFrameDisappear()) {
+    visibleRect.SetWidth(0.0f);
+    visibleRect.SetHeight(0.0f);
+    visibleInnerRect.SetWidth(0.0f);
+    visibleInnerRect.SetHeight(0.0f);
+    return;
+  }
+
+  while (parentUi) {
+    visibleRect = ApplyFrameNodeTranformToRect(visibleRect, parentUi);
+    auto parentRect = parentUi->GetPaintRectWithTransform();
+    if (!visibleRect.IsEmpty()) {
+      visibleRect = visibleRect.Constrain(parentRect);
     }
-}
 
-bool FrameNode::AllowVisibleAreaCheck() const
-{
-    return IsOnMainTree() || (pattern_ && pattern_->AllowVisibleAreaCheck());
-}
+    if (isCalculateInnerVisibleRectClip_) {
+      visibleInnerRect =
+          ApplyFrameNodeTranformToRect(visibleInnerRect, parentUi);
+      auto parentContext = parentUi->GetRenderContext();
+      if (!visibleInnerRect.IsEmpty() &&
+          ((parentContext && parentContext->GetClipEdge().value_or(false)) ||
+           parentUi->IsWindowBoundary() ||
+           parentUi->GetTag() == V2::ROOT_ETS_TAG)) {
+        visibleInnerRect = visibleInnerRect.Constrain(parentRect);
+      }
+    }
 
-void FrameNode::GetVisibleRectWithClip(RectF& visibleRect, RectF& visibleInnerRect, RectF& frameRect) const
-{
-    visibleRect = GetPaintRectWithTransform();
-    frameRect = visibleRect;
+    if (visibleRect.IsEmpty() &&
+        (!isCalculateInnerVisibleRectClip_ || visibleInnerRect.IsEmpty())) {
+      visibleInnerRect = visibleRect;
+      return;
+    }
+    frameRect = ApplyFrameNodeTranformToRect(frameRect, parentUi);
+    parentUi = parentUi->GetAncestorNodeOfFrame(true);
+  }
+
+  if (!isCalculateInnerVisibleRectClip_) {
     visibleInnerRect = visibleRect;
-    RefPtr<FrameNode> parentUi = GetAncestorNodeOfFrame(true);
-    if (!AllowVisibleAreaCheck() || !parentUi || IsFrameDisappear()) {
-        visibleRect.SetWidth(0.0f);
-        visibleRect.SetHeight(0.0f);
-        visibleInnerRect.SetWidth(0.0f);
-        visibleInnerRect.SetHeight(0.0f);
-        return;
-    }
-
-    while (parentUi) {
-        visibleRect = ApplyFrameNodeTranformToRect(visibleRect, parentUi);
-        auto parentRect = parentUi->GetPaintRectWithTransform();
-        if (!visibleRect.IsEmpty()) {
-            visibleRect = visibleRect.Constrain(parentRect);
-        }
-
-        if (isCalculateInnerVisibleRectClip_) {
-            visibleInnerRect = ApplyFrameNodeTranformToRect(visibleInnerRect, parentUi);
-            auto parentContext = parentUi->GetRenderContext();
-            if (!visibleInnerRect.IsEmpty() && ((parentContext && parentContext->GetClipEdge().value_or(false)) ||
-                parentUi->IsWindowBoundary() || parentUi->GetTag() == V2::ROOT_ETS_TAG)) {
-                visibleInnerRect = visibleInnerRect.Constrain(parentRect);
-            }
-        }
-
-        if (visibleRect.IsEmpty() && (!isCalculateInnerVisibleRectClip_ || visibleInnerRect.IsEmpty())) {
-            visibleInnerRect = visibleRect;
-            return;
-        }
-        frameRect = ApplyFrameNodeTranformToRect(frameRect, parentUi);
-        parentUi = parentUi->GetAncestorNodeOfFrame(true);
-    }
-
-    if (!isCalculateInnerVisibleRectClip_) {
-        visibleInnerRect = visibleRect;
-    }
+  }
 }
 
-CacheVisibleRectResult FrameNode::GetCacheVisibleRect(uint64_t timestamp)
-{
-    RefPtr<FrameNode> parentUi = GetAncestorNodeOfFrame(true);
-    auto rectToParent = GetPaintRectWithTransform();
-    auto scale = GetTransformScale();
+CacheVisibleRectResult FrameNode::GetCacheVisibleRect(uint64_t timestamp) {
+  RefPtr<FrameNode> parentUi = GetAncestorNodeOfFrame(true);
+  auto rectToParent = GetPaintRectWithTransform();
+  auto scale = GetTransformScale();
 
-    if (!parentUi || IsWindowBoundary()) {
-        cachedVisibleRectResult_ = {timestamp,
-            {rectToParent.GetOffset(), rectToParent, rectToParent, scale, rectToParent, rectToParent}};
-        return cachedVisibleRectResult_.second;
-    }
+  if (!parentUi || IsWindowBoundary()) {
+    cachedVisibleRectResult_ = {timestamp,
+                                {rectToParent.GetOffset(), rectToParent,
+                                 rectToParent, scale, rectToParent,
+                                 rectToParent}};
+    return cachedVisibleRectResult_.second;
+  }
 
-    if (parentUi->cachedVisibleRectResult_.first == timestamp) {
-        auto parentCacheVisibleRectResult = parentUi->cachedVisibleRectResult_.second;
-        return CalculateCacheVisibleRect(parentCacheVisibleRectResult, parentUi, rectToParent, scale, timestamp);
-    }
+  if (parentUi->cachedVisibleRectResult_.first == timestamp) {
+    auto parentCacheVisibleRectResult =
+        parentUi->cachedVisibleRectResult_.second;
+    return CalculateCacheVisibleRect(parentCacheVisibleRectResult, parentUi,
+                                     rectToParent, scale, timestamp);
+  }
 
-    CacheVisibleRectResult parentCacheVisibleRectResult = parentUi->GetCacheVisibleRect(timestamp);
-    return CalculateCacheVisibleRect(parentCacheVisibleRectResult, parentUi, rectToParent, scale, timestamp);
+  CacheVisibleRectResult parentCacheVisibleRectResult =
+      parentUi->GetCacheVisibleRect(timestamp);
+  return CalculateCacheVisibleRect(parentCacheVisibleRectResult, parentUi,
+                                   rectToParent, scale, timestamp);
 }
 
-CacheVisibleRectResult FrameNode::CalculateCacheVisibleRect(CacheVisibleRectResult& parentCacheVisibleRect,
-    const RefPtr<FrameNode>& parentUi, RectF& rectToParent, VectorF scale, uint64_t timestamp)
-{
-    auto parentRenderContext = parentUi->GetRenderContext();
-    OffsetF windowOffset;
-    auto offset = rectToParent.GetOffset();
-    if (parentRenderContext && parentRenderContext->GetTransformScale()) {
-        auto parentScale = parentRenderContext->GetTransformScale();
-        offset = OffsetF(offset.GetX() * parentScale.value().x, offset.GetY() * parentScale.value().y);
-    }
-    windowOffset = parentCacheVisibleRect.windowOffset + offset;
+CacheVisibleRectResult FrameNode::CalculateCacheVisibleRect(
+    CacheVisibleRectResult &parentCacheVisibleRect,
+    const RefPtr<FrameNode> &parentUi, RectF &rectToParent, VectorF scale,
+    uint64_t timestamp) {
+  auto parentRenderContext = parentUi->GetRenderContext();
+  OffsetF windowOffset;
+  auto offset = rectToParent.GetOffset();
+  if (parentRenderContext && parentRenderContext->GetTransformScale()) {
+    auto parentScale = parentRenderContext->GetTransformScale();
+    offset = OffsetF(offset.GetX() * parentScale.value().x,
+                     offset.GetY() * parentScale.value().y);
+  }
+  windowOffset = parentCacheVisibleRect.windowOffset + offset;
 
-    RectF rect;
-    rect.SetOffset(windowOffset);
-    rect.SetWidth(rectToParent.Width() * parentCacheVisibleRect.cumulativeScale.x);
-    rect.SetHeight(rectToParent.Height() * parentCacheVisibleRect.cumulativeScale.y);
+  RectF rect;
+  rect.SetOffset(windowOffset);
+  rect.SetWidth(rectToParent.Width() *
+                parentCacheVisibleRect.cumulativeScale.x);
+  rect.SetHeight(rectToParent.Height() *
+                 parentCacheVisibleRect.cumulativeScale.y);
 
-    auto visibleRect = rect.Constrain(parentCacheVisibleRect.visibleRect);
-    auto innerVisibleRect = rect;
-    auto innerBoundaryRect = parentCacheVisibleRect.innerBoundaryRect;
-    if (parentRenderContext && parentRenderContext->GetClipEdge().value_or(false)) {
-        innerBoundaryRect = parentCacheVisibleRect.innerVisibleRect.Constrain(innerBoundaryRect);
-    }
-    innerVisibleRect = rect.Constrain(innerBoundaryRect);
+  auto visibleRect = rect.Constrain(parentCacheVisibleRect.visibleRect);
+  auto innerVisibleRect = rect;
+  auto innerBoundaryRect = parentCacheVisibleRect.innerBoundaryRect;
+  if (parentRenderContext &&
+      parentRenderContext->GetClipEdge().value_or(false)) {
+    innerBoundaryRect =
+        parentCacheVisibleRect.innerVisibleRect.Constrain(innerBoundaryRect);
+  }
+  innerVisibleRect = rect.Constrain(innerBoundaryRect);
 
-    scale = {scale.x * parentCacheVisibleRect.cumulativeScale.x, scale.y * parentCacheVisibleRect.cumulativeScale.y};
-    cachedVisibleRectResult_ = { timestamp,
-        { windowOffset, visibleRect, innerVisibleRect, scale, rect, innerBoundaryRect } };
-    return {windowOffset, visibleRect, innerVisibleRect, scale, rect, innerBoundaryRect};
+  scale = {scale.x * parentCacheVisibleRect.cumulativeScale.x,
+           scale.y * parentCacheVisibleRect.cumulativeScale.y};
+  cachedVisibleRectResult_ = {timestamp,
+                              {windowOffset, visibleRect, innerVisibleRect,
+                               scale, rect, innerBoundaryRect}};
+  return {windowOffset, visibleRect, innerVisibleRect,
+          scale,        rect,        innerBoundaryRect};
 }
 
-bool FrameNode::IsContextTransparent()
-{
-    ACE_SCOPED_TRACE("Transparent detection");
-    const auto& rect = renderContext_->GetPaintRectWithTransform();
-    auto width = rect.Width();
-    auto height = rect.Height();
-    if (renderContext_->GetOpacity().has_value() && renderContext_->GetOpacity().value() <= MIN_OPACITY) {
-        return true;
-    }
-    if (layoutTags_.find(GetTag()) == layoutTags_.end()) {
-        if (width > MIN_WIDTH && height > MIN_HEIGHT &&
-            static_cast<int32_t>(layoutProperty_->GetVisibility().value_or(VisibleType::VISIBLE)) == 0) {
-            return false;
-        }
-    } else {
-        if (width > MIN_WIDTH && height > MIN_HEIGHT &&
-            static_cast<int32_t>(layoutProperty_->GetVisibility().value_or(VisibleType::VISIBLE)) == 0 &&
-            renderContext_->GetBackgroundColor()->ColorToString().compare("#00000000") != 0) {
-            return false;
-        }
-    }
-    for (const auto& item : GetChildren()) {
-        if (!item->IsContextTransparent()) {
-            return false;
-        }
-    }
+bool FrameNode::IsContextTransparent() {
+  ACE_SCOPED_TRACE("Transparent detection");
+  const auto &rect = renderContext_->GetPaintRectWithTransform();
+  auto width = rect.Width();
+  auto height = rect.Height();
+  if (renderContext_->GetOpacity().has_value() &&
+      renderContext_->GetOpacity().value() <= MIN_OPACITY) {
     return true;
+  }
+  if (layoutTags_.find(GetTag()) == layoutTags_.end()) {
+    if (width > MIN_WIDTH && height > MIN_HEIGHT &&
+        static_cast<int32_t>(layoutProperty_->GetVisibility().value_or(
+            VisibleType::VISIBLE)) == 0) {
+      return false;
+    }
+  } else {
+    if (width > MIN_WIDTH && height > MIN_HEIGHT &&
+        static_cast<int32_t>(layoutProperty_->GetVisibility().value_or(
+            VisibleType::VISIBLE)) == 0 &&
+        renderContext_->GetBackgroundColor()->ColorToString().compare(
+            "#00000000") != 0) {
+      return false;
+    }
+  }
+  for (const auto &item : GetChildren()) {
+    if (!item->IsContextTransparent()) {
+      return false;
+    }
+  }
+  return true;
 }
 
-Matrix4& FrameNode::GetOrRefreshRevertMatrixFromCache(bool forceRefresh)
-{
-    auto pipeline = NG::PipelineContext::GetCurrentContext();
-    CHECK_NULL_RETURN(pipeline, localRevertMatrix_);
-    auto nanoTimestamp = pipeline->GetVsyncTime();
-    auto rect = renderContext_->GetPaintRectWithoutTransform();
-    // the caller is trying to refresh cache forcedly or the cache is invalid
-    if (!isLocalRevertMatrixAvailable_ || forceRefresh || prePaintRect_ != rect ||
-        getCacheNanoTime_ + MATRIX_CACHE_TIME_THRESHOLD < nanoTimestamp) {
-        localRevertMatrix_ = renderContext_->GetRevertMatrix();
-        isLocalRevertMatrixAvailable_ = true;
-        getCacheNanoTime_ = nanoTimestamp;
-        prePaintRect_ = rect;
-        return localRevertMatrix_;
-    }
-
-    // cache valid
+Matrix4 &FrameNode::GetOrRefreshRevertMatrixFromCache(bool forceRefresh) {
+  auto pipeline = NG::PipelineContext::GetCurrentContext();
+  CHECK_NULL_RETURN(pipeline, localRevertMatrix_);
+  auto nanoTimestamp = pipeline->GetVsyncTime();
+  auto rect = renderContext_->GetPaintRectWithoutTransform();
+  // the caller is trying to refresh cache forcedly or the cache is invalid
+  if (!isLocalRevertMatrixAvailable_ || forceRefresh || prePaintRect_ != rect ||
+      getCacheNanoTime_ + MATRIX_CACHE_TIME_THRESHOLD < nanoTimestamp) {
+    localRevertMatrix_ = renderContext_->GetRevertMatrix();
+    isLocalRevertMatrixAvailable_ = true;
+    getCacheNanoTime_ = nanoTimestamp;
+    prePaintRect_ = rect;
     return localRevertMatrix_;
+  }
+
+  // cache valid
+  return localRevertMatrix_;
 }
 
 // apply the matrix to the given point specified by dst
-void FrameNode::MapPointTo(PointF& dst, Matrix4& matrix)
-{
-    Point tmp(dst.GetX(), dst.GetY());
-    auto transformPoint = matrix * tmp;
-    dst.SetX(transformPoint.GetX());
-    dst.SetY(transformPoint.GetY());
+void FrameNode::MapPointTo(PointF &dst, Matrix4 &matrix) {
+  Point tmp(dst.GetX(), dst.GetY());
+  auto transformPoint = matrix * tmp;
+  dst.SetX(transformPoint.GetX());
+  dst.SetY(transformPoint.GetY());
 }
 
-void FrameNode::SetSuggestOpIncMarked(bool flag)
-{
-    if (flag) {
-        suggestOpIncByte_ |= SUGGEST_OPINC_MARKED_MASK;
+void FrameNode::SetSuggestOpIncMarked(bool flag) {
+  if (flag) {
+    suggestOpIncByte_ |= SUGGEST_OPINC_MARKED_MASK;
+  } else {
+    suggestOpIncByte_ &= (~SUGGEST_OPINC_MARKED_MASK);
+  }
+}
+
+bool FrameNode::GetSuggestOpIncMarked() {
+  return (suggestOpIncByte_ & SUGGEST_OPINC_MARKED_MASK) > 0;
+}
+
+void FrameNode::SetCanSuggestOpInc(bool flag) {
+  if (flag) {
+    suggestOpIncByte_ |= CAN_SUGGEST_OPINC_MASK;
+  } else {
+    suggestOpIncByte_ &= (~CAN_SUGGEST_OPINC_MASK);
+  }
+}
+
+bool FrameNode::GetCanSuggestOpInc() {
+  return (suggestOpIncByte_ & CAN_SUGGEST_OPINC_MASK) > 0;
+}
+
+void FrameNode::SetApplicationRenderGroupMarked(bool flag) {
+  if (flag) {
+    suggestOpIncByte_ |= APP_RENDER_GROUP_MARKED_MASK;
+  } else {
+    suggestOpIncByte_ &= (~APP_RENDER_GROUP_MARKED_MASK);
+  }
+}
+
+bool FrameNode::GetApplicationRenderGroupMarked() {
+  return (suggestOpIncByte_ & APP_RENDER_GROUP_MARKED_MASK) > 0;
+}
+
+void FrameNode::SetSuggestOpIncActivatedOnce() {
+  suggestOpIncByte_ |= SUGGEST_OPINC_ACTIVATED_ONCE;
+}
+
+bool FrameNode::GetSuggestOpIncActivatedOnce() {
+  return (suggestOpIncByte_ & SUGGEST_OPINC_ACTIVATED_ONCE) > 0;
+}
+
+void FrameNode::SetOpIncGroupCheckedThrough(bool flag) {
+  if (flag) {
+    suggestOpIncByte_ |= SUGGEST_OPINC_CHECKED_THROUGH;
+  } else {
+    suggestOpIncByte_ &= (~SUGGEST_OPINC_CHECKED_THROUGH);
+  }
+}
+
+bool FrameNode::GetOpIncGroupCheckedThrough() {
+  return (suggestOpIncByte_ & SUGGEST_OPINC_CHECKED_THROUGH) > 0;
+}
+
+void FrameNode::SetOpIncCheckedOnce() {
+  suggestOpIncByte_ |= SUGGEST_OPINC_CHCKED_ONCE;
+}
+bool FrameNode::GetOpIncCheckedOnce() {
+  return (suggestOpIncByte_ & SUGGEST_OPINC_CHCKED_ONCE) > 0;
+}
+
+bool FrameNode::MarkSuggestOpIncGroup(bool suggest, bool calc) {
+  CHECK_NULL_RETURN(renderContext_, false);
+  if (!GetSuggestOpIncMarked() && GetCanSuggestOpInc()) {
+    renderContext_->SuggestOpIncNode(suggest, calc);
+    SetSuggestOpIncMarked(true);
+  }
+  return true;
+}
+
+OPINC_TYPE_E FrameNode::IsOpIncValidNode(const SizeF &boundary,
+                                         int32_t childNumber) {
+  auto ret = GetPattern()->OpIncType();
+  switch (ret) {
+  case OPINC_NODE:
+    SetCanSuggestOpInc(true);
+    break;
+  case OPINC_PARENT_POSSIBLE:
+    break;
+  case OPINC_NODE_POSSIBLE: {
+    int32_t height =
+        static_cast<int>(GetGeometryNode()->GetFrameSize().Height());
+    int32_t width = static_cast<int>(GetGeometryNode()->GetFrameSize().Width());
+    int32_t heightBoundary =
+        static_cast<int>(boundary.Height() * HIGHT_RATIO_LIMIT);
+    int32_t area = height * width;
+    if (area >= MIN_OPINC_AREA && height <= heightBoundary) {
+      SetCanSuggestOpInc(true);
+      ret = OPINC_NODE;
+    } else if (height > heightBoundary) {
+      ret = OPINC_PARENT_POSSIBLE;
     } else {
-        suggestOpIncByte_ &= (~SUGGEST_OPINC_MARKED_MASK);
+      ret = OPINC_SUGGESTED_OR_EXCLUDED;
     }
+    break;
+  }
+  default:
+    break;
+  }
+  return ret;
 }
 
-bool FrameNode::GetSuggestOpIncMarked()
-{
-    return (suggestOpIncByte_ & SUGGEST_OPINC_MARKED_MASK) > 0;
+ChildrenListWithGuard FrameNode::GetAllChildren() {
+  // frameProxy_ never be null in frame node;
+  return frameProxy_->GetCurrentFrameChildren();
 }
 
-void FrameNode::SetCanSuggestOpInc(bool flag)
-{
-    if (flag) {
-        suggestOpIncByte_ |= CAN_SUGGEST_OPINC_MASK;
-    } else {
-        suggestOpIncByte_ &= (~CAN_SUGGEST_OPINC_MASK);
-    }
-}
-
-bool FrameNode::GetCanSuggestOpInc()
-{
-    return (suggestOpIncByte_ & CAN_SUGGEST_OPINC_MASK) > 0;
-}
-
-void FrameNode::SetApplicationRenderGroupMarked(bool flag)
-{
-    if (flag) {
-        suggestOpIncByte_ |= APP_RENDER_GROUP_MARKED_MASK;
-    } else {
-        suggestOpIncByte_ &= (~APP_RENDER_GROUP_MARKED_MASK);
-    }
-}
-
-bool FrameNode::GetApplicationRenderGroupMarked()
-{
-    return (suggestOpIncByte_ & APP_RENDER_GROUP_MARKED_MASK) > 0;
-}
-
-void FrameNode::SetSuggestOpIncActivatedOnce()
-{
-    suggestOpIncByte_ |= SUGGEST_OPINC_ACTIVATED_ONCE;
-}
-
-bool FrameNode::GetSuggestOpIncActivatedOnce()
-{
-    return (suggestOpIncByte_ & SUGGEST_OPINC_ACTIVATED_ONCE) > 0;
-}
-
-void FrameNode::SetOpIncGroupCheckedThrough(bool flag)
-{
-    if (flag) {
-        suggestOpIncByte_ |= SUGGEST_OPINC_CHECKED_THROUGH;
-    } else {
-        suggestOpIncByte_ &= (~SUGGEST_OPINC_CHECKED_THROUGH);
-    }
-}
-
-bool FrameNode::GetOpIncGroupCheckedThrough()
-{
-    return (suggestOpIncByte_ & SUGGEST_OPINC_CHECKED_THROUGH) > 0;
-}
-
-void FrameNode::SetOpIncCheckedOnce()
-{
-    suggestOpIncByte_ |= SUGGEST_OPINC_CHCKED_ONCE;
-}
-bool FrameNode::GetOpIncCheckedOnce()
-{
-    return (suggestOpIncByte_ & SUGGEST_OPINC_CHCKED_ONCE) > 0;
-}
-
-bool FrameNode::MarkSuggestOpIncGroup(bool suggest, bool calc)
-{
-    CHECK_NULL_RETURN(renderContext_, false);
-    if (!GetSuggestOpIncMarked() && GetCanSuggestOpInc()) {
-        renderContext_->SuggestOpIncNode(suggest, calc);
-        SetSuggestOpIncMarked(true);
-    }
-    return true;
-}
-
-OPINC_TYPE_E FrameNode::IsOpIncValidNode(const SizeF& boundary, int32_t childNumber)
-{
-    auto ret = GetPattern()->OpIncType();
-    switch (ret) {
-        case OPINC_NODE:
-            SetCanSuggestOpInc(true);
-            break;
-        case OPINC_PARENT_POSSIBLE:
-            break;
-        case OPINC_NODE_POSSIBLE: {
-            int32_t height = static_cast<int>(GetGeometryNode()->GetFrameSize().Height());
-            int32_t width = static_cast<int>(GetGeometryNode()->GetFrameSize().Width());
-            int32_t heightBoundary = static_cast<int>(boundary.Height() * HIGHT_RATIO_LIMIT);
-            int32_t area = height * width;
-            if (area >= MIN_OPINC_AREA && height <= heightBoundary) {
-                SetCanSuggestOpInc(true);
-                ret = OPINC_NODE;
-            } else if (height > heightBoundary) {
-                ret = OPINC_PARENT_POSSIBLE;
-            } else {
-                ret = OPINC_SUGGESTED_OR_EXCLUDED;
-            }
-            break;
-        }
-        default:
-            break;
-    }
-    return ret;
-}
-
-ChildrenListWithGuard FrameNode::GetAllChildren()
-{
-    // frameProxy_ never be null in frame node;
-    return frameProxy_->GetCurrentFrameChildren();
-}
-
-OPINC_TYPE_E FrameNode::FindSuggestOpIncNode(std::string& path, const SizeF& boundary, int32_t depth)
-{
-    if (GetSuggestOpIncActivatedOnce()) {
-        return OPINC_SUGGESTED_OR_EXCLUDED;
-    }
-    SetSuggestOpIncActivatedOnce();
-
-    if (GetApplicationRenderGroupMarked()) {
-        return OPINC_INVALID;
-    }
-    auto status = IsOpIncValidNode(boundary);
-    if (SystemProperties::GetDebugEnabled()) {
-        const auto& hostTag = GetHostTag();
-        path = path + " --> " + hostTag;
-        LOGD("FindSuggestOpIncNode : %{public}s, with depth %{public}d, boundary: %{public}f, self: %{public}f, "
-             "status: %{public}d",
-            path.c_str(), depth, boundary.Height(), GetGeometryNode()->GetFrameSize().Height(), status);
-    }
-    if (status == OPINC_NODE) {
-        MarkSuggestOpIncGroup(true, true);
-        return OPINC_SUGGESTED_OR_EXCLUDED;
-    } else if (status == OPINC_SUGGESTED_OR_EXCLUDED) {
-        return OPINC_SUGGESTED_OR_EXCLUDED;
-    } else if (status == OPINC_PARENT_POSSIBLE) {
-        for (auto child : GetAllChildren()) {
-            if (!child) {
-                continue;
-            }
-            auto frameNode = AceType::DynamicCast<FrameNode>(child);
-            if (frameNode) {
-                frameNode->FindSuggestOpIncNode(path, boundary, depth + 1);
-            }
-        }
-        return OPINC_PARENT_POSSIBLE;
-    } else if (status == OPINC_INVALID) {
-        return OPINC_INVALID;
-    }
+OPINC_TYPE_E FrameNode::FindSuggestOpIncNode(std::string &path,
+                                             const SizeF &boundary,
+                                             int32_t depth) {
+  if (GetSuggestOpIncActivatedOnce()) {
     return OPINC_SUGGESTED_OR_EXCLUDED;
+  }
+  SetSuggestOpIncActivatedOnce();
+
+  if (GetApplicationRenderGroupMarked()) {
+    return OPINC_INVALID;
+  }
+  auto status = IsOpIncValidNode(boundary);
+  if (SystemProperties::GetDebugEnabled()) {
+    const auto &hostTag = GetHostTag();
+    path = path + " --> " + hostTag;
+    LOGD("FindSuggestOpIncNode : %{public}s, with depth %{public}d, boundary: "
+         "%{public}f, self: %{public}f, "
+         "status: %{public}d",
+         path.c_str(), depth, boundary.Height(),
+         GetGeometryNode()->GetFrameSize().Height(), status);
+  }
+  if (status == OPINC_NODE) {
+    MarkSuggestOpIncGroup(true, true);
+    return OPINC_SUGGESTED_OR_EXCLUDED;
+  } else if (status == OPINC_SUGGESTED_OR_EXCLUDED) {
+    return OPINC_SUGGESTED_OR_EXCLUDED;
+  } else if (status == OPINC_PARENT_POSSIBLE) {
+    for (auto child : GetAllChildren()) {
+      if (!child) {
+        continue;
+      }
+      auto frameNode = AceType::DynamicCast<FrameNode>(child);
+      if (frameNode) {
+        frameNode->FindSuggestOpIncNode(path, boundary, depth + 1);
+      }
+    }
+    return OPINC_PARENT_POSSIBLE;
+  } else if (status == OPINC_INVALID) {
+    return OPINC_INVALID;
+  }
+  return OPINC_SUGGESTED_OR_EXCLUDED;
 }
 
-void FrameNode::MarkAndCheckNewOpIncNode()
-{
-    auto parent = GetAncestorNodeOfFrame();
-    CHECK_NULL_VOID(parent);
-    if (parent->GetSuggestOpIncActivatedOnce() && !GetSuggestOpIncActivatedOnce()) {
-        SetSuggestOpIncActivatedOnce();
-        if (!parent->GetOpIncCheckedOnce()) {
-            parent->SetOpIncCheckedOnce();
-            auto status = IsOpIncValidNode(parent->GetGeometryNode()->GetFrameSize());
-            if (status == OPINC_NODE) {
-                parent->SetOpIncGroupCheckedThrough(true);
-            } else if (FrameNode::GetValidLeafChildNumber(Claim(this), THRESH_CHILD_NO) >= THRESH_CHILD_NO) {
-                parent->SetOpIncGroupCheckedThrough(true);
-            } else {
-                parent->SetOpIncGroupCheckedThrough(false);
-            }
-        }
-        if (parent->GetOpIncGroupCheckedThrough()) {
-            SetCanSuggestOpInc(true);
-            MarkSuggestOpIncGroup(true, true);
-        }
+void FrameNode::MarkAndCheckNewOpIncNode() {
+  auto parent = GetAncestorNodeOfFrame();
+  CHECK_NULL_VOID(parent);
+  if (parent->GetSuggestOpIncActivatedOnce() &&
+      !GetSuggestOpIncActivatedOnce()) {
+    SetSuggestOpIncActivatedOnce();
+    if (!parent->GetOpIncCheckedOnce()) {
+      parent->SetOpIncCheckedOnce();
+      auto status = IsOpIncValidNode(parent->GetGeometryNode()->GetFrameSize());
+      if (status == OPINC_NODE) {
+        parent->SetOpIncGroupCheckedThrough(true);
+      } else if (FrameNode::GetValidLeafChildNumber(
+                     Claim(this), THRESH_CHILD_NO) >= THRESH_CHILD_NO) {
+        parent->SetOpIncGroupCheckedThrough(true);
+      } else {
+        parent->SetOpIncGroupCheckedThrough(false);
+      }
     }
+    if (parent->GetOpIncGroupCheckedThrough()) {
+      SetCanSuggestOpInc(true);
+      MarkSuggestOpIncGroup(true, true);
+    }
+  }
 }
 
-int FrameNode::GetValidLeafChildNumber(const RefPtr<FrameNode>& host, int32_t thresh)
-{
-    CHECK_NULL_RETURN(host, 0);
-    auto total = 0;
-    auto childSize = host->GetTotalChildCount();
-    if (childSize < 1) {
-        return 1;
+int FrameNode::GetValidLeafChildNumber(const RefPtr<FrameNode> &host,
+                                       int32_t thresh) {
+  CHECK_NULL_RETURN(host, 0);
+  auto total = 0;
+  auto childSize = host->GetTotalChildCount();
+  if (childSize < 1) {
+    return 1;
+  }
+  for (auto i = 0; i < childSize; i++) {
+    auto child = AceType::DynamicCast<FrameNode>(host->GetChildByIndex(i));
+    if (!child) {
+      continue;
     }
-    for (auto i = 0; i < childSize; i++) {
-        auto child = AceType::DynamicCast<FrameNode>(host->GetChildByIndex(i));
-        if (!child) {
-            continue;
-        }
-        total += GetValidLeafChildNumber(child, thresh);
-        if (total >= thresh) {
-            return total;
-        }
+    total += GetValidLeafChildNumber(child, thresh);
+    if (total >= thresh) {
+      return total;
     }
-    return total;
+  }
+  return total;
 }
 
 void FrameNode::TriggerShouldParallelInnerWith(
-    const ResponseLinkResult& currentRecognizers, const ResponseLinkResult& responseLinkRecognizers)
-{
-    auto gestureHub = eventHub_->GetGestureEventHub();
-    CHECK_NULL_VOID(gestureHub);
-    auto shouldBuiltInRecognizerParallelWithFunc = gestureHub->GetParallelInnerGestureToFunc();
-    CHECK_NULL_VOID(shouldBuiltInRecognizerParallelWithFunc);
-    std::map<GestureTypeName, std::vector<RefPtr<NGGestureRecognizer>>> sortedResponseLinkRecognizers;
+    const ResponseLinkResult &currentRecognizers,
+    const ResponseLinkResult &responseLinkRecognizers) {
+  auto gestureHub = eventHub_->GetGestureEventHub();
+  CHECK_NULL_VOID(gestureHub);
+  auto shouldBuiltInRecognizerParallelWithFunc =
+      gestureHub->GetParallelInnerGestureToFunc();
+  CHECK_NULL_VOID(shouldBuiltInRecognizerParallelWithFunc);
+  std::map<GestureTypeName, std::vector<RefPtr<NGGestureRecognizer>>>
+      sortedResponseLinkRecognizers;
 
-    for (const auto& item : responseLinkRecognizers) {
-        auto recognizer = AceType::DynamicCast<NGGestureRecognizer>(item);
-        if (!recognizer) {
-            continue;
-        }
-        auto type = recognizer->GetRecognizerType();
-        sortedResponseLinkRecognizers[type].emplace_back(item);
+  for (const auto &item : responseLinkRecognizers) {
+    auto recognizer = AceType::DynamicCast<NGGestureRecognizer>(item);
+    if (!recognizer) {
+      continue;
     }
+    auto type = recognizer->GetRecognizerType();
+    sortedResponseLinkRecognizers[type].emplace_back(item);
+  }
 
-    for (const auto& item : currentRecognizers) {
-        if (!item->IsSystemGesture() || item->GetRecognizerType() != GestureTypeName::PAN_GESTURE) {
-            continue;
-        }
-        auto multiRecognizer = AceType::DynamicCast<MultiFingersRecognizer>(item);
-        if (!multiRecognizer || multiRecognizer->GetTouchPointsSize() > 1) {
-            continue;
-        }
-        auto iter = sortedResponseLinkRecognizers.find(item->GetRecognizerType());
-        if (iter == sortedResponseLinkRecognizers.end() || iter->second.empty()) {
-            continue;
-        }
-        auto result = shouldBuiltInRecognizerParallelWithFunc(item, iter->second);
-        if (result && item != result) {
-            item->SetBridgeMode(true);
-            result->AddBridgeObj(item);
-        }
+  for (const auto &item : currentRecognizers) {
+    if (!item->IsSystemGesture() ||
+        item->GetRecognizerType() != GestureTypeName::PAN_GESTURE) {
+      continue;
     }
+    auto multiRecognizer = AceType::DynamicCast<MultiFingersRecognizer>(item);
+    if (!multiRecognizer || multiRecognizer->GetTouchPointsSize() > 1) {
+      continue;
+    }
+    auto iter = sortedResponseLinkRecognizers.find(item->GetRecognizerType());
+    if (iter == sortedResponseLinkRecognizers.end() || iter->second.empty()) {
+      continue;
+    }
+    auto result = shouldBuiltInRecognizerParallelWithFunc(item, iter->second);
+    if (result && item != result) {
+      item->SetBridgeMode(true);
+      result->AddBridgeObj(item);
+    }
+  }
 }
 
-void FrameNode::GetInspectorValue()
-{
+void FrameNode::GetInspectorValue() {
 #if !defined(PREVIEW) && !defined(ACE_UNITTEST) && defined(OHOS_PLATFORM)
-    if (GetTag() == V2::WEB_ETS_TAG) {
-        UiSessionManager::GetInstance().WebTaskNumsChange(1);
-        auto pattern = GetPattern<NG::WebPattern>();
-        CHECK_NULL_VOID(pattern);
-        auto cb = [](std::shared_ptr<JsonValue> value, int32_t webId) {
-            UiSessionManager::GetInstance().AddValueForTree(webId, value->ToString());
-            UiSessionManager::GetInstance().WebTaskNumsChange(-1);
-        };
-        pattern->GetAllWebAccessibilityNodeInfos(cb, GetId());
-    }
+  if (GetTag() == V2::WEB_ETS_TAG) {
+    UiSessionManager::GetInstance().WebTaskNumsChange(1);
+    auto pattern = GetPattern<NG::WebPattern>();
+    CHECK_NULL_VOID(pattern);
+    auto cb = [](std::shared_ptr<JsonValue> value, int32_t webId) {
+      UiSessionManager::GetInstance().AddValueForTree(webId, value->ToString());
+      UiSessionManager::GetInstance().WebTaskNumsChange(-1);
+    };
+    pattern->GetAllWebAccessibilityNodeInfos(cb, GetId());
+  }
 #endif
-    UINode::GetInspectorValue();
+  UINode::GetInspectorValue();
 }
 
-void FrameNode::OnSyncGeometryFrameFinish(const RectF& paintRect)
-{
-    if (syncedFramePaintRect_.has_value() && syncedFramePaintRect_.value() != paintRect) {
-        AddFrameNodeChangeInfoFlag(FRAME_NODE_CHANGE_GEOMETRY_CHANGE);
-        if (AnimationUtils::IsImplicitAnimationOpen()) {
-            AddFrameNodeChangeInfoFlag(FRAME_NODE_CHANGE_START_ANIMATION);
-        }
-    }
-    syncedFramePaintRect_ = paintRect;
-}
-
-void FrameNode::AddFrameNodeChangeInfoFlag(FrameNodeChangeInfoFlag changeFlag)
-{
-    if (changeInfoFlag_ == FRAME_NODE_CHANGE_INFO_NONE) {
-        auto context = GetContext();
-        CHECK_NULL_VOID(context);
-        if (!context->AddChangedFrameNode(WeakClaim(this))) {
-            return;
-        }
-    }
-    changeInfoFlag_ = changeInfoFlag_ | changeFlag;
-}
-
-void FrameNode::RegisterNodeChangeListener()
-{
-    auto context = GetContext();
-    CHECK_NULL_VOID(context);
-    context->AddFrameNodeChangeListener(WeakClaim(this));
-}
-
-void FrameNode::UnregisterNodeChangeListener()
-{
-    auto context = GetContext();
-    CHECK_NULL_VOID(context);
-    context->RemoveFrameNodeChangeListener(GetId());
-}
-
-void FrameNode::ProcessFrameNodeChangeFlag()
-{
-    auto changeFlag = FRAME_NODE_CHANGE_INFO_NONE;
-    auto parent = Claim(this);
-    while (parent) {
-        if (parent->GetChangeInfoFlag() != FRAME_NODE_CHANGE_INFO_NONE) {
-            changeFlag = changeFlag | parent->GetChangeInfoFlag();
-        }
-        parent = parent->GetAncestorNodeOfFrame(true);
-    }
-    if (changeFlag == FRAME_NODE_CHANGE_INFO_NONE) {
-        return;
-    }
-    auto pattern = GetPattern();
-    if (pattern) {
-        pattern->OnFrameNodeChanged(changeFlag);
-    }
-}
-
-void FrameNode::OnNodeTransformInfoUpdate(bool changed)
-{
-    if (!changed) {
-        return;
-    }
-    AddFrameNodeChangeInfoFlag(FRAME_NODE_CHANGE_TRANSFORM_CHANGE);
+void FrameNode::OnSyncGeometryFrameFinish(const RectF &paintRect) {
+  if (syncedFramePaintRect_.has_value() &&
+      syncedFramePaintRect_.value() != paintRect) {
+    AddFrameNodeChangeInfoFlag(FRAME_NODE_CHANGE_GEOMETRY_CHANGE);
     if (AnimationUtils::IsImplicitAnimationOpen()) {
-        AddFrameNodeChangeInfoFlag(FRAME_NODE_CHANGE_START_ANIMATION);
+      AddFrameNodeChangeInfoFlag(FRAME_NODE_CHANGE_START_ANIMATION);
     }
+  }
+  syncedFramePaintRect_ = paintRect;
 }
 
-void FrameNode::OnNodeTransitionInfoUpdate()
-{
-    AddFrameNodeChangeInfoFlag(FRAME_NODE_CHANGE_TRANSITION_START);
+void FrameNode::AddFrameNodeChangeInfoFlag(FrameNodeChangeInfoFlag changeFlag) {
+  if (changeInfoFlag_ == FRAME_NODE_CHANGE_INFO_NONE) {
+    auto context = GetContext();
+    CHECK_NULL_VOID(context);
+    if (!context->AddChangedFrameNode(WeakClaim(this))) {
+      return;
+    }
+  }
+  changeInfoFlag_ = changeInfoFlag_ | changeFlag;
 }
 
-void FrameNode::NotifyWebPattern(bool isRegister)
-{
-#if !defined(PREVIEW) && !defined(ACE_UNITTEST) && defined(WEB_SUPPORTED) && defined(OHOS_PLATFORM)
-    if (GetTag() == V2::WEB_ETS_TAG) {
-        auto pattern = GetPattern<NG::WebPattern>();
-        CHECK_NULL_VOID(pattern);
-        if (isRegister) {
-            auto callback = [](int64_t accessibilityId, const std::string data) {
-                UiSessionManager::GetInstance().ReportWebUnfocusEvent(accessibilityId, data);
-            };
-            pattern->RegisterTextBlurCallback(callback);
-        } else {
-            pattern->UnRegisterTextBlurCallback();
-        }
+void FrameNode::RegisterNodeChangeListener() {
+  auto context = GetContext();
+  CHECK_NULL_VOID(context);
+  context->AddFrameNodeChangeListener(WeakClaim(this));
+}
+
+void FrameNode::UnregisterNodeChangeListener() {
+  auto context = GetContext();
+  CHECK_NULL_VOID(context);
+  context->RemoveFrameNodeChangeListener(GetId());
+}
+
+void FrameNode::ProcessFrameNodeChangeFlag() {
+  auto changeFlag = FRAME_NODE_CHANGE_INFO_NONE;
+  auto parent = Claim(this);
+  while (parent) {
+    if (parent->GetChangeInfoFlag() != FRAME_NODE_CHANGE_INFO_NONE) {
+      changeFlag = changeFlag | parent->GetChangeInfoFlag();
     }
+    parent = parent->GetAncestorNodeOfFrame(true);
+  }
+  if (changeFlag == FRAME_NODE_CHANGE_INFO_NONE) {
+    return;
+  }
+  auto pattern = GetPattern();
+  if (pattern) {
+    pattern->OnFrameNodeChanged(changeFlag);
+  }
+}
+
+void FrameNode::OnNodeTransformInfoUpdate(bool changed) {
+  if (!changed) {
+    return;
+  }
+  AddFrameNodeChangeInfoFlag(FRAME_NODE_CHANGE_TRANSFORM_CHANGE);
+  if (AnimationUtils::IsImplicitAnimationOpen()) {
+    AddFrameNodeChangeInfoFlag(FRAME_NODE_CHANGE_START_ANIMATION);
+  }
+}
+
+void FrameNode::OnNodeTransitionInfoUpdate() {
+  AddFrameNodeChangeInfoFlag(FRAME_NODE_CHANGE_TRANSITION_START);
+}
+
+void FrameNode::NotifyWebPattern(bool isRegister) {
+#if !defined(PREVIEW) && !defined(ACE_UNITTEST) && defined(WEB_SUPPORTED) &&   \
+    defined(OHOS_PLATFORM)
+  if (GetTag() == V2::WEB_ETS_TAG) {
+    auto pattern = GetPattern<NG::WebPattern>();
+    CHECK_NULL_VOID(pattern);
+    if (isRegister) {
+      auto callback = [](int64_t accessibilityId, const std::string data) {
+        UiSessionManager::GetInstance().ReportWebUnfocusEvent(accessibilityId,
+                                                              data);
+      };
+      pattern->RegisterTextBlurCallback(callback);
+    } else {
+      pattern->UnRegisterTextBlurCallback();
+    }
+  }
 #endif
-    UINode::NotifyWebPattern(isRegister);
+  UINode::NotifyWebPattern(isRegister);
 }
 
-void FrameNode::NotifyChange(int32_t index, int32_t count, int64_t id, NotificationType notificationType)
-{
-    int32_t updateFrom = CalcAbsPosition(index, id);
-    auto pattern = GetPattern();
-    switch (notificationType) {
-        case NotificationType::START_CHANGE_POSITION:
-            ChildrenUpdatedFrom(updateFrom);
-            break;
-        case NotificationType::END_CHANGE_POSITION:
-            pattern->NotifyDataChange(updateFrom, count);
-            break;
-        case NotificationType::START_AND_END_CHANGE_POSITION:
-            ChildrenUpdatedFrom(updateFrom);
-            pattern->NotifyDataChange(updateFrom, count);
-            break;
-        default:
-            break;
-    }
+void FrameNode::NotifyChange(int32_t index, int32_t count, int64_t id,
+                             NotificationType notificationType) {
+  int32_t updateFrom = CalcAbsPosition(index, id);
+  auto pattern = GetPattern();
+  switch (notificationType) {
+  case NotificationType::START_CHANGE_POSITION:
+    ChildrenUpdatedFrom(updateFrom);
+    break;
+  case NotificationType::END_CHANGE_POSITION:
+    pattern->NotifyDataChange(updateFrom, count);
+    break;
+  case NotificationType::START_AND_END_CHANGE_POSITION:
+    ChildrenUpdatedFrom(updateFrom);
+    pattern->NotifyDataChange(updateFrom, count);
+    break;
+  default:
+    break;
+  }
 }
 
 // for Grid refresh GridItems
-void FrameNode::ChildrenUpdatedFrom(int32_t index)
-{
-    childrenUpdatedFrom_ = childrenUpdatedFrom_ >= 0 ? std::min(index, childrenUpdatedFrom_) : index;
+void FrameNode::ChildrenUpdatedFrom(int32_t index) {
+  childrenUpdatedFrom_ =
+      childrenUpdatedFrom_ >= 0 ? std::min(index, childrenUpdatedFrom_) : index;
 }
 
-void FrameNode::ResetPredictNodes()
-{
-    auto predictLayoutNode = std::move(predictLayoutNode_);
-    for (auto& node : predictLayoutNode) {
-        auto frameNode = node.Upgrade();
-        if (frameNode && frameNode->isLayoutDirtyMarked_) {
-            frameNode->isLayoutDirtyMarked_ = false;
-        }
+void FrameNode::ResetPredictNodes() {
+  auto predictLayoutNode = std::move(predictLayoutNode_);
+  for (auto &node : predictLayoutNode) {
+    auto frameNode = node.Upgrade();
+    if (frameNode && frameNode->isLayoutDirtyMarked_) {
+      frameNode->isLayoutDirtyMarked_ = false;
     }
+  }
 }
 } // namespace OHOS::Ace::NG

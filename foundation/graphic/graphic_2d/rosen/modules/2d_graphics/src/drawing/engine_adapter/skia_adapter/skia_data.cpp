@@ -29,105 +29,89 @@ namespace Rosen {
 namespace Drawing {
 SkiaData::SkiaData() noexcept : skData_(nullptr) {}
 
-bool SkiaData::BuildFromMalloc(const void* data, size_t length)
-{
-    skData_ = SkData::MakeFromMalloc(data, length);
-    return skData_ != nullptr;
+bool SkiaData::BuildFromMalloc(const void *data, size_t length) {
+  skData_ = SkData::MakeFromMalloc(data, length);
+  return skData_ != nullptr;
 }
 
-bool SkiaData::BuildFromOHNativeBuffer(OH_NativeBuffer* nativeBuffer, size_t length)
-{
-    skData_ = SkData::MakeFromOHNativeBuffer(nativeBuffer, length);
-    return skData_ != nullptr;
+bool SkiaData::BuildFromOHNativeBuffer(OH_NativeBuffer *nativeBuffer,
+                                       size_t length) {
+  skData_ = SkData::MakeFromOHNativeBuffer(nativeBuffer, length);
+  return skData_ != nullptr;
 }
 
-bool SkiaData::BuildWithCopy(const void* data, size_t length)
-{
-    skData_ = SkData::MakeWithCopy(data, length);
-    return skData_ != nullptr;
+bool SkiaData::BuildWithCopy(const void *data, size_t length) {
+  skData_ = SkData::MakeWithCopy(data, length);
+  return skData_ != nullptr;
 }
 
-bool SkiaData::BuildWithProc(const void* ptr, size_t length, DataReleaseProc proc, void* ctx)
-{
-    skData_ = SkData::MakeWithProc(ptr, length, proc, ctx);
-    return skData_ != nullptr;
+bool SkiaData::BuildWithProc(const void *ptr, size_t length,
+                             DataReleaseProc proc, void *ctx) {
+  skData_ = SkData::MakeWithProc(ptr, length, proc, ctx);
+  return skData_ != nullptr;
 }
 
-bool SkiaData::BuildWithoutCopy(const void* data, size_t length)
-{
-    skData_ = SkData::MakeWithoutCopy(data, length);
-    return skData_ != nullptr;
+bool SkiaData::BuildWithoutCopy(const void *data, size_t length) {
+  skData_ = SkData::MakeWithoutCopy(data, length);
+  return skData_ != nullptr;
 }
 
-bool SkiaData::BuildUninitialized(size_t length)
-{
-    skData_ = SkData::MakeUninitialized(length);
-    return skData_ != nullptr;
+bool SkiaData::BuildUninitialized(size_t length) {
+  skData_ = SkData::MakeUninitialized(length);
+  return skData_ != nullptr;
 }
 
-bool SkiaData::BuildEmpty()
-{
-    skData_ = SkData::MakeEmpty();
-    return skData_ != nullptr;
+bool SkiaData::BuildEmpty() {
+  skData_ = SkData::MakeEmpty();
+  return skData_ != nullptr;
 }
 
-size_t SkiaData::GetSize() const
-{
-    return (skData_ == nullptr) ? 0 : skData_->size();
+size_t SkiaData::GetSize() const {
+  return (skData_ == nullptr) ? 0 : skData_->size();
 }
 
-const void* SkiaData::GetData() const
-{
-    return (skData_ == nullptr) ? nullptr : skData_->data();
+const void *SkiaData::GetData() const {
+  return (skData_ == nullptr) ? nullptr : skData_->data();
 }
 
-std::shared_ptr<Data> SkiaData::MakeFromFileName(const char path[])
-{
-    sk_sp<SkData> skData = SkData::MakeFromFileName(path);
-    if (!skData) {
-        LOGD("SkiaData::MakeFromFileName, skData is nullptr!");
-        return nullptr;
-    }
-    std::shared_ptr<Data> data = std::make_shared<Data>();
-    data->GetImpl<SkiaData>()->SetSkData(skData);
-    return data;
-}
-
-void* SkiaData::WritableData()
-{
-    return (skData_ == nullptr) ? nullptr : skData_->writable_data();
-}
-
-sk_sp<SkData> SkiaData::GetSkData() const
-{
-    return skData_;
-}
-
-void SkiaData::SetSkData(const sk_sp<SkData>& data)
-{
-    skData_ = data;
-}
-
-std::shared_ptr<Data> SkiaData::Serialize() const
-{
-#ifdef ROSEN_OHOS
-    if (skData_ == nullptr) {
-        LOGD("SkiaData::Serialize, skData_ is nullptr!");
-        return nullptr;
-    }
-
-    SkBinaryWriteBuffer writer;
-    writer.writeDataAsByteArray(skData_.get());
-
-    size_t length = writer.bytesWritten();
-    std::shared_ptr<Data> data = std::make_shared<Data>();
-    data->BuildUninitialized(length);
-    writer.writeToMemory(data->WritableData());
-    return data;
-#else
+std::shared_ptr<Data> SkiaData::MakeFromFileName(const char path[]) {
+  sk_sp<SkData> skData = SkData::MakeFromFileName(path);
+  if (!skData) {
+    LOGD("SkiaData::MakeFromFileName, skData is nullptr!");
     return nullptr;
+  }
+  std::shared_ptr<Data> data = std::make_shared<Data>();
+  data->GetImpl<SkiaData>()->SetSkData(skData);
+  return data;
+}
+
+void *SkiaData::WritableData() {
+  return (skData_ == nullptr) ? nullptr : skData_->writable_data();
+}
+
+sk_sp<SkData> SkiaData::GetSkData() const { return skData_; }
+
+void SkiaData::SetSkData(const sk_sp<SkData> &data) { skData_ = data; }
+
+std::shared_ptr<Data> SkiaData::Serialize() const {
+#ifdef ROSEN_OHOS
+  if (skData_ == nullptr) {
+    LOGD("SkiaData::Serialize, skData_ is nullptr!");
+    return nullptr;
+  }
+
+  SkBinaryWriteBuffer writer;
+  writer.writeDataAsByteArray(skData_.get());
+
+  size_t length = writer.bytesWritten();
+  std::shared_ptr<Data> data = std::make_shared<Data>();
+  data->BuildUninitialized(length);
+  writer.writeToMemory(data->WritableData());
+  return data;
+#else
+  return nullptr;
 #endif
 }
-} // Drawing
-} // Rosen
-} // OHOS
+} // namespace Drawing
+} // namespace Rosen
+} // namespace OHOS

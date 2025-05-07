@@ -15,16 +15,14 @@
 #ifndef NET_FIREWALL_SKB_UTILS_H
 #define NET_FIREWALL_SKB_UTILS_H
 
-#include <stdint.h>
-#include <sys/socket.h>
 #include <bpf/bpf_endian.h>
 #include <linux/bpf.h>
 #include <linux/icmp.h>
 #include <linux/icmpv6.h>
 #include <linux/if_ether.h>
 #include <linux/if_packet.h>
-#include <linux/if_vlan.h>
 #include <linux/if_tunnel.h>
+#include <linux/if_vlan.h>
 #include <linux/in.h>
 #include <linux/in6.h>
 #include <linux/ip.h>
@@ -33,20 +31,23 @@
 #include <linux/tcp.h>
 #include <linux/udp.h>
 #include <stdbool.h>
+#include <stdint.h>
+#include <sys/socket.h>
 
 #define TCP_FLAGS_OFFSET 12
 #define TCP_FLAGS_SIZE 2
 
 #define L3_NHOFF 0
-#define L4_NHOFF(ipv4) (L3_NHOFF + ((ipv4) ? sizeof(struct iphdr) : sizeof(struct ipv6hdr)))
+#define L4_NHOFF(ipv4)                                                         \
+  (L3_NHOFF + ((ipv4) ? sizeof(struct iphdr) : sizeof(struct ipv6hdr)))
 
 union tcp_flags {
-    struct {
-        __u8 upper_bits;
-        __u8 lower_bits;
-        __u16 pad;
-    };
-    __u32 value;
+  struct {
+    __u8 upper_bits;
+    __u8 lower_bits;
+    __u16 pad;
+  };
+  __u32 value;
 };
 
 /**
@@ -57,22 +58,22 @@ union tcp_flags {
  * @param protocol layer 4 protocol number
  * @return true if match, otherwise false
  */
-static __always_inline bool is_l4_protocol(struct __sk_buff *skb, __u32 l3_nhoff, __u8 protocol)
-{
-    if (skb->family == AF_INET) {
-        struct iphdr iph = { 0 };
-        bpf_skb_load_bytes(skb, l3_nhoff, &iph, sizeof(struct iphdr));
+static __always_inline bool is_l4_protocol(struct __sk_buff *skb,
+                                           __u32 l3_nhoff, __u8 protocol) {
+  if (skb->family == AF_INET) {
+    struct iphdr iph = {0};
+    bpf_skb_load_bytes(skb, l3_nhoff, &iph, sizeof(struct iphdr));
 
-        return iph.protocol == protocol;
-    }
-    if (skb->family == AF_INET6) {
-        struct ipv6hdr ip6h = { 0 };
-        bpf_skb_load_bytes(skb, l3_nhoff, &ip6h, sizeof(struct ipv6hdr));
+    return iph.protocol == protocol;
+  }
+  if (skb->family == AF_INET6) {
+    struct ipv6hdr ip6h = {0};
+    bpf_skb_load_bytes(skb, l3_nhoff, &ip6h, sizeof(struct ipv6hdr));
 
-        return ip6h.nexthdr == protocol;
-    }
+    return ip6h.nexthdr == protocol;
+  }
 
-    return false;
+  return false;
 }
 
 /**
@@ -82,9 +83,8 @@ static __always_inline bool is_l4_protocol(struct __sk_buff *skb, __u32 l3_nhoff
  * @param skb struct __sk_buff
  * @return layer 3 network header offset
  */
-static __always_inline __u32 get_l3_nhoff(struct __sk_buff *skb)
-{
-    return L3_NHOFF;
+static __always_inline __u32 get_l3_nhoff(struct __sk_buff *skb) {
+  return L3_NHOFF;
 }
 
 /**
@@ -94,9 +94,8 @@ static __always_inline __u32 get_l3_nhoff(struct __sk_buff *skb)
  * @param skb struct __sk_buff
  * @return layer 4 network header offset
  */
-static __always_inline __u32 get_l4_nhoff(struct __sk_buff *skb)
-{
-    return L4_NHOFF(skb->family == AF_INET);
+static __always_inline __u32 get_l4_nhoff(struct __sk_buff *skb) {
+  return L4_NHOFF(skb->family == AF_INET);
 }
 
 /**
@@ -107,9 +106,10 @@ static __always_inline __u32 get_l4_nhoff(struct __sk_buff *skb)
  * @param flags union tcp_flags
  * @return __always_inline
  */
-static __always_inline int load_tcp_flags(struct __sk_buff *skb, __u32 l4_nhoff, union tcp_flags *flags)
-{
-    return bpf_skb_load_bytes(skb, l4_nhoff + TCP_FLAGS_OFFSET, flags, TCP_FLAGS_SIZE);
+static __always_inline int load_tcp_flags(struct __sk_buff *skb, __u32 l4_nhoff,
+                                          union tcp_flags *flags) {
+  return bpf_skb_load_bytes(skb, l4_nhoff + TCP_FLAGS_OFFSET, flags,
+                            TCP_FLAGS_SIZE);
 }
 
 /**
@@ -120,23 +120,23 @@ static __always_inline int load_tcp_flags(struct __sk_buff *skb, __u32 l4_nhoff,
  * @param protocol out layer 4 protocol
  * @return true if success or false if an error occurred
  */
-static __always_inline bool load_l4_protocol(const struct __sk_buff *skb, __u32 l3_nhoff, __u8 *protocol)
-{
-    if (skb->family == AF_INET) {
-        struct iphdr iph = { 0 };
-        bpf_skb_load_bytes(skb, l3_nhoff, &iph, sizeof(struct iphdr));
+static __always_inline bool load_l4_protocol(const struct __sk_buff *skb,
+                                             __u32 l3_nhoff, __u8 *protocol) {
+  if (skb->family == AF_INET) {
+    struct iphdr iph = {0};
+    bpf_skb_load_bytes(skb, l3_nhoff, &iph, sizeof(struct iphdr));
 
-        *protocol = iph.protocol;
-        return true;
-    } else if (skb->family == AF_INET6) {
-        struct ipv6hdr ip6h = { 0 };
-        bpf_skb_load_bytes(skb, l3_nhoff, &ip6h, sizeof(struct ipv6hdr));
+    *protocol = iph.protocol;
+    return true;
+  } else if (skb->family == AF_INET6) {
+    struct ipv6hdr ip6h = {0};
+    bpf_skb_load_bytes(skb, l3_nhoff, &ip6h, sizeof(struct ipv6hdr));
 
-        *protocol = ip6h.nexthdr;
-        return true;
-    }
+    *protocol = ip6h.nexthdr;
+    return true;
+  }
 
-    return false;
+  return false;
 }
 
 /**
@@ -148,19 +148,20 @@ static __always_inline bool load_l4_protocol(const struct __sk_buff *skb, __u32 
  * @param daddr out daddr
  * @return true if success or false if an error occurred
  */
-static __always_inline bool load_l3_v4_addrs(const struct __sk_buff *skb, __u32 l3_nhoff, __be32 *saddr, __be32 *daddr)
-{
-    if (skb->family != AF_INET) {
-        return false;
-    }
+static __always_inline bool load_l3_v4_addrs(const struct __sk_buff *skb,
+                                             __u32 l3_nhoff, __be32 *saddr,
+                                             __be32 *daddr) {
+  if (skb->family != AF_INET) {
+    return false;
+  }
 
-    struct iphdr iph = { 0 };
-    bpf_skb_load_bytes(skb, l3_nhoff, &iph, sizeof(struct iphdr));
+  struct iphdr iph = {0};
+  bpf_skb_load_bytes(skb, l3_nhoff, &iph, sizeof(struct iphdr));
 
-    *saddr = iph.saddr;
-    *daddr = iph.daddr;
+  *saddr = iph.saddr;
+  *daddr = iph.daddr;
 
-    return true;
+  return true;
 }
 
 /**
@@ -172,20 +173,21 @@ static __always_inline bool load_l3_v4_addrs(const struct __sk_buff *skb, __u32 
  * @param daddr out daddr
  * @return true if success or false if an error occurred
  */
-static __always_inline bool load_l3_v6_addrs(const struct __sk_buff *skb, __u32 l3_nhoff, struct in6_addr *saddr,
-    struct in6_addr *daddr)
-{
-    if (skb->family != AF_INET6) {
-        return false;
-    }
+static __always_inline bool load_l3_v6_addrs(const struct __sk_buff *skb,
+                                             __u32 l3_nhoff,
+                                             struct in6_addr *saddr,
+                                             struct in6_addr *daddr) {
+  if (skb->family != AF_INET6) {
+    return false;
+  }
 
-    struct ipv6hdr ip6h = { 0 };
-    bpf_skb_load_bytes(skb, l3_nhoff, &ip6h, sizeof(struct ipv6hdr));
+  struct ipv6hdr ip6h = {0};
+  bpf_skb_load_bytes(skb, l3_nhoff, &ip6h, sizeof(struct ipv6hdr));
 
-    *saddr = ip6h.saddr;
-    *daddr = ip6h.daddr;
+  *saddr = ip6h.saddr;
+  *daddr = ip6h.daddr;
 
-    return true;
+  return true;
 }
 
 /**
@@ -198,31 +200,31 @@ static __always_inline bool load_l3_v6_addrs(const struct __sk_buff *skb, __u32 
  * @param code out icmp code
  * @return true if success or false if an error occurred
  */
-static __always_inline bool load_icmp_info(const struct __sk_buff *skb, __u32 l4_nhoff, __u8 protocol, __u8 *type,
-    __u8 *code)
-{
-    bool res = true;
-    switch (protocol) {
-        case IPPROTO_ICMP: {
-            struct icmphdr icmph = { 0 };
-            bpf_skb_load_bytes(skb, l4_nhoff, &icmph, sizeof(struct icmphdr));
+static __always_inline bool load_icmp_info(const struct __sk_buff *skb,
+                                           __u32 l4_nhoff, __u8 protocol,
+                                           __u8 *type, __u8 *code) {
+  bool res = true;
+  switch (protocol) {
+  case IPPROTO_ICMP: {
+    struct icmphdr icmph = {0};
+    bpf_skb_load_bytes(skb, l4_nhoff, &icmph, sizeof(struct icmphdr));
 
-            *type = icmph.type;
-            *code = icmph.code;
-        } break;
-        case IPPROTO_ICMPV6: {
-            struct icmp6hdr icmph = { 0 };
-            bpf_skb_load_bytes(skb, l4_nhoff, &icmph, sizeof(struct icmp6hdr));
+    *type = icmph.type;
+    *code = icmph.code;
+  } break;
+  case IPPROTO_ICMPV6: {
+    struct icmp6hdr icmph = {0};
+    bpf_skb_load_bytes(skb, l4_nhoff, &icmph, sizeof(struct icmp6hdr));
 
-            *type = icmph.icmp6_type;
-            *code = icmph.icmp6_code;
-        } break;
-        default:
-            res = false;
-            break;
-    }
+    *type = icmph.icmp6_type;
+    *code = icmph.icmp6_code;
+  } break;
+  default:
+    res = false;
+    break;
+  }
 
-    return res;
+  return res;
 }
 
 /**
@@ -235,29 +237,29 @@ static __always_inline bool load_icmp_info(const struct __sk_buff *skb, __u32 l4
  * @param dport out dport
  * @return true if success or false if an error occurred
  */
-static __always_inline bool load_l4_ports(const struct __sk_buff *skb, __u32 l4_nhoff, __u8 protocol, __be16 *sport,
-    __be16 *dport)
-{
-    bool res = true;
-    switch (protocol) {
-        case IPPROTO_TCP: {
-            struct tcphdr tcph = { 0 };
-            bpf_skb_load_bytes(skb, l4_nhoff, &tcph, sizeof(struct tcphdr));
-            *sport = tcph.source;
-            *dport = tcph.dest;
-        } break;
-        case IPPROTO_UDP: {
-            struct udphdr udph = { 0 };
-            bpf_skb_load_bytes(skb, l4_nhoff, &udph, sizeof(struct udphdr));
-            *sport = udph.source;
-            *dport = udph.dest;
-        } break;
-        default:
-            res = false;
-            break;
-    }
+static __always_inline bool load_l4_ports(const struct __sk_buff *skb,
+                                          __u32 l4_nhoff, __u8 protocol,
+                                          __be16 *sport, __be16 *dport) {
+  bool res = true;
+  switch (protocol) {
+  case IPPROTO_TCP: {
+    struct tcphdr tcph = {0};
+    bpf_skb_load_bytes(skb, l4_nhoff, &tcph, sizeof(struct tcphdr));
+    *sport = tcph.source;
+    *dport = tcph.dest;
+  } break;
+  case IPPROTO_UDP: {
+    struct udphdr udph = {0};
+    bpf_skb_load_bytes(skb, l4_nhoff, &udph, sizeof(struct udphdr));
+    *sport = udph.source;
+    *dport = udph.dest;
+  } break;
+  default:
+    res = false;
+    break;
+  }
 
-    return res;
+  return res;
 }
 
 /**
@@ -268,12 +270,12 @@ static __always_inline bool load_l4_ports(const struct __sk_buff *skb, __u32 l4_
  * @param rst out rst packet
  * @return true if success or false if an error occurred
  */
-static __always_inline bool load_l4_header_flags(const struct __sk_buff *skb, __u32 l4_nhoff, __u16 *rst)
-{
-    struct tcphdr tcph = { 0 };
-    bpf_skb_load_bytes(skb, l4_nhoff, &tcph, sizeof(struct tcphdr));
-    *rst = tcph.rst;
-    return true;
+static __always_inline bool load_l4_header_flags(const struct __sk_buff *skb,
+                                                 __u32 l4_nhoff, __u16 *rst) {
+  struct tcphdr tcph = {0};
+  bpf_skb_load_bytes(skb, l4_nhoff, &tcph, sizeof(struct tcphdr));
+  *rst = tcph.rst;
+  return true;
 }
 
 #endif // NET_FIREWALL_SKB_UTILS_H

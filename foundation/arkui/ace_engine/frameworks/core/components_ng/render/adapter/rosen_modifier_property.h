@@ -20,57 +20,76 @@
 #include "render_service_client/core/ui/rs_node.h"
 
 namespace OHOS::Ace::NG {
-template<typename T>
-bool CreateOrSetModifierValue(std::shared_ptr<Rosen::RSAnimatableProperty<T>>& property, const T& value);
+template <typename T>
+bool CreateOrSetModifierValue(
+    std::shared_ptr<Rosen::RSAnimatableProperty<T>> &property, const T &value);
 
-void AddOrChangeScaleModifier(std::shared_ptr<Rosen::RSNode>& rsNode,
-    std::shared_ptr<Rosen::RSScaleModifier>& modifier,
-    std::shared_ptr<Rosen::RSAnimatableProperty<Rosen::Vector2f>>& property, const Rosen::Vector2f& value);
+void AddOrChangeScaleModifier(
+    std::shared_ptr<Rosen::RSNode> &rsNode,
+    std::shared_ptr<Rosen::RSScaleModifier> &modifier,
+    std::shared_ptr<Rosen::RSAnimatableProperty<Rosen::Vector2f>> &property,
+    const Rosen::Vector2f &value);
 
-void AddOrChangeSkewModifier(std::shared_ptr<Rosen::RSNode>& rsNode,
-    std::shared_ptr<Rosen::RSSkewModifier>& modifier,
-    std::shared_ptr<Rosen::RSAnimatableProperty<Rosen::Vector2f>>& property, const Rosen::Vector2f& value);
+void AddOrChangeSkewModifier(
+    std::shared_ptr<Rosen::RSNode> &rsNode,
+    std::shared_ptr<Rosen::RSSkewModifier> &modifier,
+    std::shared_ptr<Rosen::RSAnimatableProperty<Rosen::Vector2f>> &property,
+    const Rosen::Vector2f &value);
 
-void AddOrChangeTranslateZModifier(std::shared_ptr<Rosen::RSNode>& rsNode,
-    std::shared_ptr<Rosen::RSTranslateZModifier>& modifier,
-    std::shared_ptr<Rosen::RSAnimatableProperty<float>>& property, const float value);
+void AddOrChangeTranslateZModifier(
+    std::shared_ptr<Rosen::RSNode> &rsNode,
+    std::shared_ptr<Rosen::RSTranslateZModifier> &modifier,
+    std::shared_ptr<Rosen::RSAnimatableProperty<float>> &property,
+    const float value);
 
-void AddOrChangePerspectiveModifier(std::shared_ptr<Rosen::RSNode>& rsNode,
-    std::shared_ptr<Rosen::RSPerspModifier>& modifier,
-    std::shared_ptr<Rosen::RSAnimatableProperty<Rosen::Vector2f>>& property, const Rosen::Vector2f& value);
+void AddOrChangePerspectiveModifier(
+    std::shared_ptr<Rosen::RSNode> &rsNode,
+    std::shared_ptr<Rosen::RSPerspModifier> &modifier,
+    std::shared_ptr<Rosen::RSAnimatableProperty<Rosen::Vector2f>> &property,
+    const Rosen::Vector2f &value);
 
-void AddOrChangeTranslateModifier(std::shared_ptr<Rosen::RSNode>& rsNode,
-    std::shared_ptr<Rosen::RSTranslateModifier>& modifier,
-    std::shared_ptr<Rosen::RSAnimatableProperty<Rosen::Vector2f>>& property, const Rosen::Vector2f& value);
+void AddOrChangeTranslateModifier(
+    std::shared_ptr<Rosen::RSNode> &rsNode,
+    std::shared_ptr<Rosen::RSTranslateModifier> &modifier,
+    std::shared_ptr<Rosen::RSAnimatableProperty<Rosen::Vector2f>> &property,
+    const Rosen::Vector2f &value);
 
-void AddOrChangeQuaternionModifier(std::shared_ptr<Rosen::RSNode>& rsNode,
-    std::shared_ptr<Rosen::RSQuaternionModifier>& modifier,
-    std::shared_ptr<Rosen::RSAnimatableProperty<Rosen::Quaternion>>& property, const Rosen::Quaternion& value);
+void AddOrChangeQuaternionModifier(
+    std::shared_ptr<Rosen::RSNode> &rsNode,
+    std::shared_ptr<Rosen::RSQuaternionModifier> &modifier,
+    std::shared_ptr<Rosen::RSAnimatableProperty<Rosen::Quaternion>> &property,
+    const Rosen::Quaternion &value);
 
-void AddOrChangePivotModifier(std::shared_ptr<Rosen::RSNode>& rsNode,
-    std::shared_ptr<Rosen::RSPivotModifier>& modifier,
-    std::shared_ptr<Rosen::RSAnimatableProperty<Rosen::Vector2f>>& property, const Rosen::Vector2f& value);
+void AddOrChangePivotModifier(
+    std::shared_ptr<Rosen::RSNode> &rsNode,
+    std::shared_ptr<Rosen::RSPivotModifier> &modifier,
+    std::shared_ptr<Rosen::RSAnimatableProperty<Rosen::Vector2f>> &property,
+    const Rosen::Vector2f &value);
 
 struct TransformMatrixModifier {
-    std::shared_ptr<Rosen::RSPerspModifier> perspectiveXY;
-    std::shared_ptr<Rosen::RSTranslateModifier> translateXY;
-    std::shared_ptr<Rosen::RSTranslateZModifier> translateZ;
-    std::shared_ptr<Rosen::RSScaleModifier> scaleXY;
-    std::shared_ptr<Rosen::RSSkewModifier> skewXY;
-    std::shared_ptr<Rosen::RSPivotModifier> pivotXY;
-    std::shared_ptr<Rosen::RSQuaternionModifier> quaternion;
-    std::shared_ptr<Rosen::RSAnimatableProperty<Rosen::Vector2f>> perspectiveXYValue;
-    std::shared_ptr<Rosen::RSAnimatableProperty<Rosen::Vector2f>> translateXYValue;
-    std::shared_ptr<Rosen::RSAnimatableProperty<float>> translateZValue;
-    std::shared_ptr<Rosen::RSAnimatableProperty<Rosen::Vector2f>> scaleXYValue;
-    std::shared_ptr<Rosen::RSAnimatableProperty<Rosen::Vector2f>> skewXYValue;
-    std::shared_ptr<Rosen::RSAnimatableProperty<Rosen::Vector2f>> pivotXYValue;
-    std::shared_ptr<Rosen::RSAnimatableProperty<Rosen::Quaternion>> quaternionValue;
+  std::shared_ptr<Rosen::RSPerspModifier> perspectiveXY;
+  std::shared_ptr<Rosen::RSTranslateModifier> translateXY;
+  std::shared_ptr<Rosen::RSTranslateZModifier> translateZ;
+  std::shared_ptr<Rosen::RSScaleModifier> scaleXY;
+  std::shared_ptr<Rosen::RSSkewModifier> skewXY;
+  std::shared_ptr<Rosen::RSPivotModifier> pivotXY;
+  std::shared_ptr<Rosen::RSQuaternionModifier> quaternion;
+  std::shared_ptr<Rosen::RSAnimatableProperty<Rosen::Vector2f>>
+      perspectiveXYValue;
+  std::shared_ptr<Rosen::RSAnimatableProperty<Rosen::Vector2f>>
+      translateXYValue;
+  std::shared_ptr<Rosen::RSAnimatableProperty<float>> translateZValue;
+  std::shared_ptr<Rosen::RSAnimatableProperty<Rosen::Vector2f>> scaleXYValue;
+  std::shared_ptr<Rosen::RSAnimatableProperty<Rosen::Vector2f>> skewXYValue;
+  std::shared_ptr<Rosen::RSAnimatableProperty<Rosen::Vector2f>> pivotXYValue;
+  std::shared_ptr<Rosen::RSAnimatableProperty<Rosen::Quaternion>>
+      quaternionValue;
 };
 
 struct SharedTransitionModifier {
-    std::shared_ptr<Rosen::RSTranslateModifier> translateXY;
-    std::shared_ptr<Rosen::RSAnimatableProperty<Rosen::Vector2f>> translateXYValue;
+  std::shared_ptr<Rosen::RSTranslateModifier> translateXY;
+  std::shared_ptr<Rosen::RSAnimatableProperty<Rosen::Vector2f>>
+      translateXYValue;
 };
 } // namespace OHOS::Ace::NG
 

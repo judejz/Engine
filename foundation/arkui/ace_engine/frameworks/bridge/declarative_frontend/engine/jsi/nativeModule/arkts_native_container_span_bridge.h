@@ -21,8 +21,10 @@
 namespace OHOS::Ace::NG {
 class ContainerSpanBridge {
 public:
-    static ArkUINativeModuleValue SetTextBackgroundStyle(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetTextBackgroundStyle(ArkUIRuntimeCallInfo* runtimeCallInfo);
+  static ArkUINativeModuleValue
+  SetTextBackgroundStyle(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetTextBackgroundStyle(ArkUIRuntimeCallInfo *runtimeCallInfo);
 };
 } // namespace OHOS::Ace::NG
 

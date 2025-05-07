@@ -23,55 +23,43 @@
 
 namespace OHOS::Ace::NG {
 namespace {
-void SetEnableAnimation(ArkUINodeHandle node, ArkUI_Bool value)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    FolderStackModelNG::SetEnableAnimation(frameNode, static_cast<bool>(value));
+void SetEnableAnimation(ArkUINodeHandle node, ArkUI_Bool value) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  FolderStackModelNG::SetEnableAnimation(frameNode, static_cast<bool>(value));
 }
 
-void ResetEnableAnimation(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    FolderStackModelNG::SetEnableAnimation(frameNode, true);
+void ResetEnableAnimation(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  FolderStackModelNG::SetEnableAnimation(frameNode, true);
 }
 
-void SetAutoHalfFold(ArkUINodeHandle node, ArkUI_Bool value)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    FolderStackModelNG::SetAutoHalfFold(frameNode, static_cast<bool>(value));
+void SetAutoHalfFold(ArkUINodeHandle node, ArkUI_Bool value) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  FolderStackModelNG::SetAutoHalfFold(frameNode, static_cast<bool>(value));
 }
 
-void ResetAutoHalfFold(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    FolderStackModelNG::SetAutoHalfFold(frameNode, true);
+void ResetAutoHalfFold(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  FolderStackModelNG::SetAutoHalfFold(frameNode, true);
 }
 } // namespace
 namespace NodeModifier {
-const ArkUIFolderStackModifier* GetFolderStackModifier()
-{
-    static const ArkUIFolderStackModifier modifier = {
-        SetEnableAnimation,
-        ResetEnableAnimation,
-        SetAutoHalfFold,
-        ResetAutoHalfFold
-    };
-    return &modifier;
+const ArkUIFolderStackModifier *GetFolderStackModifier() {
+  static const ArkUIFolderStackModifier modifier = {
+      SetEnableAnimation, ResetEnableAnimation, SetAutoHalfFold,
+      ResetAutoHalfFold};
+  return &modifier;
 }
 
-const CJUIFolderStackModifier* GetCJUIFolderStackModifier()
-{
-    static const CJUIFolderStackModifier modifier = {
-        SetEnableAnimation,
-        ResetEnableAnimation,
-        SetAutoHalfFold,
-        ResetAutoHalfFold
-    };
-    return &modifier;
+const CJUIFolderStackModifier *GetCJUIFolderStackModifier() {
+  static const CJUIFolderStackModifier modifier = {
+      SetEnableAnimation, ResetEnableAnimation, SetAutoHalfFold,
+      ResetAutoHalfFold};
+  return &modifier;
 }
-}
-}
+} // namespace NodeModifier
+} // namespace OHOS::Ace::NG

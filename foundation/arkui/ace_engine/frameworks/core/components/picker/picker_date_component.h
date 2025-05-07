@@ -22,142 +22,127 @@
 namespace OHOS::Ace {
 
 class ACE_EXPORT PickerDateComponent : public PickerBaseComponent {
-    DECLARE_ACE_TYPE(PickerDateComponent, PickerBaseComponent);
+  DECLARE_ACE_TYPE(PickerDateComponent, PickerBaseComponent);
 
 public:
-    PickerDateComponent();
+  PickerDateComponent();
 
-    ~PickerDateComponent() override = default;
+  ~PickerDateComponent() override = default;
 
-    const PickerDate& GetStartDate() const
-    {
-        return startDateSolar_;
-    }
-    void SetStartDate(const PickerDate& value)
-    {
-        startDateSolar_ = value;
-        AdjustSolarDate(startDateSolar_, limitStartDate_, limitEndDate_);
-        startDateLunar_ = SolarToLunar(startDateSolar_);
-    }
+  const PickerDate &GetStartDate() const { return startDateSolar_; }
+  void SetStartDate(const PickerDate &value) {
+    startDateSolar_ = value;
+    AdjustSolarDate(startDateSolar_, limitStartDate_, limitEndDate_);
+    startDateLunar_ = SolarToLunar(startDateSolar_);
+  }
 
-    const PickerDate& GetEndDate() const
-    {
-        return endDateSolar_;
-    }
-    void SetEndDate(const PickerDate& value)
-    {
-        endDateSolar_ = value;
-        AdjustSolarDate(endDateSolar_, limitStartDate_, limitEndDate_);
-        endDateLunar_ = SolarToLunar(endDateSolar_);
-    }
+  const PickerDate &GetEndDate() const { return endDateSolar_; }
+  void SetEndDate(const PickerDate &value) {
+    endDateSolar_ = value;
+    AdjustSolarDate(endDateSolar_, limitStartDate_, limitEndDate_);
+    endDateLunar_ = SolarToLunar(endDateSolar_);
+  }
 
-    const PickerDate& GetSelectedDate() const
-    {
-        return selectedDate_;
-    }
-    void SetSelectedDate(const PickerDate& value)
-    {
-        selectedDate_ = value;
-    }
+  const PickerDate &GetSelectedDate() const { return selectedDate_; }
+  void SetSelectedDate(const PickerDate &value) { selectedDate_ = value; }
 
-    void SetOnDateChange(const std::function<void(const PickerDate&)>& value)
-    {
-        onDateChange_ = value;
-    }
+  void SetOnDateChange(const std::function<void(const PickerDate &)> &value) {
+    onDateChange_ = value;
+  }
 
-    void SetShowLunar(bool value)
-    {
-        lunar_ = value;
-    }
+  void SetShowLunar(bool value) { lunar_ = value; }
 
-    bool NeedRtlColumnOrder() const override
-    {
-        return true;
-    }
+  bool NeedRtlColumnOrder() const override { return true; }
 
-    bool IsShowLunar() const override
-    {
-        return lunar_;
-    }
+  bool IsShowLunar() const override { return lunar_; }
 
-    void OnTitleBuilding() override;
+  void OnTitleBuilding() override;
 
-    void OnColumnsBuilding() override;
+  void OnColumnsBuilding() override;
 
-    void OnSelectedSaving() override;
+  void OnSelectedSaving() override;
 
-    std::string GetSelectedObject(bool isColumnChange,
-        const std::string& changeColumnTag, int status = -1) const override;
+  std::string GetSelectedObject(bool isColumnChange,
+                                const std::string &changeColumnTag,
+                                int status = -1) const override;
 
-    void OnDataLinking(
-        const std::string& tag, bool isAdd, uint32_t index, std::vector<std::string>& resultTags) override;
+  void OnDataLinking(const std::string &tag, bool isAdd, uint32_t index,
+                     std::vector<std::string> &resultTags) override;
 
-    void OnLunarCallback(bool checked, std::vector<std::string>& resultTags) override;
+  void OnLunarCallback(bool checked,
+                       std::vector<std::string> &resultTags) override;
 
-    void OnAnimationPlaying() override;
+  void OnAnimationPlaying() override;
 
 private:
-    PickerDate GetCurrentDate() const;
-    LunarDate GetCurrentLunarDate(uint32_t lunarYear) const;
+  PickerDate GetCurrentDate() const;
+  LunarDate GetCurrentLunarDate(uint32_t lunarYear) const;
 
-    void HandleYearChange(bool isAdd, uint32_t index, std::vector<std::string>& resultTags);
+  void HandleYearChange(bool isAdd, uint32_t index,
+                        std::vector<std::string> &resultTags);
 
-    void HandleLunarYearChange(bool isAdd, uint32_t index);
+  void HandleLunarYearChange(bool isAdd, uint32_t index);
 
-    void HandleSolarYearChange(bool isAdd, uint32_t index);
+  void HandleSolarYearChange(bool isAdd, uint32_t index);
 
-    void HandleMonthChange(bool isAdd, uint32_t index, std::vector<std::string>& resultTags);
+  void HandleMonthChange(bool isAdd, uint32_t index,
+                         std::vector<std::string> &resultTags);
 
-    void HandleLunarMonthChange(bool isAdd, uint32_t index);
+  void HandleLunarMonthChange(bool isAdd, uint32_t index);
 
-    void HandleSolarMonthChange(bool isAdd, uint32_t index);
+  void HandleSolarMonthChange(bool isAdd, uint32_t index);
 
-    void HandleDayChange(bool isAdd, uint32_t index, std::vector<std::string>& resultTags);
+  void HandleDayChange(bool isAdd, uint32_t index,
+                       std::vector<std::string> &resultTags);
 
-    void HandleSolarDayChange(bool isAdd, uint32_t index);
+  void HandleSolarDayChange(bool isAdd, uint32_t index);
 
-    void HandleLunarDayChange(bool isAdd, uint32_t index);
+  void HandleLunarDayChange(bool isAdd, uint32_t index);
 
-    void HandleAddLunarDayChange(uint32_t index);
+  void HandleAddLunarDayChange(uint32_t index);
 
-    void HandleReduceLunarDayChange(uint32_t index);
+  void HandleReduceLunarDayChange(uint32_t index);
 
-    std::string GetYearFormatString(uint32_t year) const;
+  std::string GetYearFormatString(uint32_t year) const;
 
-    std::string GetMonthFormatString(uint32_t month, bool isLunar, bool isLeap) const;
+  std::string GetMonthFormatString(uint32_t month, bool isLunar,
+                                   bool isLeap) const;
 
-    std::string GetDayFormatString(uint32_t day, bool isLunar) const;
+  std::string GetDayFormatString(uint32_t day, bool isLunar) const;
 
-    LunarDate SolarToLunar(const PickerDate& date) const;
-    PickerDate LunarToSolar(const LunarDate& date) const;
+  LunarDate SolarToLunar(const PickerDate &date) const;
+  PickerDate LunarToSolar(const LunarDate &date) const;
 
-    bool GetLunarLeapMonth(uint32_t year, uint32_t& outLeapMonth) const;
+  bool GetLunarLeapMonth(uint32_t year, uint32_t &outLeapMonth) const;
 
-    uint32_t GetLunarMaxDay(uint32_t year, uint32_t month, bool isLeap) const;
+  uint32_t GetLunarMaxDay(uint32_t year, uint32_t month, bool isLeap) const;
 
-    void SolarColumnsBuilding(const PickerDate& current);
+  void SolarColumnsBuilding(const PickerDate &current);
 
-    void LunarColumnsBuilding(const LunarDate& current);
+  void LunarColumnsBuilding(const LunarDate &current);
 
-    int SolarDateCompare(const PickerDate& left, const PickerDate& right) const;
+  int SolarDateCompare(const PickerDate &left, const PickerDate &right) const;
 
-    int LunarDateCompare(const LunarDate& left, const LunarDate& right) const;
+  int LunarDateCompare(const LunarDate &left, const LunarDate &right) const;
 
-    void AdjustSolarDate(PickerDate& date) const;
-    void AdjustSolarDate(PickerDate& date, const PickerDate& start, const PickerDate& end) const;
+  void AdjustSolarDate(PickerDate &date) const;
+  void AdjustSolarDate(PickerDate &date, const PickerDate &start,
+                       const PickerDate &end) const;
 
-    void AdjustLunarDate(LunarDate& date) const;
+  void AdjustLunarDate(LunarDate &date) const;
 
-    bool lunar_ = false;
-    PickerDate startDateSolar_ = PickerDate(1970, 1, 1); // default start date is 1970-1-1 from FA document.
-    LunarDate startDateLunar_;
-    PickerDate endDateSolar_ = PickerDate(2100, 12, 31); // default end date is 2100-12-31 from FA document.
-    LunarDate endDateLunar_;
-    PickerDate selectedDate_ = PickerDate::Current();
-    std::function<void(const PickerDate&)> onDateChange_;
+  bool lunar_ = false;
+  PickerDate startDateSolar_ = PickerDate(
+      1970, 1, 1); // default start date is 1970-1-1 from FA document.
+  LunarDate startDateLunar_;
+  PickerDate endDateSolar_ = PickerDate(
+      2100, 12, 31); // default end date is 2100-12-31 from FA document.
+  LunarDate endDateLunar_;
+  PickerDate selectedDate_ = PickerDate::Current();
+  std::function<void(const PickerDate &)> onDateChange_;
 
-    static const PickerDate limitStartDate_;
-    static const PickerDate limitEndDate_;
+  static const PickerDate limitStartDate_;
+  static const PickerDate limitEndDate_;
 };
 
 } // namespace OHOS::Ace

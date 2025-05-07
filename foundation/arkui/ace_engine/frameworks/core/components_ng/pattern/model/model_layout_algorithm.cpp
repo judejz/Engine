@@ -19,49 +19,57 @@
 
 namespace OHOS::Ace::NG {
 
-ModelLayoutAlgorithm::ModelLayoutAlgorithm(const WeakPtr<ModelAdapterWrapper>& adapter) : modelAdapter_(adapter) {}
+ModelLayoutAlgorithm::ModelLayoutAlgorithm(
+    const WeakPtr<ModelAdapterWrapper> &adapter)
+    : modelAdapter_(adapter) {}
 
-std::optional<SizeF> ModelLayoutAlgorithm::MeasureContent(
-    const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper)
-{
-    auto modelLayoutProperty = layoutWrapper->GetLayoutProperty();
-    CHECK_NULL_RETURN(modelLayoutProperty, std::nullopt);
+std::optional<SizeF>
+ModelLayoutAlgorithm::MeasureContent(const LayoutConstraintF &contentConstraint,
+                                     LayoutWrapper *layoutWrapper) {
+  auto modelLayoutProperty = layoutWrapper->GetLayoutProperty();
+  CHECK_NULL_RETURN(modelLayoutProperty, std::nullopt);
 
-    // 1. Width and height are set properly - return content constraint as component size
-    if (contentConstraint.selfIdealSize.IsValid()) {
-        auto size = contentConstraint.selfIdealSize.ConvertToSizeT();
-        return size;
+  // 1. Width and height are set properly - return content constraint as
+  // component size
+  if (contentConstraint.selfIdealSize.IsValid()) {
+    auto size = contentConstraint.selfIdealSize.ConvertToSizeT();
+    return size;
+  }
+
+  SizeF componentSize(0.0f, 0.0f);
+  do {
+    // 2.1 Width and height are not set. Determine size from parent.
+    const auto &modelLayoutProperty = layoutWrapper->GetLayoutProperty();
+    SizeF layoutConstraintMaxSize =
+        modelLayoutProperty->GetLayoutConstraint()->maxSize;
+    if (contentConstraint.selfIdealSize.IsNull()) {
+      componentSize.SetSizeT(layoutConstraintMaxSize);
+      break; // exit to return statement
     }
 
-    SizeF componentSize(0.0f, 0.0f);
-    do {
-        // 2.1 Width and height are not set. Determine size from parent.
-        const auto& modelLayoutProperty = layoutWrapper->GetLayoutProperty();
-        SizeF layoutConstraintMaxSize = modelLayoutProperty->GetLayoutConstraint()->maxSize;
-        if (contentConstraint.selfIdealSize.IsNull()) {
-            componentSize.SetSizeT(layoutConstraintMaxSize);
-            break; // exit to return statement
-        }
+    // 2.2 Either width or height are set. Set size based on aspect ratio.
+    auto sizeSet = contentConstraint.selfIdealSize.ConvertToSizeT();
+    componentSize.SetSizeT(sizeSet);
+    uint8_t sizeSetStatus =
+        (Negative(sizeSet.Width()) << 1) | Negative(sizeSet.Height());
+    double aspectRatio =
+        Size::CalcRatio(Size(4, 3)); // default aspect ratio os 4:3
+    switch (sizeSetStatus) {
+    case 0b01: // width is positive and height is negative
+      componentSize.SetHeight(
+          static_cast<float>(sizeSet.Width() / aspectRatio));
+      break;
+    case 0b10: // width is negative and height is positive
+      componentSize.SetWidth(
+          static_cast<float>(sizeSet.Height() * aspectRatio));
+      break;
+    case 0b11: // both width and height are negative
+    default:
+      break;
+    }
+  } while (false);
 
-        // 2.2 Either width or height are set. Set size based on aspect ratio.
-        auto sizeSet = contentConstraint.selfIdealSize.ConvertToSizeT();
-        componentSize.SetSizeT(sizeSet);
-        uint8_t sizeSetStatus = (Negative(sizeSet.Width()) << 1) | Negative(sizeSet.Height());
-        double aspectRatio = Size::CalcRatio(Size(4, 3)); // default aspect ratio os 4:3
-        switch (sizeSetStatus) {
-            case 0b01: // width is positive and height is negative
-                componentSize.SetHeight(static_cast<float>(sizeSet.Width() / aspectRatio));
-                break;
-            case 0b10: // width is negative and height is positive
-                componentSize.SetWidth(static_cast<float>(sizeSet.Height() * aspectRatio));
-                break;
-            case 0b11: // both width and height are negative
-            default:
-                break;
-        }
-    } while (false);
-
-    auto size = contentConstraint.Constrain(componentSize);
-    return size;
+  auto size = contentConstraint.Constrain(componentSize);
+  return size;
 }
 } // namespace OHOS::Ace::NG

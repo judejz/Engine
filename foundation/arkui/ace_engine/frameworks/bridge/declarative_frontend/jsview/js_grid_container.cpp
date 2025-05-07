@@ -23,76 +23,74 @@
 namespace OHOS::Ace {
 std::unique_ptr<GridContainerModel> GridContainerModel::instance_;
 std::mutex GridContainerModel::mutex_;
-GridContainerModel* GridContainerModel::GetInstance()
-{
+GridContainerModel *GridContainerModel::GetInstance() {
+  if (!instance_) {
+    std::lock_guard<std::mutex> lock(mutex_);
     if (!instance_) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (!instance_) {
 #ifdef NG_BUILD
-            instance_.reset(new NG::GridContainerModelNG());
+      instance_.reset(new NG::GridContainerModelNG());
 #else
-            if (Container::IsCurrentUseNewPipeline()) {
-                instance_.reset(new NG::GridContainerModelNG());
-            } else {
-                instance_.reset(new Framework::GridContainerModelImpl());
-            }
+      if (Container::IsCurrentUseNewPipeline()) {
+        instance_.reset(new NG::GridContainerModelNG());
+      } else {
+        instance_.reset(new Framework::GridContainerModelImpl());
+      }
 #endif
-        }
     }
-    return instance_.get();
+  }
+  return instance_.get();
 }
 
 } // namespace OHOS::Ace
 
 namespace OHOS::Ace::Framework {
 
-void JSGridContainer::Create(const JSCallbackInfo& info)
-{
-    GridContainerInfo::Builder gridContainerInfoBuilder;
-    if (info.Length() > 0 && info[0]->IsObject()) {
-        JSRef<JSObject> obj = JSRef<JSObject>::Cast(info[0]);
+void JSGridContainer::Create(const JSCallbackInfo &info) {
+  GridContainerInfo::Builder gridContainerInfoBuilder;
+  if (info.Length() > 0 && info[0]->IsObject()) {
+    JSRef<JSObject> obj = JSRef<JSObject>::Cast(info[0]);
 
-        // columns?: number | 'auto'
-        JSRef<JSVal> columns = obj->GetProperty("columns");
-        if (columns->IsNumber()) {
-            gridContainerInfoBuilder.SetColumns(columns->ToNumber<int32_t>());
-        }
-
-        // sizeType?: SizeType
-        JSRef<JSVal> sizeType = obj->GetProperty("sizeType");
-        if (sizeType->IsNumber()) {
-            auto value = sizeType->ToNumber<int32_t>();
-            gridContainerInfoBuilder.SetSizeType(static_cast<GridSizeType>(value));
-        }
-
-        CalcDimension dim;
-        // gutter?: Length
-        if (ParseJsDimensionVp(obj->GetProperty("gutter"), dim)) {
-            gridContainerInfoBuilder.SetGutterWidth(dim);
-        }
-
-        // margin?: Length
-        if (ParseJsDimensionVp(obj->GetProperty("margin"), dim)) {
-            gridContainerInfoBuilder.SetMarginLeft(dim);
-            gridContainerInfoBuilder.SetMarginRight(dim);
-        }
+    // columns?: number | 'auto'
+    JSRef<JSVal> columns = obj->GetProperty("columns");
+    if (columns->IsNumber()) {
+      gridContainerInfoBuilder.SetColumns(columns->ToNumber<int32_t>());
     }
-    auto gridContainerInfo = gridContainerInfoBuilder.Build();
-    GridContainerModel::GetInstance()->Create(gridContainerInfo);
+
+    // sizeType?: SizeType
+    JSRef<JSVal> sizeType = obj->GetProperty("sizeType");
+    if (sizeType->IsNumber()) {
+      auto value = sizeType->ToNumber<int32_t>();
+      gridContainerInfoBuilder.SetSizeType(static_cast<GridSizeType>(value));
+    }
+
+    CalcDimension dim;
+    // gutter?: Length
+    if (ParseJsDimensionVp(obj->GetProperty("gutter"), dim)) {
+      gridContainerInfoBuilder.SetGutterWidth(dim);
+    }
+
+    // margin?: Length
+    if (ParseJsDimensionVp(obj->GetProperty("margin"), dim)) {
+      gridContainerInfoBuilder.SetMarginLeft(dim);
+      gridContainerInfoBuilder.SetMarginRight(dim);
+    }
+  }
+  auto gridContainerInfo = gridContainerInfoBuilder.Build();
+  GridContainerModel::GetInstance()->Create(gridContainerInfo);
 }
 
-void JSGridContainer::Pop()
-{
-    GridContainerModel::GetInstance()->Pop();
-    JSColumn::Pop();
+void JSGridContainer::Pop() {
+  GridContainerModel::GetInstance()->Pop();
+  JSColumn::Pop();
 }
 
-void JSGridContainer::JSBind(BindingTarget globalObj)
-{
-    JSClass<JSGridContainer>::Declare("GridContainer");
-    JSClass<JSGridContainer>::StaticMethod("create", &JSGridContainer::Create, MethodOptions::NONE);
-    JSClass<JSGridContainer>::StaticMethod("pop", &JSGridContainer::Pop, MethodOptions::NONE);
-    JSClass<JSGridContainer>::InheritAndBind<JSColumn>(globalObj);
+void JSGridContainer::JSBind(BindingTarget globalObj) {
+  JSClass<JSGridContainer>::Declare("GridContainer");
+  JSClass<JSGridContainer>::StaticMethod("create", &JSGridContainer::Create,
+                                         MethodOptions::NONE);
+  JSClass<JSGridContainer>::StaticMethod("pop", &JSGridContainer::Pop,
+                                         MethodOptions::NONE);
+  JSClass<JSGridContainer>::InheritAndBind<JSColumn>(globalObj);
 }
 
 } // namespace OHOS::Ace::Framework

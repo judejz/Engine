@@ -28,57 +28,61 @@
 namespace OHOS::Ace::NG {
 class ImageDecoder : public virtual AceType {
 public:
-    ImageDecoder(const RefPtr<ImageObject>& obj, const SizeF& size, bool forceResize);
-    // decode image using Skia, return true if process is successful.
+  ImageDecoder(const RefPtr<ImageObject> &obj, const SizeF &size,
+               bool forceResize);
+  // decode image using Skia, return true if process is successful.
 #ifndef USE_ROSEN_DRAWING
-    RefPtr<CanvasImage> MakeSkiaImage();
+  RefPtr<CanvasImage> MakeSkiaImage();
 #else
-    RefPtr<CanvasImage> MakeDrawingImage();
+  RefPtr<CanvasImage> MakeDrawingImage();
 #endif
 
-    // decode image using ImageFramework, return true if process is successful.
-    RefPtr<CanvasImage> MakePixmapImage(
-        AIImageQuality imageQuality = AIImageQuality::NONE, bool isHdrDecoderNeed = false);
+  // decode image using ImageFramework, return true if process is successful.
+  RefPtr<CanvasImage>
+  MakePixmapImage(AIImageQuality imageQuality = AIImageQuality::NONE,
+                  bool isHdrDecoderNeed = false);
 
 private:
 #ifndef USE_ROSEN_DRAWING
-    static sk_sp<SkImage> ForceResizeImage(const sk_sp<SkImage>& image, const SkImageInfo& info);
-    sk_sp<SkImage> ResizeSkImage();
+  static sk_sp<SkImage> ForceResizeImage(const sk_sp<SkImage> &image,
+                                         const SkImageInfo &info);
+  sk_sp<SkImage> ResizeSkImage();
 #else
-    static std::shared_ptr<RSImage> ForceResizeImage(const std::shared_ptr<RSImage>& image, const RSImageInfo& info);
-    std::shared_ptr<RSImage> ResizeDrawingImage();
+  static std::shared_ptr<RSImage>
+  ForceResizeImage(const std::shared_ptr<RSImage> &image,
+                   const RSImageInfo &info);
+  std::shared_ptr<RSImage> ResizeDrawingImage();
 #endif
-    std::string GetResolutionQuality(AIImageQuality imageQuality)
-    {
-        switch (imageQuality) {
-            case AIImageQuality::NONE:
-                return "NONE";
-            case AIImageQuality::LOW:
-                return "LOW";
-            case AIImageQuality::NORMAL:
-                return "MEDIUM";
-            case AIImageQuality::HIGH:
-                return "HIGH";
-            default:
-                return "LOW";
-        }
+  std::string GetResolutionQuality(AIImageQuality imageQuality) {
+    switch (imageQuality) {
+    case AIImageQuality::NONE:
+      return "NONE";
+    case AIImageQuality::LOW:
+      return "LOW";
+    case AIImageQuality::NORMAL:
+      return "MEDIUM";
+    case AIImageQuality::HIGH:
+      return "HIGH";
+    default:
+      return "LOW";
     }
+  }
 
-    RefPtr<CanvasImage> QueryCompressedCache();
+  RefPtr<CanvasImage> QueryCompressedCache();
 #ifndef USE_ROSEN_DRAWING
-    void TryCompress(const RefPtr<SkiaImage>& image);
+  void TryCompress(const RefPtr<SkiaImage> &image);
 #else
-    void TryCompress(const RefPtr<DrawingImage>& image);
+  void TryCompress(const RefPtr<DrawingImage> &image);
 #endif
 
-    const RefPtr<ImageObject> obj_;
+  const RefPtr<ImageObject> obj_;
 #ifndef USE_ROSEN_DRAWING
-    sk_sp<SkData> data_;
+  sk_sp<SkData> data_;
 #else
-    std::shared_ptr<RSData> data_;
+  std::shared_ptr<RSData> data_;
 #endif
-    const SizeF desiredSize_;
-    const bool forceResize_ = false;
+  const SizeF desiredSize_;
+  const bool forceResize_ = false;
 };
 } // namespace OHOS::Ace::NG
 

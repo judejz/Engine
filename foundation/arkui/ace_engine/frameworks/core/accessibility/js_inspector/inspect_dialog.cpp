@@ -18,22 +18,21 @@
 #include "frameworks/bridge/common/utils/utils.h"
 
 namespace OHOS::Ace::Framework {
-InspectDialog::InspectDialog(NodeId nodeId, const std::string& nodeName) : InspectNode(nodeId, nodeName) {
-}
+InspectDialog::InspectDialog(NodeId nodeId, const std::string &nodeName)
+    : InspectNode(nodeId, nodeName) {}
 
-void InspectDialog::PackAttrAndStyle()
-{
-    // add for the attrs
-    attrs_.insert(std::make_pair("disabled", "false"));
-    attrs_.insert(std::make_pair("dragable", "false"));
+void InspectDialog::PackAttrAndStyle() {
+  // add for the attrs
+  attrs_.insert(std::make_pair("disabled", "false"));
+  attrs_.insert(std::make_pair("dragable", "false"));
 
-    // add for the styles
-    // clear the common styles for dialog
-    std::unordered_map<std::string, std::string>().swap(styles_);
-    styles_.clear();
-    styles_.insert(std::make_pair("margin-left", "0"));
-    styles_.insert(std::make_pair("margin-top", "0"));
-    styles_.insert(std::make_pair("margin-right", "0"));
-    styles_.insert(std::make_pair("margin-bottom", "0"));
+  // add for the styles
+  // clear the common styles for dialog
+  std::unordered_map<std::string, std::string>().swap(styles_);
+  styles_.clear();
+  styles_.insert(std::make_pair("margin-left", "0"));
+  styles_.insert(std::make_pair("margin-top", "0"));
+  styles_.insert(std::make_pair("margin-right", "0"));
+  styles_.insert(std::make_pair("margin-bottom", "0"));
 }
 } // namespace OHOS::Ace::Framework

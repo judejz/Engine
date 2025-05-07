@@ -19,17 +19,18 @@
 #include <map>
 #include <memory>
 
-#include "web_errors.h"
 #include "plugins/web/webview/web_cookie_manager.h"
+#include "web_errors.h"
 
 namespace OHOS::Plugin {
 class WebCookieManagerIOS final {
 public:
-    WebCookieManagerIOS() = delete;
-    ~WebCookieManagerIOS() = delete;
-    static ErrCode ConfigCookie(const std::string& url, const std::string& value, int32_t asyncCallbackInfoId);
-    static void FetchCookie(const std::string& url, int32_t asyncCallbackInfoId);
-    static void ClearAllCookies(int32_t asyncCallbackInfoId);
+  WebCookieManagerIOS() = delete;
+  ~WebCookieManagerIOS() = delete;
+  static ErrCode ConfigCookie(const std::string &url, const std::string &value,
+                              int32_t asyncCallbackInfoId);
+  static void FetchCookie(const std::string &url, int32_t asyncCallbackInfoId);
+  static void ClearAllCookies(int32_t asyncCallbackInfoId);
 };
 } // namespace OHOS::Plugin
 #endif

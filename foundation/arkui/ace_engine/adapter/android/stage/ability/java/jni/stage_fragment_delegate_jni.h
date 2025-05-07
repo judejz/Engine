@@ -25,16 +25,19 @@ namespace AbilityRuntime {
 namespace Platform {
 class StageFragmentDelegateJni {
 public:
-    StageFragmentDelegateJni() = delete;
-    ~StageFragmentDelegateJni() = delete;
+  StageFragmentDelegateJni() = delete;
+  ~StageFragmentDelegateJni() = delete;
 
-    static bool Register(const std::shared_ptr<JNIEnv>& env);
-    static void SetWindowView(JNIEnv* env, jclass myclass, jstring str, jobject jwindowView);
-    static void DispatchOnCreate(JNIEnv* env, jclass myclass, jstring str, jstring params);
-    static void DispatchOnForeground(JNIEnv* env, jclass myclass, jstring str);
-    static void DispatchOnBackground(JNIEnv* env, jclass myclass, jstring str);
-    static void DispatchOnDestroy(JNIEnv* env, jclass myclass, jstring str);
-    static void AttachFragment(JNIEnv* env, jclass myclass, jstring jinstanceName, jobject object);
+  static bool Register(const std::shared_ptr<JNIEnv> &env);
+  static void SetWindowView(JNIEnv *env, jclass myclass, jstring str,
+                            jobject jwindowView);
+  static void DispatchOnCreate(JNIEnv *env, jclass myclass, jstring str,
+                               jstring params);
+  static void DispatchOnForeground(JNIEnv *env, jclass myclass, jstring str);
+  static void DispatchOnBackground(JNIEnv *env, jclass myclass, jstring str);
+  static void DispatchOnDestroy(JNIEnv *env, jclass myclass, jstring str);
+  static void AttachFragment(JNIEnv *env, jclass myclass, jstring jinstanceName,
+                             jobject object);
 };
 } // namespace Platform
 } // namespace AbilityRuntime

@@ -19,9 +19,9 @@
 namespace OHOS {
 namespace nmd {
 struct NetworkSharingTraffic {
-    int64_t receive = 0;
-    int64_t send = 0;
-    int64_t all = 0;
+  int64_t receive = 0;
+  int64_t send = 0;
+  int64_t all = 0;
 };
 } // namespace nmd
 } // namespace OHOS

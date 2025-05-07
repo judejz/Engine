@@ -21,23 +21,23 @@
 #include "napi/native_api.h"
 #include "napi/native_common.h"
 #include "napi/native_node_api.h"
-#include "web_cookie_manager_callback.h"
 #include "web_cookie_manager.h"
+#include "web_cookie_manager_callback.h"
 #include "webview_controller.h"
 
 namespace OHOS::Plugin {
 enum class ResourceType : uint32_t {
-    COLOR = 10001,
-    FLOAT,
-    STRING,
-    PLURAL,
-    BOOLEAN,
-    INTARRAY,
-    INTEGER,
-    PATTERN,
-    STRARRAY,
-    MEDIA = 20000,
-    RAWFILE = 30000
+  COLOR = 10001,
+  FLOAT,
+  STRING,
+  PLURAL,
+  BOOLEAN,
+  INTARRAY,
+  INTEGER,
+  PATTERN,
+  STRARRAY,
+  MEDIA = 20000,
+  RAWFILE = 30000
 };
 
 const std::string WEBVIEW_CONTROLLER_CLASS_NAME = "WebviewController";
@@ -46,150 +46,163 @@ const std::string WEB_MESSAGE_PORT_CLASS_NAME = "WebMessagePort";
 
 class NapiWebviewController {
 public:
-    NapiWebviewController() {}
-    ~NapiWebviewController() = default;
+  NapiWebviewController() {}
+  ~NapiWebviewController() = default;
 
-    static napi_value Init(napi_env env, napi_value exports);
-    
-    static std::string appHapPath_;
+  static napi_value Init(napi_env env, napi_value exports);
+
+  static std::string appHapPath_;
+
 private:
-    static napi_value JsConstructor(napi_env env, napi_callback_info info);
+  static napi_value JsConstructor(napi_env env, napi_callback_info info);
 
-    static napi_value SetWebId(napi_env env, napi_callback_info info);
+  static napi_value SetWebId(napi_env env, napi_callback_info info);
 
-    static napi_value InnerSetHapPath(napi_env env, napi_callback_info info);
+  static napi_value InnerSetHapPath(napi_env env, napi_callback_info info);
 
-    static napi_value LoadUrl(napi_env env, napi_callback_info info);
+  static napi_value LoadUrl(napi_env env, napi_callback_info info);
 
-    static napi_value LoadUrlWithHttpHeaders(napi_env env, napi_callback_info info, const std::string& url,
-        const napi_value* argv, WebviewController* webviewController);
+  static napi_value
+  LoadUrlWithHttpHeaders(napi_env env, napi_callback_info info,
+                         const std::string &url, const napi_value *argv,
+                         WebviewController *webviewController);
 
-    static napi_value LoadData(napi_env env, napi_callback_info info);
+  static napi_value LoadData(napi_env env, napi_callback_info info);
 
-    static napi_value GetUrl(napi_env env, napi_callback_info info);
+  static napi_value GetUrl(napi_env env, napi_callback_info info);
 
-    static napi_value AccessForward(napi_env env, napi_callback_info info);
+  static napi_value AccessForward(napi_env env, napi_callback_info info);
 
-    static napi_value AccessBackward(napi_env env, napi_callback_info info);
+  static napi_value AccessBackward(napi_env env, napi_callback_info info);
 
-    static napi_value Forward(napi_env env, napi_callback_info info);
+  static napi_value Forward(napi_env env, napi_callback_info info);
 
-    static napi_value Backward(napi_env env, napi_callback_info info);
+  static napi_value Backward(napi_env env, napi_callback_info info);
 
-    static napi_value Refresh(napi_env env, napi_callback_info info);
+  static napi_value Refresh(napi_env env, napi_callback_info info);
 
-    static napi_value RunJavaScript(napi_env env, napi_callback_info info);
+  static napi_value RunJavaScript(napi_env env, napi_callback_info info);
 
-    static napi_value ScrollTo(napi_env env, napi_callback_info info);
+  static napi_value ScrollTo(napi_env env, napi_callback_info info);
 
-    static napi_value ScrollBy(napi_env env, napi_callback_info info);
+  static napi_value ScrollBy(napi_env env, napi_callback_info info);
 
-    static napi_value Zoom(napi_env env, napi_callback_info info);
+  static napi_value Zoom(napi_env env, napi_callback_info info);
 
-    static napi_value Stop(napi_env env, napi_callback_info info);
+  static napi_value Stop(napi_env env, napi_callback_info info);
 
-    static napi_value SetCustomUserAgent(napi_env env, napi_callback_info info);
+  static napi_value SetCustomUserAgent(napi_env env, napi_callback_info info);
 
-    static napi_value GetCustomUserAgent(napi_env env, napi_callback_info info);
+  static napi_value GetCustomUserAgent(napi_env env, napi_callback_info info);
 
-    static napi_value AccessStep(napi_env env, napi_callback_info info);
+  static napi_value AccessStep(napi_env env, napi_callback_info info);
 
-    static napi_value ClearHistory(napi_env env, napi_callback_info info);
+  static napi_value ClearHistory(napi_env env, napi_callback_info info);
 
-    static napi_value GetBackForwardEntries(napi_env env, napi_callback_info info);
+  static napi_value GetBackForwardEntries(napi_env env,
+                                          napi_callback_info info);
 
-    static napi_value RemoveCache(napi_env env, napi_callback_info info);
+  static napi_value RemoveCache(napi_env env, napi_callback_info info);
 
-    static napi_value BackOrForward(napi_env env, napi_callback_info info);
+  static napi_value BackOrForward(napi_env env, napi_callback_info info);
 
-    static napi_value GetTitle(napi_env env, napi_callback_info info);
+  static napi_value GetTitle(napi_env env, napi_callback_info info);
 
-    static napi_value GetPageHeight(napi_env env, napi_callback_info info);
+  static napi_value GetPageHeight(napi_env env, napi_callback_info info);
 
-    static napi_value CreateWebMessagePorts(napi_env env, napi_callback_info info);
+  static napi_value CreateWebMessagePorts(napi_env env,
+                                          napi_callback_info info);
 
-    static napi_value PostMessage(napi_env env, napi_callback_info info);
+  static napi_value PostMessage(napi_env env, napi_callback_info info);
 };
 
 class NapiWebDataBase {
 public:
-    NapiWebDataBase() {}
-    ~NapiWebDataBase() = default;
+  NapiWebDataBase() {}
+  ~NapiWebDataBase() = default;
 
-    static napi_value Init(napi_env env, napi_value exports);
+  static napi_value Init(napi_env env, napi_value exports);
 
 private:
-    static napi_value JsConstructor(napi_env env, napi_callback_info info);
+  static napi_value JsConstructor(napi_env env, napi_callback_info info);
 
-    static napi_value ExistHttpAuthCredentials(napi_env env, napi_callback_info info);
+  static napi_value ExistHttpAuthCredentials(napi_env env,
+                                             napi_callback_info info);
 
-    static napi_value DeleteHttpAuthCredentials(napi_env env, napi_callback_info info);
+  static napi_value DeleteHttpAuthCredentials(napi_env env,
+                                              napi_callback_info info);
 
-    static napi_value SaveHttpAuthCredentials(napi_env env, napi_callback_info info);
+  static napi_value SaveHttpAuthCredentials(napi_env env,
+                                            napi_callback_info info);
 
-    static napi_value GetHttpAuthCredentials(napi_env env, napi_callback_info info);
+  static napi_value GetHttpAuthCredentials(napi_env env,
+                                           napi_callback_info info);
 };
 
 const std::string WEB_COOKIE_MANAGER_CLASS_NAME = "WebCookieManager";
 class NapiWebCookieManager {
 public:
-    NapiWebCookieManager() {}
+  NapiWebCookieManager() {}
 
-    ~NapiWebCookieManager() = default;
+  ~NapiWebCookieManager() = default;
 
-    struct WebCookieManagerParam {
-        napi_env env_;
-        napi_ref callback_;
-        napi_deferred deferred_;
-    };
+  struct WebCookieManagerParam {
+    napi_env env_;
+    napi_ref callback_;
+    napi_deferred deferred_;
+  };
 
-    struct WebFetchCookieManagerParam {
-        napi_env env_;
-        napi_ref callback_;
-        napi_deferred deferred_;
-        std::string result_;
-    };
+  struct WebFetchCookieManagerParam {
+    napi_env env_;
+    napi_ref callback_;
+    napi_deferred deferred_;
+    std::string result_;
+  };
 
-    static napi_value Init(napi_env env, napi_value exports);
+  static napi_value Init(napi_env env, napi_value exports);
 
 private:
-    static napi_value JsConstructor(napi_env env, napi_callback_info info);
+  static napi_value JsConstructor(napi_env env, napi_callback_info info);
 
-    static napi_value JsFetchCookieAsync(napi_env env, napi_callback_info info);
+  static napi_value JsFetchCookieAsync(napi_env env, napi_callback_info info);
 
-    static napi_value JsConfigCookieAsync(napi_env env, napi_callback_info info);
+  static napi_value JsConfigCookieAsync(napi_env env, napi_callback_info info);
 
-    static napi_value JsClearAllCookiesAsync(napi_env env, napi_callback_info info);
+  static napi_value JsClearAllCookiesAsync(napi_env env,
+                                           napi_callback_info info);
 
-    static void CreateCookieAsyncWork(napi_env env, const std::string& taskName,
-        const std::shared_ptr<AsyncCookieManagerResultCallbackInfo>& callbackInfo);
+  static void CreateCookieAsyncWork(
+      napi_env env, const std::string &taskName,
+      const std::shared_ptr<AsyncCookieManagerResultCallbackInfo>
+          &callbackInfo);
 
-    static void CreateFetchCookieAsyncWork(napi_env env,
-        const std::shared_ptr<AsyncCookieManagerResultCallbackInfo>& callbackInfo);
+  static void CreateFetchCookieAsyncWork(
+      napi_env env, const std::shared_ptr<AsyncCookieManagerResultCallbackInfo>
+                        &callbackInfo);
 };
 
 class NapiWebHistoryList {
 public:
-    NapiWebHistoryList() = default;
-    virtual ~NapiWebHistoryList() = default;
+  NapiWebHistoryList() = default;
+  virtual ~NapiWebHistoryList() = default;
 
-    static napi_value JsConstructor(napi_env env, napi_callback_info info);
+  static napi_value JsConstructor(napi_env env, napi_callback_info info);
 
-    static napi_value GetItem(napi_env env, napi_callback_info info);
+  static napi_value GetItem(napi_env env, napi_callback_info info);
 };
 
 class NapiWebMessagePort {
 public:
-    NapiWebMessagePort() = default;
-    virtual ~NapiWebMessagePort() = default;
+  NapiWebMessagePort() = default;
+  virtual ~NapiWebMessagePort() = default;
 
-    static napi_value JsConstructor(napi_env env, napi_callback_info info);
+  static napi_value JsConstructor(napi_env env, napi_callback_info info);
 
-    static napi_value Close(napi_env env, napi_callback_info info);
+  static napi_value Close(napi_env env, napi_callback_info info);
 
-    static napi_value PostMessageEvent(napi_env env, napi_callback_info info);
+  static napi_value PostMessageEvent(napi_env env, napi_callback_info info);
 
-    static napi_value OnMessageEvent(napi_env env, napi_callback_info info);
+  static napi_value OnMessageEvent(napi_env env, napi_callback_info info);
 };
-}
+} // namespace OHOS::Plugin
 #endif

@@ -17,18 +17,17 @@
 
 namespace OHOS::Ace {
 
-RefPtr<RenderNode> RenderSceneViewer::Create(uint32_t key)
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderSceneViewer::Create(uint32_t key) {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderSceneViewer>(key);
+    return AceType::MakeRefPtr<RosenRenderSceneViewer>(key);
 #else
-        LOGW("ACE-3D RenderSceneViewer::Create() NOT ENABLE_ROSEN_BACKEND");
-        return nullptr;
+    LOGW("ACE-3D RenderSceneViewer::Create() NOT ENABLE_ROSEN_BACKEND");
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 
 } // namespace OHOS::Ace

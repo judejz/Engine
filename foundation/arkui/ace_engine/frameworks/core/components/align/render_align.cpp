@@ -21,35 +21,34 @@
 
 namespace OHOS::Ace {
 
-RefPtr<RenderNode> RenderAlign::Create()
-{
-    return AceType::MakeRefPtr<RenderAlign>();
+RefPtr<RenderNode> RenderAlign::Create() {
+  return AceType::MakeRefPtr<RenderAlign>();
 }
 
-void RenderAlign::Update(const RefPtr<Component>& component)
-{
-    const RefPtr<AlignComponent> align = AceType::DynamicCast<AlignComponent>(component);
-    if (align && ((align->GetAlignment() != alignment_) || !hasUpdated_)) {
-        hasUpdated_ = true;
-        alignment_ = align->GetAlignment();
-        MarkNeedLayout();
-    }
+void RenderAlign::Update(const RefPtr<Component> &component) {
+  const RefPtr<AlignComponent> align =
+      AceType::DynamicCast<AlignComponent>(component);
+  if (align && ((align->GetAlignment() != alignment_) || !hasUpdated_)) {
+    hasUpdated_ = true;
+    alignment_ = align->GetAlignment();
+    MarkNeedLayout();
+  }
 }
 
-void RenderAlign::PerformLayout()
-{
-    const std::list<RefPtr<RenderNode>>& children = GetChildren();
-    if (!children.empty()) {
-        const auto& child = children.front();
-        const LayoutParam& alignInnerLayout = GetLayoutParam();
-        child->Layout(alignInnerLayout);
-        if (!alignInnerLayout.GetMaxSize().IsInfinite()) {
-            SetLayoutSize(alignInnerLayout.GetMaxSize());
-        } else {
-            SetLayoutSize(child->GetLayoutSize());
-        }
-        child->SetPosition(Alignment::GetAlignPosition(GetLayoutSize(), child->GetLayoutSize(), alignment_));
+void RenderAlign::PerformLayout() {
+  const std::list<RefPtr<RenderNode>> &children = GetChildren();
+  if (!children.empty()) {
+    const auto &child = children.front();
+    const LayoutParam &alignInnerLayout = GetLayoutParam();
+    child->Layout(alignInnerLayout);
+    if (!alignInnerLayout.GetMaxSize().IsInfinite()) {
+      SetLayoutSize(alignInnerLayout.GetMaxSize());
+    } else {
+      SetLayoutSize(child->GetLayoutSize());
     }
+    child->SetPosition(Alignment::GetAlignPosition(
+        GetLayoutSize(), child->GetLayoutSize(), alignment_));
+  }
 }
 
 } // namespace OHOS::Ace

@@ -12,9 +12,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
-#include <string>
 
+#include <string>
 
 #define ROSEN_TRACE_BEGIN(tag, name) OHOS::Rosen::RosenTraceBegin(name)
 #define RS_TRACE_BEGIN(name) OHOS::Rosen::RosenTraceBegin(name)
@@ -30,16 +29,16 @@
 namespace OHOS {
 namespace Rosen {
 
-void RosenTraceBegin(const char* name);
+void RosenTraceBegin(const char *name);
 void RosenTraceBegin(std::string name);
 void RosenTraceEnd();
 class ScopedTrace {
-    public:
-      explicit ScopedTrace(const char *name);
+public:
+  explicit ScopedTrace(const char *name);
 
-      explicit ScopedTrace(std::string name);
+  explicit ScopedTrace(std::string name);
 
-      ~ScopedTrace();
+  ~ScopedTrace();
 };
 } // namespace Rosen
 } // namespace OHOS

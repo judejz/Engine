@@ -25,53 +25,51 @@
 namespace OHOS::Ace {
 
 class RenderSplitContainer : public RenderNode {
-    DECLARE_ACE_TYPE(RenderSplitContainer, RenderNode);
+  DECLARE_ACE_TYPE(RenderSplitContainer, RenderNode);
 
 public:
-    RenderSplitContainer() = default;
-    ~RenderSplitContainer() override = default;
+  RenderSplitContainer() = default;
+  ~RenderSplitContainer() override = default;
 
-    void LayoutChildren();
-    virtual void HandleDragStart(const Offset& startPoint) = 0;
-    virtual void HandleDragUpdate(const Offset& currentPoint) = 0;
-    virtual void HandleDragEnd(const Offset& endPoint, double velocity) = 0;
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
-    void InitializeRecognizer();
+  void LayoutChildren();
+  virtual void HandleDragStart(const Offset &startPoint) = 0;
+  virtual void HandleDragUpdate(const Offset &currentPoint) = 0;
+  virtual void HandleDragEnd(const Offset &endPoint, double velocity) = 0;
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
+  void InitializeRecognizer();
 
-    bool GetResizable() const
-    {
-        return resizable_;
-    }
+  bool GetResizable() const { return resizable_; }
 
-    bool HandleMouseEvent(const MouseEvent& event) override;
-    void HandleMouseHoverEvent(MouseState mouseState) override;
+  bool HandleMouseEvent(const MouseEvent &event) override;
+  void HandleMouseHoverEvent(MouseState mouseState) override;
 
 protected:
-    void OnTouchTestHit(
-        const Offset& coordinateOffset, const TouchRestrict& touchRestrict, TouchTestResult& result) override;
-    virtual void ResetComponentMember();
-    RefPtr<DragRecognizer> dragDetector_;
-    bool resizable_ = false;
-    double layoutWidth_ = 0.0;
-    double layoutHeight_ = 0.0;
-    bool preIsDraged_ = false;
-    bool isDraged_ = false;
-    bool isDragedMoving_ = false;
-    std::map<int32_t, std::list<MagicLayoutNode>> magicNodes_;
-    std::set<RefPtr<RenderNode>> displayNodes_;
-    std::set<RefPtr<RenderNode>> disableHideNodes_;
-    std::vector<Rect> splitRects_;
-    std::vector<double> dragSplitOffset_;
+  void OnTouchTestHit(const Offset &coordinateOffset,
+                      const TouchRestrict &touchRestrict,
+                      TouchTestResult &result) override;
+  virtual void ResetComponentMember();
+  RefPtr<DragRecognizer> dragDetector_;
+  bool resizable_ = false;
+  double layoutWidth_ = 0.0;
+  double layoutHeight_ = 0.0;
+  bool preIsDraged_ = false;
+  bool isDraged_ = false;
+  bool isDragedMoving_ = false;
+  std::map<int32_t, std::list<MagicLayoutNode>> magicNodes_;
+  std::set<RefPtr<RenderNode>> displayNodes_;
+  std::set<RefPtr<RenderNode>> disableHideNodes_;
+  std::vector<Rect> splitRects_;
+  std::vector<double> dragSplitOffset_;
 
 private:
-    void UpdateComponentAttr(const RefPtr<Component>& component);
-    void InitProperties();
-    double GetMainSize(const RefPtr<RenderNode>& renderNode) const;
-    double GetMainMinSize(const RefPtr<RenderNode>& renderNode) const;
-    void UpdateDisplayNode();
+  void UpdateComponentAttr(const RefPtr<Component> &component);
+  void InitProperties();
+  double GetMainSize(const RefPtr<RenderNode> &renderNode) const;
+  double GetMainMinSize(const RefPtr<RenderNode> &renderNode) const;
+  void UpdateDisplayNode();
 
-    SplitType splitType_ = SplitType::ROW_SPLIT;
+  SplitType splitType_ = SplitType::ROW_SPLIT;
 };
 
 } // namespace OHOS::Ace

@@ -25,36 +25,37 @@
 namespace OHOS::Ace {
 
 class RenderMultimodal : public RenderNode {
-    DECLARE_ACE_TYPE(RenderMultimodal, RenderNode)
+  DECLARE_ACE_TYPE(RenderMultimodal, RenderNode)
 
 public:
-    RenderMultimodal();
-    ~RenderMultimodal() override;
+  RenderMultimodal();
+  ~RenderMultimodal() override;
 
-    static RefPtr<RenderNode> Create();
-    void Update(const RefPtr<Component>& component) override;
+  static RefPtr<RenderNode> Create();
+  void Update(const RefPtr<Component> &component) override;
 
-    void PerformLayout() override;
+  void PerformLayout() override;
 
 protected:
-    void OnHiddenChanged(bool hidden) override;
+  void OnHiddenChanged(bool hidden) override;
 
-    bool isSubscriptShow_ = false;
-    VoiceEvent voiceEvent_;
-    VoiceEvent subscript_;
+  bool isSubscriptShow_ = false;
+  VoiceEvent voiceEvent_;
+  VoiceEvent subscript_;
 
 private:
-    void PrepareMultimodalEvent(const CommonMultimodalAttribute& multimodalProperties);
-    void OnEventTrigger();
-    void OnSubscriptSwitchChange(bool isOn);
+  void
+  PrepareMultimodalEvent(const CommonMultimodalAttribute &multimodalProperties);
+  void OnEventTrigger();
+  void OnSubscriptSwitchChange(bool isOn);
 
-    ClickCallback clickCallback_;
-    MultimodalEventCallback multimodalEventCallback_;
-    WeakPtr<MultiModalScene> multiModalScene_;
-    EventCallback<void(bool)> subscriptSwitchCallback_;
-    int32_t pageId_ = -1;
-    bool useSubscript_ = false;
-    bool useAutoSubscriptId_ = false;
+  ClickCallback clickCallback_;
+  MultimodalEventCallback multimodalEventCallback_;
+  WeakPtr<MultiModalScene> multiModalScene_;
+  EventCallback<void(bool)> subscriptSwitchCallback_;
+  int32_t pageId_ = -1;
+  bool useSubscript_ = false;
+  bool useAutoSubscriptId_ = false;
 };
 
 } // namespace OHOS::Ace

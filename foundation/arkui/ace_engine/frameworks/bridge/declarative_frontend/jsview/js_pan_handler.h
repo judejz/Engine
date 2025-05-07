@@ -25,28 +25,29 @@ namespace OHOS::Ace::Framework {
 
 class JSPanHandler {
 private:
-    enum class PanEvent { START, UPDATE, END, CANCEL };
+  enum class PanEvent { START, UPDATE, END, CANCEL };
 
 private:
-    RefPtr<OHOS::Ace::Component> component_;
-    RefPtr<JsPanFunction> jsOnStartFunc_;
-    RefPtr<JsPanFunction> jsOnUpdateFunc_;
-    RefPtr<JsPanFunction> jsOnEndFunc_;
-    RefPtr<JsPanFunction> jsOnCancelFunc_;
+  RefPtr<OHOS::Ace::Component> component_;
+  RefPtr<JsPanFunction> jsOnStartFunc_;
+  RefPtr<JsPanFunction> jsOnUpdateFunc_;
+  RefPtr<JsPanFunction> jsOnEndFunc_;
+  RefPtr<JsPanFunction> jsOnCancelFunc_;
 
 public:
-    JSPanHandler() = default;
-    virtual ~JSPanHandler() {}
+  JSPanHandler() = default;
+  virtual ~JSPanHandler() {}
 
-    virtual RefPtr<OHOS::Ace::SingleChild> CreateComponent(const JSCallbackInfo& args);
+  virtual RefPtr<OHOS::Ace::SingleChild>
+  CreateComponent(const JSCallbackInfo &args);
 
-    static void JSBind(BindingTarget globalObj);
+  static void JSBind(BindingTarget globalObj);
 
-    void JsHandlerOnPan(PanEvent action, const JSCallbackInfo& args);
-    void JsHandlerOnStart(const JSCallbackInfo& args);
-    void JsHandlerOnUpdate(const JSCallbackInfo& args);
-    void JsHandlerOnEnd(const JSCallbackInfo& args);
-    void JsHandlerOnCancel(const JSCallbackInfo& args);
+  void JsHandlerOnPan(PanEvent action, const JSCallbackInfo &args);
+  void JsHandlerOnStart(const JSCallbackInfo &args);
+  void JsHandlerOnUpdate(const JSCallbackInfo &args);
+  void JsHandlerOnEnd(const JSCallbackInfo &args);
+  void JsHandlerOnCancel(const JSCallbackInfo &args);
 }; // JSPanHandler
 
 } // namespace OHOS::Ace::Framework

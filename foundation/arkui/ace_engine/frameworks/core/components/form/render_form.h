@@ -23,44 +23,40 @@
 namespace OHOS::Ace {
 
 class RenderForm : public RenderSubContainer {
-DECLARE_ACE_TYPE(RenderForm, RenderSubContainer);
+  DECLARE_ACE_TYPE(RenderForm, RenderSubContainer);
 
 public:
-    static RefPtr<RenderNode> Create();
+  static RefPtr<RenderNode> Create();
 
-    ~RenderForm() override = default;
+  ~RenderForm() override = default;
 
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
 
-    virtual std::unique_ptr<DrawDelegate> GetDrawDelegate()
-    {
-        return nullptr;
+  virtual std::unique_ptr<DrawDelegate> GetDrawDelegate() { return nullptr; }
+  virtual void RemoveChildren() {}
+
+  bool TouchTest(const Point &globalPoint, const Point &parentLocalPoint,
+                 const TouchRestrict &touchRestrict,
+                 TouchTestResult &result) override;
+
+  void SetSubContainer(const WeakPtr<SubContainer> &container) {
+    subContainer_ = container;
+  }
+
+  RefPtr<PipelineBase> GetSubPipelineContext() override {
+    auto context = subContainer_.Upgrade();
+    if (context) {
+      return context->GetPipelineContext();
     }
-    virtual void RemoveChildren() {}
-
-    bool TouchTest(const Point& globalPoint,
-        const Point& parentLocalPoint, const TouchRestrict& touchRestrict, TouchTestResult& result) override;
-
-    void SetSubContainer(const WeakPtr<SubContainer>& container)
-    {
-        subContainer_ = container;
-    }
-
-    RefPtr<PipelineBase> GetSubPipelineContext() override
-    {
-        auto context = subContainer_.Upgrade();
-        if (context) {
-            return context->GetPipelineContext();
-        }
-        return nullptr;
-    }
+    return nullptr;
+  }
 
 private:
-    Dimension rootWidht_ = 0.0_vp;
-    Dimension rootHeight_ = 0.0_vp;
-    Size drawSize_;
-    WeakPtr<SubContainer> subContainer_;
+  Dimension rootWidht_ = 0.0_vp;
+  Dimension rootHeight_ = 0.0_vp;
+  Size drawSize_;
+  WeakPtr<SubContainer> subContainer_;
 };
 
 } // namespace OHOS::Ace

@@ -22,16 +22,16 @@
 namespace OHOS::Ace {
 
 class ToolBarComponent : public ComponentGroup {
-    DECLARE_ACE_TYPE(ToolBarComponent, ComponentGroup);
+  DECLARE_ACE_TYPE(ToolBarComponent, ComponentGroup);
 
 public:
-    explicit ToolBarComponent(const std::list<RefPtr<Component>>& children)
-        : ComponentGroup(children) {}
+  explicit ToolBarComponent(const std::list<RefPtr<Component>> &children)
+      : ComponentGroup(children) {}
 
-    ~ToolBarComponent() override = default;
+  ~ToolBarComponent() override = default;
 
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
 };
 
 } // namespace OHOS::Ace

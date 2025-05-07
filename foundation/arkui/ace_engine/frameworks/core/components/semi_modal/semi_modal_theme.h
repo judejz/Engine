@@ -24,46 +24,47 @@
 namespace OHOS::Ace {
 
 class SemiModalTheme : public virtual Theme {
-    DECLARE_ACE_TYPE(SemiModalTheme, Theme);
+  DECLARE_ACE_TYPE(SemiModalTheme, Theme);
 
 public:
-    class Builder {
-    public:
-        Builder() = default;
-        ~Builder() = default;
+  class Builder {
+  public:
+    Builder() = default;
+    ~Builder() = default;
 
-        RefPtr<SemiModalTheme> Build(const RefPtr<ThemeConstants>& themeConstants) const
-        {
-            RefPtr<SemiModalTheme> theme = AceType::Claim(new SemiModalTheme());
-            if (!themeConstants) {
-                return theme;
-            }
-            theme->bgColor_ = themeConstants->GetColor(THEME_SEMI_MODAL_BACKGROUND_COLOR);
-            ParsePattern(themeConstants, theme);
-            return theme;
-        }
-    private:
-        void ParsePattern(const RefPtr<ThemeConstants>& themeConstants, const RefPtr<SemiModalTheme>& theme) const
-        {
-            RefPtr<ThemeStyle> semiModalPattern = themeConstants->GetPatternByName(THEME_PATTERN_SEMI_MODAL);
-            if (!semiModalPattern) {
-                return;
-            }
-            theme->bgColor_ = semiModalPattern->GetAttr<Color>(PATTERN_BG_COLOR, Color());
-        }
-    };
-    ~SemiModalTheme() override = default;
-
-    const Color& GetBgColor() const
-    {
-        return bgColor_;
+    RefPtr<SemiModalTheme>
+    Build(const RefPtr<ThemeConstants> &themeConstants) const {
+      RefPtr<SemiModalTheme> theme = AceType::Claim(new SemiModalTheme());
+      if (!themeConstants) {
+        return theme;
+      }
+      theme->bgColor_ =
+          themeConstants->GetColor(THEME_SEMI_MODAL_BACKGROUND_COLOR);
+      ParsePattern(themeConstants, theme);
+      return theme;
     }
 
+  private:
+    void ParsePattern(const RefPtr<ThemeConstants> &themeConstants,
+                      const RefPtr<SemiModalTheme> &theme) const {
+      RefPtr<ThemeStyle> semiModalPattern =
+          themeConstants->GetPatternByName(THEME_PATTERN_SEMI_MODAL);
+      if (!semiModalPattern) {
+        return;
+      }
+      theme->bgColor_ =
+          semiModalPattern->GetAttr<Color>(PATTERN_BG_COLOR, Color());
+    }
+  };
+  ~SemiModalTheme() override = default;
+
+  const Color &GetBgColor() const { return bgColor_; }
+
 protected:
-    SemiModalTheme() = default;
+  SemiModalTheme() = default;
 
 private:
-    Color bgColor_;
+  Color bgColor_;
 };
 
 } // namespace OHOS::Ace

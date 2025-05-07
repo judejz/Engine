@@ -24,70 +24,49 @@ namespace OHOS::Ace::NG {
 
 class TextPickerOverscroller final {
 public:
-    TextPickerOverscroller() {}
+  TextPickerOverscroller() {}
 
-    bool ApplyCurrentOffset(float yLast, float offsetY, float scrollDelta);
+  bool ApplyCurrentOffset(float yLast, float offsetY, float scrollDelta);
 
-    void SetColumn(const WeakPtr<Pattern>& value)
-    {
-        column_ = value;
-    }
+  void SetColumn(const WeakPtr<Pattern> &value) { column_ = value; }
 
-    void SetOverScroll(float overScroll)
-    {
-        overScroll_ = overScroll;
-    }
+  void SetOverScroll(float overScroll) { overScroll_ = overScroll; }
 
-    float GetOverScroll() const
-    {
-        return overScroll_;
-    }
+  float GetOverScroll() const { return overScroll_; }
 
-    float GetBackScroll() const
-    {
-        return backScrollOffset_;
-    }
+  float GetBackScroll() const { return backScrollOffset_; }
 
-    void SetStart(float offsetY)
-    {
-        overScrollStartOffsetY_ = offsetY;
-    }
+  void SetStart(float offsetY) { overScrollStartOffsetY_ = offsetY; }
 
-    bool InMaxOverScroll() const;
-    bool IsOverScroll() const;
-    bool IsBackOverScroll() const;
+  bool InMaxOverScroll() const;
+  bool IsOverScroll() const;
+  bool IsBackOverScroll() const;
 
-    void Reset();
-    void UpdateTossSpring(float offsetY);
-    bool ShouldStartRebound();
+  void Reset();
+  void UpdateTossSpring(float offsetY);
+  bool ShouldStartRebound();
 
-    void ResetVelocity()
-    {
-        velocityTracker_.Reset();
-    }
+  void ResetVelocity() { velocityTracker_.Reset(); }
 
-    void SetLoopTossOffset(float offset)
-    {
-        loopTossOffset_ = offset;
-    }
+  void SetLoopTossOffset(float offset) { loopTossOffset_ = offset; }
 
-    RefPtr<Curve> GetReboundCurve() const;
+  RefPtr<Curve> GetReboundCurve() const;
 
 private:
-    float GetOverScrollOffset(float yLast, float offsetY) const;
-    bool CanOverScroll(float scrollDelta) const;
+  float GetOverScrollOffset(float yLast, float offsetY) const;
+  bool CanOverScroll(float scrollDelta) const;
 
-    float height_ = 0.0;
-    float overScroll_ = 0.0;
-    float backScrollOffset_ = 0.0;
-    float deltaScrollOffset_ = 0.0;
-    float overScrollStartOffsetY_ = 0.0;
-    float loopTossOffset_ = 0.0;
-    bool isFirstStart_ = false;
+  float height_ = 0.0;
+  float overScroll_ = 0.0;
+  float backScrollOffset_ = 0.0;
+  float deltaScrollOffset_ = 0.0;
+  float overScrollStartOffsetY_ = 0.0;
+  float loopTossOffset_ = 0.0;
+  bool isFirstStart_ = false;
 
-    WeakPtr<Pattern> column_;
-    VelocityTracker velocityTracker_;
-    ACE_DISALLOW_COPY_AND_MOVE(TextPickerOverscroller);
+  WeakPtr<Pattern> column_;
+  VelocityTracker velocityTracker_;
+  ACE_DISALLOW_COPY_AND_MOVE(TextPickerOverscroller);
 };
 } // namespace OHOS::Ace::NG
 

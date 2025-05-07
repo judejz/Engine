@@ -29,34 +29,40 @@ namespace Ace {
  * @class FormRendererDispatcherStub
  * Form render service stub.
  */
-class ACE_EXPORT FormRendererDispatcherStub : public IRemoteStub<IFormRendererDispatcher> {
+class ACE_EXPORT FormRendererDispatcherStub
+    : public IRemoteStub<IFormRendererDispatcher> {
 public:
-    FormRendererDispatcherStub();
-    virtual ~FormRendererDispatcherStub();
-    /**
-     * @brief handle remote request.
-     * @param data input param.
-     * @param reply output param.
-     * @param option message option.
-     * @return Returns ERR_OK on success, others on failure.
-     */
-    virtual int32_t OnRemoteRequest(
-        uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option);
+  FormRendererDispatcherStub();
+  virtual ~FormRendererDispatcherStub();
+  /**
+   * @brief handle remote request.
+   * @param data input param.
+   * @param reply output param.
+   * @param option message option.
+   * @return Returns ERR_OK on success, others on failure.
+   */
+  virtual int32_t OnRemoteRequest(uint32_t code, MessageParcel &data,
+                                  MessageParcel &reply, MessageOption &option);
 
 private:
-    int32_t HandleDispatchPointerEvent(MessageParcel &data, MessageParcel &reply);
-    int32_t HandleSetAllowUpdate(MessageParcel &data, MessageParcel &reply);
-    int32_t HandleDispatchSurfaceChangeEvent(MessageParcel &data, MessageParcel &reply);
-    int32_t HandleSetObscured(MessageParcel &data, MessageParcel &reply);
-    int32_t HandleOnAccessibilityChildTreeRegister(MessageParcel &data, MessageParcel &reply);
-    int32_t HandleOnAccessibilityChildTreeDeregister(MessageParcel &data, MessageParcel &reply);
-    int32_t HandleOnAccessibilityDumpChildInfo(MessageParcel &data, MessageParcel &reply);
-    int32_t HandleOnAccessibilityTransferHoverEvent(MessageParcel &data, MessageParcel &reply);
-    using FormRendererDispatcherFunc =
-        int32_t (FormRendererDispatcherStub::*)(MessageParcel &data, MessageParcel &reply);
-    std::map<uint32_t, FormRendererDispatcherFunc> memberFuncMap_;
+  int32_t HandleDispatchPointerEvent(MessageParcel &data, MessageParcel &reply);
+  int32_t HandleSetAllowUpdate(MessageParcel &data, MessageParcel &reply);
+  int32_t HandleDispatchSurfaceChangeEvent(MessageParcel &data,
+                                           MessageParcel &reply);
+  int32_t HandleSetObscured(MessageParcel &data, MessageParcel &reply);
+  int32_t HandleOnAccessibilityChildTreeRegister(MessageParcel &data,
+                                                 MessageParcel &reply);
+  int32_t HandleOnAccessibilityChildTreeDeregister(MessageParcel &data,
+                                                   MessageParcel &reply);
+  int32_t HandleOnAccessibilityDumpChildInfo(MessageParcel &data,
+                                             MessageParcel &reply);
+  int32_t HandleOnAccessibilityTransferHoverEvent(MessageParcel &data,
+                                                  MessageParcel &reply);
+  using FormRendererDispatcherFunc = int32_t (FormRendererDispatcherStub::*)(
+      MessageParcel &data, MessageParcel &reply);
+  std::map<uint32_t, FormRendererDispatcherFunc> memberFuncMap_;
 
-    DISALLOW_COPY_AND_MOVE(FormRendererDispatcherStub);
+  DISALLOW_COPY_AND_MOVE(FormRendererDispatcherStub);
 };
 } // namespace Ace
 } // namespace OHOS

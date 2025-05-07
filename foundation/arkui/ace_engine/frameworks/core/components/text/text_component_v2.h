@@ -22,17 +22,18 @@ namespace OHOS::Ace {
 
 // A component can show text in declarative.
 class ACE_EXPORT TextComponentV2 : public TextComponent {
-    DECLARE_ACE_TYPE(TextComponentV2, TextComponent);
+  DECLARE_ACE_TYPE(TextComponentV2, TextComponent);
 
 public:
-    explicit TextComponentV2(const std::string& data) : TextComponent(data) {}
-    ~TextComponentV2() override = default;
+  explicit TextComponentV2(const std::string &data) : TextComponent(data) {}
+  ~TextComponentV2() override = default;
 
-    void OnChildInserted(const RefPtr<Component>& child, int32_t position) override;
-    void OnChildAppended(const RefPtr<Component>& child) override;
+  void OnChildInserted(const RefPtr<Component> &child,
+                       int32_t position) override;
+  void OnChildAppended(const RefPtr<Component> &child) override;
 
 private:
-    void CheckAndSetChildStyle(const RefPtr<Component>& child);
+  void CheckAndSetChildStyle(const RefPtr<Component> &child);
 };
 
 } // namespace OHOS::Ace

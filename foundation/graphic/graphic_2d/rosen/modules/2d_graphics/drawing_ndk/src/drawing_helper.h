@@ -22,15 +22,15 @@ namespace OHOS {
 namespace Rosen {
 namespace Drawing {
 
-template<typename T>
-struct NativeHandle {
-    std::shared_ptr<T> value = nullptr;
+template <typename T> struct NativeHandle {
+  std::shared_ptr<T> value = nullptr;
 };
 
 class Helper {
 public:
-    template<typename T1, typename T2>
-    static T2 CastTo(T1 type) { return reinterpret_cast<T2>(type); }
+  template <typename T1, typename T2> static T2 CastTo(T1 type) {
+    return reinterpret_cast<T2>(type);
+  }
 };
 } // namespace Drawing
 } // namespace Rosen

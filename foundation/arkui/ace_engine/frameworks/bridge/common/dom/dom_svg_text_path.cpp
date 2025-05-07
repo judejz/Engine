@@ -19,40 +19,38 @@
 
 namespace OHOS::Ace::Framework {
 
-DOMSvgTextPath::DOMSvgTextPath(NodeId nodeId, const std::string& nodeName) : DOMSvgBase(nodeId, nodeName) {}
+DOMSvgTextPath::DOMSvgTextPath(NodeId nodeId, const std::string &nodeName)
+    : DOMSvgBase(nodeId, nodeName) {}
 
-RefPtr<Component> DOMSvgTextPath::GetSpecializedComponent()
-{
-    return textPathComponent_;
+RefPtr<Component> DOMSvgTextPath::GetSpecializedComponent() {
+  return textPathComponent_;
 }
 
-void DOMSvgTextPath::OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot)
-{
-    textPathComponent_->InsertChild(slot, child->GetSpecializedComponent());
+void DOMSvgTextPath::OnChildNodeAdded(const RefPtr<DOMNode> &child,
+                                      int32_t slot) {
+  textPathComponent_->InsertChild(slot, child->GetSpecializedComponent());
 }
 
-void DOMSvgTextPath::OnMounted(const RefPtr<DOMNode>& parentNode)
-{
-    auto declaration = AceType::DynamicCast<SvgTextPathDeclaration>(declaration_);
-    if (!declaration) {
-        return;
-    }
-    auto svgNode = AceType::DynamicCast<DOMSvgBase>(parentNode);
-    if (svgNode) {
-        declaration->Inherit(svgNode->GetDeclaration());
-    }
+void DOMSvgTextPath::OnMounted(const RefPtr<DOMNode> &parentNode) {
+  auto declaration = AceType::DynamicCast<SvgTextPathDeclaration>(declaration_);
+  if (!declaration) {
+    return;
+  }
+  auto svgNode = AceType::DynamicCast<DOMSvgBase>(parentNode);
+  if (svgNode) {
+    declaration->Inherit(svgNode->GetDeclaration());
+  }
 }
 
-void DOMSvgTextPath::PrepareSpecializedComponent()
-{
-    if (!textPathComponent_) {
-        textPathComponent_ = AceType::MakeRefPtr<SvgTextPathComponent>();
-    }
-    auto declaration = AceType::DynamicCast<SvgTextPathDeclaration>(declaration_);
-    if (!declaration) {
-        return;
-    }
-    textPathComponent_->SetDeclaration(declaration);
+void DOMSvgTextPath::PrepareSpecializedComponent() {
+  if (!textPathComponent_) {
+    textPathComponent_ = AceType::MakeRefPtr<SvgTextPathComponent>();
+  }
+  auto declaration = AceType::DynamicCast<SvgTextPathDeclaration>(declaration_);
+  if (!declaration) {
+    return;
+  }
+  textPathComponent_->SetDeclaration(declaration);
 }
 
 } // namespace OHOS::Ace::Framework

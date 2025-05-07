@@ -21,13 +21,13 @@
 namespace OHOS::Ace {
 
 class RosenRenderScrollBar : public RenderScrollBar {
-    DECLARE_ACE_TYPE(RosenRenderScrollBar, RenderScrollBar);
+  DECLARE_ACE_TYPE(RosenRenderScrollBar, RenderScrollBar);
 
 public:
-    RosenRenderScrollBar() = default;
-    ~RosenRenderScrollBar() override = default;
+  RosenRenderScrollBar() = default;
+  ~RosenRenderScrollBar() override = default;
 
-    void Paint(RenderContext& context, const Offset& offset) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
 };
 
 } // namespace OHOS::Ace

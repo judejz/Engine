@@ -13,12 +13,12 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "animation/rs_animation.h"
 #include "core/transaction/rs_interfaces.h"
+#include "draw/paint.h"
 #include "ui/rs_canvas_node.h"
 #include "ui/rs_ui_director.h"
-#include "draw/paint.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -32,46 +32,42 @@ constexpr static float FLOAT_DATA_MIN = std::numeric_limits<float>::min();
 
 class RSCanvasNodeTest : public testing::Test {
 public:
-    constexpr static float floatData[] = {
-        FLOAT_DATA_ZERO, FLOAT_DATA_POSITIVE, FLOAT_DATA_NEGATIVE,
-        FLOAT_DATA_MAX, FLOAT_DATA_MIN,
-        };
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
-    Vector4f createV4fWithValue(float value) const
-    {
-        return {value, value, value, value};
-    }
-    void SetBorderDashParamsAndTest(float value) const
-    {
-        SetBorderDashParamsAndTest(createV4fWithValue(value));
-    }
-    void SetOutlineDashParamsAndTest(float value) const
-    {
-        SetOutlineDashParamsAndTest(createV4fWithValue(value));
-    }
-    void SetBorderDashParamsAndTest(const Vector4f& params) const
-    {
-        auto rsNode = RSCanvasNode::Create();
-        rsNode->SetBorderDashWidth(params);
-        rsNode->SetBorderDashGap(params);
-        auto borderDashWidth = rsNode->GetStagingProperties().GetBorderDashWidth();
-        auto borderDashGap = rsNode->GetStagingProperties().GetBorderDashGap();
-        EXPECT_TRUE(borderDashWidth.IsNearEqual(params));
-        EXPECT_TRUE(borderDashGap.IsNearEqual(params));
-    }
-    void SetOutlineDashParamsAndTest(const Vector4f& params) const
-    {
-        auto rsNode = RSCanvasNode::Create();
-        rsNode->SetOutlineDashWidth(params);
-        rsNode->SetOutlineDashGap(params);
-        auto borderOutlineWidth = rsNode->GetStagingProperties().GetOutlineDashWidth();
-        auto borderOutlineGap = rsNode->GetStagingProperties().GetOutlineDashGap();
-        EXPECT_TRUE(borderOutlineWidth.IsNearEqual(params));
-        EXPECT_TRUE(borderOutlineGap.IsNearEqual(params));
-    }
+  constexpr static float floatData[] = {
+      FLOAT_DATA_ZERO, FLOAT_DATA_POSITIVE, FLOAT_DATA_NEGATIVE,
+      FLOAT_DATA_MAX,  FLOAT_DATA_MIN,
+  };
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
+  Vector4f createV4fWithValue(float value) const {
+    return {value, value, value, value};
+  }
+  void SetBorderDashParamsAndTest(float value) const {
+    SetBorderDashParamsAndTest(createV4fWithValue(value));
+  }
+  void SetOutlineDashParamsAndTest(float value) const {
+    SetOutlineDashParamsAndTest(createV4fWithValue(value));
+  }
+  void SetBorderDashParamsAndTest(const Vector4f &params) const {
+    auto rsNode = RSCanvasNode::Create();
+    rsNode->SetBorderDashWidth(params);
+    rsNode->SetBorderDashGap(params);
+    auto borderDashWidth = rsNode->GetStagingProperties().GetBorderDashWidth();
+    auto borderDashGap = rsNode->GetStagingProperties().GetBorderDashGap();
+    EXPECT_TRUE(borderDashWidth.IsNearEqual(params));
+    EXPECT_TRUE(borderDashGap.IsNearEqual(params));
+  }
+  void SetOutlineDashParamsAndTest(const Vector4f &params) const {
+    auto rsNode = RSCanvasNode::Create();
+    rsNode->SetOutlineDashWidth(params);
+    rsNode->SetOutlineDashGap(params);
+    auto borderOutlineWidth =
+        rsNode->GetStagingProperties().GetOutlineDashWidth();
+    auto borderOutlineGap = rsNode->GetStagingProperties().GetOutlineDashGap();
+    EXPECT_TRUE(borderOutlineWidth.IsNearEqual(params));
+    EXPECT_TRUE(borderOutlineGap.IsNearEqual(params));
+  }
 };
 
 void RSCanvasNodeTest::SetUpTestCase() {}
@@ -84,10 +80,9 @@ void RSCanvasNodeTest::TearDown() {}
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, Create001, TestSize.Level1)
-{
-	// return shared_ptr
-    RSCanvasNode::Create();
+HWTEST_F(RSCanvasNodeTest, Create001, TestSize.Level1) {
+  // return shared_ptr
+  RSCanvasNode::Create();
 }
 
 /**
@@ -95,10 +90,9 @@ HWTEST_F(RSCanvasNodeTest, Create001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, Create002, TestSize.Level1)
-{
-	// return shared_ptr
-    RSCanvasNode::Create(true);
+HWTEST_F(RSCanvasNodeTest, Create002, TestSize.Level1) {
+  // return shared_ptr
+  RSCanvasNode::Create(true);
 }
 
 /**
@@ -106,37 +100,34 @@ HWTEST_F(RSCanvasNodeTest, Create002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, Create003, TestSize.Level1)
-{
-	// return shared_ptr
-    RSCanvasNode::Create(false);
+HWTEST_F(RSCanvasNodeTest, Create003, TestSize.Level1) {
+  // return shared_ptr
+  RSCanvasNode::Create(false);
 }
-
 
 /**
  * @tc.name: LifeCycle001
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, LifeCycle001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create canvasNode and add child
-     */
-    RSCanvasNode::SharedPtr rootNode = RSCanvasNode::Create();
-    ASSERT_TRUE(rootNode != nullptr);
+HWTEST_F(RSCanvasNodeTest, LifeCycle001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create canvasNode and add child
+   */
+  RSCanvasNode::SharedPtr rootNode = RSCanvasNode::Create();
+  ASSERT_TRUE(rootNode != nullptr);
 
-    RSCanvasNode::SharedPtr child1 = RSCanvasNode::Create();
-    RSCanvasNode::SharedPtr child2 = RSCanvasNode::Create();
-    RSCanvasNode::SharedPtr child3 = RSCanvasNode::Create();
-    rootNode->AddChild(child1, -1);
-    rootNode->AddChild(child2, 0);
-    child1->AddChild(child3, 1);
+  RSCanvasNode::SharedPtr child1 = RSCanvasNode::Create();
+  RSCanvasNode::SharedPtr child2 = RSCanvasNode::Create();
+  RSCanvasNode::SharedPtr child3 = RSCanvasNode::Create();
+  rootNode->AddChild(child1, -1);
+  rootNode->AddChild(child2, 0);
+  child1->AddChild(child3, 1);
 
-    /**
-     * @tc.steps: step2. remove child
-     */
-    rootNode->RemoveChild(child2);
+  /**
+   * @tc.steps: step2. remove child
+   */
+  rootNode->RemoveChild(child2);
 }
 
 /**
@@ -144,24 +135,23 @@ HWTEST_F(RSCanvasNodeTest, LifeCycle001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, LifeCycle002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create canvasNode and add child
-     */
-    RSCanvasNode::SharedPtr rootNode = RSCanvasNode::Create();
-    ASSERT_TRUE(rootNode != nullptr);
+HWTEST_F(RSCanvasNodeTest, LifeCycle002, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create canvasNode and add child
+   */
+  RSCanvasNode::SharedPtr rootNode = RSCanvasNode::Create();
+  ASSERT_TRUE(rootNode != nullptr);
 
-    RSCanvasNode::SharedPtr child1 = RSCanvasNode::Create();
-    RSCanvasNode::SharedPtr child2 = RSCanvasNode::Create();
-    RSCanvasNode::SharedPtr child3 = RSCanvasNode::Create();
-    rootNode->AddChild(child1, -1);
-    rootNode->AddChild(child2, 0);
-    child1->AddChild(child3, 1);
-    /**
-     * @tc.steps: step2. remove child
-     */
-    rootNode->RemoveFromTree();
+  RSCanvasNode::SharedPtr child1 = RSCanvasNode::Create();
+  RSCanvasNode::SharedPtr child2 = RSCanvasNode::Create();
+  RSCanvasNode::SharedPtr child3 = RSCanvasNode::Create();
+  rootNode->AddChild(child1, -1);
+  rootNode->AddChild(child2, 0);
+  child1->AddChild(child3, 1);
+  /**
+   * @tc.steps: step2. remove child
+   */
+  rootNode->RemoveFromTree();
 }
 
 /**
@@ -169,24 +159,23 @@ HWTEST_F(RSCanvasNodeTest, LifeCycle002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, LifeCycle003, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create canvasNode and add child
-     */
-    RSCanvasNode::SharedPtr rootNode = RSCanvasNode::Create();
-    ASSERT_TRUE(rootNode != nullptr);
+HWTEST_F(RSCanvasNodeTest, LifeCycle003, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create canvasNode and add child
+   */
+  RSCanvasNode::SharedPtr rootNode = RSCanvasNode::Create();
+  ASSERT_TRUE(rootNode != nullptr);
 
-    RSCanvasNode::SharedPtr child1 = RSCanvasNode::Create();
-    RSCanvasNode::SharedPtr child2 = RSCanvasNode::Create();
-    RSCanvasNode::SharedPtr child3 = RSCanvasNode::Create();
-    rootNode->AddChild(child1, -1);
-    rootNode->AddChild(child2, 0);
-    child1->AddChild(child3, 1);
-    /**
-     * @tc.steps: step2. remove child
-     */
-    rootNode->ClearChildren();
+  RSCanvasNode::SharedPtr child1 = RSCanvasNode::Create();
+  RSCanvasNode::SharedPtr child2 = RSCanvasNode::Create();
+  RSCanvasNode::SharedPtr child3 = RSCanvasNode::Create();
+  rootNode->AddChild(child1, -1);
+  rootNode->AddChild(child2, 0);
+  child1->AddChild(child3, 1);
+  /**
+   * @tc.steps: step2. remove child
+   */
+  rootNode->ClearChildren();
 }
 
 /**
@@ -194,31 +183,30 @@ HWTEST_F(RSCanvasNodeTest, LifeCycle003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, LifeCycle004, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create canvasNode and add child
-     */
-    RSCanvasNode::SharedPtr rootNode = RSCanvasNode::Create();
-    ASSERT_TRUE(rootNode != nullptr);
+HWTEST_F(RSCanvasNodeTest, LifeCycle004, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create canvasNode and add child
+   */
+  RSCanvasNode::SharedPtr rootNode = RSCanvasNode::Create();
+  ASSERT_TRUE(rootNode != nullptr);
 
-    RSCanvasNode::SharedPtr child1 = RSCanvasNode::Create();
-    RSCanvasNode::SharedPtr child2 = RSCanvasNode::Create();
-    RSCanvasNode::SharedPtr child3 = RSCanvasNode::Create();
-    rootNode->AddChild(child1, -1);
-    rootNode->AddChild(child2, 0);
-    rootNode->DumpNode(1);
-    child1->AddChild(child3, 1);
-    child1->MoveChild(child2, 0);
-    child1->MoveChild(child3, 1);
-    child1->AddChild(child3, 1);
-    child1->MoveChild(child3, -1);
-    child1->AddChild(child2, -1);
-    child1->MoveChild(child2, 3);
-    /**
-     * @tc.steps: step2. remove child
-     */
-    rootNode->RemoveChild(child3);
+  RSCanvasNode::SharedPtr child1 = RSCanvasNode::Create();
+  RSCanvasNode::SharedPtr child2 = RSCanvasNode::Create();
+  RSCanvasNode::SharedPtr child3 = RSCanvasNode::Create();
+  rootNode->AddChild(child1, -1);
+  rootNode->AddChild(child2, 0);
+  rootNode->DumpNode(1);
+  child1->AddChild(child3, 1);
+  child1->MoveChild(child2, 0);
+  child1->MoveChild(child3, 1);
+  child1->AddChild(child3, 1);
+  child1->MoveChild(child3, -1);
+  child1->AddChild(child2, -1);
+  child1->MoveChild(child2, 3);
+  /**
+   * @tc.steps: step2. remove child
+   */
+  rootNode->RemoveChild(child3);
 }
 
 /**
@@ -226,19 +214,18 @@ HWTEST_F(RSCanvasNodeTest, LifeCycle004, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, Recording001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create canvasNode and RSUIDirector
-     */
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+HWTEST_F(RSCanvasNodeTest, Recording001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create canvasNode and RSUIDirector
+   */
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
 
-    /**
-     * @tc.steps: step2. begin recording
-     */
-    EXPECT_FALSE(canvasNode->IsRecording());
-    canvasNode->BeginRecording(500, 400);
-    EXPECT_TRUE(canvasNode->IsRecording());
+  /**
+   * @tc.steps: step2. begin recording
+   */
+  EXPECT_FALSE(canvasNode->IsRecording());
+  canvasNode->BeginRecording(500, 400);
+  EXPECT_TRUE(canvasNode->IsRecording());
 }
 
 /**
@@ -246,21 +233,20 @@ HWTEST_F(RSCanvasNodeTest, Recording001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, Recording002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create canvasNode and RSUIDirector
-     */
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+HWTEST_F(RSCanvasNodeTest, Recording002, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create canvasNode and RSUIDirector
+   */
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
 
-    /**
-     * @tc.steps: step2. begin recording
-     */
-    EXPECT_FALSE(canvasNode->IsRecording());
-    canvasNode->FinishRecording();
-    canvasNode->BeginRecording(500, 400);
-    EXPECT_TRUE(canvasNode->IsRecording());
-    canvasNode->FinishRecording();
+  /**
+   * @tc.steps: step2. begin recording
+   */
+  EXPECT_FALSE(canvasNode->IsRecording());
+  canvasNode->FinishRecording();
+  canvasNode->BeginRecording(500, 400);
+  EXPECT_TRUE(canvasNode->IsRecording());
+  canvasNode->FinishRecording();
 }
 
 /**
@@ -268,13 +254,12 @@ HWTEST_F(RSCanvasNodeTest, Recording002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetPaintOrder001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create canvasNode and RSUIDirector
-     */
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetPaintOrder(true);
+HWTEST_F(RSCanvasNodeTest, SetPaintOrder001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create canvasNode and RSUIDirector
+   */
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetPaintOrder(true);
 }
 
 /**
@@ -282,14 +267,17 @@ HWTEST_F(RSCanvasNodeTest, SetPaintOrder001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBounds001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetBounds(floatData[0], floatData[1], floatData[2], floatData[3]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBounds()[0], floatData[0]));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBounds()[1], floatData[1]));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBounds()[2], floatData[2]));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBounds()[3], floatData[3]));
+HWTEST_F(RSCanvasNodeTest, SetandGetBounds001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetBounds(floatData[0], floatData[1], floatData[2], floatData[3]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBounds()[0],
+                       floatData[0]));
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBounds()[1],
+                       floatData[1]));
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBounds()[2],
+                       floatData[2]));
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBounds()[3],
+                       floatData[3]));
 }
 
 /**
@@ -297,14 +285,17 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBounds001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBounds002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetBounds(floatData[3], floatData[1], floatData[2], floatData[0]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBounds()[0], floatData[3]));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBounds()[1], floatData[1]));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBounds()[2], floatData[2]));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBounds()[3], floatData[0]));
+HWTEST_F(RSCanvasNodeTest, SetandGetBounds002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetBounds(floatData[3], floatData[1], floatData[2], floatData[0]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBounds()[0],
+                       floatData[3]));
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBounds()[1],
+                       floatData[1]));
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBounds()[2],
+                       floatData[2]));
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBounds()[3],
+                       floatData[0]));
 }
 
 /**
@@ -312,14 +303,17 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBounds002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBounds003, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetBounds(floatData[3], floatData[2], floatData[1], floatData[0]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBounds()[0], floatData[3]));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBounds()[1], floatData[2]));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBounds()[2], floatData[1]));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBounds()[3], floatData[0]));
+HWTEST_F(RSCanvasNodeTest, SetandGetBounds003, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetBounds(floatData[3], floatData[2], floatData[1], floatData[0]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBounds()[0],
+                       floatData[3]));
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBounds()[1],
+                       floatData[2]));
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBounds()[2],
+                       floatData[1]));
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBounds()[3],
+                       floatData[0]));
 }
 
 /**
@@ -327,11 +321,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBounds003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBoundsWidth001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetBoundsWidth(floatData[1]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBounds()[2], floatData[1]));
+HWTEST_F(RSCanvasNodeTest, SetandGetBoundsWidth001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetBoundsWidth(floatData[1]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBounds()[2],
+                       floatData[1]));
 }
 
 /**
@@ -339,11 +333,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBoundsWidth001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBoundsWidth002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetBoundsWidth(floatData[2]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBounds()[2], floatData[2]));
+HWTEST_F(RSCanvasNodeTest, SetandGetBoundsWidth002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetBoundsWidth(floatData[2]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBounds()[2],
+                       floatData[2]));
 }
 
 /**
@@ -351,11 +345,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBoundsWidth002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBoundsWidth003, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetBoundsWidth(floatData[3]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBounds()[2], floatData[3]));
+HWTEST_F(RSCanvasNodeTest, SetandGetBoundsWidth003, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetBoundsWidth(floatData[3]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBounds()[2],
+                       floatData[3]));
 }
 
 /**
@@ -363,11 +357,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBoundsWidth003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBoundsWidth004, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetBoundsWidth(floatData[4]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBounds()[2], floatData[4]));
+HWTEST_F(RSCanvasNodeTest, SetandGetBoundsWidth004, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetBoundsWidth(floatData[4]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBounds()[2],
+                       floatData[4]));
 }
 
 /**
@@ -375,11 +369,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBoundsWidth004, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBoundsWidth005, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetBoundsWidth(floatData[0]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBounds()[2], floatData[0]));
+HWTEST_F(RSCanvasNodeTest, SetandGetBoundsWidth005, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetBoundsWidth(floatData[0]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBounds()[2],
+                       floatData[0]));
 }
 
 /**
@@ -387,11 +381,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBoundsWidth005, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBoundsHeight001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetBoundsHeight(floatData[1]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBounds()[3], floatData[1]));
+HWTEST_F(RSCanvasNodeTest, SetandGetBoundsHeight001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetBoundsHeight(floatData[1]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBounds()[3],
+                       floatData[1]));
 }
 
 /**
@@ -399,11 +393,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBoundsHeight001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBoundsHeight002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetBoundsHeight(floatData[2]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBounds()[3], floatData[2]));
+HWTEST_F(RSCanvasNodeTest, SetandGetBoundsHeight002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetBoundsHeight(floatData[2]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBounds()[3],
+                       floatData[2]));
 }
 
 /**
@@ -411,11 +405,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBoundsHeight002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBoundsHeight003, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetBoundsHeight(floatData[3]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBounds()[3], floatData[3]));
+HWTEST_F(RSCanvasNodeTest, SetandGetBoundsHeight003, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetBoundsHeight(floatData[3]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBounds()[3],
+                       floatData[3]));
 }
 
 /**
@@ -423,11 +417,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBoundsHeight003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBoundsHeight004, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetBoundsHeight(floatData[4]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBounds()[3], floatData[4]));
+HWTEST_F(RSCanvasNodeTest, SetandGetBoundsHeight004, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetBoundsHeight(floatData[4]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBounds()[3],
+                       floatData[4]));
 }
 
 /**
@@ -435,11 +429,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBoundsHeight004, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBoundsHeight005, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetBoundsHeight(floatData[0]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBounds()[3], floatData[0]));
+HWTEST_F(RSCanvasNodeTest, SetandGetBoundsHeight005, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetBoundsHeight(floatData[0]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBounds()[3],
+                       floatData[0]));
 }
 
 /**
@@ -447,14 +441,17 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBoundsHeight005, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetFrame001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetFrame(floatData[0], floatData[1], floatData[2], floatData[3]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetFrame()[0], floatData[0]));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetFrame()[1], floatData[1]));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetFrame()[2], floatData[2]));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetFrame()[3], floatData[3]));
+HWTEST_F(RSCanvasNodeTest, SetandGetFrame001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetFrame(floatData[0], floatData[1], floatData[2], floatData[3]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetFrame()[0], floatData[0]));
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetFrame()[1], floatData[1]));
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetFrame()[2], floatData[2]));
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetFrame()[3], floatData[3]));
 }
 
 /**
@@ -462,14 +459,17 @@ HWTEST_F(RSCanvasNodeTest, SetandGetFrame001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetFrame002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetFrame(floatData[3], floatData[1], floatData[2], floatData[0]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetFrame()[0], floatData[3]));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetFrame()[1], floatData[1]));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetFrame()[2], floatData[2]));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetFrame()[3], floatData[0]));
+HWTEST_F(RSCanvasNodeTest, SetandGetFrame002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetFrame(floatData[3], floatData[1], floatData[2], floatData[0]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetFrame()[0], floatData[3]));
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetFrame()[1], floatData[1]));
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetFrame()[2], floatData[2]));
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetFrame()[3], floatData[0]));
 }
 
 /**
@@ -477,14 +477,17 @@ HWTEST_F(RSCanvasNodeTest, SetandGetFrame002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetFrame003, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetFrame(floatData[3], floatData[2], floatData[1], floatData[0]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetFrame()[0], floatData[3]));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetFrame()[1], floatData[2]));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetFrame()[2], floatData[1]));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetFrame()[3], floatData[0]));
+HWTEST_F(RSCanvasNodeTest, SetandGetFrame003, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetFrame(floatData[3], floatData[2], floatData[1], floatData[0]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetFrame()[0], floatData[3]));
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetFrame()[1], floatData[2]));
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetFrame()[2], floatData[1]));
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetFrame()[3], floatData[0]));
 }
 
 /**
@@ -492,11 +495,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetFrame003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetFramePositionX001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetFramePositionX(floatData[1]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetFrame()[0], floatData[1]));
+HWTEST_F(RSCanvasNodeTest, SetandGetFramePositionX001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetFramePositionX(floatData[1]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetFrame()[0], floatData[1]));
 }
 
 /**
@@ -504,11 +507,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetFramePositionX001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetFramePositionX002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetFramePositionX(floatData[2]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetFrame()[0], floatData[2]));
+HWTEST_F(RSCanvasNodeTest, SetandGetFramePositionX002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetFramePositionX(floatData[2]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetFrame()[0], floatData[2]));
 }
 
 /**
@@ -516,11 +519,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetFramePositionX002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetFramePositionX003, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetFramePositionX(floatData[3]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetFrame()[0], floatData[3]));
+HWTEST_F(RSCanvasNodeTest, SetandGetFramePositionX003, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetFramePositionX(floatData[3]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetFrame()[0], floatData[3]));
 }
 
 /**
@@ -528,11 +531,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetFramePositionX003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetFramePositionX004, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetFramePositionX(floatData[4]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetFrame()[0], floatData[4]));
+HWTEST_F(RSCanvasNodeTest, SetandGetFramePositionX004, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetFramePositionX(floatData[4]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetFrame()[0], floatData[4]));
 }
 
 /**
@@ -540,11 +543,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetFramePositionX004, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetFramePositionX005, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetFramePositionX(floatData[0]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetFrame()[0], floatData[0]));
+HWTEST_F(RSCanvasNodeTest, SetandGetFramePositionX005, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetFramePositionX(floatData[0]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetFrame()[0], floatData[0]));
 }
 
 /**
@@ -552,11 +555,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetFramePositionX005, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetFramePositionY001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetFramePositionY(floatData[1]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetFrame()[1], floatData[1]));
+HWTEST_F(RSCanvasNodeTest, SetandGetFramePositionY001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetFramePositionY(floatData[1]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetFrame()[1], floatData[1]));
 }
 
 /**
@@ -564,11 +567,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetFramePositionY001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetFramePositionY002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetFramePositionY(floatData[2]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetFrame()[1], floatData[2]));
+HWTEST_F(RSCanvasNodeTest, SetandGetFramePositionY002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetFramePositionY(floatData[2]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetFrame()[1], floatData[2]));
 }
 
 /**
@@ -576,11 +579,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetFramePositionY002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetFramePositionY003, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetFramePositionY(floatData[3]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetFrame()[1], floatData[3]));
+HWTEST_F(RSCanvasNodeTest, SetandGetFramePositionY003, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetFramePositionY(floatData[3]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetFrame()[1], floatData[3]));
 }
 
 /**
@@ -588,11 +591,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetFramePositionY003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetFramePositionY004, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetFramePositionY(floatData[4]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetFrame()[1], floatData[4]));
+HWTEST_F(RSCanvasNodeTest, SetandGetFramePositionY004, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetFramePositionY(floatData[4]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetFrame()[1], floatData[4]));
 }
 
 /**
@@ -600,11 +603,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetFramePositionY004, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetFramePositionY005, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetFramePositionY(floatData[0]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetFrame()[1], floatData[0]));
+HWTEST_F(RSCanvasNodeTest, SetandGetFramePositionY005, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetFramePositionY(floatData[0]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetFrame()[1], floatData[0]));
 }
 
 /**
@@ -612,11 +615,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetFramePositionY005, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetPositionZ001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetPositionZ(floatData[1]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPositionZ(), floatData[1]));
+HWTEST_F(RSCanvasNodeTest, SetandGetPositionZ001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetPositionZ(floatData[1]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPositionZ(),
+                       floatData[1]));
 }
 
 /**
@@ -624,11 +627,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetPositionZ001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetPositionZ002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetPositionZ(floatData[2]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPositionZ(), floatData[2]));
+HWTEST_F(RSCanvasNodeTest, SetandGetPositionZ002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetPositionZ(floatData[2]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPositionZ(),
+                       floatData[2]));
 }
 
 /**
@@ -636,11 +639,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetPositionZ002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetPositionZ003, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetPositionZ(floatData[3]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPositionZ(), floatData[3]));
+HWTEST_F(RSCanvasNodeTest, SetandGetPositionZ003, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetPositionZ(floatData[3]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPositionZ(),
+                       floatData[3]));
 }
 
 /**
@@ -648,11 +651,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetPositionZ003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetPositionZ004, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetPositionZ(floatData[4]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPositionZ(), floatData[4]));
+HWTEST_F(RSCanvasNodeTest, SetandGetPositionZ004, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetPositionZ(floatData[4]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPositionZ(),
+                       floatData[4]));
 }
 
 /**
@@ -660,11 +663,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetPositionZ004, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetPositionZ005, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetPositionZ(floatData[0]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPositionZ(), floatData[0]));
+HWTEST_F(RSCanvasNodeTest, SetandGetPositionZ005, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetPositionZ(floatData[0]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPositionZ(),
+                       floatData[0]));
 }
 
 /**
@@ -672,11 +675,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetPositionZ005, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetCornerRadius001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetCornerRadius(floatData[1]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetCornerRadius().x_, floatData[1]));
+HWTEST_F(RSCanvasNodeTest, SetandGetCornerRadius001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetCornerRadius(floatData[1]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetCornerRadius().x_,
+                       floatData[1]));
 }
 
 /**
@@ -684,11 +687,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetCornerRadius001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetCornerRadius002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetCornerRadius(floatData[2]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetCornerRadius().y_, floatData[2]));
+HWTEST_F(RSCanvasNodeTest, SetandGetCornerRadius002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetCornerRadius(floatData[2]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetCornerRadius().y_,
+                       floatData[2]));
 }
 
 /**
@@ -696,11 +699,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetCornerRadius002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetCornerRadius003, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetCornerRadius(floatData[3]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetCornerRadius().z_, floatData[3]));
+HWTEST_F(RSCanvasNodeTest, SetandGetCornerRadius003, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetCornerRadius(floatData[3]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetCornerRadius().z_,
+                       floatData[3]));
 }
 
 /**
@@ -708,11 +711,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetCornerRadius003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetCornerRadius004, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetCornerRadius(floatData[4]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetCornerRadius().w_, floatData[4]));
+HWTEST_F(RSCanvasNodeTest, SetandGetCornerRadius004, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetCornerRadius(floatData[4]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetCornerRadius().w_,
+                       floatData[4]));
 }
 
 /**
@@ -720,11 +723,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetCornerRadius004, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetCornerRadius005, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetCornerRadius(floatData[0]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetCornerRadius().x_, floatData[0]));
+HWTEST_F(RSCanvasNodeTest, SetandGetCornerRadius005, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetCornerRadius(floatData[0]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetCornerRadius().x_,
+                       floatData[0]));
 }
 
 /**
@@ -732,10 +735,9 @@ HWTEST_F(RSCanvasNodeTest, SetandGetCornerRadius005, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetRotationThree001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetRotation(floatData[1], floatData[2], floatData[3]);
+HWTEST_F(RSCanvasNodeTest, SetandGetRotationThree001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetRotation(floatData[1], floatData[2], floatData[3]);
 }
 
 /**
@@ -743,11 +745,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetRotationThree001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetRotation001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetRotation(floatData[1]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetRotation(), floatData[1]));
+HWTEST_F(RSCanvasNodeTest, SetandGetRotation001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetRotation(floatData[1]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetRotation(), floatData[1]));
 }
 
 /**
@@ -755,11 +757,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetRotation001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetRotation002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetRotation(floatData[2]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetRotation(), floatData[2]));
+HWTEST_F(RSCanvasNodeTest, SetandGetRotation002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetRotation(floatData[2]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetRotation(), floatData[2]));
 }
 
 /**
@@ -767,11 +769,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetRotation002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetRotation003, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetRotation(floatData[3]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetRotation(), floatData[3]));
+HWTEST_F(RSCanvasNodeTest, SetandGetRotation003, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetRotation(floatData[3]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetRotation(), floatData[3]));
 }
 
 /**
@@ -779,11 +781,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetRotation003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetRotation004, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetRotation(floatData[4]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetRotation(), floatData[4]));
+HWTEST_F(RSCanvasNodeTest, SetandGetRotation004, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetRotation(floatData[4]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetRotation(), floatData[4]));
 }
 
 /**
@@ -791,11 +793,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetRotation004, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetRotation005, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetRotation(floatData[0]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetRotation(), floatData[0]));
+HWTEST_F(RSCanvasNodeTest, SetandGetRotation005, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetRotation(floatData[0]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetRotation(), floatData[0]));
 }
 
 /**
@@ -803,11 +805,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetRotation005, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetRotationX001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetRotationX(floatData[1]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetRotationX(), floatData[1]));
+HWTEST_F(RSCanvasNodeTest, SetandGetRotationX001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetRotationX(floatData[1]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetRotationX(),
+                       floatData[1]));
 }
 
 /**
@@ -815,11 +817,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetRotationX001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetRotationX002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetRotationX(floatData[2]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetRotationX(), floatData[2]));
+HWTEST_F(RSCanvasNodeTest, SetandGetRotationX002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetRotationX(floatData[2]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetRotationX(),
+                       floatData[2]));
 }
 
 /**
@@ -827,11 +829,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetRotationX002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetRotationX003, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetRotationX(floatData[3]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetRotationX(), floatData[3]));
+HWTEST_F(RSCanvasNodeTest, SetandGetRotationX003, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetRotationX(floatData[3]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetRotationX(),
+                       floatData[3]));
 }
 
 /**
@@ -839,11 +841,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetRotationX003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetRotationX004, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetRotationX(floatData[4]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetRotationX(), floatData[4]));
+HWTEST_F(RSCanvasNodeTest, SetandGetRotationX004, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetRotationX(floatData[4]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetRotationX(),
+                       floatData[4]));
 }
 
 /**
@@ -851,11 +853,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetRotationX004, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetRotationX005, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetRotationX(floatData[0]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetRotationX(), floatData[0]));
+HWTEST_F(RSCanvasNodeTest, SetandGetRotationX005, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetRotationX(floatData[0]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetRotationX(),
+                       floatData[0]));
 }
 
 /**
@@ -863,11 +865,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetRotationX005, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetRotationY001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetRotationY(floatData[1]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetRotationY(), floatData[1]));
+HWTEST_F(RSCanvasNodeTest, SetandGetRotationY001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetRotationY(floatData[1]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetRotationY(),
+                       floatData[1]));
 }
 
 /**
@@ -875,11 +877,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetRotationY001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetRotationY002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetRotationY(floatData[2]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetRotationY(), floatData[2]));
+HWTEST_F(RSCanvasNodeTest, SetandGetRotationY002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetRotationY(floatData[2]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetRotationY(),
+                       floatData[2]));
 }
 
 /**
@@ -887,11 +889,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetRotationY002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetRotationY003, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetRotationY(floatData[3]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetRotationY(), floatData[3]));
+HWTEST_F(RSCanvasNodeTest, SetandGetRotationY003, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetRotationY(floatData[3]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetRotationY(),
+                       floatData[3]));
 }
 
 /**
@@ -899,11 +901,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetRotationY003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetRotationY004, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetRotationY(floatData[4]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetRotationY(), floatData[4]));
+HWTEST_F(RSCanvasNodeTest, SetandGetRotationY004, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetRotationY(floatData[4]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetRotationY(),
+                       floatData[4]));
 }
 
 /**
@@ -911,24 +913,23 @@ HWTEST_F(RSCanvasNodeTest, SetandGetRotationY004, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetRotationY005, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetRotationY(floatData[0]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetRotationY(), floatData[0]));
+HWTEST_F(RSCanvasNodeTest, SetandGetRotationY005, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetRotationY(floatData[0]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetRotationY(),
+                       floatData[0]));
 }
-
 
 /**
  * @tc.name: SetandGetScaleX001
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetScaleX001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetScaleX(floatData[1]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetScale().x_, floatData[1]));
+HWTEST_F(RSCanvasNodeTest, SetandGetScaleX001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetScaleX(floatData[1]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetScale().x_, floatData[1]));
 }
 
 /**
@@ -936,11 +937,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetScaleX001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetScaleX002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetScaleX(floatData[2]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetScale().x_, floatData[2]));
+HWTEST_F(RSCanvasNodeTest, SetandGetScaleX002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetScaleX(floatData[2]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetScale().x_, floatData[2]));
 }
 
 /**
@@ -948,11 +949,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetScaleX002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetScaleX003, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetScaleX(floatData[3]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetScale().x_, floatData[3]));
+HWTEST_F(RSCanvasNodeTest, SetandGetScaleX003, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetScaleX(floatData[3]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetScale().x_, floatData[3]));
 }
 
 /**
@@ -960,11 +961,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetScaleX003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetScaleX004, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetScaleX(floatData[4]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetScale().x_, floatData[4]));
+HWTEST_F(RSCanvasNodeTest, SetandGetScaleX004, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetScaleX(floatData[4]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetScale().x_, floatData[4]));
 }
 
 /**
@@ -972,11 +973,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetScaleX004, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetScaleX005, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetScaleX(floatData[0]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetScale().x_, floatData[0]));
+HWTEST_F(RSCanvasNodeTest, SetandGetScaleX005, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetScaleX(floatData[0]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetScale().x_, floatData[0]));
 }
 
 /**
@@ -984,12 +985,13 @@ HWTEST_F(RSCanvasNodeTest, SetandGetScaleX005, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetScale001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetScale(floatData[1]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetScale().x_, floatData[1]));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetScale().y_, floatData[1]));
+HWTEST_F(RSCanvasNodeTest, SetandGetScale001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetScale(floatData[1]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetScale().x_, floatData[1]));
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetScale().y_, floatData[1]));
 }
 
 /**
@@ -997,12 +999,13 @@ HWTEST_F(RSCanvasNodeTest, SetandGetScale001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetScale002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetScale(floatData[2]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetScale().x_, floatData[2]));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetScale().y_, floatData[2]));
+HWTEST_F(RSCanvasNodeTest, SetandGetScale002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetScale(floatData[2]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetScale().x_, floatData[2]));
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetScale().y_, floatData[2]));
 }
 
 /**
@@ -1010,12 +1013,13 @@ HWTEST_F(RSCanvasNodeTest, SetandGetScale002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetScale003, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetScale(floatData[3]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetScale().x_, floatData[3]));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetScale().y_, floatData[3]));
+HWTEST_F(RSCanvasNodeTest, SetandGetScale003, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetScale(floatData[3]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetScale().x_, floatData[3]));
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetScale().y_, floatData[3]));
 }
 
 /**
@@ -1023,12 +1027,13 @@ HWTEST_F(RSCanvasNodeTest, SetandGetScale003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetScale004, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetScale(floatData[3], floatData[0]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetScale().x_, floatData[3]));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetScale().y_, floatData[0]));
+HWTEST_F(RSCanvasNodeTest, SetandGetScale004, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetScale(floatData[3], floatData[0]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetScale().x_, floatData[3]));
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetScale().y_, floatData[0]));
 }
 
 /**
@@ -1036,12 +1041,13 @@ HWTEST_F(RSCanvasNodeTest, SetandGetScale004, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetScale0005, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetScale(floatData[2], floatData[1]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetScale().x_, floatData[2]));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetScale().y_, floatData[1]));
+HWTEST_F(RSCanvasNodeTest, SetandGetScale0005, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetScale(floatData[2], floatData[1]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetScale().x_, floatData[2]));
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetScale().y_, floatData[1]));
 }
 
 /**
@@ -1049,11 +1055,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetScale0005, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetScaleY001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetScaleY(floatData[1]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetScale().y_, floatData[1]));
+HWTEST_F(RSCanvasNodeTest, SetandGetScaleY001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetScaleY(floatData[1]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetScale().y_, floatData[1]));
 }
 
 /**
@@ -1061,11 +1067,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetScaleY001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetScaleY002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetScaleY(floatData[2]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetScale().y_, floatData[2]));
+HWTEST_F(RSCanvasNodeTest, SetandGetScaleY002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetScaleY(floatData[2]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetScale().y_, floatData[2]));
 }
 
 /**
@@ -1073,11 +1079,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetScaleY002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetScaleY003, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetScaleY(floatData[3]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetScale().y_, floatData[3]));
+HWTEST_F(RSCanvasNodeTest, SetandGetScaleY003, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetScaleY(floatData[3]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetScale().y_, floatData[3]));
 }
 
 /**
@@ -1085,11 +1091,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetScaleY003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetScaleY004, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetScaleY(floatData[4]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetScale().y_, floatData[4]));
+HWTEST_F(RSCanvasNodeTest, SetandGetScaleY004, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetScaleY(floatData[4]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetScale().y_, floatData[4]));
 }
 
 /**
@@ -1097,11 +1103,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetScaleY004, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetScaleY005, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetScaleY(floatData[0]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetScale().y_, floatData[0]));
+HWTEST_F(RSCanvasNodeTest, SetandGetScaleY005, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetScaleY(floatData[0]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetScale().y_, floatData[0]));
 }
 
 /**
@@ -1109,12 +1115,13 @@ HWTEST_F(RSCanvasNodeTest, SetandGetScaleY005, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetSkew001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetSkew(floatData[1]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetSkew().x_, floatData[1]));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetSkew().y_, floatData[1]));
+HWTEST_F(RSCanvasNodeTest, SetandGetSkew001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetSkew(floatData[1]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetSkew().x_, floatData[1]));
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetSkew().y_, floatData[1]));
 }
 
 /**
@@ -1122,12 +1129,13 @@ HWTEST_F(RSCanvasNodeTest, SetandGetSkew001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetSkew002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetSkew(floatData[2]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetSkew().x_, floatData[2]));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetSkew().y_, floatData[2]));
+HWTEST_F(RSCanvasNodeTest, SetandGetSkew002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetSkew(floatData[2]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetSkew().x_, floatData[2]));
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetSkew().y_, floatData[2]));
 }
 
 /**
@@ -1135,12 +1143,13 @@ HWTEST_F(RSCanvasNodeTest, SetandGetSkew002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetSkew003, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetSkew(floatData[3]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetSkew().x_, floatData[3]));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetSkew().y_, floatData[3]));
+HWTEST_F(RSCanvasNodeTest, SetandGetSkew003, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetSkew(floatData[3]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetSkew().x_, floatData[3]));
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetSkew().y_, floatData[3]));
 }
 
 /**
@@ -1148,12 +1157,13 @@ HWTEST_F(RSCanvasNodeTest, SetandGetSkew003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetSkew004, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetSkew(floatData[3], floatData[0]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetSkew().x_, floatData[3]));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetSkew().y_, floatData[0]));
+HWTEST_F(RSCanvasNodeTest, SetandGetSkew004, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetSkew(floatData[3], floatData[0]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetSkew().x_, floatData[3]));
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetSkew().y_, floatData[0]));
 }
 
 /**
@@ -1161,12 +1171,13 @@ HWTEST_F(RSCanvasNodeTest, SetandGetSkew004, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetSkew0005, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetSkew(floatData[2], floatData[1]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetSkew().x_, floatData[2]));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetSkew().y_, floatData[1]));
+HWTEST_F(RSCanvasNodeTest, SetandGetSkew0005, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetSkew(floatData[2], floatData[1]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetSkew().x_, floatData[2]));
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetSkew().y_, floatData[1]));
 }
 
 /**
@@ -1174,11 +1185,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetSkew0005, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetSkewX001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetSkewX(floatData[1]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetSkew().x_, floatData[1]));
+HWTEST_F(RSCanvasNodeTest, SetandGetSkewX001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetSkewX(floatData[1]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetSkew().x_, floatData[1]));
 }
 
 /**
@@ -1186,11 +1197,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetSkewX001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetSkewX002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetSkewX(floatData[2]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetSkew().x_, floatData[2]));
+HWTEST_F(RSCanvasNodeTest, SetandGetSkewX002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetSkewX(floatData[2]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetSkew().x_, floatData[2]));
 }
 
 /**
@@ -1198,11 +1209,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetSkewX002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetSkewX003, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetSkewX(floatData[3]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetSkew().x_, floatData[3]));
+HWTEST_F(RSCanvasNodeTest, SetandGetSkewX003, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetSkewX(floatData[3]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetSkew().x_, floatData[3]));
 }
 
 /**
@@ -1210,11 +1221,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetSkewX003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetSkewX004, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetSkewX(floatData[4]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetSkew().x_, floatData[4]));
+HWTEST_F(RSCanvasNodeTest, SetandGetSkewX004, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetSkewX(floatData[4]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetSkew().x_, floatData[4]));
 }
 
 /**
@@ -1222,11 +1233,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetSkewX004, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetSkewX005, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetSkewX(floatData[0]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetSkew().x_, floatData[0]));
+HWTEST_F(RSCanvasNodeTest, SetandGetSkewX005, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetSkewX(floatData[0]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetSkew().x_, floatData[0]));
 }
 
 /**
@@ -1234,11 +1245,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetSkewX005, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetSkewY001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetSkewY(floatData[1]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetSkew().y_, floatData[1]));
+HWTEST_F(RSCanvasNodeTest, SetandGetSkewY001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetSkewY(floatData[1]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetSkew().y_, floatData[1]));
 }
 
 /**
@@ -1246,11 +1257,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetSkewY001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetSkewY002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetSkewY(floatData[2]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetSkew().y_, floatData[2]));
+HWTEST_F(RSCanvasNodeTest, SetandGetSkewY002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetSkewY(floatData[2]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetSkew().y_, floatData[2]));
 }
 
 /**
@@ -1258,11 +1269,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetSkewY002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetSkewY003, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetSkewY(floatData[3]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetSkew().y_, floatData[3]));
+HWTEST_F(RSCanvasNodeTest, SetandGetSkewY003, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetSkewY(floatData[3]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetSkew().y_, floatData[3]));
 }
 
 /**
@@ -1270,11 +1281,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetSkewY003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetSkewY004, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetSkewY(floatData[4]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetSkew().y_, floatData[4]));
+HWTEST_F(RSCanvasNodeTest, SetandGetSkewY004, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetSkewY(floatData[4]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetSkew().y_, floatData[4]));
 }
 
 /**
@@ -1282,11 +1293,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetSkewY004, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetSkewY005, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetSkewY(floatData[0]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetSkew().y_, floatData[0]));
+HWTEST_F(RSCanvasNodeTest, SetandGetSkewY005, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetSkewY(floatData[0]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetSkew().y_, floatData[0]));
 }
 
 /**
@@ -1294,12 +1305,13 @@ HWTEST_F(RSCanvasNodeTest, SetandGetSkewY005, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetPersp001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetPersp(FLOAT_DATA_POSITIVE);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPersp().x_, FLOAT_DATA_POSITIVE));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPersp().y_, FLOAT_DATA_POSITIVE));
+HWTEST_F(RSCanvasNodeTest, SetandGetPersp001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetPersp(FLOAT_DATA_POSITIVE);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPersp().x_,
+                       FLOAT_DATA_POSITIVE));
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPersp().y_,
+                       FLOAT_DATA_POSITIVE));
 }
 
 /**
@@ -1307,12 +1319,13 @@ HWTEST_F(RSCanvasNodeTest, SetandGetPersp001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetPersp002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetPersp(FLOAT_DATA_NEGATIVE);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPersp().x_, FLOAT_DATA_NEGATIVE));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPersp().y_, FLOAT_DATA_NEGATIVE));
+HWTEST_F(RSCanvasNodeTest, SetandGetPersp002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetPersp(FLOAT_DATA_NEGATIVE);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPersp().x_,
+                       FLOAT_DATA_NEGATIVE));
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPersp().y_,
+                       FLOAT_DATA_NEGATIVE));
 }
 
 /**
@@ -1320,12 +1333,13 @@ HWTEST_F(RSCanvasNodeTest, SetandGetPersp002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetPersp003, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetPersp(FLOAT_DATA_MAX);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPersp().x_, FLOAT_DATA_MAX));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPersp().y_, FLOAT_DATA_MAX));
+HWTEST_F(RSCanvasNodeTest, SetandGetPersp003, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetPersp(FLOAT_DATA_MAX);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPersp().x_,
+                       FLOAT_DATA_MAX));
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPersp().y_,
+                       FLOAT_DATA_MAX));
 }
 
 /**
@@ -1333,12 +1347,13 @@ HWTEST_F(RSCanvasNodeTest, SetandGetPersp003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetPersp004, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetPersp(FLOAT_DATA_MAX, FLOAT_DATA_ZERO);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPersp().x_, FLOAT_DATA_MAX));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPersp().y_, FLOAT_DATA_ZERO));
+HWTEST_F(RSCanvasNodeTest, SetandGetPersp004, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetPersp(FLOAT_DATA_MAX, FLOAT_DATA_ZERO);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPersp().x_,
+                       FLOAT_DATA_MAX));
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPersp().y_,
+                       FLOAT_DATA_ZERO));
 }
 
 /**
@@ -1346,12 +1361,13 @@ HWTEST_F(RSCanvasNodeTest, SetandGetPersp004, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetPersp0005, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetPersp(FLOAT_DATA_NEGATIVE, FLOAT_DATA_POSITIVE);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPersp().x_, FLOAT_DATA_NEGATIVE));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPersp().y_, FLOAT_DATA_POSITIVE));
+HWTEST_F(RSCanvasNodeTest, SetandGetPersp0005, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetPersp(FLOAT_DATA_NEGATIVE, FLOAT_DATA_POSITIVE);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPersp().x_,
+                       FLOAT_DATA_NEGATIVE));
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPersp().y_,
+                       FLOAT_DATA_POSITIVE));
 }
 
 /**
@@ -1359,11 +1375,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetPersp0005, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetPerspX001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetPerspX(FLOAT_DATA_POSITIVE);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPersp().x_, FLOAT_DATA_POSITIVE));
+HWTEST_F(RSCanvasNodeTest, SetandGetPerspX001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetPerspX(FLOAT_DATA_POSITIVE);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPersp().x_,
+                       FLOAT_DATA_POSITIVE));
 }
 
 /**
@@ -1371,11 +1387,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetPerspX001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetPerspX002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetPerspX(FLOAT_DATA_NEGATIVE);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPersp().x_, FLOAT_DATA_NEGATIVE));
+HWTEST_F(RSCanvasNodeTest, SetandGetPerspX002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetPerspX(FLOAT_DATA_NEGATIVE);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPersp().x_,
+                       FLOAT_DATA_NEGATIVE));
 }
 
 /**
@@ -1383,11 +1399,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetPerspX002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetPerspX003, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetPerspX(FLOAT_DATA_MAX);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPersp().x_, FLOAT_DATA_MAX));
+HWTEST_F(RSCanvasNodeTest, SetandGetPerspX003, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetPerspX(FLOAT_DATA_MAX);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPersp().x_,
+                       FLOAT_DATA_MAX));
 }
 
 /**
@@ -1395,11 +1411,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetPerspX003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetPerspX004, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetPerspX(FLOAT_DATA_MIN);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPersp().x_, FLOAT_DATA_MIN));
+HWTEST_F(RSCanvasNodeTest, SetandGetPerspX004, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetPerspX(FLOAT_DATA_MIN);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPersp().x_,
+                       FLOAT_DATA_MIN));
 }
 
 /**
@@ -1407,11 +1423,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetPerspX004, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetPerspX005, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetPerspX(FLOAT_DATA_ZERO);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPersp().x_, FLOAT_DATA_ZERO));
+HWTEST_F(RSCanvasNodeTest, SetandGetPerspX005, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetPerspX(FLOAT_DATA_ZERO);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPersp().x_,
+                       FLOAT_DATA_ZERO));
 }
 
 /**
@@ -1419,11 +1435,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetPerspX005, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetPerspY001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetPerspY(FLOAT_DATA_POSITIVE);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPersp().y_, FLOAT_DATA_POSITIVE));
+HWTEST_F(RSCanvasNodeTest, SetandGetPerspY001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetPerspY(FLOAT_DATA_POSITIVE);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPersp().y_,
+                       FLOAT_DATA_POSITIVE));
 }
 
 /**
@@ -1431,11 +1447,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetPerspY001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetPerspY002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetPerspY(FLOAT_DATA_NEGATIVE);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPersp().y_, FLOAT_DATA_NEGATIVE));
+HWTEST_F(RSCanvasNodeTest, SetandGetPerspY002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetPerspY(FLOAT_DATA_NEGATIVE);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPersp().y_,
+                       FLOAT_DATA_NEGATIVE));
 }
 
 /**
@@ -1443,11 +1459,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetPerspY002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetPerspY003, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetPerspY(FLOAT_DATA_MAX);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPersp().y_, FLOAT_DATA_MAX));
+HWTEST_F(RSCanvasNodeTest, SetandGetPerspY003, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetPerspY(FLOAT_DATA_MAX);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPersp().y_,
+                       FLOAT_DATA_MAX));
 }
 
 /**
@@ -1455,11 +1471,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetPerspY003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetPerspY004, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetPerspY(FLOAT_DATA_MIN);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPersp().y_, FLOAT_DATA_MIN));
+HWTEST_F(RSCanvasNodeTest, SetandGetPerspY004, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetPerspY(FLOAT_DATA_MIN);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPersp().y_,
+                       FLOAT_DATA_MIN));
 }
 
 /**
@@ -1467,11 +1483,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetPerspY004, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetPerspY005, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetPerspY(FLOAT_DATA_ZERO);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPersp().y_, FLOAT_DATA_ZERO));
+HWTEST_F(RSCanvasNodeTest, SetandGetPerspY005, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetPerspY(FLOAT_DATA_ZERO);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPersp().y_,
+                       FLOAT_DATA_ZERO));
 }
 
 /**
@@ -1479,11 +1495,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetPerspY005, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetAlpha001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetAlpha(floatData[1]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetAlpha(), floatData[1]));
+HWTEST_F(RSCanvasNodeTest, SetandGetAlpha001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetAlpha(floatData[1]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetAlpha(), floatData[1]));
 }
 
 /**
@@ -1491,11 +1507,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetAlpha001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetAlpha002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetAlpha(floatData[2]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetAlpha(), floatData[2]));
+HWTEST_F(RSCanvasNodeTest, SetandGetAlpha002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetAlpha(floatData[2]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetAlpha(), floatData[2]));
 }
 
 /**
@@ -1503,11 +1519,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetAlpha002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetAlpha003, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetAlpha(floatData[3]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetAlpha(), floatData[3]));
+HWTEST_F(RSCanvasNodeTest, SetandGetAlpha003, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetAlpha(floatData[3]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetAlpha(), floatData[3]));
 }
 
 /**
@@ -1515,11 +1531,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetAlpha003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetAlpha004, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetAlpha(floatData[4]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetAlpha(), floatData[4]));
+HWTEST_F(RSCanvasNodeTest, SetandGetAlpha004, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetAlpha(floatData[4]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetAlpha(), floatData[4]));
 }
 
 /**
@@ -1527,11 +1543,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetAlpha004, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetAlpha005, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetAlpha(floatData[0]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetAlpha(), floatData[0]));
+HWTEST_F(RSCanvasNodeTest, SetandGetAlpha005, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetAlpha(floatData[0]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetAlpha(), floatData[0]));
 }
 
 /**
@@ -1539,12 +1555,13 @@ HWTEST_F(RSCanvasNodeTest, SetandGetAlpha005, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBgImageSize001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetBgImageSize(floatData[0], floatData[1]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImageWidth(), floatData[0]));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImageHeight(), floatData[1]));
+HWTEST_F(RSCanvasNodeTest, SetandGetBgImageSize001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetBgImageSize(floatData[0], floatData[1]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImageWidth(),
+                       floatData[0]));
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImageHeight(),
+                       floatData[1]));
 }
 
 /**
@@ -1552,12 +1569,13 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBgImageSize001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBgImageSize002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetBgImageSize(floatData[3], floatData[1]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImageWidth(), floatData[3]));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImageHeight(), floatData[1]));
+HWTEST_F(RSCanvasNodeTest, SetandGetBgImageSize002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetBgImageSize(floatData[3], floatData[1]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImageWidth(),
+                       floatData[3]));
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImageHeight(),
+                       floatData[1]));
 }
 
 /**
@@ -1565,12 +1583,13 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBgImageSize002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBgImageSize003, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetBgImageSize(floatData[3], floatData[2]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImageWidth(), floatData[3]));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImageHeight(), floatData[2]));
+HWTEST_F(RSCanvasNodeTest, SetandGetBgImageSize003, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetBgImageSize(floatData[3], floatData[2]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImageWidth(),
+                       floatData[3]));
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImageHeight(),
+                       floatData[2]));
 }
 
 /**
@@ -1578,11 +1597,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBgImageSize003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBgImageWidth001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetBgImageWidth(floatData[1]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImageWidth(), floatData[1]));
+HWTEST_F(RSCanvasNodeTest, SetandGetBgImageWidth001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetBgImageWidth(floatData[1]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImageWidth(),
+                       floatData[1]));
 }
 
 /**
@@ -1590,11 +1609,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBgImageWidth001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBgImageWidth002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetBgImageWidth(floatData[2]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImageWidth(), floatData[2]));
+HWTEST_F(RSCanvasNodeTest, SetandGetBgImageWidth002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetBgImageWidth(floatData[2]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImageWidth(),
+                       floatData[2]));
 }
 
 /**
@@ -1602,11 +1621,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBgImageWidth002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBgImageWidth003, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetBgImageWidth(floatData[3]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImageWidth(), floatData[3]));
+HWTEST_F(RSCanvasNodeTest, SetandGetBgImageWidth003, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetBgImageWidth(floatData[3]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImageWidth(),
+                       floatData[3]));
 }
 
 /**
@@ -1614,11 +1633,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBgImageWidth003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBgImageWidth004, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetBgImageWidth(floatData[4]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImageWidth(), floatData[4]));
+HWTEST_F(RSCanvasNodeTest, SetandGetBgImageWidth004, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetBgImageWidth(floatData[4]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImageWidth(),
+                       floatData[4]));
 }
 
 /**
@@ -1626,11 +1645,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBgImageWidth004, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBgImageWidth005, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetBgImageWidth(floatData[0]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImageWidth(), floatData[0]));
+HWTEST_F(RSCanvasNodeTest, SetandGetBgImageWidth005, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetBgImageWidth(floatData[0]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImageWidth(),
+                       floatData[0]));
 }
 
 /**
@@ -1638,11 +1657,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBgImageWidth005, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBgImageHeight001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetBgImageHeight(floatData[1]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImageHeight(), floatData[1]));
+HWTEST_F(RSCanvasNodeTest, SetandGetBgImageHeight001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetBgImageHeight(floatData[1]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImageHeight(),
+                       floatData[1]));
 }
 
 /**
@@ -1650,11 +1669,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBgImageHeight001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBgImageHeight002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetBgImageHeight(floatData[2]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImageHeight(), floatData[2]));
+HWTEST_F(RSCanvasNodeTest, SetandGetBgImageHeight002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetBgImageHeight(floatData[2]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImageHeight(),
+                       floatData[2]));
 }
 
 /**
@@ -1662,11 +1681,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBgImageHeight002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBgImageHeight003, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetBgImageHeight(floatData[3]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImageHeight(), floatData[3]));
+HWTEST_F(RSCanvasNodeTest, SetandGetBgImageHeight003, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetBgImageHeight(floatData[3]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImageHeight(),
+                       floatData[3]));
 }
 
 /**
@@ -1674,11 +1693,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBgImageHeight003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBgImageHeight004, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetBgImageHeight(floatData[4]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImageHeight(), floatData[4]));
+HWTEST_F(RSCanvasNodeTest, SetandGetBgImageHeight004, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetBgImageHeight(floatData[4]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImageHeight(),
+                       floatData[4]));
 }
 
 /**
@@ -1686,11 +1705,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBgImageHeight004, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBgImageHeight005, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetBgImageHeight(floatData[0]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImageHeight(), floatData[0]));
+HWTEST_F(RSCanvasNodeTest, SetandGetBgImageHeight005, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetBgImageHeight(floatData[0]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImageHeight(),
+                       floatData[0]));
 }
 
 /**
@@ -1698,12 +1717,13 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBgImageHeight005, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandSetBgImagePosition001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetBgImagePosition(floatData[2], floatData[3]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImagePositionX(), floatData[2]));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImagePositionY(), floatData[3]));
+HWTEST_F(RSCanvasNodeTest, SetandSetBgImagePosition001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetBgImagePosition(floatData[2], floatData[3]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImagePositionX(),
+                       floatData[2]));
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImagePositionY(),
+                       floatData[3]));
 }
 
 /**
@@ -1711,12 +1731,13 @@ HWTEST_F(RSCanvasNodeTest, SetandSetBgImagePosition001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandSetBgImagePosition002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetBgImagePosition(floatData[2], floatData[0]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImagePositionX(), floatData[2]));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImagePositionY(), floatData[0]));
+HWTEST_F(RSCanvasNodeTest, SetandSetBgImagePosition002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetBgImagePosition(floatData[2], floatData[0]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImagePositionX(),
+                       floatData[2]));
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImagePositionY(),
+                       floatData[0]));
 }
 
 /**
@@ -1724,12 +1745,13 @@ HWTEST_F(RSCanvasNodeTest, SetandSetBgImagePosition002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandSetBgImagePosition003, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetBgImagePosition(floatData[1], floatData[3]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImagePositionX(), floatData[1]));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImagePositionY(), floatData[3]));
+HWTEST_F(RSCanvasNodeTest, SetandSetBgImagePosition003, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetBgImagePosition(floatData[1], floatData[3]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImagePositionX(),
+                       floatData[1]));
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImagePositionY(),
+                       floatData[3]));
 }
 
 /**
@@ -1737,11 +1759,11 @@ HWTEST_F(RSCanvasNodeTest, SetandSetBgImagePosition003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBgImagePositionX001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetBgImagePositionX(floatData[1]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImagePositionX(), floatData[1]));
+HWTEST_F(RSCanvasNodeTest, SetandGetBgImagePositionX001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetBgImagePositionX(floatData[1]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImagePositionX(),
+                       floatData[1]));
 }
 
 /**
@@ -1749,11 +1771,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBgImagePositionX001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBgImagePositionX002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetBgImagePositionX(floatData[2]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImagePositionX(), floatData[2]));
+HWTEST_F(RSCanvasNodeTest, SetandGetBgImagePositionX002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetBgImagePositionX(floatData[2]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImagePositionX(),
+                       floatData[2]));
 }
 
 /**
@@ -1761,11 +1783,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBgImagePositionX002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBgImagePositionX003, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetBgImagePositionX(floatData[3]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImagePositionX(), floatData[3]));
+HWTEST_F(RSCanvasNodeTest, SetandGetBgImagePositionX003, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetBgImagePositionX(floatData[3]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImagePositionX(),
+                       floatData[3]));
 }
 
 /**
@@ -1773,11 +1795,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBgImagePositionX003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBgImagePositionX004, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetBgImagePositionX(floatData[4]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImagePositionX(), floatData[4]));
+HWTEST_F(RSCanvasNodeTest, SetandGetBgImagePositionX004, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetBgImagePositionX(floatData[4]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImagePositionX(),
+                       floatData[4]));
 }
 
 /**
@@ -1785,11 +1807,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBgImagePositionX004, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBgImagePositionX005, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetBgImagePositionX(floatData[0]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImagePositionX(), floatData[0]));
+HWTEST_F(RSCanvasNodeTest, SetandGetBgImagePositionX005, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetBgImagePositionX(floatData[0]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImagePositionX(),
+                       floatData[0]));
 }
 
 /**
@@ -1797,11 +1819,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBgImagePositionX005, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBgImagePositionY001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetBgImagePositionY(floatData[1]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImagePositionY(), floatData[1]));
+HWTEST_F(RSCanvasNodeTest, SetandGetBgImagePositionY001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetBgImagePositionY(floatData[1]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImagePositionY(),
+                       floatData[1]));
 }
 
 /**
@@ -1809,11 +1831,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBgImagePositionY001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBgImagePositionY002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetBgImagePositionY(floatData[2]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImagePositionY(), floatData[2]));
+HWTEST_F(RSCanvasNodeTest, SetandGetBgImagePositionY002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetBgImagePositionY(floatData[2]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImagePositionY(),
+                       floatData[2]));
 }
 
 /**
@@ -1821,11 +1843,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBgImagePositionY002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBgImagePositionY003, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetBgImagePositionY(floatData[3]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImagePositionY(), floatData[3]));
+HWTEST_F(RSCanvasNodeTest, SetandGetBgImagePositionY003, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetBgImagePositionY(floatData[3]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImagePositionY(),
+                       floatData[3]));
 }
 
 /**
@@ -1833,11 +1855,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBgImagePositionY003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBgImagePositionY004, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetBgImagePositionY(floatData[4]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImagePositionY(), floatData[4]));
+HWTEST_F(RSCanvasNodeTest, SetandGetBgImagePositionY004, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetBgImagePositionY(floatData[4]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImagePositionY(),
+                       floatData[4]));
 }
 
 /**
@@ -1845,11 +1867,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBgImagePositionY004, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBgImagePositionY005, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetBgImagePositionY(floatData[0]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImagePositionY(), floatData[0]));
+HWTEST_F(RSCanvasNodeTest, SetandGetBgImagePositionY005, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetBgImagePositionY(floatData[0]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBgImagePositionY(),
+                       floatData[0]));
 }
 
 /**
@@ -1857,11 +1879,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBgImagePositionY005, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBorderWidth001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetBorderWidth(floatData[1]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBorderWidth().x_, floatData[1]));
+HWTEST_F(RSCanvasNodeTest, SetandGetBorderWidth001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetBorderWidth(floatData[1]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBorderWidth().x_,
+                       floatData[1]));
 }
 
 /**
@@ -1869,11 +1891,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBorderWidth001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBorderWidth002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetBorderWidth(floatData[2]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBorderWidth().y_, floatData[2]));
+HWTEST_F(RSCanvasNodeTest, SetandGetBorderWidth002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetBorderWidth(floatData[2]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBorderWidth().y_,
+                       floatData[2]));
 }
 
 /**
@@ -1881,11 +1903,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBorderWidth002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBorderWidth003, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetBorderWidth(floatData[3]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBorderWidth().z_, floatData[3]));
+HWTEST_F(RSCanvasNodeTest, SetandGetBorderWidth003, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetBorderWidth(floatData[3]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBorderWidth().z_,
+                       floatData[3]));
 }
 
 /**
@@ -1893,11 +1915,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBorderWidth003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBorderWidth004, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetBorderWidth(floatData[4]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBorderWidth().w_, floatData[4]));
+HWTEST_F(RSCanvasNodeTest, SetandGetBorderWidth004, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetBorderWidth(floatData[4]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBorderWidth().w_,
+                       floatData[4]));
 }
 
 /**
@@ -1905,11 +1927,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBorderWidth004, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBorderWidth005, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetBorderWidth(floatData[0]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBorderWidth().x_, floatData[0]));
+HWTEST_F(RSCanvasNodeTest, SetandGetBorderWidth005, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetBorderWidth(floatData[0]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetBorderWidth().x_,
+                       floatData[0]));
 }
 
 /**
@@ -1917,9 +1939,8 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBorderWidth005, TestSize.Level1)
  * @tc.desc: Check for zero values
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBorderDashParams001, TestSize.Level1)
-{
-    SetBorderDashParamsAndTest(FLOAT_DATA_ZERO);
+HWTEST_F(RSCanvasNodeTest, SetandGetBorderDashParams001, TestSize.Level1) {
+  SetBorderDashParamsAndTest(FLOAT_DATA_ZERO);
 }
 
 /**
@@ -1927,9 +1948,8 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBorderDashParams001, TestSize.Level1)
  * @tc.desc: Check for positive values
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBorderDashParams002, TestSize.Level1)
-{
-    SetBorderDashParamsAndTest(FLOAT_DATA_POSITIVE);
+HWTEST_F(RSCanvasNodeTest, SetandGetBorderDashParams002, TestSize.Level1) {
+  SetBorderDashParamsAndTest(FLOAT_DATA_POSITIVE);
 }
 
 /**
@@ -1937,9 +1957,8 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBorderDashParams002, TestSize.Level1)
  * @tc.desc: Check for negative values
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBorderDashParams003, TestSize.Level1)
-{
-    SetBorderDashParamsAndTest(FLOAT_DATA_NEGATIVE);
+HWTEST_F(RSCanvasNodeTest, SetandGetBorderDashParams003, TestSize.Level1) {
+  SetBorderDashParamsAndTest(FLOAT_DATA_NEGATIVE);
 }
 
 /**
@@ -1947,9 +1966,8 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBorderDashParams003, TestSize.Level1)
  * @tc.desc: Check for max values
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBorderDashParams004, TestSize.Level1)
-{
-    SetBorderDashParamsAndTest(FLOAT_DATA_MAX);
+HWTEST_F(RSCanvasNodeTest, SetandGetBorderDashParams004, TestSize.Level1) {
+  SetBorderDashParamsAndTest(FLOAT_DATA_MAX);
 }
 
 /**
@@ -1957,9 +1975,8 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBorderDashParams004, TestSize.Level1)
  * @tc.desc: Check for min values
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBorderDashParams005, TestSize.Level1)
-{
-    SetBorderDashParamsAndTest(FLOAT_DATA_MIN);
+HWTEST_F(RSCanvasNodeTest, SetandGetBorderDashParams005, TestSize.Level1) {
+  SetBorderDashParamsAndTest(FLOAT_DATA_MIN);
 }
 
 /**
@@ -1967,9 +1984,8 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBorderDashParams005, TestSize.Level1)
  * @tc.desc: Check for zero values
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetOutlineDashParams001, TestSize.Level1)
-{
-    SetOutlineDashParamsAndTest(FLOAT_DATA_ZERO);
+HWTEST_F(RSCanvasNodeTest, SetandGetOutlineDashParams001, TestSize.Level1) {
+  SetOutlineDashParamsAndTest(FLOAT_DATA_ZERO);
 }
 
 /**
@@ -1977,9 +1993,8 @@ HWTEST_F(RSCanvasNodeTest, SetandGetOutlineDashParams001, TestSize.Level1)
  * @tc.desc: Check for positive values
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetOutlineDashParams002, TestSize.Level1)
-{
-    SetOutlineDashParamsAndTest(FLOAT_DATA_POSITIVE);
+HWTEST_F(RSCanvasNodeTest, SetandGetOutlineDashParams002, TestSize.Level1) {
+  SetOutlineDashParamsAndTest(FLOAT_DATA_POSITIVE);
 }
 
 /**
@@ -1987,9 +2002,8 @@ HWTEST_F(RSCanvasNodeTest, SetandGetOutlineDashParams002, TestSize.Level1)
  * @tc.desc: Check for negative values
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetOutlineDashParams003, TestSize.Level1)
-{
-    SetOutlineDashParamsAndTest(FLOAT_DATA_NEGATIVE);
+HWTEST_F(RSCanvasNodeTest, SetandGetOutlineDashParams003, TestSize.Level1) {
+  SetOutlineDashParamsAndTest(FLOAT_DATA_NEGATIVE);
 }
 
 /**
@@ -1997,9 +2011,8 @@ HWTEST_F(RSCanvasNodeTest, SetandGetOutlineDashParams003, TestSize.Level1)
  * @tc.desc: Check for max values
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetOutlineDashParams004, TestSize.Level1)
-{
-    SetOutlineDashParamsAndTest(FLOAT_DATA_MAX);
+HWTEST_F(RSCanvasNodeTest, SetandGetOutlineDashParams004, TestSize.Level1) {
+  SetOutlineDashParamsAndTest(FLOAT_DATA_MAX);
 }
 
 /**
@@ -2007,9 +2020,8 @@ HWTEST_F(RSCanvasNodeTest, SetandGetOutlineDashParams004, TestSize.Level1)
  * @tc.desc: Check for min values
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetOutlineDashParams005, TestSize.Level1)
-{
-    SetOutlineDashParamsAndTest(FLOAT_DATA_MIN);
+HWTEST_F(RSCanvasNodeTest, SetandGetOutlineDashParams005, TestSize.Level1) {
+  SetOutlineDashParamsAndTest(FLOAT_DATA_MIN);
 }
 
 /**
@@ -2017,12 +2029,13 @@ HWTEST_F(RSCanvasNodeTest, SetandGetOutlineDashParams005, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetPivot001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetPivot(floatData[0], floatData[1]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPivot().x_, floatData[0]));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPivot().y_, floatData[1]));
+HWTEST_F(RSCanvasNodeTest, SetandGetPivot001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetPivot(floatData[0], floatData[1]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetPivot().x_, floatData[0]));
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetPivot().y_, floatData[1]));
 }
 
 /**
@@ -2030,12 +2043,13 @@ HWTEST_F(RSCanvasNodeTest, SetandGetPivot001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetPivot002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetPivot(floatData[3], floatData[2]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPivot().x_, floatData[3]));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPivot().y_, floatData[2]));
+HWTEST_F(RSCanvasNodeTest, SetandGetPivot002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetPivot(floatData[3], floatData[2]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetPivot().x_, floatData[3]));
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetPivot().y_, floatData[2]));
 }
 
 /**
@@ -2043,12 +2057,13 @@ HWTEST_F(RSCanvasNodeTest, SetandGetPivot002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetPivot003, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetPivot(floatData[1], floatData[3]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPivot().x_, floatData[1]));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPivot().y_, floatData[3]));
+HWTEST_F(RSCanvasNodeTest, SetandGetPivot003, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetPivot(floatData[1], floatData[3]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetPivot().x_, floatData[1]));
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetPivot().y_, floatData[3]));
 }
 
 /**
@@ -2056,11 +2071,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetPivot003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetPivotX001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetPivotX(floatData[1]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPivot().x_, floatData[1]));
+HWTEST_F(RSCanvasNodeTest, SetandGetPivotX001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetPivotX(floatData[1]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetPivot().x_, floatData[1]));
 }
 
 /**
@@ -2068,11 +2083,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetPivotX001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetPivotX002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetPivotX(floatData[2]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPivot().x_, floatData[2]));
+HWTEST_F(RSCanvasNodeTest, SetandGetPivotX002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetPivotX(floatData[2]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetPivot().x_, floatData[2]));
 }
 
 /**
@@ -2080,11 +2095,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetPivotX002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetPivotX003, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetPivotX(floatData[3]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPivot().x_, floatData[3]));
+HWTEST_F(RSCanvasNodeTest, SetandGetPivotX003, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetPivotX(floatData[3]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetPivot().x_, floatData[3]));
 }
 
 /**
@@ -2092,11 +2107,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetPivotX003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetPivotX004, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetPivotX(floatData[4]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPivot().x_, floatData[4]));
+HWTEST_F(RSCanvasNodeTest, SetandGetPivotX004, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetPivotX(floatData[4]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetPivot().x_, floatData[4]));
 }
 
 /**
@@ -2104,11 +2119,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetPivotX004, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetPivotX005, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetPivotX(floatData[0]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPivot().x_, floatData[0]));
+HWTEST_F(RSCanvasNodeTest, SetandGetPivotX005, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetPivotX(floatData[0]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetPivot().x_, floatData[0]));
 }
 
 /**
@@ -2116,11 +2131,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetPivotX005, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetPivotY001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetPivotY(floatData[1]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPivot().y_, floatData[1]));
+HWTEST_F(RSCanvasNodeTest, SetandGetPivotY001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetPivotY(floatData[1]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetPivot().y_, floatData[1]));
 }
 
 /**
@@ -2128,11 +2143,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetPivotY001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetPivotY002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetPivotY(floatData[2]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPivot().y_, floatData[2]));
+HWTEST_F(RSCanvasNodeTest, SetandGetPivotY002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetPivotY(floatData[2]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetPivot().y_, floatData[2]));
 }
 
 /**
@@ -2140,11 +2155,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetPivotY002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetPivotY003, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetPivotY(floatData[3]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPivot().y_, floatData[3]));
+HWTEST_F(RSCanvasNodeTest, SetandGetPivotY003, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetPivotY(floatData[3]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetPivot().y_, floatData[3]));
 }
 
 /**
@@ -2152,11 +2167,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetPivotY003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetPivotY004, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetPivotY(floatData[4]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPivot().y_, floatData[4]));
+HWTEST_F(RSCanvasNodeTest, SetandGetPivotY004, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetPivotY(floatData[4]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetPivot().y_, floatData[4]));
 }
 
 /**
@@ -2164,11 +2179,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetPivotY004, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetPivotY005, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetPivotY(floatData[0]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetPivot().y_, floatData[0]));
+HWTEST_F(RSCanvasNodeTest, SetandGetPivotY005, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetPivotY(floatData[0]);
+  EXPECT_TRUE(
+      ROSEN_EQ(canvasNode->GetStagingProperties().GetPivot().y_, floatData[0]));
 }
 
 /**
@@ -2176,12 +2191,13 @@ HWTEST_F(RSCanvasNodeTest, SetandGetPivotY005, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetShadowOffset001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetShadowOffset(floatData[2], floatData[3]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowOffsetX(), floatData[2]));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowOffsetY(), floatData[3]));
+HWTEST_F(RSCanvasNodeTest, SetandGetShadowOffset001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetShadowOffset(floatData[2], floatData[3]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowOffsetX(),
+                       floatData[2]));
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowOffsetY(),
+                       floatData[3]));
 }
 
 /**
@@ -2189,12 +2205,13 @@ HWTEST_F(RSCanvasNodeTest, SetandGetShadowOffset001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetShadowOffset002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetShadowOffset(floatData[2], floatData[0]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowOffsetX(), floatData[2]));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowOffsetY(), floatData[0]));
+HWTEST_F(RSCanvasNodeTest, SetandGetShadowOffset002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetShadowOffset(floatData[2], floatData[0]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowOffsetX(),
+                       floatData[2]));
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowOffsetY(),
+                       floatData[0]));
 }
 
 /**
@@ -2202,23 +2219,24 @@ HWTEST_F(RSCanvasNodeTest, SetandGetShadowOffset002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetShadowOffset003, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetShadowOffset(floatData[1], floatData[3]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowOffsetX(), floatData[1]));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowOffsetY(), floatData[3]));
+HWTEST_F(RSCanvasNodeTest, SetandGetShadowOffset003, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetShadowOffset(floatData[1], floatData[3]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowOffsetX(),
+                       floatData[1]));
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowOffsetY(),
+                       floatData[3]));
 }
 /**
  * @tc.name: SetandGetShadowOffsetX001
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetShadowOffsetX001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetShadowOffsetX(floatData[1]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowOffsetX(), floatData[1]));
+HWTEST_F(RSCanvasNodeTest, SetandGetShadowOffsetX001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetShadowOffsetX(floatData[1]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowOffsetX(),
+                       floatData[1]));
 }
 
 /**
@@ -2226,11 +2244,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetShadowOffsetX001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetShadowOffsetX002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetShadowOffsetX(floatData[2]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowOffsetX(), floatData[2]));
+HWTEST_F(RSCanvasNodeTest, SetandGetShadowOffsetX002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetShadowOffsetX(floatData[2]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowOffsetX(),
+                       floatData[2]));
 }
 
 /**
@@ -2238,11 +2256,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetShadowOffsetX002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetShadowOffsetX003, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetShadowOffsetX(floatData[3]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowOffsetX(), floatData[3]));
+HWTEST_F(RSCanvasNodeTest, SetandGetShadowOffsetX003, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetShadowOffsetX(floatData[3]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowOffsetX(),
+                       floatData[3]));
 }
 
 /**
@@ -2250,11 +2268,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetShadowOffsetX003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetShadowOffsetX004, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetShadowOffsetX(floatData[4]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowOffsetX(), floatData[4]));
+HWTEST_F(RSCanvasNodeTest, SetandGetShadowOffsetX004, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetShadowOffsetX(floatData[4]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowOffsetX(),
+                       floatData[4]));
 }
 
 /**
@@ -2262,11 +2280,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetShadowOffsetX004, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetShadowOffsetX005, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetShadowOffsetX(floatData[0]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowOffsetX(), floatData[0]));
+HWTEST_F(RSCanvasNodeTest, SetandGetShadowOffsetX005, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetShadowOffsetX(floatData[0]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowOffsetX(),
+                       floatData[0]));
 }
 
 /**
@@ -2274,11 +2292,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetShadowOffsetX005, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetShadowOffsetY001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetShadowOffsetY(floatData[1]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowOffsetY(), floatData[1]));
+HWTEST_F(RSCanvasNodeTest, SetandGetShadowOffsetY001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetShadowOffsetY(floatData[1]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowOffsetY(),
+                       floatData[1]));
 }
 
 /**
@@ -2286,11 +2304,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetShadowOffsetY001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetShadowOffsetY002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetShadowOffsetY(floatData[2]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowOffsetY(), floatData[2]));
+HWTEST_F(RSCanvasNodeTest, SetandGetShadowOffsetY002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetShadowOffsetY(floatData[2]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowOffsetY(),
+                       floatData[2]));
 }
 
 /**
@@ -2298,11 +2316,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetShadowOffsetY002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetShadowOffsetY003, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetShadowOffsetY(floatData[3]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowOffsetY(), floatData[3]));
+HWTEST_F(RSCanvasNodeTest, SetandGetShadowOffsetY003, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetShadowOffsetY(floatData[3]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowOffsetY(),
+                       floatData[3]));
 }
 
 /**
@@ -2310,11 +2328,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetShadowOffsetY003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetShadowOffsetY004, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetShadowOffsetY(floatData[4]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowOffsetY(), floatData[4]));
+HWTEST_F(RSCanvasNodeTest, SetandGetShadowOffsetY004, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetShadowOffsetY(floatData[4]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowOffsetY(),
+                       floatData[4]));
 }
 
 /**
@@ -2322,11 +2340,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetShadowOffsetY004, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetShadowOffsetY005, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetShadowOffsetY(floatData[0]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowOffsetY(), floatData[0]));
+HWTEST_F(RSCanvasNodeTest, SetandGetShadowOffsetY005, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetShadowOffsetY(floatData[0]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowOffsetY(),
+                       floatData[0]));
 }
 
 /**
@@ -2334,12 +2352,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetShadowOffsetY005, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetShadowAlpha001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetShadowAlpha(floatData[1]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowAlpha(),
-        floatData[1], 0.02f));
+HWTEST_F(RSCanvasNodeTest, SetandGetShadowAlpha001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetShadowAlpha(floatData[1]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowAlpha(),
+                       floatData[1], 0.02f));
 }
 
 /**
@@ -2347,12 +2364,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetShadowAlpha001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetShadowAlpha002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetShadowAlpha(floatData[2]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowAlpha(),
-        floatData[2], 0.02f));
+HWTEST_F(RSCanvasNodeTest, SetandGetShadowAlpha002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetShadowAlpha(floatData[2]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowAlpha(),
+                       floatData[2], 0.02f));
 }
 
 /**
@@ -2360,12 +2376,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetShadowAlpha002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetShadowAlpha003, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetShadowAlpha(floatData[3]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowAlpha(),
-        floatData[3], 0.02f));
+HWTEST_F(RSCanvasNodeTest, SetandGetShadowAlpha003, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetShadowAlpha(floatData[3]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowAlpha(),
+                       floatData[3], 0.02f));
 }
 
 /**
@@ -2373,12 +2388,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetShadowAlpha003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetShadowAlpha004, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetShadowAlpha(floatData[4]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowAlpha(),
-        floatData[4], 0.02f));
+HWTEST_F(RSCanvasNodeTest, SetandGetShadowAlpha004, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetShadowAlpha(floatData[4]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowAlpha(),
+                       floatData[4], 0.02f));
 }
 
 /**
@@ -2386,12 +2400,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetShadowAlpha004, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetShadowAlpha005, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetShadowAlpha(floatData[0]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowAlpha(),
-        floatData[0], 0.02f));
+HWTEST_F(RSCanvasNodeTest, SetandGetShadowAlpha005, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetShadowAlpha(floatData[0]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowAlpha(),
+                       floatData[0], 0.02f));
 }
 
 /**
@@ -2399,11 +2412,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetShadowAlpha005, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetShadowElevation001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetShadowElevation(floatData[1]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowElevation(), floatData[1]));
+HWTEST_F(RSCanvasNodeTest, SetandGetShadowElevation001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetShadowElevation(floatData[1]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowElevation(),
+                       floatData[1]));
 }
 
 /**
@@ -2411,11 +2424,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetShadowElevation001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetShadowElevation002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetShadowElevation(floatData[2]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowElevation(), floatData[2]));
+HWTEST_F(RSCanvasNodeTest, SetandGetShadowElevation002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetShadowElevation(floatData[2]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowElevation(),
+                       floatData[2]));
 }
 
 /**
@@ -2423,11 +2436,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetShadowElevation002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetShadowElevation003, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetShadowElevation(floatData[3]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowElevation(), floatData[3]));
+HWTEST_F(RSCanvasNodeTest, SetandGetShadowElevation003, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetShadowElevation(floatData[3]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowElevation(),
+                       floatData[3]));
 }
 
 /**
@@ -2435,11 +2448,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetShadowElevation003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetShadowElevation004, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetShadowElevation(floatData[4]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowElevation(), floatData[4]));
+HWTEST_F(RSCanvasNodeTest, SetandGetShadowElevation004, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetShadowElevation(floatData[4]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowElevation(),
+                       floatData[4]));
 }
 
 /**
@@ -2447,11 +2460,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetShadowElevation004, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetShadowElevation005, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetShadowElevation(floatData[0]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowElevation(), floatData[0]));
+HWTEST_F(RSCanvasNodeTest, SetandGetShadowElevation005, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetShadowElevation(floatData[0]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowElevation(),
+                       floatData[0]));
 }
 
 /**
@@ -2459,11 +2472,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetShadowElevation005, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetShadowRadius001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetShadowRadius(floatData[1]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowRadius(), floatData[1]));
+HWTEST_F(RSCanvasNodeTest, SetandGetShadowRadius001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetShadowRadius(floatData[1]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowRadius(),
+                       floatData[1]));
 }
 
 /**
@@ -2471,11 +2484,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetShadowRadius001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetShadowRadius002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetShadowRadius(floatData[2]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowRadius(), floatData[2]));
+HWTEST_F(RSCanvasNodeTest, SetandGetShadowRadius002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetShadowRadius(floatData[2]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowRadius(),
+                       floatData[2]));
 }
 
 /**
@@ -2483,11 +2496,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetShadowRadius002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetShadowRadius003, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetShadowRadius(floatData[3]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowRadius(), floatData[3]));
+HWTEST_F(RSCanvasNodeTest, SetandGetShadowRadius003, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetShadowRadius(floatData[3]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowRadius(),
+                       floatData[3]));
 }
 
 /**
@@ -2495,11 +2508,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetShadowRadius003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetShadowRadius004, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetShadowRadius(floatData[4]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowRadius(), floatData[4]));
+HWTEST_F(RSCanvasNodeTest, SetandGetShadowRadius004, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetShadowRadius(floatData[4]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowRadius(),
+                       floatData[4]));
 }
 
 /**
@@ -2507,11 +2520,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetShadowRadius004, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetShadowRadius005, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetShadowRadius(floatData[0]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowRadius(), floatData[0]));
+HWTEST_F(RSCanvasNodeTest, SetandGetShadowRadius005, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetShadowRadius(floatData[0]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetShadowRadius(),
+                       floatData[0]));
 }
 
 /**
@@ -2519,12 +2532,12 @@ HWTEST_F(RSCanvasNodeTest, SetandGetShadowRadius005, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetShadowColor001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    constexpr uint32_t colorValue = 0x034123;
-    canvasNode->SetShadowColor(colorValue);
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetShadowColor() == Color::FromArgbInt(colorValue));
+HWTEST_F(RSCanvasNodeTest, SetandGetShadowColor001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  constexpr uint32_t colorValue = 0x034123;
+  canvasNode->SetShadowColor(colorValue);
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetShadowColor() ==
+              Color::FromArgbInt(colorValue));
 }
 
 /**
@@ -2532,12 +2545,12 @@ HWTEST_F(RSCanvasNodeTest, SetandGetShadowColor001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetShadowColor002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    constexpr uint32_t colorValue = 0x45ba87;
-    canvasNode->SetShadowColor(colorValue);
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetShadowColor() == Color::FromArgbInt(colorValue));
+HWTEST_F(RSCanvasNodeTest, SetandGetShadowColor002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  constexpr uint32_t colorValue = 0x45ba87;
+  canvasNode->SetShadowColor(colorValue);
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetShadowColor() ==
+              Color::FromArgbInt(colorValue));
 }
 
 /**
@@ -2545,12 +2558,12 @@ HWTEST_F(RSCanvasNodeTest, SetandGetShadowColor002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetShadowColor003, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    constexpr uint32_t colorValue = 0x32aadd;
-    canvasNode->SetShadowColor(colorValue);
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetShadowColor() == Color::FromArgbInt(colorValue));
+HWTEST_F(RSCanvasNodeTest, SetandGetShadowColor003, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  constexpr uint32_t colorValue = 0x32aadd;
+  canvasNode->SetShadowColor(colorValue);
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetShadowColor() ==
+              Color::FromArgbInt(colorValue));
 }
 
 /**
@@ -2558,12 +2571,12 @@ HWTEST_F(RSCanvasNodeTest, SetandGetShadowColor003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetShadowColor004, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    constexpr uint32_t colorValue = std::numeric_limits<uint32_t>::max();
-    canvasNode->SetShadowColor(colorValue);
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetShadowColor() == Color::FromArgbInt(colorValue));
+HWTEST_F(RSCanvasNodeTest, SetandGetShadowColor004, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  constexpr uint32_t colorValue = std::numeric_limits<uint32_t>::max();
+  canvasNode->SetShadowColor(colorValue);
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetShadowColor() ==
+              Color::FromArgbInt(colorValue));
 }
 
 /**
@@ -2571,12 +2584,12 @@ HWTEST_F(RSCanvasNodeTest, SetandGetShadowColor004, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetShadowColor005, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    constexpr uint32_t colorValue = std::numeric_limits<uint32_t>::min();
-    canvasNode->SetShadowColor(colorValue);
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetShadowColor() == Color::FromArgbInt(colorValue));
+HWTEST_F(RSCanvasNodeTest, SetandGetShadowColor005, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  constexpr uint32_t colorValue = std::numeric_limits<uint32_t>::min();
+  canvasNode->SetShadowColor(colorValue);
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetShadowColor() ==
+              Color::FromArgbInt(colorValue));
 }
 
 /**
@@ -2584,13 +2597,15 @@ HWTEST_F(RSCanvasNodeTest, SetandGetShadowColor005, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetTranslateThree001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetTranslate(floatData[1], floatData[2], floatData[3]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetTranslate().x_, floatData[1]));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetTranslate().y_, floatData[2]));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetTranslateZ(), floatData[3]));
+HWTEST_F(RSCanvasNodeTest, SetandGetTranslateThree001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetTranslate(floatData[1], floatData[2], floatData[3]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetTranslate().x_,
+                       floatData[1]));
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetTranslate().y_,
+                       floatData[2]));
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetTranslateZ(),
+                       floatData[3]));
 }
 
 /**
@@ -2598,13 +2613,15 @@ HWTEST_F(RSCanvasNodeTest, SetandGetTranslateThree001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetTranslateThree002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetTranslate(floatData[0], floatData[0], floatData[2]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetTranslate().x_, floatData[0]));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetTranslate().y_, floatData[0]));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetTranslateZ(), floatData[2]));
+HWTEST_F(RSCanvasNodeTest, SetandGetTranslateThree002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetTranslate(floatData[0], floatData[0], floatData[2]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetTranslate().x_,
+                       floatData[0]));
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetTranslate().y_,
+                       floatData[0]));
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetTranslateZ(),
+                       floatData[2]));
 }
 
 /**
@@ -2612,13 +2629,15 @@ HWTEST_F(RSCanvasNodeTest, SetandGetTranslateThree002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetTranslateThree003, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetTranslate(floatData[1], floatData[3], floatData[1]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetTranslate().x_, floatData[1]));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetTranslate().y_, floatData[3]));
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetTranslateZ(), floatData[1]));
+HWTEST_F(RSCanvasNodeTest, SetandGetTranslateThree003, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetTranslate(floatData[1], floatData[3], floatData[1]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetTranslate().x_,
+                       floatData[1]));
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetTranslate().y_,
+                       floatData[3]));
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetTranslateZ(),
+                       floatData[1]));
 }
 
 /**
@@ -2626,11 +2645,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetTranslateThree003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetTranslateX001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetTranslateX(floatData[1]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetTranslate().x_, floatData[1]));
+HWTEST_F(RSCanvasNodeTest, SetandGetTranslateX001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetTranslateX(floatData[1]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetTranslate().x_,
+                       floatData[1]));
 }
 
 /**
@@ -2638,11 +2657,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetTranslateX001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetTranslateX002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetTranslateX(floatData[2]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetTranslate().x_, floatData[2]));
+HWTEST_F(RSCanvasNodeTest, SetandGetTranslateX002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetTranslateX(floatData[2]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetTranslate().x_,
+                       floatData[2]));
 }
 
 /**
@@ -2650,11 +2669,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetTranslateX002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetTranslateX003, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetTranslateX(floatData[3]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetTranslate().x_, floatData[3]));
+HWTEST_F(RSCanvasNodeTest, SetandGetTranslateX003, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetTranslateX(floatData[3]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetTranslate().x_,
+                       floatData[3]));
 }
 
 /**
@@ -2662,11 +2681,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetTranslateX003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetTranslateX004, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetTranslateX(floatData[4]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetTranslate().x_, floatData[4]));
+HWTEST_F(RSCanvasNodeTest, SetandGetTranslateX004, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetTranslateX(floatData[4]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetTranslate().x_,
+                       floatData[4]));
 }
 
 /**
@@ -2674,11 +2693,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetTranslateX004, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetTranslateX005, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetTranslateX(floatData[0]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetTranslate().x_, floatData[0]));
+HWTEST_F(RSCanvasNodeTest, SetandGetTranslateX005, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetTranslateX(floatData[0]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetTranslate().x_,
+                       floatData[0]));
 }
 
 /**
@@ -2686,11 +2705,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetTranslateX005, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetTranslateY001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetTranslateY(floatData[1]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetTranslate().y_, floatData[1]));
+HWTEST_F(RSCanvasNodeTest, SetandGetTranslateY001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetTranslateY(floatData[1]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetTranslate().y_,
+                       floatData[1]));
 }
 
 /**
@@ -2698,11 +2717,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetTranslateY001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetTranslateY002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetTranslateY(floatData[2]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetTranslate().y_, floatData[2]));
+HWTEST_F(RSCanvasNodeTest, SetandGetTranslateY002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetTranslateY(floatData[2]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetTranslate().y_,
+                       floatData[2]));
 }
 
 /**
@@ -2710,11 +2729,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetTranslateY002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetTranslateY003, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetTranslateY(floatData[3]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetTranslate().y_, floatData[3]));
+HWTEST_F(RSCanvasNodeTest, SetandGetTranslateY003, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetTranslateY(floatData[3]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetTranslate().y_,
+                       floatData[3]));
 }
 
 /**
@@ -2722,11 +2741,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetTranslateY003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetTranslateY004, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetTranslateY(floatData[4]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetTranslate().y_, floatData[4]));
+HWTEST_F(RSCanvasNodeTest, SetandGetTranslateY004, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetTranslateY(floatData[4]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetTranslate().y_,
+                       floatData[4]));
 }
 
 /**
@@ -2734,11 +2753,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetTranslateY004, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetTranslateY005, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetTranslateY(floatData[0]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetTranslate().y_, floatData[0]));
+HWTEST_F(RSCanvasNodeTest, SetandGetTranslateY005, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetTranslateY(floatData[0]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetTranslate().y_,
+                       floatData[0]));
 }
 
 /**
@@ -2746,11 +2765,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetTranslateY005, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetTranslateZ001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetTranslateZ(floatData[1]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetTranslateZ(), floatData[1]));
+HWTEST_F(RSCanvasNodeTest, SetandGetTranslateZ001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetTranslateZ(floatData[1]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetTranslateZ(),
+                       floatData[1]));
 }
 
 /**
@@ -2758,11 +2777,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetTranslateZ001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetTranslateZ002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetTranslateZ(floatData[2]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetTranslateZ(), floatData[2]));
+HWTEST_F(RSCanvasNodeTest, SetandGetTranslateZ002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetTranslateZ(floatData[2]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetTranslateZ(),
+                       floatData[2]));
 }
 
 /**
@@ -2770,11 +2789,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetTranslateZ002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetTranslateZ003, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetTranslateZ(floatData[3]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetTranslateZ(), floatData[3]));
+HWTEST_F(RSCanvasNodeTest, SetandGetTranslateZ003, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetTranslateZ(floatData[3]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetTranslateZ(),
+                       floatData[3]));
 }
 
 /**
@@ -2782,11 +2801,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetTranslateZ003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetTranslateZ004, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetTranslateZ(floatData[4]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetTranslateZ(), floatData[4]));
+HWTEST_F(RSCanvasNodeTest, SetandGetTranslateZ004, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetTranslateZ(floatData[4]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetTranslateZ(),
+                       floatData[4]));
 }
 
 /**
@@ -2794,11 +2813,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetTranslateZ004, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetTranslateZ005, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetTranslateZ(floatData[0]);
-    EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetTranslateZ(), floatData[0]));
+HWTEST_F(RSCanvasNodeTest, SetandGetTranslateZ005, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetTranslateZ(floatData[0]);
+  EXPECT_TRUE(ROSEN_EQ(canvasNode->GetStagingProperties().GetTranslateZ(),
+                       floatData[0]));
 }
 
 /**
@@ -2806,11 +2825,10 @@ HWTEST_F(RSCanvasNodeTest, SetandGetTranslateZ005, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetClipToBounds001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetClipToBounds(true);
-    EXPECT_EQ(canvasNode->GetStagingProperties().GetClipToBounds(), true);
+HWTEST_F(RSCanvasNodeTest, SetandGetClipToBounds001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetClipToBounds(true);
+  EXPECT_EQ(canvasNode->GetStagingProperties().GetClipToBounds(), true);
 }
 
 /**
@@ -2818,11 +2836,10 @@ HWTEST_F(RSCanvasNodeTest, SetandGetClipToBounds001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetClipToBounds002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetClipToBounds(false);
-    EXPECT_EQ(canvasNode->GetStagingProperties().GetClipToBounds(), false);
+HWTEST_F(RSCanvasNodeTest, SetandGetClipToBounds002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetClipToBounds(false);
+  EXPECT_EQ(canvasNode->GetStagingProperties().GetClipToBounds(), false);
 }
 
 /**
@@ -2830,11 +2847,10 @@ HWTEST_F(RSCanvasNodeTest, SetandGetClipToBounds002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetClipToFrame001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetClipToFrame(true);
-    EXPECT_EQ(canvasNode->GetStagingProperties().GetClipToFrame(), true);
+HWTEST_F(RSCanvasNodeTest, SetandGetClipToFrame001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetClipToFrame(true);
+  EXPECT_EQ(canvasNode->GetStagingProperties().GetClipToFrame(), true);
 }
 
 /**
@@ -2842,11 +2858,10 @@ HWTEST_F(RSCanvasNodeTest, SetandGetClipToFrame001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetClipToFrame002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetClipToFrame(false);
-    EXPECT_EQ(canvasNode->GetStagingProperties().GetClipToFrame(), false);
+HWTEST_F(RSCanvasNodeTest, SetandGetClipToFrame002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetClipToFrame(false);
+  EXPECT_EQ(canvasNode->GetStagingProperties().GetClipToFrame(), false);
 }
 
 /**
@@ -2854,11 +2869,10 @@ HWTEST_F(RSCanvasNodeTest, SetandGetClipToFrame002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetVisible001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetVisible(true);
-    EXPECT_EQ(canvasNode->GetStagingProperties().GetVisible(), true);
+HWTEST_F(RSCanvasNodeTest, SetandGetVisible001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetVisible(true);
+  EXPECT_EQ(canvasNode->GetStagingProperties().GetVisible(), true);
 }
 
 /**
@@ -2866,11 +2880,10 @@ HWTEST_F(RSCanvasNodeTest, SetandGetVisible001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetVisible002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetVisible(false);
-    EXPECT_EQ(canvasNode->GetStagingProperties().GetVisible(), false);
+HWTEST_F(RSCanvasNodeTest, SetandGetVisible002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetVisible(false);
+  EXPECT_EQ(canvasNode->GetStagingProperties().GetVisible(), false);
 }
 
 /**
@@ -2878,12 +2891,12 @@ HWTEST_F(RSCanvasNodeTest, SetandGetVisible002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBorderStyle001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    auto borderStyle = static_cast<uint32_t>(BorderStyle::SOLID);
-    canvasNode->SetBorderStyle(static_cast<uint32_t>(borderStyle));
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetBorderStyle() == borderStyle);
+HWTEST_F(RSCanvasNodeTest, SetandGetBorderStyle001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  auto borderStyle = static_cast<uint32_t>(BorderStyle::SOLID);
+  canvasNode->SetBorderStyle(static_cast<uint32_t>(borderStyle));
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetBorderStyle() ==
+              borderStyle);
 }
 
 /**
@@ -2891,12 +2904,12 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBorderStyle001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBorderStyle002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    auto borderStyle = static_cast<uint32_t>(BorderStyle::DASHED);
-    canvasNode->SetBorderStyle(static_cast<uint32_t>(borderStyle));
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetBorderStyle() == borderStyle);
+HWTEST_F(RSCanvasNodeTest, SetandGetBorderStyle002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  auto borderStyle = static_cast<uint32_t>(BorderStyle::DASHED);
+  canvasNode->SetBorderStyle(static_cast<uint32_t>(borderStyle));
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetBorderStyle() ==
+              borderStyle);
 }
 
 /**
@@ -2904,12 +2917,12 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBorderStyle002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBorderStyle003, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    auto borderStyle = static_cast<uint32_t>(BorderStyle::DOTTED);
-    canvasNode->SetBorderStyle(static_cast<uint32_t>(borderStyle));
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetBorderStyle() == borderStyle);
+HWTEST_F(RSCanvasNodeTest, SetandGetBorderStyle003, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  auto borderStyle = static_cast<uint32_t>(BorderStyle::DOTTED);
+  canvasNode->SetBorderStyle(static_cast<uint32_t>(borderStyle));
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetBorderStyle() ==
+              borderStyle);
 }
 
 /**
@@ -2917,12 +2930,12 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBorderStyle003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBorderStyle004, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    auto borderStyle = static_cast<uint32_t>(BorderStyle::NONE);
-    canvasNode->SetBorderStyle(static_cast<uint32_t>(borderStyle));
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetBorderStyle() == borderStyle);
+HWTEST_F(RSCanvasNodeTest, SetandGetBorderStyle004, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  auto borderStyle = static_cast<uint32_t>(BorderStyle::NONE);
+  canvasNode->SetBorderStyle(static_cast<uint32_t>(borderStyle));
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetBorderStyle() ==
+              borderStyle);
 }
 
 /**
@@ -2930,12 +2943,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBorderStyle004, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetFrameGravity001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    Gravity gravity = Gravity::CENTER;
-    canvasNode->SetFrameGravity(gravity);
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetFrameGravity() == gravity);
+HWTEST_F(RSCanvasNodeTest, SetandGetFrameGravity001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  Gravity gravity = Gravity::CENTER;
+  canvasNode->SetFrameGravity(gravity);
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetFrameGravity() == gravity);
 }
 
 /**
@@ -2943,12 +2955,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetFrameGravity001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetFrameGravity002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    Gravity gravity = Gravity::TOP;
-    canvasNode->SetFrameGravity(gravity);
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetFrameGravity() == gravity);
+HWTEST_F(RSCanvasNodeTest, SetandGetFrameGravity002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  Gravity gravity = Gravity::TOP;
+  canvasNode->SetFrameGravity(gravity);
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetFrameGravity() == gravity);
 }
 
 /**
@@ -2956,12 +2967,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetFrameGravity002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetFrameGravity003, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    Gravity gravity = Gravity::BOTTOM;
-    canvasNode->SetFrameGravity(gravity);
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetFrameGravity() == gravity);
+HWTEST_F(RSCanvasNodeTest, SetandGetFrameGravity003, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  Gravity gravity = Gravity::BOTTOM;
+  canvasNode->SetFrameGravity(gravity);
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetFrameGravity() == gravity);
 }
 
 /**
@@ -2969,12 +2979,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetFrameGravity003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetFrameGravity004, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    Gravity gravity = Gravity::LEFT;
-    canvasNode->SetFrameGravity(gravity);
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetFrameGravity() == gravity);
+HWTEST_F(RSCanvasNodeTest, SetandGetFrameGravity004, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  Gravity gravity = Gravity::LEFT;
+  canvasNode->SetFrameGravity(gravity);
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetFrameGravity() == gravity);
 }
 
 /**
@@ -2982,12 +2991,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetFrameGravity004, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetFrameGravity005, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    Gravity gravity = Gravity::RIGHT;
-    canvasNode->SetFrameGravity(gravity);
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetFrameGravity() == gravity);
+HWTEST_F(RSCanvasNodeTest, SetandGetFrameGravity005, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  Gravity gravity = Gravity::RIGHT;
+  canvasNode->SetFrameGravity(gravity);
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetFrameGravity() == gravity);
 }
 
 /**
@@ -2995,12 +3003,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetFrameGravity005, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetFrameGravity006, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    Gravity gravity = Gravity::TOP_LEFT;
-    canvasNode->SetFrameGravity(gravity);
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetFrameGravity() == gravity);
+HWTEST_F(RSCanvasNodeTest, SetandGetFrameGravity006, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  Gravity gravity = Gravity::TOP_LEFT;
+  canvasNode->SetFrameGravity(gravity);
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetFrameGravity() == gravity);
 }
 
 /**
@@ -3008,12 +3015,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetFrameGravity006, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetFrameGravity007, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    Gravity gravity = Gravity::TOP_RIGHT;
-    canvasNode->SetFrameGravity(gravity);
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetFrameGravity() == gravity);
+HWTEST_F(RSCanvasNodeTest, SetandGetFrameGravity007, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  Gravity gravity = Gravity::TOP_RIGHT;
+  canvasNode->SetFrameGravity(gravity);
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetFrameGravity() == gravity);
 }
 
 /**
@@ -3021,12 +3027,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetFrameGravity007, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetFrameGravity008, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    Gravity gravity = Gravity::BOTTOM_LEFT;
-    canvasNode->SetFrameGravity(gravity);
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetFrameGravity() == gravity);
+HWTEST_F(RSCanvasNodeTest, SetandGetFrameGravity008, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  Gravity gravity = Gravity::BOTTOM_LEFT;
+  canvasNode->SetFrameGravity(gravity);
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetFrameGravity() == gravity);
 }
 
 /**
@@ -3034,12 +3039,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetFrameGravity008, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetFrameGravity009, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    Gravity gravity = Gravity::BOTTOM_RIGHT;
-    canvasNode->SetFrameGravity(gravity);
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetFrameGravity() == gravity);
+HWTEST_F(RSCanvasNodeTest, SetandGetFrameGravity009, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  Gravity gravity = Gravity::BOTTOM_RIGHT;
+  canvasNode->SetFrameGravity(gravity);
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetFrameGravity() == gravity);
 }
 
 /**
@@ -3047,12 +3051,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetFrameGravity009, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetFrameGravity010, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    Gravity gravity = Gravity::RESIZE;
-    canvasNode->SetFrameGravity(gravity);
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetFrameGravity() == gravity);
+HWTEST_F(RSCanvasNodeTest, SetandGetFrameGravity010, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  Gravity gravity = Gravity::RESIZE;
+  canvasNode->SetFrameGravity(gravity);
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetFrameGravity() == gravity);
 }
 
 /**
@@ -3060,12 +3063,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetFrameGravity010, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetFrameGravity011, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    Gravity gravity = Gravity::RESIZE_ASPECT;
-    canvasNode->SetFrameGravity(gravity);
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetFrameGravity() == gravity);
+HWTEST_F(RSCanvasNodeTest, SetandGetFrameGravity011, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  Gravity gravity = Gravity::RESIZE_ASPECT;
+  canvasNode->SetFrameGravity(gravity);
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetFrameGravity() == gravity);
 }
 
 /**
@@ -3073,12 +3075,11 @@ HWTEST_F(RSCanvasNodeTest, SetandGetFrameGravity011, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetFrameGravity012, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    Gravity gravity = Gravity::RESIZE_ASPECT_FILL;
-    canvasNode->SetFrameGravity(gravity);
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetFrameGravity() == gravity);
+HWTEST_F(RSCanvasNodeTest, SetandGetFrameGravity012, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  Gravity gravity = Gravity::RESIZE_ASPECT_FILL;
+  canvasNode->SetFrameGravity(gravity);
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetFrameGravity() == gravity);
 }
 
 /**
@@ -3086,10 +3087,9 @@ HWTEST_F(RSCanvasNodeTest, SetandGetFrameGravity012, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, NotifyTransition001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->NotifyTransition(RSTransitionEffect::Create(), true);
+HWTEST_F(RSCanvasNodeTest, NotifyTransition001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->NotifyTransition(RSTransitionEffect::Create(), true);
 }
 
 /**
@@ -3097,10 +3097,9 @@ HWTEST_F(RSCanvasNodeTest, NotifyTransition001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, NotifyTransition002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->NotifyTransition(RSTransitionEffect::Create(), false);
+HWTEST_F(RSCanvasNodeTest, NotifyTransition002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->NotifyTransition(RSTransitionEffect::Create(), false);
 }
 
 /**
@@ -3108,12 +3107,12 @@ HWTEST_F(RSCanvasNodeTest, NotifyTransition002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetForegroundColor001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    constexpr uint32_t colorValue = 0x034123;
-    canvasNode->SetForegroundColor(colorValue);
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetForegroundColor() == Color::FromArgbInt(colorValue));
+HWTEST_F(RSCanvasNodeTest, SetandGetForegroundColor001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  constexpr uint32_t colorValue = 0x034123;
+  canvasNode->SetForegroundColor(colorValue);
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetForegroundColor() ==
+              Color::FromArgbInt(colorValue));
 }
 
 /**
@@ -3121,12 +3120,12 @@ HWTEST_F(RSCanvasNodeTest, SetandGetForegroundColor001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetForegroundColor002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    constexpr uint32_t colorValue = std::numeric_limits<uint32_t>::max();
-    canvasNode->SetForegroundColor(colorValue);
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetForegroundColor() == Color::FromArgbInt(colorValue));
+HWTEST_F(RSCanvasNodeTest, SetandGetForegroundColor002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  constexpr uint32_t colorValue = std::numeric_limits<uint32_t>::max();
+  canvasNode->SetForegroundColor(colorValue);
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetForegroundColor() ==
+              Color::FromArgbInt(colorValue));
 }
 
 /**
@@ -3134,12 +3133,12 @@ HWTEST_F(RSCanvasNodeTest, SetandGetForegroundColor002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetForegroundColor003, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    constexpr uint32_t colorValue = std::numeric_limits<uint32_t>::min();
-    canvasNode->SetForegroundColor(colorValue);
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetForegroundColor() == Color::FromArgbInt(colorValue));
+HWTEST_F(RSCanvasNodeTest, SetandGetForegroundColor003, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  constexpr uint32_t colorValue = std::numeric_limits<uint32_t>::min();
+  canvasNode->SetForegroundColor(colorValue);
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetForegroundColor() ==
+              Color::FromArgbInt(colorValue));
 }
 
 /**
@@ -3147,12 +3146,12 @@ HWTEST_F(RSCanvasNodeTest, SetandGetForegroundColor003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBackgroundColor001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    constexpr uint32_t colorValue = 0x034123;
-    canvasNode->SetBackgroundColor(colorValue);
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetBackgroundColor() == Color::FromArgbInt(colorValue));
+HWTEST_F(RSCanvasNodeTest, SetandGetBackgroundColor001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  constexpr uint32_t colorValue = 0x034123;
+  canvasNode->SetBackgroundColor(colorValue);
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetBackgroundColor() ==
+              Color::FromArgbInt(colorValue));
 }
 
 /**
@@ -3160,12 +3159,12 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBackgroundColor001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBackgroundColor002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    constexpr uint32_t colorValue = std::numeric_limits<uint32_t>::max();
-    canvasNode->SetBackgroundColor(colorValue);
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetBackgroundColor() == Color::FromArgbInt(colorValue));
+HWTEST_F(RSCanvasNodeTest, SetandGetBackgroundColor002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  constexpr uint32_t colorValue = std::numeric_limits<uint32_t>::max();
+  canvasNode->SetBackgroundColor(colorValue);
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetBackgroundColor() ==
+              Color::FromArgbInt(colorValue));
 }
 
 /**
@@ -3173,12 +3172,12 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBackgroundColor002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBackgroundColor003, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    constexpr uint32_t colorValue = std::numeric_limits<uint32_t>::min();
-    canvasNode->SetBackgroundColor(colorValue);
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetBackgroundColor() == Color::FromArgbInt(colorValue));
+HWTEST_F(RSCanvasNodeTest, SetandGetBackgroundColor003, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  constexpr uint32_t colorValue = std::numeric_limits<uint32_t>::min();
+  canvasNode->SetBackgroundColor(colorValue);
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetBackgroundColor() ==
+              Color::FromArgbInt(colorValue));
 }
 
 /**
@@ -3186,12 +3185,12 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBackgroundColor003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBorderColor001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    constexpr uint32_t colorValue = 0x034123;
-    canvasNode->SetBorderColor(colorValue);
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetBorderColor() == Color::FromArgbInt(colorValue));
+HWTEST_F(RSCanvasNodeTest, SetandGetBorderColor001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  constexpr uint32_t colorValue = 0x034123;
+  canvasNode->SetBorderColor(colorValue);
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetBorderColor() ==
+              Color::FromArgbInt(colorValue));
 }
 
 /**
@@ -3199,12 +3198,12 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBorderColor001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBorderColor002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    constexpr uint32_t colorValue = std::numeric_limits<uint32_t>::max();
-    canvasNode->SetBorderColor(colorValue);
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetBorderColor() == Color::FromArgbInt(colorValue));
+HWTEST_F(RSCanvasNodeTest, SetandGetBorderColor002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  constexpr uint32_t colorValue = std::numeric_limits<uint32_t>::max();
+  canvasNode->SetBorderColor(colorValue);
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetBorderColor() ==
+              Color::FromArgbInt(colorValue));
 }
 
 /**
@@ -3212,12 +3211,12 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBorderColor002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetBorderColor003, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    constexpr uint32_t colorValue = std::numeric_limits<uint32_t>::min();
-    canvasNode->SetBorderColor(colorValue);
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetBorderColor() == Color::FromArgbInt(colorValue));
+HWTEST_F(RSCanvasNodeTest, SetandGetBorderColor003, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  constexpr uint32_t colorValue = std::numeric_limits<uint32_t>::min();
+  canvasNode->SetBorderColor(colorValue);
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetBorderColor() ==
+              Color::FromArgbInt(colorValue));
 }
 
 /**
@@ -3225,11 +3224,10 @@ HWTEST_F(RSCanvasNodeTest, SetandGetBorderColor003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetRotationVector001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    Vector4f quaternion(std::numeric_limits<int>::min(), 2.f, 3.f, 4.f);
-    canvasNode->SetRotation(quaternion);
+HWTEST_F(RSCanvasNodeTest, SetandGetRotationVector001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  Vector4f quaternion(std::numeric_limits<int>::min(), 2.f, 3.f, 4.f);
+  canvasNode->SetRotation(quaternion);
 }
 
 /**
@@ -3237,11 +3235,10 @@ HWTEST_F(RSCanvasNodeTest, SetandGetRotationVector001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetTranslateVector001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    Vector2f quaternion(std::numeric_limits<int>::max(), 2.f);
-    canvasNode->SetTranslate(quaternion);
+HWTEST_F(RSCanvasNodeTest, SetandGetTranslateVector001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  Vector2f quaternion(std::numeric_limits<int>::max(), 2.f);
+  canvasNode->SetTranslate(quaternion);
 }
 
 /**
@@ -3249,13 +3246,15 @@ HWTEST_F(RSCanvasNodeTest, SetandGetTranslateVector001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, CreateBlurFilter001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    std::shared_ptr<RSFilter> backgroundFilter = RSFilter::CreateBlurFilter(floatData[0], floatData[1]);
-    canvasNode->SetBackgroundFilter(backgroundFilter);
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetBackgroundBlurRadiusX() == floatData[0]);
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetBackgroundBlurRadiusY() == floatData[1]);
+HWTEST_F(RSCanvasNodeTest, CreateBlurFilter001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  std::shared_ptr<RSFilter> backgroundFilter =
+      RSFilter::CreateBlurFilter(floatData[0], floatData[1]);
+  canvasNode->SetBackgroundFilter(backgroundFilter);
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetBackgroundBlurRadiusX() ==
+              floatData[0]);
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetBackgroundBlurRadiusY() ==
+              floatData[1]);
 }
 
 /**
@@ -3263,13 +3262,15 @@ HWTEST_F(RSCanvasNodeTest, CreateBlurFilter001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, CreateBlurFilter002, TestSize.Level2)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    std::shared_ptr<RSFilter> backgroundFilter = RSFilter::CreateBlurFilter(floatData[1], floatData[2]);
-    canvasNode->SetBackgroundFilter(backgroundFilter);
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetBackgroundBlurRadiusX() == floatData[1]);
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetBackgroundBlurRadiusY() == floatData[2]);
+HWTEST_F(RSCanvasNodeTest, CreateBlurFilter002, TestSize.Level2) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  std::shared_ptr<RSFilter> backgroundFilter =
+      RSFilter::CreateBlurFilter(floatData[1], floatData[2]);
+  canvasNode->SetBackgroundFilter(backgroundFilter);
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetBackgroundBlurRadiusX() ==
+              floatData[1]);
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetBackgroundBlurRadiusY() ==
+              floatData[2]);
 }
 
 /**
@@ -3277,13 +3278,15 @@ HWTEST_F(RSCanvasNodeTest, CreateBlurFilter002, TestSize.Level2)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, CreateBlurFilter003, TestSize.Level3)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    std::shared_ptr<RSFilter> backgroundFilter = RSFilter::CreateBlurFilter(floatData[2], floatData[3]);
-    canvasNode->SetBackgroundFilter(backgroundFilter);
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetBackgroundBlurRadiusX() == floatData[2]);
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetBackgroundBlurRadiusY() == floatData[3]);
+HWTEST_F(RSCanvasNodeTest, CreateBlurFilter003, TestSize.Level3) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  std::shared_ptr<RSFilter> backgroundFilter =
+      RSFilter::CreateBlurFilter(floatData[2], floatData[3]);
+  canvasNode->SetBackgroundFilter(backgroundFilter);
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetBackgroundBlurRadiusX() ==
+              floatData[2]);
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetBackgroundBlurRadiusY() ==
+              floatData[3]);
 }
 
 /**
@@ -3291,13 +3294,15 @@ HWTEST_F(RSCanvasNodeTest, CreateBlurFilter003, TestSize.Level3)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, CreateBlurFilter004, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    std::shared_ptr<RSFilter> backgroundFilter = RSFilter::CreateBlurFilter(floatData[3], floatData[4]);
-    canvasNode->SetBackgroundFilter(backgroundFilter);
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetBackgroundBlurRadiusX() == floatData[3]);
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetBackgroundBlurRadiusY() == floatData[4]);
+HWTEST_F(RSCanvasNodeTest, CreateBlurFilter004, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  std::shared_ptr<RSFilter> backgroundFilter =
+      RSFilter::CreateBlurFilter(floatData[3], floatData[4]);
+  canvasNode->SetBackgroundFilter(backgroundFilter);
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetBackgroundBlurRadiusX() ==
+              floatData[3]);
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetBackgroundBlurRadiusY() ==
+              floatData[4]);
 }
 
 /**
@@ -3305,13 +3310,15 @@ HWTEST_F(RSCanvasNodeTest, CreateBlurFilter004, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, CreateBlurFilter005, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    std::shared_ptr<RSFilter> backgroundFilter = RSFilter::CreateBlurFilter(floatData[4], floatData[0]);
-    canvasNode->SetBackgroundFilter(backgroundFilter);
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetBackgroundBlurRadiusX() == floatData[4]);
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetBackgroundBlurRadiusY() == floatData[0]);
+HWTEST_F(RSCanvasNodeTest, CreateBlurFilter005, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  std::shared_ptr<RSFilter> backgroundFilter =
+      RSFilter::CreateBlurFilter(floatData[4], floatData[0]);
+  canvasNode->SetBackgroundFilter(backgroundFilter);
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetBackgroundBlurRadiusX() ==
+              floatData[4]);
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetBackgroundBlurRadiusY() ==
+              floatData[0]);
 }
 
 /**
@@ -3319,13 +3326,15 @@ HWTEST_F(RSCanvasNodeTest, CreateBlurFilter005, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, CreateNormalFilter001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    std::shared_ptr<RSFilter> filter = RSFilter::CreateBlurFilter(floatData[0], floatData[1]);
-    canvasNode->SetFilter(filter);
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetForegroundBlurRadiusX() == floatData[0]);
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetForegroundBlurRadiusY() == floatData[1]);
+HWTEST_F(RSCanvasNodeTest, CreateNormalFilter001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  std::shared_ptr<RSFilter> filter =
+      RSFilter::CreateBlurFilter(floatData[0], floatData[1]);
+  canvasNode->SetFilter(filter);
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetForegroundBlurRadiusX() ==
+              floatData[0]);
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetForegroundBlurRadiusY() ==
+              floatData[1]);
 }
 
 /**
@@ -3333,13 +3342,15 @@ HWTEST_F(RSCanvasNodeTest, CreateNormalFilter001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, CreateNormalFilter002, TestSize.Level2)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    std::shared_ptr<RSFilter> filter = RSFilter::CreateBlurFilter(floatData[1], floatData[2]);
-    canvasNode->SetFilter(filter);
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetForegroundBlurRadiusX() == floatData[1]);
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetForegroundBlurRadiusY() == floatData[2]);
+HWTEST_F(RSCanvasNodeTest, CreateNormalFilter002, TestSize.Level2) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  std::shared_ptr<RSFilter> filter =
+      RSFilter::CreateBlurFilter(floatData[1], floatData[2]);
+  canvasNode->SetFilter(filter);
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetForegroundBlurRadiusX() ==
+              floatData[1]);
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetForegroundBlurRadiusY() ==
+              floatData[2]);
 }
 
 /**
@@ -3347,13 +3358,15 @@ HWTEST_F(RSCanvasNodeTest, CreateNormalFilter002, TestSize.Level2)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, CreateNormalFilter003, TestSize.Level3)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    std::shared_ptr<RSFilter> filter = RSFilter::CreateBlurFilter(floatData[2], floatData[3]);
-    canvasNode->SetFilter(filter);
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetForegroundBlurRadiusX() == floatData[2]);
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetForegroundBlurRadiusY() == floatData[3]);
+HWTEST_F(RSCanvasNodeTest, CreateNormalFilter003, TestSize.Level3) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  std::shared_ptr<RSFilter> filter =
+      RSFilter::CreateBlurFilter(floatData[2], floatData[3]);
+  canvasNode->SetFilter(filter);
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetForegroundBlurRadiusX() ==
+              floatData[2]);
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetForegroundBlurRadiusY() ==
+              floatData[3]);
 }
 
 /**
@@ -3361,13 +3374,15 @@ HWTEST_F(RSCanvasNodeTest, CreateNormalFilter003, TestSize.Level3)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, CreateNormalFilter004, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    std::shared_ptr<RSFilter> filter = RSFilter::CreateBlurFilter(floatData[3], floatData[4]);
-    canvasNode->SetFilter(filter);
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetForegroundBlurRadiusX() == floatData[3]);
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetForegroundBlurRadiusY() == floatData[4]);
+HWTEST_F(RSCanvasNodeTest, CreateNormalFilter004, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  std::shared_ptr<RSFilter> filter =
+      RSFilter::CreateBlurFilter(floatData[3], floatData[4]);
+  canvasNode->SetFilter(filter);
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetForegroundBlurRadiusX() ==
+              floatData[3]);
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetForegroundBlurRadiusY() ==
+              floatData[4]);
 }
 
 /**
@@ -3375,13 +3390,15 @@ HWTEST_F(RSCanvasNodeTest, CreateNormalFilter004, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, CreateNormalFilter005, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    std::shared_ptr<RSFilter> filter = RSFilter::CreateBlurFilter(floatData[4], floatData[0]);
-    canvasNode->SetFilter(filter);
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetForegroundBlurRadiusX() == floatData[4]);
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetForegroundBlurRadiusY() == floatData[0]);
+HWTEST_F(RSCanvasNodeTest, CreateNormalFilter005, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  std::shared_ptr<RSFilter> filter =
+      RSFilter::CreateBlurFilter(floatData[4], floatData[0]);
+  canvasNode->SetFilter(filter);
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetForegroundBlurRadiusX() ==
+              floatData[4]);
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetForegroundBlurRadiusY() ==
+              floatData[0]);
 }
 
 /**
@@ -3389,12 +3406,11 @@ HWTEST_F(RSCanvasNodeTest, CreateNormalFilter005, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetandGetClipBounds001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    std::shared_ptr<RSPath> clipPath = RSPath::CreateRSPath();
-    canvasNode->SetClipBounds(clipPath);
-    EXPECT_TRUE(canvasNode->GetStagingProperties().GetClipBounds() == clipPath);
+HWTEST_F(RSCanvasNodeTest, SetandGetClipBounds001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  std::shared_ptr<RSPath> clipPath = RSPath::CreateRSPath();
+  canvasNode->SetClipBounds(clipPath);
+  EXPECT_TRUE(canvasNode->GetStagingProperties().GetClipBounds() == clipPath);
 }
 
 /**
@@ -3402,10 +3418,9 @@ HWTEST_F(RSCanvasNodeTest, SetandGetClipBounds001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, GetId001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->GetId();
+HWTEST_F(RSCanvasNodeTest, GetId001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->GetId();
 }
 
 /**
@@ -3413,10 +3428,9 @@ HWTEST_F(RSCanvasNodeTest, GetId001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, GetStagingProperties001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->GetStagingProperties();
+HWTEST_F(RSCanvasNodeTest, GetStagingProperties001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->GetStagingProperties();
 }
 
 /**
@@ -3424,10 +3438,9 @@ HWTEST_F(RSCanvasNodeTest, GetStagingProperties001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, GetMotionPathOption002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->GetMotionPathOption();
+HWTEST_F(RSCanvasNodeTest, GetMotionPathOption002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->GetMotionPathOption();
 }
 
 /**
@@ -3435,11 +3448,10 @@ HWTEST_F(RSCanvasNodeTest, GetMotionPathOption002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetBgImage001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    auto image = std::make_shared<RSImage>();
-    canvasNode->SetBgImage(image);
+HWTEST_F(RSCanvasNodeTest, SetBgImage001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  auto image = std::make_shared<RSImage>();
+  canvasNode->SetBgImage(image);
 }
 
 /**
@@ -3447,11 +3459,10 @@ HWTEST_F(RSCanvasNodeTest, SetBgImage001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetBackgroundShader001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    auto shader = RSShader::CreateRSShader();
-    canvasNode->SetBackgroundShader(shader);
+HWTEST_F(RSCanvasNodeTest, SetBackgroundShader001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  auto shader = RSShader::CreateRSShader();
+  canvasNode->SetBackgroundShader(shader);
 }
 
 /**
@@ -3459,11 +3470,10 @@ HWTEST_F(RSCanvasNodeTest, SetBackgroundShader001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetCompositingFilter001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    auto compositingFilter = RSFilter::CreateBlurFilter(0.0f, 0.0f);
-    canvasNode->SetCompositingFilter(compositingFilter);
+HWTEST_F(RSCanvasNodeTest, SetCompositingFilter001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  auto compositingFilter = RSFilter::CreateBlurFilter(0.0f, 0.0f);
+  canvasNode->SetCompositingFilter(compositingFilter);
 }
 
 /**
@@ -3471,11 +3481,10 @@ HWTEST_F(RSCanvasNodeTest, SetCompositingFilter001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, SetShadowPath001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    auto shadowpath = RSPath::CreateRSPath();
-    canvasNode->SetShadowPath(shadowpath);
+HWTEST_F(RSCanvasNodeTest, SetShadowPath001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  auto shadowpath = RSPath::CreateRSPath();
+  canvasNode->SetShadowPath(shadowpath);
 }
 
 /**
@@ -3483,11 +3492,10 @@ HWTEST_F(RSCanvasNodeTest, SetShadowPath001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, GetType001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    ASSERT_TRUE(canvasNode != nullptr);
-    ASSERT_TRUE(canvasNode->GetType() == RSUINodeType::CANVAS_NODE);
+HWTEST_F(RSCanvasNodeTest, GetType001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  ASSERT_TRUE(canvasNode != nullptr);
+  ASSERT_TRUE(canvasNode->GetType() == RSUINodeType::CANVAS_NODE);
 }
 
 /**
@@ -3495,11 +3503,10 @@ HWTEST_F(RSCanvasNodeTest, GetType001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, GetType002, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create(true);
-    ASSERT_TRUE(canvasNode != nullptr);
-    ASSERT_TRUE(canvasNode->GetType() == RSUINodeType::CANVAS_NODE);
+HWTEST_F(RSCanvasNodeTest, GetType002, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create(true);
+  ASSERT_TRUE(canvasNode != nullptr);
+  ASSERT_TRUE(canvasNode->GetType() == RSUINodeType::CANVAS_NODE);
 }
 
 /**
@@ -3507,11 +3514,10 @@ HWTEST_F(RSCanvasNodeTest, GetType002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSCanvasNodeTest, GetType003, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create(false);
-    ASSERT_TRUE(canvasNode != nullptr);
-    ASSERT_TRUE(canvasNode->GetType() == RSUINodeType::CANVAS_NODE);
+HWTEST_F(RSCanvasNodeTest, GetType003, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create(false);
+  ASSERT_TRUE(canvasNode != nullptr);
+  ASSERT_TRUE(canvasNode->GetType() == RSUINodeType::CANVAS_NODE);
 }
 
 /**
@@ -3520,15 +3526,15 @@ HWTEST_F(RSCanvasNodeTest, GetType003, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:issueI9MWJR
  */
-HWTEST_F(RSCanvasNodeTest, SetBoundsChangedCallbackTest, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create(false);
-    ASSERT_TRUE(canvasNode != nullptr);
-    canvasNode->DrawOnNode(RSModifierType::BOUNDS, [](std::shared_ptr<Drawing::Canvas>) {});
-    ASSERT_FALSE(canvasNode->recordingUpdated_);
-    canvasNode->SetHDRPresent(true);
-    canvasNode->SetBoundsChangedCallback([](const Rosen::Vector4f& vector4f) {});
-    ASSERT_NE(canvasNode->boundsChangedCallback_, nullptr);
+HWTEST_F(RSCanvasNodeTest, SetBoundsChangedCallbackTest, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create(false);
+  ASSERT_TRUE(canvasNode != nullptr);
+  canvasNode->DrawOnNode(RSModifierType::BOUNDS,
+                         [](std::shared_ptr<Drawing::Canvas>) {});
+  ASSERT_FALSE(canvasNode->recordingUpdated_);
+  canvasNode->SetHDRPresent(true);
+  canvasNode->SetBoundsChangedCallback([](const Rosen::Vector4f &vector4f) {});
+  ASSERT_NE(canvasNode->boundsChangedCallback_, nullptr);
 }
 
 /**
@@ -3537,11 +3543,10 @@ HWTEST_F(RSCanvasNodeTest, SetBoundsChangedCallbackTest, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9KDPI
  */
-HWTEST_F(RSCanvasNodeTest, CreateTextureExportRenderNodeInRT, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->CreateTextureExportRenderNodeInRT();
-    ASSERT_TRUE(RSTransactionProxy::instance_ != nullptr);
+HWTEST_F(RSCanvasNodeTest, CreateTextureExportRenderNodeInRT, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->CreateTextureExportRenderNodeInRT();
+  ASSERT_TRUE(RSTransactionProxy::instance_ != nullptr);
 }
 
 /**
@@ -3550,19 +3555,18 @@ HWTEST_F(RSCanvasNodeTest, CreateTextureExportRenderNodeInRT, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9KDPI
  */
-HWTEST_F(RSCanvasNodeTest, DrawOnNode, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    RSModifierType type = RSModifierType::INVALID;
-    DrawFunc func = [&](std::shared_ptr<Drawing::Canvas>) {};
-    delete RSTransactionProxy::instance_;
-    RSTransactionProxy::instance_ = nullptr;
-    canvasNode->DrawOnNode(type, func);
-    EXPECT_TRUE(RSTransactionProxy::instance_ == nullptr);
+HWTEST_F(RSCanvasNodeTest, DrawOnNode, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  RSModifierType type = RSModifierType::INVALID;
+  DrawFunc func = [&](std::shared_ptr<Drawing::Canvas>) {};
+  delete RSTransactionProxy::instance_;
+  RSTransactionProxy::instance_ = nullptr;
+  canvasNode->DrawOnNode(type, func);
+  EXPECT_TRUE(RSTransactionProxy::instance_ == nullptr);
 
-    RSTransactionProxy::instance_ = new RSTransactionProxy();
-    canvasNode->DrawOnNode(type, func);
-    EXPECT_TRUE(RSTransactionProxy::instance_ != nullptr);
+  RSTransactionProxy::instance_ = new RSTransactionProxy();
+  canvasNode->DrawOnNode(type, func);
+  EXPECT_TRUE(RSTransactionProxy::instance_ != nullptr);
 }
 
 /**
@@ -3571,11 +3575,10 @@ HWTEST_F(RSCanvasNodeTest, DrawOnNode, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9KDPI
  */
-HWTEST_F(RSCanvasNodeTest, GetPaintWidth, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    float res = canvasNode->GetPaintWidth();
-    EXPECT_FALSE(res == 1.f);
+HWTEST_F(RSCanvasNodeTest, GetPaintWidth, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  float res = canvasNode->GetPaintWidth();
+  EXPECT_FALSE(res == 1.f);
 }
 
 /**
@@ -3584,11 +3587,10 @@ HWTEST_F(RSCanvasNodeTest, GetPaintWidth, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9KDPI
  */
-HWTEST_F(RSCanvasNodeTest, GetPaintHeight, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    float res = canvasNode->GetPaintHeight();
-    EXPECT_FALSE(res == 1.f);
+HWTEST_F(RSCanvasNodeTest, GetPaintHeight, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  float res = canvasNode->GetPaintHeight();
+  EXPECT_FALSE(res == 1.f);
 }
 
 /**
@@ -3597,11 +3599,10 @@ HWTEST_F(RSCanvasNodeTest, GetPaintHeight, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9KDPI
  */
-HWTEST_F(RSCanvasNodeTest, SetFreeze, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetFreeze(true);
-    EXPECT_TRUE(RSTransactionProxy::instance_ != nullptr);
+HWTEST_F(RSCanvasNodeTest, SetFreeze, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetFreeze(true);
+  EXPECT_TRUE(RSTransactionProxy::instance_ != nullptr);
 }
 
 /**
@@ -3610,11 +3611,10 @@ HWTEST_F(RSCanvasNodeTest, SetFreeze, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9KDPI
  */
-HWTEST_F(RSCanvasNodeTest, OnBoundsSizeChanged, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->OnBoundsSizeChanged();
-    EXPECT_TRUE(RSTransactionProxy::instance_ != nullptr);
+HWTEST_F(RSCanvasNodeTest, OnBoundsSizeChanged, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->OnBoundsSizeChanged();
+  EXPECT_TRUE(RSTransactionProxy::instance_ != nullptr);
 }
 
 /**
@@ -3623,12 +3623,11 @@ HWTEST_F(RSCanvasNodeTest, OnBoundsSizeChanged, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9KDPI
  */
-HWTEST_F(RSCanvasNodeTest, SetBoundsChangedCallback, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->boundsChangedCallback_ = [](const Rosen::Vector4f& bounds) {};
-    canvasNode->SetBoundsChangedCallback(canvasNode->boundsChangedCallback_);
-    EXPECT_TRUE(RSTransactionProxy::instance_ != nullptr);
+HWTEST_F(RSCanvasNodeTest, SetBoundsChangedCallback, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->boundsChangedCallback_ = [](const Rosen::Vector4f &bounds) {};
+  canvasNode->SetBoundsChangedCallback(canvasNode->boundsChangedCallback_);
+  EXPECT_TRUE(RSTransactionProxy::instance_ != nullptr);
 }
 
 /**
@@ -3637,22 +3636,21 @@ HWTEST_F(RSCanvasNodeTest, SetBoundsChangedCallback, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9R0EY
  */
-HWTEST_F(RSCanvasNodeTest, BeginRecording001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->BeginRecording(200, 300);
-    EXPECT_TRUE(RSTransactionProxy::instance_ != nullptr);
+HWTEST_F(RSCanvasNodeTest, BeginRecording001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->BeginRecording(200, 300);
+  EXPECT_TRUE(RSTransactionProxy::instance_ != nullptr);
 
-    canvasNode->recordingUpdated_ = true;
-    canvasNode->BeginRecording(200, 300);
-    EXPECT_TRUE(!canvasNode->recordingUpdated_);
+  canvasNode->recordingUpdated_ = true;
+  canvasNode->BeginRecording(200, 300);
+  EXPECT_TRUE(!canvasNode->recordingUpdated_);
 
-    delete RSTransactionProxy::instance_;
-    RSTransactionProxy::instance_ = nullptr;
-    canvasNode->BeginRecording(200, 300);
-    EXPECT_TRUE(RSTransactionProxy::instance_ == nullptr);
-    RSTransactionProxy::instance_ = new RSTransactionProxy();
-    EXPECT_TRUE(RSTransactionProxy::instance_ != nullptr);
+  delete RSTransactionProxy::instance_;
+  RSTransactionProxy::instance_ = nullptr;
+  canvasNode->BeginRecording(200, 300);
+  EXPECT_TRUE(RSTransactionProxy::instance_ == nullptr);
+  RSTransactionProxy::instance_ = new RSTransactionProxy();
+  EXPECT_TRUE(RSTransactionProxy::instance_ != nullptr);
 }
 
 /**
@@ -3661,11 +3659,11 @@ HWTEST_F(RSCanvasNodeTest, BeginRecording001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9R0EY
  */
-HWTEST_F(RSCanvasNodeTest, CreateTextureExportRenderNodeInRT001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->CreateTextureExportRenderNodeInRT();
-    EXPECT_TRUE(RSTransactionProxy::instance_ != nullptr);
+HWTEST_F(RSCanvasNodeTest, CreateTextureExportRenderNodeInRT001,
+         TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->CreateTextureExportRenderNodeInRT();
+  EXPECT_TRUE(RSTransactionProxy::instance_ != nullptr);
 }
 
 /**
@@ -3674,39 +3672,40 @@ HWTEST_F(RSCanvasNodeTest, CreateTextureExportRenderNodeInRT001, TestSize.Level1
  * @tc.type: FUNC
  * @tc.require: issueI9R0EY
  */
-HWTEST_F(RSCanvasNodeTest, FinishRecording001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->FinishRecording();
-    EXPECT_TRUE(RSTransactionProxy::instance_ != nullptr);
+HWTEST_F(RSCanvasNodeTest, FinishRecording001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->FinishRecording();
+  EXPECT_TRUE(RSTransactionProxy::instance_ != nullptr);
 
-    canvasNode->BeginRecording(200, 300);
-    canvasNode->recordingCanvas_->cmdList_ =
-        std::make_shared<Drawing::DrawCmdList>(Drawing::DrawCmdList::UnmarshalMode::DEFERRED);
-    canvasNode->FinishRecording();
-    EXPECT_TRUE(RSTransactionProxy::instance_ != nullptr);
+  canvasNode->BeginRecording(200, 300);
+  canvasNode->recordingCanvas_->cmdList_ =
+      std::make_shared<Drawing::DrawCmdList>(
+          Drawing::DrawCmdList::UnmarshalMode::DEFERRED);
+  canvasNode->FinishRecording();
+  EXPECT_TRUE(RSTransactionProxy::instance_ != nullptr);
 
-    canvasNode->BeginRecording(200, 300);
-    canvasNode->recordingCanvas_->cmdList_ =
-        std::make_shared<Drawing::DrawCmdList>(Drawing::DrawCmdList::UnmarshalMode::IMMEDIATE);
-    Drawing::Paint paint;
-    auto item = std::make_shared<Drawing::DrawWithPaintOpItem>(paint, 0);
-    canvasNode->recordingCanvas_->cmdList_->drawOpItems_.push_back(item);
-    canvasNode->FinishRecording();
-    EXPECT_TRUE(canvasNode->recordingUpdated_);
+  canvasNode->BeginRecording(200, 300);
+  canvasNode->recordingCanvas_->cmdList_ =
+      std::make_shared<Drawing::DrawCmdList>(
+          Drawing::DrawCmdList::UnmarshalMode::IMMEDIATE);
+  Drawing::Paint paint;
+  auto item = std::make_shared<Drawing::DrawWithPaintOpItem>(paint, 0);
+  canvasNode->recordingCanvas_->cmdList_->drawOpItems_.push_back(item);
+  canvasNode->FinishRecording();
+  EXPECT_TRUE(canvasNode->recordingUpdated_);
 
-    canvasNode->BeginRecording(200, 300);
-    delete RSTransactionProxy::instance_;
-    RSTransactionProxy::instance_ = nullptr;
-    canvasNode->FinishRecording();
-    EXPECT_TRUE(RSTransactionProxy::instance_ == nullptr);
-    RSTransactionProxy::instance_ = new RSTransactionProxy();
-    EXPECT_TRUE(RSTransactionProxy::instance_ != nullptr);
+  canvasNode->BeginRecording(200, 300);
+  delete RSTransactionProxy::instance_;
+  RSTransactionProxy::instance_ = nullptr;
+  canvasNode->FinishRecording();
+  EXPECT_TRUE(RSTransactionProxy::instance_ == nullptr);
+  RSTransactionProxy::instance_ = new RSTransactionProxy();
+  EXPECT_TRUE(RSTransactionProxy::instance_ != nullptr);
 
-    canvasNode->BeginRecording(200, 300);
-    canvasNode->recordingCanvas_->cmdList_ = nullptr;
-    canvasNode->FinishRecording();
-    EXPECT_TRUE(RSTransactionProxy::instance_ != nullptr);
+  canvasNode->BeginRecording(200, 300);
+  canvasNode->recordingCanvas_->cmdList_ = nullptr;
+  canvasNode->FinishRecording();
+  EXPECT_TRUE(RSTransactionProxy::instance_ != nullptr);
 }
 
 /**
@@ -3715,20 +3714,19 @@ HWTEST_F(RSCanvasNodeTest, FinishRecording001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9R0EY
  */
-HWTEST_F(RSCanvasNodeTest, DrawOnNode001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    DrawFunc func = [&](std::shared_ptr<Drawing::Canvas>) {};
-    canvasNode->DrawOnNode(RSModifierType::INVALID, func);
-    EXPECT_TRUE(RSTransactionProxy::instance_ != nullptr);
+HWTEST_F(RSCanvasNodeTest, DrawOnNode001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  DrawFunc func = [&](std::shared_ptr<Drawing::Canvas>) {};
+  canvasNode->DrawOnNode(RSModifierType::INVALID, func);
+  EXPECT_TRUE(RSTransactionProxy::instance_ != nullptr);
 
-    canvasNode->BeginRecording(200, 300);
-    delete RSTransactionProxy::instance_;
-    RSTransactionProxy::instance_ = nullptr;
-    canvasNode->DrawOnNode(RSModifierType::INVALID, func);
-    EXPECT_TRUE(RSTransactionProxy::instance_ == nullptr);
-    RSTransactionProxy::instance_ = new RSTransactionProxy();
-    EXPECT_TRUE(RSTransactionProxy::instance_ != nullptr);
+  canvasNode->BeginRecording(200, 300);
+  delete RSTransactionProxy::instance_;
+  RSTransactionProxy::instance_ = nullptr;
+  canvasNode->DrawOnNode(RSModifierType::INVALID, func);
+  EXPECT_TRUE(RSTransactionProxy::instance_ == nullptr);
+  RSTransactionProxy::instance_ = new RSTransactionProxy();
+  EXPECT_TRUE(RSTransactionProxy::instance_ != nullptr);
 }
 
 /**
@@ -3737,22 +3735,21 @@ HWTEST_F(RSCanvasNodeTest, DrawOnNode001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9R0EY
  */
-HWTEST_F(RSCanvasNodeTest, SetFreeze001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetFreeze(true);
-    EXPECT_TRUE(RSTransactionProxy::instance_ != nullptr);
+HWTEST_F(RSCanvasNodeTest, SetFreeze001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetFreeze(true);
+  EXPECT_TRUE(RSTransactionProxy::instance_ != nullptr);
 
-    RSSystemProperties::GetUniRenderEnabled();
-    RSSystemProperties::isUniRenderEnabled_ = true;
-    canvasNode->SetFreeze(true);
-    ASSERT_TRUE(RSSystemProperties::isUniRenderEnabled_);
+  RSSystemProperties::GetUniRenderEnabled();
+  RSSystemProperties::isUniRenderEnabled_ = true;
+  canvasNode->SetFreeze(true);
+  ASSERT_TRUE(RSSystemProperties::isUniRenderEnabled_);
 
-    delete RSTransactionProxy::instance_;
-    RSTransactionProxy::instance_ = nullptr;
-    canvasNode->SetFreeze(true);
-    ASSERT_TRUE(RSSystemProperties::isUniRenderEnabled_);
-    RSTransactionProxy::instance_ = new RSTransactionProxy();
+  delete RSTransactionProxy::instance_;
+  RSTransactionProxy::instance_ = nullptr;
+  canvasNode->SetFreeze(true);
+  ASSERT_TRUE(RSSystemProperties::isUniRenderEnabled_);
+  RSTransactionProxy::instance_ = new RSTransactionProxy();
 }
 
 /**
@@ -3761,20 +3758,19 @@ HWTEST_F(RSCanvasNodeTest, SetFreeze001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9R0EY
  */
-HWTEST_F(RSCanvasNodeTest, SetHDRPresent001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->SetHDRPresent(true);
-    EXPECT_TRUE(RSTransactionProxy::instance_ != nullptr);
+HWTEST_F(RSCanvasNodeTest, SetHDRPresent001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->SetHDRPresent(true);
+  EXPECT_TRUE(RSTransactionProxy::instance_ != nullptr);
 
-    canvasNode->SetHDRPresent(true);
-    EXPECT_TRUE(RSTransactionProxy::instance_ != nullptr);
+  canvasNode->SetHDRPresent(true);
+  EXPECT_TRUE(RSTransactionProxy::instance_ != nullptr);
 
-    canvasNode->SetHDRPresent(false);
-    EXPECT_TRUE(RSTransactionProxy::instance_ != nullptr);
+  canvasNode->SetHDRPresent(false);
+  EXPECT_TRUE(RSTransactionProxy::instance_ != nullptr);
 
-    canvasNode->SetHDRPresent(false);
-    EXPECT_TRUE(RSTransactionProxy::instance_ != nullptr);
+  canvasNode->SetHDRPresent(false);
+  EXPECT_TRUE(RSTransactionProxy::instance_ != nullptr);
 }
 
 /**
@@ -3783,14 +3779,13 @@ HWTEST_F(RSCanvasNodeTest, SetHDRPresent001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9R0EY
  */
-HWTEST_F(RSCanvasNodeTest, OnBoundsSizeChanged001, TestSize.Level1)
-{
-    RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
-    canvasNode->OnBoundsSizeChanged();
-    EXPECT_TRUE(RSTransactionProxy::instance_ != nullptr);
+HWTEST_F(RSCanvasNodeTest, OnBoundsSizeChanged001, TestSize.Level1) {
+  RSCanvasNode::SharedPtr canvasNode = RSCanvasNode::Create();
+  canvasNode->OnBoundsSizeChanged();
+  EXPECT_TRUE(RSTransactionProxy::instance_ != nullptr);
 
-    canvasNode->boundsChangedCallback_ = [](const Rosen::Vector4f& bounds) {};
-    canvasNode->OnBoundsSizeChanged();
-    EXPECT_TRUE(RSTransactionProxy::instance_ != nullptr);
+  canvasNode->boundsChangedCallback_ = [](const Rosen::Vector4f &bounds) {};
+  canvasNode->OnBoundsSizeChanged();
+  EXPECT_TRUE(RSTransactionProxy::instance_ != nullptr);
 }
 } // namespace OHOS::Rosen

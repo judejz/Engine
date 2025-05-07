@@ -22,70 +22,68 @@ namespace OHOS::Ace::Framework {
 
 JSCanvasGradient::JSCanvasGradient() : isColorStopValid_(true) {}
 
-void JSCanvasGradient::Constructor(const JSCallbackInfo& args)
-{
-    auto jsCanvasGradient = Referenced::MakeRefPtr<JSCanvasGradient>();
-    jsCanvasGradient->IncRefCount();
-    args.SetReturnValue(Referenced::RawPtr(jsCanvasGradient));
+void JSCanvasGradient::Constructor(const JSCallbackInfo &args) {
+  auto jsCanvasGradient = Referenced::MakeRefPtr<JSCanvasGradient>();
+  jsCanvasGradient->IncRefCount();
+  args.SetReturnValue(Referenced::RawPtr(jsCanvasGradient));
 }
 
-void JSCanvasGradient::Destructor(JSCanvasGradient* controller)
-{
-    if (controller != nullptr) {
-        controller->DecRefCount();
-    }
+void JSCanvasGradient::Destructor(JSCanvasGradient *controller) {
+  if (controller != nullptr) {
+    controller->DecRefCount();
+  }
 }
 
-void JSCanvasGradient::JSBind(BindingTarget globalObj)
-{
-    JSClass<JSCanvasGradient>::Declare("CanvasGradient");
-    JSClass<JSCanvasGradient>::CustomMethod("addColorStop", &JSCanvasGradient::addColorStop);
-    JSClass<JSCanvasGradient>::Bind(globalObj, JSCanvasGradient::Constructor, JSCanvasGradient::Destructor);
+void JSCanvasGradient::JSBind(BindingTarget globalObj) {
+  JSClass<JSCanvasGradient>::Declare("CanvasGradient");
+  JSClass<JSCanvasGradient>::CustomMethod("addColorStop",
+                                          &JSCanvasGradient::addColorStop);
+  JSClass<JSCanvasGradient>::Bind(globalObj, JSCanvasGradient::Constructor,
+                                  JSCanvasGradient::Destructor);
 }
 
-void JSCanvasGradient::addColorStop(const JSCallbackInfo& info)
-{
-    if (!isColorStopValid_ && gradient_->GetColors().empty()) {
-        isColorStopValid_ = true;
+void JSCanvasGradient::addColorStop(const JSCallbackInfo &info) {
+  if (!isColorStopValid_ && gradient_->GetColors().empty()) {
+    isColorStopValid_ = true;
+  }
+  if (isColorStopValid_ && info[0]->IsNumber() && info[1]->IsString()) {
+    double offset = 0.0;
+    JSViewAbstract::ParseJsDouble(info[0], offset);
+    if (offset < 0 || offset > 1) {
+      isColorStopValid_ = false;
+      // if the offset is invalid, fill the shape with transparent
+      gradient_->ClearColors();
+      GradientColor color;
+      color.SetColor(Color::TRANSPARENT);
+      color.SetDimension(0.0);
+      gradient_->AddColor(color);
+      gradient_->AddColor(color);
+      return;
     }
-    if (isColorStopValid_ && info[0]->IsNumber() && info[1]->IsString()) {
-        double offset = 0.0;
-        JSViewAbstract::ParseJsDouble(info[0], offset);
-        if (offset < 0 || offset > 1) {
-            isColorStopValid_ = false;
-            // if the offset is invalid, fill the shape with transparent
-            gradient_->ClearColors();
-            GradientColor color;
-            color.SetColor(Color::TRANSPARENT);
-            color.SetDimension(0.0);
-            gradient_->AddColor(color);
-            gradient_->AddColor(color);
-            return;
-        }
-        std::string jsColor;
-        GradientColor color;
-        JSViewAbstract::ParseJsString(info[1], jsColor);
-        Color colorFromString = Color::WHITE;
-        if (!Color::ParseColorString(jsColor, colorFromString)) {
-            gradient_->ClearColors();
-            color.SetColor(Color::TRANSPARENT);
-            color.SetDimension(0.0);
-            gradient_->AddColor(color);
-            gradient_->AddColor(color);
-            isColorStopValid_ = false;
-            return;
-        }
-        color.SetColor(colorFromString);
-        color.SetDimension(offset);
-        if (gradient_) {
-            gradient_->AddColor(color);
-        }
-        auto colorSize = gradient_->GetColors().size();
-        // prevent setting only one colorStop
-        if (colorSize == 1) {
-            gradient_->AddColor(color);
-        }
+    std::string jsColor;
+    GradientColor color;
+    JSViewAbstract::ParseJsString(info[1], jsColor);
+    Color colorFromString = Color::WHITE;
+    if (!Color::ParseColorString(jsColor, colorFromString)) {
+      gradient_->ClearColors();
+      color.SetColor(Color::TRANSPARENT);
+      color.SetDimension(0.0);
+      gradient_->AddColor(color);
+      gradient_->AddColor(color);
+      isColorStopValid_ = false;
+      return;
     }
+    color.SetColor(colorFromString);
+    color.SetDimension(offset);
+    if (gradient_) {
+      gradient_->AddColor(color);
+    }
+    auto colorSize = gradient_->GetColors().size();
+    // prevent setting only one colorStop
+    if (colorSize == 1) {
+      gradient_->AddColor(color);
+    }
+  }
 }
 
 } // namespace OHOS::Ace::Framework

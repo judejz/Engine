@@ -21,32 +21,43 @@
 namespace OHOS::Ace::NG {
 class ACE_EXPORT MarqueeModelNG : public OHOS::Ace::MarqueeModel {
 public:
-    void Create() override;
-    void SetValue(const std::optional<std::string>& value) override;
-    void SetPlayerStatus(const std::optional<bool>& playerStatus) override;
-    void SetScrollAmount(const std::optional<double>& scrollAmount) override;
-    void SetLoop(const std::optional<int32_t>& loop) override;
-    void SetDirection(const std::optional<MarqueeDirection>& direction) override;
-    void SetTextColor(const std::optional<Color>& textColor) override;
-    void SetFontSize(const std::optional<Dimension>& fontSize) override;
-    void SetFontWeight(const std::optional<FontWeight>& fontWeight) override;
-    void SetFontFamily(const std::optional<std::vector<std::string>>& fontFamilies) override;
-    void SetAllowScale(const std::optional<bool>& allowScale) override;
-    void SetMarqueeUpdateStrategy(const std::optional<MarqueeUpdateStrategy>& marqueeUpdateStrategy) override;
-    void SetOnStart(std::function<void()>&& onChange) override;
-    void SetOnBounce(std::function<void()>&& onChange) override;
-    void SetOnFinish(std::function<void()>&& onChange) override;
+  void Create() override;
+  void SetValue(const std::optional<std::string> &value) override;
+  void SetPlayerStatus(const std::optional<bool> &playerStatus) override;
+  void SetScrollAmount(const std::optional<double> &scrollAmount) override;
+  void SetLoop(const std::optional<int32_t> &loop) override;
+  void SetDirection(const std::optional<MarqueeDirection> &direction) override;
+  void SetTextColor(const std::optional<Color> &textColor) override;
+  void SetFontSize(const std::optional<Dimension> &fontSize) override;
+  void SetFontWeight(const std::optional<FontWeight> &fontWeight) override;
+  void SetFontFamily(
+      const std::optional<std::vector<std::string>> &fontFamilies) override;
+  void SetAllowScale(const std::optional<bool> &allowScale) override;
+  void SetMarqueeUpdateStrategy(const std::optional<MarqueeUpdateStrategy>
+                                    &marqueeUpdateStrategy) override;
+  void SetOnStart(std::function<void()> &&onChange) override;
+  void SetOnBounce(std::function<void()> &&onChange) override;
+  void SetOnFinish(std::function<void()> &&onChange) override;
 
-    static void SetAllowScale(FrameNode* frameNode, const bool allowScale);
-    static void SetFontWeight(FrameNode* frameNode, const std::optional<FontWeight>& fontWeight);
-    static void SetFontFamily(FrameNode* frameNode, const std::optional<std::vector<std::string>>& fontFamilies);
-    static void SetFontSize(FrameNode* frameNode, const std::optional<Dimension>& fontSize);
-    static void SetTextColor(FrameNode* frameNode, const std::optional<Color>& textColor);
-    static void SetMarqueeUpdateStrategy(FrameNode* frameNode,
-        const std::optional<MarqueeUpdateStrategy>& marqueeUpdateStrategy);
-    static void SetOnStart(FrameNode* frameNode, std::function<void()>&& onChange);
-    static void SetOnBounce(FrameNode* frameNode, std::function<void()>&& onChange);
-    static void SetOnFinish(FrameNode* frameNode, std::function<void()>&& onChange);
+  static void SetAllowScale(FrameNode *frameNode, const bool allowScale);
+  static void SetFontWeight(FrameNode *frameNode,
+                            const std::optional<FontWeight> &fontWeight);
+  static void
+  SetFontFamily(FrameNode *frameNode,
+                const std::optional<std::vector<std::string>> &fontFamilies);
+  static void SetFontSize(FrameNode *frameNode,
+                          const std::optional<Dimension> &fontSize);
+  static void SetTextColor(FrameNode *frameNode,
+                           const std::optional<Color> &textColor);
+  static void SetMarqueeUpdateStrategy(
+      FrameNode *frameNode,
+      const std::optional<MarqueeUpdateStrategy> &marqueeUpdateStrategy);
+  static void SetOnStart(FrameNode *frameNode,
+                         std::function<void()> &&onChange);
+  static void SetOnBounce(FrameNode *frameNode,
+                          std::function<void()> &&onChange);
+  static void SetOnFinish(FrameNode *frameNode,
+                          std::function<void()> &&onChange);
 };
 } // namespace OHOS::Ace::NG
 

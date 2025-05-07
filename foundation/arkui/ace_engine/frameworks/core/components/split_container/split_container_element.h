@@ -21,14 +21,14 @@
 namespace OHOS::Ace {
 
 class SplitContainerElement : public ComponentGroupElement {
-    DECLARE_ACE_TYPE(SplitContainerElement, ComponentGroupElement)
+  DECLARE_ACE_TYPE(SplitContainerElement, ComponentGroupElement)
 
 public:
-    SplitContainerElement() = default;
-    ~SplitContainerElement() override = default;
+  SplitContainerElement() = default;
+  ~SplitContainerElement() override = default;
 
-    void Update() override;
-    void PerformBuild() override;
+  void Update() override;
+  void PerformBuild() override;
 };
 
 } // namespace OHOS::Ace

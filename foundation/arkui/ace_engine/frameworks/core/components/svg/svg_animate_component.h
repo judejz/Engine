@@ -24,17 +24,18 @@
 namespace OHOS::Ace {
 
 class SvgAnimateComponent : public ComposedComponent, public SvgAnimate {
-    DECLARE_ACE_TYPE(SvgAnimateComponent, ComposedComponent, SvgAnimate);
+  DECLARE_ACE_TYPE(SvgAnimateComponent, ComposedComponent, SvgAnimate);
 
 public:
-    SvgAnimateComponent(const ComposeId& id, const std::string& name, SvgAnimateType svgAnimateType)
-        : ComposedComponent(id, name)
-    {
-        svgAnimateType_ = svgAnimateType;
-    };
+  SvgAnimateComponent(const ComposeId &id, const std::string &name,
+                      SvgAnimateType svgAnimateType)
+      : ComposedComponent(id, name) {
+    svgAnimateType_ = svgAnimateType;
+  };
 
-    SvgAnimateComponent(const ComposeId& id, const std::string& name) : ComposedComponent(id, name) {}
-    ~SvgAnimateComponent() override = default;
+  SvgAnimateComponent(const ComposeId &id, const std::string &name)
+      : ComposedComponent(id, name) {}
+  ~SvgAnimateComponent() override = default;
 };
 
 } // namespace OHOS::Ace

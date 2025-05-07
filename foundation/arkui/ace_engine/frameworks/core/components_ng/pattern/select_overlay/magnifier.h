@@ -37,14 +37,13 @@ constexpr float MAGNIFIER_SHADOWSTRENGTH = 0.08f;
 constexpr int32_t ANIMATION_DURATION_150 = 150;
 } // namespace
 class Magnifier : public virtual AceType {
-    DECLARE_ACE_TYPE(Magnifier, AceType);
+  DECLARE_ACE_TYPE(Magnifier, AceType);
 
 public:
-    RefPtr<MagnifierController> GetMagnifierController()
-    {
-        return magnifierController_;
-    }
-    RefPtr<MagnifierController> magnifierController_;
+  RefPtr<MagnifierController> GetMagnifierController() {
+    return magnifierController_;
+  }
+  RefPtr<MagnifierController> magnifierController_;
 };
 } // namespace OHOS::Ace::NG
 

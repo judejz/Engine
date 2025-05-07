@@ -20,42 +20,44 @@
 
 namespace OHOS {
 namespace NetsysNative {
-NetFirewallCallbackStub::NetFirewallCallbackStub()
-{
-    memberFuncMap_[static_cast<uint32_t>(NetFirewallfaceCode::ON_INTERCEPT)] = &NetFirewallCallbackStub::CmdOnIntercept;
+NetFirewallCallbackStub::NetFirewallCallbackStub() {
+  memberFuncMap_[static_cast<uint32_t>(NetFirewallfaceCode::ON_INTERCEPT)] =
+      &NetFirewallCallbackStub::CmdOnIntercept;
 }
 
-int32_t NetFirewallCallbackStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-    MessageOption &option)
-{
-    NETNATIVE_LOGI("Stub call start, code:[%{public}d]", code);
-    std::u16string myDescriptor = NetFirewallCallbackStub::GetDescriptor();
-    std::u16string remoteDescriptor = data.ReadInterfaceToken();
-    if (myDescriptor != remoteDescriptor) {
-        NETNATIVE_LOGE("Descriptor checked failed");
-        return NetManagerStandard::NETMANAGER_ERR_DESCRIPTOR_MISMATCH;
-    }
+int32_t NetFirewallCallbackStub::OnRemoteRequest(uint32_t code,
+                                                 MessageParcel &data,
+                                                 MessageParcel &reply,
+                                                 MessageOption &option) {
+  NETNATIVE_LOGI("Stub call start, code:[%{public}d]", code);
+  std::u16string myDescriptor = NetFirewallCallbackStub::GetDescriptor();
+  std::u16string remoteDescriptor = data.ReadInterfaceToken();
+  if (myDescriptor != remoteDescriptor) {
+    NETNATIVE_LOGE("Descriptor checked failed");
+    return NetManagerStandard::NETMANAGER_ERR_DESCRIPTOR_MISMATCH;
+  }
 
-    auto itFunc = memberFuncMap_.find(code);
-    if (itFunc != memberFuncMap_.end()) {
-        auto requestFunc = itFunc->second;
-        if (requestFunc != nullptr) {
-            return (this->*requestFunc)(data, reply);
-        }
+  auto itFunc = memberFuncMap_.find(code);
+  if (itFunc != memberFuncMap_.end()) {
+    auto requestFunc = itFunc->second;
+    if (requestFunc != nullptr) {
+      return (this->*requestFunc)(data, reply);
     }
+  }
 
-    NETNATIVE_LOGE("Stub default case, need check");
-    return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
+  NETNATIVE_LOGE("Stub default case, need check");
+  return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
 }
 
-int32_t NetFirewallCallbackStub::CmdOnIntercept(MessageParcel &data, MessageParcel &reply)
-{
-    sptr<NetManagerStandard::InterceptRecord> recored = NetManagerStandard::InterceptRecord::Unmarshalling(data);
-    int32_t result = OnIntercept(recored);
-    if (!reply.WriteInt32(result)) {
-        return NetManagerStandard::NETMANAGER_ERR_WRITE_REPLY_FAIL;
-    }
-    return NetManagerStandard::NETMANAGER_SUCCESS;
+int32_t NetFirewallCallbackStub::CmdOnIntercept(MessageParcel &data,
+                                                MessageParcel &reply) {
+  sptr<NetManagerStandard::InterceptRecord> recored =
+      NetManagerStandard::InterceptRecord::Unmarshalling(data);
+  int32_t result = OnIntercept(recored);
+  if (!reply.WriteInt32(result)) {
+    return NetManagerStandard::NETMANAGER_ERR_WRITE_REPLY_FAIL;
+  }
+  return NetManagerStandard::NETMANAGER_SUCCESS;
 }
 } // namespace NetsysNative
 } // namespace OHOS

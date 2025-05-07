@@ -25,15 +25,20 @@
 namespace OHOS::Ace {
 class MockSubContainer : public SubContainer {
 public:
-    MockSubContainer(const WeakPtr<PipelineBase>& context) : SubContainer(context) {}
-    MockSubContainer(const WeakPtr<PipelineBase>& context, int32_t instanceId) : SubContainer(context, instanceId) {}
-    ~MockSubContainer() override = default;
+  MockSubContainer(const WeakPtr<PipelineBase> &context)
+      : SubContainer(context) {}
+  MockSubContainer(const WeakPtr<PipelineBase> &context, int32_t instanceId)
+      : SubContainer(context, instanceId) {}
+  ~MockSubContainer() override = default;
 
-    MOCK_METHOD8(
-        RunCard, void(int64_t formId, const std::string& path, const std::string& module, const std::string& data,
-                     const std::map<std::string, sptr<AppExecFwk::FormAshmem>>& imageDataMap,
-                     const std::string& formSrc, const FrontendType& cardType, const FrontendType& uiSyntax));
-    MOCK_METHOD0(RunSameCard, void());
+  MOCK_METHOD8(RunCard,
+               void(int64_t formId, const std::string &path,
+                    const std::string &module, const std::string &data,
+                    const std::map<std::string, sptr<AppExecFwk::FormAshmem>>
+                        &imageDataMap,
+                    const std::string &formSrc, const FrontendType &cardType,
+                    const FrontendType &uiSyntax));
+  MOCK_METHOD0(RunSameCard, void());
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_TEST_MOCK_PATTERN_FORM_MOCK_MOCK_SUB_CONTAINER_H

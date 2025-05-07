@@ -26,33 +26,27 @@ namespace OHOS::Ace {
 constexpr Dimension TIP_SPACING = 8.0_vp;
 
 class RenderTip : public RenderNode {
-DECLARE_ACE_TYPE(RenderTip, RenderNode);
+  DECLARE_ACE_TYPE(RenderTip, RenderNode);
 
 public:
-    static RefPtr<RenderNode> Create();
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
+  static RefPtr<RenderNode> Create();
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
 
-    const Size& GetChildSize() const
-    {
-        return childSize_;
-    }
+  const Size &GetChildSize() const { return childSize_; }
 
-    void SetPadding(const Edge& padding)
-    {
-        padding_ = padding;
-    }
+  void SetPadding(const Edge &padding) { padding_ = padding; }
 
 protected:
-    Color bgColor_;
-    Dimension arrowOffset_;
-    Size childSize_;
-    Edge padding_;
-    Border border_;
-    Axis direction_ = Axis::HORIZONTAL;
+  Color bgColor_;
+  Dimension arrowOffset_;
+  Size childSize_;
+  Edge padding_;
+  Border border_;
+  Axis direction_ = Axis::HORIZONTAL;
 
 private:
-    void AdaptChildPadding(const Size& childSize, const Size& selfSize);
+  void AdaptChildPadding(const Size &childSize, const Size &selfSize);
 };
 
 } // namespace OHOS::Ace

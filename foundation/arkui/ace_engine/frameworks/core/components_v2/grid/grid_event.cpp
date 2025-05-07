@@ -17,9 +17,10 @@
 
 namespace OHOS::Ace::V2 {
 
-std::string GridEventInfo::ToJSONString() const
-{
-    return std::string(R"("grid",{"first":)").append(std::to_string(scrollIndex_)).append("},null");
+std::string GridEventInfo::ToJSONString() const {
+  return std::string(R"("grid",{"first":)")
+      .append(std::to_string(scrollIndex_))
+      .append("},null");
 }
 
 } // namespace OHOS::Ace::V2

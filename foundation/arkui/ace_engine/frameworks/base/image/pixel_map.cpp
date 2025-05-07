@@ -17,18 +17,16 @@
 
 namespace OHOS::Ace {
 
-void* PixelMap::GetReleaseContext(const RefPtr<PixelMap>& pixelMap)
-{
-    // increase ref count and let SkImage hold this PixelMap
-    auto* rawPtr = AceType::RawPtr(pixelMap);
-    rawPtr->IncRefCount();
-    return rawPtr;
+void *PixelMap::GetReleaseContext(const RefPtr<PixelMap> &pixelMap) {
+  // increase ref count and let SkImage hold this PixelMap
+  auto *rawPtr = AceType::RawPtr(pixelMap);
+  rawPtr->IncRefCount();
+  return rawPtr;
 }
 
-void PixelMap::ReleaseProc(const void* /* pixels */, void* context)
-{
-    auto* rawPtr = static_cast<PixelMap*>(context);
-    rawPtr->DecRefCount();
+void PixelMap::ReleaseProc(const void * /* pixels */, void *context) {
+  auto *rawPtr = static_cast<PixelMap *>(context);
+  rawPtr->DecRefCount();
 }
 
 } // namespace OHOS::Ace

@@ -19,125 +19,121 @@
 namespace OHOS {
 namespace Rosen {
 RSRenderInteractiveImplictAnimator::RSRenderInteractiveImplictAnimator(
-    InteractiveImplictAnimatorId id, const std::weak_ptr<RSContext>& context) : id_(id), context_(context)
-{}
+    InteractiveImplictAnimatorId id, const std::weak_ptr<RSContext> &context)
+    : id_(id), context_(context) {}
 
-void RSRenderInteractiveImplictAnimator::AddAnimations(std::vector<std::pair<NodeId, AnimationId>> animations)
-{
-    auto context = context_.lock();
-    if (context == nullptr) {
-        return;
+void RSRenderInteractiveImplictAnimator::AddAnimations(
+    std::vector<std::pair<NodeId, AnimationId>> animations) {
+  auto context = context_.lock();
+  if (context == nullptr) {
+    return;
+  }
+  animations_.clear();
+  for (auto &[nodeId, animationId] : animations) {
+    auto node = context->GetNodeMap().GetRenderNode<RSRenderNode>(nodeId);
+    if (node == nullptr) {
+      continue;
     }
-    animations_.clear();
-    for (auto& [nodeId, animationId] : animations) {
-        auto node = context->GetNodeMap().GetRenderNode<RSRenderNode>(nodeId);
-        if (node == nullptr) {
-            continue;
-        }
-        auto animation = node->GetAnimationManager().GetAnimation(animationId);
-        if (animation == nullptr) {
-            continue;
-        }
-        animations_.emplace_back(nodeId, animationId);
+    auto animation = node->GetAnimationManager().GetAnimation(animationId);
+    if (animation == nullptr) {
+      continue;
     }
+    animations_.emplace_back(nodeId, animationId);
+  }
 }
 
-void RSRenderInteractiveImplictAnimator::PauseAnimator()
-{
-    auto context = context_.lock();
-    if (context == nullptr) {
-        return;
+void RSRenderInteractiveImplictAnimator::PauseAnimator() {
+  auto context = context_.lock();
+  if (context == nullptr) {
+    return;
+  }
+  for (auto &[nodeId, animationId] : animations_) {
+    auto node = context->GetNodeMap().GetRenderNode<RSRenderNode>(nodeId);
+    if (node == nullptr) {
+      continue;
     }
-    for (auto& [nodeId, animationId] : animations_) {
-        auto node = context->GetNodeMap().GetRenderNode<RSRenderNode>(nodeId);
-        if (node == nullptr) {
-            continue;
-        }
-        auto animation = node->GetAnimationManager().GetAnimation(animationId);
-        if (animation == nullptr) {
-            continue;
-        }
-        animation->Pause();
+    auto animation = node->GetAnimationManager().GetAnimation(animationId);
+    if (animation == nullptr) {
+      continue;
     }
+    animation->Pause();
+  }
 }
 
-void RSRenderInteractiveImplictAnimator::ContinueAnimator()
-{
-    auto context = context_.lock();
-    if (context == nullptr) {
-        return;
+void RSRenderInteractiveImplictAnimator::ContinueAnimator() {
+  auto context = context_.lock();
+  if (context == nullptr) {
+    return;
+  }
+  for (auto &[nodeId, animationId] : animations_) {
+    auto node = context->GetNodeMap().GetRenderNode<RSRenderNode>(nodeId);
+    if (node == nullptr) {
+      continue;
     }
-    for (auto& [nodeId, animationId] : animations_) {
-        auto node = context->GetNodeMap().GetRenderNode<RSRenderNode>(nodeId);
-        if (node == nullptr) {
-            continue;
-        }
-        auto animation = node->GetAnimationManager().GetAnimation(animationId);
-        if (animation == nullptr) {
-            return;
-        }
-        animation->Resume();
-        // register node on animation start or resume
-        context->RegisterAnimatingRenderNode(node);
+    auto animation = node->GetAnimationManager().GetAnimation(animationId);
+    if (animation == nullptr) {
+      return;
     }
+    animation->Resume();
+    // register node on animation start or resume
+    context->RegisterAnimatingRenderNode(node);
+  }
 }
 
-void RSRenderInteractiveImplictAnimator::FinishAnimator(RSInteractiveAnimationPosition finishPos)
-{
-    auto context = context_.lock();
-    if (context == nullptr) {
-        return;
+void RSRenderInteractiveImplictAnimator::FinishAnimator(
+    RSInteractiveAnimationPosition finishPos) {
+  auto context = context_.lock();
+  if (context == nullptr) {
+    return;
+  }
+  for (auto &[nodeId, animationId] : animations_) {
+    auto node = context->GetNodeMap().GetRenderNode<RSRenderNode>(nodeId);
+    if (node == nullptr) {
+      continue;
     }
-    for (auto& [nodeId, animationId] : animations_) {
-        auto node = context->GetNodeMap().GetRenderNode<RSRenderNode>(nodeId);
-        if (node == nullptr) {
-            continue;
-        }
-        auto animation = node->GetAnimationManager().GetAnimation(animationId);
-        if (animation == nullptr) {
-            return;
-        }
-        animation->FinishOnPosition(finishPos);
+    auto animation = node->GetAnimationManager().GetAnimation(animationId);
+    if (animation == nullptr) {
+      return;
     }
+    animation->FinishOnPosition(finishPos);
+  }
 }
 
-void RSRenderInteractiveImplictAnimator::ReverseAnimator()
-{
-    auto context = context_.lock();
-    if (context == nullptr) {
-        return;
+void RSRenderInteractiveImplictAnimator::ReverseAnimator() {
+  auto context = context_.lock();
+  if (context == nullptr) {
+    return;
+  }
+  for (auto &[nodeId, animationId] : animations_) {
+    auto node = context->GetNodeMap().GetRenderNode<RSRenderNode>(nodeId);
+    if (node == nullptr) {
+      continue;
     }
-    for (auto& [nodeId, animationId] : animations_) {
-        auto node = context->GetNodeMap().GetRenderNode<RSRenderNode>(nodeId);
-        if (node == nullptr) {
-            continue;
-        }
-        auto animation = node->GetAnimationManager().GetAnimation(animationId);
-        if (animation == nullptr) {
-            return;
-        }
-        animation->SetReversedAndContinue();
-        context->RegisterAnimatingRenderNode(node);
+    auto animation = node->GetAnimationManager().GetAnimation(animationId);
+    if (animation == nullptr) {
+      return;
     }
+    animation->SetReversedAndContinue();
+    context->RegisterAnimatingRenderNode(node);
+  }
 }
 
-void RSRenderInteractiveImplictAnimator::SetFractionAnimator(float fraction)
-{
-    auto context = context_.lock();
-    if (context == nullptr) {
-        return;
+void RSRenderInteractiveImplictAnimator::SetFractionAnimator(float fraction) {
+  auto context = context_.lock();
+  if (context == nullptr) {
+    return;
+  }
+  for (auto &[nodeId, animationId] : animations_) {
+    auto node = context->GetNodeMap().GetRenderNode<RSRenderNode>(nodeId);
+    if (node == nullptr) {
+      continue;
     }
-    for (auto& [nodeId, animationId] : animations_) {
-        auto node = context->GetNodeMap().GetRenderNode<RSRenderNode>(nodeId);
-        if (node == nullptr) {
-            continue;
-        }
-        auto animation = node->GetAnimationManager().GetAnimation(animationId);
-        if (animation == nullptr) {
-            return;
-        }
-        animation->SetFraction(fraction);
+    auto animation = node->GetAnimationManager().GetAnimation(animationId);
+    if (animation == nullptr) {
+      return;
     }
+    animation->SetFraction(fraction);
+  }
 }
 
 } // namespace Rosen

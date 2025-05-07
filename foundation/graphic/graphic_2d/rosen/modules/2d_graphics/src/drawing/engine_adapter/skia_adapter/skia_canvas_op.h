@@ -16,46 +16,35 @@
 #ifndef SKIACANVAS_OP_H
 #define SKIACANVAS_OP_H
 
-#include "include/utils/SkNWayCanvas.h"
 #include "include/core/SkCanvasVirtualEnforcer.h"
+#include "include/utils/SkNWayCanvas.h"
 
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
 class SkiaCanvasOp : public SkCanvasVirtualEnforcer<SkNWayCanvas> {
 public:
-    explicit SkiaCanvasOp(SkCanvas* canvas)
-        : SkCanvasVirtualEnforcer<SkNWayCanvas>(canvas->imageInfo().width(),
-        canvas->imageInfo().height()) {}
+  explicit SkiaCanvasOp(SkCanvas *canvas)
+      : SkCanvasVirtualEnforcer<SkNWayCanvas>(canvas->imageInfo().width(),
+                                              canvas->imageInfo().height()) {}
 
-    virtual ~SkiaCanvasOp() = default;
+  virtual ~SkiaCanvasOp() = default;
 
-    virtual bool OpCanCache(const SkRect& bound)
-    {
-        return false;
-    }
+  virtual bool OpCanCache(const SkRect &bound) { return false; }
 
-    virtual std::vector<SkRect>& GetOpListDrawArea()
-    {
-        static std::vector<SkRect> defaultRects;
-        return defaultRects;
-    }
+  virtual std::vector<SkRect> &GetOpListDrawArea() {
+    static std::vector<SkRect> defaultRects;
+    return defaultRects;
+  }
 
-    virtual SkRect& GetOpUnionRect()
-    {
-        static SkRect defaultRect;
-        return defaultRect;
-    }
+  virtual SkRect &GetOpUnionRect() {
+    static SkRect defaultRect;
+    return defaultRect;
+  }
 
-    virtual int GetOpsNum()
-    {
-        return 0;
-    }
+  virtual int GetOpsNum() { return 0; }
 
-    virtual int GetOpsPercent()
-    {
-        return 0;
-    }
+  virtual int GetOpsPercent() { return 0; }
 };
 } // namespace Drawing
 } // namespace Rosen

@@ -16,29 +16,29 @@
 #ifndef NETSTACK_HTTP_NETWORK_MESSAGE_H
 #define NETSTACK_HTTP_NETWORK_MESSAGE_H
 
-#include "i_network_message.h"
 #include "http_request_options.h"
 #include "http_response.h"
+#include "i_network_message.h"
 
 namespace OHOS::NetStack {
 class HttpNetworkMessage : public INetworkMessage {
 public:
-    HttpNetworkMessage() = delete;
+  HttpNetworkMessage() = delete;
 #if HAS_NETMANAGER_BASE
-    HttpNetworkMessage(std::string requestId, Http::HttpRequestOptions &request, Http::HttpResponse &response,
-                       CURL *handle);
+  HttpNetworkMessage(std::string requestId, Http::HttpRequestOptions &request,
+                     Http::HttpResponse &response, CURL *handle);
 #endif
-    ~HttpNetworkMessage() override;
-    DfxMessage Parse() override;
+  ~HttpNetworkMessage() override;
+  DfxMessage Parse() override;
 
 private:
 #if HAS_NETMANAGER_BASE
-    CURL *handle_ = nullptr;
+  CURL *handle_ = nullptr;
 #endif
-    TimeInfo timeInfo_;
-    Http::HttpRequestOptions request_;
-    Http::HttpResponse response_;
+  TimeInfo timeInfo_;
+  Http::HttpRequestOptions request_;
+  Http::HttpResponse response_;
 };
-}
+} // namespace OHOS::NetStack
 
-#endif //NETSTACK_HTTP_NETWORK_MESSAGE_H
+#endif // NETSTACK_HTTP_NETWORK_MESSAGE_H

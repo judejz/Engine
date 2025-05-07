@@ -22,16 +22,24 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_view_abstract_ffi.h"
 
 extern "C" {
-CJ_EXPORT void FfiOHOSAceFrameworkCheckBoxCreate(const char* name, const char* group);
+CJ_EXPORT void FfiOHOSAceFrameworkCheckBoxCreate(const char *name,
+                                                 const char *group);
 CJ_EXPORT void FfiOHOSAceFrameworkCheckBoxSelect(bool value);
 CJ_EXPORT void FfiOHOSAceFrameworkCheckBoxSetSelectedColor(uint32_t color);
 CJ_EXPORT void FfiOHOSAceFrameworkCheckBoxSetWidth(double width, uint32_t unit);
-CJ_EXPORT void FfiOHOSAceFrameworkCheckBoxSetHeight(double height, uint32_t unit);
-CJ_EXPORT void FfiOHOSAceFrameworkCheckBoxSetSize(double width, uint32_t widthUnit, double height, uint32_t heightUnit);
-CJ_EXPORT void FfiOHOSAceFrameworkCheckBoxSetPadding(double padding, uint32_t unit);
+CJ_EXPORT void FfiOHOSAceFrameworkCheckBoxSetHeight(double height,
+                                                    uint32_t unit);
+CJ_EXPORT void FfiOHOSAceFrameworkCheckBoxSetSize(double width,
+                                                  uint32_t widthUnit,
+                                                  double height,
+                                                  uint32_t heightUnit);
+CJ_EXPORT void FfiOHOSAceFrameworkCheckBoxSetPadding(double padding,
+                                                     uint32_t unit);
 CJ_EXPORT void FfiOHOSAceFrameworkCheckBoxSetPaddings(CJEdge params);
-CJ_EXPORT void FfiOHOSAceFrameworkCheckBoxSetOnChange(void (*callback)(bool isOn));
-CJ_EXPORT void FfiOHOSAceFrameworkCheckBoxSetCheckboxStyle(int32_t checkBoxStyle);
+CJ_EXPORT void
+FfiOHOSAceFrameworkCheckBoxSetOnChange(void (*callback)(bool isOn));
+CJ_EXPORT void
+FfiOHOSAceFrameworkCheckBoxSetCheckboxStyle(int32_t checkBoxStyle);
 CJ_EXPORT void FfiCheckBoxSetResponseRegion(CJResponseRegion value);
 CJ_EXPORT void FfiCheckBoxSetResponseRegionArray(VectorStringPtr vecContent);
 }

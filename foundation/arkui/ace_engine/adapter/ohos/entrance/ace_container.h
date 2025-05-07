@@ -34,8 +34,8 @@
 #include "base/thread/task_executor.h"
 #include "base/utils/noncopyable.h"
 #include "base/utils/utils.h"
-#include "base/view_data/view_data_wrap.h"
 #include "base/view_data/hint_to_type_wrap.h"
+#include "base/view_data/view_data_wrap.h"
 #include "core/common/ace_view.h"
 #include "core/common/container.h"
 #include "core/common/display_info.h"
@@ -54,723 +54,678 @@ class FontManager;
 }
 
 namespace OHOS::Ace::Platform {
-using UIEnvCallback = std::function<void(const OHOS::Ace::RefPtr<OHOS::Ace::PipelineContext>& context)>;
-using SharePanelCallback = std::function<void(const std::string& bundleName, const std::string& abilityName)>;
+using UIEnvCallback = std::function<void(
+    const OHOS::Ace::RefPtr<OHOS::Ace::PipelineContext> &context)>;
+using SharePanelCallback = std::function<void(const std::string &bundleName,
+                                              const std::string &abilityName)>;
 
 struct ParsedConfig {
-    std::string colorMode;
-    std::string deviceAccess;
-    std::string languageTag;
-    std::string direction;
-    std::string densitydpi;
-    std::string themeTag;
-    std::string fontFamily;
-    std::string fontScale;
-    std::string fontWeightScale;
-    std::string colorModeIsSetByApp;
-    std::string mcc;
-    std::string mnc;
-    std::string preferredLanguage;
-    bool IsValid() const
-    {
-        return !(colorMode.empty() && deviceAccess.empty() && languageTag.empty() && direction.empty() &&
-                 densitydpi.empty() && themeTag.empty() && fontScale.empty() && fontWeightScale.empty() &&
-                 colorModeIsSetByApp.empty() && mcc.empty() && mnc.empty() && fontFamily.empty() &&
-                 preferredLanguage.empty());
-    }
+  std::string colorMode;
+  std::string deviceAccess;
+  std::string languageTag;
+  std::string direction;
+  std::string densitydpi;
+  std::string themeTag;
+  std::string fontFamily;
+  std::string fontScale;
+  std::string fontWeightScale;
+  std::string colorModeIsSetByApp;
+  std::string mcc;
+  std::string mnc;
+  std::string preferredLanguage;
+  bool IsValid() const {
+    return !(colorMode.empty() && deviceAccess.empty() && languageTag.empty() &&
+             direction.empty() && densitydpi.empty() && themeTag.empty() &&
+             fontScale.empty() && fontWeightScale.empty() &&
+             colorModeIsSetByApp.empty() && mcc.empty() && mnc.empty() &&
+             fontFamily.empty() && preferredLanguage.empty());
+  }
 };
 
-using ConfigurationChangedCallback = std::function<void(const ParsedConfig& config, const std::string& configuration)>;
+using ConfigurationChangedCallback = std::function<void(
+    const ParsedConfig &config, const std::string &configuration)>;
 
-class ACE_FORCE_EXPORT AceContainer : public Container, public JsMessageDispatcher {
-    DECLARE_ACE_TYPE(AceContainer, Container, JsMessageDispatcher);
+class ACE_FORCE_EXPORT AceContainer : public Container,
+                                      public JsMessageDispatcher {
+  DECLARE_ACE_TYPE(AceContainer, Container, JsMessageDispatcher);
 
 public:
-    AceContainer(int32_t instanceId, FrontendType type, std::shared_ptr<OHOS::AppExecFwk::Ability> aceAbility,
-        std::unique_ptr<PlatformEventCallback> callback, bool useCurrentEventRunner = false,
-        bool useNewPipeline = false);
-    AceContainer(int32_t instanceId, FrontendType type, std::weak_ptr<OHOS::AbilityRuntime::Context> runtimeContext,
-        std::weak_ptr<OHOS::AppExecFwk::AbilityInfo> abilityInfo, std::unique_ptr<PlatformEventCallback> callback,
-        bool useCurrentEventRunner = false, bool isSubContainer = false, bool useNewPipeline = false);
+  AceContainer(int32_t instanceId, FrontendType type,
+               std::shared_ptr<OHOS::AppExecFwk::Ability> aceAbility,
+               std::unique_ptr<PlatformEventCallback> callback,
+               bool useCurrentEventRunner = false, bool useNewPipeline = false);
+  AceContainer(int32_t instanceId, FrontendType type,
+               std::weak_ptr<OHOS::AbilityRuntime::Context> runtimeContext,
+               std::weak_ptr<OHOS::AppExecFwk::AbilityInfo> abilityInfo,
+               std::unique_ptr<PlatformEventCallback> callback,
+               bool useCurrentEventRunner = false, bool isSubContainer = false,
+               bool useNewPipeline = false);
+
+  AceContainer(int32_t instanceId, FrontendType type,
+               std::weak_ptr<OHOS::AbilityRuntime::Context> runtimeContext,
+               std::weak_ptr<OHOS::AppExecFwk::AbilityInfo> abilityInfo,
+               std::unique_ptr<PlatformEventCallback> callback,
+               std::shared_ptr<TaskWrapper> taskWrapper,
+               bool useCurrentEventRunner = false, bool isSubContainer = false,
+               bool useNewPipeline = false);
+
+  ~AceContainer() override;
+
+  bool UpdatePopupUIExtension(const RefPtr<NG::FrameNode> &node,
+                              uint32_t autoFillSessionId,
+                              bool isNative = true) override;
+
+  bool ClosePopupUIExtension(uint32_t autoFillSessionId) override;
+
+  void Initialize() override;
+
+  void Destroy() override;
+
+  bool IsKeyboard() override;
+
+  void DestroyView() override;
+
+  static bool Register();
+
+  int32_t GetInstanceId() const override {
+    if (aceView_) {
+      return aceView_->GetInstanceId();
+    }
+    return -1;
+  }
+
+  RefPtr<Frontend> GetFrontend() const override {
+    std::lock_guard<std::mutex> lock(frontendMutex_);
+    return frontend_;
+  }
 
-    AceContainer(int32_t instanceId, FrontendType type, std::weak_ptr<OHOS::AbilityRuntime::Context> runtimeContext,
-        std::weak_ptr<OHOS::AppExecFwk::AbilityInfo> abilityInfo, std::unique_ptr<PlatformEventCallback> callback,
-        std::shared_ptr<TaskWrapper> taskWrapper, bool useCurrentEventRunner = false, bool isSubContainer = false,
-        bool useNewPipeline = false);
+  void SetCardFrontend(WeakPtr<Frontend> frontend, int64_t cardId) override {
+    std::lock_guard<std::mutex> lock(cardFrontMutex_);
+    cardFrontendMap_.try_emplace(cardId, frontend);
+  }
+
+  WeakPtr<Frontend> GetCardFrontend(int64_t cardId) const override {
+    std::lock_guard<std::mutex> lock(cardFrontMutex_);
+    auto it = cardFrontendMap_.find(cardId);
+    if (it != cardFrontendMap_.end()) {
+      return it->second;
+    }
+    return nullptr;
+  }
 
-    ~AceContainer() override;
+  void SetCardPipeline(WeakPtr<PipelineBase> pipeline,
+                       int64_t cardId) override {
+    std::lock_guard<std::mutex> lock(cardPipelineMutex_);
+    cardPipelineMap_.try_emplace(cardId, pipeline);
+  }
 
-    bool UpdatePopupUIExtension(const RefPtr<NG::FrameNode>& node,
-        uint32_t autoFillSessionId, bool isNative = true) override;
+  WeakPtr<PipelineBase> GetCardPipeline(int64_t cardId) const override {
+    std::lock_guard<std::mutex> lock(cardPipelineMutex_);
+    auto it = cardPipelineMap_.find(cardId);
+    if (it == cardPipelineMap_.end()) {
+      return nullptr;
+    }
+    return it->second;
+  }
 
-    bool ClosePopupUIExtension(uint32_t autoFillSessionId) override;
+  RefPtr<TaskExecutor> GetTaskExecutor() const override {
+    return taskExecutor_;
+  }
 
-    void Initialize() override;
+  void SetAssetManager(const RefPtr<AssetManager> &assetManager) {
+    assetManager_ = assetManager;
+    if (frontend_) {
+      frontend_->SetAssetManager(assetManager);
+    }
+  }
 
-    void Destroy() override;
+  RefPtr<AssetManager> GetAssetManager() const override {
+    return assetManager_;
+  }
 
-    bool IsKeyboard() override;
+  RefPtr<PlatformResRegister> GetPlatformResRegister() const override {
+    return resRegister_;
+  }
 
-    void DestroyView() override;
+  RefPtr<PipelineBase> GetPipelineContext() const override {
+    std::lock_guard<std::mutex> lock(pipelineMutex_);
+    return pipelineContext_;
+  }
 
-    static bool Register();
+  int32_t GetViewWidth() const override {
+    return aceView_ ? aceView_->GetWidth() : 0;
+  }
 
-    int32_t GetInstanceId() const override
-    {
-        if (aceView_) {
-            return aceView_->GetInstanceId();
-        }
-        return -1;
-    }
+  int32_t GetViewHeight() const override {
+    return aceView_ ? aceView_->GetHeight() : 0;
+  }
 
-    RefPtr<Frontend> GetFrontend() const override
-    {
-        std::lock_guard<std::mutex> lock(frontendMutex_);
-        return frontend_;
-    }
+  int32_t GetViewPosX() const override {
+    return aceView_ ? aceView_->GetPosX() : 0;
+  }
 
-    void SetCardFrontend(WeakPtr<Frontend> frontend, int64_t cardId) override
-    {
-        std::lock_guard<std::mutex> lock(cardFrontMutex_);
-        cardFrontendMap_.try_emplace(cardId, frontend);
-    }
+  int32_t GetViewPosY() const override {
+    return aceView_ ? aceView_->GetPosY() : 0;
+  }
 
-    WeakPtr<Frontend> GetCardFrontend(int64_t cardId) const override
-    {
-        std::lock_guard<std::mutex> lock(cardFrontMutex_);
-        auto it = cardFrontendMap_.find(cardId);
-        if (it != cardFrontendMap_.end()) {
-            return it->second;
-        }
-        return nullptr;
-    }
+  RefPtr<AceView> GetAceView() const override {
+    std::lock_guard<std::mutex> lock(viewMutex_);
+    return aceView_;
+  }
 
-    void SetCardPipeline(WeakPtr<PipelineBase> pipeline, int64_t cardId) override
-    {
-        std::lock_guard<std::mutex> lock(cardPipelineMutex_);
-        cardPipelineMap_.try_emplace(cardId, pipeline);
-    }
+  void *GetView() const override {
+    std::lock_guard<std::mutex> lock(viewMutex_);
+    return static_cast<void *>(AceType::RawPtr(aceView_));
+  }
 
-    WeakPtr<PipelineBase> GetCardPipeline(int64_t cardId) const override
-    {
-        std::lock_guard<std::mutex> lock(cardPipelineMutex_);
-        auto it = cardPipelineMap_.find(cardId);
-        if (it == cardPipelineMap_.end()) {
-            return nullptr;
-        }
-        return it->second;
-    }
+  void SetWindowModal(WindowModal windowModal) { windowModal_ = windowModal; }
 
-    RefPtr<TaskExecutor> GetTaskExecutor() const override
-    {
-        return taskExecutor_;
-    }
+  void SetInstallationFree(bool installationFree) {
+    installationFree_ = installationFree;
+  }
 
-    void SetAssetManager(const RefPtr<AssetManager>& assetManager)
-    {
-        assetManager_ = assetManager;
-        if (frontend_) {
-            frontend_->SetAssetManager(assetManager);
-        }
-    }
+  void SetSharePanelCallback(SharePanelCallback &&callback) {
+    sharePanelCallback_ = std::move(callback);
+  }
 
-    RefPtr<AssetManager> GetAssetManager() const override
-    {
-        return assetManager_;
-    }
+  void SetColorScheme(ColorScheme colorScheme) { colorScheme_ = colorScheme; }
 
-    RefPtr<PlatformResRegister> GetPlatformResRegister() const override
-    {
-        return resRegister_;
-    }
+  ResourceConfiguration GetResourceConfiguration() const override {
+    return resourceInfo_.GetResourceConfiguration();
+  }
 
-    RefPtr<PipelineBase> GetPipelineContext() const override
-    {
-        std::lock_guard<std::mutex> lock(pipelineMutex_);
-        return pipelineContext_;
-    }
+  void SetResourceConfiguration(const ResourceConfiguration &config) {
+    resourceInfo_.SetResourceConfiguration(config);
+  }
 
-    int32_t GetViewWidth() const override
-    {
-        return aceView_ ? aceView_->GetWidth() : 0;
-    }
+  std::string GetPackagePathStr() const {
+    return resourceInfo_.GetPackagePath();
+  }
 
-    int32_t GetViewHeight() const override
-    {
-        return aceView_ ? aceView_->GetHeight() : 0;
-    }
+  void SetPackagePathStr(const std::string &packagePath) {
+    resourceInfo_.SetPackagePath(packagePath);
+  }
 
-    int32_t GetViewPosX() const override
-    {
-        return aceView_ ? aceView_->GetPosX() : 0;
-    }
+  std::string GetHapPath() const override { return resourceInfo_.GetHapPath(); }
 
-    int32_t GetViewPosY() const override
-    {
-        return aceView_ ? aceView_->GetPosY() : 0;
-    }
+  const ResourceInfo &GetResourceInfo() const { return resourceInfo_; }
 
-    RefPtr<AceView> GetAceView() const override
-    {
-        std::lock_guard<std::mutex> lock(viewMutex_);
-        return aceView_;
-    }
+  void SetOrientation(Orientation orientation) override {
+    CHECK_NULL_VOID(uiWindow_);
+    auto dmOrientation =
+        static_cast<Rosen::Orientation>(static_cast<uint32_t>(orientation));
+    uiWindow_->SetRequestedOrientation(dmOrientation);
+  }
 
-    void* GetView() const override
-    {
-        std::lock_guard<std::mutex> lock(viewMutex_);
-        return static_cast<void*>(AceType::RawPtr(aceView_));
-    }
+  Orientation GetOrientation() override {
+    CHECK_NULL_RETURN(uiWindow_, Orientation::UNSPECIFIED);
+    auto dmOrientation = uiWindow_->GetRequestedOrientation();
+    return static_cast<Orientation>(static_cast<uint32_t>(dmOrientation));
+  }
 
-    void SetWindowModal(WindowModal windowModal)
-    {
-        windowModal_ = windowModal;
-    }
+  RefPtr<DisplayInfo> GetDisplayInfo() override;
 
-    void SetInstallationFree(bool installationFree)
-    {
-        installationFree_ = installationFree;
-    }
+  void InitIsFoldable() override;
 
-    void SetSharePanelCallback(SharePanelCallback&& callback)
-    {
-        sharePanelCallback_ = std::move(callback);
-    }
+  bool IsFoldable() const override;
 
-    void SetColorScheme(ColorScheme colorScheme)
-    {
-        colorScheme_ = colorScheme;
-    }
+  FoldStatus GetCurrentFoldStatus() override;
 
-    ResourceConfiguration GetResourceConfiguration() const override
-    {
-        return resourceInfo_.GetResourceConfiguration();
-    }
+  void SetHapPath(const std::string &hapPath);
 
-    void SetResourceConfiguration(const ResourceConfiguration& config)
-    {
-        resourceInfo_.SetResourceConfiguration(config);
-    }
+  void Dispatch(const std::string &group, std::vector<uint8_t> &&data,
+                int32_t id, bool replyToComponent) const override;
 
-    std::string GetPackagePathStr() const
-    {
-        return resourceInfo_.GetPackagePath();
-    }
+  void DispatchSync(const std::string &group, std::vector<uint8_t> &&data,
+                    uint8_t **resData, int64_t &position) const override {}
 
-    void SetPackagePathStr(const std::string& packagePath)
-    {
-        resourceInfo_.SetPackagePath(packagePath);
-    }
+  void DispatchPluginError(int32_t callbackId, int32_t errorCode,
+                           std::string &&errorMessage) const override;
 
-    std::string GetHapPath() const override
-    {
-        return resourceInfo_.GetHapPath();
-    }
+  bool Dump(const std::vector<std::string> &params,
+            std::vector<std::string> &info) override;
 
-    const ResourceInfo& GetResourceInfo() const
-    {
-        return resourceInfo_;
-    }
+  bool DumpInfo(const std::vector<std::string> &params);
 
-    void SetOrientation(Orientation orientation) override
-    {
-        CHECK_NULL_VOID(uiWindow_);
-        auto dmOrientation = static_cast<Rosen::Orientation>(static_cast<uint32_t>(orientation));
-        uiWindow_->SetRequestedOrientation(dmOrientation);
-    }
+  bool OnDumpInfo(const std::vector<std::string> &params);
 
-    Orientation GetOrientation() override
-    {
-        CHECK_NULL_RETURN(uiWindow_, Orientation::UNSPECIFIED);
-        auto dmOrientation = uiWindow_->GetRequestedOrientation();
-        return static_cast<Orientation>(static_cast<uint32_t>(dmOrientation));
-    }
+  void TriggerGarbageCollection() override;
 
-    RefPtr<DisplayInfo> GetDisplayInfo() override;
+  void DumpHeapSnapshot(bool isPrivate) override;
 
-    void InitIsFoldable() override;
+  void DestroyHeapProfiler() override;
 
-    bool IsFoldable() const override;
+  void ForceFullGC() override;
 
-    FoldStatus GetCurrentFoldStatus() override;
+  void SetLocalStorage(
+      NativeReference *storage,
+      const std::shared_ptr<OHOS::AbilityRuntime::Context> &context);
 
-    void SetHapPath(const std::string& hapPath);
+  bool ParseThemeConfig(const std::string &themeConfig);
 
-    void Dispatch(
-        const std::string& group, std::vector<uint8_t>&& data, int32_t id, bool replyToComponent) const override;
+  void CheckAndSetFontFamily();
 
-    void DispatchSync(
-        const std::string& group, std::vector<uint8_t>&& data, uint8_t** resData, int64_t& position) const override
-    {}
+  void OnFinish() {
+    if (platformEventCallback_) {
+      platformEventCallback_->OnFinish();
+    }
+  }
 
-    void DispatchPluginError(int32_t callbackId, int32_t errorCode, std::string&& errorMessage) const override;
+  void OnStartAbility(const std::string &address) {
+    if (platformEventCallback_) {
+      platformEventCallback_->OnStartAbility(address);
+    }
+  }
 
-    bool Dump(const std::vector<std::string>& params, std::vector<std::string>& info) override;
+  int32_t GeneratePageId() { return pageId_++; }
 
-    bool DumpInfo(const std::vector<std::string>& params);
+  std::string GetHostClassName() const override { return ""; }
 
-    bool OnDumpInfo(const std::vector<std::string>& params);
+  void SetSharedRuntime(void *runtime) override { sharedRuntime_ = runtime; }
 
-    void TriggerGarbageCollection() override;
+  void SetPageProfile(const std::string &pageProfile) {
+    pageProfile_ = pageProfile;
+  }
 
-    void DumpHeapSnapshot(bool isPrivate) override;
+  bool IsSubContainer() const override { return isSubContainer_; }
 
-    void DestroyHeapProfiler() override;
+  bool IsFormRender() const override { return isFormRender_; }
 
-    void ForceFullGC() override;
+  void *GetSharedRuntime() override { return sharedRuntime_; }
 
-    void SetLocalStorage(NativeReference* storage, const std::shared_ptr<OHOS::AbilityRuntime::Context>& context);
+  void SetParentId(int32_t parentId) { parentId_ = parentId; }
 
-    bool ParseThemeConfig(const std::string& themeConfig);
+  void SetWindowScale(float windowScale) override {
+    windowScale_ = windowScale;
+  }
 
-    void CheckAndSetFontFamily();
+  float GetWindowScale() const override { return windowScale_; }
 
-    void OnFinish()
-    {
-        if (platformEventCallback_) {
-            platformEventCallback_->OnFinish();
-        }
-    }
+  int32_t GetParentId() const { return parentId_; }
 
-    void OnStartAbility(const std::string& address)
-    {
-        if (platformEventCallback_) {
-            platformEventCallback_->OnStartAbility(address);
-        }
+  void SetFocusWindowId(uint32_t focusWindowId) {
+    if (pipelineContext_) {
+      pipelineContext_->SetFocusWindowId(focusWindowId);
     }
+  }
 
-    int32_t GeneratePageId()
-    {
-        return pageId_++;
-    }
+  bool IsUseCustomBg() const { return isUseCustomBg_; }
 
-    std::string GetHostClassName() const override
-    {
-        return "";
-    }
+  void SetIsUseCustomBg(bool isUseCustomBg) { isUseCustomBg_ = isUseCustomBg; }
 
-    void SetSharedRuntime(void* runtime) override
-    {
-        sharedRuntime_ = runtime;
-    }
+  bool IsTransparentBg() const;
 
-    void SetPageProfile(const std::string& pageProfile)
-    {
-        pageProfile_ = pageProfile;
-    }
+  static void CreateContainer(
+      int32_t instanceId, FrontendType type, const std::string &instanceName,
+      std::shared_ptr<OHOS::AppExecFwk::Ability> aceAbility,
+      std::unique_ptr<PlatformEventCallback> callback,
+      bool useCurrentEventRunner = false, bool useNewPipeline = false);
 
-    bool IsSubContainer() const override
-    {
-        return isSubContainer_;
-    }
+  static void
+  DestroyContainer(int32_t instanceId,
+                   const std::function<void()> &destroyCallback = nullptr);
+  static UIContentErrorCode RunPage(int32_t instanceId,
+                                    const std::string &content,
+                                    const std::string &params,
+                                    bool isNamedRouter = false);
+  static UIContentErrorCode
+  RunPage(int32_t instanceId,
+          const std::shared_ptr<std::vector<uint8_t>> &content,
+          const std::string &params);
+  static bool PushPage(int32_t instanceId, const std::string &content,
+                       const std::string &params);
+  static bool RunDynamicPage(int32_t instanceId, const std::string &content,
+                             const std::string &params,
+                             const std::string &entryPoint);
+  static bool OnBackPressed(int32_t instanceId);
+  static void OnShow(int32_t instanceId);
+  static void OnHide(int32_t instanceId);
+  static void OnActive(int32_t instanceId);
+  static void OnInactive(int32_t instanceId);
+  static void OnNewWant(int32_t instanceId, const std::string &data);
+  static bool OnStartContinuation(int32_t instanceId);
+  static std::string OnSaveData(int32_t instanceId);
+  static bool OnRestoreData(int32_t instanceId, const std::string &data);
+  static void OnCompleteContinuation(int32_t instanceId, int result);
+  static void OnRemoteTerminated(int32_t instanceId);
+  static void OnConfigurationUpdated(int32_t instanceId,
+                                     const std::string &configuration);
+  static void OnNewRequest(int32_t instanceId, const std::string &data);
+  static void AddAssetPath(int32_t instanceId, const std::string &packagePath,
+                           const std::string &hapPath,
+                           const std::vector<std::string> &paths);
+  static void AddLibPath(int32_t instanceId,
+                         const std::vector<std::string> &libPath);
+  static void SetView(const RefPtr<AceView> &view, double density,
+                      int32_t width, int32_t height,
+                      sptr<OHOS::Rosen::Window> rsWindow,
+                      UIEnvCallback callback = nullptr);
+  static UIContentErrorCode SetViewNew(const RefPtr<AceView> &view,
+                                       double density, float width,
+                                       float height,
+                                       sptr<OHOS::Rosen::Window> rsWindow);
+  static void SetUIWindow(int32_t instanceId,
+                          sptr<OHOS::Rosen::Window> uiWindow);
+  static sptr<OHOS::Rosen::Window> GetUIWindow(int32_t instanceId);
+  static OHOS::AppExecFwk::Ability *GetAbility(int32_t instanceId);
+  static OHOS::AbilityRuntime::Context *GetRuntimeContext(int32_t instanceId);
+  static void SetWindowStyle(int32_t instanceId, WindowModal windowModal,
+                             ColorScheme colorScheme);
+  static std::pair<std::string, UIContentErrorCode>
+  RestoreRouterStack(int32_t instanceId, const std::string &contentInfo);
+  static std::string GetContentInfo(int32_t instanceId);
 
-    bool IsFormRender() const override
-    {
-        return isFormRender_;
-    }
+  static RefPtr<AceContainer> GetContainer(int32_t instanceId);
+  static bool UpdatePage(int32_t instanceId, int32_t pageId,
+                         const std::string &content);
+  static bool RemoveOverlayBySubwindowManager(int32_t instanceId);
 
-    void* GetSharedRuntime() override
-    {
-        return sharedRuntime_;
-    }
+  // ArkTsCard
+  static std::shared_ptr<Rosen::RSSurfaceNode>
+  GetFormSurfaceNode(int32_t instanceId);
 
-    void SetParentId(int32_t parentId)
-    {
-        parentId_ = parentId;
-    }
+  void SetWindowName(const std::string &name) { windowName_ = name; }
 
-    void SetWindowScale(float windowScale) override
-    {
-        windowScale_ = windowScale;
-    }
+  std::string &GetWindowName() { return windowName_; }
 
-    float GetWindowScale() const override
-    {
-        return windowScale_;
-    }
+  void SetWindowId(uint32_t windowId) override { windowId_ = windowId; }
 
-    int32_t GetParentId() const
-    {
-        return parentId_;
-    }
+  uint32_t GetWindowId() const override { return windowId_; }
 
-    void SetFocusWindowId(uint32_t focusWindowId)
-    {
-        if (pipelineContext_) {
-            pipelineContext_->SetFocusWindowId(focusWindowId);
-        }
+  bool WindowIsShow() const override {
+    if (!uiWindow_) {
+      return false;
     }
+    return uiWindow_->GetWindowState() == Rosen::WindowState::STATE_SHOWN;
+  }
 
-    bool IsUseCustomBg() const
-    {
-        return isUseCustomBg_;
-    }
+  void SetWindowPos(int32_t left, int32_t top);
 
-    void SetIsUseCustomBg(bool isUseCustomBg)
-    {
-        isUseCustomBg_ = isUseCustomBg;
-    }
+  void SetIsSubContainer(bool isSubContainer) {
+    isSubContainer_ = isSubContainer;
+  }
 
-    bool IsTransparentBg() const;
-
-    static void CreateContainer(int32_t instanceId, FrontendType type, const std::string& instanceName,
-        std::shared_ptr<OHOS::AppExecFwk::Ability> aceAbility, std::unique_ptr<PlatformEventCallback> callback,
-        bool useCurrentEventRunner = false, bool useNewPipeline = false);
-
-    static void DestroyContainer(int32_t instanceId, const std::function<void()>& destroyCallback = nullptr);
-    static UIContentErrorCode RunPage(
-        int32_t instanceId, const std::string& content, const std::string& params, bool isNamedRouter = false);
-    static UIContentErrorCode RunPage(
-        int32_t instanceId, const std::shared_ptr<std::vector<uint8_t>>& content, const std::string& params);
-    static bool PushPage(int32_t instanceId, const std::string& content, const std::string& params);
-    static bool RunDynamicPage(
-        int32_t instanceId, const std::string& content, const std::string& params, const std::string& entryPoint);
-    static bool OnBackPressed(int32_t instanceId);
-    static void OnShow(int32_t instanceId);
-    static void OnHide(int32_t instanceId);
-    static void OnActive(int32_t instanceId);
-    static void OnInactive(int32_t instanceId);
-    static void OnNewWant(int32_t instanceId, const std::string& data);
-    static bool OnStartContinuation(int32_t instanceId);
-    static std::string OnSaveData(int32_t instanceId);
-    static bool OnRestoreData(int32_t instanceId, const std::string& data);
-    static void OnCompleteContinuation(int32_t instanceId, int result);
-    static void OnRemoteTerminated(int32_t instanceId);
-    static void OnConfigurationUpdated(int32_t instanceId, const std::string& configuration);
-    static void OnNewRequest(int32_t instanceId, const std::string& data);
-    static void AddAssetPath(int32_t instanceId, const std::string& packagePath, const std::string& hapPath,
-        const std::vector<std::string>& paths);
-    static void AddLibPath(int32_t instanceId, const std::vector<std::string>& libPath);
-    static void SetView(const RefPtr<AceView>& view, double density, int32_t width, int32_t height,
-        sptr<OHOS::Rosen::Window> rsWindow, UIEnvCallback callback = nullptr);
-    static UIContentErrorCode SetViewNew(
-        const RefPtr<AceView>& view, double density, float width, float height, sptr<OHOS::Rosen::Window> rsWindow);
-    static void SetUIWindow(int32_t instanceId, sptr<OHOS::Rosen::Window> uiWindow);
-    static sptr<OHOS::Rosen::Window> GetUIWindow(int32_t instanceId);
-    static OHOS::AppExecFwk::Ability* GetAbility(int32_t instanceId);
-    static OHOS::AbilityRuntime::Context* GetRuntimeContext(int32_t instanceId);
-    static void SetWindowStyle(int32_t instanceId, WindowModal windowModal, ColorScheme colorScheme);
-    static std::pair<std::string, UIContentErrorCode> RestoreRouterStack(
-        int32_t instanceId, const std::string& contentInfo);
-    static std::string GetContentInfo(int32_t instanceId);
-
-    static RefPtr<AceContainer> GetContainer(int32_t instanceId);
-    static bool UpdatePage(int32_t instanceId, int32_t pageId, const std::string& content);
-    static bool RemoveOverlayBySubwindowManager(int32_t instanceId);
-
-    // ArkTsCard
-    static std::shared_ptr<Rosen::RSSurfaceNode> GetFormSurfaceNode(int32_t instanceId);
-
-    void SetWindowName(const std::string& name)
-    {
-        windowName_ = name;
-    }
+  void SetIsFormRender(bool isFormRender) override {
+    isFormRender_ = isFormRender;
+  }
+
+  void InitializeSubContainer(int32_t parentContainerId);
+  static void SetDialogCallback(int32_t instanceId,
+                                FrontendDialogCallback callback);
+
+  std::shared_ptr<OHOS::AbilityRuntime::Context>
+  GetAbilityContextByModule(const std::string &bundle,
+                            const std::string &module);
+
+  void UpdateConfiguration(const ParsedConfig &parsedConfig,
+                           const std::string &configuration);
+
+  void NotifyConfigurationChange(
+      bool needReloadTransition,
+      const ConfigurationChange &configurationChange = {false, false}) override;
+
+  void AddOnConfigurationChange(int32_t instanceId,
+                                ConfigurationChangedCallback &&callback) {
+    configurationChangedCallbacks_.emplace(instanceId, std::move(callback));
+  }
+
+  void RemoveOnConfigurationChange(int32_t instanceId) {
+    configurationChangedCallbacks_.erase(instanceId_);
+  }
+
+  void HotReload() override;
+
+  bool IsUseStageModel() const override { return useStageModel_; }
+
+  void GetCardFrontendMap(std::unordered_map<int64_t, WeakPtr<Frontend>>
+                              &cardFrontendMap) const override {
+    cardFrontendMap = cardFrontendMap_;
+  }
+
+  void SetToken(sptr<IRemoteObject> &token);
+  sptr<IRemoteObject> GetToken();
+  void SetParentToken(sptr<IRemoteObject> &token);
+  sptr<IRemoteObject> GetParentToken();
 
-    std::string& GetWindowName()
-    {
-        return windowName_;
-    }
+  std::string GetWebHapPath() const override { return webHapPath_; }
 
-    void SetWindowId(uint32_t windowId) override
-    {
-        windowId_ = windowId;
-    }
+  NG::SafeAreaInsets GetViewSafeAreaByType(OHOS::Rosen::AvoidAreaType type);
 
-    uint32_t GetWindowId() const override
-    {
-        return windowId_;
-    }
+  NG::SafeAreaInsets GetKeyboardSafeArea() override;
 
-    bool WindowIsShow() const override
-    {
-        if (!uiWindow_) {
-            return false;
-        }
-        return uiWindow_->GetWindowState() == Rosen::WindowState::STATE_SHOWN;
-    }
+  Rosen::AvoidArea GetAvoidAreaByType(Rosen::AvoidAreaType type);
 
-    void SetWindowPos(int32_t left, int32_t top);
+  // ArkTSCard
+  void UpdateFormData(const std::string &data);
+  void UpdateFormSharedImage(
+      const std::map<std::string, sptr<OHOS::AppExecFwk::FormAshmem>>
+          &imageDataMap);
+  void UpdateResource();
 
-    void SetIsSubContainer(bool isSubContainer)
-    {
-        isSubContainer_ = isSubContainer;
-    }
+  void GetNamesOfSharedImage(std::vector<std::string> &picNameArray);
+  void UpdateSharedImage(std::vector<std::string> &picNameArray,
+                         std::vector<int32_t> &byteLenArray,
+                         std::vector<int32_t> &fileDescriptorArray);
+  void GetImageDataFromAshmem(const std::string &picName, Ashmem &ashmem,
+                              const RefPtr<PipelineBase> &pipelineContext,
+                              int len);
 
-    void SetIsFormRender(bool isFormRender) override
-    {
-        isFormRender_ = isFormRender;
-    }
+  bool IsLauncherContainer() override;
+  bool IsScenceBoardWindow() override;
+  bool IsUIExtensionWindow() override;
+  bool IsSceneBoardEnabled() override;
+  bool IsMainWindow() const override;
+  bool IsSubWindow() const override;
+  bool IsDialogWindow() const override;
+  bool IsSystemWindow() const override;
+  bool IsHostMainWindow() const override;
+  bool IsHostSubWindow() const override;
+  bool IsHostDialogWindow() const override;
+  bool IsHostSystemWindow() const override;
+  bool IsHostScenceBoardWindow() const override;
+  uint32_t GetParentMainWindowId(uint32_t currentWindowId) const override;
 
-    void InitializeSubContainer(int32_t parentContainerId);
-    static void SetDialogCallback(int32_t instanceId, FrontendDialogCallback callback);
+  void
+  SetCurPointerEvent(const std::shared_ptr<MMI::PointerEvent> &currentEvent);
+  bool GetCurPointerEventInfo(int32_t &pointerId, int32_t &globalX,
+                              int32_t &globalY, int32_t &sourceType,
+                              int32_t &sourceTool,
+                              StopDragCallback &&stopDragCallback) override;
 
-    std::shared_ptr<OHOS::AbilityRuntime::Context> GetAbilityContextByModule(
-        const std::string& bundle, const std::string& module);
+  bool GetCurPointerEventSourceType(int32_t &sourceType) override;
 
-    void UpdateConfiguration(const ParsedConfig& parsedConfig, const std::string& configuration);
+  bool RequestAutoFill(const RefPtr<NG::FrameNode> &node,
+                       AceAutoFillType autoFillType, bool isNewPassWord,
+                       bool &isPopup, uint32_t &autoFillSessionId,
+                       bool isNative = true) override;
+  bool IsNeedToCreatePopupWindow(const AceAutoFillType &autoFillType) override;
+  bool RequestAutoSave(const RefPtr<NG::FrameNode> &node,
+                       const std::function<void()> &onFinish,
+                       const std::function<void()> &onUIExtNodeBindingCompleted,
+                       bool isNative = true, int32_t instanceId = -1) override;
+  std::shared_ptr<NavigationController>
+  GetNavigationController(const std::string &navigationId) override;
+  void OverwritePageNodeInfo(const RefPtr<NG::FrameNode> &frameNode,
+                             AbilityBase::ViewData &viewData);
+  bool ChangeType(AbilityBase::ViewData &viewData);
+  HintToTypeWrap PlaceHolderToType(const std::string &onePlaceHolder) override;
 
-    void NotifyConfigurationChange(
-        bool needReloadTransition, const ConfigurationChange& configurationChange = { false, false }) override;
+  void SearchElementInfoByAccessibilityIdNG(
+      int64_t elementId, int32_t mode, int64_t baseParent,
+      std::list<Accessibility::AccessibilityElementInfo> &output);
 
-    void AddOnConfigurationChange(int32_t instanceId, ConfigurationChangedCallback &&callback)
-    {
-        configurationChangedCallbacks_.emplace(instanceId, std::move(callback));
-    }
+  void SearchElementInfosByTextNG(
+      int64_t elementId, const std::string &text, int64_t baseParent,
+      std::list<Accessibility::AccessibilityElementInfo> &output);
 
-    void RemoveOnConfigurationChange(int32_t instanceId)
-    {
-        configurationChangedCallbacks_.erase(instanceId_);
-    }
+  void
+  FindFocusedElementInfoNG(int64_t elementId, int32_t focusType,
+                           int64_t baseParent,
+                           Accessibility::AccessibilityElementInfo &output);
 
-    void HotReload() override;
+  void FocusMoveSearchNG(int64_t elementId, int32_t direction,
+                         int64_t baseParent,
+                         Accessibility::AccessibilityElementInfo &output);
 
-    bool IsUseStageModel() const override
-    {
-        return useStageModel_;
-    }
+  bool
+  NotifyExecuteAction(int64_t elementId,
+                      const std::map<std::string, std::string> &actionArguments,
+                      int32_t action, int64_t offset);
 
-    void GetCardFrontendMap(std::unordered_map<int64_t, WeakPtr<Frontend>>& cardFrontendMap) const override
-    {
-        cardFrontendMap = cardFrontendMap_;
-    }
+  void HandleAccessibilityHoverEvent(float pointX, float pointY,
+                                     int32_t sourceType, int32_t eventType,
+                                     int64_t timeMs);
 
-    void SetToken(sptr<IRemoteObject>& token);
-    sptr<IRemoteObject> GetToken();
-    void SetParentToken(sptr<IRemoteObject>& token);
-    sptr<IRemoteObject> GetParentToken();
-
-    std::string GetWebHapPath() const override
-    {
-        return webHapPath_;
-    }
+  void TerminateUIExtension() override;
 
-    NG::SafeAreaInsets GetViewSafeAreaByType(OHOS::Rosen::AvoidAreaType type);
-
-    NG::SafeAreaInsets GetKeyboardSafeArea() override;
-
-    Rosen::AvoidArea GetAvoidAreaByType(Rosen::AvoidAreaType type);
-
-    // ArkTSCard
-    void UpdateFormData(const std::string& data);
-    void UpdateFormSharedImage(const std::map<std::string, sptr<OHOS::AppExecFwk::FormAshmem>>& imageDataMap);
-    void UpdateResource();
-
-    void GetNamesOfSharedImage(std::vector<std::string>& picNameArray);
-    void UpdateSharedImage(std::vector<std::string>& picNameArray, std::vector<int32_t>& byteLenArray,
-        std::vector<int32_t>& fileDescriptorArray);
-    void GetImageDataFromAshmem(
-        const std::string& picName, Ashmem& ashmem, const RefPtr<PipelineBase>& pipelineContext, int len);
-
-    bool IsLauncherContainer() override;
-    bool IsScenceBoardWindow() override;
-    bool IsUIExtensionWindow() override;
-    bool IsSceneBoardEnabled() override;
-    bool IsMainWindow() const override;
-    bool IsSubWindow() const override;
-    bool IsDialogWindow() const override;
-    bool IsSystemWindow() const override;
-    bool IsHostMainWindow() const override;
-    bool IsHostSubWindow() const override;
-    bool IsHostDialogWindow() const override;
-    bool IsHostSystemWindow() const override;
-    bool IsHostScenceBoardWindow() const override;
-    uint32_t GetParentMainWindowId(uint32_t currentWindowId) const override;
-
-    void SetCurPointerEvent(const std::shared_ptr<MMI::PointerEvent>& currentEvent);
-    bool GetCurPointerEventInfo(int32_t& pointerId, int32_t& globalX, int32_t& globalY, int32_t& sourceType,
-        int32_t& sourceTool, StopDragCallback&& stopDragCallback) override;
-
-    bool GetCurPointerEventSourceType(int32_t& sourceType) override;
-
-    bool RequestAutoFill(const RefPtr<NG::FrameNode>& node, AceAutoFillType autoFillType,
-        bool isNewPassWord, bool& isPopup, uint32_t& autoFillSessionId, bool isNative = true) override;
-    bool IsNeedToCreatePopupWindow(const AceAutoFillType& autoFillType) override;
-    bool RequestAutoSave(const RefPtr<NG::FrameNode>& node, const std::function<void()>& onFinish,
-        const std::function<void()>& onUIExtNodeBindingCompleted, bool isNative = true,
-        int32_t instanceId = -1) override;
-    std::shared_ptr<NavigationController> GetNavigationController(const std::string& navigationId) override;
-    void OverwritePageNodeInfo(const RefPtr<NG::FrameNode>& frameNode, AbilityBase::ViewData& viewData);
-    bool ChangeType(AbilityBase::ViewData& viewData);
-    HintToTypeWrap PlaceHolderToType(const std::string& onePlaceHolder) override;
-
-    void SearchElementInfoByAccessibilityIdNG(
-        int64_t elementId, int32_t mode, int64_t baseParent,
-        std::list<Accessibility::AccessibilityElementInfo>& output);
-
-    void SearchElementInfosByTextNG(
-        int64_t elementId, const std::string& text, int64_t baseParent,
-        std::list<Accessibility::AccessibilityElementInfo>& output);
-
-    void FindFocusedElementInfoNG(
-        int64_t elementId, int32_t focusType, int64_t baseParent,
-        Accessibility::AccessibilityElementInfo& output);
-
-    void FocusMoveSearchNG(
-        int64_t elementId, int32_t direction, int64_t baseParent,
-        Accessibility::AccessibilityElementInfo& output);
-
-    bool NotifyExecuteAction(
-        int64_t elementId, const std::map<std::string, std::string>& actionArguments,
-        int32_t action, int64_t offset);
-
-    void HandleAccessibilityHoverEvent(float pointX, float pointY, int32_t sourceType,
-        int32_t eventType, int64_t timeMs);
-
-    void TerminateUIExtension() override;
-
-    void SetUIExtensionSubWindow(bool isUIExtensionSubWindow)
-    {
-        isUIExtensionSubWindow_ = isUIExtensionSubWindow;
-    }
+  void SetUIExtensionSubWindow(bool isUIExtensionSubWindow) {
+    isUIExtensionSubWindow_ = isUIExtensionSubWindow;
+  }
 
-    bool IsUIExtensionSubWindow()
-    {
-        return isUIExtensionSubWindow_;
-    }
+  bool IsUIExtensionSubWindow() { return isUIExtensionSubWindow_; }
 
-    void SetUIExtensionAbilityProcess(bool isUIExtensionAbilityProcess)
-    {
-        isUIExtensionAbilityProcess_ = isUIExtensionAbilityProcess;
-    }
+  void SetUIExtensionAbilityProcess(bool isUIExtensionAbilityProcess) {
+    isUIExtensionAbilityProcess_ = isUIExtensionAbilityProcess;
+  }
 
-    bool IsUIExtensionAbilityProcess()
-    {
-        return isUIExtensionAbilityProcess_;
-    }
+  bool IsUIExtensionAbilityProcess() { return isUIExtensionAbilityProcess_; }
 
-    void SetUIExtensionAbilityHost(bool isUIExtensionAbilityHost)
-    {
-        isUIExtensionAbilityHost_ = isUIExtensionAbilityHost;
-    }
+  void SetUIExtensionAbilityHost(bool isUIExtensionAbilityHost) {
+    isUIExtensionAbilityHost_ = isUIExtensionAbilityHost;
+  }
 
-    bool IsUIExtensionAbilityHost()
-    {
-        return isUIExtensionAbilityHost_;
-    }
+  bool IsUIExtensionAbilityHost() { return isUIExtensionAbilityHost_; }
 
-    void RecordResAdapter(const std::string& key)
-    {
-        resAdapterRecord_.emplace(key);
-    }
+  void RecordResAdapter(const std::string &key) {
+    resAdapterRecord_.emplace(key);
+  }
 
-    std::vector<Ace::RectF> GetOverlayNodePositions();
+  std::vector<Ace::RectF> GetOverlayNodePositions();
 
-    void RegisterOverlayNodePositionsUpdateCallback(
-        const std::function<void(std::vector<Ace::RectF>)>&& callback);
+  void RegisterOverlayNodePositionsUpdateCallback(
+      const std::function<void(std::vector<Ace::RectF>)> &&callback);
 
-    OHOS::Rosen::WMError RegisterAvoidAreaChangeListener(sptr<OHOS::Rosen::IAvoidAreaChangedListener>& listener);
-    OHOS::Rosen::WMError UnregisterAvoidAreaChangeListener(sptr<OHOS::Rosen::IAvoidAreaChangedListener>& listener);
+  OHOS::Rosen::WMError RegisterAvoidAreaChangeListener(
+      sptr<OHOS::Rosen::IAvoidAreaChangedListener> &listener);
+  OHOS::Rosen::WMError UnregisterAvoidAreaChangeListener(
+      sptr<OHOS::Rosen::IAvoidAreaChangedListener> &listener);
 
-    bool NeedFullUpdate(uint32_t limitKey);
-    void NotifyDensityUpdate();
-    void NotifyDirectionUpdate();
+  bool NeedFullUpdate(uint32_t limitKey);
+  void NotifyDensityUpdate();
+  void NotifyDirectionUpdate();
 
-    void SetRegisterComponents(const std::vector<std::string>& registerComponents)
-    {
-        registerComponents_ = registerComponents;
-    }
+  void
+  SetRegisterComponents(const std::vector<std::string> &registerComponents) {
+    registerComponents_ = registerComponents;
+  }
 
-    std::vector<std::string> GetRegisterComponents() override
-    {
-        return registerComponents_;
-    }
+  std::vector<std::string> GetRegisterComponents() override {
+    return registerComponents_;
+  }
+
+  void UpdateResourceOrientation(int32_t orientation);
+  void UpdateResourceDensity(double density);
 
-    void UpdateResourceOrientation(int32_t orientation);
-    void UpdateResourceDensity(double density);
 private:
-    virtual bool MaybeRelease() override;
-    void InitializeFrontend();
-    void InitializeCallback();
-    void InitializeTask(std::shared_ptr<TaskWrapper> taskWrapper = nullptr);
-    void InitWindowCallback();
-    bool IsFontFileExistInPath(std::string path);
-    std::string GetFontFamilyName(std::string path);
-    bool endsWith(std::string str, std::string suffix);
+  virtual bool MaybeRelease() override;
+  void InitializeFrontend();
+  void InitializeCallback();
+  void InitializeTask(std::shared_ptr<TaskWrapper> taskWrapper = nullptr);
+  void InitWindowCallback();
+  bool IsFontFileExistInPath(std::string path);
+  std::string GetFontFamilyName(std::string path);
+  bool endsWith(std::string str, std::string suffix);
 
-    void AttachView(std::shared_ptr<Window> window, const RefPtr<AceView>& view, double density, float width,
-        float height, uint32_t windowId, UIEnvCallback callback = nullptr);
-    void SetUIWindowInner(sptr<OHOS::Rosen::Window> uiWindow);
-    sptr<OHOS::Rosen::Window> GetUIWindowInner() const;
-    std::weak_ptr<OHOS::AppExecFwk::Ability> GetAbilityInner() const;
-    std::weak_ptr<OHOS::AbilityRuntime::Context> GetRuntimeContextInner() const;
+  void AttachView(std::shared_ptr<Window> window, const RefPtr<AceView> &view,
+                  double density, float width, float height, uint32_t windowId,
+                  UIEnvCallback callback = nullptr);
+  void SetUIWindowInner(sptr<OHOS::Rosen::Window> uiWindow);
+  sptr<OHOS::Rosen::Window> GetUIWindowInner() const;
+  std::weak_ptr<OHOS::AppExecFwk::Ability> GetAbilityInner() const;
+  std::weak_ptr<OHOS::AbilityRuntime::Context> GetRuntimeContextInner() const;
 
-    void RegisterStopDragCallback(int32_t pointerId, StopDragCallback&& stopDragCallback);
-    void SetFontScaleAndWeightScale(const ParsedConfig& parsedConfig, ConfigurationChange& configurationChange);
-    void ReleaseResourceAdapter();
-    void FillAutoFillViewData(const RefPtr<NG::FrameNode> &node, RefPtr<ViewDataWrap> &viewDataWrap);
+  void RegisterStopDragCallback(int32_t pointerId,
+                                StopDragCallback &&stopDragCallback);
+  void SetFontScaleAndWeightScale(const ParsedConfig &parsedConfig,
+                                  ConfigurationChange &configurationChange);
+  void ReleaseResourceAdapter();
+  void FillAutoFillViewData(const RefPtr<NG::FrameNode> &node,
+                            RefPtr<ViewDataWrap> &viewDataWrap);
 
-    void NotifyConfigToSubContainers(const ParsedConfig& parsedConfig, const std::string& configuration);
+  void NotifyConfigToSubContainers(const ParsedConfig &parsedConfig,
+                                   const std::string &configuration);
 
-    int32_t instanceId_ = 0;
-    RefPtr<AceView> aceView_;
-    RefPtr<TaskExecutor> taskExecutor_;
-    RefPtr<AssetManager> assetManager_;
-    RefPtr<PlatformResRegister> resRegister_;
-    RefPtr<PipelineBase> pipelineContext_;
-    RefPtr<Frontend> frontend_;
-    RefPtr<DisplayInfo> displayInfo_ = MakeRefPtr<DisplayInfo>();
-    std::unordered_map<int64_t, WeakPtr<Frontend>> cardFrontendMap_;
-    std::unordered_map<int64_t, WeakPtr<PipelineBase>> cardPipelineMap_;
+  int32_t instanceId_ = 0;
+  RefPtr<AceView> aceView_;
+  RefPtr<TaskExecutor> taskExecutor_;
+  RefPtr<AssetManager> assetManager_;
+  RefPtr<PlatformResRegister> resRegister_;
+  RefPtr<PipelineBase> pipelineContext_;
+  RefPtr<Frontend> frontend_;
+  RefPtr<DisplayInfo> displayInfo_ = MakeRefPtr<DisplayInfo>();
+  std::unordered_map<int64_t, WeakPtr<Frontend>> cardFrontendMap_;
+  std::unordered_map<int64_t, WeakPtr<PipelineBase>> cardPipelineMap_;
 
-    FrontendType type_ = FrontendType::JS;
-    std::unique_ptr<PlatformEventCallback> platformEventCallback_;
-    WindowModal windowModal_ { WindowModal::NORMAL };
-    ColorScheme colorScheme_ { ColorScheme::FIRST_VALUE };
-    ResourceInfo resourceInfo_;
-    std::weak_ptr<OHOS::AppExecFwk::Ability> aceAbility_;
-    std::weak_ptr<OHOS::AbilityRuntime::Context> runtimeContext_;
-    std::weak_ptr<OHOS::AppExecFwk::AbilityInfo> abilityInfo_;
-    void* sharedRuntime_ = nullptr;
-    std::string pageProfile_;
-    int32_t pageId_ = 0;
-    bool useCurrentEventRunner_ = false;
-    sptr<OHOS::Rosen::Window> uiWindow_ = nullptr;
-    std::string windowName_;
-    uint32_t windowId_ = OHOS::Rosen::INVALID_WINDOW_ID;
-    float windowScale_ = 1.0f;
-    sptr<IRemoteObject> token_;
-    sptr<IRemoteObject> parentToken_;
+  FrontendType type_ = FrontendType::JS;
+  std::unique_ptr<PlatformEventCallback> platformEventCallback_;
+  WindowModal windowModal_{WindowModal::NORMAL};
+  ColorScheme colorScheme_{ColorScheme::FIRST_VALUE};
+  ResourceInfo resourceInfo_;
+  std::weak_ptr<OHOS::AppExecFwk::Ability> aceAbility_;
+  std::weak_ptr<OHOS::AbilityRuntime::Context> runtimeContext_;
+  std::weak_ptr<OHOS::AppExecFwk::AbilityInfo> abilityInfo_;
+  void *sharedRuntime_ = nullptr;
+  std::string pageProfile_;
+  int32_t pageId_ = 0;
+  bool useCurrentEventRunner_ = false;
+  sptr<OHOS::Rosen::Window> uiWindow_ = nullptr;
+  std::string windowName_;
+  uint32_t windowId_ = OHOS::Rosen::INVALID_WINDOW_ID;
+  float windowScale_ = 1.0f;
+  sptr<IRemoteObject> token_;
+  sptr<IRemoteObject> parentToken_;
 
-    bool isSubContainer_ = false;
-    bool isFormRender_ = false;
-    int32_t parentId_ = 0;
-    bool useStageModel_ = false;
-    bool isUIExtensionSubWindow_ = false;
-    bool isUIExtensionAbilityProcess_ = false;
-    bool isUIExtensionAbilityHost_ = false;
-    bool isUseCustomBg_ = false;
+  bool isSubContainer_ = false;
+  bool isFormRender_ = false;
+  int32_t parentId_ = 0;
+  bool useStageModel_ = false;
+  bool isUIExtensionSubWindow_ = false;
+  bool isUIExtensionAbilityProcess_ = false;
+  bool isUIExtensionAbilityHost_ = false;
+  bool isUseCustomBg_ = false;
 
-    DeviceOrientation orientation_ = DeviceOrientation::ORIENTATION_UNDEFINED;
+  DeviceOrientation orientation_ = DeviceOrientation::ORIENTATION_UNDEFINED;
 
-    // for other AceContainer subscribe configuration from host AceContaier
-    // key is instanceId, value is callback function
-    std::unordered_map<int32_t, ConfigurationChangedCallback> configurationChangedCallbacks_;
-    std::vector<std::string> registerComponents_;
+  // for other AceContainer subscribe configuration from host AceContaier
+  // key is instanceId, value is callback function
+  std::unordered_map<int32_t, ConfigurationChangedCallback>
+      configurationChangedCallbacks_;
+  std::vector<std::string> registerComponents_;
 
-    std::unordered_set<std::string> resAdapterRecord_;
+  std::unordered_set<std::string> resAdapterRecord_;
 
-    mutable std::mutex frontendMutex_;
-    mutable std::mutex pipelineMutex_;
-    mutable std::mutex destructMutex_;
-    mutable std::mutex viewMutex_;
+  mutable std::mutex frontendMutex_;
+  mutable std::mutex pipelineMutex_;
+  mutable std::mutex destructMutex_;
+  mutable std::mutex viewMutex_;
 
-    mutable std::mutex cardFrontMutex_;
-    mutable std::mutex cardPipelineMutex_;
-    mutable std::mutex cardTokensMutex_;
+  mutable std::mutex cardFrontMutex_;
+  mutable std::mutex cardPipelineMutex_;
+  mutable std::mutex cardTokensMutex_;
 
-    std::string webHapPath_;
+  std::string webHapPath_;
 
-    bool installationFree_ = false;
-    SharePanelCallback sharePanelCallback_ = nullptr;
+  bool installationFree_ = false;
+  SharePanelCallback sharePanelCallback_ = nullptr;
 
-    std::atomic_flag isDumping_ = ATOMIC_FLAG_INIT;
+  std::atomic_flag isDumping_ = ATOMIC_FLAG_INIT;
 
-    // For custom drag event
-    std::mutex pointerEventMutex_;
-    std::shared_ptr<MMI::PointerEvent> currentPointerEvent_;
-    std::unordered_map<int32_t, std::list<StopDragCallback>> stopDragCallbackMap_;
-    std::map<int32_t, std::shared_ptr<MMI::PointerEvent>> currentEvents_;
-    ACE_DISALLOW_COPY_AND_MOVE(AceContainer);
+  // For custom drag event
+  std::mutex pointerEventMutex_;
+  std::shared_ptr<MMI::PointerEvent> currentPointerEvent_;
+  std::unordered_map<int32_t, std::list<StopDragCallback>> stopDragCallbackMap_;
+  std::map<int32_t, std::shared_ptr<MMI::PointerEvent>> currentEvents_;
+  ACE_DISALLOW_COPY_AND_MOVE(AceContainer);
 };
 
 } // namespace OHOS::Ace::Platform

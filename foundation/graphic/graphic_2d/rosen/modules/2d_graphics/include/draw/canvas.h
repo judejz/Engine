@@ -27,90 +27,78 @@ namespace Rosen {
 namespace Drawing {
 class DRAWING_API Canvas : public CoreCanvas {
 public:
-    Canvas() {}
-    Canvas(int32_t width, int32_t height) : CoreCanvas(width, height) {}
+  Canvas() {}
+  Canvas(int32_t width, int32_t height) : CoreCanvas(width, height) {}
 
-    virtual Canvas* GetRecordingCanvas() const;
+  virtual Canvas *GetRecordingCanvas() const;
 
-    void AddCanvas(Canvas* canvas);
+  void AddCanvas(Canvas *canvas);
 
-    void RemoveAll();
-    // constructor adopt a raw canvas ptr, using for ArkUI, should remove after rosen modifier provide drawing Canvas.
-    explicit Canvas(void* rawCanvas) : CoreCanvas(rawCanvas) {}
-    virtual ~Canvas();
+  void RemoveAll();
+  // constructor adopt a raw canvas ptr, using for ArkUI, should remove after
+  // rosen modifier provide drawing Canvas.
+  explicit Canvas(void *rawCanvas) : CoreCanvas(rawCanvas) {}
+  virtual ~Canvas();
 
-    /*
-     * @brief        Restores Canvas Matrix and clip value state to count.
-     * @param count  Depth of state stack to restore.
-     */
-    void RestoreToCount(uint32_t count);
+  /*
+   * @brief        Restores Canvas Matrix and clip value state to count.
+   * @param count  Depth of state stack to restore.
+   */
+  void RestoreToCount(uint32_t count);
 
-    virtual bool GetRecordingState() const;
+  virtual bool GetRecordingState() const;
 
-    virtual void SetRecordingState(bool flag);
+  virtual void SetRecordingState(bool flag);
 
-    virtual void SetOffscreen(bool isOffscreen);
+  virtual void SetOffscreen(bool isOffscreen);
 
-    virtual bool GetOffscreen() const;
+  virtual bool GetOffscreen() const;
 
-    virtual void SetUICapture(bool isUICapture);
+  virtual void SetUICapture(bool isUICapture);
 
-    virtual bool GetUICapture() const;
+  virtual bool GetUICapture() const;
+
 protected:
-    std::vector<Canvas*> pCanvasList_;
-    bool recordingState_ = false;
-    bool isOffscreen_ = false;
-    bool isUICapture_ = false;
+  std::vector<Canvas *> pCanvasList_;
+  bool recordingState_ = false;
+  bool isOffscreen_ = false;
+  bool isUICapture_ = false;
 };
 
 class DRAWING_API OverDrawCanvas : public Canvas {
 public:
-    OverDrawCanvas(std::shared_ptr<Drawing::Canvas> canvas)
-    {
-        BuildOverDraw(canvas);
-    }
-    virtual ~OverDrawCanvas() {}
-    virtual DrawingType GetDrawingType() const
-    {
-        return DrawingType::OVER_DRAW;
-    }
+  OverDrawCanvas(std::shared_ptr<Drawing::Canvas> canvas) {
+    BuildOverDraw(canvas);
+  }
+  virtual ~OverDrawCanvas() {}
+  virtual DrawingType GetDrawingType() const { return DrawingType::OVER_DRAW; }
 };
 
 class DRAWING_API NoDrawCanvas : public Canvas {
 public:
-    NoDrawCanvas(int32_t width, int32_t height)
-    {
-        BuildNoDraw(width, height);
-    }
-    ~NoDrawCanvas() override = default;
-    DrawingType GetDrawingType() const override
-    {
-        return DrawingType::NO_DRAW;
-    }
+  NoDrawCanvas(int32_t width, int32_t height) { BuildNoDraw(width, height); }
+  ~NoDrawCanvas() override = default;
+  DrawingType GetDrawingType() const override { return DrawingType::NO_DRAW; }
 };
 
 class AutoCanvasRestore {
 public:
-    AutoCanvasRestore(Canvas& canvas, bool doSave) : canvas_(canvas)
-    {
-        saveCount_ = canvas_.GetSaveCount();
-        if (doSave) {
-            canvas_.Save();
-        }
+  AutoCanvasRestore(Canvas &canvas, bool doSave) : canvas_(canvas) {
+    saveCount_ = canvas_.GetSaveCount();
+    if (doSave) {
+      canvas_.Save();
     }
-    ~AutoCanvasRestore()
-    {
-        canvas_.RestoreToCount(saveCount_);
-    }
+  }
+  ~AutoCanvasRestore() { canvas_.RestoreToCount(saveCount_); }
 
-    AutoCanvasRestore(AutoCanvasRestore&&) = delete;
-    AutoCanvasRestore(const AutoCanvasRestore&) = delete;
-    AutoCanvasRestore& operator=(AutoCanvasRestore&&) = delete;
-    AutoCanvasRestore& operator=(const AutoCanvasRestore&) = delete;
+  AutoCanvasRestore(AutoCanvasRestore &&) = delete;
+  AutoCanvasRestore(const AutoCanvasRestore &) = delete;
+  AutoCanvasRestore &operator=(AutoCanvasRestore &&) = delete;
+  AutoCanvasRestore &operator=(const AutoCanvasRestore &) = delete;
 
 private:
-    Canvas& canvas_;
-    uint32_t saveCount_;
+  Canvas &canvas_;
+  uint32_t saveCount_;
 };
 } // namespace Drawing
 } // namespace Rosen

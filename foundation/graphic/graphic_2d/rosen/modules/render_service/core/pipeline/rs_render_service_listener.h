@@ -15,9 +15,9 @@
 #ifndef RENDER_SERVICE_PIPELINE_RS_RENDER_SERVICE_LISTENER_H
 #define RENDER_SERVICE_PIPELINE_RS_RENDER_SERVICE_LISTENER_H
 
-#include <ibuffer_consumer_listener.h>
 #include "pipeline/rs_surface_render_node.h"
 #include "platform/common/rs_log.h"
+#include <ibuffer_consumer_listener.h>
 
 #include "rs_render_service.h"
 
@@ -25,15 +25,16 @@ namespace OHOS {
 namespace Rosen {
 class RSRenderServiceListener : public IBufferConsumerListener {
 public:
-    RSRenderServiceListener(std::weak_ptr<RSSurfaceRenderNode> surfaceRenderNode);
-    ~RSRenderServiceListener() override;
-    void OnBufferAvailable() override;
-    void OnTunnelHandleChange() override;
-    void OnCleanCache() override;
-    void OnGoBackground() override;
-    void OnTransformChange() override;
+  RSRenderServiceListener(std::weak_ptr<RSSurfaceRenderNode> surfaceRenderNode);
+  ~RSRenderServiceListener() override;
+  void OnBufferAvailable() override;
+  void OnTunnelHandleChange() override;
+  void OnCleanCache() override;
+  void OnGoBackground() override;
+  void OnTransformChange() override;
+
 private:
-    std::weak_ptr<RSSurfaceRenderNode> surfaceRenderNode_;
+  std::weak_ptr<RSSurfaceRenderNode> surfaceRenderNode_;
 };
 } // namespace Rosen
 } // namespace OHOS

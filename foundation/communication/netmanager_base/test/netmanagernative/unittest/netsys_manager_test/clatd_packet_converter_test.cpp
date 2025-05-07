@@ -25,8 +25,10 @@ namespace nmd {
 using namespace testing::ext;
 
 static constexpr const char *V4ADDR = "192.0.0.0";
-static constexpr const char *V6ADDR_UDP_ICMP = "2408:8456:3242:b272:28fb:90b4:fdc6:ce53";
-static constexpr const char *V6ADDR_TCP = "2408:8456:3226:d7a4:a265:ca6:72b2:3ef6";
+static constexpr const char *V6ADDR_UDP_ICMP =
+    "2408:8456:3242:b272:28fb:90b4:fdc6:ce53";
+static constexpr const char *V6ADDR_TCP =
+    "2408:8456:3226:d7a4:a265:ca6:72b2:3ef6";
 static constexpr const char *PREFIXADDR = "2407:c080:7ef:ffff::";
 
 // clang-format off
@@ -125,37 +127,40 @@ static const uint8_t V4_ICMP_PACKET_RX[] = {
 // clang-format on
 class ClatdPacketConverterTest : public ::testing::Test {
 public:
-    void SetUp() override;
-    void TearDown() override;
-    bool IsTranslatedPacketCorrect(std::vector<iovec> iovPackets, const uint8_t *packet);
+  void SetUp() override;
+  void TearDown() override;
+  bool IsTranslatedPacketCorrect(std::vector<iovec> iovPackets,
+                                 const uint8_t *packet);
 
-    in_addr v4Addr_;
-    in6_addr v6Addr_;
-    in6_addr prefixAddr_;
+  in_addr v4Addr_;
+  in6_addr v6Addr_;
+  in6_addr prefixAddr_;
 };
 
-void ClatdPacketConverterTest::SetUp()
-{
-    inet_pton(AF_INET, V4ADDR, &v4Addr_.s_addr);
-    inet_pton(AF_INET6, PREFIXADDR, &prefixAddr_);
+void ClatdPacketConverterTest::SetUp() {
+  inet_pton(AF_INET, V4ADDR, &v4Addr_.s_addr);
+  inet_pton(AF_INET6, PREFIXADDR, &prefixAddr_);
 }
 
 void ClatdPacketConverterTest::TearDown() {}
 
-bool ClatdPacketConverterTest::IsTranslatedPacketCorrect(std::vector<iovec> iovPackets, const uint8_t *packet)
-{
-    if (memcmp(iovPackets[CLATD_IPHDR].iov_base, packet, iovPackets[CLATD_IPHDR].iov_len) != 0) {
-        return false;
-    }
-    packet += iovPackets[CLATD_IPHDR].iov_len;
-    if (memcmp(iovPackets[CLATD_TPHDR].iov_base, packet, iovPackets[CLATD_TPHDR].iov_len) != 0) {
-        return false;
-    }
-    packet += iovPackets[CLATD_TPHDR].iov_len;
-    if (memcmp(iovPackets[CLATD_PAYLOAD].iov_base, packet, iovPackets[CLATD_PAYLOAD].iov_len) != 0) {
-        return false;
-    }
-    return true;
+bool ClatdPacketConverterTest::IsTranslatedPacketCorrect(
+    std::vector<iovec> iovPackets, const uint8_t *packet) {
+  if (memcmp(iovPackets[CLATD_IPHDR].iov_base, packet,
+             iovPackets[CLATD_IPHDR].iov_len) != 0) {
+    return false;
+  }
+  packet += iovPackets[CLATD_IPHDR].iov_len;
+  if (memcmp(iovPackets[CLATD_TPHDR].iov_base, packet,
+             iovPackets[CLATD_TPHDR].iov_len) != 0) {
+    return false;
+  }
+  packet += iovPackets[CLATD_TPHDR].iov_len;
+  if (memcmp(iovPackets[CLATD_PAYLOAD].iov_base, packet,
+             iovPackets[CLATD_PAYLOAD].iov_len) != 0) {
+    return false;
+  }
+  return true;
 }
 
 /**
@@ -163,18 +168,19 @@ bool ClatdPacketConverterTest::IsTranslatedPacketCorrect(std::vector<iovec> iovP
  * @tc.desc: Test ClatdPacketConverter translate ipv4 udp packet.
  * @tc.type: FUNC
  */
-HWTEST_F(ClatdPacketConverterTest, ClatdPacketConverterTranslateUdpTest001, TestSize.Level1)
-{
-    inet_pton(AF_INET6, V6ADDR_UDP_ICMP, &v6Addr_);
-    auto clatdPacketConverter = std::make_unique<ClatdPacketConverter>(
-        V4_UDP_PACKET_TX, sizeof(V4_UDP_PACKET_TX), CONVERT_FROM_V4_TO_V6, v4Addr_, v6Addr_, prefixAddr_);
-    EXPECT_EQ(clatdPacketConverter->ConvertPacket(false), NETMANAGER_SUCCESS);
+HWTEST_F(ClatdPacketConverterTest, ClatdPacketConverterTranslateUdpTest001,
+         TestSize.Level1) {
+  inet_pton(AF_INET6, V6ADDR_UDP_ICMP, &v6Addr_);
+  auto clatdPacketConverter = std::make_unique<ClatdPacketConverter>(
+      V4_UDP_PACKET_TX, sizeof(V4_UDP_PACKET_TX), CONVERT_FROM_V4_TO_V6,
+      v4Addr_, v6Addr_, prefixAddr_);
+  EXPECT_EQ(clatdPacketConverter->ConvertPacket(false), NETMANAGER_SUCCESS);
 
-    std::vector<iovec> iovPackets(CLATD_MAX);
-    int effectivePos = 0;
-    clatdPacketConverter->GetConvertedPacket(iovPackets, effectivePos);
+  std::vector<iovec> iovPackets(CLATD_MAX);
+  int effectivePos = 0;
+  clatdPacketConverter->GetConvertedPacket(iovPackets, effectivePos);
 
-    EXPECT_EQ(IsTranslatedPacketCorrect(iovPackets, V6_UDP_PACKET_TX), true);
+  EXPECT_EQ(IsTranslatedPacketCorrect(iovPackets, V6_UDP_PACKET_TX), true);
 }
 
 /**
@@ -182,18 +188,19 @@ HWTEST_F(ClatdPacketConverterTest, ClatdPacketConverterTranslateUdpTest001, Test
  * @tc.desc: Test ClatdPacketConverter translate ipv6 udp packet.
  * @tc.type: FUNC
  */
-HWTEST_F(ClatdPacketConverterTest, ClatdPacketConverterTranslateUdpTest002, TestSize.Level1)
-{
-    inet_pton(AF_INET6, V6ADDR_UDP_ICMP, &v6Addr_);
-    auto clatdPacketConverter = std::make_unique<ClatdPacketConverter>(
-        V6_UDP_PACKET_RX, sizeof(V6_UDP_PACKET_RX), CONVERT_FROM_V6_TO_V4, v4Addr_, v6Addr_, prefixAddr_);
-    EXPECT_EQ(clatdPacketConverter->ConvertPacket(false), NETMANAGER_SUCCESS);
+HWTEST_F(ClatdPacketConverterTest, ClatdPacketConverterTranslateUdpTest002,
+         TestSize.Level1) {
+  inet_pton(AF_INET6, V6ADDR_UDP_ICMP, &v6Addr_);
+  auto clatdPacketConverter = std::make_unique<ClatdPacketConverter>(
+      V6_UDP_PACKET_RX, sizeof(V6_UDP_PACKET_RX), CONVERT_FROM_V6_TO_V4,
+      v4Addr_, v6Addr_, prefixAddr_);
+  EXPECT_EQ(clatdPacketConverter->ConvertPacket(false), NETMANAGER_SUCCESS);
 
-    std::vector<iovec> iovPackets(CLATD_MAX);
-    int effectivePos = 0;
-    clatdPacketConverter->GetConvertedPacket(iovPackets, effectivePos);
+  std::vector<iovec> iovPackets(CLATD_MAX);
+  int effectivePos = 0;
+  clatdPacketConverter->GetConvertedPacket(iovPackets, effectivePos);
 
-    EXPECT_EQ(IsTranslatedPacketCorrect(iovPackets, V4_UDP_PACKET_RX), true);
+  EXPECT_EQ(IsTranslatedPacketCorrect(iovPackets, V4_UDP_PACKET_RX), true);
 }
 
 /**
@@ -201,18 +208,19 @@ HWTEST_F(ClatdPacketConverterTest, ClatdPacketConverterTranslateUdpTest002, Test
  * @tc.desc: Test ClatdPacketConverter translate ipv4 tcp packet.
  * @tc.type: FUNC
  */
-HWTEST_F(ClatdPacketConverterTest, ClatdPacketConverterTranslateTcpTest001, TestSize.Level1)
-{
-    inet_pton(AF_INET6, V6ADDR_TCP, &v6Addr_);
-    auto clatdPacketConverter = std::make_unique<ClatdPacketConverter>(
-        V4_TCP_PACKET_TX, sizeof(V4_TCP_PACKET_TX), CONVERT_FROM_V4_TO_V6, v4Addr_, v6Addr_, prefixAddr_);
-    EXPECT_EQ(clatdPacketConverter->ConvertPacket(false), NETMANAGER_SUCCESS);
+HWTEST_F(ClatdPacketConverterTest, ClatdPacketConverterTranslateTcpTest001,
+         TestSize.Level1) {
+  inet_pton(AF_INET6, V6ADDR_TCP, &v6Addr_);
+  auto clatdPacketConverter = std::make_unique<ClatdPacketConverter>(
+      V4_TCP_PACKET_TX, sizeof(V4_TCP_PACKET_TX), CONVERT_FROM_V4_TO_V6,
+      v4Addr_, v6Addr_, prefixAddr_);
+  EXPECT_EQ(clatdPacketConverter->ConvertPacket(false), NETMANAGER_SUCCESS);
 
-    std::vector<iovec> iovPackets(CLATD_MAX);
-    int effectivePos = 0;
-    clatdPacketConverter->GetConvertedPacket(iovPackets, effectivePos);
+  std::vector<iovec> iovPackets(CLATD_MAX);
+  int effectivePos = 0;
+  clatdPacketConverter->GetConvertedPacket(iovPackets, effectivePos);
 
-    EXPECT_EQ(IsTranslatedPacketCorrect(iovPackets, V6_TCP_PACKET_TX), true);
+  EXPECT_EQ(IsTranslatedPacketCorrect(iovPackets, V6_TCP_PACKET_TX), true);
 }
 
 /**
@@ -220,18 +228,19 @@ HWTEST_F(ClatdPacketConverterTest, ClatdPacketConverterTranslateTcpTest001, Test
  * @tc.desc: Test ClatdPacketConverter translate ipv6 tcp packet.
  * @tc.type: FUNC
  */
-HWTEST_F(ClatdPacketConverterTest, ClatdPacketConverterTranslateTcpTest002, TestSize.Level1)
-{
-    inet_pton(AF_INET6, V6ADDR_TCP, &v6Addr_);
-    auto clatdPacketConverter = std::make_unique<ClatdPacketConverter>(
-        V6_TCP_PACKET_RX, sizeof(V6_TCP_PACKET_RX), CONVERT_FROM_V6_TO_V4, v4Addr_, v6Addr_, prefixAddr_);
-    EXPECT_EQ(clatdPacketConverter->ConvertPacket(false), NETMANAGER_SUCCESS);
+HWTEST_F(ClatdPacketConverterTest, ClatdPacketConverterTranslateTcpTest002,
+         TestSize.Level1) {
+  inet_pton(AF_INET6, V6ADDR_TCP, &v6Addr_);
+  auto clatdPacketConverter = std::make_unique<ClatdPacketConverter>(
+      V6_TCP_PACKET_RX, sizeof(V6_TCP_PACKET_RX), CONVERT_FROM_V6_TO_V4,
+      v4Addr_, v6Addr_, prefixAddr_);
+  EXPECT_EQ(clatdPacketConverter->ConvertPacket(false), NETMANAGER_SUCCESS);
 
-    std::vector<iovec> iovPackets(CLATD_MAX);
-    int effectivePos = 0;
-    clatdPacketConverter->GetConvertedPacket(iovPackets, effectivePos);
+  std::vector<iovec> iovPackets(CLATD_MAX);
+  int effectivePos = 0;
+  clatdPacketConverter->GetConvertedPacket(iovPackets, effectivePos);
 
-    EXPECT_EQ(IsTranslatedPacketCorrect(iovPackets, V4_TCP_PACKET_RX), true);
+  EXPECT_EQ(IsTranslatedPacketCorrect(iovPackets, V4_TCP_PACKET_RX), true);
 }
 
 /**
@@ -239,18 +248,19 @@ HWTEST_F(ClatdPacketConverterTest, ClatdPacketConverterTranslateTcpTest002, Test
  * @tc.desc: Test ClatdPacketConverter translate ipv4 icmp packet.
  * @tc.type: FUNC
  */
-HWTEST_F(ClatdPacketConverterTest, ClatdPacketConverterTranslateIcmpTest001, TestSize.Level1)
-{
-    inet_pton(AF_INET6, V6ADDR_UDP_ICMP, &v6Addr_);
-    auto clatdPacketConverter = std::make_unique<ClatdPacketConverter>(
-        V4_ICMP_PACKET_TX, sizeof(V4_ICMP_PACKET_TX), CONVERT_FROM_V4_TO_V6, v4Addr_, v6Addr_, prefixAddr_);
-    EXPECT_EQ(clatdPacketConverter->ConvertPacket(false), NETMANAGER_SUCCESS);
+HWTEST_F(ClatdPacketConverterTest, ClatdPacketConverterTranslateIcmpTest001,
+         TestSize.Level1) {
+  inet_pton(AF_INET6, V6ADDR_UDP_ICMP, &v6Addr_);
+  auto clatdPacketConverter = std::make_unique<ClatdPacketConverter>(
+      V4_ICMP_PACKET_TX, sizeof(V4_ICMP_PACKET_TX), CONVERT_FROM_V4_TO_V6,
+      v4Addr_, v6Addr_, prefixAddr_);
+  EXPECT_EQ(clatdPacketConverter->ConvertPacket(false), NETMANAGER_SUCCESS);
 
-    std::vector<iovec> iovPackets(CLATD_MAX);
-    int effectivePos = 0;
-    clatdPacketConverter->GetConvertedPacket(iovPackets, effectivePos);
+  std::vector<iovec> iovPackets(CLATD_MAX);
+  int effectivePos = 0;
+  clatdPacketConverter->GetConvertedPacket(iovPackets, effectivePos);
 
-    EXPECT_EQ(IsTranslatedPacketCorrect(iovPackets, V6_ICMP_PACKET_TX), true);
+  EXPECT_EQ(IsTranslatedPacketCorrect(iovPackets, V6_ICMP_PACKET_TX), true);
 }
 
 /**
@@ -258,18 +268,19 @@ HWTEST_F(ClatdPacketConverterTest, ClatdPacketConverterTranslateIcmpTest001, Tes
  * @tc.desc: Test ClatdPacketConverter translate ipv6 icmp packet.
  * @tc.type: FUNC
  */
-HWTEST_F(ClatdPacketConverterTest, ClatdPacketConverterTranslateIcmpTest002, TestSize.Level1)
-{
-    inet_pton(AF_INET6, V6ADDR_UDP_ICMP, &v6Addr_);
-    auto clatdPacketConverter = std::make_unique<ClatdPacketConverter>(
-        V6_ICMP_PACKET_RX, sizeof(V6_ICMP_PACKET_RX), CONVERT_FROM_V6_TO_V4, v4Addr_, v6Addr_, prefixAddr_);
-    EXPECT_EQ(clatdPacketConverter->ConvertPacket(false), NETMANAGER_SUCCESS);
+HWTEST_F(ClatdPacketConverterTest, ClatdPacketConverterTranslateIcmpTest002,
+         TestSize.Level1) {
+  inet_pton(AF_INET6, V6ADDR_UDP_ICMP, &v6Addr_);
+  auto clatdPacketConverter = std::make_unique<ClatdPacketConverter>(
+      V6_ICMP_PACKET_RX, sizeof(V6_ICMP_PACKET_RX), CONVERT_FROM_V6_TO_V4,
+      v4Addr_, v6Addr_, prefixAddr_);
+  EXPECT_EQ(clatdPacketConverter->ConvertPacket(false), NETMANAGER_SUCCESS);
 
-    std::vector<iovec> iovPackets(CLATD_MAX);
-    int effectivePos = 0;
-    clatdPacketConverter->GetConvertedPacket(iovPackets, effectivePos);
+  std::vector<iovec> iovPackets(CLATD_MAX);
+  int effectivePos = 0;
+  clatdPacketConverter->GetConvertedPacket(iovPackets, effectivePos);
 
-    EXPECT_EQ(IsTranslatedPacketCorrect(iovPackets, V4_ICMP_PACKET_RX), true);
+  EXPECT_EQ(IsTranslatedPacketCorrect(iovPackets, V4_ICMP_PACKET_RX), true);
 }
 } // namespace nmd
 } // namespace OHOS

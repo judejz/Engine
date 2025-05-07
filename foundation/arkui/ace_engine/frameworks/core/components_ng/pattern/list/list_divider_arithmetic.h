@@ -21,141 +21,139 @@
 namespace OHOS::Ace::NG {
 using OHOS::Ace::NG::CustomAnimatableArithmetic;
 struct ListDivider {
-    bool isDelta = true;
-    OffsetF offset;
-    float length = 0.0f;
+  bool isDelta = true;
+  OffsetF offset;
+  float length = 0.0f;
 };
 using ListDividerMap = std::map<int32_t, ListDivider>;
 
 class RefDividerMap : public AceType {
-    DECLARE_ACE_TYPE(RefDividerMap, AceType);
+  DECLARE_ACE_TYPE(RefDividerMap, AceType);
+
 public:
-    void SetMap(const ListDividerMap& map)
-    {
-        refMap_ = map;
-        for (auto& div : refMap_) {
-            div.second.isDelta = false;
-        }
+  void SetMap(const ListDividerMap &map) {
+    refMap_ = map;
+    for (auto &div : refMap_) {
+      div.second.isDelta = false;
     }
-    const ListDividerMap& GetMap() const
-    {
-        return  refMap_;
-    }
+  }
+  const ListDividerMap &GetMap() const { return refMap_; }
+
 private:
-    ListDividerMap refMap_;
+  ListDividerMap refMap_;
 };
 
 class ListDividerArithmetic : public CustomAnimatableArithmetic {
-    DECLARE_ACE_TYPE(ListDividerArithmetic, CustomAnimatableArithmetic);
+  DECLARE_ACE_TYPE(ListDividerArithmetic, CustomAnimatableArithmetic);
+
 public:
-    ListDividerArithmetic() = default;
-    ~ListDividerArithmetic() override = default;
-   
-    ListDividerArithmetic(const ListDividerMap& dividerMap, RefPtr<RefDividerMap> ref)
-        : dividermap_(dividerMap), refDivider_(ref) {}
+  ListDividerArithmetic() = default;
+  ~ListDividerArithmetic() override = default;
 
-    RefPtr<CustomAnimatableArithmetic> Add(const RefPtr<CustomAnimatableArithmetic>& value) const override
-    {
-        return Calculate(value, true);
-    }
+  ListDividerArithmetic(const ListDividerMap &dividerMap,
+                        RefPtr<RefDividerMap> ref)
+      : dividermap_(dividerMap), refDivider_(ref) {}
 
-    RefPtr<CustomAnimatableArithmetic> Minus(const RefPtr<CustomAnimatableArithmetic>& value) const override
-    {
-        return Calculate(value, false);
-    }
+  RefPtr<CustomAnimatableArithmetic>
+  Add(const RefPtr<CustomAnimatableArithmetic> &value) const override {
+    return Calculate(value, true);
+  }
 
-    RefPtr<CustomAnimatableArithmetic> Multiply(const float scale) const override
-    {
-        if (!refDivider_) {
-            return {};
-        }
-        ListDividerMap result;
-        for (const auto& child : refDivider_->GetMap()) {
-            auto it = dividermap_.find(child.first);
-            if (it == dividermap_.end() || !it->second.isDelta) {
-                result.emplace(child.first, child.second);
-                continue;
-            }
-            ListDivider divider = {
-                .isDelta = true,
-                .offset = it->second.offset * scale,
-                .length = it->second.length * scale,
-            };
-            result.emplace(child.first, divider);
-        }
-        return MakeRefPtr<ListDividerArithmetic>(result, refDivider_);
-    }
+  RefPtr<CustomAnimatableArithmetic>
+  Minus(const RefPtr<CustomAnimatableArithmetic> &value) const override {
+    return Calculate(value, false);
+  }
 
-    bool IsEqual(const RefPtr<CustomAnimatableArithmetic>& value) const override
-    {
-        RefPtr<ListDividerArithmetic> rhs = AceType::DynamicCast<ListDividerArithmetic>(value);
-        if (!rhs) {
-            return false;
-        }
-        const ListDividerMap& another = rhs->GetDividerMap();
-        if (another.size() != dividermap_.size()) {
-            return false;
-        }
-        for (const auto& child : dividermap_) {
-            auto it = another.find(child.first);
-            if (it == another.end() || it->second.offset != child.second.offset ||
-                it->second.length != child.second.length) {
-                return false;
-            }
-        }
-        return true;
+  RefPtr<CustomAnimatableArithmetic>
+  Multiply(const float scale) const override {
+    if (!refDivider_) {
+      return {};
     }
+    ListDividerMap result;
+    for (const auto &child : refDivider_->GetMap()) {
+      auto it = dividermap_.find(child.first);
+      if (it == dividermap_.end() || !it->second.isDelta) {
+        result.emplace(child.first, child.second);
+        continue;
+      }
+      ListDivider divider = {
+          .isDelta = true,
+          .offset = it->second.offset * scale,
+          .length = it->second.length * scale,
+      };
+      result.emplace(child.first, divider);
+    }
+    return MakeRefPtr<ListDividerArithmetic>(result, refDivider_);
+  }
 
-    ListDividerMap GetDividerMap() const
-    {
-        return dividermap_;
+  bool IsEqual(const RefPtr<CustomAnimatableArithmetic> &value) const override {
+    RefPtr<ListDividerArithmetic> rhs =
+        AceType::DynamicCast<ListDividerArithmetic>(value);
+    if (!rhs) {
+      return false;
     }
+    const ListDividerMap &another = rhs->GetDividerMap();
+    if (another.size() != dividermap_.size()) {
+      return false;
+    }
+    for (const auto &child : dividermap_) {
+      auto it = another.find(child.first);
+      if (it == another.end() || it->second.offset != child.second.offset ||
+          it->second.length != child.second.length) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  ListDividerMap GetDividerMap() const { return dividermap_; }
 
 private:
-    RefPtr<CustomAnimatableArithmetic> Calculate(const RefPtr<CustomAnimatableArithmetic>& value, bool isAdd) const
-    {
-        if (!refDivider_) {
-            return {};
-        }
-        RefPtr<ListDividerArithmetic> rhs = AceType::DynamicCast<ListDividerArithmetic>(value);
-        if (!rhs) {
-            return {};
-        }
-        const ListDividerMap& another = rhs->GetDividerMap();
-        ListDividerMap result;
-        for (const auto& child : refDivider_->GetMap()) {
-            auto it1 = dividermap_.find(child.first);
-            if (it1 == dividermap_.end() || !it1->second.isDelta) {
-                result.emplace(child.first, child.second);
-                continue;
-            }
-            auto it2 = another.find(child.first);
-            if (it2 == another.end() || !it2->second.isDelta) {
-                result.emplace(child.first, child.second);
-                continue;
-            }
-            if (isAdd) {
-                ListDivider divider = {
-                    .isDelta = true,
-                    .offset = it1->second.offset + it2->second.offset,
-                    .length = it1->second.length + it2->second.length,
-                };
-                result.emplace(child.first, divider);
-            } else {
-                ListDivider divider = {
-                    .isDelta = true,
-                    .offset = it1->second.offset - it2->second.offset,
-                    .length = it1->second.length - it2->second.length,
-                };
-                result.emplace(child.first, divider);
-            }
-        }
-        return MakeRefPtr<ListDividerArithmetic>(result, refDivider_);
+  RefPtr<CustomAnimatableArithmetic>
+  Calculate(const RefPtr<CustomAnimatableArithmetic> &value, bool isAdd) const {
+    if (!refDivider_) {
+      return {};
     }
-    ListDividerMap dividermap_;
-    RefPtr<RefDividerMap> refDivider_;
+    RefPtr<ListDividerArithmetic> rhs =
+        AceType::DynamicCast<ListDividerArithmetic>(value);
+    if (!rhs) {
+      return {};
+    }
+    const ListDividerMap &another = rhs->GetDividerMap();
+    ListDividerMap result;
+    for (const auto &child : refDivider_->GetMap()) {
+      auto it1 = dividermap_.find(child.first);
+      if (it1 == dividermap_.end() || !it1->second.isDelta) {
+        result.emplace(child.first, child.second);
+        continue;
+      }
+      auto it2 = another.find(child.first);
+      if (it2 == another.end() || !it2->second.isDelta) {
+        result.emplace(child.first, child.second);
+        continue;
+      }
+      if (isAdd) {
+        ListDivider divider = {
+            .isDelta = true,
+            .offset = it1->second.offset + it2->second.offset,
+            .length = it1->second.length + it2->second.length,
+        };
+        result.emplace(child.first, divider);
+      } else {
+        ListDivider divider = {
+            .isDelta = true,
+            .offset = it1->second.offset - it2->second.offset,
+            .length = it1->second.length - it2->second.length,
+        };
+        result.emplace(child.first, divider);
+      }
+    }
+    return MakeRefPtr<ListDividerArithmetic>(result, refDivider_);
+  }
+  ListDividerMap dividermap_;
+  RefPtr<RefDividerMap> refDivider_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(ListDividerArithmetic);
+  ACE_DISALLOW_COPY_AND_MOVE(ListDividerArithmetic);
 };
 } // namespace OHOS::Ace::NG
 

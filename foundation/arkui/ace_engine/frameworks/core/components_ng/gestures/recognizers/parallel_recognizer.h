@@ -25,53 +25,51 @@
 namespace OHOS::Ace::NG {
 
 // ParallelRecognizer identifies events in parallel recognizers.
-// For long press and double click, see: LongPressRecognizer and DoubleClickRecognizer.
+// For long press and double click, see: LongPressRecognizer and
+// DoubleClickRecognizer.
 class ACE_EXPORT ParallelRecognizer : public RecognizerGroup {
-    DECLARE_ACE_TYPE(ParallelRecognizer, RecognizerGroup);
+  DECLARE_ACE_TYPE(ParallelRecognizer, RecognizerGroup);
 
 public:
-    explicit ParallelRecognizer(const std::vector<RefPtr<NGGestureRecognizer>>& recognizers)
-        : RecognizerGroup(recognizers)
-    {}
+  explicit ParallelRecognizer(
+      const std::vector<RefPtr<NGGestureRecognizer>> &recognizers)
+      : RecognizerGroup(recognizers) {}
 
-    explicit ParallelRecognizer(std::list<RefPtr<NGGestureRecognizer>>&& recognizers)
-        : RecognizerGroup(std::move(recognizers))
-    {}
+  explicit ParallelRecognizer(
+      std::list<RefPtr<NGGestureRecognizer>> &&recognizers)
+      : RecognizerGroup(std::move(recognizers)) {}
 
-    ~ParallelRecognizer() override = default;
+  ~ParallelRecognizer() override = default;
 
-    void OnAccepted() override;
-    void OnRejected() override;
-    void OnPending() override;
-    void OnBlocked() override;
+  void OnAccepted() override;
+  void OnRejected() override;
+  void OnPending() override;
+  void OnBlocked() override;
 
-    bool HandleEvent(const TouchEvent& point) override;
-    bool HandleEvent(const AxisEvent& event) override;
-    GestureMode GetGestureMode() const override
-    {
-        return GestureMode::Parallel;
-    }
+  bool HandleEvent(const TouchEvent &point) override;
+  bool HandleEvent(const AxisEvent &event) override;
+  GestureMode GetGestureMode() const override { return GestureMode::Parallel; }
 
-    void CleanRecognizerState() override;
-    void ForceCleanRecognizer() override;
+  void CleanRecognizerState() override;
+  void ForceCleanRecognizer() override;
 
 private:
-    void HandleTouchDownEvent(const TouchEvent& event) override {};
-    void HandleTouchUpEvent(const TouchEvent& event) override {};
-    void HandleTouchMoveEvent(const TouchEvent& event) override {};
-    void HandleTouchCancelEvent(const TouchEvent& event) override {};
+  void HandleTouchDownEvent(const TouchEvent &event) override{};
+  void HandleTouchUpEvent(const TouchEvent &event) override{};
+  void HandleTouchMoveEvent(const TouchEvent &event) override{};
+  void HandleTouchCancelEvent(const TouchEvent &event) override{};
 
-    void BatchAdjudicate(const RefPtr<NGGestureRecognizer>& recognizer, GestureDisposal disposal) override;
+  void BatchAdjudicate(const RefPtr<NGGestureRecognizer> &recognizer,
+                       GestureDisposal disposal) override;
 
-    bool ReconcileFrom(const RefPtr<NGGestureRecognizer>& recognizer) override;
+  bool ReconcileFrom(const RefPtr<NGGestureRecognizer> &recognizer) override;
 
-    void OnResetStatus() override
-    {
-        RecognizerGroup::OnResetStatus();
-        currentBatchRecognizer_.Reset();
-    }
+  void OnResetStatus() override {
+    RecognizerGroup::OnResetStatus();
+    currentBatchRecognizer_.Reset();
+  }
 
-    RefPtr<NGGestureRecognizer> currentBatchRecognizer_;
+  RefPtr<NGGestureRecognizer> currentBatchRecognizer_;
 };
 
 } // namespace OHOS::Ace::NG

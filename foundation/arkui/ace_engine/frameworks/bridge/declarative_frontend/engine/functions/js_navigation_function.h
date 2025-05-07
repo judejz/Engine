@@ -23,66 +23,62 @@
 namespace OHOS::Ace::Framework {
 
 class JsNavigationFunction : public JsFunction {
-    DECLARE_ACE_TYPE(JsNavigationFunction, JsFunction)
+  DECLARE_ACE_TYPE(JsNavigationFunction, JsFunction)
 
 public:
-    explicit JsNavigationFunction(const JSRef<JSFunc>& jsFunction) : JsFunction(JSRef<JSObject>(), jsFunction) {}
+  explicit JsNavigationFunction(const JSRef<JSFunc> &jsFunction)
+      : JsFunction(JSRef<JSObject>(), jsFunction) {}
 
-    static void JSBind(BindingTarget globalObj);
+  static void JSBind(BindingTarget globalObj);
 
-    ~JsNavigationFunction() override {};
+  ~JsNavigationFunction() override{};
 
-    void Execute() override
-    {
-        ExecuteJS();
-    }
+  void Execute() override { ExecuteJS(); }
 
-    JSRef<JSVal> Execute(RefPtr<NG::NavDestinationContext> from,
-        RefPtr<NG::NavDestinationContext> to, NG::NavigationOperation operation);
+  JSRef<JSVal> Execute(RefPtr<NG::NavDestinationContext> from,
+                       RefPtr<NG::NavDestinationContext> to,
+                       NG::NavigationOperation operation);
 
-    void Execute(const RefPtr<NG::NavigationTransitionProxy>& proxy);
+  void Execute(const RefPtr<NG::NavigationTransitionProxy> &proxy);
 };
 
 class JsNavigationTransitionProxy : public Referenced {
 public:
-    static void JSBind(BindingTarget globalObj);
+  static void JSBind(BindingTarget globalObj);
 
-    void SetFromContentInfo(const JSCallbackInfo& info);
+  void SetFromContentInfo(const JSCallbackInfo &info);
 
-    void GetFromContentInfo(const JSCallbackInfo& info);
+  void GetFromContentInfo(const JSCallbackInfo &info);
 
-    void SetToContentInfo(const JSCallbackInfo& info);
+  void SetToContentInfo(const JSCallbackInfo &info);
 
-    void GetToContentInfo(const JSCallbackInfo& info);
+  void GetToContentInfo(const JSCallbackInfo &info);
 
-    void SetProxy(const RefPtr<NG::NavigationTransitionProxy>& proxy)
-    {
-        proxy_ = proxy;
-    }
+  void SetProxy(const RefPtr<NG::NavigationTransitionProxy> &proxy) {
+    proxy_ = proxy;
+  }
 
-    RefPtr<NG::NavigationTransitionProxy> GetProxy() const
-    {
-        return proxy_;
-    }
+  RefPtr<NG::NavigationTransitionProxy> GetProxy() const { return proxy_; }
 
-    void FinishTransition(const JSCallbackInfo& info);
+  void FinishTransition(const JSCallbackInfo &info);
 
-    static JSRef<JSVal> ConvertContentInfo(RefPtr<NG::NavDestinationContext> info);
+  static JSRef<JSVal>
+  ConvertContentInfo(RefPtr<NG::NavDestinationContext> info);
 
-    void SetInteractive(const JSCallbackInfo& info);
+  void SetInteractive(const JSCallbackInfo &info);
 
-    void GetInteractive(const JSCallbackInfo& info);
+  void GetInteractive(const JSCallbackInfo &info);
 
-    void CancelAnimation(const JSCallbackInfo& info);
+  void CancelAnimation(const JSCallbackInfo &info);
 
-    void UpdateTransition(const JSCallbackInfo& info);
+  void UpdateTransition(const JSCallbackInfo &info);
 
 private:
-    static void Constructor(const JSCallbackInfo& args);
+  static void Constructor(const JSCallbackInfo &args);
 
-    static void Destructor(JsNavigationTransitionProxy* proxy);
+  static void Destructor(JsNavigationTransitionProxy *proxy);
 
-    RefPtr<NG::NavigationTransitionProxy> proxy_;
+  RefPtr<NG::NavigationTransitionProxy> proxy_;
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_NAVIGATION_FUNCTION_H

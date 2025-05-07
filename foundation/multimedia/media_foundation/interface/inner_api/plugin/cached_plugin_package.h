@@ -16,12 +16,12 @@
 #ifndef HISTREAMER_CACHED_PLUGIN_PACKAGE_H
 #define HISTREAMER_CACHED_PLUGIN_PACKAGE_H
 
-#include <vector>
-#include "plugin_package.h"
+#include "osal/task/autolock.h"
+#include "osal/task/mutex.h"
 #include "plugin_base.h"
 #include "plugin_list.h"
-#include "osal/task/mutex.h"
-#include "osal/task/autolock.h"
+#include "plugin_package.h"
+#include <vector>
 
 namespace OHOS {
 namespace Media {
@@ -29,12 +29,13 @@ namespace Plugins {
 
 class CachedPluginPackage {
 public:
-    std::shared_ptr<PluginBase> CreatePlugin(PluginDescription pluginDescription);
-    std::shared_ptr<PluginDefBase> GetPluginDef(PluginDescription pluginDescription);
+  std::shared_ptr<PluginBase> CreatePlugin(PluginDescription pluginDescription);
+  std::shared_ptr<PluginDefBase>
+  GetPluginDef(PluginDescription pluginDescription);
 
 private:
-    std::vector<std::shared_ptr<PluginPackage>> pluginPackageList_;
-    Mutex pluginMutex_;
+  std::vector<std::shared_ptr<PluginPackage>> pluginPackageList_;
+  Mutex pluginMutex_;
 };
 } // namespace Plugins
 } // namespace Media

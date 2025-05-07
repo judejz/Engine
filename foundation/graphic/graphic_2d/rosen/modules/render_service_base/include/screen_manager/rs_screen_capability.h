@@ -30,43 +30,47 @@ namespace OHOS {
 namespace Rosen {
 class RSB_EXPORT RSScreenCapability : public Parcelable {
 public:
-    RSScreenCapability() = default;
-    RSScreenCapability(std::string name, ScreenInterfaceType type, uint32_t phyWidth,
-        uint32_t phyHeight, uint32_t supportLayers, uint32_t virtualDispCount,
-        bool supportWriteBack, const std::vector<RSScreenProps>& props);
-    ~RSScreenCapability() = default;
-    [[nodiscard]] static RSScreenCapability* Unmarshalling(Parcel &parcel);
-    bool Marshalling(Parcel &parcel) const override;
+  RSScreenCapability() = default;
+  RSScreenCapability(std::string name, ScreenInterfaceType type,
+                     uint32_t phyWidth, uint32_t phyHeight,
+                     uint32_t supportLayers, uint32_t virtualDispCount,
+                     bool supportWriteBack,
+                     const std::vector<RSScreenProps> &props);
+  ~RSScreenCapability() = default;
+  [[nodiscard]] static RSScreenCapability *Unmarshalling(Parcel &parcel);
+  bool Marshalling(Parcel &parcel) const override;
 
-    void SetName(const std::string& name);
-    void SetType(ScreenInterfaceType type);
-    void SetPhyWidth(uint32_t phyWidth);
-    void SetPhyHeight(uint32_t phyHeight);
-    void SetSupportLayers(uint32_t supportLayers);
-    void SetVirtualDispCount(uint32_t virtualDispCount);
-    void SetSupportWriteBack(bool supportWriteBack);
-    void SetProps(const std::vector<RSScreenProps>& props);
+  void SetName(const std::string &name);
+  void SetType(ScreenInterfaceType type);
+  void SetPhyWidth(uint32_t phyWidth);
+  void SetPhyHeight(uint32_t phyHeight);
+  void SetSupportLayers(uint32_t supportLayers);
+  void SetVirtualDispCount(uint32_t virtualDispCount);
+  void SetSupportWriteBack(bool supportWriteBack);
+  void SetProps(const std::vector<RSScreenProps> &props);
 
-    const std::string& GetName() const;
-    ScreenInterfaceType GetType() const;
-    uint32_t GetPhyWidth() const;
-    uint32_t GetPhyHeight() const;
-    uint32_t GetSupportLayers() const;
-    uint32_t GetVirtualDispCount() const;
-    bool GetSupportWriteBack() const;
-    const std::vector<RSScreenProps>& GetProps() const;
+  const std::string &GetName() const;
+  ScreenInterfaceType GetType() const;
+  uint32_t GetPhyWidth() const;
+  uint32_t GetPhyHeight() const;
+  uint32_t GetSupportLayers() const;
+  uint32_t GetVirtualDispCount() const;
+  bool GetSupportWriteBack() const;
+  const std::vector<RSScreenProps> &GetProps() const;
 
 private:
-    bool WriteVector(const std::vector<RSScreenProps>& props, Parcel &parcel) const;
-    static bool ReadVector(std::vector<RSScreenProps>& unmarProps, uint32_t unmarPropCount, Parcel &parcel);
-    std::string name_;
-    ScreenInterfaceType type_ = DISP_INVALID;
-    uint32_t phyWidth_ = 0;
-    uint32_t phyHeight_ = 0;
-    uint32_t supportLayers_ = 0;
-    uint32_t virtualDispCount_ = 0;
-    bool supportWriteBack_ = false;
-    std::vector<RSScreenProps> props_;
+  bool WriteVector(const std::vector<RSScreenProps> &props,
+                   Parcel &parcel) const;
+  static bool ReadVector(std::vector<RSScreenProps> &unmarProps,
+                         uint32_t unmarPropCount, Parcel &parcel);
+  std::string name_;
+  ScreenInterfaceType type_ = DISP_INVALID;
+  uint32_t phyWidth_ = 0;
+  uint32_t phyHeight_ = 0;
+  uint32_t supportLayers_ = 0;
+  uint32_t virtualDispCount_ = 0;
+  bool supportWriteBack_ = false;
+  std::vector<RSScreenProps> props_;
 };
 } // namespace Rosen
 } // namespace OHOS

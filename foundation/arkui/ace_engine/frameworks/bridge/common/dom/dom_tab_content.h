@@ -23,38 +23,35 @@
 namespace OHOS::Ace::Framework {
 
 class DOMTabContent final : public DOMNode {
-    DECLARE_ACE_TYPE(DOMTabContent, DOMNode);
+  DECLARE_ACE_TYPE(DOMTabContent, DOMNode);
 
 public:
-    DOMTabContent(NodeId nodeId, const std::string& nodeName);
-    ~DOMTabContent() override = default;
+  DOMTabContent(NodeId nodeId, const std::string &nodeName);
+  ~DOMTabContent() override = default;
 
-    RefPtr<Component> GetSpecializedComponent() override
-    {
-        return tabContentChild_;
-    }
+  RefPtr<Component> GetSpecializedComponent() override {
+    return tabContentChild_;
+  }
 
-    void SetVertical(bool vertical_)
-    {
-        tabContentChild_->SetVertical(vertical_);
-    }
+  void SetVertical(bool vertical_) { tabContentChild_->SetVertical(vertical_); }
 
 protected:
-    void OnMounted(const RefPtr<DOMNode>& parentNode) override;
-    void OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot) override;
-    void OnChildNodeRemoved(const RefPtr<DOMNode>& child) override;
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    void PrepareSpecializedComponent() override;
+  void OnMounted(const RefPtr<DOMNode> &parentNode) override;
+  void OnChildNodeAdded(const RefPtr<DOMNode> &child, int32_t slot) override;
+  void OnChildNodeRemoved(const RefPtr<DOMNode> &child) override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  void PrepareSpecializedComponent() override;
 
 private:
-    RefPtr<TabContentComponent> tabContentChild_;
-    EventMarker changeEventId_;
-    uint32_t index_ = 0;
-    uint32_t controllerId_ = 0;
-    bool scrollable_ = true;
-    bool vertical_ = false;
+  RefPtr<TabContentComponent> tabContentChild_;
+  EventMarker changeEventId_;
+  uint32_t index_ = 0;
+  uint32_t controllerId_ = 0;
+  bool scrollable_ = true;
+  bool vertical_ = false;
 
-    void PrepareChangeListener(const RefPtr<DOMTabs>& parentNode);
+  void PrepareChangeListener(const RefPtr<DOMTabs> &parentNode);
 };
 
 } // namespace OHOS::Ace::Framework

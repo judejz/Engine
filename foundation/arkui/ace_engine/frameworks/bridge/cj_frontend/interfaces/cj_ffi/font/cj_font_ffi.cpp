@@ -21,33 +21,33 @@ using namespace OHOS::Ace;
 using namespace OHOS::Ace::Framework;
 
 extern "C" {
-void FfiFontManagerRegisterFont(const char* familyName, const char* familySrc)
-{
-    auto frontend = AceType::DynamicCast<CJFrontendAbstract>(Utils::GetCurrentFrontend());
-    if (!frontend) {
-        LOGE("Can not get frontend.");
-        return;
-    }
-    frontend->RegisterFont(familyName, familySrc);
+void FfiFontManagerRegisterFont(const char *familyName, const char *familySrc) {
+  auto frontend =
+      AceType::DynamicCast<CJFrontendAbstract>(Utils::GetCurrentFrontend());
+  if (!frontend) {
+    LOGE("Can not get frontend.");
+    return;
+  }
+  frontend->RegisterFont(familyName, familySrc);
 }
 
-VectorStringHandle FfiFontManagerGetSystemFontList()
-{
-    auto frontend = AceType::DynamicCast<CJFrontendAbstract>(Utils::GetCurrentFrontend());
-    if (!frontend) {
-        LOGE("Can not get frontend.");
-        return nullptr;
-    }
-    return frontend->GetSystemFontList();
+VectorStringHandle FfiFontManagerGetSystemFontList() {
+  auto frontend =
+      AceType::DynamicCast<CJFrontendAbstract>(Utils::GetCurrentFrontend());
+  if (!frontend) {
+    LOGE("Can not get frontend.");
+    return nullptr;
+  }
+  return frontend->GetSystemFontList();
 }
 
-NativeOptionFontInfo FfiFontManagerGetFontByName(const char* fontName)
-{
-    auto frontend = AceType::DynamicCast<CJFrontendAbstract>(Utils::GetCurrentFrontend());
-    if (!frontend) {
-        LOGE("Can not get frontend.");
-        return NativeOptionFontInfo { .hasValue = false, .info = nullptr };
-    }
-    return frontend->GetSystemFont(fontName);
+NativeOptionFontInfo FfiFontManagerGetFontByName(const char *fontName) {
+  auto frontend =
+      AceType::DynamicCast<CJFrontendAbstract>(Utils::GetCurrentFrontend());
+  if (!frontend) {
+    LOGE("Can not get frontend.");
+    return NativeOptionFontInfo{.hasValue = false, .info = nullptr};
+  }
+  return frontend->GetSystemFont(fontName);
 }
 }

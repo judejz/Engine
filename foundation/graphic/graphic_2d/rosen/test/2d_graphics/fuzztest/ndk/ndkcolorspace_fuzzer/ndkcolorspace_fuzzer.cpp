@@ -32,22 +32,22 @@ constexpr size_t DATA_MIN_SIZE = 2;
 
 namespace Drawing {
 
-void NativeDrawingColorSpaceTest(const uint8_t* data, size_t size)
-{
-    if (data == nullptr || size < DATA_MIN_SIZE) {
-        return;
-    }
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+void NativeDrawingColorSpaceTest(const uint8_t *data, size_t size) {
+  if (data == nullptr || size < DATA_MIN_SIZE) {
+    return;
+  }
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    OH_Drawing_ColorSpace* colorSpaceOne = OH_Drawing_ColorSpaceCreateSrgb();
-    OH_Drawing_ColorSpace* colorSpaceTwo = OH_Drawing_ColorSpaceCreateSrgbLinear();
+  OH_Drawing_ColorSpace *colorSpaceOne = OH_Drawing_ColorSpaceCreateSrgb();
+  OH_Drawing_ColorSpace *colorSpaceTwo =
+      OH_Drawing_ColorSpaceCreateSrgbLinear();
 
-    OH_Drawing_ColorSpaceDestroy(colorSpaceOne);
-    OH_Drawing_ColorSpaceDestroy(colorSpaceTwo);
-    OH_Drawing_ColorSpaceDestroy(nullptr);
+  OH_Drawing_ColorSpaceDestroy(colorSpaceOne);
+  OH_Drawing_ColorSpaceDestroy(colorSpaceTwo);
+  OH_Drawing_ColorSpaceDestroy(nullptr);
 }
 
 } // namespace Drawing
@@ -55,9 +55,8 @@ void NativeDrawingColorSpaceTest(const uint8_t* data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::Drawing::NativeDrawingColorSpaceTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::Drawing::NativeDrawingColorSpaceTest(data, size);
+  return 0;
 }

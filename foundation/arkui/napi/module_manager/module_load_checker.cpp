@@ -18,29 +18,29 @@
 #include "utils/log.h"
 
 bool ModuleLoadChecker::CheckModuleLoadable(
-    const char* moduleName, std::unique_ptr<ApiAllowListChecker>& apiAllowListChecker)
-{
-    std::shared_lock lock(moduleCheckerDelegateMutex_);
-    apiAllowListChecker = nullptr;
-    if (!moduleCheckerDelegate_) {
-        HILOG_DEBUG("Not check moduleLoadable, moduleCheckerDelegate_ not set");
-        return true;
-    }
-    return moduleCheckerDelegate_->CheckModuleLoadable(moduleName, apiAllowListChecker);
+    const char *moduleName,
+    std::unique_ptr<ApiAllowListChecker> &apiAllowListChecker) {
+  std::shared_lock lock(moduleCheckerDelegateMutex_);
+  apiAllowListChecker = nullptr;
+  if (!moduleCheckerDelegate_) {
+    HILOG_DEBUG("Not check moduleLoadable, moduleCheckerDelegate_ not set");
+    return true;
+  }
+  return moduleCheckerDelegate_->CheckModuleLoadable(moduleName,
+                                                     apiAllowListChecker);
 }
 
-bool ModuleLoadChecker::DiskCheckOnly()
-{
-    std::shared_lock lock(moduleCheckerDelegateMutex_);
-    if (!moduleCheckerDelegate_) {
-        HILOG_DEBUG("Not check moduleLoadable, moduleCheckerDelegate_ not set");
-        return true;
-    }
-    return moduleCheckerDelegate_->DiskCheckOnly();
+bool ModuleLoadChecker::DiskCheckOnly() {
+  std::shared_lock lock(moduleCheckerDelegateMutex_);
+  if (!moduleCheckerDelegate_) {
+    HILOG_DEBUG("Not check moduleLoadable, moduleCheckerDelegate_ not set");
+    return true;
+  }
+  return moduleCheckerDelegate_->DiskCheckOnly();
 }
 
-void ModuleLoadChecker::SetDelegate(const std::shared_ptr<ModuleCheckerDelegate>& moduleCheckerDelegate)
-{
-    std::lock_guard lock(moduleCheckerDelegateMutex_);
-    moduleCheckerDelegate_ = moduleCheckerDelegate;
+void ModuleLoadChecker::SetDelegate(
+    const std::shared_ptr<ModuleCheckerDelegate> &moduleCheckerDelegate) {
+  std::lock_guard lock(moduleCheckerDelegateMutex_);
+  moduleCheckerDelegate_ = moduleCheckerDelegate;
 }

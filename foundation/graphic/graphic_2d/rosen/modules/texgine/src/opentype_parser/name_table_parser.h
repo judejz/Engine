@@ -25,30 +25,30 @@ namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
 struct NameRecord {
-    OpenTypeBasicType::Uint16 platformId;
-    OpenTypeBasicType::Uint16 encodingId;
-    OpenTypeBasicType::Uint16 languageId;
-    OpenTypeBasicType::Uint16 nameId;
-    OpenTypeBasicType::Uint16 length;
-    OpenTypeBasicType::Uint16 stringOffset;
+  OpenTypeBasicType::Uint16 platformId;
+  OpenTypeBasicType::Uint16 encodingId;
+  OpenTypeBasicType::Uint16 languageId;
+  OpenTypeBasicType::Uint16 nameId;
+  OpenTypeBasicType::Uint16 length;
+  OpenTypeBasicType::Uint16 stringOffset;
 };
 
 struct NameTable {
-    OpenTypeBasicType::Uint16 version;
-    OpenTypeBasicType::Uint16 count;
-    OpenTypeBasicType::Uint16 storageOffset;
-    struct NameRecord nameRecord[];
+  OpenTypeBasicType::Uint16 version;
+  OpenTypeBasicType::Uint16 count;
+  OpenTypeBasicType::Uint16 storageOffset;
+  struct NameRecord nameRecord[];
 };
 
 class NameTableParser {
 public:
-    NameTableParser(const char* data, int32_t size) : data_(data), size_(size) {}
-    static const struct NameTable* Parse(const char* data, int32_t size);
-    void Dump() const;
+  NameTableParser(const char *data, int32_t size) : data_(data), size_(size) {}
+  static const struct NameTable *Parse(const char *data, int32_t size);
+  void Dump() const;
 
 private:
-    const char* data_ = nullptr;
-    int32_t size_ = 0;
+  const char *data_ = nullptr;
+  int32_t size_ = 0;
 };
 } // namespace TextEngine
 } // namespace Rosen

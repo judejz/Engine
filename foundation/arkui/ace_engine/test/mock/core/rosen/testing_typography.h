@@ -22,128 +22,118 @@
 #include "testing_typography_properties.h"
 
 namespace OHOS::Ace::Testing {
-enum class WordBreakType { WordBreakTypeNormal = 0, WordBreakTypeBreakAll, WordBreakTypeBreakWord };
+enum class WordBreakType {
+  WordBreakTypeNormal = 0,
+  WordBreakTypeBreakAll,
+  WordBreakTypeBreakWord
+};
 
 enum class TextAlign {
-    LEFT = 0,
-    RIGHT,
-    CENTER,
-    JUSTIFY,
-    START,
-    END,
+  LEFT = 0,
+  RIGHT,
+  CENTER,
+  JUSTIFY,
+  START,
+  END,
 };
 
 enum class EllipsisMode {
-    HEAD,
-    MIDDLE,
-    TAIL,
+  HEAD,
+  MIDDLE,
+  TAIL,
 };
 
 class TestingTypography {
 public:
-    TestingTypography() = default;
-    virtual ~TestingTypography() = default;
+  TestingTypography() = default;
+  virtual ~TestingTypography() = default;
 
-    virtual double GetHeight()
-    {
-        return 1.0;
-    }
+  virtual double GetHeight() { return 1.0; }
 
-    virtual void Layout(double width) {}
+  virtual void Layout(double width) {}
 
-    virtual double GetMaxIntrinsicWidth()
-    {
-        return 1.0;
-    }
+  virtual double GetMaxIntrinsicWidth() { return 1.0; }
 
-    virtual double GetMaxWidth()
-    {
-        return 1.0;
-    }
+  virtual double GetMaxWidth() { return 1.0; }
 
 #ifndef USE_GRAPHIC_TEXT_GINE
-    virtual double GetLongestLine()
+  virtual double GetLongestLine()
 #else
-    virtual double GetActualWidth()
+  virtual double GetActualWidth()
 #endif
-    {
-        return 1.0;
-    }
+  {
+    return 1.0;
+  }
 
-    virtual double GetMinIntrinsicWidth()
-    {
-        return 1.0;
-    }
+  virtual double GetMinIntrinsicWidth() { return 1.0; }
 
-    virtual size_t GetLineCount()
-    {
-        return 1;
-    }
+  virtual size_t GetLineCount() { return 1; }
 
-    virtual void Paint(TestingCanvas* canvas, double x, double y) {}
+  virtual void Paint(TestingCanvas *canvas, double x, double y) {}
 
 #ifndef USE_GRAPHIC_TEXT_GINE
-    virtual std::vector<TestingTypographyProperties::TextBox> GetRectsForRange(size_t /* start */, size_t /* end */,
-        TestingTypographyProperties::RectHeightStyle /* height */,
-        TestingTypographyProperties::RectWidthStyle /* width */)
+  virtual std::vector<TestingTypographyProperties::TextBox>
+  GetRectsForRange(size_t /* start */, size_t /* end */,
+                   TestingTypographyProperties::RectHeightStyle /* height */,
+                   TestingTypographyProperties::RectWidthStyle /* width */)
 #else
-    virtual std::vector<TestingTypographyProperties::TextRect> GetTextRectsByBoundary(size_t /* start */,
-        size_t /* end */, TestingTypographyProperties::TextRectHeightStyle /* height */,
-        TestingTypographyProperties::TextRectWidthStyle /* width */)
+  virtual std::vector<TestingTypographyProperties::TextRect>
+  GetTextRectsByBoundary(
+      size_t /* start */, size_t /* end */,
+      TestingTypographyProperties::TextRectHeightStyle /* height */,
+      TestingTypographyProperties::TextRectWidthStyle /* width */)
 #endif
-    {
-        return {};
-    }
+  {
+    return {};
+  }
 
 #ifndef USE_GRAPHIC_TEXT_GINE
-    virtual TestingTypographyProperties::PositionAndAffinity GetGlyphPositionAtCoordinateWithCluster(double x, double y)
-    {
-        TestingTypographyProperties::PositionAndAffinity res(1, TestingTypographyProperties::Affinity::UPSTREAM);
-        return res;
-    }
+  virtual TestingTypographyProperties::PositionAndAffinity
+  GetGlyphPositionAtCoordinateWithCluster(double x, double y) {
+    TestingTypographyProperties::PositionAndAffinity res(
+        1, TestingTypographyProperties::Affinity::UPSTREAM);
+    return res;
+  }
 #else
-    virtual TestingTypographyProperties::IndexAndAffinity GetGlyphIndexByCoordinate(double x, double y)
-    {
-        TestingTypographyProperties::IndexAndAffinity res(1, TestingTypographyProperties::Affinity::PREV);
-        return res;
-    }
+  virtual TestingTypographyProperties::IndexAndAffinity
+  GetGlyphIndexByCoordinate(double x, double y) {
+    TestingTypographyProperties::IndexAndAffinity res(
+        1, TestingTypographyProperties::Affinity::PREV);
+    return res;
+  }
 #endif
 
 #ifndef USE_GRAPHIC_TEXT_GINE
-    virtual TestingTypographyProperties::PositionAndAffinity GetGlyphPositionAtCoordinate(double x, double y)
-    {
-        TestingTypographyProperties::PositionAndAffinity res(1, TestingTypographyProperties::Affinity::UPSTREAM);
-        return res;
-    }
+  virtual TestingTypographyProperties::PositionAndAffinity
+  GetGlyphPositionAtCoordinate(double x, double y) {
+    TestingTypographyProperties::PositionAndAffinity res(
+        1, TestingTypographyProperties::Affinity::UPSTREAM);
+    return res;
+  }
 
-    virtual TestingTypographyProperties::Range<size_t> GetWordBoundary(size_t offset)
-    {
-        TestingTypographyProperties::Range<size_t> range =
-            TestingTypographyProperties::Range<size_t>(offset, offset + 1);
-        return range;
-    }
+  virtual TestingTypographyProperties::Range<size_t>
+  GetWordBoundary(size_t offset) {
+    TestingTypographyProperties::Range<size_t> range =
+        TestingTypographyProperties::Range<size_t>(offset, offset + 1);
+    return range;
+  }
 #else
-    virtual TestingTypographyProperties::IndexAndAffinity GetGlyphPositionAtCoordinate(double x, double y)
-    {
-        TestingTypographyProperties::IndexAndAffinity res(1, TestingTypographyProperties::Affinity::PREV);
-        return res;
-    }
+  virtual TestingTypographyProperties::IndexAndAffinity
+  GetGlyphPositionAtCoordinate(double x, double y) {
+    TestingTypographyProperties::IndexAndAffinity res(
+        1, TestingTypographyProperties::Affinity::PREV);
+    return res;
+  }
 
-    virtual TestingTypographyProperties::Boundary<size_t> GetWordBoundaryByIndex(size_t offset)
-    {
-        TestingTypographyProperties::Boundary<size_t> range =
-            TestingTypographyProperties::Boundary<size_t>(offset, offset + 1);
-        return range;
-    }
+  virtual TestingTypographyProperties::Boundary<size_t>
+  GetWordBoundaryByIndex(size_t offset) {
+    TestingTypographyProperties::Boundary<size_t> range =
+        TestingTypographyProperties::Boundary<size_t>(offset, offset + 1);
+    return range;
+  }
 #endif
-    double GetAlphabeticBaseline()
-    {
-        return 0.0;
-    }
-    double GetIdeographicBaseline()
-    {
-        return 0.0;
-    }
+  double GetAlphabeticBaseline() { return 0.0; }
+  double GetIdeographicBaseline() { return 0.0; }
 };
 } // namespace OHOS::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_TYPOGRAPHY_H

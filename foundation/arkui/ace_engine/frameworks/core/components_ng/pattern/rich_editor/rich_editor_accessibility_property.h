@@ -20,16 +20,16 @@
 
 namespace OHOS::Ace::NG {
 class RichEditorAccessibilityProperty : public TextAccessibilityProperty {
-    DECLARE_ACE_TYPE(RichEditorAccessibilityProperty, TextAccessibilityProperty);
+  DECLARE_ACE_TYPE(RichEditorAccessibilityProperty, TextAccessibilityProperty);
 
 public:
-    RichEditorAccessibilityProperty() = default;
+  RichEditorAccessibilityProperty() = default;
 
-    ~RichEditorAccessibilityProperty() override = default;
+  ~RichEditorAccessibilityProperty() override = default;
 
-    bool IsEditable() const override;
+  bool IsEditable() const override;
 
-    ACE_DISALLOW_COPY_AND_MOVE(RichEditorAccessibilityProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(RichEditorAccessibilityProperty);
 };
 } // namespace OHOS::Ace::NG
 

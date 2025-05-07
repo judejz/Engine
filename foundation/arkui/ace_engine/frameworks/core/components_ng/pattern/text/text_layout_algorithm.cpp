@@ -35,646 +35,719 @@
 
 namespace OHOS::Ace::NG {
 
-TextLayoutAlgorithm::TextLayoutAlgorithm(
-    std::list<RefPtr<SpanItem>> spans, RefPtr<ParagraphManager> pManager, bool isSpanStringMode, bool isMarquee)
-{
-    paragraphManager_ = pManager;
-    isSpanStringMode_ = isSpanStringMode;
+TextLayoutAlgorithm::TextLayoutAlgorithm(std::list<RefPtr<SpanItem>> spans,
+                                         RefPtr<ParagraphManager> pManager,
+                                         bool isSpanStringMode,
+                                         bool isMarquee) {
+  paragraphManager_ = pManager;
+  isSpanStringMode_ = isSpanStringMode;
 
-    if (!isSpanStringMode) {
-        if (!spans.empty()) {
-            spans_.emplace_back(std::move(spans));
-        }
-        return;
-    }
-    if (spans.empty()) {
-        return;
-    }
-    if (isMarquee) {
-        for (const auto& span : spans) {
-            span->SetNeedRemoveNewLine(false);
-        }
-        spans_.emplace_back(std::move(spans));
-        return;
-    }
-    ConstructParagraphSpanGroup(spans);
+  if (!isSpanStringMode) {
     if (!spans.empty()) {
-        auto maxlines = spans.front()->textLineStyle->GetMaxLines().value_or(UINT32_MAX);
-        spanStringHasMaxLines_ |= maxlines != UINT32_MAX;
-        spans_.emplace_back(std::move(spans));
+      spans_.emplace_back(std::move(spans));
     }
+    return;
+  }
+  if (spans.empty()) {
+    return;
+  }
+  if (isMarquee) {
+    for (const auto &span : spans) {
+      span->SetNeedRemoveNewLine(false);
+    }
+    spans_.emplace_back(std::move(spans));
+    return;
+  }
+  ConstructParagraphSpanGroup(spans);
+  if (!spans.empty()) {
+    auto maxlines =
+        spans.front()->textLineStyle->GetMaxLines().value_or(UINT32_MAX);
+    spanStringHasMaxLines_ |= maxlines != UINT32_MAX;
+    spans_.emplace_back(std::move(spans));
+  }
 }
 
 TextLayoutAlgorithm::TextLayoutAlgorithm() = default;
 
-void TextLayoutAlgorithm::ConstructParagraphSpanGroup(std::list<RefPtr<SpanItem>>& spans)
-{
-    // split spans into groups by mew paragraph style
-    auto it = spans.begin();
-    ParagraphStyle pStyle;
-    GetSpanParagraphStyle((*it)->textLineStyle, pStyle);
-    while (it != spans.end()) {
-        auto spanItem = *it;
-        if (!spanItem) {
-            ++it;
-            continue;
-        }
-        spanItem->SetNeedRemoveNewLine(false);
-        auto wContent = StringUtils::ToWstring(spanItem->content);
-        if (wContent.back() == L'\n') {
-            if (std::next(it) == spans.end()) {
-                break;
-            }
-            auto next = *(std::next(it));
-            ParagraphStyle nextSpanParagraphStyle;
-            if (next) {
-                GetSpanParagraphStyle(next->textLineStyle, nextSpanParagraphStyle);
-            } else {
-                break;
-            }
-            if (pStyle != nextSpanParagraphStyle ||
-                (pStyle.leadingMargin.has_value() && pStyle.leadingMargin->pixmap) || Positive(pStyle.indent.Value()) ||
-                pStyle.maxLines != UINT32_MAX) {
-                std::list<RefPtr<SpanItem>> newGroup;
-                spanItem->SetNeedRemoveNewLine(true);
-                newGroup.splice(newGroup.begin(), spans, spans.begin(), std::next(it));
-                spanStringHasMaxLines_ |= pStyle.maxLines != UINT32_MAX;
-                spans_.emplace_back(std::move(newGroup));
-                it = spans.begin();
-                pStyle = nextSpanParagraphStyle;
-                continue;
-            }
-        }
-        ++it;
+void TextLayoutAlgorithm::ConstructParagraphSpanGroup(
+    std::list<RefPtr<SpanItem>> &spans) {
+  // split spans into groups by mew paragraph style
+  auto it = spans.begin();
+  ParagraphStyle pStyle;
+  GetSpanParagraphStyle((*it)->textLineStyle, pStyle);
+  while (it != spans.end()) {
+    auto spanItem = *it;
+    if (!spanItem) {
+      ++it;
+      continue;
     }
+    spanItem->SetNeedRemoveNewLine(false);
+    auto wContent = StringUtils::ToWstring(spanItem->content);
+    if (wContent.back() == L'\n') {
+      if (std::next(it) == spans.end()) {
+        break;
+      }
+      auto next = *(std::next(it));
+      ParagraphStyle nextSpanParagraphStyle;
+      if (next) {
+        GetSpanParagraphStyle(next->textLineStyle, nextSpanParagraphStyle);
+      } else {
+        break;
+      }
+      if (pStyle != nextSpanParagraphStyle ||
+          (pStyle.leadingMargin.has_value() && pStyle.leadingMargin->pixmap) ||
+          Positive(pStyle.indent.Value()) || pStyle.maxLines != UINT32_MAX) {
+        std::list<RefPtr<SpanItem>> newGroup;
+        spanItem->SetNeedRemoveNewLine(true);
+        newGroup.splice(newGroup.begin(), spans, spans.begin(), std::next(it));
+        spanStringHasMaxLines_ |= pStyle.maxLines != UINT32_MAX;
+        spans_.emplace_back(std::move(newGroup));
+        it = spans.begin();
+        pStyle = nextSpanParagraphStyle;
+        continue;
+      }
+    }
+    ++it;
+  }
 }
 
 void TextLayoutAlgorithm::OnReset() {}
 
-std::optional<SizeF> TextLayoutAlgorithm::MeasureContent(
-    const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper)
-{
-    auto host = layoutWrapper->GetHostNode();
-    CHECK_NULL_RETURN(host, std::nullopt);
-    ACE_TEXT_SCOPED_TRACE("TextLayoutAlgorithm::MeasureContent[id:%d]", host->GetId());
-    TextStyle textStyle;
-    ConstructTextStyles(contentConstraint, layoutWrapper, textStyle);
-    auto textLayoutProperty = DynamicCast<TextLayoutProperty>(layoutWrapper->GetLayoutProperty());
-    CHECK_NULL_RETURN(textLayoutProperty, std::nullopt);
-    if (textStyle.GetTextOverflow() == TextOverflow::MARQUEE) { // create a paragraph with all text in 1 line
-        isMarquee_ = true;
-        return BuildTextRaceParagraph(textStyle, textLayoutProperty, contentConstraint, layoutWrapper);
-    }
-    if (isSpanStringMode_) {
-        if (spanStringHasMaxLines_) {
-            textStyle.SetMaxLines(UINT32_MAX);
-        }
-        textStyle_ = textStyle;
-        BuildParagraph(textStyle, textLayoutProperty, contentConstraint, layoutWrapper);
-    } else {
-        textStyle_ = textStyle;
-        if (!AddPropertiesAndAnimations(textStyle, textLayoutProperty, contentConstraint, layoutWrapper)) {
-            return std::nullopt;
-        }
+std::optional<SizeF>
+TextLayoutAlgorithm::MeasureContent(const LayoutConstraintF &contentConstraint,
+                                    LayoutWrapper *layoutWrapper) {
+  auto host = layoutWrapper->GetHostNode();
+  CHECK_NULL_RETURN(host, std::nullopt);
+  ACE_TEXT_SCOPED_TRACE("TextLayoutAlgorithm::MeasureContent[id:%d]",
+                        host->GetId());
+  TextStyle textStyle;
+  ConstructTextStyles(contentConstraint, layoutWrapper, textStyle);
+  auto textLayoutProperty =
+      DynamicCast<TextLayoutProperty>(layoutWrapper->GetLayoutProperty());
+  CHECK_NULL_RETURN(textLayoutProperty, std::nullopt);
+  if (textStyle.GetTextOverflow() ==
+      TextOverflow::MARQUEE) { // create a paragraph with all text in 1 line
+    isMarquee_ = true;
+    return BuildTextRaceParagraph(textStyle, textLayoutProperty,
+                                  contentConstraint, layoutWrapper);
+  }
+  if (isSpanStringMode_) {
+    if (spanStringHasMaxLines_) {
+      textStyle.SetMaxLines(UINT32_MAX);
     }
     textStyle_ = textStyle;
-    baselineOffset_ =
-        textStyle.GetBaselineOffset().ConvertToPxDistribute(textStyle.GetMinFontScale(), textStyle.GetMaxFontScale());
-    if (NearZero(contentConstraint.maxSize.Height()) || NearZero(contentConstraint.maxSize.Width())) {
-        return SizeF {};
+    BuildParagraph(textStyle, textLayoutProperty, contentConstraint,
+                   layoutWrapper);
+  } else {
+    textStyle_ = textStyle;
+    if (!AddPropertiesAndAnimations(textStyle, textLayoutProperty,
+                                    contentConstraint, layoutWrapper)) {
+      return std::nullopt;
     }
-    CHECK_NULL_RETURN(paragraphManager_, std::nullopt);
-    auto height = paragraphManager_->GetHeight();
-    auto maxWidth = paragraphManager_->GetMaxWidth();
-    auto longestLine = paragraphManager_->GetLongestLine();
-    auto heightFinal = static_cast<float>(height + std::fabs(baselineOffset_));
-    if (contentConstraint.selfIdealSize.Height().has_value()) {
-        heightFinal = std::min(heightFinal, contentConstraint.selfIdealSize.Height().value());
-    } else {
-        heightFinal = std::min(heightFinal, contentConstraint.maxSize.Height());
-    }
-    if (SystemProperties::GetDebugEnabled()) {
-        TAG_LOGI(AceLogTag::ACE_TEXT, "MeasureContent[id:%d][w:%f][h:%f][lineW:%f][height:%f]", host->GetId(), maxWidth,
-            heightFinal, longestLine, height);
-    }
-    if (host->GetTag() == V2::TEXT_ETS_TAG && textLayoutProperty->GetContent().value_or("").empty() &&
-        NonPositive(longestLine)) {
-        ACE_SCOPED_TRACE("TextHeightFinal [%f], TextContentWidth [%f], FontSize [%lf]", heightFinal, maxWidth,
-            textStyle.GetFontSize().ConvertToPxDistribute(textStyle.GetMinFontScale(), textStyle.GetMaxFontScale()));
-        return SizeF {};
-    }
-    return SizeF(maxWidth, heightFinal);
+  }
+  textStyle_ = textStyle;
+  baselineOffset_ = textStyle.GetBaselineOffset().ConvertToPxDistribute(
+      textStyle.GetMinFontScale(), textStyle.GetMaxFontScale());
+  if (NearZero(contentConstraint.maxSize.Height()) ||
+      NearZero(contentConstraint.maxSize.Width())) {
+    return SizeF{};
+  }
+  CHECK_NULL_RETURN(paragraphManager_, std::nullopt);
+  auto height = paragraphManager_->GetHeight();
+  auto maxWidth = paragraphManager_->GetMaxWidth();
+  auto longestLine = paragraphManager_->GetLongestLine();
+  auto heightFinal = static_cast<float>(height + std::fabs(baselineOffset_));
+  if (contentConstraint.selfIdealSize.Height().has_value()) {
+    heightFinal =
+        std::min(heightFinal, contentConstraint.selfIdealSize.Height().value());
+  } else {
+    heightFinal = std::min(heightFinal, contentConstraint.maxSize.Height());
+  }
+  if (SystemProperties::GetDebugEnabled()) {
+    TAG_LOGI(AceLogTag::ACE_TEXT,
+             "MeasureContent[id:%d][w:%f][h:%f][lineW:%f][height:%f]",
+             host->GetId(), maxWidth, heightFinal, longestLine, height);
+  }
+  if (host->GetTag() == V2::TEXT_ETS_TAG &&
+      textLayoutProperty->GetContent().value_or("").empty() &&
+      NonPositive(longestLine)) {
+    ACE_SCOPED_TRACE(
+        "TextHeightFinal [%f], TextContentWidth [%f], FontSize [%lf]",
+        heightFinal, maxWidth,
+        textStyle.GetFontSize().ConvertToPxDistribute(
+            textStyle.GetMinFontScale(), textStyle.GetMaxFontScale()));
+    return SizeF{};
+  }
+  return SizeF(maxWidth, heightFinal);
 }
 
-bool TextLayoutAlgorithm::AddPropertiesAndAnimations(TextStyle& textStyle,
-    const RefPtr<TextLayoutProperty>& textLayoutProperty, const LayoutConstraintF& contentConstraint,
-    LayoutWrapper* layoutWrapper)
-{
-    bool result = false;
-    switch (textLayoutProperty->GetHeightAdaptivePolicyValue(TextHeightAdaptivePolicy::MAX_LINES_FIRST)) {
-        case TextHeightAdaptivePolicy::MAX_LINES_FIRST:
-            result = BuildParagraph(textStyle, textLayoutProperty, contentConstraint, layoutWrapper);
-            break;
-        case TextHeightAdaptivePolicy::MIN_FONT_SIZE_FIRST:
-            result = BuildParagraphAdaptUseMinFontSize(textStyle, textLayoutProperty, contentConstraint, layoutWrapper);
-            break;
-        case TextHeightAdaptivePolicy::LAYOUT_CONSTRAINT_FIRST:
-            result =
-                BuildParagraphAdaptUseLayoutConstraint(textStyle, textLayoutProperty, contentConstraint, layoutWrapper);
-            break;
-        default:
-            break;
-    }
-    return result;
+bool TextLayoutAlgorithm::AddPropertiesAndAnimations(
+    TextStyle &textStyle, const RefPtr<TextLayoutProperty> &textLayoutProperty,
+    const LayoutConstraintF &contentConstraint, LayoutWrapper *layoutWrapper) {
+  bool result = false;
+  switch (textLayoutProperty->GetHeightAdaptivePolicyValue(
+      TextHeightAdaptivePolicy::MAX_LINES_FIRST)) {
+  case TextHeightAdaptivePolicy::MAX_LINES_FIRST:
+    result = BuildParagraph(textStyle, textLayoutProperty, contentConstraint,
+                            layoutWrapper);
+    break;
+  case TextHeightAdaptivePolicy::MIN_FONT_SIZE_FIRST:
+    result = BuildParagraphAdaptUseMinFontSize(
+        textStyle, textLayoutProperty, contentConstraint, layoutWrapper);
+    break;
+  case TextHeightAdaptivePolicy::LAYOUT_CONSTRAINT_FIRST:
+    result = BuildParagraphAdaptUseLayoutConstraint(
+        textStyle, textLayoutProperty, contentConstraint, layoutWrapper);
+    break;
+  default:
+    break;
+  }
+  return result;
 }
 
 void TextLayoutAlgorithm::UpdateParagraphForAISpan(
-    const TextStyle& textStyle, LayoutWrapper* layoutWrapper, const RefPtr<Paragraph>& paragraph)
-{
-    CHECK_NULL_VOID(layoutWrapper);
-    auto layoutProperty = layoutWrapper->GetLayoutProperty();
-    CHECK_NULL_VOID(layoutProperty);
-    auto frameNode = layoutWrapper->GetHostNode();
-    CHECK_NULL_VOID(frameNode);
-    auto pattern = frameNode->GetPattern<TextPattern>();
-    CHECK_NULL_VOID(pattern);
-    auto textForAI = pattern->GetTextForAI();
-    auto wTextForAI = StringUtils::ToWstring(textForAI);
-    int32_t wTextForAILength = static_cast<int32_t>(wTextForAI.length());
-    int32_t preEnd = 0;
-    DragSpanPosition dragSpanPosition;
-    dragSpanPosition.dragStart = pattern->GetRecoverStart();
-    dragSpanPosition.dragEnd = pattern->GetRecoverEnd();
-    bool isDragging = pattern->IsDragging();
-    TextStyle aiSpanStyle = textStyle;
-    pattern->ModifyAISpanStyle(aiSpanStyle);
-    for (auto kv : pattern->GetAISpanMap()) {
-        if (preEnd >= wTextForAILength) {
-            break;
-        }
-        auto aiSpan = kv.second;
-        if (aiSpan.start < preEnd) {
-            TAG_LOGI(AceLogTag::ACE_TEXT, "Error prediction");
-            continue;
-        }
-        if (preEnd < aiSpan.start) {
-            dragSpanPosition.spanStart = preEnd;
-            dragSpanPosition.spanEnd = aiSpan.start;
-            GrayDisplayAISpan(dragSpanPosition, wTextForAI, textStyle, isDragging, paragraph);
-        }
-        preEnd = aiSpan.end;
-        dragSpanPosition.spanStart = aiSpan.start;
-        dragSpanPosition.spanEnd = aiSpan.end;
-        GrayDisplayAISpan(dragSpanPosition, wTextForAI, aiSpanStyle, isDragging, paragraph);
+    const TextStyle &textStyle, LayoutWrapper *layoutWrapper,
+    const RefPtr<Paragraph> &paragraph) {
+  CHECK_NULL_VOID(layoutWrapper);
+  auto layoutProperty = layoutWrapper->GetLayoutProperty();
+  CHECK_NULL_VOID(layoutProperty);
+  auto frameNode = layoutWrapper->GetHostNode();
+  CHECK_NULL_VOID(frameNode);
+  auto pattern = frameNode->GetPattern<TextPattern>();
+  CHECK_NULL_VOID(pattern);
+  auto textForAI = pattern->GetTextForAI();
+  auto wTextForAI = StringUtils::ToWstring(textForAI);
+  int32_t wTextForAILength = static_cast<int32_t>(wTextForAI.length());
+  int32_t preEnd = 0;
+  DragSpanPosition dragSpanPosition;
+  dragSpanPosition.dragStart = pattern->GetRecoverStart();
+  dragSpanPosition.dragEnd = pattern->GetRecoverEnd();
+  bool isDragging = pattern->IsDragging();
+  TextStyle aiSpanStyle = textStyle;
+  pattern->ModifyAISpanStyle(aiSpanStyle);
+  for (auto kv : pattern->GetAISpanMap()) {
+    if (preEnd >= wTextForAILength) {
+      break;
     }
-    if (preEnd < wTextForAILength) {
-        dragSpanPosition.spanStart = preEnd;
-        dragSpanPosition.spanEnd = wTextForAILength;
-        GrayDisplayAISpan(dragSpanPosition, wTextForAI, textStyle, isDragging, paragraph);
+    auto aiSpan = kv.second;
+    if (aiSpan.start < preEnd) {
+      TAG_LOGI(AceLogTag::ACE_TEXT, "Error prediction");
+      continue;
     }
+    if (preEnd < aiSpan.start) {
+      dragSpanPosition.spanStart = preEnd;
+      dragSpanPosition.spanEnd = aiSpan.start;
+      GrayDisplayAISpan(dragSpanPosition, wTextForAI, textStyle, isDragging,
+                        paragraph);
+    }
+    preEnd = aiSpan.end;
+    dragSpanPosition.spanStart = aiSpan.start;
+    dragSpanPosition.spanEnd = aiSpan.end;
+    GrayDisplayAISpan(dragSpanPosition, wTextForAI, aiSpanStyle, isDragging,
+                      paragraph);
+  }
+  if (preEnd < wTextForAILength) {
+    dragSpanPosition.spanStart = preEnd;
+    dragSpanPosition.spanEnd = wTextForAILength;
+    GrayDisplayAISpan(dragSpanPosition, wTextForAI, textStyle, isDragging,
+                      paragraph);
+  }
 }
 
-void TextLayoutAlgorithm::GrayDisplayAISpan(const DragSpanPosition& dragSpanPosition, const std::wstring wTextForAI,
-    const TextStyle& textStyle, bool isDragging, const RefPtr<Paragraph>& paragraph)
-{
-    int32_t dragStart = dragSpanPosition.dragStart;
-    int32_t dragEnd = dragSpanPosition.dragEnd;
-    int32_t spanStart = dragSpanPosition.spanStart;
-    int32_t spanEnd = dragSpanPosition.spanEnd;
-    std::vector<std::string> contents = {};
-    std::string firstParagraph = "";
-    std::string secondParagraph = "";
-    std::string thirdParagraph = "";
-    if (dragStart > spanEnd || dragEnd < spanStart || !isDragging) {
-        firstParagraph = StringOutBoundProtection(spanStart, spanEnd - spanStart, wTextForAI);
-    } else if (spanStart <= dragStart && spanEnd >= dragStart && spanEnd <= dragEnd) {
-        firstParagraph = StringOutBoundProtection(spanStart, dragStart - spanStart, wTextForAI);
-        secondParagraph = StringOutBoundProtection(dragStart, spanEnd - dragStart, wTextForAI);
-    } else if (spanStart >= dragStart && spanEnd <= dragEnd) {
-        secondParagraph = StringOutBoundProtection(spanStart, spanEnd - spanStart, wTextForAI);
-    } else if (spanStart <= dragStart && spanEnd >= dragEnd) {
-        firstParagraph = StringOutBoundProtection(spanStart, dragStart - spanStart, wTextForAI);
-        secondParagraph = StringOutBoundProtection(dragStart, dragEnd - dragStart, wTextForAI);
-        thirdParagraph = StringOutBoundProtection(dragEnd, spanEnd - dragEnd, wTextForAI);
-    } else {
-        secondParagraph = StringOutBoundProtection(spanStart, dragEnd - spanStart, wTextForAI);
-        thirdParagraph = StringOutBoundProtection(dragEnd, spanEnd - dragEnd, wTextForAI);
-    }
-    contents = { firstParagraph, secondParagraph, thirdParagraph };
-    CreateParagraphDrag(textStyle, contents, paragraph);
+void TextLayoutAlgorithm::GrayDisplayAISpan(
+    const DragSpanPosition &dragSpanPosition, const std::wstring wTextForAI,
+    const TextStyle &textStyle, bool isDragging,
+    const RefPtr<Paragraph> &paragraph) {
+  int32_t dragStart = dragSpanPosition.dragStart;
+  int32_t dragEnd = dragSpanPosition.dragEnd;
+  int32_t spanStart = dragSpanPosition.spanStart;
+  int32_t spanEnd = dragSpanPosition.spanEnd;
+  std::vector<std::string> contents = {};
+  std::string firstParagraph = "";
+  std::string secondParagraph = "";
+  std::string thirdParagraph = "";
+  if (dragStart > spanEnd || dragEnd < spanStart || !isDragging) {
+    firstParagraph =
+        StringOutBoundProtection(spanStart, spanEnd - spanStart, wTextForAI);
+  } else if (spanStart <= dragStart && spanEnd >= dragStart &&
+             spanEnd <= dragEnd) {
+    firstParagraph =
+        StringOutBoundProtection(spanStart, dragStart - spanStart, wTextForAI);
+    secondParagraph =
+        StringOutBoundProtection(dragStart, spanEnd - dragStart, wTextForAI);
+  } else if (spanStart >= dragStart && spanEnd <= dragEnd) {
+    secondParagraph =
+        StringOutBoundProtection(spanStart, spanEnd - spanStart, wTextForAI);
+  } else if (spanStart <= dragStart && spanEnd >= dragEnd) {
+    firstParagraph =
+        StringOutBoundProtection(spanStart, dragStart - spanStart, wTextForAI);
+    secondParagraph =
+        StringOutBoundProtection(dragStart, dragEnd - dragStart, wTextForAI);
+    thirdParagraph =
+        StringOutBoundProtection(dragEnd, spanEnd - dragEnd, wTextForAI);
+  } else {
+    secondParagraph =
+        StringOutBoundProtection(spanStart, dragEnd - spanStart, wTextForAI);
+    thirdParagraph =
+        StringOutBoundProtection(dragEnd, spanEnd - dragEnd, wTextForAI);
+  }
+  contents = {firstParagraph, secondParagraph, thirdParagraph};
+  CreateParagraphDrag(textStyle, contents, paragraph);
 }
 
-std::string TextLayoutAlgorithm::StringOutBoundProtection(int32_t position, int32_t length, std::wstring wTextForAI)
-{
-    int32_t wTextForAILength = static_cast<int32_t>(wTextForAI.length());
-    if (position >= wTextForAILength || length > wTextForAILength - position) {
-        return "";
-    } else {
-        return StringUtils::ToString(wTextForAI.substr(position, length));
-    }
+std::string
+TextLayoutAlgorithm::StringOutBoundProtection(int32_t position, int32_t length,
+                                              std::wstring wTextForAI) {
+  int32_t wTextForAILength = static_cast<int32_t>(wTextForAI.length());
+  if (position >= wTextForAILength || length > wTextForAILength - position) {
+    return "";
+  } else {
+    return StringUtils::ToString(wTextForAI.substr(position, length));
+  }
 }
 
-bool TextLayoutAlgorithm::CreateParagraph(
-    const TextStyle& textStyle, std::string content, LayoutWrapper* layoutWrapper, double maxWidth)
-{
-    if (!paragraphManager_) {
-        paragraphManager_ = AceType::MakeRefPtr<ParagraphManager>();
+bool TextLayoutAlgorithm::CreateParagraph(const TextStyle &textStyle,
+                                          std::string content,
+                                          LayoutWrapper *layoutWrapper,
+                                          double maxWidth) {
+  if (!paragraphManager_) {
+    paragraphManager_ = AceType::MakeRefPtr<ParagraphManager>();
+  }
+  paragraphManager_->Reset();
+  auto frameNode = layoutWrapper->GetHostNode();
+  CHECK_NULL_RETURN(frameNode, false);
+  auto pattern = frameNode->GetPattern<TextPattern>();
+  CHECK_NULL_RETURN(pattern, false);
+  pattern->ClearCustomSpanPlaceholderInfo();
+  if (pattern->IsSensitiveEnalbe()) {
+    UpdateSensitiveContent(content);
+  }
+  auto useExternalParagraph =
+      pattern->GetExternalParagraph() && !pattern->NeedShowAIDetect();
+  auto externalParagraphStyle = pattern->GetExternalParagraphStyle();
+  auto paraStyle = GetParagraphStyle(textStyle, content, layoutWrapper);
+  if (pattern->GetExternalParagraph()) {
+    if (!useExternalParagraph && externalParagraphStyle) {
+      paraStyle = externalParagraphStyle.value();
     }
-    paragraphManager_->Reset();
-    auto frameNode = layoutWrapper->GetHostNode();
-    CHECK_NULL_RETURN(frameNode, false);
-    auto pattern = frameNode->GetPattern<TextPattern>();
-    CHECK_NULL_RETURN(pattern, false);
-    pattern->ClearCustomSpanPlaceholderInfo();
-    if (pattern->IsSensitiveEnalbe()) {
-        UpdateSensitiveContent(content);
-    }
-    auto useExternalParagraph = pattern->GetExternalParagraph() && !pattern->NeedShowAIDetect();
-    auto externalParagraphStyle = pattern->GetExternalParagraphStyle();
-    auto paraStyle = GetParagraphStyle(textStyle, content, layoutWrapper);
-    if (pattern->GetExternalParagraph()) {
-        if (!useExternalParagraph && externalParagraphStyle) {
-            paraStyle = externalParagraphStyle.value();
-        }
-    }
-    if (Container::GreatOrEqualAPIVersion(PlatformVersion::VERSION_ELEVEN) || isSpanStringMode_) {
-        paraStyle.fontSize =
-            textStyle.GetFontSize().ConvertToPxDistribute(textStyle.GetMinFontScale(), textStyle.GetMaxFontScale());
-    }
-    paraStyle.leadingMarginAlign = Alignment::CENTER;
-    // SymbolGlyph
-    if (frameNode->GetTag() == V2::SYMBOL_ETS_TAG) {
-        return UpdateSymbolTextStyle(textStyle, paraStyle, layoutWrapper, frameNode);
-    }
-    if (spans_.empty() || useExternalParagraph) {
-        // only use for text.
-        return UpdateSingleParagraph(layoutWrapper, paraStyle, textStyle, content, maxWidth);
-    } else {
-        return UpdateParagraphBySpan(layoutWrapper, paraStyle, maxWidth, textStyle);
-    }
+  }
+  if (Container::GreatOrEqualAPIVersion(PlatformVersion::VERSION_ELEVEN) ||
+      isSpanStringMode_) {
+    paraStyle.fontSize = textStyle.GetFontSize().ConvertToPxDistribute(
+        textStyle.GetMinFontScale(), textStyle.GetMaxFontScale());
+  }
+  paraStyle.leadingMarginAlign = Alignment::CENTER;
+  // SymbolGlyph
+  if (frameNode->GetTag() == V2::SYMBOL_ETS_TAG) {
+    return UpdateSymbolTextStyle(textStyle, paraStyle, layoutWrapper,
+                                 frameNode);
+  }
+  if (spans_.empty() || useExternalParagraph) {
+    // only use for text.
+    return UpdateSingleParagraph(layoutWrapper, paraStyle, textStyle, content,
+                                 maxWidth);
+  } else {
+    return UpdateParagraphBySpan(layoutWrapper, paraStyle, maxWidth, textStyle);
+  }
 }
 
-bool TextLayoutAlgorithm::UpdateSymbolTextStyle(const TextStyle& textStyle, const ParagraphStyle& paraStyle,
-    LayoutWrapper* layoutWrapper, RefPtr<FrameNode>& frameNode)
-{
-    auto &&paragraph = Paragraph::Create(paraStyle, FontCollection::Current());
-    CHECK_NULL_RETURN(paragraph, false);
-    auto layoutProperty = DynamicCast<TextLayoutProperty>(layoutWrapper->GetLayoutProperty());
-    CHECK_NULL_RETURN(layoutProperty, false);
-    auto symbolSourceInfo = layoutProperty->GetSymbolSourceInfo();
-    CHECK_NULL_RETURN(symbolSourceInfo, false);
-    TextStyle symbolTextStyle = textStyle;
-    symbolTextStyle.isSymbolGlyph_ = true;
-    symbolTextStyle.SetRenderStrategy(
-        symbolTextStyle.GetRenderStrategy() < 0 ? 0 : symbolTextStyle.GetRenderStrategy());
-    symbolTextStyle.SetEffectStrategy(
-        symbolTextStyle.GetEffectStrategy() < 0 ? 0 : symbolTextStyle.GetEffectStrategy());
-    symbolTextStyle.SetFontFamilies({ "HM Symbol" });
-    paragraph->PushStyle(symbolTextStyle);
+bool TextLayoutAlgorithm::UpdateSymbolTextStyle(const TextStyle &textStyle,
+                                                const ParagraphStyle &paraStyle,
+                                                LayoutWrapper *layoutWrapper,
+                                                RefPtr<FrameNode> &frameNode) {
+  auto &&paragraph = Paragraph::Create(paraStyle, FontCollection::Current());
+  CHECK_NULL_RETURN(paragraph, false);
+  auto layoutProperty =
+      DynamicCast<TextLayoutProperty>(layoutWrapper->GetLayoutProperty());
+  CHECK_NULL_RETURN(layoutProperty, false);
+  auto symbolSourceInfo = layoutProperty->GetSymbolSourceInfo();
+  CHECK_NULL_RETURN(symbolSourceInfo, false);
+  TextStyle symbolTextStyle = textStyle;
+  symbolTextStyle.isSymbolGlyph_ = true;
+  symbolTextStyle.SetRenderStrategy(symbolTextStyle.GetRenderStrategy() < 0
+                                        ? 0
+                                        : symbolTextStyle.GetRenderStrategy());
+  symbolTextStyle.SetEffectStrategy(symbolTextStyle.GetEffectStrategy() < 0
+                                        ? 0
+                                        : symbolTextStyle.GetEffectStrategy());
+  symbolTextStyle.SetFontFamilies({"HM Symbol"});
+  paragraph->PushStyle(symbolTextStyle);
+  if (symbolTextStyle.GetSymbolEffectOptions().has_value()) {
+    auto symbolEffectOptions =
+        layoutProperty->GetSymbolEffectOptionsValue(SymbolEffectOptions());
+    symbolEffectOptions.Reset();
+    layoutProperty->UpdateSymbolEffectOptions(symbolEffectOptions);
     if (symbolTextStyle.GetSymbolEffectOptions().has_value()) {
-        auto symbolEffectOptions = layoutProperty->GetSymbolEffectOptionsValue(SymbolEffectOptions());
-        symbolEffectOptions.Reset();
-        layoutProperty->UpdateSymbolEffectOptions(symbolEffectOptions);
-        if (symbolTextStyle.GetSymbolEffectOptions().has_value()) {
-            auto symboloptiOns = symbolTextStyle.GetSymbolEffectOptions().value();
-            symboloptiOns.Reset();
-        }
+      auto symboloptiOns = symbolTextStyle.GetSymbolEffectOptions().value();
+      symboloptiOns.Reset();
     }
-    paragraph->AddSymbol(symbolSourceInfo->GetUnicode());
-    paragraph->PopStyle();
-    paragraph->Build();
-    paragraph->SetParagraphSymbolAnimation(frameNode);
-    paragraphManager_->AddParagraph({ .paragraph = paragraph, .paragraphStyle = paraStyle, .start = 0, .end = 2 });
-    return true;
+  }
+  paragraph->AddSymbol(symbolSourceInfo->GetUnicode());
+  paragraph->PopStyle();
+  paragraph->Build();
+  paragraph->SetParagraphSymbolAnimation(frameNode);
+  paragraphManager_->AddParagraph({.paragraph = paragraph,
+                                   .paragraphStyle = paraStyle,
+                                   .start = 0,
+                                   .end = 2});
+  return true;
 }
 
 void TextLayoutAlgorithm::CreateParagraphDrag(
-    const TextStyle& textStyle, const std::vector<std::string>& contents, const RefPtr<Paragraph>& paragraph)
-{
-    TextStyle dragTextStyle = textStyle;
-    Color color = textStyle.GetTextColor().ChangeAlpha(DRAGGED_TEXT_TRANSPARENCY);
-    dragTextStyle.SetTextColor(color);
-    Color textDecorationColor = textStyle.GetTextDecorationColor().ChangeAlpha(DRAGGED_TEXT_TRANSPARENCY);
-    dragTextStyle.SetTextDecorationColor(textDecorationColor);
-    std::vector<TextStyle> textStyles { textStyle, dragTextStyle, textStyle };
+    const TextStyle &textStyle, const std::vector<std::string> &contents,
+    const RefPtr<Paragraph> &paragraph) {
+  TextStyle dragTextStyle = textStyle;
+  Color color = textStyle.GetTextColor().ChangeAlpha(DRAGGED_TEXT_TRANSPARENCY);
+  dragTextStyle.SetTextColor(color);
+  Color textDecorationColor =
+      textStyle.GetTextDecorationColor().ChangeAlpha(DRAGGED_TEXT_TRANSPARENCY);
+  dragTextStyle.SetTextDecorationColor(textDecorationColor);
+  std::vector<TextStyle> textStyles{textStyle, dragTextStyle, textStyle};
 
-    CHECK_NULL_VOID(paragraph);
-    for (size_t i = 0; i < contents.size(); i++) {
-        std::string splitStr = contents[i];
-        if (splitStr.empty()) {
-            continue;
-        }
-        auto& style = textStyles[i];
-        paragraph->PushStyle(style);
-        StringUtils::TransformStrCase(splitStr, static_cast<int32_t>(style.GetTextCase()));
-        paragraph->AddText(StringUtils::Str8ToStr16(splitStr));
-        paragraph->PopStyle();
+  CHECK_NULL_VOID(paragraph);
+  for (size_t i = 0; i < contents.size(); i++) {
+    std::string splitStr = contents[i];
+    if (splitStr.empty()) {
+      continue;
     }
+    auto &style = textStyles[i];
+    paragraph->PushStyle(style);
+    StringUtils::TransformStrCase(splitStr,
+                                  static_cast<int32_t>(style.GetTextCase()));
+    paragraph->AddText(StringUtils::Str8ToStr16(splitStr));
+    paragraph->PopStyle();
+  }
 }
 
-bool TextLayoutAlgorithm::CreateParagraphAndLayout(const TextStyle& textStyle, const std::string& content,
-    const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper, bool needLayout)
-{
-    auto maxSize = MultipleParagraphLayoutAlgorithm::GetMaxMeasureSize(contentConstraint);
-    ACE_TEXT_SCOPED_TRACE("CreateParagraphAndLayout[maxSize:%s][Len:%d]", maxSize.ToString().c_str(),
-        static_cast<int32_t>(content.length()));
-    if (!CreateParagraph(textStyle, content, layoutWrapper, maxSize.Width())) {
-        return false;
-    }
-    CHECK_NULL_RETURN(paragraphManager_, false);
-    auto paragraphInfo = paragraphManager_->GetParagraphs();
-    for (auto pIter = paragraphInfo.begin(); pIter != paragraphInfo.end(); pIter++) {
-        auto paragraph = pIter->paragraph;
-        CHECK_NULL_RETURN(paragraph, false);
-        paragraph->Layout(maxSize.Width());
-    }
-    return true;
-}
-
-OffsetF TextLayoutAlgorithm::GetContentOffset(LayoutWrapper* layoutWrapper)
-{
-    return SetContentOffset(layoutWrapper);
-}
-
-bool TextLayoutAlgorithm::AdaptMinTextSize(TextStyle& textStyle, const std::string& content,
-    const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper)
-{
-    ACE_TEXT_SCOPED_TRACE("TextLayoutAlgorithm::AdaptMinTextSize[Length:%d]", static_cast<int32_t>(content.length()));
-    double maxFontSize = 0.0;
-    double minFontSize = 0.0;
-    auto pipeline = PipelineContext::GetCurrentContext();
-    CHECK_NULL_RETURN(pipeline, false);
-    auto maxFontSizeDimension = textStyle.GetAdaptMaxFontSize();
-    maxFontSize = maxFontSizeDimension.ConvertToPxDistribute(textStyle.GetMinFontScale(), textStyle.GetMaxFontScale());
-    minFontSize =
-        textStyle.GetAdaptMinFontSize().ConvertToPxDistribute(textStyle.GetMinFontScale(), textStyle.GetMaxFontScale());
-    if (LessNotEqual(maxFontSize, minFontSize) || LessOrEqual(minFontSize, 0.0)) {
-        if (!CreateParagraphAndLayout(textStyle, content, contentConstraint, layoutWrapper)) {
-            TAG_LOGE(AceLogTag::ACE_TEXT, "create paragraph error");
-            return false;
-        }
-        return true;
-    }
-    auto adaptUnit = maxFontSizeDimension.GetAdaptDimensionUnit(textStyle.GetAdaptMinFontSize());
-    Dimension step(1.0f, adaptUnit);
-    if (GreatNotEqual(textStyle.GetAdaptFontSizeStep().Value(), 0.0)) {
-        step = textStyle.GetAdaptFontSizeStep();
-    }
-    double stepSize = step.ConvertToPxDistribute(textStyle.GetMinFontScale(), textStyle.GetMaxFontScale());
-    auto maxSize = MultipleParagraphLayoutAlgorithm::GetMaxMeasureSize(contentConstraint);
-    while (GreatOrEqual(maxFontSize, minFontSize)) {
-        textStyle.SetFontSize(Dimension(maxFontSize));
-        if (!CreateParagraphAndLayout(textStyle, content, contentConstraint, layoutWrapper)) {
-            TAG_LOGE(AceLogTag::ACE_TEXT, "create paragraph error");
-            return false;
-        }
-        if (!DidExceedMaxLines(maxSize)) {
-            break;
-        }
-        bool isEqual = maxFontSize == minFontSize;
-        maxFontSize -= stepSize;
-        if (LessNotEqual(maxFontSize, minFontSize) && !isEqual) {
-            maxFontSize = minFontSize;
-        }
-    }
-    return true;
-}
-
-float TextLayoutAlgorithm::GetBaselineOffset() const
-{
-    return baselineOffset_;
-}
-
-bool TextLayoutAlgorithm::UpdateSingleParagraph(LayoutWrapper* layoutWrapper, ParagraphStyle paraStyle,
-    const TextStyle& textStyle, const std::string& content, double maxWidth)
-{
-    auto host = layoutWrapper->GetHostNode();
-    CHECK_NULL_RETURN(host, false);
-    ACE_TEXT_SCOPED_TRACE("TextLayoutAlgorithm::UpdateSingleParagraph[id:%d][length:%d][w:%f]", host->GetId(),
-        static_cast<int32_t>(content.length()), maxWidth);
-    auto pattern = host->GetPattern<TextPattern>();
-    CHECK_NULL_RETURN(pattern, false);
-    auto externalParagraph = pattern->GetExternalParagraph();
-    RefPtr<Paragraph> paragraph;
-    if (externalParagraph) {
-        paragraph = Paragraph::Create(externalParagraph.value());
-    } else {
-        paragraph = Paragraph::Create(paraStyle, FontCollection::Current());
-    }
+bool TextLayoutAlgorithm::CreateParagraphAndLayout(
+    const TextStyle &textStyle, const std::string &content,
+    const LayoutConstraintF &contentConstraint, LayoutWrapper *layoutWrapper,
+    bool needLayout) {
+  auto maxSize =
+      MultipleParagraphLayoutAlgorithm::GetMaxMeasureSize(contentConstraint);
+  ACE_TEXT_SCOPED_TRACE("CreateParagraphAndLayout[maxSize:%s][Len:%d]",
+                        maxSize.ToString().c_str(),
+                        static_cast<int32_t>(content.length()));
+  if (!CreateParagraph(textStyle, content, layoutWrapper, maxSize.Width())) {
+    return false;
+  }
+  CHECK_NULL_RETURN(paragraphManager_, false);
+  auto paragraphInfo = paragraphManager_->GetParagraphs();
+  for (auto pIter = paragraphInfo.begin(); pIter != paragraphInfo.end();
+       pIter++) {
+    auto paragraph = pIter->paragraph;
     CHECK_NULL_RETURN(paragraph, false);
-    auto textStyleTmp = textStyle;
-    textStyleTmp.ResetTextBaseline();
-    paragraph->PushStyle(textStyleTmp);
-    if (pattern->NeedShowAIDetect()) {
-        UpdateParagraphForAISpan(textStyle, layoutWrapper, paragraph);
-    } else {
-        if (pattern->IsDragging()) {
-            auto dragContents = pattern->GetDragContents();
-            CreateParagraphDrag(textStyle, dragContents, paragraph);
-        } else {
-            auto value = content;
-            StringUtils::TransformStrCase(value, static_cast<int32_t>(textStyle.GetTextCase()));
-            std::u16string result = StringUtils::Str8ToStr16(value);
-            if (result.length() == 0 && value.length() != 0) {
-                value = TextEmojiProcessor::ConvertU8stringUnpairedSurrogates(value);
-                result = StringUtils::Str8ToStr16(value);
-            }
-            paragraph->AddText(result);
-        }
+    paragraph->Layout(maxSize.Width());
+  }
+  return true;
+}
+
+OffsetF TextLayoutAlgorithm::GetContentOffset(LayoutWrapper *layoutWrapper) {
+  return SetContentOffset(layoutWrapper);
+}
+
+bool TextLayoutAlgorithm::AdaptMinTextSize(
+    TextStyle &textStyle, const std::string &content,
+    const LayoutConstraintF &contentConstraint, LayoutWrapper *layoutWrapper) {
+  ACE_TEXT_SCOPED_TRACE("TextLayoutAlgorithm::AdaptMinTextSize[Length:%d]",
+                        static_cast<int32_t>(content.length()));
+  double maxFontSize = 0.0;
+  double minFontSize = 0.0;
+  auto pipeline = PipelineContext::GetCurrentContext();
+  CHECK_NULL_RETURN(pipeline, false);
+  auto maxFontSizeDimension = textStyle.GetAdaptMaxFontSize();
+  maxFontSize = maxFontSizeDimension.ConvertToPxDistribute(
+      textStyle.GetMinFontScale(), textStyle.GetMaxFontScale());
+  minFontSize = textStyle.GetAdaptMinFontSize().ConvertToPxDistribute(
+      textStyle.GetMinFontScale(), textStyle.GetMaxFontScale());
+  if (LessNotEqual(maxFontSize, minFontSize) || LessOrEqual(minFontSize, 0.0)) {
+    if (!CreateParagraphAndLayout(textStyle, content, contentConstraint,
+                                  layoutWrapper)) {
+      TAG_LOGE(AceLogTag::ACE_TEXT, "create paragraph error");
+      return false;
     }
-    paragraph->Build();
-    ApplyIndent(paraStyle, paragraph, maxWidth, textStyle);
-    paragraphManager_->AddParagraph({ .paragraph = paragraph,
-        .paragraphStyle = paraStyle,
-        .start = 0,
-        .end = StringUtils::Str8ToStr16(content).length() });
     return true;
+  }
+  auto adaptUnit = maxFontSizeDimension.GetAdaptDimensionUnit(
+      textStyle.GetAdaptMinFontSize());
+  Dimension step(1.0f, adaptUnit);
+  if (GreatNotEqual(textStyle.GetAdaptFontSizeStep().Value(), 0.0)) {
+    step = textStyle.GetAdaptFontSizeStep();
+  }
+  double stepSize = step.ConvertToPxDistribute(textStyle.GetMinFontScale(),
+                                               textStyle.GetMaxFontScale());
+  auto maxSize =
+      MultipleParagraphLayoutAlgorithm::GetMaxMeasureSize(contentConstraint);
+  while (GreatOrEqual(maxFontSize, minFontSize)) {
+    textStyle.SetFontSize(Dimension(maxFontSize));
+    if (!CreateParagraphAndLayout(textStyle, content, contentConstraint,
+                                  layoutWrapper)) {
+      TAG_LOGE(AceLogTag::ACE_TEXT, "create paragraph error");
+      return false;
+    }
+    if (!DidExceedMaxLines(maxSize)) {
+      break;
+    }
+    bool isEqual = maxFontSize == minFontSize;
+    maxFontSize -= stepSize;
+    if (LessNotEqual(maxFontSize, minFontSize) && !isEqual) {
+      maxFontSize = minFontSize;
+    }
+  }
+  return true;
 }
 
-bool TextLayoutAlgorithm::BuildParagraph(TextStyle& textStyle, const RefPtr<TextLayoutProperty>& layoutProperty,
-    const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper)
-{
-    auto host = layoutWrapper->GetHostNode();
-    CHECK_NULL_RETURN(host, false);
-    auto pattern = host->GetPattern<TextPattern>();
-    CHECK_NULL_RETURN(pattern, false);
-    pattern->DumpRecord(",BuildParagraph id:" + std::to_string(host->GetId()));
-    if (!textStyle.GetAdaptTextSize() || !spans_.empty()) {
-        if (!CreateParagraphAndLayout(
-                textStyle, layoutProperty->GetContent().value_or(""), contentConstraint, layoutWrapper)) {
-            TAG_LOGE(AceLogTag::ACE_TEXT, "create paragraph error");
-            return false;
-        }
+float TextLayoutAlgorithm::GetBaselineOffset() const { return baselineOffset_; }
+
+bool TextLayoutAlgorithm::UpdateSingleParagraph(LayoutWrapper *layoutWrapper,
+                                                ParagraphStyle paraStyle,
+                                                const TextStyle &textStyle,
+                                                const std::string &content,
+                                                double maxWidth) {
+  auto host = layoutWrapper->GetHostNode();
+  CHECK_NULL_RETURN(host, false);
+  ACE_TEXT_SCOPED_TRACE(
+      "TextLayoutAlgorithm::UpdateSingleParagraph[id:%d][length:%d][w:%f]",
+      host->GetId(), static_cast<int32_t>(content.length()), maxWidth);
+  auto pattern = host->GetPattern<TextPattern>();
+  CHECK_NULL_RETURN(pattern, false);
+  auto externalParagraph = pattern->GetExternalParagraph();
+  RefPtr<Paragraph> paragraph;
+  if (externalParagraph) {
+    paragraph = Paragraph::Create(externalParagraph.value());
+  } else {
+    paragraph = Paragraph::Create(paraStyle, FontCollection::Current());
+  }
+  CHECK_NULL_RETURN(paragraph, false);
+  auto textStyleTmp = textStyle;
+  textStyleTmp.ResetTextBaseline();
+  paragraph->PushStyle(textStyleTmp);
+  if (pattern->NeedShowAIDetect()) {
+    UpdateParagraphForAISpan(textStyle, layoutWrapper, paragraph);
+  } else {
+    if (pattern->IsDragging()) {
+      auto dragContents = pattern->GetDragContents();
+      CreateParagraphDrag(textStyle, dragContents, paragraph);
     } else {
-        if (!AdaptMinTextSize(textStyle, layoutProperty->GetContent().value_or(""), contentConstraint, layoutWrapper)) {
-            return false;
-        }
+      auto value = content;
+      StringUtils::TransformStrCase(
+          value, static_cast<int32_t>(textStyle.GetTextCase()));
+      std::u16string result = StringUtils::Str8ToStr16(value);
+      if (result.length() == 0 && value.length() != 0) {
+        value = TextEmojiProcessor::ConvertU8stringUnpairedSurrogates(value);
+        result = StringUtils::Str8ToStr16(value);
+      }
+      paragraph->AddText(result);
     }
-    return ParagraphReLayout(contentConstraint);
+  }
+  paragraph->Build();
+  ApplyIndent(paraStyle, paragraph, maxWidth, textStyle);
+  paragraphManager_->AddParagraph(
+      {.paragraph = paragraph,
+       .paragraphStyle = paraStyle,
+       .start = 0,
+       .end = StringUtils::Str8ToStr16(content).length()});
+  return true;
 }
 
-bool TextLayoutAlgorithm::BuildParagraphAdaptUseMinFontSize(TextStyle& textStyle,
-    const RefPtr<TextLayoutProperty>& layoutProperty, const LayoutConstraintF& contentConstraint,
-    LayoutWrapper* layoutWrapper)
-{
-    if (!AdaptMaxTextSize(textStyle, layoutProperty->GetContent().value_or(""), contentConstraint, layoutWrapper)) {
-        return false;
+bool TextLayoutAlgorithm::BuildParagraph(
+    TextStyle &textStyle, const RefPtr<TextLayoutProperty> &layoutProperty,
+    const LayoutConstraintF &contentConstraint, LayoutWrapper *layoutWrapper) {
+  auto host = layoutWrapper->GetHostNode();
+  CHECK_NULL_RETURN(host, false);
+  auto pattern = host->GetPattern<TextPattern>();
+  CHECK_NULL_RETURN(pattern, false);
+  pattern->DumpRecord(",BuildParagraph id:" + std::to_string(host->GetId()));
+  if (!textStyle.GetAdaptTextSize() || !spans_.empty()) {
+    if (!CreateParagraphAndLayout(textStyle,
+                                  layoutProperty->GetContent().value_or(""),
+                                  contentConstraint, layoutWrapper)) {
+      TAG_LOGE(AceLogTag::ACE_TEXT, "create paragraph error");
+      return false;
     }
-    auto paragraph = GetSingleParagraph();
-    CHECK_NULL_RETURN(paragraph, false);
-    // Confirmed specification: The width of the text paragraph covers the width of the component, so this code is
-    // generally not allowed to be modified
-    if (!contentConstraint.selfIdealSize.Width()) {
-        float paragraphNewWidth = std::min(std::min(paragraph->GetTextWidth(), paragraph->GetMaxWidth()) + indent_,
-            MultipleParagraphLayoutAlgorithm::GetMaxMeasureSize(contentConstraint).Width());
-        paragraphNewWidth =
-            std::clamp(paragraphNewWidth, contentConstraint.minSize.Width(), contentConstraint.maxSize.Width());
-        if (!NearEqual(paragraphNewWidth, paragraph->GetMaxWidth())) {
-            paragraph->Layout(std::ceil(paragraphNewWidth));
-        }
+  } else {
+    if (!AdaptMinTextSize(textStyle, layoutProperty->GetContent().value_or(""),
+                          contentConstraint, layoutWrapper)) {
+      return false;
     }
-
-    return true;
+  }
+  return ParagraphReLayout(contentConstraint);
 }
 
-bool TextLayoutAlgorithm::BuildParagraphAdaptUseLayoutConstraint(TextStyle& textStyle,
-    const RefPtr<TextLayoutProperty>& layoutProperty, const LayoutConstraintF& contentConstraint,
-    LayoutWrapper* layoutWrapper)
-{
-    // Create the paragraph and obtain the height.
-    if (!BuildParagraph(textStyle, layoutProperty, contentConstraint, layoutWrapper)) {
-        return false;
+bool TextLayoutAlgorithm::BuildParagraphAdaptUseMinFontSize(
+    TextStyle &textStyle, const RefPtr<TextLayoutProperty> &layoutProperty,
+    const LayoutConstraintF &contentConstraint, LayoutWrapper *layoutWrapper) {
+  if (!AdaptMaxTextSize(textStyle, layoutProperty->GetContent().value_or(""),
+                        contentConstraint, layoutWrapper)) {
+    return false;
+  }
+  auto paragraph = GetSingleParagraph();
+  CHECK_NULL_RETURN(paragraph, false);
+  // Confirmed specification: The width of the text paragraph covers the width
+  // of the component, so this code is generally not allowed to be modified
+  if (!contentConstraint.selfIdealSize.Width()) {
+    float paragraphNewWidth = std::min(
+        std::min(paragraph->GetTextWidth(), paragraph->GetMaxWidth()) + indent_,
+        MultipleParagraphLayoutAlgorithm::GetMaxMeasureSize(contentConstraint)
+            .Width());
+    paragraphNewWidth =
+        std::clamp(paragraphNewWidth, contentConstraint.minSize.Width(),
+                   contentConstraint.maxSize.Width());
+    if (!NearEqual(paragraphNewWidth, paragraph->GetMaxWidth())) {
+      paragraph->Layout(std::ceil(paragraphNewWidth));
     }
-    CHECK_NULL_RETURN(GetSingleParagraph(), false);
-    auto height = static_cast<float>(GetSingleParagraph()->GetHeight());
-    double minTextSizeHeight =
-        textStyle.GetAdaptMinFontSize().ConvertToPxDistribute(textStyle.GetMinFontScale(), textStyle.GetMaxFontScale());
-    if (LessOrEqual(minTextSizeHeight, 0.0)) {
-        minTextSizeHeight =
-            textStyle.GetFontSize().ConvertToPxDistribute(textStyle.GetMinFontScale(), textStyle.GetMaxFontScale());
-    }
-    if (textStyle.GetMaxLines() == UINT32_MAX) {
-        double baselineOffset =
-            textStyle.GetBaselineOffset().Unit() == DimensionUnit::PERCENT
-                ? textStyle.GetBaselineOffset().ConvertToPxWithSize(contentConstraint.maxSize.Height())
-                : textStyle.GetBaselineOffset().ConvertToPxDistribute(
+  }
+
+  return true;
+}
+
+bool TextLayoutAlgorithm::BuildParagraphAdaptUseLayoutConstraint(
+    TextStyle &textStyle, const RefPtr<TextLayoutProperty> &layoutProperty,
+    const LayoutConstraintF &contentConstraint, LayoutWrapper *layoutWrapper) {
+  // Create the paragraph and obtain the height.
+  if (!BuildParagraph(textStyle, layoutProperty, contentConstraint,
+                      layoutWrapper)) {
+    return false;
+  }
+  CHECK_NULL_RETURN(GetSingleParagraph(), false);
+  auto height = static_cast<float>(GetSingleParagraph()->GetHeight());
+  double minTextSizeHeight =
+      textStyle.GetAdaptMinFontSize().ConvertToPxDistribute(
+          textStyle.GetMinFontScale(), textStyle.GetMaxFontScale());
+  if (LessOrEqual(minTextSizeHeight, 0.0)) {
+    minTextSizeHeight = textStyle.GetFontSize().ConvertToPxDistribute(
+        textStyle.GetMinFontScale(), textStyle.GetMaxFontScale());
+  }
+  if (textStyle.GetMaxLines() == UINT32_MAX) {
+    double baselineOffset =
+        textStyle.GetBaselineOffset().Unit() == DimensionUnit::PERCENT
+            ? textStyle.GetBaselineOffset().ConvertToPxWithSize(
+                  contentConstraint.maxSize.Height())
+            : textStyle.GetBaselineOffset().ConvertToPxDistribute(
+                  textStyle.GetMinFontScale(), textStyle.GetMaxFontScale());
+    double lineHeight = minTextSizeHeight;
+    if (textStyle.HasHeightOverride()) {
+      lineHeight =
+          textStyle.GetLineHeight().Unit() == DimensionUnit::PERCENT
+              ? textStyle.GetLineHeight().ConvertToPxWithSize(
+                    contentConstraint.maxSize.Height())
+              : textStyle.GetLineHeight().ConvertToPxDistribute(
                     textStyle.GetMinFontScale(), textStyle.GetMaxFontScale());
-        double lineHeight = minTextSizeHeight;
-        if (textStyle.HasHeightOverride()) {
-            lineHeight = textStyle.GetLineHeight().Unit() == DimensionUnit::PERCENT
-                             ? textStyle.GetLineHeight().ConvertToPxWithSize(contentConstraint.maxSize.Height())
-                             : textStyle.GetLineHeight().ConvertToPxDistribute(
-                                 textStyle.GetMinFontScale(), textStyle.GetMaxFontScale());
-        }
-        uint32_t maxLines = (contentConstraint.maxSize.Height() - baselineOffset - minTextSizeHeight) / (lineHeight);
-        textStyle.SetMaxLines(maxLines);
-        textStyle.DisableAdaptTextSize();
-        if (!BuildParagraph(textStyle, layoutProperty, contentConstraint, layoutWrapper)) {
-            return false;
-        }
     }
-    auto paragraph = GetSingleParagraph();
-    height = static_cast<float>(paragraph->GetHeight());
-    while (GreatNotEqual(height, contentConstraint.maxSize.Height())) {
-        auto maxLines = textStyle.GetMaxLines();
-        if (maxLines == 0) {
-            break;
-        } else {
-            maxLines = textStyle.GetMaxLines() - 1;
-            textStyle.SetMaxLines(maxLines);
-        }
-        if (!BuildParagraph(textStyle, layoutProperty, contentConstraint, layoutWrapper)) {
-            return false;
-        }
-        paragraph = GetSingleParagraph();
-        height = static_cast<float>(paragraph->GetHeight());
+    uint32_t maxLines = (contentConstraint.maxSize.Height() - baselineOffset -
+                         minTextSizeHeight) /
+                        (lineHeight);
+    textStyle.SetMaxLines(maxLines);
+    textStyle.DisableAdaptTextSize();
+    if (!BuildParagraph(textStyle, layoutProperty, contentConstraint,
+                        layoutWrapper)) {
+      return false;
     }
-    return true;
-}
-
-std::optional<SizeF> TextLayoutAlgorithm::BuildTextRaceParagraph(TextStyle& textStyle,
-    const RefPtr<TextLayoutProperty>& layoutProperty, const LayoutConstraintF& contentConstraint,
-    LayoutWrapper* layoutWrapper)
-{
-    // create a paragraph with all text in 1 line
-    textStyle.SetTextOverflow(TextOverflow::CLIP);
-    textStyle.SetMaxLines(1);
-    textStyle.SetTextIndent(Dimension(0.0f));
-    std::string content = layoutProperty->GetContent().value_or("");
-    std::replace(content.begin(), content.end(), '\n', ' ');
-    if (!CreateParagraph(textStyle, content, layoutWrapper)) {
-        return std::nullopt;
-    }
-
-    textStyle_ = textStyle;
-    auto paragraph = GetSingleParagraph();
-    // layout the paragraph to the width of text
-    paragraph->Layout(std::numeric_limits<float>::max());
-    float paragraphWidth = paragraph->GetLongestLine();
-    if (contentConstraint.selfIdealSize.Width().has_value()) {
-        paragraphWidth = std::max(contentConstraint.selfIdealSize.Width().value(), paragraphWidth);
+  }
+  auto paragraph = GetSingleParagraph();
+  height = static_cast<float>(paragraph->GetHeight());
+  while (GreatNotEqual(height, contentConstraint.maxSize.Height())) {
+    auto maxLines = textStyle.GetMaxLines();
+    if (maxLines == 0) {
+      break;
     } else {
-        paragraphWidth = std::max(contentConstraint.minSize.Width(), paragraphWidth);
+      maxLines = textStyle.GetMaxLines() - 1;
+      textStyle.SetMaxLines(maxLines);
     }
-    paragraphWidth = std::ceil(paragraphWidth);
-    paragraph->Layout(paragraphWidth);
-
-    auto pipeline = PipelineContext::GetCurrentContext();
-    // calculate the content size
-    auto height = static_cast<float>(paragraph->GetHeight());
-    baselineOffset_ =
-        static_cast<float>(layoutProperty->GetBaselineOffsetValue(Dimension())
-                               .ConvertToPxDistribute(textStyle.GetMinFontScale(), textStyle.GetMaxFontScale()));
-    float heightFinal =
-        std::min(static_cast<float>(height + std::fabs(baselineOffset_)), contentConstraint.maxSize.Height());
-
-    float widthFinal = paragraphWidth;
-    if (contentConstraint.selfIdealSize.Width().has_value()) {
-        if (contentConstraint.selfIdealSize.Width().value() < paragraphWidth) {
-            widthFinal = contentConstraint.selfIdealSize.Width().value();
-        }
-    } else if (contentConstraint.maxSize.Width() < paragraphWidth) {
-        widthFinal = contentConstraint.maxSize.Width();
+    if (!BuildParagraph(textStyle, layoutProperty, contentConstraint,
+                        layoutWrapper)) {
+      return false;
     }
-    return SizeF(widthFinal, heightFinal);
+    paragraph = GetSingleParagraph();
+    height = static_cast<float>(paragraph->GetHeight());
+  }
+  return true;
 }
 
-bool TextLayoutAlgorithm::AdaptMaxTextSize(TextStyle& textStyle, const std::string& content,
-    const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper)
-{
-    constexpr Dimension ADAPT_UNIT = 1.0_fp;
-    auto textLayoutProperty = DynamicCast<TextLayoutProperty>(layoutWrapper->GetLayoutProperty());
-    CHECK_NULL_RETURN(textLayoutProperty, false);
-    auto step = textLayoutProperty->GetAdaptFontSizeStepValue(ADAPT_UNIT);
-    return AdaptMaxFontSize(textStyle, content, step, contentConstraint, layoutWrapper);
-}
+std::optional<SizeF> TextLayoutAlgorithm::BuildTextRaceParagraph(
+    TextStyle &textStyle, const RefPtr<TextLayoutProperty> &layoutProperty,
+    const LayoutConstraintF &contentConstraint, LayoutWrapper *layoutWrapper) {
+  // create a paragraph with all text in 1 line
+  textStyle.SetTextOverflow(TextOverflow::CLIP);
+  textStyle.SetMaxLines(1);
+  textStyle.SetTextIndent(Dimension(0.0f));
+  std::string content = layoutProperty->GetContent().value_or("");
+  std::replace(content.begin(), content.end(), '\n', ' ');
+  if (!CreateParagraph(textStyle, content, layoutWrapper)) {
+    return std::nullopt;
+  }
 
-void TextLayoutAlgorithm::UpdateSensitiveContent(std::string& content)
-{
-    auto wContent = StringUtils::ToWstring(content);
-    std::replace_if(
-        wContent.begin(), wContent.end(),
-        [](wchar_t ch) {
-            return ch != L'\n';
-        }, L'-');
-    content = StringUtils::ToString(wContent);
-}
+  textStyle_ = textStyle;
+  auto paragraph = GetSingleParagraph();
+  // layout the paragraph to the width of text
+  paragraph->Layout(std::numeric_limits<float>::max());
+  float paragraphWidth = paragraph->GetLongestLine();
+  if (contentConstraint.selfIdealSize.Width().has_value()) {
+    paragraphWidth = std::max(contentConstraint.selfIdealSize.Width().value(),
+                              paragraphWidth);
+  } else {
+    paragraphWidth =
+        std::max(contentConstraint.minSize.Width(), paragraphWidth);
+  }
+  paragraphWidth = std::ceil(paragraphWidth);
+  paragraph->Layout(paragraphWidth);
 
-std::optional<TextStyle> TextLayoutAlgorithm::GetTextStyle() const
-{
-    return textStyle_;
-}
+  auto pipeline = PipelineContext::GetCurrentContext();
+  // calculate the content size
+  auto height = static_cast<float>(paragraph->GetHeight());
+  baselineOffset_ = static_cast<float>(
+      layoutProperty->GetBaselineOffsetValue(Dimension())
+          .ConvertToPxDistribute(textStyle.GetMinFontScale(),
+                                 textStyle.GetMaxFontScale()));
+  float heightFinal =
+      std::min(static_cast<float>(height + std::fabs(baselineOffset_)),
+               contentConstraint.maxSize.Height());
 
-size_t TextLayoutAlgorithm::GetLineCount() const
-{
-    size_t count = 0;
-    CHECK_NULL_RETURN(paragraphManager_, 0);
-    auto paragraphInfo = paragraphManager_->GetParagraphs();
-    for (auto pIter = paragraphInfo.begin(); pIter != paragraphInfo.end(); pIter++) {
-        auto paragraph = pIter->paragraph;
-        CHECK_NULL_RETURN(paragraph, 0);
-        count += paragraph->GetLineCount();
+  float widthFinal = paragraphWidth;
+  if (contentConstraint.selfIdealSize.Width().has_value()) {
+    if (contentConstraint.selfIdealSize.Width().value() < paragraphWidth) {
+      widthFinal = contentConstraint.selfIdealSize.Width().value();
     }
-    return count;
+  } else if (contentConstraint.maxSize.Width() < paragraphWidth) {
+    widthFinal = contentConstraint.maxSize.Width();
+  }
+  return SizeF(widthFinal, heightFinal);
+}
+
+bool TextLayoutAlgorithm::AdaptMaxTextSize(
+    TextStyle &textStyle, const std::string &content,
+    const LayoutConstraintF &contentConstraint, LayoutWrapper *layoutWrapper) {
+  constexpr Dimension ADAPT_UNIT = 1.0_fp;
+  auto textLayoutProperty =
+      DynamicCast<TextLayoutProperty>(layoutWrapper->GetLayoutProperty());
+  CHECK_NULL_RETURN(textLayoutProperty, false);
+  auto step = textLayoutProperty->GetAdaptFontSizeStepValue(ADAPT_UNIT);
+  return AdaptMaxFontSize(textStyle, content, step, contentConstraint,
+                          layoutWrapper);
+}
+
+void TextLayoutAlgorithm::UpdateSensitiveContent(std::string &content) {
+  auto wContent = StringUtils::ToWstring(content);
+  std::replace_if(
+      wContent.begin(), wContent.end(), [](wchar_t ch) { return ch != L'\n'; },
+      L'-');
+  content = StringUtils::ToString(wContent);
+}
+
+std::optional<TextStyle> TextLayoutAlgorithm::GetTextStyle() const {
+  return textStyle_;
+}
+
+size_t TextLayoutAlgorithm::GetLineCount() const {
+  size_t count = 0;
+  CHECK_NULL_RETURN(paragraphManager_, 0);
+  auto paragraphInfo = paragraphManager_->GetParagraphs();
+  for (auto pIter = paragraphInfo.begin(); pIter != paragraphInfo.end();
+       pIter++) {
+    auto paragraph = pIter->paragraph;
+    CHECK_NULL_RETURN(paragraph, 0);
+    count += paragraph->GetLineCount();
+  }
+  return count;
 }
 } // namespace OHOS::Ace::NG

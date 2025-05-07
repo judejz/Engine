@@ -17,14 +17,13 @@
 #include "core/components/theme/resource_adapter.h"
 
 namespace OHOS::Ace {
-RefPtr<ResourceAdapter> ResourceAdapter::Create()
-{
-    return AceType::MakeRefPtr<MockResourceAdapterV2>();
+RefPtr<ResourceAdapter> ResourceAdapter::Create() {
+  return AceType::MakeRefPtr<MockResourceAdapterV2>();
 }
 
-RefPtr<ResourceAdapter> ResourceAdapter::CreateNewResourceAdapter(
-    const std::string& bundleName, const std::string& moduleName)
-{
-    return AceType::MakeRefPtr<MockResourceAdapterV2>();
+RefPtr<ResourceAdapter>
+ResourceAdapter::CreateNewResourceAdapter(const std::string &bundleName,
+                                          const std::string &moduleName) {
+  return AceType::MakeRefPtr<MockResourceAdapterV2>();
 }
 } // namespace OHOS::Ace

@@ -17,90 +17,86 @@
 
 namespace OHOS {
 namespace Rosen {
-GpuDirtyRegionCollection& GpuDirtyRegionCollection::GetInstance()
-{
-    static GpuDirtyRegionCollection instance;
-    return instance;
+GpuDirtyRegionCollection &GpuDirtyRegionCollection::GetInstance() {
+  static GpuDirtyRegionCollection instance;
+  return instance;
 }
 
-GpuDirtyRegionCollection::GpuDirtyRegionCollection()
-{
-}
+GpuDirtyRegionCollection::GpuDirtyRegionCollection() {}
 
-GpuDirtyRegionCollection::~GpuDirtyRegionCollection() noexcept
-{
-}
+GpuDirtyRegionCollection::~GpuDirtyRegionCollection() noexcept {}
 
-void GpuDirtyRegionCollection::UpdateActiveDirtyInfoForDFX(NodeId id, const std::string& windowName,
-    std::vector<RectI> rectIs)
-{
-    std::lock_guard<std::mutex> lock(activeMtx_);
-    for (const auto& rectI : rectIs) {
-        ++activeDirtyRegionInfoMap_[id].activeFramesNumber;
-        activeDirtyRegionInfoMap_[id].activeDirtyRegionArea += rectI.width_ * rectI.height_;
-        activeDirtyRegionInfoMap_[id].pidOfBelongsApp = ExtractPid(id);
-        activeDirtyRegionInfoMap_[id].windowName = windowName;
-    }
-}
-
-void GpuDirtyRegionCollection::UpdateActiveDirtyInfoForDFX(NodeId id, const std::string& windowName, Rect damage)
-{
-    std::lock_guard<std::mutex> lock(activeMtx_);
+void GpuDirtyRegionCollection::UpdateActiveDirtyInfoForDFX(
+    NodeId id, const std::string &windowName, std::vector<RectI> rectIs) {
+  std::lock_guard<std::mutex> lock(activeMtx_);
+  for (const auto &rectI : rectIs) {
     ++activeDirtyRegionInfoMap_[id].activeFramesNumber;
-    activeDirtyRegionInfoMap_[id].activeDirtyRegionArea += damage.w * damage.h;
+    activeDirtyRegionInfoMap_[id].activeDirtyRegionArea +=
+        rectI.width_ * rectI.height_;
     activeDirtyRegionInfoMap_[id].pidOfBelongsApp = ExtractPid(id);
     activeDirtyRegionInfoMap_[id].windowName = windowName;
+  }
 }
 
-void GpuDirtyRegionCollection::UpdateGlobalDirtyInfoForDFX(RectI rect)
-{
-    std::lock_guard<std::mutex> lock(globalMtx_);
-    ++globalDirtyRegionInfo_.globalFramesNumber;
-    globalDirtyRegionInfo_.globalDirtyRegionAreas += rect.width_ * rect.height_;
+void GpuDirtyRegionCollection::UpdateActiveDirtyInfoForDFX(
+    NodeId id, const std::string &windowName, Rect damage) {
+  std::lock_guard<std::mutex> lock(activeMtx_);
+  ++activeDirtyRegionInfoMap_[id].activeFramesNumber;
+  activeDirtyRegionInfoMap_[id].activeDirtyRegionArea += damage.w * damage.h;
+  activeDirtyRegionInfoMap_[id].pidOfBelongsApp = ExtractPid(id);
+  activeDirtyRegionInfoMap_[id].windowName = windowName;
 }
 
-void GpuDirtyRegionCollection::AddSkipProcessFramesNumberForDFX()
-{
-    std::lock_guard<std::mutex> lock(globalMtx_);
-    ++globalDirtyRegionInfo_.skipProcessFramesNumber;
+void GpuDirtyRegionCollection::UpdateGlobalDirtyInfoForDFX(RectI rect) {
+  std::lock_guard<std::mutex> lock(globalMtx_);
+  ++globalDirtyRegionInfo_.globalFramesNumber;
+  globalDirtyRegionInfo_.globalDirtyRegionAreas += rect.width_ * rect.height_;
 }
 
-std::vector<ActiveDirtyRegionInfo> GpuDirtyRegionCollection::GetActiveDirtyRegionInfo() const
-{
-    std::lock_guard<std::mutex> lock(activeMtx_);
-    std::vector<ActiveDirtyRegionInfo> activeDirtyRegionInfos;
-    for (auto activeDirtyRegionInfo : activeDirtyRegionInfoMap_) {
-        if (activeDirtyRegionInfo.second.pidOfBelongsApp && activeDirtyRegionInfo.second.activeFramesNumber > 0) {
-            activeDirtyRegionInfo.second.activeDirtyRegionArea /= activeDirtyRegionInfo.second.activeFramesNumber;
-            activeDirtyRegionInfos.emplace_back(activeDirtyRegionInfo.second);
-        }
+void GpuDirtyRegionCollection::AddSkipProcessFramesNumberForDFX() {
+  std::lock_guard<std::mutex> lock(globalMtx_);
+  ++globalDirtyRegionInfo_.skipProcessFramesNumber;
+}
+
+std::vector<ActiveDirtyRegionInfo>
+GpuDirtyRegionCollection::GetActiveDirtyRegionInfo() const {
+  std::lock_guard<std::mutex> lock(activeMtx_);
+  std::vector<ActiveDirtyRegionInfo> activeDirtyRegionInfos;
+  for (auto activeDirtyRegionInfo : activeDirtyRegionInfoMap_) {
+    if (activeDirtyRegionInfo.second.pidOfBelongsApp &&
+        activeDirtyRegionInfo.second.activeFramesNumber > 0) {
+      activeDirtyRegionInfo.second.activeDirtyRegionArea /=
+          activeDirtyRegionInfo.second.activeFramesNumber;
+      activeDirtyRegionInfos.emplace_back(activeDirtyRegionInfo.second);
     }
-    return activeDirtyRegionInfos;
+  }
+  return activeDirtyRegionInfos;
 }
 
-GlobalDirtyRegionInfo GpuDirtyRegionCollection::GetGlobalDirtyRegionInfo() const
-{
-    std::lock_guard<std::mutex> lock(globalMtx_);
-    GlobalDirtyRegionInfo globalDirtyRegionInfo;
-    if (globalDirtyRegionInfo_.globalFramesNumber > 0) {
-        globalDirtyRegionInfo.globalDirtyRegionAreas = globalDirtyRegionInfo_.globalDirtyRegionAreas /
-            globalDirtyRegionInfo_.globalFramesNumber;
-        globalDirtyRegionInfo.globalFramesNumber = globalDirtyRegionInfo_.globalFramesNumber;
-        globalDirtyRegionInfo.skipProcessFramesNumber = globalDirtyRegionInfo_.skipProcessFramesNumber;
-    }
-    return globalDirtyRegionInfo;
+GlobalDirtyRegionInfo
+GpuDirtyRegionCollection::GetGlobalDirtyRegionInfo() const {
+  std::lock_guard<std::mutex> lock(globalMtx_);
+  GlobalDirtyRegionInfo globalDirtyRegionInfo;
+  if (globalDirtyRegionInfo_.globalFramesNumber > 0) {
+    globalDirtyRegionInfo.globalDirtyRegionAreas =
+        globalDirtyRegionInfo_.globalDirtyRegionAreas /
+        globalDirtyRegionInfo_.globalFramesNumber;
+    globalDirtyRegionInfo.globalFramesNumber =
+        globalDirtyRegionInfo_.globalFramesNumber;
+    globalDirtyRegionInfo.skipProcessFramesNumber =
+        globalDirtyRegionInfo_.skipProcessFramesNumber;
+  }
+  return globalDirtyRegionInfo;
 }
 
-void GpuDirtyRegionCollection::ResetActiveDirtyRegionInfo()
-{
-    std::lock_guard<std::mutex> lock(activeMtx_);
-    activeDirtyRegionInfoMap_.clear();
+void GpuDirtyRegionCollection::ResetActiveDirtyRegionInfo() {
+  std::lock_guard<std::mutex> lock(activeMtx_);
+  activeDirtyRegionInfoMap_.clear();
 }
 
-void GpuDirtyRegionCollection::ResetGlobalDirtyRegionInfo()
-{
-    std::lock_guard<std::mutex> lock(globalMtx_);
-    globalDirtyRegionInfo_ = GlobalDirtyRegionInfo {};
+void GpuDirtyRegionCollection::ResetGlobalDirtyRegionInfo() {
+  std::lock_guard<std::mutex> lock(globalMtx_);
+  globalDirtyRegionInfo_ = GlobalDirtyRegionInfo{};
 }
 } // namespace Rosen
 } // namespace OHOS

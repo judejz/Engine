@@ -23,43 +23,47 @@
 
 namespace OHOS::Ace {
 
-void DialogElement::PerformBuild()
-{
-    RefPtr<DialogComponent> dialog = AceType::DynamicCast<DialogComponent>(component_);
-    if (!dialog) {
-        return;
-    }
-    dialogId_ = dialog->GetDialogId();
-    dialog->BuildChild(GetThemeManager());
-    const auto& child = children_.empty() ? nullptr : children_.front();
-    UpdateChild(child, dialog->GetChild());
-    const auto& animator = dialog->GetAnimator();
-    if (!animator) {
-        return;
-    }
-    auto transitionElement = AceType::DynamicCast<TransitionElement>(GetChildren().front());
-    if (!transitionElement) {
-        return;
-    }
-    animator->AddStopListener([weakTransition = AceType::WeakClaim(AceType::RawPtr(transitionElement)),
-        weakController = WeakClaim(RawPtr(animator))] {
+void DialogElement::PerformBuild() {
+  RefPtr<DialogComponent> dialog =
+      AceType::DynamicCast<DialogComponent>(component_);
+  if (!dialog) {
+    return;
+  }
+  dialogId_ = dialog->GetDialogId();
+  dialog->BuildChild(GetThemeManager());
+  const auto &child = children_.empty() ? nullptr : children_.front();
+  UpdateChild(child, dialog->GetChild());
+  const auto &animator = dialog->GetAnimator();
+  if (!animator) {
+    return;
+  }
+  auto transitionElement =
+      AceType::DynamicCast<TransitionElement>(GetChildren().front());
+  if (!transitionElement) {
+    return;
+  }
+  animator->AddStopListener(
+      [weakTransition = AceType::WeakClaim(AceType::RawPtr(transitionElement)),
+       weakController = WeakClaim(RawPtr(animator))] {
         auto transitionElement = weakTransition.Upgrade();
         if (transitionElement) {
-            auto animator = weakController.Upgrade();
-            if (animator) {
-                animator->ClearInterpolators();
-            }
-            transitionElement->SwitchTransitionOption(TransitionOptionType::TRANSITION_OUT, true);
+          auto animator = weakController.Upgrade();
+          if (animator) {
+            animator->ClearInterpolators();
+          }
+          transitionElement->SwitchTransitionOption(
+              TransitionOptionType::TRANSITION_OUT, true);
         }
-    });
-    transitionElement->SetController(animator);
-    transitionElement->SwitchTransitionOption(TransitionOptionType::TRANSITION_IN, true);
-    animator->Play();
+      });
+  transitionElement->SetController(animator);
+  transitionElement->SwitchTransitionOption(TransitionOptionType::TRANSITION_IN,
+                                            true);
+  animator->Play();
 }
 
-bool DialogElement::RequestNextFocus(bool vertical, bool reverse, const Rect& rect)
-{
-    return false;
+bool DialogElement::RequestNextFocus(bool vertical, bool reverse,
+                                     const Rect &rect) {
+  return false;
 }
 
 } // namespace OHOS::Ace

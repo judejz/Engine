@@ -20,7 +20,8 @@
  * @addtogroup Drawing
  * @{
  *
- * @brief Provides functions such as 2D graphics rendering, text drawing, and image display.
+ * @brief Provides functions such as 2D graphics rendering, text drawing, and
+ * image display.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
  *
@@ -47,22 +48,23 @@ extern "C" {
  * @since 12
  */
 typedef enum {
-    /**
-     * @error operation completed successfully.
-     */
-    OH_DRAWING_SUCCESS = 0,
-    /**
-     * @error permission verification failed.
-     */
-    OH_DRAWING_ERROR_NO_PERMISSION = 201,
-    /**
-     * @error invalid input parameter, for example, the pointer in the parameter is a nullptr.
-     */
-    OH_DRAWING_ERROR_INVALID_PARAMETER = 401,
-    /**
-     * @error parameter is not in a valid range.
-     */
-    OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE = 26200001,
+  /**
+   * @error operation completed successfully.
+   */
+  OH_DRAWING_SUCCESS = 0,
+  /**
+   * @error permission verification failed.
+   */
+  OH_DRAWING_ERROR_NO_PERMISSION = 201,
+  /**
+   * @error invalid input parameter, for example, the pointer in the parameter
+   * is a nullptr.
+   */
+  OH_DRAWING_ERROR_INVALID_PARAMETER = 401,
+  /**
+   * @error parameter is not in a valid range.
+   */
+  OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE = 26200001,
 } OH_Drawing_ErrorCode;
 
 /**

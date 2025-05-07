@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-
 #include "command/rs_base_node_command.h"
 #include "platform/common/rs_log.h"
 #include "transaction/rs_render_service_client.h"
@@ -22,23 +21,25 @@
 using namespace OHOS;
 using namespace OHOS::Rosen;
 
-int main()
-{
-    std::unique_ptr<RSCommand> command = std::make_unique<RSBaseNodeAddChild>(1, 1, 1);
-    auto renderClient = RSIRenderClient::CreateRenderServiceClient();
-    auto transactionProxy = RSTransactionProxy::GetInstance();
-    if (transactionProxy != nullptr) {
-        transactionProxy->SetRenderServiceClient(renderClient);
-        transactionProxy->AddCommand(command);
-        transactionProxy->FlushImplicitTransaction();
-    }
-    // create surface
-    RSSurfaceRenderNodeConfig config = {.id=0, .name="testSurface"};
-    std::shared_ptr<RSSurface> testSurface =
-        std::static_pointer_cast<RSRenderServiceClient>(renderClient)->CreateNodeAndSurface(config);
-    auto frame = testSurface->RequestFrame(1600, 1600);
-    frame->SetDamageRegion(0, 0, 1600, 1600);
-    testSurface->FlushFrame(frame);
-    while(1);
-    return 0;
+int main() {
+  std::unique_ptr<RSCommand> command =
+      std::make_unique<RSBaseNodeAddChild>(1, 1, 1);
+  auto renderClient = RSIRenderClient::CreateRenderServiceClient();
+  auto transactionProxy = RSTransactionProxy::GetInstance();
+  if (transactionProxy != nullptr) {
+    transactionProxy->SetRenderServiceClient(renderClient);
+    transactionProxy->AddCommand(command);
+    transactionProxy->FlushImplicitTransaction();
+  }
+  // create surface
+  RSSurfaceRenderNodeConfig config = {.id = 0, .name = "testSurface"};
+  std::shared_ptr<RSSurface> testSurface =
+      std::static_pointer_cast<RSRenderServiceClient>(renderClient)
+          ->CreateNodeAndSurface(config);
+  auto frame = testSurface->RequestFrame(1600, 1600);
+  frame->SetDamageRegion(0, 0, 1600, 1600);
+  testSurface->FlushFrame(frame);
+  while (1)
+    ;
+  return 0;
 }

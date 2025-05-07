@@ -26,14 +26,17 @@
 #include <vector>
 
 EXTERN_C_START
-FFI_EXPORT int64_t CJ_CreateNetConnection(CNetSpecifier netSpecifier, uint32_t timeout);
+FFI_EXPORT int64_t CJ_CreateNetConnection(CNetSpecifier netSpecifier,
+                                          uint32_t timeout);
 FFI_EXPORT void CJ_ReleaseNetConnection(int64_t connId);
 FFI_EXPORT int32_t CJ_GetDefaultNet(int32_t &netId);
-FFI_EXPORT RetNetAddressArr CJ_GetAddressesByName(int32_t netId, const char *host);
+FFI_EXPORT RetNetAddressArr CJ_GetAddressesByName(int32_t netId,
+                                                  const char *host);
 FFI_EXPORT int32_t CJ_IsDefaultNetMetered(bool &ret);
 FFI_EXPORT int32_t CJ_HasDefaultNet(bool &ret);
 FFI_EXPORT int32_t CJ_GetNetCapabilities(int32_t netId, CNetCapabilities &ret);
-FFI_EXPORT int32_t CJ_GetConnectionProperties(int32_t netId, CConnectionProperties &ret);
+FFI_EXPORT int32_t CJ_GetConnectionProperties(int32_t netId,
+                                              CConnectionProperties &ret);
 FFI_EXPORT int32_t CJ_GetGlobalHttpProxy(CHttpProxy &chttpProxy);
 FFI_EXPORT int32_t CJ_GetDefaultHttpProxy(CHttpProxy &chttpProxy);
 FFI_EXPORT int32_t CJ_SetGlobalHttpProxy(CHttpProxy cHttpProxy);
@@ -46,9 +49,13 @@ FFI_EXPORT int32_t CJ_NetConnectionRegister(int64_t id);
 FFI_EXPORT int32_t CJ_NetConnectionUnRegister(int64_t id);
 FFI_EXPORT int32_t CJ_NetHandleBindSocket(int32_t netId, int socketFd);
 FFI_EXPORT void CJ_OnNetAvailable(int64_t connId, void (*callback)(int32_t));
-FFI_EXPORT void CJ_OnNetBlockStatusChange(int64_t connId, void (*callback)(int32_t, bool));
-FFI_EXPORT void CJ_OnNetCapabilitiesChange(int64_t connId, void (*callback)(CNetCapabilityInfo));
-FFI_EXPORT void CJ_OnNetConnectionPropertiesChange(int64_t connId, void (*callback)(int32_t, CConnectionProperties));
+FFI_EXPORT void CJ_OnNetBlockStatusChange(int64_t connId,
+                                          void (*callback)(int32_t, bool));
+FFI_EXPORT void
+CJ_OnNetCapabilitiesChange(int64_t connId,
+                           void (*callback)(CNetCapabilityInfo));
+FFI_EXPORT void CJ_OnNetConnectionPropertiesChange(
+    int64_t connId, void (*callback)(int32_t, CConnectionProperties));
 FFI_EXPORT void CJ_OnNetLost(int64_t connId, void (*callback)(int32_t));
 FFI_EXPORT void CJ_OnNetUnavailable(int64_t connId, void (*callback)());
 FFI_EXPORT int32_t CJ_GetAppNet(int32_t &netId);

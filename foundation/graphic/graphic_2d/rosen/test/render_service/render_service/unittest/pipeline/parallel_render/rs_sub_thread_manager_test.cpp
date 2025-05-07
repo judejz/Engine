@@ -24,10 +24,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RsSubThreadManagerTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RsSubThreadManagerTest::SetUpTestCase() {}
@@ -41,18 +41,18 @@ void RsSubThreadManagerTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RsSubThreadManagerTest, StartTest, TestSize.Level1)
-{
-    auto rsSubThreadManager = RSSubThreadManager::Instance();
-    rsSubThreadManager->Start(nullptr);
-    EXPECT_TRUE(rsSubThreadManager->threadList_.empty());
+HWTEST_F(RsSubThreadManagerTest, StartTest, TestSize.Level1) {
+  auto rsSubThreadManager = RSSubThreadManager::Instance();
+  rsSubThreadManager->Start(nullptr);
+  EXPECT_TRUE(rsSubThreadManager->threadList_.empty());
 
-    auto renderContext = std::make_shared<RenderContext>();
-    std::shared_ptr<RSSubThread> subThread = std::make_shared<RSSubThread>(renderContext.get(), 0);
-    rsSubThreadManager->threadList_.push_back(subThread);
-    rsSubThreadManager->Start(renderContext.get());
-    EXPECT_FALSE(rsSubThreadManager->threadList_.empty());
-    rsSubThreadManager->threadList_.clear();
+  auto renderContext = std::make_shared<RenderContext>();
+  std::shared_ptr<RSSubThread> subThread =
+      std::make_shared<RSSubThread>(renderContext.get(), 0);
+  rsSubThreadManager->threadList_.push_back(subThread);
+  rsSubThreadManager->Start(renderContext.get());
+  EXPECT_FALSE(rsSubThreadManager->threadList_.empty());
+  rsSubThreadManager->threadList_.clear();
 }
 
 /**
@@ -61,17 +61,16 @@ HWTEST_F(RsSubThreadManagerTest, StartTest, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RsSubThreadManagerTest, PostTaskTest, TestSize.Level1)
-{
-    auto rsSubThreadManager = RSSubThreadManager::Instance();
-    rsSubThreadManager->PostTask([] {}, 5);
-    auto renderContext = std::make_shared<RenderContext>();
-    auto curThread = std::make_shared<RSSubThread>(renderContext.get(), 0);
-    rsSubThreadManager->threadList_.push_back(curThread);
-    rsSubThreadManager->PostTask([] {}, 1);
-    rsSubThreadManager->PostTask([] {}, 1, true);
-    rsSubThreadManager->threadList_.clear();
-    EXPECT_TRUE(rsSubThreadManager->threadList_.empty());
+HWTEST_F(RsSubThreadManagerTest, PostTaskTest, TestSize.Level1) {
+  auto rsSubThreadManager = RSSubThreadManager::Instance();
+  rsSubThreadManager->PostTask([] {}, 5);
+  auto renderContext = std::make_shared<RenderContext>();
+  auto curThread = std::make_shared<RSSubThread>(renderContext.get(), 0);
+  rsSubThreadManager->threadList_.push_back(curThread);
+  rsSubThreadManager->PostTask([] {}, 1);
+  rsSubThreadManager->PostTask([] {}, 1, true);
+  rsSubThreadManager->threadList_.clear();
+  EXPECT_TRUE(rsSubThreadManager->threadList_.empty());
 }
 
 /**
@@ -79,19 +78,18 @@ HWTEST_F(RsSubThreadManagerTest, PostTaskTest, TestSize.Level1)
  * @tc.desc: Verify function DumpMem
  * @tc.type:FUNC
  */
-HWTEST_F(RsSubThreadManagerTest, DumpMemTest001, TestSize.Level1)
-{
-    auto rsSubThreadManager = RSSubThreadManager::Instance();
-    DfxString log;
-    auto renderContext = std::make_shared<RenderContext>();
-    std::shared_ptr<RSSubThread> curThread = nullptr;
-    auto curThreadf = std::make_shared<RSSubThread>(renderContext.get(), 0);
-    rsSubThreadManager->DumpMem(log);
-    rsSubThreadManager->threadList_.push_back(curThread);
-    rsSubThreadManager->threadList_.push_back(curThreadf);
-    rsSubThreadManager->DumpMem(log);
-    EXPECT_FALSE(rsSubThreadManager->threadList_.empty());
-    rsSubThreadManager->threadList_.clear();
+HWTEST_F(RsSubThreadManagerTest, DumpMemTest001, TestSize.Level1) {
+  auto rsSubThreadManager = RSSubThreadManager::Instance();
+  DfxString log;
+  auto renderContext = std::make_shared<RenderContext>();
+  std::shared_ptr<RSSubThread> curThread = nullptr;
+  auto curThreadf = std::make_shared<RSSubThread>(renderContext.get(), 0);
+  rsSubThreadManager->DumpMem(log);
+  rsSubThreadManager->threadList_.push_back(curThread);
+  rsSubThreadManager->threadList_.push_back(curThreadf);
+  rsSubThreadManager->DumpMem(log);
+  EXPECT_FALSE(rsSubThreadManager->threadList_.empty());
+  rsSubThreadManager->threadList_.clear();
 }
 
 /**
@@ -99,17 +97,16 @@ HWTEST_F(RsSubThreadManagerTest, DumpMemTest001, TestSize.Level1)
  * @tc.desc: Verify function GetAppGpuMemoryInMB
  * @tc.type:FUNC
  */
-HWTEST_F(RsSubThreadManagerTest, GetAppGpuMemoryInMBTest001, TestSize.Level1)
-{
-    auto rsSubThreadManager = RSSubThreadManager::Instance();
-    std::shared_ptr<RSSubThread> curThreadf = nullptr;
-    auto renderContextt = std::make_shared<RenderContext>();
-    auto curThread = std::make_shared<RSSubThread>(renderContextt.get(), 0);
-    EXPECT_EQ(rsSubThreadManager->GetAppGpuMemoryInMB(), 0.f);
-    rsSubThreadManager->threadList_.push_back(curThreadf);
-    rsSubThreadManager->threadList_.push_back(curThread);
-    EXPECT_EQ(rsSubThreadManager->GetAppGpuMemoryInMB(), 0.f);
-    rsSubThreadManager->threadList_.clear();
+HWTEST_F(RsSubThreadManagerTest, GetAppGpuMemoryInMBTest001, TestSize.Level1) {
+  auto rsSubThreadManager = RSSubThreadManager::Instance();
+  std::shared_ptr<RSSubThread> curThreadf = nullptr;
+  auto renderContextt = std::make_shared<RenderContext>();
+  auto curThread = std::make_shared<RSSubThread>(renderContextt.get(), 0);
+  EXPECT_EQ(rsSubThreadManager->GetAppGpuMemoryInMB(), 0.f);
+  rsSubThreadManager->threadList_.push_back(curThreadf);
+  rsSubThreadManager->threadList_.push_back(curThread);
+  EXPECT_EQ(rsSubThreadManager->GetAppGpuMemoryInMB(), 0.f);
+  rsSubThreadManager->threadList_.clear();
 }
 
 /**
@@ -118,46 +115,45 @@ HWTEST_F(RsSubThreadManagerTest, GetAppGpuMemoryInMBTest001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RsSubThreadManagerTest, SubmitSubThreadTaskTest, TestSize.Level1)
-{
-    std::list<std::shared_ptr<RSSurfaceRenderNode>> list;
-    auto rsSubThreadManager = RSSubThreadManager::Instance();
-    rsSubThreadManager->SubmitSubThreadTask(nullptr, list);
-    RSDisplayNodeConfig config;
-    auto node = std::make_shared<RSDisplayRenderNode>(1, config);
-    rsSubThreadManager->SubmitSubThreadTask(node, list);
-    EXPECT_TRUE(list.empty());
+HWTEST_F(RsSubThreadManagerTest, SubmitSubThreadTaskTest, TestSize.Level1) {
+  std::list<std::shared_ptr<RSSurfaceRenderNode>> list;
+  auto rsSubThreadManager = RSSubThreadManager::Instance();
+  rsSubThreadManager->SubmitSubThreadTask(nullptr, list);
+  RSDisplayNodeConfig config;
+  auto node = std::make_shared<RSDisplayRenderNode>(1, config);
+  rsSubThreadManager->SubmitSubThreadTask(node, list);
+  EXPECT_TRUE(list.empty());
 
-    std::shared_ptr<RSSurfaceRenderNode> rsSurfaceRenderNode = nullptr;
-    auto surfaceRenderNode = std::make_shared<RSSurfaceRenderNode>(0);
-    auto renderNode = std::make_shared<RSSurfaceRenderNode>(1);
-    surfaceRenderNode->shouldPaint_ = false;
-    list.push_back(rsSurfaceRenderNode);
-    list.push_back(surfaceRenderNode);
-    list.push_back(renderNode);
-    auto renderContextt = std::make_shared<RenderContext>();
-    auto curThread = std::make_shared<RSSubThread>(renderContextt.get(), 0);
-    rsSubThreadManager->threadList_.push_back(curThread);
-    rsSubThreadManager->threadList_.push_back(curThread);
-    rsSubThreadManager->threadList_.push_back(curThread);
-    rsSubThreadManager->SubmitSubThreadTask(node, list);
-    EXPECT_FALSE(list.empty());
+  std::shared_ptr<RSSurfaceRenderNode> rsSurfaceRenderNode = nullptr;
+  auto surfaceRenderNode = std::make_shared<RSSurfaceRenderNode>(0);
+  auto renderNode = std::make_shared<RSSurfaceRenderNode>(1);
+  surfaceRenderNode->shouldPaint_ = false;
+  list.push_back(rsSurfaceRenderNode);
+  list.push_back(surfaceRenderNode);
+  list.push_back(renderNode);
+  auto renderContextt = std::make_shared<RenderContext>();
+  auto curThread = std::make_shared<RSSubThread>(renderContextt.get(), 0);
+  rsSubThreadManager->threadList_.push_back(curThread);
+  rsSubThreadManager->threadList_.push_back(curThread);
+  rsSubThreadManager->threadList_.push_back(curThread);
+  rsSubThreadManager->SubmitSubThreadTask(node, list);
+  EXPECT_FALSE(list.empty());
 
-    list.clear();
-    auto rsNode = std::make_shared<RSSurfaceRenderNode>(0);
-    rsNode->SetNeedSubmitSubThread(false);
-    renderNode->SetCacheSurfaceProcessedStatus(CacheProcessStatus::DOING);
-    list.push_back(rsNode);
-    list.push_back(renderNode);
-    rsSubThreadManager->SubmitSubThreadTask(node, list);
-    EXPECT_FALSE(list.empty());
+  list.clear();
+  auto rsNode = std::make_shared<RSSurfaceRenderNode>(0);
+  rsNode->SetNeedSubmitSubThread(false);
+  renderNode->SetCacheSurfaceProcessedStatus(CacheProcessStatus::DOING);
+  list.push_back(rsNode);
+  list.push_back(renderNode);
+  rsSubThreadManager->SubmitSubThreadTask(node, list);
+  EXPECT_FALSE(list.empty());
 
-    list.clear();
-    renderNode->shouldPaint_ = false;
-    list.push_back(renderNode);
-    rsSubThreadManager->SubmitSubThreadTask(node, list);
-    EXPECT_FALSE(list.empty());
-    rsSubThreadManager->threadList_.clear();
+  list.clear();
+  renderNode->shouldPaint_ = false;
+  list.push_back(renderNode);
+  rsSubThreadManager->SubmitSubThreadTask(node, list);
+  EXPECT_FALSE(list.empty());
+  rsSubThreadManager->threadList_.clear();
 }
 
 /**
@@ -165,11 +161,10 @@ HWTEST_F(RsSubThreadManagerTest, SubmitSubThreadTaskTest, TestSize.Level1)
  * @tc.desc: Verify function WaitNodeTask
  * @tc.type:FUNC
  */
-HWTEST_F(RsSubThreadManagerTest, WaitNodeTaskTest001, TestSize.Level1)
-{
-    auto rsSubThreadManager = RSSubThreadManager::Instance();
-    rsSubThreadManager->WaitNodeTask(1);
-    EXPECT_TRUE(rsSubThreadManager->threadList_.empty());
+HWTEST_F(RsSubThreadManagerTest, WaitNodeTaskTest001, TestSize.Level1) {
+  auto rsSubThreadManager = RSSubThreadManager::Instance();
+  rsSubThreadManager->WaitNodeTask(1);
+  EXPECT_TRUE(rsSubThreadManager->threadList_.empty());
 }
 
 /**
@@ -177,11 +172,10 @@ HWTEST_F(RsSubThreadManagerTest, WaitNodeTaskTest001, TestSize.Level1)
  * @tc.desc: Verify function NodeTaskNotify
  * @tc.type:FUNC
  */
-HWTEST_F(RsSubThreadManagerTest, NodeTaskNotifyTest001, TestSize.Level1)
-{
-    auto rsSubThreadManager = RSSubThreadManager::Instance();
-    rsSubThreadManager->NodeTaskNotify(1);
-    EXPECT_FALSE(rsSubThreadManager->nodeTaskState_.empty());
+HWTEST_F(RsSubThreadManagerTest, NodeTaskNotifyTest001, TestSize.Level1) {
+  auto rsSubThreadManager = RSSubThreadManager::Instance();
+  rsSubThreadManager->NodeTaskNotify(1);
+  EXPECT_FALSE(rsSubThreadManager->nodeTaskState_.empty());
 }
 
 /**
@@ -189,30 +183,30 @@ HWTEST_F(RsSubThreadManagerTest, NodeTaskNotifyTest001, TestSize.Level1)
  * @tc.desc: Verify function ResetSubThreadGrContext
  * @tc.type:FUNC
  */
-HWTEST_F(RsSubThreadManagerTest, ResetSubThreadGrContextTest001, TestSize.Level1)
-{
-    auto rsSubThreadManager = RSSubThreadManager::Instance();
-    rsSubThreadManager->threadList_.clear();
-    auto renderContextf = std::make_shared<RenderContext>();
-    auto curThreadf = std::make_shared<RSSubThread>(renderContextf.get(), 0);
-    auto renderContexts = std::make_shared<RenderContext>();
-    auto curThreads = std::make_shared<RSSubThread>(renderContexts.get(), 1);
-    auto renderContextt = std::make_shared<RenderContext>();
-    auto curThreadt = std::make_shared<RSSubThread>(renderContextt.get(), 2);
-    rsSubThreadManager->threadList_.clear();
-    rsSubThreadManager->ResetSubThreadGrContext();
-    EXPECT_TRUE(rsSubThreadManager->threadList_.empty());
+HWTEST_F(RsSubThreadManagerTest, ResetSubThreadGrContextTest001,
+         TestSize.Level1) {
+  auto rsSubThreadManager = RSSubThreadManager::Instance();
+  rsSubThreadManager->threadList_.clear();
+  auto renderContextf = std::make_shared<RenderContext>();
+  auto curThreadf = std::make_shared<RSSubThread>(renderContextf.get(), 0);
+  auto renderContexts = std::make_shared<RenderContext>();
+  auto curThreads = std::make_shared<RSSubThread>(renderContexts.get(), 1);
+  auto renderContextt = std::make_shared<RenderContext>();
+  auto curThreadt = std::make_shared<RSSubThread>(renderContextt.get(), 2);
+  rsSubThreadManager->threadList_.clear();
+  rsSubThreadManager->ResetSubThreadGrContext();
+  EXPECT_TRUE(rsSubThreadManager->threadList_.empty());
 
-    rsSubThreadManager->threadList_.push_back(curThreadf);
-    rsSubThreadManager->threadList_.push_back(curThreads);
-    rsSubThreadManager->threadList_.push_back(curThreadt);
-    rsSubThreadManager->ResetSubThreadGrContext();
-    EXPECT_FALSE(rsSubThreadManager->nodeTaskState_.empty());
+  rsSubThreadManager->threadList_.push_back(curThreadf);
+  rsSubThreadManager->threadList_.push_back(curThreads);
+  rsSubThreadManager->threadList_.push_back(curThreadt);
+  rsSubThreadManager->ResetSubThreadGrContext();
+  EXPECT_FALSE(rsSubThreadManager->nodeTaskState_.empty());
 
-    rsSubThreadManager->needResetContext_ = true;
-    rsSubThreadManager->ResetSubThreadGrContext();
-    EXPECT_FALSE(rsSubThreadManager->needResetContext_);
-    rsSubThreadManager->threadList_.clear();
+  rsSubThreadManager->needResetContext_ = true;
+  rsSubThreadManager->ResetSubThreadGrContext();
+  EXPECT_FALSE(rsSubThreadManager->needResetContext_);
+  rsSubThreadManager->threadList_.clear();
 }
 
 /**
@@ -220,29 +214,29 @@ HWTEST_F(RsSubThreadManagerTest, ResetSubThreadGrContextTest001, TestSize.Level1
  * @tc.desc: Verify function CancelReleaseResourceTask
  * @tc.type:FUNC
  */
-HWTEST_F(RsSubThreadManagerTest, CancelReleaseResourceTaskTest001, TestSize.Level1)
-{
-    auto rsSubThreadManager = RSSubThreadManager::Instance();
-    EXPECT_TRUE(rsSubThreadManager->needCancelTask_);
-    auto renderContextf = std::make_shared<RenderContext>();
-    auto curThreadf = std::make_shared<RSSubThread>(renderContextf.get(), 0);
-    auto renderContexts = std::make_shared<RenderContext>();
-    auto curThreads = std::make_shared<RSSubThread>(renderContexts.get(), 1);
-    auto renderContextt = std::make_shared<RenderContext>();
-    auto curThreadt = std::make_shared<RSSubThread>(renderContextt.get(), 2);
-    rsSubThreadManager->CancelReleaseResourceTask();
-    EXPECT_TRUE(rsSubThreadManager->threadList_.empty());
+HWTEST_F(RsSubThreadManagerTest, CancelReleaseResourceTaskTest001,
+         TestSize.Level1) {
+  auto rsSubThreadManager = RSSubThreadManager::Instance();
+  EXPECT_TRUE(rsSubThreadManager->needCancelTask_);
+  auto renderContextf = std::make_shared<RenderContext>();
+  auto curThreadf = std::make_shared<RSSubThread>(renderContextf.get(), 0);
+  auto renderContexts = std::make_shared<RenderContext>();
+  auto curThreads = std::make_shared<RSSubThread>(renderContexts.get(), 1);
+  auto renderContextt = std::make_shared<RenderContext>();
+  auto curThreadt = std::make_shared<RSSubThread>(renderContextt.get(), 2);
+  rsSubThreadManager->CancelReleaseResourceTask();
+  EXPECT_TRUE(rsSubThreadManager->threadList_.empty());
 
-    rsSubThreadManager->threadList_.push_back(curThreadf);
-    rsSubThreadManager->threadList_.push_back(curThreads);
-    rsSubThreadManager->threadList_.push_back(curThreadt);
-    rsSubThreadManager->CancelReleaseResourceTask();
-    EXPECT_FALSE(rsSubThreadManager->threadList_.empty());
+  rsSubThreadManager->threadList_.push_back(curThreadf);
+  rsSubThreadManager->threadList_.push_back(curThreads);
+  rsSubThreadManager->threadList_.push_back(curThreadt);
+  rsSubThreadManager->CancelReleaseResourceTask();
+  EXPECT_FALSE(rsSubThreadManager->threadList_.empty());
 
-    rsSubThreadManager->needCancelTask_ = false;
-    rsSubThreadManager->CancelReleaseResourceTask();
-    EXPECT_FALSE(rsSubThreadManager->threadList_.empty());
-    rsSubThreadManager->threadList_.clear();
+  rsSubThreadManager->needCancelTask_ = false;
+  rsSubThreadManager->CancelReleaseResourceTask();
+  EXPECT_FALSE(rsSubThreadManager->threadList_.empty());
+  rsSubThreadManager->threadList_.clear();
 }
 
 /**
@@ -250,24 +244,23 @@ HWTEST_F(RsSubThreadManagerTest, CancelReleaseResourceTaskTest001, TestSize.Leve
  * @tc.desc: Verify function ReleaseTexture
  * @tc.type:FUNC
  */
-HWTEST_F(RsSubThreadManagerTest, ReleaseTextureTest001, TestSize.Level1)
-{
-    auto rsSubThreadManager = RSSubThreadManager::Instance();
-    auto renderContextf = std::make_shared<RenderContext>();
-    auto curThreadf = std::make_shared<RSSubThread>(renderContextf.get(), 0);
-    auto renderContexts = std::make_shared<RenderContext>();
-    auto curThreads = std::make_shared<RSSubThread>(renderContexts.get(), 1);
-    auto renderContextt = std::make_shared<RenderContext>();
-    auto curThreadt = std::make_shared<RSSubThread>(renderContextt.get(), 2);
-    rsSubThreadManager->ReleaseTexture();
-    EXPECT_TRUE(rsSubThreadManager->threadList_.empty());
+HWTEST_F(RsSubThreadManagerTest, ReleaseTextureTest001, TestSize.Level1) {
+  auto rsSubThreadManager = RSSubThreadManager::Instance();
+  auto renderContextf = std::make_shared<RenderContext>();
+  auto curThreadf = std::make_shared<RSSubThread>(renderContextf.get(), 0);
+  auto renderContexts = std::make_shared<RenderContext>();
+  auto curThreads = std::make_shared<RSSubThread>(renderContexts.get(), 1);
+  auto renderContextt = std::make_shared<RenderContext>();
+  auto curThreadt = std::make_shared<RSSubThread>(renderContextt.get(), 2);
+  rsSubThreadManager->ReleaseTexture();
+  EXPECT_TRUE(rsSubThreadManager->threadList_.empty());
 
-    rsSubThreadManager->threadList_.push_back(curThreadf);
-    rsSubThreadManager->threadList_.push_back(curThreads);
-    rsSubThreadManager->threadList_.push_back(curThreadt);
-    rsSubThreadManager->ReleaseTexture();
-    EXPECT_FALSE(rsSubThreadManager->threadList_.empty());
-    rsSubThreadManager->threadList_.clear();
+  rsSubThreadManager->threadList_.push_back(curThreadf);
+  rsSubThreadManager->threadList_.push_back(curThreads);
+  rsSubThreadManager->threadList_.push_back(curThreadt);
+  rsSubThreadManager->ReleaseTexture();
+  EXPECT_FALSE(rsSubThreadManager->threadList_.empty());
+  rsSubThreadManager->threadList_.clear();
 }
 
 /**
@@ -275,29 +268,29 @@ HWTEST_F(RsSubThreadManagerTest, ReleaseTextureTest001, TestSize.Level1)
  * @tc.desc: Verify function CancelReleaseTextureTask
  * @tc.type:FUNC
  */
-HWTEST_F(RsSubThreadManagerTest, CancelReleaseTextureTaskTest001, TestSize.Level1)
-{
-    auto rsSubThreadManager = RSSubThreadManager::Instance();
-    auto renderContextf = std::make_shared<RenderContext>();
-    auto curThreadf = std::make_shared<RSSubThread>(renderContextf.get(), 0);
-    auto renderContexts = std::make_shared<RenderContext>();
-    auto curThreads = std::make_shared<RSSubThread>(renderContexts.get(), 1);
-    auto renderContextt = std::make_shared<RenderContext>();
-    auto curThreadt = std::make_shared<RSSubThread>(renderContextt.get(), 2);
-    rsSubThreadManager->CancelReleaseTextureTask();
-    EXPECT_TRUE(rsSubThreadManager->threadList_.empty());
-    EXPECT_TRUE(rsSubThreadManager->needCancelReleaseTextureTask_);
+HWTEST_F(RsSubThreadManagerTest, CancelReleaseTextureTaskTest001,
+         TestSize.Level1) {
+  auto rsSubThreadManager = RSSubThreadManager::Instance();
+  auto renderContextf = std::make_shared<RenderContext>();
+  auto curThreadf = std::make_shared<RSSubThread>(renderContextf.get(), 0);
+  auto renderContexts = std::make_shared<RenderContext>();
+  auto curThreads = std::make_shared<RSSubThread>(renderContexts.get(), 1);
+  auto renderContextt = std::make_shared<RenderContext>();
+  auto curThreadt = std::make_shared<RSSubThread>(renderContextt.get(), 2);
+  rsSubThreadManager->CancelReleaseTextureTask();
+  EXPECT_TRUE(rsSubThreadManager->threadList_.empty());
+  EXPECT_TRUE(rsSubThreadManager->needCancelReleaseTextureTask_);
 
-    rsSubThreadManager->threadList_.push_back(curThreadf);
-    rsSubThreadManager->threadList_.push_back(curThreads);
-    rsSubThreadManager->threadList_.push_back(curThreadt);
-    rsSubThreadManager->CancelReleaseTextureTask();
-    EXPECT_FALSE(rsSubThreadManager->threadList_.empty());
-    EXPECT_FALSE(rsSubThreadManager->needCancelReleaseTextureTask_);
+  rsSubThreadManager->threadList_.push_back(curThreadf);
+  rsSubThreadManager->threadList_.push_back(curThreads);
+  rsSubThreadManager->threadList_.push_back(curThreadt);
+  rsSubThreadManager->CancelReleaseTextureTask();
+  EXPECT_FALSE(rsSubThreadManager->threadList_.empty());
+  EXPECT_FALSE(rsSubThreadManager->needCancelReleaseTextureTask_);
 
-    rsSubThreadManager->CancelReleaseTextureTask();
-    EXPECT_FALSE(rsSubThreadManager->threadList_.empty());
-    rsSubThreadManager->threadList_.clear();
+  rsSubThreadManager->CancelReleaseTextureTask();
+  EXPECT_FALSE(rsSubThreadManager->threadList_.empty());
+  rsSubThreadManager->threadList_.clear();
 }
 
 /**
@@ -305,16 +298,15 @@ HWTEST_F(RsSubThreadManagerTest, CancelReleaseTextureTaskTest001, TestSize.Level
  * @tc.desc: Verify function ReleaseSurface
  * @tc.type:FUNC
  */
-HWTEST_F(RsSubThreadManagerTest, ReleaseSurfaceTest001, TestSize.Level1)
-{
-    auto rsSubThreadManager = RSSubThreadManager::Instance();
-    auto renderContext = std::make_shared<RenderContext>();
-    auto curThread = std::make_shared<RSSubThread>(renderContext.get(), 0);
-    rsSubThreadManager->threadList_.push_back(curThread);
-    rsSubThreadManager->ReleaseSurface(2);
-    rsSubThreadManager->ReleaseSurface(0);
-    EXPECT_FALSE(rsSubThreadManager->threadList_.empty());
-    rsSubThreadManager->threadList_.clear();
+HWTEST_F(RsSubThreadManagerTest, ReleaseSurfaceTest001, TestSize.Level1) {
+  auto rsSubThreadManager = RSSubThreadManager::Instance();
+  auto renderContext = std::make_shared<RenderContext>();
+  auto curThread = std::make_shared<RSSubThread>(renderContext.get(), 0);
+  rsSubThreadManager->threadList_.push_back(curThread);
+  rsSubThreadManager->ReleaseSurface(2);
+  rsSubThreadManager->ReleaseSurface(0);
+  EXPECT_FALSE(rsSubThreadManager->threadList_.empty());
+  rsSubThreadManager->threadList_.clear();
 }
 
 /**
@@ -323,14 +315,15 @@ HWTEST_F(RsSubThreadManagerTest, ReleaseSurfaceTest001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RsSubThreadManagerTest, AddToReleaseQueue, TestSize.Level1)
-{
-    const Drawing::ImageInfo info =
-        Drawing::ImageInfo { 200, 200, Drawing::COLORTYPE_N32, Drawing::ALPHATYPE_OPAQUE }; // image size 200*200
-    auto surface(Drawing::Surface::MakeRaster(info));
-    auto rsSubThreadManager = RSSubThreadManager::Instance();
-    ASSERT_NE(rsSubThreadManager, nullptr);
-    rsSubThreadManager->AddToReleaseQueue(std::move(surface), 10); // 10 is invalid
+HWTEST_F(RsSubThreadManagerTest, AddToReleaseQueue, TestSize.Level1) {
+  const Drawing::ImageInfo info =
+      Drawing::ImageInfo{200, 200, Drawing::COLORTYPE_N32,
+                         Drawing::ALPHATYPE_OPAQUE}; // image size 200*200
+  auto surface(Drawing::Surface::MakeRaster(info));
+  auto rsSubThreadManager = RSSubThreadManager::Instance();
+  ASSERT_NE(rsSubThreadManager, nullptr);
+  rsSubThreadManager->AddToReleaseQueue(std::move(surface),
+                                        10); // 10 is invalid
 }
 
 /**
@@ -338,17 +331,16 @@ HWTEST_F(RsSubThreadManagerTest, AddToReleaseQueue, TestSize.Level1)
  * @tc.desc: Verify function CountSubMem
  * @tc.type:FUNC
  */
-HWTEST_F(RsSubThreadManagerTest, CountSubMemTest001, TestSize.Level1)
-{
-    auto rsSubThreadManager = RSSubThreadManager::Instance();
-    EXPECT_TRUE(rsSubThreadManager->CountSubMem(0).empty());
-    auto renderContext = std::make_shared<RenderContext>();
-    std::shared_ptr<RSSubThread> curThread = nullptr;
-    auto curThreads = std::make_shared<RSSubThread>(renderContext.get(), 0);
-    rsSubThreadManager->threadList_.push_back(curThread);
-    rsSubThreadManager->threadList_.push_back(curThreads);
-    EXPECT_FALSE(rsSubThreadManager->CountSubMem(0).empty());
-    rsSubThreadManager->threadList_.clear();
+HWTEST_F(RsSubThreadManagerTest, CountSubMemTest001, TestSize.Level1) {
+  auto rsSubThreadManager = RSSubThreadManager::Instance();
+  EXPECT_TRUE(rsSubThreadManager->CountSubMem(0).empty());
+  auto renderContext = std::make_shared<RenderContext>();
+  std::shared_ptr<RSSubThread> curThread = nullptr;
+  auto curThreads = std::make_shared<RSSubThread>(renderContext.get(), 0);
+  rsSubThreadManager->threadList_.push_back(curThread);
+  rsSubThreadManager->threadList_.push_back(curThreads);
+  EXPECT_FALSE(rsSubThreadManager->CountSubMem(0).empty());
+  rsSubThreadManager->threadList_.clear();
 }
 
 /**
@@ -356,10 +348,9 @@ HWTEST_F(RsSubThreadManagerTest, CountSubMemTest001, TestSize.Level1)
  * @tc.desc: Verify function GetReThreadIndexMap
  * @tc.type:FUNC
  */
-HWTEST_F(RsSubThreadManagerTest, GetReThreadIndexMapTest001, TestSize.Level1)
-{
-    auto rsSubThreadManager = RSSubThreadManager::Instance();
-    EXPECT_TRUE(rsSubThreadManager->GetReThreadIndexMap().empty());
+HWTEST_F(RsSubThreadManagerTest, GetReThreadIndexMapTest001, TestSize.Level1) {
+  auto rsSubThreadManager = RSSubThreadManager::Instance();
+  EXPECT_TRUE(rsSubThreadManager->GetReThreadIndexMap().empty());
 }
 
 /**
@@ -368,12 +359,12 @@ HWTEST_F(RsSubThreadManagerTest, GetReThreadIndexMapTest001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueIAE59W
  */
-HWTEST_F(RsSubThreadManagerTest, ScheduleRenderNodeDrawableTest, TestSize.Level1)
-{
-    auto rsSubThreadManager = RSSubThreadManager::Instance();
-    std::shared_ptr<DrawableV2::RSSurfaceRenderNodeDrawable> drawable = nullptr;
-    rsSubThreadManager->ScheduleRenderNodeDrawable(drawable);
-    EXPECT_FALSE(drawable);
+HWTEST_F(RsSubThreadManagerTest, ScheduleRenderNodeDrawableTest,
+         TestSize.Level1) {
+  auto rsSubThreadManager = RSSubThreadManager::Instance();
+  std::shared_ptr<DrawableV2::RSSurfaceRenderNodeDrawable> drawable = nullptr;
+  rsSubThreadManager->ScheduleRenderNodeDrawable(drawable);
+  EXPECT_FALSE(drawable);
 }
 
 /**
@@ -382,11 +373,11 @@ HWTEST_F(RsSubThreadManagerTest, ScheduleRenderNodeDrawableTest, TestSize.Level1
  * @tc.type: FUNC
  * @tc.require: issueIAE59W
  */
-HWTEST_F(RsSubThreadManagerTest, ScheduleReleaseCacheSurfaceOnlyTest, TestSize.Level1)
-{
-    auto rsSubThreadManager = RSSubThreadManager::Instance();
-    std::shared_ptr<DrawableV2::RSSurfaceRenderNodeDrawable> drawable = nullptr;
-    rsSubThreadManager->ScheduleReleaseCacheSurfaceOnly(drawable);
-    EXPECT_FALSE(drawable);
+HWTEST_F(RsSubThreadManagerTest, ScheduleReleaseCacheSurfaceOnlyTest,
+         TestSize.Level1) {
+  auto rsSubThreadManager = RSSubThreadManager::Instance();
+  std::shared_ptr<DrawableV2::RSSurfaceRenderNodeDrawable> drawable = nullptr;
+  rsSubThreadManager->ScheduleReleaseCacheSurfaceOnly(drawable);
+  EXPECT_FALSE(drawable);
 }
 } // namespace OHOS::Rosen

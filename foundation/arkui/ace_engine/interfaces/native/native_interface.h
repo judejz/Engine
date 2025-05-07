@@ -17,8 +17,9 @@
  * @addtogroup ArkUI_NativeModule
  * @{
  *
- * @brief Provides UI capabilities of ArkUI on the native side, such as UI component creation and destruction,
- * tree node operations, attribute setting, and event listening.
+ * @brief Provides UI capabilities of ArkUI on the native side, such as UI
+ * component creation and destruction, tree node operations, attribute setting,
+ * and event listening.
  *
  * @since 12
  */
@@ -48,63 +49,74 @@ extern "C" {
  * @since 12
  */
 typedef enum {
-    /** API related to UI components. For details, see the struct definition in <arkui/native_node.h>. */
-    ARKUI_NATIVE_NODE,
-    /** API related to dialog boxes. For details, see the struct definition in <arkui/native_dialog.h>. */
-    ARKUI_NATIVE_DIALOG,
-    /** API related to gestures. For details, see the struct definition in <arkui/native_gesture.h>. */
-    ARKUI_NATIVE_GESTURE,
-    /** API related to animations. For details, see the struct definition in <arkui/native_animate.h>.*/
-    ARKUI_NATIVE_ANIMATE,
+  /** API related to UI components. For details, see the struct definition in
+     <arkui/native_node.h>. */
+  ARKUI_NATIVE_NODE,
+  /** API related to dialog boxes. For details, see the struct definition in
+     <arkui/native_dialog.h>. */
+  ARKUI_NATIVE_DIALOG,
+  /** API related to gestures. For details, see the struct definition in
+     <arkui/native_gesture.h>. */
+  ARKUI_NATIVE_GESTURE,
+  /** API related to animations. For details, see the struct definition in
+     <arkui/native_animate.h>.*/
+  ARKUI_NATIVE_ANIMATE,
 } ArkUI_NativeAPIVariantKind;
 
 /**
  * @brief Obtains the native API set of a specified type.
  *
- * @param type Indicates the type of the native API set provided by ArkUI, for example, <b>ARKUI_NATIVE_NODE</b>
- * and <b>ARKUI_NATIVE_GESTURE</b>.
- * @param sturctName Indicates the name of a native struct defined in the corresponding header file, for example,
- * <b>ArkUI_NativeNodeAPI_1</b> in <arkui/native_node.h>.
- * @return Returns the pointer to the abstract native API, which can be used after being converted into a specific type.
+ * @param type Indicates the type of the native API set provided by ArkUI, for
+ * example, <b>ARKUI_NATIVE_NODE</b> and <b>ARKUI_NATIVE_GESTURE</b>.
+ * @param sturctName Indicates the name of a native struct defined in the
+ * corresponding header file, for example, <b>ArkUI_NativeNodeAPI_1</b> in
+ * <arkui/native_node.h>.
+ * @return Returns the pointer to the abstract native API, which can be used
+ * after being converted into a specific type.
  * @code {.cpp}
  * #include<arkui/native_interface.h>
  * #include<arkui/native_node.h>
  * #include<arkui/native_gesture.h>
  *
- * auto* anyNativeAPI = OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_NODE, "ArkUI_NativeNodeAPI_1");
- * if (anyNativeAPI) {
- *     auto nativeNodeApi = reinterpret_cast<ArkUI_NativeNodeAPI_1*>(anyNativeAPI);
+ * auto* anyNativeAPI = OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_NODE,
+ * "ArkUI_NativeNodeAPI_1"); if (anyNativeAPI) { auto nativeNodeApi =
+ * reinterpret_cast<ArkUI_NativeNodeAPI_1*>(anyNativeAPI);
  * }
- * auto anyGestureAPI = OH_ArkUI_QueryModuleInterface(ARKUI_NATIVE_GESTURE, "ArkUI_NativeGestureAPI_1");
- * if (anyNativeAPI) {
- *     auto basicGestureApi = reinterpret_cast<ArkUI_NativeGestureAPI_1*>(anyGestureAPI);
+ * auto anyGestureAPI = OH_ArkUI_QueryModuleInterface(ARKUI_NATIVE_GESTURE,
+ * "ArkUI_NativeGestureAPI_1"); if (anyNativeAPI) { auto basicGestureApi =
+ * reinterpret_cast<ArkUI_NativeGestureAPI_1*>(anyGestureAPI);
  * }
  * @endcode
  *
  * @since 12
  */
-void* OH_ArkUI_QueryModuleInterfaceByName(ArkUI_NativeAPIVariantKind type, const char* structName);
+void *OH_ArkUI_QueryModuleInterfaceByName(ArkUI_NativeAPIVariantKind type,
+                                          const char *structName);
 
 /**
- * @brief Obtains the macro function corresponding to a struct pointer based on the struct type.
+ * @brief Obtains the macro function corresponding to a struct pointer based on
+ * the struct type.
  *
  * @code {.cpp}
  * #include<arkui/native_interface.h>
  * #include<arkui/native_node.h>
  *
  * ArkUI_NativeNodeAPI_1* nativeNodeApi = nullptr;
- * OH_ArkUI_GetModuleInterface(ARKUI_NATIVE_NODE, ArkUI_NativeNodeAPI_1, nativeNodeApi);
+ * OH_ArkUI_GetModuleInterface(ARKUI_NATIVE_NODE, ArkUI_NativeNodeAPI_1,
+ * nativeNodeApi);
  * @endcode
  *
  * @since 12
  */
-#define OH_ArkUI_GetModuleInterface(nativeAPIVariantKind, structType, structPtr)                     \
-    do {                                                                                             \
-        void* anyNativeAPI = OH_ArkUI_QueryModuleInterfaceByName(nativeAPIVariantKind, #structType); \
-        if (anyNativeAPI) {                                                                          \
-            structPtr = (structType*)(anyNativeAPI);                                                 \
-        }                                                                                            \
-    } while (0)
+#define OH_ArkUI_GetModuleInterface(nativeAPIVariantKind, structType,          \
+                                    structPtr)                                 \
+  do {                                                                         \
+    void *anyNativeAPI = OH_ArkUI_QueryModuleInterfaceByName(                  \
+        nativeAPIVariantKind, #structType);                                    \
+    if (anyNativeAPI) {                                                        \
+      structPtr = (structType *)(anyNativeAPI);                                \
+    }                                                                          \
+  } while (0)
 
 #ifdef __cplusplus
 };

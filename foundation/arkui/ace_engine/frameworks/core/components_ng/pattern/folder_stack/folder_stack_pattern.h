@@ -28,111 +28,87 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT FolderStackPattern : public StackPattern {
-    DECLARE_ACE_TYPE(FolderStackPattern, Pattern);
+  DECLARE_ACE_TYPE(FolderStackPattern, Pattern);
 
 public:
-    FolderStackPattern() = default;
-    ~FolderStackPattern() override = default;
+  FolderStackPattern() = default;
+  ~FolderStackPattern() override = default;
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<FolderStackLayoutAlgorithm>();
-    }
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<FolderStackLayoutAlgorithm>();
+  }
 
-    RefPtr<LayoutProperty> CreateLayoutProperty() override
-    {
-        return MakeRefPtr<FolderStackLayoutProperty>();
-    }
+  RefPtr<LayoutProperty> CreateLayoutProperty() override {
+    return MakeRefPtr<FolderStackLayoutProperty>();
+  }
 
-    bool IsAtomicNode() const override
-    {
-        return false;
-    }
+  bool IsAtomicNode() const override { return false; }
 
-    RefPtr<PaintProperty> CreatePaintProperty() override
-    {
-        return MakeRefPtr<PaintProperty>();
-    }
+  RefPtr<PaintProperty> CreatePaintProperty() override {
+    return MakeRefPtr<PaintProperty>();
+  }
 
-    FocusPattern GetFocusPattern() const override
-    {
-        return { FocusType::SCOPE, true };
-    }
+  FocusPattern GetFocusPattern() const override {
+    return {FocusType::SCOPE, true};
+  }
 
-    RefPtr<EventHub> CreateEventHub() override
-    {
-        return MakeRefPtr<FolderStackEventHub>();
-    }
+  RefPtr<EventHub> CreateEventHub() override {
+    return MakeRefPtr<FolderStackEventHub>();
+  }
 
-    void BeforeCreateLayoutWrapper() override;
+  void BeforeCreateLayoutWrapper() override;
 
-    void RefreshStack(FoldStatus foldStatus);
+  void RefreshStack(FoldStatus foldStatus);
 
-    void OnFolderStateChangeSend(FoldStatus foldStatus);
+  void OnFolderStateChangeSend(FoldStatus foldStatus);
 
-    void UpdateFoldStatusChangedCallbackId(std::optional<int32_t> id)
-    {
-        foldStatusChangedCallbackId_ = id;
-    }
+  void UpdateFoldStatusChangedCallbackId(std::optional<int32_t> id) {
+    foldStatusChangedCallbackId_ = id;
+  }
 
-    bool HasFoldStatusChangedCallbackId()
-    {
-        return foldStatusChangedCallbackId_.has_value();
-    }
+  bool HasFoldStatusChangedCallbackId() {
+    return foldStatusChangedCallbackId_.has_value();
+  }
 
-    RefPtr<DisplayInfo> GetDisplayInfo()
-    {
-        return displayInfo_;
-    }
+  RefPtr<DisplayInfo> GetDisplayInfo() { return displayInfo_; }
 
-    void DumpInfo() override;
+  void DumpInfo() override;
 
-    bool IsInHoverMode() const
-    {
-        return hasInHoverMode_;
-    }
+  bool IsInHoverMode() const { return hasInHoverMode_; }
 
-    void SetLayoutBeforeAnimation(const RefPtr<FolderStackGroupNode>& hostNode);
+  void SetLayoutBeforeAnimation(const RefPtr<FolderStackGroupNode> &hostNode);
 
-    void SetLastTime(std::time_t time)
-    {
-        lastTime_ = time;
-    }
-    std::time_t GetLastTime()
-    {
-        return lastTime_;
-    }
+  void SetLastTime(std::time_t time) { lastTime_ = time; }
+  std::time_t GetLastTime() { return lastTime_; }
 
-    bool HasFoldStatusDelayTask() const
-    {
-        return hasFoldStatusDelayTask_;
-    }
+  bool HasFoldStatusDelayTask() const { return hasFoldStatusDelayTask_; }
 
 private:
-    void OnDetachFromFrameNode(FrameNode* node) override;
-    void RegisterFoldStatusListener();
-    void OnAttachToFrameNode() override;
-    bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, bool skipMeasure, bool skipLayout) override;
-    void StartOffsetEnteringAnimation();
-    RefPtr<RenderContext> GetRenderContext();
-    void OnVisibleChange(bool isVisible) override;
-    void OnModifyDone() override;
-    void InitFolderStackPatternAppearCallback();
-    void RestoreScreenState();
-    void SetAutoRotate();
-    void UpdateChildAlignment();
-    std::optional<int32_t> foldStatusChangedCallbackId_;
-    bool isScreenRotationLocked_ = false;
-    Orientation lastOrientation_ = Orientation::UNSPECIFIED;
-    bool isNeedRestoreScreenState_ = false;
-    bool isAppearCallback_ = false;
-    RefPtr<DisplayInfo> displayInfo_;
-    bool hasInHoverMode_ = false;
-    FoldStatus currentFoldStatus_ = FoldStatus::UNKNOWN;
-    FoldStatus lastFoldStatus_ = FoldStatus::UNKNOWN;
-    CancelableCallback<void()> foldStatusDelayTask_;
-    std::time_t lastTime_ = std::time(0);
-    bool hasFoldStatusDelayTask_ = false;
+  void OnDetachFromFrameNode(FrameNode *node) override;
+  void RegisterFoldStatusListener();
+  void OnAttachToFrameNode() override;
+  bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper> &dirty,
+                                bool skipMeasure, bool skipLayout) override;
+  void StartOffsetEnteringAnimation();
+  RefPtr<RenderContext> GetRenderContext();
+  void OnVisibleChange(bool isVisible) override;
+  void OnModifyDone() override;
+  void InitFolderStackPatternAppearCallback();
+  void RestoreScreenState();
+  void SetAutoRotate();
+  void UpdateChildAlignment();
+  std::optional<int32_t> foldStatusChangedCallbackId_;
+  bool isScreenRotationLocked_ = false;
+  Orientation lastOrientation_ = Orientation::UNSPECIFIED;
+  bool isNeedRestoreScreenState_ = false;
+  bool isAppearCallback_ = false;
+  RefPtr<DisplayInfo> displayInfo_;
+  bool hasInHoverMode_ = false;
+  FoldStatus currentFoldStatus_ = FoldStatus::UNKNOWN;
+  FoldStatus lastFoldStatus_ = FoldStatus::UNKNOWN;
+  CancelableCallback<void()> foldStatusDelayTask_;
+  std::time_t lastTime_ = std::time(0);
+  bool hasFoldStatusDelayTask_ = false;
 };
 } // namespace OHOS::Ace::NG
 

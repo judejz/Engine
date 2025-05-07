@@ -18,46 +18,58 @@
 
 #include "include/core/SkImageFilter.h"
 
-#include "frameworks/core/components_ng/svg/parse/svg_attributes_parser.h"
 #include "frameworks/core/components/declaration/svg/svg_fe_declaration.h"
+#include "frameworks/core/components_ng/svg/parse/svg_attributes_parser.h"
 #include "frameworks/core/components_ng/svg/parse/svg_node.h"
 
 namespace OHOS::Ace::NG {
 
 class SvgFe : public SvgNode {
-    DECLARE_ACE_TYPE(SvgFe, SvgNode);
+  DECLARE_ACE_TYPE(SvgFe, SvgNode);
 
 public:
-    SvgFe();
-    ~SvgFe() override = default;
-    static RefPtr<SvgNode> Create();
+  SvgFe();
+  ~SvgFe() override = default;
+  static RefPtr<SvgNode> Create();
 
-    void OnInitStyle() override;
+  void OnInitStyle() override;
 
-    void RegisterResult(const std::string& id, std::shared_ptr<RSImageFilter>& imageFilter,
-        std::unordered_map<std::string, std::shared_ptr<RSImageFilter>>& resultHash) const;
+  void
+  RegisterResult(const std::string &id,
+                 std::shared_ptr<RSImageFilter> &imageFilter,
+                 std::unordered_map<std::string, std::shared_ptr<RSImageFilter>>
+                     &resultHash) const;
 
-    static void ConverImageFilterColor(std::shared_ptr<RSImageFilter>& imageFilter,
-        const SvgColorInterpolationType& src, const SvgColorInterpolationType& dst);
+  static void
+  ConverImageFilterColor(std::shared_ptr<RSImageFilter> &imageFilter,
+                         const SvgColorInterpolationType &src,
+                         const SvgColorInterpolationType &dst);
 
-    static std::shared_ptr<RSImageFilter> MakeImageFilter(const SvgFeIn& in,
-        std::shared_ptr<RSImageFilter>& imageFilter,
-        std::unordered_map<std::string, std::shared_ptr<RSImageFilter>>& resultHash);
+  static std::shared_ptr<RSImageFilter> MakeImageFilter(
+      const SvgFeIn &in, std::shared_ptr<RSImageFilter> &imageFilter,
+      std::unordered_map<std::string, std::shared_ptr<RSImageFilter>>
+          &resultHash);
 
-    void GetImageFilter(std::shared_ptr<RSImageFilter>& imageFilter, SvgColorInterpolationType& currentColor,
-        std::unordered_map<std::string, std::shared_ptr<RSImageFilter>>& resultHash,
-        const Rect& effectFilterArea = {});
+  void
+  GetImageFilter(std::shared_ptr<RSImageFilter> &imageFilter,
+                 SvgColorInterpolationType &currentColor,
+                 std::unordered_map<std::string, std::shared_ptr<RSImageFilter>>
+                     &resultHash,
+                 const Rect &effectFilterArea = {});
 
-    bool ParseAndSetSpecializedAttr(const std::string& name, const std::string& value) override;
+  bool ParseAndSetSpecializedAttr(const std::string &name,
+                                  const std::string &value) override;
 
 protected:
-    virtual void OnAsImageFilter(std::shared_ptr<RSImageFilter>& imageFilter, const SvgColorInterpolationType& srcColor,
-        SvgColorInterpolationType& currentColor,
-        std::unordered_map<std::string, std::shared_ptr<RSImageFilter>>& resultHash) const
-    {}
+  virtual void OnAsImageFilter(
+      std::shared_ptr<RSImageFilter> &imageFilter,
+      const SvgColorInterpolationType &srcColor,
+      SvgColorInterpolationType &currentColor,
+      std::unordered_map<std::string, std::shared_ptr<RSImageFilter>>
+          &resultHash) const {}
 
-    Rect effectFilterArea_;
-    SvgFeCommonAttribute feAttr_;
+  Rect effectFilterArea_;
+  SvgFeCommonAttribute feAttr_;
 };
 
 } // namespace OHOS::Ace::NG

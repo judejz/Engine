@@ -20,17 +20,17 @@
 
 namespace OHOS::Ace::NG {
 class ContainerModalAccessibilityProperty : public AccessibilityProperty {
-    DECLARE_ACE_TYPE(ContainerModalAccessibilityProperty, AccessibilityProperty);
+  DECLARE_ACE_TYPE(ContainerModalAccessibilityProperty, AccessibilityProperty);
 
 public:
-    ContainerModalAccessibilityProperty() = default;
+  ContainerModalAccessibilityProperty() = default;
 
-    ~ContainerModalAccessibilityProperty() override = default;
+  ~ContainerModalAccessibilityProperty() override = default;
 
-    std::string GetText() const override;
+  std::string GetText() const override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(ContainerModalAccessibilityProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(ContainerModalAccessibilityProperty);
 };
 } // namespace OHOS::Ace::NG
 

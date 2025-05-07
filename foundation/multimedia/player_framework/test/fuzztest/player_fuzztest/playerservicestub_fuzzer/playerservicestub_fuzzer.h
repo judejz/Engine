@@ -23,12 +23,12 @@ namespace OHOS {
 namespace Media {
 class PlayerServiceStubFuzzer {
 public:
-    PlayerServiceStubFuzzer();
-    ~PlayerServiceStubFuzzer();
-    bool FuzzServiceStub(uint8_t *data, size_t size);
+  PlayerServiceStubFuzzer();
+  ~PlayerServiceStubFuzzer();
+  bool FuzzServiceStub(uint8_t *data, size_t size);
 };
-}
+} // namespace Media
 bool FuzzPlayerServiceStub(uint8_t *data, size_t size);
-}
+} // namespace OHOS
 
 #endif // PLAYERSERVICESTUB_FUZZER

@@ -16,61 +16,56 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_ABILITY_COMPONENT_ABILITY_COMPONENT_CONTROLLER_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_ABILITY_COMPONENT_ABILITY_COMPONENT_CONTROLLER_H
 
-#include <string>
 #include <functional>
+#include <string>
 
 #include "base/memory/ace_type.h"
 
 namespace OHOS::Ace {
 
 class ACE_EXPORT AbilityComponentController : public AceType {
-    DECLARE_ACE_TYPE(AbilityComponentController, AceType);
+  DECLARE_ACE_TYPE(AbilityComponentController, AceType);
 
 public:
-    AbilityComponentController() = default;
-    ~AbilityComponentController() override = default;
+  AbilityComponentController() = default;
+  ~AbilityComponentController() override = default;
 
-    void StartAbility(const std::string& want) const
-    {
-        if (startAbilityImpl_) {
-            startAbilityImpl_(want);
-        }
+  void StartAbility(const std::string &want) const {
+    if (startAbilityImpl_) {
+      startAbilityImpl_(want);
     }
+  }
 
-    void PerformBackPress() const
-    {
-        if (performBackPressImpl_) {
-            performBackPressImpl_();
-        }
+  void PerformBackPress() const {
+    if (performBackPressImpl_) {
+      performBackPressImpl_();
     }
+  }
 
-    int32_t GetStackCount() const
-    {
-        if (getStackCountImpl_) {
-            return getStackCountImpl_();
-        }
-        return 0;
+  int32_t GetStackCount() const {
+    if (getStackCountImpl_) {
+      return getStackCountImpl_();
     }
+    return 0;
+  }
 
-    void SetStartAbilityImpl(const std::function<void(const std::string&)>& startAbilityImpl)
-    {
-        startAbilityImpl_ = startAbilityImpl;
-    }
+  void SetStartAbilityImpl(
+      const std::function<void(const std::string &)> &startAbilityImpl) {
+    startAbilityImpl_ = startAbilityImpl;
+  }
 
-    void SetPerformBackPressImpl(std::function<void()> performBackPressImpl)
-    {
-        performBackPressImpl_ = performBackPressImpl;
-    }
+  void SetPerformBackPressImpl(std::function<void()> performBackPressImpl) {
+    performBackPressImpl_ = performBackPressImpl;
+  }
 
-    void SetGetStackCountImpl(std::function<int32_t()> getStackCountImpl)
-    {
-        getStackCountImpl_ = getStackCountImpl;
-    }
+  void SetGetStackCountImpl(std::function<int32_t()> getStackCountImpl) {
+    getStackCountImpl_ = getStackCountImpl;
+  }
 
 private:
-    std::function<void(const std::string&)> startAbilityImpl_;
-    std::function<void()> performBackPressImpl_;
-    std::function<int32_t()> getStackCountImpl_;
+  std::function<void(const std::string &)> startAbilityImpl_;
+  std::function<void()> performBackPressImpl_;
+  std::function<int32_t()> getStackCountImpl_;
 };
 
 } // namespace OHOS::Ace

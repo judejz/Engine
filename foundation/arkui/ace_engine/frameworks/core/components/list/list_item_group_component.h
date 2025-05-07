@@ -21,102 +21,63 @@
 namespace OHOS::Ace {
 
 class ListItemGroupComponent : public ListItemComponent {
-    DECLARE_ACE_TYPE(ListItemGroupComponent, ListItemComponent);
+  DECLARE_ACE_TYPE(ListItemGroupComponent, ListItemComponent);
 
 public:
-    explicit ListItemGroupComponent(const std::string& type);
-    ~ListItemGroupComponent() override = default;
+  explicit ListItemGroupComponent(const std::string &type);
+  ~ListItemGroupComponent() override = default;
 
-    RefPtr<Element> CreateElement() override;
-    RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
 
-    void SetOnClicked(const EventMarker& onClicked)
-    {
-        onClicked_ = onClicked;
+  void SetOnClicked(const EventMarker &onClicked) { onClicked_ = onClicked; }
+
+  const EventMarker &GetOnClicked() const { return onClicked_; }
+
+  void SetOnCollapse(const EventMarker &onCollapse) {
+    onCollapse_ = onCollapse;
+  }
+
+  const EventMarker &GetOnCollapse() const { return onCollapse_; }
+
+  void SetOnExpand(const EventMarker &onExpand) { onExpand_ = onExpand; }
+
+  const EventMarker &GetOnExpand() const { return onExpand_; }
+
+  void SetGroupId(const std::string &groupId) { groupId_ = groupId; }
+
+  const std::string &GetGroupId() const { return groupId_; }
+
+  const std::list<RefPtr<Component>> &GetChildren() const { return children_; }
+
+  void AppendChild(const RefPtr<Component> &child) {
+    if (child) {
+      children_.emplace_back(child);
     }
+  }
 
-    const EventMarker& GetOnClicked() const
-    {
-        return onClicked_;
+  void RemoveChild(const RefPtr<Component> &child) {
+    if (child) {
+      children_.remove(child);
     }
+  }
 
-    void SetOnCollapse(const EventMarker& onCollapse)
-    {
-        onCollapse_ = onCollapse;
-    }
+  void SetDirection(FlexDirection direction) { direction_ = direction; }
 
-    const EventMarker& GetOnCollapse() const
-    {
-        return onCollapse_;
-    }
+  FlexDirection GetDirection() const { return direction_; }
 
-    void SetOnExpand(const EventMarker& onExpand)
-    {
-        onExpand_ = onExpand;
-    }
+  void SetExpand(bool expand) { expand_ = expand; }
 
-    const EventMarker& GetOnExpand() const
-    {
-        return onExpand_;
-    }
-
-    void SetGroupId(const std::string& groupId)
-    {
-        groupId_ = groupId;
-    }
-
-    const std::string& GetGroupId() const
-    {
-        return groupId_;
-    }
-
-    const std::list<RefPtr<Component>>& GetChildren() const
-    {
-        return children_;
-    }
-
-    void AppendChild(const RefPtr<Component>& child)
-    {
-        if (child) {
-            children_.emplace_back(child);
-        }
-    }
-
-    void RemoveChild(const RefPtr<Component>& child)
-    {
-        if (child) {
-            children_.remove(child);
-        }
-    }
-
-    void SetDirection(FlexDirection direction)
-    {
-        direction_ = direction;
-    }
-
-    FlexDirection GetDirection() const
-    {
-        return direction_;
-    }
-
-    void SetExpand(bool expand)
-    {
-        expand_ = expand;
-    }
-
-    bool GetExpand() const
-    {
-        return expand_;
-    }
+  bool GetExpand() const { return expand_; }
 
 private:
-    EventMarker onClicked_;
-    EventMarker onCollapse_;
-    EventMarker onExpand_;
-    std::string groupId_;
-    bool expand_ = false;
-    std::list<RefPtr<Component>> children_;
-    FlexDirection direction_ = FlexDirection::COLUMN;
+  EventMarker onClicked_;
+  EventMarker onCollapse_;
+  EventMarker onExpand_;
+  std::string groupId_;
+  bool expand_ = false;
+  std::list<RefPtr<Component>> children_;
+  FlexDirection direction_ = FlexDirection::COLUMN;
 };
 
 } // namespace OHOS::Ace

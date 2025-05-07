@@ -24,99 +24,89 @@
 namespace OHOS::Ace::Framework {
 
 class DOMSpan final : public DOMNode {
-    DECLARE_ACE_TYPE(DOMSpan, DOMNode);
+  DECLARE_ACE_TYPE(DOMSpan, DOMNode);
 
 public:
-    DOMSpan(NodeId nodeId, const std::string& nodeName);
-    ~DOMSpan() override = default;
+  DOMSpan(NodeId nodeId, const std::string &nodeName);
+  ~DOMSpan() override = default;
 
-    bool HasSetFontStyle() const
-    {
-        auto declaration = AceType::DynamicCast<SpanDeclaration>(declaration_);
-        return declaration ? declaration->HasSetFontStyle() : false;
-    }
+  bool HasSetFontStyle() const {
+    auto declaration = AceType::DynamicCast<SpanDeclaration>(declaration_);
+    return declaration ? declaration->HasSetFontStyle() : false;
+  }
 
-    bool HasSetFontColor() const
-    {
-        auto declaration = AceType::DynamicCast<SpanDeclaration>(declaration_);
-        return declaration ? declaration->HasSetFontColor() : false;
-    }
+  bool HasSetFontColor() const {
+    auto declaration = AceType::DynamicCast<SpanDeclaration>(declaration_);
+    return declaration ? declaration->HasSetFontColor() : false;
+  }
 
-    bool HasSetFontWeight() const
-    {
-        auto declaration = AceType::DynamicCast<SpanDeclaration>(declaration_);
-        return declaration ? declaration->HasSetFontWeight() : false;
-    }
+  bool HasSetFontWeight() const {
+    auto declaration = AceType::DynamicCast<SpanDeclaration>(declaration_);
+    return declaration ? declaration->HasSetFontWeight() : false;
+  }
 
-    bool HasSetFontSize() const
-    {
-        auto declaration = AceType::DynamicCast<SpanDeclaration>(declaration_);
-        return declaration ? declaration->HasSetFontSize() : false;
-    }
+  bool HasSetFontSize() const {
+    auto declaration = AceType::DynamicCast<SpanDeclaration>(declaration_);
+    return declaration ? declaration->HasSetFontSize() : false;
+  }
 
-    bool HasSetFontFamily() const
-    {
-        auto declaration = AceType::DynamicCast<SpanDeclaration>(declaration_);
-        return declaration ? declaration->HasSetFontFamily() : false;
-    }
+  bool HasSetFontFamily() const {
+    auto declaration = AceType::DynamicCast<SpanDeclaration>(declaration_);
+    return declaration ? declaration->HasSetFontFamily() : false;
+  }
 
-    bool HasSetTextDecoration() const
-    {
-        auto declaration = AceType::DynamicCast<SpanDeclaration>(declaration_);
-        return declaration ? declaration->HasSetTextDecoration() : false;
-    }
+  bool HasSetTextDecoration() const {
+    auto declaration = AceType::DynamicCast<SpanDeclaration>(declaration_);
+    return declaration ? declaration->HasSetTextDecoration() : false;
+  }
 
-    bool HasSetTextDecorationColor() const
-    {
-        auto declaration = AceType::DynamicCast<SpanDeclaration>(declaration_);
-        return declaration ? declaration->HasSetTextDecorationColor() : false;
-    }
+  bool HasSetTextDecorationColor() const {
+    auto declaration = AceType::DynamicCast<SpanDeclaration>(declaration_);
+    return declaration ? declaration->HasSetTextDecorationColor() : false;
+  }
 
-    bool HasSetTextDecorationStyle() const
-    {
-        auto declaration = AceType::DynamicCast<SpanDeclaration>(declaration_);
-        return declaration ? declaration->HasSetTextDecorationStyle() : false;
-    }
+  bool HasSetTextDecorationStyle() const {
+    auto declaration = AceType::DynamicCast<SpanDeclaration>(declaration_);
+    return declaration ? declaration->HasSetTextDecorationStyle() : false;
+  }
 
-    bool HasSetAllowScale() const
-    {
-        auto declaration = AceType::DynamicCast<SpanDeclaration>(declaration_);
-        return declaration ? declaration->HasSetAllowScale() : false;
-    }
+  bool HasSetAllowScale() const {
+    auto declaration = AceType::DynamicCast<SpanDeclaration>(declaration_);
+    return declaration ? declaration->HasSetAllowScale() : false;
+  }
 
-    bool HasSetFontFeatures() const
-    {
-        auto declaration = AceType::DynamicCast<SpanDeclaration>(declaration_);
-        return declaration ? declaration->HasSetFontFeatures() : false;
-    }
+  bool HasSetFontFeatures() const {
+    auto declaration = AceType::DynamicCast<SpanDeclaration>(declaration_);
+    return declaration ? declaration->HasSetFontFeatures() : false;
+  }
 
-    void SetTextStyle(const TextStyle& spanStyle)
-    {
-        if (declaration_) {
-            auto& specializedStyle = declaration_->MaybeResetStyle<SpanStyle>(StyleTag::SPECIALIZED_STYLE);
-            if (specializedStyle.IsValid()) {
-                specializedStyle.spanStyle = spanStyle;
-            }
-        }
+  void SetTextStyle(const TextStyle &spanStyle) {
+    if (declaration_) {
+      auto &specializedStyle =
+          declaration_->MaybeResetStyle<SpanStyle>(StyleTag::SPECIALIZED_STYLE);
+      if (specializedStyle.IsValid()) {
+        specializedStyle.spanStyle = spanStyle;
+      }
     }
+  }
 
-    RefPtr<Component> GetSpecializedComponent() override
-    {
-        return textSpanChild_;
-    }
+  RefPtr<Component> GetSpecializedComponent() override {
+    return textSpanChild_;
+  }
 
 protected:
-    void PrepareSpecializedComponent() override;
-    void OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot) override;
-    void OnChildNodeRemoved(const RefPtr<DOMNode>& child) override;
-    void ResetInitializedStyle() override;
+  void PrepareSpecializedComponent() override;
+  void OnChildNodeAdded(const RefPtr<DOMNode> &child, int32_t slot) override;
+  void OnChildNodeRemoved(const RefPtr<DOMNode> &child) override;
+  void ResetInitializedStyle() override;
 
 private:
-    void CheckAndSetCurrentSpanStyle(
-        const RefPtr<DOMSpan>& domSpan, TextStyle& currentStyle, const TextStyle& parentStyle);
+  void CheckAndSetCurrentSpanStyle(const RefPtr<DOMSpan> &domSpan,
+                                   TextStyle &currentStyle,
+                                   const TextStyle &parentStyle);
 
-    std::list<RefPtr<DOMNode>> children_;
-    RefPtr<TextSpanComponent> textSpanChild_;
+  std::list<RefPtr<DOMNode>> children_;
+  RefPtr<TextSpanComponent> textSpanChild_;
 };
 
 } // namespace OHOS::Ace::Framework

@@ -32,15 +32,20 @@
 
 namespace OHOS::Ace::Platform {
 
-void CapabilityRegistry::Register()
-{
-    ClipboardProxy::GetInstance()->SetDelegate(std::make_unique<ClipboardProxyImpl>());
-    TextInputProxy::GetInstance().SetDelegate(std::make_unique<TextInputPlugin>());
-    EnvironmentProxy::GetInstance()->SetDelegate(std::make_unique<EnvironmentProxyImpl>());
-    StorageProxy::GetInstance()->SetDelegate(std::make_unique<StorageProxyImpl>());
-    VibratorProxy::GetInstance().SetDelegate(std::make_unique<VibratorProxyImpl>());
+void CapabilityRegistry::Register() {
+  ClipboardProxy::GetInstance()->SetDelegate(
+      std::make_unique<ClipboardProxyImpl>());
+  TextInputProxy::GetInstance().SetDelegate(
+      std::make_unique<TextInputPlugin>());
+  EnvironmentProxy::GetInstance()->SetDelegate(
+      std::make_unique<EnvironmentProxyImpl>());
+  StorageProxy::GetInstance()->SetDelegate(
+      std::make_unique<StorageProxyImpl>());
+  VibratorProxy::GetInstance().SetDelegate(
+      std::make_unique<VibratorProxyImpl>());
 #ifdef USE_PLATFORM_FONT
-    FontPlatformProxy::GetInstance().SetDelegate(std::make_unique<FontPlatformProxyImpl>());
+  FontPlatformProxy::GetInstance().SetDelegate(
+      std::make_unique<FontPlatformProxyImpl>());
 #endif
 }
 

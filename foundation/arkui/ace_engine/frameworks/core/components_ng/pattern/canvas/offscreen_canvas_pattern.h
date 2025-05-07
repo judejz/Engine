@@ -24,106 +24,113 @@
 
 namespace OHOS::Ace::NG {
 class OffscreenCanvasPaintMethod;
-// OffscreenCanvasPattern is the base class for custom paint render node to perform paint canvas.
+// OffscreenCanvasPattern is the base class for custom paint render node to
+// perform paint canvas.
 class ACE_EXPORT OffscreenCanvasPattern : public Pattern {
-    DECLARE_ACE_TYPE(OffscreenCanvasPattern, Pattern);
+  DECLARE_ACE_TYPE(OffscreenCanvasPattern, Pattern);
 
 public:
-    OffscreenCanvasPattern(int32_t width, int32_t height);
-    ~OffscreenCanvasPattern() override = default;
+  OffscreenCanvasPattern(int32_t width, int32_t height);
+  ~OffscreenCanvasPattern() override = default;
 
-    void FillRect(const Rect& rect);
-    void StrokeRect(const Rect& rect);
-    void ClearRect(const Rect& rect);
-    void Fill();
-    void Fill(const RefPtr<CanvasPath2D>& path);
-    void Stroke();
-    void Stroke(const RefPtr<CanvasPath2D>& path);
-    void Clip();
-    void Clip(const RefPtr<CanvasPath2D>& path);
-    void BeginPath();
-    void ClosePath();
-    void MoveTo(double x, double y);
-    void LineTo(double x, double y);
-    void Arc(const ArcParam& param);
-    void ArcTo(const ArcToParam& param);
-    void AddRect(const Rect& rect);
-    void Ellipse(const EllipseParam& param);
-    void BezierCurveTo(const BezierCurveParam& param);
-    void QuadraticCurveTo(const QuadraticCurveParam& param);
+  void FillRect(const Rect &rect);
+  void StrokeRect(const Rect &rect);
+  void ClearRect(const Rect &rect);
+  void Fill();
+  void Fill(const RefPtr<CanvasPath2D> &path);
+  void Stroke();
+  void Stroke(const RefPtr<CanvasPath2D> &path);
+  void Clip();
+  void Clip(const RefPtr<CanvasPath2D> &path);
+  void BeginPath();
+  void ClosePath();
+  void MoveTo(double x, double y);
+  void LineTo(double x, double y);
+  void Arc(const ArcParam &param);
+  void ArcTo(const ArcToParam &param);
+  void AddRect(const Rect &rect);
+  void Ellipse(const EllipseParam &param);
+  void BezierCurveTo(const BezierCurveParam &param);
+  void QuadraticCurveTo(const QuadraticCurveParam &param);
 
-    void FillText(const std::string& text, double x, double y, std::optional<double> maxWidth);
-    void StrokeText(const std::string& text, double x, double y, std::optional<double> maxWidth);
-    TextMetrics MeasureTextMetrics(const std::string& text, const PaintState& state);
-    
-    void DrawImage(const Ace::CanvasImage& image, double width, double height);
-    void DrawSvgImage(RefPtr<SvgDomBase> svgDom, const Ace::CanvasImage& image, const ImageFit& imageFit);
-    void DrawPixelMap(RefPtr<PixelMap> pixelMap, const Ace::CanvasImage& image);
-    std::unique_ptr<Ace::ImageData> GetImageData(double left, double top, double width, double height);
-    void GetImageData(const std::shared_ptr<Ace::ImageData>& imageData);
-    void PutImageData(const Ace::ImageData& imageData);
+  void FillText(const std::string &text, double x, double y,
+                std::optional<double> maxWidth);
+  void StrokeText(const std::string &text, double x, double y,
+                  std::optional<double> maxWidth);
+  TextMetrics MeasureTextMetrics(const std::string &text,
+                                 const PaintState &state);
 
-    void SetAntiAlias(bool isEnabled);
-    void SetFillRuleForPath(const CanvasFillRule rule);
-    void SetFillRuleForPath2D(const CanvasFillRule rule);
-    void SetFillPattern(const std::weak_ptr<Ace::Pattern>& pattern);
-    void SetFillGradient(const Ace::Gradient& gradient);
-    void SetAlpha(double alpha);
-    void SetCompositeType(CompositeOperation operation);
-    void SetLineWidth(double width);
-    void SetLineCap(LineCapStyle style);
-    void SetLineJoin(LineJoinStyle style);
-    void SetMiterLimit(double limit);
-    void SetTextAlign(TextAlign align);
-    void SetTextBaseline(TextBaseline baseline);
-    void SetShadowBlur(double blur);
-    void SetShadowOffsetX(double x);
-    void SetShadowOffsetY(double y);
-    void SetSmoothingEnabled(bool enabled);
-    void SetSmoothingQuality(const std::string& quality);
-    void SetLineDashOffset(double offset);
-    void SetShadowColor(const Color& color);
-    void SetStrokePattern(const std::weak_ptr<Ace::Pattern>& pattern);
-    void SetStrokeGradient(const Ace::Gradient& gradient);
-    void SetStrokeColor(const Color& color);
-    void SetFontWeight(FontWeight weight);
-    void SetFontStyle(FontStyle style);
-    void SetFontFamilies(const std::vector<std::string>& fontFamilies);
-    void SetFontSize(const Dimension& size);
-    void SetFillColor(const Color& color);
-    int32_t GetWidth();
-    int32_t GetHeight();
+  void DrawImage(const Ace::CanvasImage &image, double width, double height);
+  void DrawSvgImage(RefPtr<SvgDomBase> svgDom, const Ace::CanvasImage &image,
+                    const ImageFit &imageFit);
+  void DrawPixelMap(RefPtr<PixelMap> pixelMap, const Ace::CanvasImage &image);
+  std::unique_ptr<Ace::ImageData> GetImageData(double left, double top,
+                                               double width, double height);
+  void GetImageData(const std::shared_ptr<Ace::ImageData> &imageData);
+  void PutImageData(const Ace::ImageData &imageData);
 
-    LineDashParam GetLineDash() const;
-    void SetLineDash(const std::vector<double>& segments);
+  void SetAntiAlias(bool isEnabled);
+  void SetFillRuleForPath(const CanvasFillRule rule);
+  void SetFillRuleForPath2D(const CanvasFillRule rule);
+  void SetFillPattern(const std::weak_ptr<Ace::Pattern> &pattern);
+  void SetFillGradient(const Ace::Gradient &gradient);
+  void SetAlpha(double alpha);
+  void SetCompositeType(CompositeOperation operation);
+  void SetLineWidth(double width);
+  void SetLineCap(LineCapStyle style);
+  void SetLineJoin(LineJoinStyle style);
+  void SetMiterLimit(double limit);
+  void SetTextAlign(TextAlign align);
+  void SetTextBaseline(TextBaseline baseline);
+  void SetShadowBlur(double blur);
+  void SetShadowOffsetX(double x);
+  void SetShadowOffsetY(double y);
+  void SetSmoothingEnabled(bool enabled);
+  void SetSmoothingQuality(const std::string &quality);
+  void SetLineDashOffset(double offset);
+  void SetShadowColor(const Color &color);
+  void SetStrokePattern(const std::weak_ptr<Ace::Pattern> &pattern);
+  void SetStrokeGradient(const Ace::Gradient &gradient);
+  void SetStrokeColor(const Color &color);
+  void SetFontWeight(FontWeight weight);
+  void SetFontStyle(FontStyle style);
+  void SetFontFamilies(const std::vector<std::string> &fontFamilies);
+  void SetFontSize(const Dimension &size);
+  void SetFillColor(const Color &color);
+  int32_t GetWidth();
+  int32_t GetHeight();
 
-    void SetTextDirection(TextDirection direction);
-    void SetFilterParam(const std::string& filterStr);
+  LineDashParam GetLineDash() const;
+  void SetLineDash(const std::vector<double> &segments);
 
-    void Save();
-    void Restore();
-    void Scale(double x, double y);
-    void Rotate(double angle);
-    void SetTransform(const TransformParam& param);
-    void ResetTransform();
-    void Transform(const TransformParam& param);
-    void Translate(double x, double y);
-    TransformParam GetTransform() const;
-    std::string ToDataURL(const std::string& type, const double quality);
-    void SaveLayer();
-    void RestoreLayer();
-    void UpdateSize(int32_t width, int32_t height);
-    bool IsSucceed();
-    void Reset();
-    RefPtr<PixelMap> TransferToImageBitmap();
-    void SetDensity(double density);
+  void SetTextDirection(TextDirection direction);
+  void SetFilterParam(const std::string &filterStr);
 
-    size_t GetBitmapSize();
+  void Save();
+  void Restore();
+  void Scale(double x, double y);
+  void Rotate(double angle);
+  void SetTransform(const TransformParam &param);
+  void ResetTransform();
+  void Transform(const TransformParam &param);
+  void Translate(double x, double y);
+  TransformParam GetTransform() const;
+  std::string ToDataURL(const std::string &type, const double quality);
+  void SaveLayer();
+  void RestoreLayer();
+  void UpdateSize(int32_t width, int32_t height);
+  bool IsSucceed();
+  void Reset();
+  RefPtr<PixelMap> TransferToImageBitmap();
+  void SetDensity(double density);
+
+  size_t GetBitmapSize();
+
 private:
-    void UpdateTextDefaultDirection();
-    RefPtr<OffscreenCanvasPaintMethod> offscreenPaintMethod_;
-    TextDirection currentSetTextDirection_ = TextDirection::INHERIT;
-    ACE_DISALLOW_COPY_AND_MOVE(OffscreenCanvasPattern);
+  void UpdateTextDefaultDirection();
+  RefPtr<OffscreenCanvasPaintMethod> offscreenPaintMethod_;
+  TextDirection currentSetTextDirection_ = TextDirection::INHERIT;
+  ACE_DISALLOW_COPY_AND_MOVE(OffscreenCanvasPattern);
 };
 } // namespace OHOS::Ace::NG
 

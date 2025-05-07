@@ -22,77 +22,66 @@
 #include "base/memory/referenced.h"
 #include "bridge/declarative_frontend/engine/bindings.h"
 #include "bridge/declarative_frontend/engine/functions/js_function.h"
-#include "bridge/declarative_frontend/engine/js_types.h"
 #include "bridge/declarative_frontend/engine/js_ref_ptr.h"
+#include "bridge/declarative_frontend/engine/js_types.h"
 #include "core/components_ng/pattern/navrouter/navdestination_context.h"
 
 namespace OHOS::Ace::Framework {
 class JSNavPathInfo : public NG::NavPathInfo {
-    DECLARE_ACE_TYPE(JSNavPathInfo, NG::NavPathInfo)
+  DECLARE_ACE_TYPE(JSNavPathInfo, NG::NavPathInfo)
 public:
-    JSNavPathInfo() = default;
-    JSNavPathInfo(const std::string& name, JSRef<JSVal> param) : NG::NavPathInfo(name), param_(param) {}
-    JSNavPathInfo(const std::string& name, JSRef<JSVal> param, JSRef<JSVal> onPop, bool isEntry = false)
-        : NG::NavPathInfo(name, isEntry), param_(param), onPop_(onPop) {}
-    ~JSNavPathInfo() = default;
+  JSNavPathInfo() = default;
+  JSNavPathInfo(const std::string &name, JSRef<JSVal> param)
+      : NG::NavPathInfo(name), param_(param) {}
+  JSNavPathInfo(const std::string &name, JSRef<JSVal> param, JSRef<JSVal> onPop,
+                bool isEntry = false)
+      : NG::NavPathInfo(name, isEntry), param_(param), onPop_(onPop) {}
+  ~JSNavPathInfo() = default;
 
-    void SetParam(const JSRef<JSVal>& param)
-    {
-        param_ = param;
-    }
+  void SetParam(const JSRef<JSVal> &param) { param_ = param; }
 
-    JSRef<JSVal> GetParam() const
-    {
-        return param_;
-    }
+  JSRef<JSVal> GetParam() const { return param_; }
 
-    void SetOnPop(const JSRef<JSVal>& onPop)
-    {
-        onPop_ = onPop;
-    }
+  void SetOnPop(const JSRef<JSVal> &onPop) { onPop_ = onPop; }
 
-    JSRef<JSVal> GetOnPop() const
-    {
-        return onPop_;
-    }
+  JSRef<JSVal> GetOnPop() const { return onPop_; }
 
-    napi_value GetParamObj() const override;
+  napi_value GetParamObj() const override;
 
 private:
-    JSRef<JSVal> param_;
-    JSRef<JSVal> onPop_;
+  JSRef<JSVal> param_;
+  JSRef<JSVal> onPop_;
 };
 
 class JSNavDestinationContext : public Referenced {
 public:
+  static void JSBind(BindingTarget target);
+  JSNavDestinationContext() = default;
+  ~JSNavDestinationContext() = default;
 
-    static void JSBind(BindingTarget target);
-    JSNavDestinationContext() = default;
-    ~JSNavDestinationContext() = default;
+  void SetPathStack(const JSCallbackInfo &info);
 
-    void SetPathStack(const JSCallbackInfo& info);
+  void GetPathStack(const JSCallbackInfo &info);
 
-    void GetPathStack(const JSCallbackInfo& info);
+  void SetPathInfo(const JSCallbackInfo &info);
 
-    void SetPathInfo(const JSCallbackInfo& info);
+  void GetPathInfo(const JSCallbackInfo &info);
 
-    void GetPathInfo(const JSCallbackInfo& info);
+  void GetRouteInfo(const JSCallbackInfo &info);
 
-    void GetRouteInfo(const JSCallbackInfo& info);
+  void SetNavDestinationId(const JSCallbackInfo &info);
 
-    void SetNavDestinationId(const JSCallbackInfo& info);
+  void GetNavDestinationId(const JSCallbackInfo &info);
 
-    void GetNavDestinationId(const JSCallbackInfo& info);
-
-    void SetNavDestinationContext(const RefPtr<NG::NavDestinationContext> context)
-    {
-        context_ = context;
-    }
+  void
+  SetNavDestinationContext(const RefPtr<NG::NavDestinationContext> context) {
+    context_ = context;
+  }
 
 private:
-    static void Constructor(const JSCallbackInfo &info);
-    static void Destructor(JSNavDestinationContext* context);
-    RefPtr<NG::NavDestinationContext> context_;
+  static void Constructor(const JSCallbackInfo &info);
+  static void Destructor(JSNavDestinationContext *context);
+  RefPtr<NG::NavDestinationContext> context_;
 };
 } // namespace OHOS::Ace::Framework
 

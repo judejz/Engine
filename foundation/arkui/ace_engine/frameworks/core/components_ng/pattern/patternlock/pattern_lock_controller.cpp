@@ -16,14 +16,13 @@
 #include "pattern_lock_controller.h"
 
 namespace OHOS::Ace {
-void PatternLockController::Reset()
-{
-    if (controller_) {
-        controller_->Reset();
-    }
+void PatternLockController::Reset() {
+  if (controller_) {
+    controller_->Reset();
+  }
 }
-void PatternLockController::SetController(const RefPtr<V2::PatternLockController>& controller)
-{
-    controller_ = controller;
+void PatternLockController::SetController(
+    const RefPtr<V2::PatternLockController> &controller) {
+  controller_ = controller;
 }
 } // namespace OHOS::Ace

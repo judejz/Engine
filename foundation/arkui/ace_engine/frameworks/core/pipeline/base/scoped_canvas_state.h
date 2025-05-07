@@ -22,66 +22,56 @@ namespace OHOS::Ace {
 
 class ScopedCanvas final {
 public:
-    static ScopedCanvas Create(RenderContext& context)
-    {
-        auto renderContext = AceType::DynamicCast<FlutterRenderContext>(&context);
-        if (!renderContext) {
-            LOGE("render context is null");
-            return ScopedCanvas(nullptr);
-        }
-        auto canvas = renderContext->GetCanvas();
-        if (!canvas) {
-            LOGE("Paint canvas is null");
-            return ScopedCanvas(nullptr);
-        }
-        return ScopedCanvas(canvas);
+  static ScopedCanvas Create(RenderContext &context) {
+    auto renderContext = AceType::DynamicCast<FlutterRenderContext>(&context);
+    if (!renderContext) {
+      LOGE("render context is null");
+      return ScopedCanvas(nullptr);
     }
+    auto canvas = renderContext->GetCanvas();
+    if (!canvas) {
+      LOGE("Paint canvas is null");
+      return ScopedCanvas(nullptr);
+    }
+    return ScopedCanvas(canvas);
+  }
 
-    explicit ScopedCanvas(flutter::Canvas* canvas) : canvas_(canvas)
-    {
-        if (canvas_ != nullptr) {
-            canvas_->save();
-        }
+  explicit ScopedCanvas(flutter::Canvas *canvas) : canvas_(canvas) {
+    if (canvas_ != nullptr) {
+      canvas_->save();
     }
+  }
 
-    ~ScopedCanvas()
-    {
-        if (canvas_) {
-            canvas_->restore();
-        }
+  ~ScopedCanvas() {
+    if (canvas_) {
+      canvas_->restore();
     }
+  }
 
-    // Need to check with bool function before call this function.
-    flutter::Canvas* operator->() const
-    {
-        return canvas_;
-    }
+  // Need to check with bool function before call this function.
+  flutter::Canvas *operator->() const { return canvas_; }
 
-    operator bool() const
-    {
-        return canvas_ != nullptr;
-    }
+  operator bool() const { return canvas_ != nullptr; }
 
-    SkCanvas* GetSkCanvas()
-    {
-        if (canvas_) {
-            return canvas_->canvas();
-        }
-        return nullptr;
+  SkCanvas *GetSkCanvas() {
+    if (canvas_) {
+      return canvas_->canvas();
     }
+    return nullptr;
+  }
 
-    void FlipHorizontal(double horizontalOffset, double drawRectWidth) const
-    {
-        double horizontalMoveDelta = -1.0 * (horizontalOffset + drawRectWidth / 2.0);
-        canvas_->translate(-1.0 * horizontalMoveDelta, 0.0);
-        canvas_->scale(-1.0, 1.0);
-        canvas_->translate(horizontalMoveDelta, 0.0);
-    }
+  void FlipHorizontal(double horizontalOffset, double drawRectWidth) const {
+    double horizontalMoveDelta =
+        -1.0 * (horizontalOffset + drawRectWidth / 2.0);
+    canvas_->translate(-1.0 * horizontalMoveDelta, 0.0);
+    canvas_->scale(-1.0, 1.0);
+    canvas_->translate(horizontalMoveDelta, 0.0);
+  }
 
 private:
-    flutter::Canvas* canvas_ = nullptr;
+  flutter::Canvas *canvas_ = nullptr;
 
-    ACE_DISALLOW_COPY_AND_MOVE(ScopedCanvas);
+  ACE_DISALLOW_COPY_AND_MOVE(ScopedCanvas);
 };
 
 } // namespace OHOS::Ace

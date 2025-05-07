@@ -22,109 +22,70 @@
 namespace OHOS::Ace {
 
 class ToolBarItemComponent : public SoleChildComponent {
-    DECLARE_ACE_TYPE(ToolBarItemComponent, SoleChildComponent);
+  DECLARE_ACE_TYPE(ToolBarItemComponent, SoleChildComponent);
 
 public:
-    using OptionChildrenCallBack = std::function<std::list<RefPtr<Component>>()>;
-    using EventCallback = std::function<void()>;
+  using OptionChildrenCallBack = std::function<std::list<RefPtr<Component>>()>;
+  using EventCallback = std::function<void()>;
 
-    ToolBarItemComponent() = default;
-    ~ToolBarItemComponent() override = default;
+  ToolBarItemComponent() = default;
+  ~ToolBarItemComponent() override = default;
 
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
 
-    void SetIsEndItem(bool isEndItem)
-    {
-        isEndItem_ = isEndItem;
-    }
+  void SetIsEndItem(bool isEndItem) { isEndItem_ = isEndItem; }
 
-    bool GetIsEndItem()
-    {
-        return isEndItem_;
-    }
+  bool GetIsEndItem() { return isEndItem_; }
 
-    void SetOptionChildrenCallBack(OptionChildrenCallBack&& optionChildrenCallBack)
-    {
-        optionChildrenCallBack_ = std::move(optionChildrenCallBack);
-    }
+  void
+  SetOptionChildrenCallBack(OptionChildrenCallBack &&optionChildrenCallBack) {
+    optionChildrenCallBack_ = std::move(optionChildrenCallBack);
+  }
 
-    const OptionChildrenCallBack& GetOptionChildrenCallBack() const
-    {
-        return optionChildrenCallBack_;
-    }
+  const OptionChildrenCallBack &GetOptionChildrenCallBack() const {
+    return optionChildrenCallBack_;
+  }
 
-    void SetMenuMinWidth(const Dimension& menuMinWidth)
-    {
-        menuMinWidth_ = menuMinWidth;
-    }
+  void SetMenuMinWidth(const Dimension &menuMinWidth) {
+    menuMinWidth_ = menuMinWidth;
+  }
 
-    const Dimension& GetMenuMinWidth() const
-    {
-        return menuMinWidth_;
-    }
+  const Dimension &GetMenuMinWidth() const { return menuMinWidth_; }
 
-    void SetPressColor(const Color& pressColor)
-    {
-        pressColor_ = pressColor;
-    }
+  void SetPressColor(const Color &pressColor) { pressColor_ = pressColor; }
 
-    const Color& GetPressColor()
-    {
-        return pressColor_;
-    }
+  const Color &GetPressColor() { return pressColor_; }
 
-    void SetClickedEventId(const EventMarker& eventId)
-    {
-        clickEventId_ = eventId;
-    }
+  void SetClickedEventId(const EventMarker &eventId) {
+    clickEventId_ = eventId;
+  }
 
-    const EventMarker& GetClickedEventId() const
-    {
-        return clickEventId_;
-    }
+  const EventMarker &GetClickedEventId() const { return clickEventId_; }
 
-    void SetRadius(const Dimension& rrectRadius)
-    {
-        rrectRadius_ = rrectRadius;
-    }
+  void SetRadius(const Dimension &rrectRadius) { rrectRadius_ = rrectRadius; }
 
-    const Dimension& GetRadius()
-    {
-        return rrectRadius_;
-    }
+  const Dimension &GetRadius() { return rrectRadius_; }
 
-    void SetFocusColor(const Color& focusColor)
-    {
-        focusColor_ = focusColor;
-    }
+  void SetFocusColor(const Color &focusColor) { focusColor_ = focusColor; }
 
-    const Color& GetFocusColor()
-    {
-        return focusColor_;
-    }
+  const Color &GetFocusColor() { return focusColor_; }
 
-    void SetHoverColor(const Color& hoverColor)
-    {
-        hoverColor_ = hoverColor;
-    }
+  void SetHoverColor(const Color &hoverColor) { hoverColor_ = hoverColor; }
 
-    const Color& GetHoverColor()
-    {
-        return hoverColor_;
-    }
+  const Color &GetHoverColor() { return hoverColor_; }
 
 private:
-    OptionChildrenCallBack optionChildrenCallBack_;
-    EventMarker clickEventId_;
+  OptionChildrenCallBack optionChildrenCallBack_;
+  EventMarker clickEventId_;
 
-    Dimension menuMinWidth_;
-    bool isEndItem_ = false;
-    Dimension rrectRadius_;
+  Dimension menuMinWidth_;
+  bool isEndItem_ = false;
+  Dimension rrectRadius_;
 
-    Color pressColor_;
-    Color hoverColor_;
-    Color focusColor_;
+  Color pressColor_;
+  Color hoverColor_;
+  Color focusColor_;
 };
 
 } // namespace OHOS::Ace

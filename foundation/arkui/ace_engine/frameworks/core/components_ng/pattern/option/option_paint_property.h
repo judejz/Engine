@@ -26,66 +26,66 @@ namespace OHOS::Ace::NG {
 
 // PaintProperty are used to set paint properties.
 class ACE_EXPORT OptionPaintProperty : public PaintProperty {
-    DECLARE_ACE_TYPE(OptionPaintProperty, PaintProperty)
+  DECLARE_ACE_TYPE(OptionPaintProperty, PaintProperty)
 
 public:
-    OptionPaintProperty() = default;
-    ~OptionPaintProperty() override = default;
+  OptionPaintProperty() = default;
+  ~OptionPaintProperty() override = default;
 
-    RefPtr<PaintProperty> Clone() const override
-    {
-        auto paintProperty = MakeRefPtr<OptionPaintProperty>();
-        paintProperty->propHover_ = CloneHover();
-        paintProperty->propPress_ = ClonePress();
-        paintProperty->propNeedDivider_ = CloneNeedDivider();
-        paintProperty->propHasIcon_ = CloneHasIcon();
-        paintProperty->propDivider_ = CloneDivider();
+  RefPtr<PaintProperty> Clone() const override {
+    auto paintProperty = MakeRefPtr<OptionPaintProperty>();
+    paintProperty->propHover_ = CloneHover();
+    paintProperty->propPress_ = ClonePress();
+    paintProperty->propNeedDivider_ = CloneNeedDivider();
+    paintProperty->propHasIcon_ = CloneHasIcon();
+    paintProperty->propDivider_ = CloneDivider();
 
-        return paintProperty;
+    return paintProperty;
+  }
+
+  void Reset() override {
+    PaintProperty::Reset();
+    ResetHover();
+    ResetPress();
+    ResetNeedDivider();
+    ResetHasIcon();
+    ResetDivider();
+  }
+
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Hover, bool, PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Press, bool, PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(NeedDivider, bool,
+                                         PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(HasIcon, bool, PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(SelectModifiedWidth, float,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Divider, SelectDivider,
+                                         PROPERTY_UPDATE_RENDER);
+
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override {
+    PaintProperty::ToJsonValue(json, filter);
+    /* no fixed attr below, just return */
+    if (filter.IsFastFilter()) {
+      return;
     }
+    json->PutExtAttr("hover", propHover_.value_or(false) ? "true" : "false",
+                     filter);
+    json->PutExtAttr("needDivider",
+                     propNeedDivider_.value_or(true) ? "true" : "false",
+                     filter);
+    json->PutExtAttr("hasIcon", propHasIcon_.value_or(false) ? "true" : "false",
+                     filter);
+  }
 
-    void Reset() override
-    {
-        PaintProperty::Reset();
-        ResetHover();
-        ResetPress();
-        ResetNeedDivider();
-        ResetHasIcon();
-        ResetDivider();
-    }
+  ACE_DISALLOW_COPY_AND_MOVE(OptionPaintProperty);
 
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Hover, bool, PROPERTY_UPDATE_RENDER);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Press, bool, PROPERTY_UPDATE_RENDER);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(NeedDivider, bool, PROPERTY_UPDATE_RENDER);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(HasIcon, bool, PROPERTY_UPDATE_RENDER);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(SelectModifiedWidth, float, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Divider, SelectDivider, PROPERTY_UPDATE_RENDER);
+  void SetIdealWidthForWeb(int32_t width) { idealWidth_ = width; }
 
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override
-    {
-        PaintProperty::ToJsonValue(json, filter);
-        /* no fixed attr below, just return */
-        if (filter.IsFastFilter()) {
-            return;
-        }
-        json->PutExtAttr("hover", propHover_.value_or(false) ? "true" : "false", filter);
-        json->PutExtAttr("needDivider", propNeedDivider_.value_or(true) ? "true" : "false", filter);
-        json->PutExtAttr("hasIcon", propHasIcon_.value_or(false) ? "true" : "false", filter);
-    }
+  float GetIdealWidthForWeb() const { return idealWidth_; }
 
-    ACE_DISALLOW_COPY_AND_MOVE(OptionPaintProperty);
-
-    void SetIdealWidthForWeb(int32_t width)
-    {
-        idealWidth_ = width;
-    }
-
-    float GetIdealWidthForWeb() const
-    {
-        return idealWidth_;
-    }
 private:
-    float idealWidth_ = -1;
+  float idealWidth_ = -1;
 };
 
 } // namespace OHOS::Ace::NG

@@ -18,24 +18,24 @@
 #include "ui_event_func.h"
 
 namespace OHOS::Ace {
-void UIEvent::RegisterUIEventObserver(const std::string& config, const std::shared_ptr<UIEventObserver>& observer)
-{
-    UIEventFunc::RegisterUIEventObserver(config, observer);
+void UIEvent::RegisterUIEventObserver(
+    const std::string &config,
+    const std::shared_ptr<UIEventObserver> &observer) {
+  UIEventFunc::RegisterUIEventObserver(config, observer);
 }
 
-void UIEvent::UnregisterUIEventObserver(const std::shared_ptr<UIEventObserver>& observer)
-{
-    UIEventFunc::UnregisterUIEventObserver(observer);
+void UIEvent::UnregisterUIEventObserver(
+    const std::shared_ptr<UIEventObserver> &observer) {
+  UIEventFunc::UnregisterUIEventObserver(observer);
 }
 
 void UIEvent::GetNodeProperty(
-    const std::string& pageUrl, std::unordered_map<std::string, std::string>& nodeProperties)
-{
-    UIEventFunc::GetNodeProperty(pageUrl, nodeProperties);
+    const std::string &pageUrl,
+    std::unordered_map<std::string, std::string> &nodeProperties) {
+  UIEventFunc::GetNodeProperty(pageUrl, nodeProperties);
 }
 
-void UIEvent::GetSimplifiedInspectorTree(std::string& tree)
-{
-    UIEventFunc::GetSimplifiedInspectorTree(tree);
+void UIEvent::GetSimplifiedInspectorTree(std::string &tree) {
+  UIEventFunc::GetSimplifiedInspectorTree(tree);
 }
 } // namespace OHOS::Ace

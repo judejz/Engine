@@ -21,14 +21,14 @@
 namespace OHOS::Ace {
 
 class GridItemElement : public SoleChildElement, public FocusGroup {
-    DECLARE_ACE_TYPE(GridItemElement, SoleChildElement, FocusGroup);
+  DECLARE_ACE_TYPE(GridItemElement, SoleChildElement, FocusGroup);
 
 public:
-    bool RequestNextFocus(bool vertical, bool reverse, const Rect& rect) override
-    {
-        // Grid Item just one child, all focus move event make it blur.
-        return false;
-    }
+  bool RequestNextFocus(bool vertical, bool reverse,
+                        const Rect &rect) override {
+    // Grid Item just one child, all focus move event make it blur.
+    return false;
+  }
 };
 
 } // namespace OHOS::Ace

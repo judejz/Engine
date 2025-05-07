@@ -21,18 +21,20 @@
 namespace OHOS::Ace {
 
 class RosenRenderList : public RenderList {
-    DECLARE_ACE_TYPE(RosenRenderList, RenderList);
+  DECLARE_ACE_TYPE(RosenRenderList, RenderList);
 
 public:
-    RosenRenderList() = default;
-    ~RosenRenderList() override = default;
+  RosenRenderList() = default;
+  ~RosenRenderList() override = default;
 
-    void Paint(RenderContext& context, const Offset& offset) override;
-    void PerformLayout() override;
-    void PaintChild(const RefPtr<RenderNode>& child, RenderContext& context, const Offset& offset) override;
-    void PaintStickyItem(RenderContext& context, const Offset& offset);
+  void Paint(RenderContext &context, const Offset &offset) override;
+  void PerformLayout() override;
+  void PaintChild(const RefPtr<RenderNode> &child, RenderContext &context,
+                  const Offset &offset) override;
+  void PaintStickyItem(RenderContext &context, const Offset &offset);
 
-    void SyncGeometryProperties() override;
+  void SyncGeometryProperties() override;
+
 private:
 };
 

@@ -25,37 +25,43 @@
 namespace OHOS::Rosen {
 class HgmEnergyConsumptionPolicy {
 public:
-    static HgmEnergyConsumptionPolicy& Instance();
-    void SetEnergyConsumptionConfig(std::unordered_map<std::string, std::string> animationPowerConfig);
-    void SetUiEnergyConsumptionConfig(std::unordered_map<std::string, std::string> uiPowerConfig);
-    void SetAnimationEnergyConsumptionAssuranceMode(bool isEnergyConsumptionAssuranceMode);
-    void SetUiEnergyConsumptionAssuranceMode(bool isEnergyConsumptionAssuranceMode);
-    void StatisticAnimationTime(uint64_t timestamp);
-    void StartNewAnimation();
-    void GetAnimationIdleFps(FrameRateRange& rsRange);
-    void GetUiIdleFps(FrameRateRange& rsRange);
+  static HgmEnergyConsumptionPolicy &Instance();
+  void SetEnergyConsumptionConfig(
+      std::unordered_map<std::string, std::string> animationPowerConfig);
+  void SetUiEnergyConsumptionConfig(
+      std::unordered_map<std::string, std::string> uiPowerConfig);
+  void SetAnimationEnergyConsumptionAssuranceMode(
+      bool isEnergyConsumptionAssuranceMode);
+  void
+  SetUiEnergyConsumptionAssuranceMode(bool isEnergyConsumptionAssuranceMode);
+  void StatisticAnimationTime(uint64_t timestamp);
+  void StartNewAnimation();
+  void GetAnimationIdleFps(FrameRateRange &rsRange);
+  void GetUiIdleFps(FrameRateRange &rsRange);
 
 private:
-    std::recursive_mutex mutex_;
-    // <rateType, <isEnable, idleFps>>
-    std::unordered_map<int32_t, std::pair<bool, int>> uiEnergyAssuranceMap_;
-    bool isAnimationEnergyAssuranceEnable_ = false;
-    bool isAnimationEnergyConsumptionAssuranceMode_ = false;
-    bool isUiEnergyConsumptionAssuranceMode_ = false;
-    uint64_t firstAnimationTimestamp_ = 0;
-    uint64_t lastAnimationTimestamp_ = 0;
-    // Unit: ms
-    int animationIdleDuration_ = 2000;
-    int animationIdleFps_ = 60;
+  std::recursive_mutex mutex_;
+  // <rateType, <isEnable, idleFps>>
+  std::unordered_map<int32_t, std::pair<bool, int>> uiEnergyAssuranceMap_;
+  bool isAnimationEnergyAssuranceEnable_ = false;
+  bool isAnimationEnergyConsumptionAssuranceMode_ = false;
+  bool isUiEnergyConsumptionAssuranceMode_ = false;
+  uint64_t firstAnimationTimestamp_ = 0;
+  uint64_t lastAnimationTimestamp_ = 0;
+  // Unit: ms
+  int animationIdleDuration_ = 2000;
+  int animationIdleFps_ = 60;
 
-    HgmEnergyConsumptionPolicy();
-    ~HgmEnergyConsumptionPolicy() = default;
-    HgmEnergyConsumptionPolicy(const HgmEnergyConsumptionPolicy&) = delete;
-    HgmEnergyConsumptionPolicy(const HgmEnergyConsumptionPolicy&&) = delete;
-    HgmEnergyConsumptionPolicy& operator=(const HgmEnergyConsumptionPolicy&) = delete;
-    HgmEnergyConsumptionPolicy& operator=(const HgmEnergyConsumptionPolicy&&) = delete;
-    void ConverStrToInt(int& targetNum, std::string sourceStr, int defaultValue);
-    void SetEnergyConsumptionRateRange(FrameRateRange& rsRange, int idleFps);
+  HgmEnergyConsumptionPolicy();
+  ~HgmEnergyConsumptionPolicy() = default;
+  HgmEnergyConsumptionPolicy(const HgmEnergyConsumptionPolicy &) = delete;
+  HgmEnergyConsumptionPolicy(const HgmEnergyConsumptionPolicy &&) = delete;
+  HgmEnergyConsumptionPolicy &
+  operator=(const HgmEnergyConsumptionPolicy &) = delete;
+  HgmEnergyConsumptionPolicy &
+  operator=(const HgmEnergyConsumptionPolicy &&) = delete;
+  void ConverStrToInt(int &targetNum, std::string sourceStr, int defaultValue);
+  void SetEnergyConsumptionRateRange(FrameRateRange &rsRange, int idleFps);
 };
 } // namespace OHOS::Rosen
 

@@ -29,43 +29,44 @@ constexpr int NUM_0 = 0;
 constexpr int NUM_1 = 1;
 } // namespace
 
-ArkUINativeModuleValue Component3DBridge::SetShaderInputBuffer(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(NUM_0);
-    Local<JSValueRef> secondArg = runtimeCallInfo->GetCallArgRef(NUM_1);
+ArkUINativeModuleValue
+Component3DBridge::SetShaderInputBuffer(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(NUM_0);
+  Local<JSValueRef> secondArg = runtimeCallInfo->GetCallArgRef(NUM_1);
 
-    if (!secondArg->IsArray(vm)) {
-        return panda::JSValueRef::Undefined(vm);
-    }
-    auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
-    auto array = Local<panda::ArrayRef>(secondArg);
-    auto length = array->Length(vm);
-
-    std::vector<ArkUI_Float32> bufferArray;
-    for (uint32_t index = 0; index < length; index++) {
-        Local<JSValueRef> value = panda::ArrayRef::GetValueAt(vm, array, index);
-        double param;
-        if (ArkTSUtils::ParseJsDouble(vm, value, param)) {
-            bufferArray.emplace_back(static_cast<ArkUI_Float32>(param));
-        } else {
-            bufferArray.clear();
-            break;
-        }
-    }
-    GetArkUINodeModifiers()->getComponent3DModifier()->setShaderInputBuffer(
-        nativeNode, bufferArray.data(), bufferArray.size());
+  if (!secondArg->IsArray(vm)) {
     return panda::JSValueRef::Undefined(vm);
+  }
+  auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
+  auto array = Local<panda::ArrayRef>(secondArg);
+  auto length = array->Length(vm);
+
+  std::vector<ArkUI_Float32> bufferArray;
+  for (uint32_t index = 0; index < length; index++) {
+    Local<JSValueRef> value = panda::ArrayRef::GetValueAt(vm, array, index);
+    double param;
+    if (ArkTSUtils::ParseJsDouble(vm, value, param)) {
+      bufferArray.emplace_back(static_cast<ArkUI_Float32>(param));
+    } else {
+      bufferArray.clear();
+      break;
+    }
+  }
+  GetArkUINodeModifiers()->getComponent3DModifier()->setShaderInputBuffer(
+      nativeNode, bufferArray.data(), bufferArray.size());
+  return panda::JSValueRef::Undefined(vm);
 }
 
-ArkUINativeModuleValue Component3DBridge::ResetShaderInputBuffer(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(NUM_0);
-    auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
-    GetArkUINodeModifiers()->getComponent3DModifier()->resetShaderInputBuffer(nativeNode);
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue Component3DBridge::ResetShaderInputBuffer(
+    ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(NUM_0);
+  auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
+  GetArkUINodeModifiers()->getComponent3DModifier()->resetShaderInputBuffer(
+      nativeNode);
+  return panda::JSValueRef::Undefined(vm);
 }
 } // namespace OHOS::Ace::NG

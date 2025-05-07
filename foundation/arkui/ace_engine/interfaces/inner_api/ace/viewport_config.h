@@ -22,109 +22,72 @@ namespace OHOS::Ace {
 
 class ViewportConfig {
 public:
-    ViewportConfig() = default;
-    ViewportConfig(int32_t width, int32_t height, float density)
-        : width_(width), height_(height), density_(density)
-    {}
-    ~ViewportConfig() = default;
+  ViewportConfig() = default;
+  ViewportConfig(int32_t width, int32_t height, float density)
+      : width_(width), height_(height), density_(density) {}
+  ~ViewportConfig() = default;
 
-    void SetSize(int32_t width, int32_t height)
-    {
-        width_ = width;
-        height_ = height;
-    }
+  void SetSize(int32_t width, int32_t height) {
+    width_ = width;
+    height_ = height;
+  }
 
-    void SetPosition(int32_t x, int32_t y)
-    {
-        posX_ = x;
-        posY_ = y;
-    }
+  void SetPosition(int32_t x, int32_t y) {
+    posX_ = x;
+    posY_ = y;
+  }
 
-    int32_t Width() const
-    {
-        return width_;
-    }
+  int32_t Width() const { return width_; }
 
-    int32_t Height() const
-    {
-        return height_;
-    }
+  int32_t Height() const { return height_; }
 
-    int32_t Left() const
-    {
-        return posX_;
-    }
+  int32_t Left() const { return posX_; }
 
-    int32_t Top() const
-    {
-        return posY_;
-    }
+  int32_t Top() const { return posY_; }
 
-    void SetDensity(float density)
-    {
-        density_ = density;
-    }
+  void SetDensity(float density) { density_ = density; }
 
-    float Density() const
-    {
-        return density_;
-    }
+  float Density() const { return density_; }
 
-    void SetOrientation(int32_t orientation)
-    {
-        orientation_ = orientation;
-    }
+  void SetOrientation(int32_t orientation) { orientation_ = orientation; }
 
-    int32_t Orientation() const
-    {
-        return orientation_;
-    }
+  int32_t Orientation() const { return orientation_; }
 
-    void SetTransformHint(uint32_t transform)
-    {
-        transform_ = transform;
-    }
+  void SetTransformHint(uint32_t transform) { transform_ = transform; }
 
-    uint32_t TransformHint() const
-    {
-        return transform_;
-    }
+  uint32_t TransformHint() const { return transform_; }
 
-    bool operator==(const ViewportConfig& other) const
-    {
-        return width_ == other.Width() &&
-            height_ == other.Height() &&
-            posX_ == other.Left() &&
-            posY_ == other.Top() &&
-            density_ == other.Density() &&
-            orientation_ == other.Orientation() &&
-            transform_ == other.TransformHint();
-    }
+  bool operator==(const ViewportConfig &other) const {
+    return width_ == other.Width() && height_ == other.Height() &&
+           posX_ == other.Left() && posY_ == other.Top() &&
+           density_ == other.Density() && orientation_ == other.Orientation() &&
+           transform_ == other.TransformHint();
+  }
 
-    bool operator!=(const ViewportConfig& other) const
-    {
-        return !operator==(other);
-    }
+  bool operator!=(const ViewportConfig &other) const {
+    return !operator==(other);
+  }
 
-    std::string ToString() const
-    {
-        std::string config = "Viewport config:";
-        config.append(" size: (" + std::to_string(width_) + ", " + std::to_string(height_) + ")");
-        config.append(" orientation: " + std::to_string(orientation_));
-        config.append(" density: " + std::to_string(density_));
-        config.append(" position: (" + std::to_string(posX_) + ", " + std::to_string(posY_) + ")");
-        config.append(" transformHint: " + std::to_string(transform_));
-        return config;
-    }
+  std::string ToString() const {
+    std::string config = "Viewport config:";
+    config.append(" size: (" + std::to_string(width_) + ", " +
+                  std::to_string(height_) + ")");
+    config.append(" orientation: " + std::to_string(orientation_));
+    config.append(" density: " + std::to_string(density_));
+    config.append(" position: (" + std::to_string(posX_) + ", " +
+                  std::to_string(posY_) + ")");
+    config.append(" transformHint: " + std::to_string(transform_));
+    return config;
+  }
 
 private:
-    int32_t width_ = 0;
-    int32_t height_ = 0;
-    int32_t posX_ = 0;
-    int32_t posY_ = 0;
-    int32_t orientation_ = 0;
-    float density_ = 1.0f;
-    uint32_t transform_ = 0;
+  int32_t width_ = 0;
+  int32_t height_ = 0;
+  int32_t posX_ = 0;
+  int32_t posY_ = 0;
+  int32_t orientation_ = 0;
+  float density_ = 1.0f;
+  uint32_t transform_ = 0;
 };
 
 } // namespace OHOS::Ace

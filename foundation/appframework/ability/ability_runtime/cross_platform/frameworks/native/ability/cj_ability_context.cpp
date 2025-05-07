@@ -22,9 +22,8 @@
 namespace OHOS {
 namespace AbilityRuntime {
 namespace Platform {
-std::shared_ptr<AbilityContext> CJAbilityContext::GetAbilityContext()
-{
-    return context_;
+std::shared_ptr<AbilityContext> CJAbilityContext::GetAbilityContext() {
+  return context_;
 }
 
 // sptr<IRemoteObject> CJAbilityContext::GetToken()
@@ -81,7 +80,8 @@ std::shared_ptr<AbilityContext> CJAbilityContext::GetAbilityContext()
 //     return context_->GetAbilityInfo();
 // }
 
-// std::shared_ptr<AppExecFwk::HapModuleInfo> CJAbilityContext::GetHapModuleInfo()
+// std::shared_ptr<AppExecFwk::HapModuleInfo>
+// CJAbilityContext::GetHapModuleInfo()
 // {
 //     if (context_ == nullptr) {
 //         TAG_LOGE(AAFwkTag::CONTEXT, "null context");
@@ -90,7 +90,8 @@ std::shared_ptr<AbilityContext> CJAbilityContext::GetAbilityContext()
 //     return context_->GetHapModuleInfo();
 // }
 
-// std::shared_ptr<AppExecFwk::Configuration> CJAbilityContext::GetConfiguration()
+// std::shared_ptr<AppExecFwk::Configuration>
+// CJAbilityContext::GetConfiguration()
 // {
 //     if (context_ == nullptr) {
 //         TAG_LOGE(AAFwkTag::CONTEXT, "null context");
@@ -109,7 +110,8 @@ std::shared_ptr<AbilityContext> CJAbilityContext::GetAbilityContext()
 //     return context_->StartAbility(want, -1);
 // }
 
-// int32_t CJAbilityContext::StartAbility(const AAFwk::Want& want, const AAFwk::StartOptions& startOptions)
+// int32_t CJAbilityContext::StartAbility(const AAFwk::Want& want, const
+// AAFwk::StartOptions& startOptions)
 // {
 //     if (context_ == nullptr) {
 //         TAG_LOGE(AAFwkTag::CONTEXT, "null context");
@@ -118,7 +120,8 @@ std::shared_ptr<AbilityContext> CJAbilityContext::GetAbilityContext()
 //     return context_->StartAbility(want, startOptions, -1);
 // }
 
-// int32_t CJAbilityContext::StartAbilityWithAccount(const AAFwk::Want& want, int32_t accountId)
+// int32_t CJAbilityContext::StartAbilityWithAccount(const AAFwk::Want& want,
+// int32_t accountId)
 // {
 //     if (context_ == nullptr) {
 //         TAG_LOGE(AAFwkTag::CONTEXT, "null context");
@@ -128,13 +131,15 @@ std::shared_ptr<AbilityContext> CJAbilityContext::GetAbilityContext()
 // }
 
 // int32_t CJAbilityContext::StartAbilityWithAccount(
-//     const AAFwk::Want& want, int32_t accountId, const AAFwk::StartOptions& startOptions)
+//     const AAFwk::Want& want, int32_t accountId, const AAFwk::StartOptions&
+//     startOptions)
 // {
 //     if (context_ == nullptr) {
 //         TAG_LOGE(AAFwkTag::CONTEXT, "null context");
 //         return ERR_INVALID_INSTANCE_CODE;
 //     }
-//     return context_->StartAbilityWithAccount(want, accountId, startOptions, -1);
+//     return context_->StartAbilityWithAccount(want, accountId, startOptions,
+//     -1);
 // }
 
 // int32_t CJAbilityContext::StartServiceExtensionAbility(const Want& want)
@@ -146,7 +151,8 @@ std::shared_ptr<AbilityContext> CJAbilityContext::GetAbilityContext()
 //     return context_->StartServiceExtensionAbility(want);
 // }
 
-// int32_t CJAbilityContext::StartServiceExtensionAbilityWithAccount(const Want& want, int32_t accountId)
+// int32_t CJAbilityContext::StartServiceExtensionAbilityWithAccount(const Want&
+// want, int32_t accountId)
 // {
 //     if (context_ == nullptr) {
 //         TAG_LOGE(AAFwkTag::CONTEXT, "null context");
@@ -164,7 +170,8 @@ std::shared_ptr<AbilityContext> CJAbilityContext::GetAbilityContext()
 //     return context_->StopServiceExtensionAbility(want);
 // }
 
-// int32_t CJAbilityContext::StopServiceExtensionAbilityWithAccount(const Want& want, int32_t accountId)
+// int32_t CJAbilityContext::StopServiceExtensionAbilityWithAccount(const Want&
+// want, int32_t accountId)
 // {
 //     if (context_ == nullptr) {
 //         TAG_LOGE(AAFwkTag::CONTEXT, "null context");
@@ -182,7 +189,8 @@ std::shared_ptr<AbilityContext> CJAbilityContext::GetAbilityContext()
 //     return context_->TerminateSelf();
 // }
 
-// int32_t CJAbilityContext::TerminateSelfWithResult(const AAFwk::Want& want, int32_t resultCode)
+// int32_t CJAbilityContext::TerminateSelfWithResult(const AAFwk::Want& want,
+// int32_t resultCode)
 // {
 //     if (context_ == nullptr) {
 //         TAG_LOGE(AAFwkTag::CONTEXT, "null context");
@@ -200,7 +208,8 @@ std::shared_ptr<AbilityContext> CJAbilityContext::GetAbilityContext()
 //     return std::make_tuple(SUCCESS_CODE, context_->IsTerminating());
 // }
 
-// bool CJAbilityContext::ConnectAbility(const AAFwk::Want& want, int64_t connectionId)
+// bool CJAbilityContext::ConnectAbility(const AAFwk::Want& want, int64_t
+// connectionId)
 // {
 //     if (context_ == nullptr) {
 //         TAG_LOGE(AAFwkTag::CONTEXT, "null context");
@@ -221,7 +230,8 @@ std::shared_ptr<AbilityContext> CJAbilityContext::GetAbilityContext()
 //     return context_->ConnectAbilityWithAccount(want, accountId, connection);
 // }
 
-// void CJAbilityContext::DisconnectAbility(const AAFwk::Want& want, int64_t connectionId)
+// void CJAbilityContext::DisconnectAbility(const AAFwk::Want& want, int64_t
+// connectionId)
 // {
 //     if (context_ == nullptr) {
 //         TAG_LOGE(AAFwkTag::CONTEXT, "null context");
@@ -231,47 +241,57 @@ std::shared_ptr<AbilityContext> CJAbilityContext::GetAbilityContext()
 //     context_->ConnectAbility(want, connection);
 // }
 
-// int32_t CJAbilityContext::StartAbilityForResult(const AAFwk::Want& want, int32_t requestCode, RuntimeTask&& task)
+// int32_t CJAbilityContext::StartAbilityForResult(const AAFwk::Want& want,
+// int32_t requestCode, RuntimeTask&& task)
 // {
 //     if (context_ == nullptr) {
 //         TAG_LOGE(AAFwkTag::CONTEXT, "null context");
 //         return ERR_INVALID_INSTANCE_CODE;
 //     }
-//     return context_->StartAbilityForResult(want, requestCode, std::move(task));
+//     return context_->StartAbilityForResult(want, requestCode,
+//     std::move(task));
 // }
 
 // int32_t CJAbilityContext::StartAbilityForResult(
-//     const AAFwk::Want& want, const AAFwk::StartOptions& startOptions, int32_t requestCode, RuntimeTask&& task)
+//     const AAFwk::Want& want, const AAFwk::StartOptions& startOptions, int32_t
+//     requestCode, RuntimeTask&& task)
 // {
 //     if (context_ == nullptr) {
 //         TAG_LOGE(AAFwkTag::CONTEXT, "null context");
 //         return ERR_INVALID_INSTANCE_CODE;
 //     }
-//     return context_->StartAbilityForResult(want, startOptions, requestCode, std::move(task));
+//     return context_->StartAbilityForResult(want, startOptions, requestCode,
+//     std::move(task));
 // }
 
 // int32_t CJAbilityContext::StartAbilityForResultWithAccount(
-//     const AAFwk::Want& want, int32_t accountId, int32_t requestCode, RuntimeTask&& task)
+//     const AAFwk::Want& want, int32_t accountId, int32_t requestCode,
+//     RuntimeTask&& task)
 // {
 //     if (context_ == nullptr) {
 //         TAG_LOGE(AAFwkTag::CONTEXT, "null context");
 //         return ERR_INVALID_INSTANCE_CODE;
 //     }
-//     return context_->StartAbilityForResultWithAccount(want, accountId, requestCode, std::move(task));
+//     return context_->StartAbilityForResultWithAccount(want, accountId,
+//     requestCode, std::move(task));
 // }
 
-// int32_t CJAbilityContext::StartAbilityForResultWithAccount(const AAFwk::Want& want, int32_t accountId,
-//     const AAFwk::StartOptions& startOptions, int32_t requestCode, RuntimeTask&& task)
+// int32_t CJAbilityContext::StartAbilityForResultWithAccount(const AAFwk::Want&
+// want, int32_t accountId,
+//     const AAFwk::StartOptions& startOptions, int32_t requestCode,
+//     RuntimeTask&& task)
 // {
 //     if (context_ == nullptr) {
 //         TAG_LOGE(AAFwkTag::CONTEXT, "null context");
 //         return ERR_INVALID_INSTANCE_CODE;
 //     }
-//     return context_->StartAbilityForResultWithAccount(want, accountId, startOptions, requestCode, std::move(task));
+//     return context_->StartAbilityForResultWithAccount(want, accountId,
+//     startOptions, requestCode, std::move(task));
 // }
 
 // int32_t CJAbilityContext::RequestPermissionsFromUser(
-//     AppExecFwk::Ability* ability, std::vector<std::string>& permissions, PermissionRequestTask&& task)
+//     AppExecFwk::Ability* ability, std::vector<std::string>& permissions,
+//     PermissionRequestTask&& task)
 // {
 //     if (context_ == nullptr) {
 //         TAG_LOGE(AAFwkTag::CONTEXT, "null context");
@@ -290,7 +310,8 @@ std::shared_ptr<AbilityContext> CJAbilityContext::GetAbilityContext()
 //     return context_->SetMissionLabel(label);
 // }
 
-// int32_t CJAbilityContext::SetMissionIcon(const std::shared_ptr<OHOS::Media::PixelMap>& icon)
+// int32_t CJAbilityContext::SetMissionIcon(const
+// std::shared_ptr<OHOS::Media::PixelMap>& icon)
 // {
 //     if (context_ == nullptr) {
 //         TAG_LOGE(AAFwkTag::CONTEXT, "null context");
@@ -306,15 +327,19 @@ std::shared_ptr<AbilityContext> CJAbilityContext::GetAbilityContext()
 // #ifdef SUPPORT_GRAPHICS
 //     // Only split mode need inherit.
 //     auto windowMode = context_->GetCurrentWindowMode();
-//     if (windowMode == AAFwk::AbilityWindowConfiguration::MULTI_WINDOW_DISPLAY_PRIMARY ||
-//         windowMode == AAFwk::AbilityWindowConfiguration::MULTI_WINDOW_DISPLAY_SECONDARY) {
+//     if (windowMode ==
+//     AAFwk::AbilityWindowConfiguration::MULTI_WINDOW_DISPLAY_PRIMARY ||
+//         windowMode ==
+//         AAFwk::AbilityWindowConfiguration::MULTI_WINDOW_DISPLAY_SECONDARY) {
 //         want.SetParam(Want::PARAM_RESV_WINDOW_MODE, windowMode);
 //     }
-//     TAG_LOGD(AAFwkTag::CONTEXT, "end, window mode is %{public}d", windowMode);
+//     TAG_LOGD(AAFwkTag::CONTEXT, "end, window mode is %{public}d",
+//     windowMode);
 // #endif
 // }
 
-// int32_t CJAbilityContext::RequestDialogService(AAFwk::Want& want, RequestDialogResultTask&& task)
+// int32_t CJAbilityContext::RequestDialogService(AAFwk::Want& want,
+// RequestDialogResultTask&& task)
 // {
 //     if (context_ == nullptr) {
 //         TAG_LOGE(AAFwkTag::CONTEXT, "null context");

@@ -18,9 +18,10 @@
 
 namespace OHOS::Ace {
 
-ACE_WEAK_SYM RefPtr<WantWrap> WantWrap::CreateWantWrap(const std::string& bundleName, const std::string& abilityName)
-{
-    return nullptr;
+ACE_WEAK_SYM RefPtr<WantWrap>
+WantWrap::CreateWantWrap(const std::string &bundleName,
+                         const std::string &abilityName) {
+  return nullptr;
 }
 
 } // namespace OHOS::Ace

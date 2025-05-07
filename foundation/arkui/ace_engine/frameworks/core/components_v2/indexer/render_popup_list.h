@@ -25,75 +25,83 @@
 #include "core/pipeline/base/render_node.h"
 
 namespace OHOS::Ace::V2 {
-inline constexpr size_t INVALID_POPUP_INDEX = std::numeric_limits<size_t>::max();
+inline constexpr size_t INVALID_POPUP_INDEX =
+    std::numeric_limits<size_t>::max();
 inline constexpr int32_t INVALID_POPUP_SELECTED = -1;
-inline constexpr size_t POPUP_ITEM_VIEW_MAX_COUNT = 5;                // not support scroll now.
-inline constexpr int32_t POPUP_ITEM_VIEW_LAST_POS = POPUP_ITEM_VIEW_MAX_COUNT - 1;
+inline constexpr size_t POPUP_ITEM_VIEW_MAX_COUNT =
+    5; // not support scroll now.
+inline constexpr int32_t POPUP_ITEM_VIEW_LAST_POS =
+    POPUP_ITEM_VIEW_MAX_COUNT - 1;
 inline constexpr int32_t POPUP_ITEM_VIEW_CONTENT_MAX_COUNT = 7;
-inline constexpr int32_t POPUP_ITEM_DATA_MAX_COUNT = 50;               // the part which over 50 abandoned immediate
+inline constexpr int32_t POPUP_ITEM_DATA_MAX_COUNT =
+    50; // the part which over 50 abandoned immediate
 
 class RenderPopupList : public RenderNode {
-    DECLARE_ACE_TYPE(V2::RenderPopupList, RenderNode);
+  DECLARE_ACE_TYPE(V2::RenderPopupList, RenderNode);
 
 public:
-    using OnPopupSelectedFunc = std::function<void(std::shared_ptr<IndexerEventInfo>&)>;
-    static RefPtr<RenderNode> Create();
+  using OnPopupSelectedFunc =
+      std::function<void(std::shared_ptr<IndexerEventInfo> &)>;
+  static RefPtr<RenderNode> Create();
 
-    RenderPopupList() = default;
-    ~RenderPopupList() = default;
+  RenderPopupList() = default;
+  ~RenderPopupList() = default;
 
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
-    bool TouchTest(const Point& globalPoint, const Point& parentLocalPoint, const TouchRestrict& touchRestrict,
-        TouchTestResult& result) override;
-    void OnTouchTestHit(
-        const Offset& coordinateOffset, const TouchRestrict& touchRestrict, TouchTestResult& result) override;
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
+  bool TouchTest(const Point &globalPoint, const Point &parentLocalPoint,
+                 const TouchRestrict &touchRestrict,
+                 TouchTestResult &result) override;
+  void OnTouchTestHit(const Offset &coordinateOffset,
+                      const TouchRestrict &touchRestrict,
+                      TouchTestResult &result) override;
 
-    void OnRequestPopupDataSelected(std::vector<std::string>& data);
-    void OnPopupSelected(int32_t selected) const;
+  void OnRequestPopupDataSelected(std::vector<std::string> &data);
+  void OnPopupSelected(int32_t selected) const;
 
 protected:
-    std::list<RefPtr<RenderPopupListItem>> items_;
-    RefPtr<RenderBox> renderBox_;
+  std::list<RefPtr<RenderPopupListItem>> items_;
+  RefPtr<RenderBox> renderBox_;
 
 private:
-    void CalTouchPoint(const Point& globalPoint, int32_t& selected);
-    double ApplyLayoutParam();
-    double LayoutOrRecycleCurrentItems(const LayoutParam& layoutParam);
-    RefPtr<RenderPopupListItem> RequestAndLayoutNewItem(size_t index, const LayoutParam& layoutParam);
-    void CalculateMainScrollExtent(double curMainPos);
-    void SetItemsPosition();
-    double GetCurrentPosition() const;
-    bool IsOutOfBoundary() const;
-    
-    // receive callback of srcoll and update position
-    void AdjustOffset(Offset& delta, int32_t source);
-    bool UpdateScrollPosition(double offset, int32_t source);
+  void CalTouchPoint(const Point &globalPoint, int32_t &selected);
+  double ApplyLayoutParam();
+  double LayoutOrRecycleCurrentItems(const LayoutParam &layoutParam);
+  RefPtr<RenderPopupListItem>
+  RequestAndLayoutNewItem(size_t index, const LayoutParam &layoutParam);
+  void CalculateMainScrollExtent(double curMainPos);
+  void SetItemsPosition();
+  double GetCurrentPosition() const;
+  bool IsOutOfBoundary() const;
 
-    // scroll effect
-    void ResetEdgeEffect();
-    void SetEdgeEffectAttribute();
+  // receive callback of srcoll and update position
+  void AdjustOffset(Offset &delta, int32_t source);
+  bool UpdateScrollPosition(double offset, int32_t source);
 
-    size_t startIndex_ = 0;
-    int32_t popupSelected_ = INVALID_POPUP_SELECTED;
-    bool reachStart_ = false;
-    bool reachEnd_ = false;
-    bool isOutOfBoundary_ = false;
-    double viewPortHeight_ = 0.0;
-    double viewPortWidth_ = 0.0;
-    double startMainPos_ = 0.0;
-    double endMainPos_ = 0.0;
-    double currentOffset_ = 0.0;
-    double mainScrollExtent_ = 0.0;
-    RefPtr<Scrollable> scrollable_;
-    RefPtr<ScrollEdgeEffect> scrollEffect_;
-    RefPtr<PopupListComponent> component_;
-    RefPtr<BoxComponent> boxComponent_;
-    std::vector<std::string> datas_;
+  // scroll effect
+  void ResetEdgeEffect();
+  void SetEdgeEffectAttribute();
 
-    OnPopupSelectedFunc popupSelectedEventFun_;
+  size_t startIndex_ = 0;
+  int32_t popupSelected_ = INVALID_POPUP_SELECTED;
+  bool reachStart_ = false;
+  bool reachEnd_ = false;
+  bool isOutOfBoundary_ = false;
+  double viewPortHeight_ = 0.0;
+  double viewPortWidth_ = 0.0;
+  double startMainPos_ = 0.0;
+  double endMainPos_ = 0.0;
+  double currentOffset_ = 0.0;
+  double mainScrollExtent_ = 0.0;
+  RefPtr<Scrollable> scrollable_;
+  RefPtr<ScrollEdgeEffect> scrollEffect_;
+  RefPtr<PopupListComponent> component_;
+  RefPtr<BoxComponent> boxComponent_;
+  std::vector<std::string> datas_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(RenderPopupList);
+  OnPopupSelectedFunc popupSelectedEventFun_;
+
+  ACE_DISALLOW_COPY_AND_MOVE(RenderPopupList);
 };
 } // namespace OHOS::Ace::V2
 

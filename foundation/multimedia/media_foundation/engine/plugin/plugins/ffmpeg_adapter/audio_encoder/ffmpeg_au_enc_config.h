@@ -31,9 +31,11 @@ namespace OHOS {
 namespace Media {
 namespace Plugin {
 namespace Ffmpeg {
-void ConfigAudioEncoder(AVCodecContext& codecContext, const std::map<Tag, ValueType>& meta);
-Status GetAudioEncoderParameters(const AVCodecContext& codecContext, Tag tag, Plugin::ValueType& outVal);
-} // Ffmpeg
+void ConfigAudioEncoder(AVCodecContext &codecContext,
+                        const std::map<Tag, ValueType> &meta);
+Status GetAudioEncoderParameters(const AVCodecContext &codecContext, Tag tag,
+                                 Plugin::ValueType &outVal);
+} // namespace Ffmpeg
 } // namespace Plugin
 } // namespace Media
 } // namespace OHOS

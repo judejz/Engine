@@ -25,33 +25,34 @@ namespace OHOS {
 namespace AudioStandard {
 class NapiCapturerReadDataCallback : public AudioCapturerReadCallback {
 public:
-    NapiCapturerReadDataCallback(napi_env env, NapiAudioCapturer *napiCapturer);
-    virtual ~NapiCapturerReadDataCallback();
-    void OnReadData(size_t length) override;
+  NapiCapturerReadDataCallback(napi_env env, NapiAudioCapturer *napiCapturer);
+  virtual ~NapiCapturerReadDataCallback();
+  void OnReadData(size_t length) override;
 
-    void AddCallbackReference(const std::string &callbackName, napi_value args);
-    void RemoveCallbackReference(napi_env env, napi_value callback);
+  void AddCallbackReference(const std::string &callbackName, napi_value args);
+  void RemoveCallbackReference(napi_env env, napi_value callback);
 
 private:
-    struct CapturerReadDataJsCallback {
-        std::shared_ptr<AutoRef> callback = nullptr;
-        std::string callbackName = "unknown";
-        BufferDesc bufDesc {};
-        NapiAudioCapturer *capturerNapiObj;
-        NapiCapturerReadDataCallback *readDataCallbackPtr;
-    };
+  struct CapturerReadDataJsCallback {
+    std::shared_ptr<AutoRef> callback = nullptr;
+    std::string callbackName = "unknown";
+    BufferDesc bufDesc{};
+    NapiAudioCapturer *capturerNapiObj;
+    NapiCapturerReadDataCallback *readDataCallbackPtr;
+  };
 
-    static void WorkCallbackCapturerReadData(uv_work_t *work, int status);
-    static void WorkCallbackCapturerReadDataInner(uv_work_t *work, int status);
-    void OnJsCapturerReadDataCallback(std::unique_ptr<CapturerReadDataJsCallback> &jsCb);
+  static void WorkCallbackCapturerReadData(uv_work_t *work, int status);
+  static void WorkCallbackCapturerReadDataInner(uv_work_t *work, int status);
+  void OnJsCapturerReadDataCallback(
+      std::unique_ptr<CapturerReadDataJsCallback> &jsCb);
 
-    std::mutex mutex_;
-    napi_env env_ = nullptr;
-    std::shared_ptr<AutoRef> capturerReadDataCallback_ = nullptr;
-    NapiAudioCapturer *napiCapturer_;
-    napi_ref callback_ = nullptr;
-    bool isCallbackInited_ = false;
+  std::mutex mutex_;
+  napi_env env_ = nullptr;
+  std::shared_ptr<AutoRef> capturerReadDataCallback_ = nullptr;
+  NapiAudioCapturer *napiCapturer_;
+  napi_ref callback_ = nullptr;
+  bool isCallbackInited_ = false;
 };
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS
 #endif // NAPI_AUDIO_CAPTURER_READ_DATA_CALLBACK_H

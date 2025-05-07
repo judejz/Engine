@@ -23,88 +23,91 @@
 namespace OHOS {
 namespace Rosen {
 RSPhysicalScreenProcessor::RSPhysicalScreenProcessor()
-    : composerAdapter_(std::make_unique<RSComposerAdapter>())
-{
+    : composerAdapter_(std::make_unique<RSComposerAdapter>()) {}
+
+RSPhysicalScreenProcessor::~RSPhysicalScreenProcessor() noexcept {}
+
+bool RSPhysicalScreenProcessor::Init(
+    RSDisplayRenderNode &node, int32_t offsetX, int32_t offsetY,
+    ScreenId mirroredId, std::shared_ptr<RSBaseRenderEngine> renderEngine) {
+  // planning: adapt isRenderThread
+  if (!RSProcessor::Init(node, offsetX, offsetY, mirroredId, renderEngine)) {
+    return false;
+  }
+
+  return composerAdapter_->Init(
+      node, screenInfo_, mirroredScreenInfo_, mirrorAdaptiveCoefficient_,
+      [this](const auto &surface, const auto &layers) {
+        Redraw(surface, layers);
+      });
 }
 
-RSPhysicalScreenProcessor::~RSPhysicalScreenProcessor() noexcept
-{
+void RSPhysicalScreenProcessor::PostProcess() {
+  composerAdapter_->CommitLayers(layers_);
+  MultiLayersPerf(layers_.size());
 }
 
-bool RSPhysicalScreenProcessor::Init(RSDisplayRenderNode& node, int32_t offsetX, int32_t offsetY, ScreenId mirroredId,
-                                     std::shared_ptr<RSBaseRenderEngine> renderEngine)
-{
-    // planning: adapt isRenderThread
-    if (!RSProcessor::Init(node, offsetX, offsetY, mirroredId, renderEngine)) {
-        return false;
-    }
+void RSPhysicalScreenProcessor::ProcessSurface(RSSurfaceRenderNode &node) {
+  if (renderEngine_) {
+    composerAdapter_->SetColorFilterMode(renderEngine_->GetColorFilterMode());
+  }
+  auto layer = composerAdapter_->CreateLayer(node);
+  if (layer == nullptr) {
+    RS_LOGD(
+        "RSPhysicalScreenProcessor::ProcessSurface: failed to createLayer for"
+        " node(id: %{public}" PRIu64 ")",
+        node.GetId());
+    return;
+  }
 
-    return composerAdapter_->Init(node, screenInfo_, mirroredScreenInfo_, mirrorAdaptiveCoefficient_,
-        [this](const auto& surface, const auto& layers) { Redraw(surface, layers); });
+  layers_.emplace_back(layer);
 }
 
-void RSPhysicalScreenProcessor::PostProcess()
-{
-    composerAdapter_->CommitLayers(layers_);
-    MultiLayersPerf(layers_.size());
+void RSPhysicalScreenProcessor::ProcessDisplaySurface(
+    RSDisplayRenderNode &node) {
+  RS_LOGI(
+      "RSPhysicalScreenProcessor::ProcessDisplaySurface() is not supported.");
 }
 
-void RSPhysicalScreenProcessor::ProcessSurface(RSSurfaceRenderNode &node)
-{
-    if (renderEngine_) {
-        composerAdapter_->SetColorFilterMode(renderEngine_->GetColorFilterMode());
-    }
-    auto layer = composerAdapter_->CreateLayer(node);
-    if (layer == nullptr) {
-        RS_LOGD("RSPhysicalScreenProcessor::ProcessSurface: failed to createLayer for"
-            " node(id: %{public}" PRIu64 ")", node.GetId());
-        return;
-    }
-
-    layers_.emplace_back(layer);
+void RSPhysicalScreenProcessor::ProcessRcdSurface(
+    RSRcdSurfaceRenderNode &node) {
+  RS_LOGI("RSPhysicalScreenProcessor::ProcessRcdSurface() is not supported");
 }
 
-void RSPhysicalScreenProcessor::ProcessDisplaySurface(RSDisplayRenderNode& node)
-{
-    RS_LOGI("RSPhysicalScreenProcessor::ProcessDisplaySurface() is not supported.");
-}
+void RSPhysicalScreenProcessor::Redraw(
+    const sptr<Surface> &surface, const std::vector<LayerInfoPtr> &layers) {
+  RS_TRACE_NAME("Redraw");
+  if (surface == nullptr || renderEngine_ == nullptr) {
+    RS_LOGE(
+        "RSPhysicalScreenProcessor::Redraw: surface or renderEngine_ is null");
+    return;
+  }
 
-void RSPhysicalScreenProcessor::ProcessRcdSurface(RSRcdSurfaceRenderNode& node)
-{
-    RS_LOGI("RSPhysicalScreenProcessor::ProcessRcdSurface() is not supported");
-}
+  RS_LOGD("RsDebug RSPhysicalScreenProcessor::Redraw flush frame buffer start");
+  bool forceCPU = RSBaseRenderEngine::NeedForceCPU(layers);
+  auto renderFrame =
+      renderEngine_->RequestFrame(surface, renderFrameConfig_, forceCPU);
+  if (renderFrame == nullptr) {
+    RS_LOGE(
+        "RsDebug RSPhysicalScreenProcessor::Redraw: failed to request frame.");
+    return;
+  }
 
-void RSPhysicalScreenProcessor::Redraw(const sptr<Surface>& surface, const std::vector<LayerInfoPtr>& layers)
-{
-    RS_TRACE_NAME("Redraw");
-    if (surface == nullptr || renderEngine_ == nullptr) {
-        RS_LOGE("RSPhysicalScreenProcessor::Redraw: surface or renderEngine_ is null");
-        return;
-    }
+  auto canvas = renderFrame->GetCanvas();
+  if (canvas == nullptr) {
+    RS_LOGE("RsDebug RSPhysicalScreenProcessor::Redraw: canvas is nullptr.");
+    return;
+  }
 
-    RS_LOGD("RsDebug RSPhysicalScreenProcessor::Redraw flush frame buffer start");
-    bool forceCPU = RSBaseRenderEngine::NeedForceCPU(layers);
-    auto renderFrame = renderEngine_->RequestFrame(surface, renderFrameConfig_, forceCPU);
-    if (renderFrame == nullptr) {
-        RS_LOGE("RsDebug RSPhysicalScreenProcessor::Redraw: failed to request frame.");
-        return;
-    }
+  if (mirroredScreenInfo_.id != INVALID_SCREEN_ID) {
+    canvas->ConcatMatrix(mirrorAdaptiveMatrix_);
+  } else {
+    canvas->ConcatMatrix(screenTransformMatrix_);
+  }
 
-    auto canvas = renderFrame->GetCanvas();
-    if (canvas == nullptr) {
-        RS_LOGE("RsDebug RSPhysicalScreenProcessor::Redraw: canvas is nullptr.");
-        return;
-    }
-
-    if (mirroredScreenInfo_.id != INVALID_SCREEN_ID) {
-        canvas->ConcatMatrix(mirrorAdaptiveMatrix_);
-    } else {
-        canvas->ConcatMatrix(screenTransformMatrix_);
-    }
-
-    renderEngine_->DrawLayers(*canvas, layers, forceCPU);
-    renderFrame->Flush();
-    RS_LOGD("RsDebug RSPhysicalScreenProcessor::Redraw flush frame buffer end");
+  renderEngine_->DrawLayers(*canvas, layers, forceCPU);
+  renderFrame->Flush();
+  RS_LOGD("RsDebug RSPhysicalScreenProcessor::Redraw flush frame buffer end");
 }
 } // namespace Rosen
 } // namespace OHOS

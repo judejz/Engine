@@ -16,12 +16,12 @@
 #ifndef AUDIO_BLUETOOTH_MANAGERI_H
 #define AUDIO_BLUETOOTH_MANAGERI_H
 
-#include "bluetooth_a2dp_src.h"
-#include "bluetooth_a2dp_codec.h"
-#include "bluetooth_avrcp_tg.h"
-#include "bluetooth_hfp_ag.h"
 #include "audio_info.h"
+#include "bluetooth_a2dp_codec.h"
+#include "bluetooth_a2dp_src.h"
+#include "bluetooth_avrcp_tg.h"
 #include "bluetooth_device_utils.h"
+#include "bluetooth_hfp_ag.h"
 
 namespace OHOS {
 namespace Bluetooth {
@@ -29,102 +29,107 @@ namespace Bluetooth {
 // Audio bluetooth a2dp feature support
 class AudioA2dpListener : public A2dpSourceObserver {
 public:
-    AudioA2dpListener() = default;
-    virtual ~AudioA2dpListener() = default;
+  AudioA2dpListener() = default;
+  virtual ~AudioA2dpListener() = default;
 
-    virtual void OnConnectionStateChanged(const BluetoothRemoteDevice &device, int state, int cause);
-    virtual void OnConfigurationChanged(const BluetoothRemoteDevice &device, const A2dpCodecInfo &info, int error);
-    virtual void OnPlayingStatusChanged(const BluetoothRemoteDevice &device, int playingState, int error);
-    virtual void OnMediaStackChanged(const BluetoothRemoteDevice &device, int action);
+  virtual void OnConnectionStateChanged(const BluetoothRemoteDevice &device,
+                                        int state, int cause);
+  virtual void OnConfigurationChanged(const BluetoothRemoteDevice &device,
+                                      const A2dpCodecInfo &info, int error);
+  virtual void OnPlayingStatusChanged(const BluetoothRemoteDevice &device,
+                                      int playingState, int error);
+  virtual void OnMediaStackChanged(const BluetoothRemoteDevice &device,
+                                   int action);
 
 private:
-    BLUETOOTH_DISALLOW_COPY_AND_ASSIGN(AudioA2dpListener);
+  BLUETOOTH_DISALLOW_COPY_AND_ASSIGN(AudioA2dpListener);
 };
 
 class AudioA2dpManager {
 public:
-    AudioA2dpManager() = default;
-    virtual ~AudioA2dpManager() = default;
-    static void RegisterBluetoothA2dpListener();
-    static void UnregisterBluetoothA2dpListener();
-    static void DisconnectBluetoothA2dpSink();
-    static int32_t SetActiveA2dpDevice(const std::string& macAddress);
-    static std::string GetActiveA2dpDevice();
-    static int32_t SetDeviceAbsVolume(const std::string& macAddress, int32_t volume);
-    static int32_t GetA2dpDeviceStreamInfo(const std::string& macAddress,
-        AudioStandard::AudioStreamInfo &streamInfo);
-    static bool HasA2dpDeviceConnected();
-    static void CheckA2dpDeviceReconnect();
-    static int32_t A2dpOffloadSessionRequest(const std::vector<A2dpStreamInfo> &info);
-    static int32_t OffloadStartPlaying(const std::vector<int32_t> &sessionsID);
-    static int32_t OffloadStopPlaying(const std::vector<int32_t> &sessionsID);
+  AudioA2dpManager() = default;
+  virtual ~AudioA2dpManager() = default;
+  static void RegisterBluetoothA2dpListener();
+  static void UnregisterBluetoothA2dpListener();
+  static void DisconnectBluetoothA2dpSink();
+  static int32_t SetActiveA2dpDevice(const std::string &macAddress);
+  static std::string GetActiveA2dpDevice();
+  static int32_t SetDeviceAbsVolume(const std::string &macAddress,
+                                    int32_t volume);
+  static int32_t
+  GetA2dpDeviceStreamInfo(const std::string &macAddress,
+                          AudioStandard::AudioStreamInfo &streamInfo);
+  static bool HasA2dpDeviceConnected();
+  static void CheckA2dpDeviceReconnect();
+  static int32_t
+  A2dpOffloadSessionRequest(const std::vector<A2dpStreamInfo> &info);
+  static int32_t OffloadStartPlaying(const std::vector<int32_t> &sessionsID);
+  static int32_t OffloadStopPlaying(const std::vector<int32_t> &sessionsID);
 
-    static void SetConnectionState(int state)
-    {
-        connectionState_ = state;
-    }
-    static int GetConnectionState()
-    {
-        return connectionState_;
-    }
-    static BluetoothRemoteDevice GetCurrentActiveA2dpDevice()
-    {
-        return activeA2dpDevice_;
-    }
+  static void SetConnectionState(int state) { connectionState_ = state; }
+  static int GetConnectionState() { return connectionState_; }
+  static BluetoothRemoteDevice GetCurrentActiveA2dpDevice() {
+    return activeA2dpDevice_;
+  }
 
 private:
-    static A2dpSource *a2dpInstance_;
-    static std::shared_ptr<AudioA2dpListener> a2dpListener_;
-    static int connectionState_;
-    static BluetoothRemoteDevice activeA2dpDevice_;
+  static A2dpSource *a2dpInstance_;
+  static std::shared_ptr<AudioA2dpListener> a2dpListener_;
+  static int connectionState_;
+  static BluetoothRemoteDevice activeA2dpDevice_;
 };
 
 // Audio bluetooth sco feature support
 class AudioHfpListener : public HandsFreeAudioGatewayObserver {
 public:
-    AudioHfpListener() = default;
-    virtual ~AudioHfpListener() = default;
+  AudioHfpListener() = default;
+  virtual ~AudioHfpListener() = default;
 
-    void OnScoStateChanged(const BluetoothRemoteDevice &device, int state, int reason);
-    void OnConnectionStateChanged(const BluetoothRemoteDevice &device, int state, int cause);
-    void OnActiveDeviceChanged(const BluetoothRemoteDevice &device) {}
-    void OnHfEnhancedDriverSafetyChanged(const BluetoothRemoteDevice &device, int indValue) {}
-    virtual void OnHfpStackChanged(const BluetoothRemoteDevice &device, int action);
+  void OnScoStateChanged(const BluetoothRemoteDevice &device, int state,
+                         int reason);
+  void OnConnectionStateChanged(const BluetoothRemoteDevice &device, int state,
+                                int cause);
+  void OnActiveDeviceChanged(const BluetoothRemoteDevice &device) {}
+  void OnHfEnhancedDriverSafetyChanged(const BluetoothRemoteDevice &device,
+                                       int indValue) {}
+  virtual void OnHfpStackChanged(const BluetoothRemoteDevice &device,
+                                 int action);
 
 private:
-    BLUETOOTH_DISALLOW_COPY_AND_ASSIGN(AudioHfpListener);
+  BLUETOOTH_DISALLOW_COPY_AND_ASSIGN(AudioHfpListener);
 };
 
 class AudioHfpManager {
 public:
-    AudioHfpManager() = default;
-    virtual ~AudioHfpManager() = default;
-    static void RegisterBluetoothScoListener();
-    static void UnregisterBluetoothScoListener();
-    static int32_t SetActiveHfpDevice(const std::string &macAddress);
-    static std::string GetActiveHfpDevice();
-    static int32_t ConnectScoWithAudioScene(AudioStandard::AudioScene scene);
-    static int32_t DisconnectSco();
-    static int8_t GetScoCategoryFromScene(AudioStandard::AudioScene scene);
-    static void DisconnectBluetoothHfpSink();
-    static void UpdateCurrentActiveHfpDevice(const BluetoothRemoteDevice &device);
-    static std::string GetCurrentActiveHfpDevice();
-    static void UpdateAudioScene(AudioStandard::AudioScene scene);
-    static void CheckHfpDeviceReconnect();
-    static AudioStandard::AudioScene GetCurrentAudioScene();
-    static AudioStandard::AudioScene GetPolicyAudioScene();
-    static void SetAudioSceneFromPolicy(AudioStandard::AudioScene scene);
-    static int32_t HandleScoWithRecongnition(bool handleFlag, BluetoothRemoteDevice &device);
-    static ScoCategory GetScoCategory();
+  AudioHfpManager() = default;
+  virtual ~AudioHfpManager() = default;
+  static void RegisterBluetoothScoListener();
+  static void UnregisterBluetoothScoListener();
+  static int32_t SetActiveHfpDevice(const std::string &macAddress);
+  static std::string GetActiveHfpDevice();
+  static int32_t ConnectScoWithAudioScene(AudioStandard::AudioScene scene);
+  static int32_t DisconnectSco();
+  static int8_t GetScoCategoryFromScene(AudioStandard::AudioScene scene);
+  static void DisconnectBluetoothHfpSink();
+  static void UpdateCurrentActiveHfpDevice(const BluetoothRemoteDevice &device);
+  static std::string GetCurrentActiveHfpDevice();
+  static void UpdateAudioScene(AudioStandard::AudioScene scene);
+  static void CheckHfpDeviceReconnect();
+  static AudioStandard::AudioScene GetCurrentAudioScene();
+  static AudioStandard::AudioScene GetPolicyAudioScene();
+  static void SetAudioSceneFromPolicy(AudioStandard::AudioScene scene);
+  static int32_t HandleScoWithRecongnition(bool handleFlag,
+                                           BluetoothRemoteDevice &device);
+  static ScoCategory GetScoCategory();
 
 private:
-    static HandsFreeAudioGateway *hfpInstance_;
-    static std::shared_ptr<AudioHfpListener> hfpListener_;
-    static AudioStandard::AudioScene scene_;
-    static AudioStandard::AudioScene sceneFromPolicy_;
-    static BluetoothRemoteDevice activeHfpDevice_;
-    static ScoCategory scoCategory;
+  static HandsFreeAudioGateway *hfpInstance_;
+  static std::shared_ptr<AudioHfpListener> hfpListener_;
+  static AudioStandard::AudioScene scene_;
+  static AudioStandard::AudioScene sceneFromPolicy_;
+  static BluetoothRemoteDevice activeHfpDevice_;
+  static ScoCategory scoCategory;
 };
-}
-}
-#endif  // AUDIO_BLUETOOTH_MANAGERI_H
+} // namespace Bluetooth
+} // namespace OHOS
+#endif // AUDIO_BLUETOOTH_MANAGERI_H

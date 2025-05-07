@@ -29,61 +29,41 @@ namespace OHOS::Ace::NG {
 constexpr int32_t SCROLL_FROM_JUMP = 3;
 
 class ACE_EXPORT ScrollLayoutAlgorithm : public LayoutAlgorithm {
-    DECLARE_ACE_TYPE(ScrollLayoutAlgorithm, LayoutAlgorithm);
+  DECLARE_ACE_TYPE(ScrollLayoutAlgorithm, LayoutAlgorithm);
 
 public:
-    explicit ScrollLayoutAlgorithm(float currentOffset) : currentOffset_(currentOffset) {}
-    ~ScrollLayoutAlgorithm() override = default;
+  explicit ScrollLayoutAlgorithm(float currentOffset)
+      : currentOffset_(currentOffset) {}
+  ~ScrollLayoutAlgorithm() override = default;
 
-    void OnReset() override {}
+  void OnReset() override {}
 
-    void SetCurrentOffset(float offset)
-    {
-        currentOffset_ = offset;
-    }
+  void SetCurrentOffset(float offset) { currentOffset_ = offset; }
 
-    float GetCurrentOffset() const
-    {
-        return currentOffset_;
-    }
+  float GetCurrentOffset() const { return currentOffset_; }
 
-    float GetScrollableDistance() const
-    {
-        return scrollableDistance_;
-    }
+  float GetScrollableDistance() const { return scrollableDistance_; }
 
-    float GetViewPortLength() const
-    {
-        return viewPortLength_;
-    }
+  float GetViewPortLength() const { return viewPortLength_; }
 
-    const SizeF& GetViewPort() const
-    {
-        return viewPort_;
-    }
+  const SizeF &GetViewPort() const { return viewPort_; }
 
-    const SizeF& GetViewSize() const
-    {
-        return viewSize_;
-    }
+  const SizeF &GetViewSize() const { return viewSize_; }
 
-    const SizeF& GetViewPortExtent() const
-    {
-        return viewPortExtent_;
-    }
+  const SizeF &GetViewPortExtent() const { return viewPortExtent_; }
 
-    void Measure(LayoutWrapper* layoutWrapper) override;
+  void Measure(LayoutWrapper *layoutWrapper) override;
 
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
 private:
-    float currentOffset_ = 0.0f;
-    float scrollableDistance_ = 0.0f;
-    float viewPortLength_ = 0.0f;
-    SizeF viewPort_;
-    SizeF viewPortExtent_;
-    SizeF viewSize_;
-    void UpdateScrollAlignment(Alignment& scrollAlignment);
+  float currentOffset_ = 0.0f;
+  float scrollableDistance_ = 0.0f;
+  float viewPortLength_ = 0.0f;
+  SizeF viewPort_;
+  SizeF viewPortExtent_;
+  SizeF viewSize_;
+  void UpdateScrollAlignment(Alignment &scrollAlignment);
 };
 
 } // namespace OHOS::Ace::NG

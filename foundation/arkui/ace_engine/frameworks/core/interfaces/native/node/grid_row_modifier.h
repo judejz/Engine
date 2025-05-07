@@ -19,8 +19,8 @@
 #include "core/interfaces/native/node/node_api.h"
 
 namespace OHOS::Ace::NG::NodeModifier {
-const ArkUIGridRowModifier* GetGridRowModifier();
-const CJUIGridRowModifier* GetCJUIGridRowModifier();
-}
+const ArkUIGridRowModifier *GetGridRowModifier();
+const CJUIGridRowModifier *GetCJUIGridRowModifier();
+} // namespace OHOS::Ace::NG::NodeModifier
 
 #endif // FRAMEWORKS_INTERFACE_INNER_API_NATIVE_NODE_GRID_ROW_MODIFIER_H

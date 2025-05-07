@@ -21,7 +21,7 @@
 namespace OHOS {
 namespace Rosen {
 enum class RSIBufferAvailableCallbackInterfaceCode : CodeUnderlyingType {
-    ON_BUFFER_AVAILABLE,
+  ON_BUFFER_AVAILABLE,
 };
 } // namespace Rosen
 } // namespace OHOS

@@ -33,165 +33,155 @@ namespace Rosen {
 auto rsSurfaceFrameOhosGl = std::make_shared<RSSurfaceFrameOhosGl>(1, 1);
 
 namespace {
-const uint8_t* g_data = nullptr;
+const uint8_t *g_data = nullptr;
 size_t g_size = 0;
 size_t g_pos;
 } // namespace
 
-template<class T>
-T GetData()
-{
-    T object {};
-    size_t objectSize = sizeof(object);
-    if (g_data == nullptr || objectSize > g_size - g_pos) {
-        return object;
-    }
-    errno_t ret = memcpy_s(&object, objectSize, g_data + g_pos, objectSize);
-    if (ret != EOK) {
-        return {};
-    }
-    g_pos += objectSize;
+template <class T> T GetData() {
+  T object{};
+  size_t objectSize = sizeof(object);
+  if (g_data == nullptr || objectSize > g_size - g_pos) {
     return object;
+  }
+  errno_t ret = memcpy_s(&object, objectSize, g_data + g_pos, objectSize);
+  if (ret != EOK) {
+    return {};
+  }
+  g_pos += objectSize;
+  return object;
 }
-bool DoGetCanvas(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetCanvas(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    RenderContext context;
-    context.InitializeEglContext();
-    rsSurfaceFrameOhosGl->SetRenderContext(&context);
-    rsSurfaceFrameOhosGl->GetCanvas();
-    return true;
+  RenderContext context;
+  context.InitializeEglContext();
+  rsSurfaceFrameOhosGl->SetRenderContext(&context);
+  rsSurfaceFrameOhosGl->GetCanvas();
+  return true;
 }
-bool DoGetSurface(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetSurface(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    RenderContext context;
-    context.InitializeEglContext();
-    rsSurfaceFrameOhosGl->SetRenderContext(&context);
-    rsSurfaceFrameOhosGl->GetSurface();
-    return true;
+  RenderContext context;
+  context.InitializeEglContext();
+  rsSurfaceFrameOhosGl->SetRenderContext(&context);
+  rsSurfaceFrameOhosGl->GetSurface();
+  return true;
 }
-bool DoSetDamageRegion(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoSetDamageRegion(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    int32_t left = GetData<int32_t>();
-    int32_t top = GetData<int32_t>();
-    int32_t width1 = GetData<int32_t>();
-    int32_t height1 = GetData<int32_t>();
+  int32_t left = GetData<int32_t>();
+  int32_t top = GetData<int32_t>();
+  int32_t width1 = GetData<int32_t>();
+  int32_t height1 = GetData<int32_t>();
 
-    RenderContext context;
-    rsSurfaceFrameOhosGl->SetRenderContext(&context);
+  RenderContext context;
+  rsSurfaceFrameOhosGl->SetRenderContext(&context);
 
-    rsSurfaceFrameOhosGl->SetDamageRegion(left, top, width1, height1);
+  rsSurfaceFrameOhosGl->SetDamageRegion(left, top, width1, height1);
 
-    std::vector<RectI> rects;
-    rsSurfaceFrameOhosGl->SetDamageRegion(rects);
+  std::vector<RectI> rects;
+  rsSurfaceFrameOhosGl->SetDamageRegion(rects);
 
-    return true;
+  return true;
 }
-bool DoGetBufferAge(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetBufferAge(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    RenderContext context;
-    rsSurfaceFrameOhosGl->SetRenderContext(&context);
-    rsSurfaceFrameOhosGl->GetBufferAge();
-    return true;
+  RenderContext context;
+  rsSurfaceFrameOhosGl->SetRenderContext(&context);
+  rsSurfaceFrameOhosGl->GetBufferAge();
+  return true;
 }
-bool DoGetReleaseFence(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetReleaseFence(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    RenderContext context;
-    rsSurfaceFrameOhosGl->SetRenderContext(&context);
-    rsSurfaceFrameOhosGl->GetReleaseFence();
-    return true;
+  RenderContext context;
+  rsSurfaceFrameOhosGl->SetRenderContext(&context);
+  rsSurfaceFrameOhosGl->GetReleaseFence();
+  return true;
 }
-bool DoSetReleaseFence(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoSetReleaseFence(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    RenderContext context;
-    rsSurfaceFrameOhosGl->SetRenderContext(&context);
-    int32_t fence = GetData<int32_t>();
-    rsSurfaceFrameOhosGl->SetReleaseFence(fence);
-    return true;
+  RenderContext context;
+  rsSurfaceFrameOhosGl->SetRenderContext(&context);
+  int32_t fence = GetData<int32_t>();
+  rsSurfaceFrameOhosGl->SetReleaseFence(fence);
+  return true;
 }
-bool DoCreateSurface(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoCreateSurface(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    RenderContext context;
-    context.InitializeEglContext();
-    rsSurfaceFrameOhosGl->SetRenderContext(&context);
-    rsSurfaceFrameOhosGl->CreateSurface();
-    return true;
+  RenderContext context;
+  context.InitializeEglContext();
+  rsSurfaceFrameOhosGl->SetRenderContext(&context);
+  rsSurfaceFrameOhosGl->CreateSurface();
+  return true;
 }
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::DoGetCanvas(data, size);       // GetCanvas
-    OHOS::Rosen::DoGetSurface(data, size);      // GetSurface
-    OHOS::Rosen::DoSetDamageRegion(data, size); // SetDamageRegion
-    OHOS::Rosen::DoGetBufferAge(data, size);    // GetBufferAge
-    OHOS::Rosen::DoGetReleaseFence(data, size); // GetReleaseFence
-    OHOS::Rosen::DoSetReleaseFence(data, size); // SetReleaseFence
-    OHOS::Rosen::DoCreateSurface(data, size);   // CreateSurface
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::DoGetCanvas(data, size);       // GetCanvas
+  OHOS::Rosen::DoGetSurface(data, size);      // GetSurface
+  OHOS::Rosen::DoSetDamageRegion(data, size); // SetDamageRegion
+  OHOS::Rosen::DoGetBufferAge(data, size);    // GetBufferAge
+  OHOS::Rosen::DoGetReleaseFence(data, size); // GetReleaseFence
+  OHOS::Rosen::DoSetReleaseFence(data, size); // SetReleaseFence
+  OHOS::Rosen::DoCreateSurface(data, size);   // CreateSurface
+  return 0;
 }

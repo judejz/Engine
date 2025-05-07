@@ -18,86 +18,72 @@
 
 namespace DistributedDB {
 KvDBCommitNotifyFilterAbleData::KvDBCommitNotifyFilterAbleData()
-    : genericKvDB_(nullptr),
-      notifyID_(0)
-{}
+    : genericKvDB_(nullptr), notifyID_(0) {}
 
-KvDBCommitNotifyFilterAbleData::~KvDBCommitNotifyFilterAbleData()
-{
-    if (genericKvDB_ != nullptr) {
-        genericKvDB_->DecObjRef(genericKvDB_);
-        genericKvDB_ = nullptr;
-    }
+KvDBCommitNotifyFilterAbleData::~KvDBCommitNotifyFilterAbleData() {
+  if (genericKvDB_ != nullptr) {
+    genericKvDB_->DecObjRef(genericKvDB_);
+    genericKvDB_ = nullptr;
+  }
 }
 
-const std::list<Entry> KvDBCommitNotifyFilterAbleData::GetInsertedEntries(int &errCode) const
-{
-    std::list<Entry> entries;
-    errCode = E_OK;
-    return entries;
+const std::list<Entry>
+KvDBCommitNotifyFilterAbleData::GetInsertedEntries(int &errCode) const {
+  std::list<Entry> entries;
+  errCode = E_OK;
+  return entries;
 }
 
-const std::list<Entry> KvDBCommitNotifyFilterAbleData::GetUpdatedEntries(int &errCode) const
-{
-    std::list<Entry> entries;
-    errCode = E_OK;
-    return entries;
+const std::list<Entry>
+KvDBCommitNotifyFilterAbleData::GetUpdatedEntries(int &errCode) const {
+  std::list<Entry> entries;
+  errCode = E_OK;
+  return entries;
 }
 
-const std::list<Entry> KvDBCommitNotifyFilterAbleData::GetDeletedEntries(int &errCode) const
-{
-    std::list<Entry> entries;
-    errCode = E_OK;
-    return entries;
+const std::list<Entry>
+KvDBCommitNotifyFilterAbleData::GetDeletedEntries(int &errCode) const {
+  std::list<Entry> entries;
+  errCode = E_OK;
+  return entries;
 }
 
-const std::list<KvDBConflictEntry> KvDBCommitNotifyFilterAbleData::GetCommitConflicts(int &errCode) const
-{
-    std::list<KvDBConflictEntry> entries;
-    errCode = E_OK;
-    return entries;
+const std::list<KvDBConflictEntry>
+KvDBCommitNotifyFilterAbleData::GetCommitConflicts(int &errCode) const {
+  std::list<KvDBConflictEntry> entries;
+  errCode = E_OK;
+  return entries;
 }
 
-bool KvDBCommitNotifyFilterAbleData::IsCleared() const
-{
-    return false;
+bool KvDBCommitNotifyFilterAbleData::IsCleared() const { return false; }
+
+bool KvDBCommitNotifyFilterAbleData::IsChangedDataEmpty() const { return true; }
+
+bool KvDBCommitNotifyFilterAbleData::IsConflictedDataEmpty() const {
+  return true;
 }
 
-bool KvDBCommitNotifyFilterAbleData::IsChangedDataEmpty() const
-{
-    return true;
-}
+void KvDBCommitNotifyFilterAbleData::SetFilterKey(const Key &key) { (void)key; }
 
-bool KvDBCommitNotifyFilterAbleData::IsConflictedDataEmpty() const
-{
-    return true;
-}
-
-void KvDBCommitNotifyFilterAbleData::SetFilterKey(const Key &key)
-{
-    (void)key;
-}
-
-void KvDBCommitNotifyFilterAbleData::SetMyDb(GenericKvDB *db, uint64_t notifyID)
-{
-    if (genericKvDB_ == db) {
-        notifyID_ = notifyID;
-        return;
-    }
-    if (genericKvDB_ != nullptr) {
-        genericKvDB_->DecObjRef(genericKvDB_);
-    }
-    genericKvDB_ = db;
-    if (genericKvDB_ != nullptr) {
-        genericKvDB_->IncObjRef(genericKvDB_);
-    }
+void KvDBCommitNotifyFilterAbleData::SetMyDb(GenericKvDB *db,
+                                             uint64_t notifyID) {
+  if (genericKvDB_ == db) {
     notifyID_ = notifyID;
+    return;
+  }
+  if (genericKvDB_ != nullptr) {
+    genericKvDB_->DecObjRef(genericKvDB_);
+  }
+  genericKvDB_ = db;
+  if (genericKvDB_ != nullptr) {
+    genericKvDB_->IncObjRef(genericKvDB_);
+  }
+  notifyID_ = notifyID;
 }
 
-uint64_t KvDBCommitNotifyFilterAbleData::GetNotifyID() const
-{
-    return notifyID_;
+uint64_t KvDBCommitNotifyFilterAbleData::GetNotifyID() const {
+  return notifyID_;
 }
 
 DEFINE_OBJECT_TAG_FACILITIES(KvDBCommitNotifyFilterAbleData)
-}
+} // namespace DistributedDB

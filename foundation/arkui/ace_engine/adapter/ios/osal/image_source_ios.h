@@ -24,22 +24,27 @@
 
 namespace OHOS::Ace {
 class ImageSourceIOS : public ImageSource {
-    DECLARE_ACE_TYPE(ImageSourceIOS, ImageSource)
+  DECLARE_ACE_TYPE(ImageSourceIOS, ImageSource)
 public:
-    explicit ImageSourceIOS(std::unique_ptr<Media::ImageSource>&& source) : imageSource_(std::move(source)) {}
+  explicit ImageSourceIOS(std::unique_ptr<Media::ImageSource> &&source)
+      : imageSource_(std::move(source)) {}
 
-    std::string GetProperty(const std::string& key) override;
-    RefPtr<PixelMap> CreatePixelMap(
-        const Size& size, AIImageQuality imageQuality = AIImageQuality::NONE, bool isHdrDecoderNeed = false) override;
-    RefPtr<PixelMap> CreatePixelMap(uint32_t index, const Size& size,
-        AIImageQuality imageQuality = AIImageQuality::NONE, bool isHdrDecoderNeed = false) override;
-    RefPtr<PixelMap> CreatePixelMap() override;
-    Size GetImageSize() override;
-    uint32_t GetFrameCount() override;
-    std::string GetEncodedFormat() override;
+  std::string GetProperty(const std::string &key) override;
+  RefPtr<PixelMap>
+  CreatePixelMap(const Size &size,
+                 AIImageQuality imageQuality = AIImageQuality::NONE,
+                 bool isHdrDecoderNeed = false) override;
+  RefPtr<PixelMap>
+  CreatePixelMap(uint32_t index, const Size &size,
+                 AIImageQuality imageQuality = AIImageQuality::NONE,
+                 bool isHdrDecoderNeed = false) override;
+  RefPtr<PixelMap> CreatePixelMap() override;
+  Size GetImageSize() override;
+  uint32_t GetFrameCount() override;
+  std::string GetEncodedFormat() override;
 
 private:
-    std::unique_ptr<Media::ImageSource> imageSource_;
+  std::unique_ptr<Media::ImageSource> imageSource_;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_ADAPTER_IOS_OSAL_IMAGE_SOURCE_IOS_H

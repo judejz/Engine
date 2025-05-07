@@ -17,92 +17,89 @@
 
 namespace OHOS::Ace::Framework {
 
-void JsTabContentTransitionProxy::JSBind(BindingTarget globalObj)
-{
-    JSClass<JsTabContentTransitionProxy>::Declare("TabContentTransitionProxy");
-    JSClass<JsTabContentTransitionProxy>::CustomProperty(
-        "from", &JsTabContentTransitionProxy::GetFromIndex, &JsTabContentTransitionProxy::SetFromIndex);
-    JSClass<JsTabContentTransitionProxy>::CustomProperty(
-        "to", &JsTabContentTransitionProxy::GetToIndex, &JsTabContentTransitionProxy::SetToIndex);
-    JSClass<JsTabContentTransitionProxy>::CustomMethod(
-        "finishTransition", &JsTabContentTransitionProxy::FinishTransition);
-    JSClass<JsTabContentTransitionProxy>::Bind(
-        globalObj, &JsTabContentTransitionProxy::Constructor, &JsTabContentTransitionProxy::Destructor);
+void JsTabContentTransitionProxy::JSBind(BindingTarget globalObj) {
+  JSClass<JsTabContentTransitionProxy>::Declare("TabContentTransitionProxy");
+  JSClass<JsTabContentTransitionProxy>::CustomProperty(
+      "from", &JsTabContentTransitionProxy::GetFromIndex,
+      &JsTabContentTransitionProxy::SetFromIndex);
+  JSClass<JsTabContentTransitionProxy>::CustomProperty(
+      "to", &JsTabContentTransitionProxy::GetToIndex,
+      &JsTabContentTransitionProxy::SetToIndex);
+  JSClass<JsTabContentTransitionProxy>::CustomMethod(
+      "finishTransition", &JsTabContentTransitionProxy::FinishTransition);
+  JSClass<JsTabContentTransitionProxy>::Bind(
+      globalObj, &JsTabContentTransitionProxy::Constructor,
+      &JsTabContentTransitionProxy::Destructor);
 }
 
-void JsTabContentTransitionProxy::SetFromIndex(const JSCallbackInfo& args)
-{
-    TAG_LOGD(AceLogTag::ACE_TABS, "TabContentTransitionProxy can not support set from value.");
+void JsTabContentTransitionProxy::SetFromIndex(const JSCallbackInfo &args) {
+  TAG_LOGD(AceLogTag::ACE_TABS,
+           "TabContentTransitionProxy can not support set from value.");
 }
 
-void JsTabContentTransitionProxy::GetFromIndex(const JSCallbackInfo& args)
-{
-    auto fromIndex = 0;
-    if (proxy_) {
-        fromIndex = proxy_->GetFromIndex();
-    }
-    auto fromRef = JSRef<JSVal>::Make(JSVal(ToJSValue(fromIndex)));
-    args.SetReturnValue(fromRef);
+void JsTabContentTransitionProxy::GetFromIndex(const JSCallbackInfo &args) {
+  auto fromIndex = 0;
+  if (proxy_) {
+    fromIndex = proxy_->GetFromIndex();
+  }
+  auto fromRef = JSRef<JSVal>::Make(JSVal(ToJSValue(fromIndex)));
+  args.SetReturnValue(fromRef);
 }
 
-void JsTabContentTransitionProxy::SetToIndex(const JSCallbackInfo& args)
-{
-    TAG_LOGD(AceLogTag::ACE_TABS, "TabContentTransitionProxy can not support set to value.");
+void JsTabContentTransitionProxy::SetToIndex(const JSCallbackInfo &args) {
+  TAG_LOGD(AceLogTag::ACE_TABS,
+           "TabContentTransitionProxy can not support set to value.");
 }
 
-void JsTabContentTransitionProxy::GetToIndex(const JSCallbackInfo& args)
-{
-    auto toIndex = 0;
-    if (proxy_) {
-        toIndex = proxy_->GetToIndex();
-    }
-    auto toRef = JSRef<JSVal>::Make(JSVal(ToJSValue(toIndex)));
-    args.SetReturnValue(toRef);
+void JsTabContentTransitionProxy::GetToIndex(const JSCallbackInfo &args) {
+  auto toIndex = 0;
+  if (proxy_) {
+    toIndex = proxy_->GetToIndex();
+  }
+  auto toRef = JSRef<JSVal>::Make(JSVal(ToJSValue(toIndex)));
+  args.SetReturnValue(toRef);
 }
 
-void JsTabContentTransitionProxy::FinishTransition(const JSCallbackInfo& args)
-{
-    if (proxy_) {
-        proxy_->FinishTransition();
-    }
+void JsTabContentTransitionProxy::FinishTransition(const JSCallbackInfo &args) {
+  if (proxy_) {
+    proxy_->FinishTransition();
+  }
 }
 
-void JsTabContentTransitionProxy::Constructor(const JSCallbackInfo& args)
-{
-    auto proxy = Referenced::MakeRefPtr<JsTabContentTransitionProxy>();
-    proxy->IncRefCount();
-    args.SetReturnValue(Referenced::RawPtr(proxy));
+void JsTabContentTransitionProxy::Constructor(const JSCallbackInfo &args) {
+  auto proxy = Referenced::MakeRefPtr<JsTabContentTransitionProxy>();
+  proxy->IncRefCount();
+  args.SetReturnValue(Referenced::RawPtr(proxy));
 }
 
-void JsTabContentTransitionProxy::Destructor(JsTabContentTransitionProxy* proxy)
-{
-    if (proxy != nullptr) {
-        proxy->DecRefCount();
-    }
+void JsTabContentTransitionProxy::Destructor(
+    JsTabContentTransitionProxy *proxy) {
+  if (proxy != nullptr) {
+    proxy->DecRefCount();
+  }
 }
 
-void JsTabsFunction::JSBind(BindingTarget globalObj)
-{
-    JsTabContentTransitionProxy::JSBind(globalObj);
+void JsTabsFunction::JSBind(BindingTarget globalObj) {
+  JsTabContentTransitionProxy::JSBind(globalObj);
 }
 
-JSRef<JSVal> JsTabsFunction::Execute(int32_t fromIndex, int32_t toIndex)
-{
-    JSRef<JSVal> from = JSRef<JSVal>::Make(ToJSValue(fromIndex));
-    JSRef<JSVal> to = JSRef<JSVal>::Make(ToJSValue(toIndex));
+JSRef<JSVal> JsTabsFunction::Execute(int32_t fromIndex, int32_t toIndex) {
+  JSRef<JSVal> from = JSRef<JSVal>::Make(ToJSValue(fromIndex));
+  JSRef<JSVal> to = JSRef<JSVal>::Make(ToJSValue(toIndex));
 
-    JSRef<JSVal> params[] = { from, to };
-    return JsFunction::ExecuteJS(2, params);
+  JSRef<JSVal> params[] = {from, to};
+  return JsFunction::ExecuteJS(2, params);
 }
 
-void JsTabsFunction::Execute(const RefPtr<TabContentTransitionProxy>& proxy)
-{
-    JSRef<JSObject> proxyObj = JSClass<JsTabContentTransitionProxy>::NewInstance();
-    auto jsProxy = Referenced::Claim(proxyObj->Unwrap<JsTabContentTransitionProxy>());
-    jsProxy->SetProxy(proxy);
+void JsTabsFunction::Execute(const RefPtr<TabContentTransitionProxy> &proxy) {
+  JSRef<JSObject> proxyObj =
+      JSClass<JsTabContentTransitionProxy>::NewInstance();
+  auto jsProxy =
+      Referenced::Claim(proxyObj->Unwrap<JsTabContentTransitionProxy>());
+  jsProxy->SetProxy(proxy);
 
-    JSRef<JSVal> param = JSRef<JSObject>::Cast(proxyObj);
-    JsFunction::ExecuteJS(1, &param);
+  JSRef<JSVal> param = JSRef<JSObject>::Cast(proxyObj);
+  JsFunction::ExecuteJS(1, &param);
 }
 
 } // namespace OHOS::Ace::Framework

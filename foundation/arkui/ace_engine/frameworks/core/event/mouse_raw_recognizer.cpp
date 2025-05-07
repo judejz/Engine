@@ -24,39 +24,37 @@ const char ON_MOUSE_EVENT[] = "onMouse";
 
 } // namespace
 
-void MouseRawRecognizer::HandleEvent(const MouseEvent& event)
-{
-    if (onMouse_) {
-        onMouse_(CreateMouseEventInfo(event));
-    }
-    lastEvent_ = event;
+void MouseRawRecognizer::HandleEvent(const MouseEvent &event) {
+  if (onMouse_) {
+    onMouse_(CreateMouseEventInfo(event));
+  }
+  lastEvent_ = event;
 }
 
-void MouseRawRecognizer::HandleHoverEvent(MouseState mouseState)
-{
-    HoverInfo info;
-    // Ace2.0
-    if (onHover_) {
-        onHover_(mouseState == MouseState::HOVER, info);
-    }
+void MouseRawRecognizer::HandleHoverEvent(MouseState mouseState) {
+  HoverInfo info;
+  // Ace2.0
+  if (onHover_) {
+    onHover_(mouseState == MouseState::HOVER, info);
+  }
 
-    // Ace1.0
-    if (onMouseHover_ && mouseState == MouseState::HOVER) {
-        onMouseHover_();
-    } else if (onMouseHoverExit_ && mouseState == MouseState::NONE) {
-        onMouseHoverExit_();
-    }
+  // Ace1.0
+  if (onMouseHover_ && mouseState == MouseState::HOVER) {
+    onMouseHover_();
+  } else if (onMouseHoverExit_ && mouseState == MouseState::NONE) {
+    onMouseHoverExit_();
+  }
 }
 
-MouseEventInfo MouseRawRecognizer::CreateMouseEventInfo(const MouseEvent& event) const
-{
-    MouseEventInfo info(ON_MOUSE_EVENT);
-    info.SetMouseGlobalInfo(event);
-    info.SetMouseLocationInfo(event - coordinateOffset_);
-    info.SetTimeStamp(event.time);
-    info.SetSourceDevice(event.sourceType);
-    info.SetDeviceId(event.deviceId);
-    return info;
+MouseEventInfo
+MouseRawRecognizer::CreateMouseEventInfo(const MouseEvent &event) const {
+  MouseEventInfo info(ON_MOUSE_EVENT);
+  info.SetMouseGlobalInfo(event);
+  info.SetMouseLocationInfo(event - coordinateOffset_);
+  info.SetTimeStamp(event.time);
+  info.SetSourceDevice(event.sourceType);
+  info.SetDeviceId(event.deviceId);
+  return info;
 }
 
 } // namespace OHOS::Ace

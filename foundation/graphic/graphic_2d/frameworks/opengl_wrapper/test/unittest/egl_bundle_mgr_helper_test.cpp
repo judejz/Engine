@@ -25,10 +25,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class EglBundleMgrHelperTest : public testing::Test {
 public:
-    static void SetUpTestCase() {}
-    static void TearDownTestCase() {}
-    void SetUp() {}
-    void TearDown() {}
+  static void SetUpTestCase() {}
+  static void TearDownTestCase() {}
+  void SetUp() {}
+  void TearDown() {}
 };
 
 /**
@@ -36,14 +36,15 @@ public:
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglBundleMgrHelperTest, GetBundleInfoForSelf001, Level1)
-{
-    AppExecFwk::BundleInfo bundleInfo;
-    auto eglBundleMgrHelper = DelayedSingleton<AppExecFwk::EGLBundleMgrHelper>::GetInstance();
-    ASSERT_TRUE(eglBundleMgrHelper != nullptr);
-    auto result = eglBundleMgrHelper->GetBundleInfoForSelf(
-        AppExecFwk::GetBundleInfoFlag::GET_BUNDLE_INFO_WITH_APPLICATION, bundleInfo);
-    ASSERT_TRUE(result != ERR_OK);
+HWTEST_F(EglBundleMgrHelperTest, GetBundleInfoForSelf001, Level1) {
+  AppExecFwk::BundleInfo bundleInfo;
+  auto eglBundleMgrHelper =
+      DelayedSingleton<AppExecFwk::EGLBundleMgrHelper>::GetInstance();
+  ASSERT_TRUE(eglBundleMgrHelper != nullptr);
+  auto result = eglBundleMgrHelper->GetBundleInfoForSelf(
+      AppExecFwk::GetBundleInfoFlag::GET_BUNDLE_INFO_WITH_APPLICATION,
+      bundleInfo);
+  ASSERT_TRUE(result != ERR_OK);
 }
 
-} // OHOS::Rosen
+} // namespace OHOS::Rosen

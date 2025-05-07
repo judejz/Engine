@@ -28,21 +28,20 @@ namespace Rosen {
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(ContrastFilterUnittest, SetValue001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "ContrastFilterUnittest SetValue001 start";
-    /**
-     * @tc.steps: step1. Create a Filter pointer
-     */
-    auto contrast = std::make_shared<ContrastFilter>();
-    bool testResult = contrast != nullptr;
-    EXPECT_TRUE(testResult);
-    /**
-     * @tc.steps: step2. Call SetValue to set the necessary values
-     */
-    std::shared_ptr<float> sContrast = std::make_shared<float>(0.0f);
-    std::weak_ptr<void> vContrast = sContrast;
-    contrast->SetValue("contrast", vContrast.lock(), 1);
+HWTEST_F(ContrastFilterUnittest, SetValue001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "ContrastFilterUnittest SetValue001 start";
+  /**
+   * @tc.steps: step1. Create a Filter pointer
+   */
+  auto contrast = std::make_shared<ContrastFilter>();
+  bool testResult = contrast != nullptr;
+  EXPECT_TRUE(testResult);
+  /**
+   * @tc.steps: step2. Call SetValue to set the necessary values
+   */
+  std::shared_ptr<float> sContrast = std::make_shared<float>(0.0f);
+  std::weak_ptr<void> vContrast = sContrast;
+  contrast->SetValue("contrast", vContrast.lock(), 1);
 }
 
 /**
@@ -52,21 +51,20 @@ HWTEST_F(ContrastFilterUnittest, SetValue001, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(ContrastFilterUnittest, SetValue002, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "ContrastFilterUnittest SetValue002 start";
-    /**
-     * @tc.steps: step1. Create a Filter pointer
-     */
-    auto contrast = std::make_shared<ContrastFilter>();
-    bool testResult = contrast != nullptr;
-    EXPECT_TRUE(testResult);
-    /**
-     * @tc.steps: step2. Call SetValue to set the necessary values
-     */
-    std::shared_ptr<float> sContrast = std::make_shared<float>(0.5f);
-    std::weak_ptr<void> vContrast = sContrast;
-    contrast->SetValue("contrast", vContrast.lock(), 1);
+HWTEST_F(ContrastFilterUnittest, SetValue002, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "ContrastFilterUnittest SetValue002 start";
+  /**
+   * @tc.steps: step1. Create a Filter pointer
+   */
+  auto contrast = std::make_shared<ContrastFilter>();
+  bool testResult = contrast != nullptr;
+  EXPECT_TRUE(testResult);
+  /**
+   * @tc.steps: step2. Call SetValue to set the necessary values
+   */
+  std::shared_ptr<float> sContrast = std::make_shared<float>(0.5f);
+  std::weak_ptr<void> vContrast = sContrast;
+  contrast->SetValue("contrast", vContrast.lock(), 1);
 }
 
 /**
@@ -76,21 +74,20 @@ HWTEST_F(ContrastFilterUnittest, SetValue002, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(ContrastFilterUnittest, SetValue003, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "ContrastFilterUnittest SetValue003 start";
-    /**
-     * @tc.steps: step1. Create a Filter pointer
-     */
-    auto contrast = std::make_shared<ContrastFilter>();
-    bool testResult = contrast != nullptr;
-    EXPECT_TRUE(testResult);
-    /**
-     * @tc.steps: step2. Call SetValue to set the necessary values
-     */
-    std::shared_ptr<float> sContrast = std::make_shared<float>(1.0f);
-    std::weak_ptr<void> vContrast = sContrast;
-    contrast->SetValue("contrast", vContrast.lock(), 1);
+HWTEST_F(ContrastFilterUnittest, SetValue003, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "ContrastFilterUnittest SetValue003 start";
+  /**
+   * @tc.steps: step1. Create a Filter pointer
+   */
+  auto contrast = std::make_shared<ContrastFilter>();
+  bool testResult = contrast != nullptr;
+  EXPECT_TRUE(testResult);
+  /**
+   * @tc.steps: step2. Call SetValue to set the necessary values
+   */
+  std::shared_ptr<float> sContrast = std::make_shared<float>(1.0f);
+  std::weak_ptr<void> vContrast = sContrast;
+  contrast->SetValue("contrast", vContrast.lock(), 1);
 }
 
 /**
@@ -100,19 +97,18 @@ HWTEST_F(ContrastFilterUnittest, SetValue003, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(ContrastFilterUnittest, GetVertexShader001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "ContrastFilterUnittest GetVertexShader001 start";
-    /**
-     * @tc.steps: step1. Create a Filter pointer
-     */
-    auto contrast = std::make_shared<ContrastFilter>();
-    bool testResult = contrast != nullptr;
-    EXPECT_TRUE(testResult);
-    /**
-     * @tc.steps: step2. Call GetVertexShader to get the strings
-     */
-    std::string result = R"SHADER(#version 320 es
+HWTEST_F(ContrastFilterUnittest, GetVertexShader001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "ContrastFilterUnittest GetVertexShader001 start";
+  /**
+   * @tc.steps: step1. Create a Filter pointer
+   */
+  auto contrast = std::make_shared<ContrastFilter>();
+  bool testResult = contrast != nullptr;
+  EXPECT_TRUE(testResult);
+  /**
+   * @tc.steps: step2. Call GetVertexShader to get the strings
+   */
+  std::string result = R"SHADER(#version 320 es
         precision mediump float;
 
         layout (location = 0) in vec3 vertexCoord;
@@ -125,7 +121,7 @@ HWTEST_F(ContrastFilterUnittest, GetVertexShader001, TestSize.Level1)
             texCoord = inputTexCoord;
         }
     )SHADER";
-    EXPECT_TRUE(contrast->GetVertexShader() == result);
+  EXPECT_TRUE(contrast->GetVertexShader() == result);
 }
 
 /**
@@ -135,20 +131,19 @@ HWTEST_F(ContrastFilterUnittest, GetVertexShader001, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(ContrastFilterUnittest, GetVertexShader002, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "ContrastFilterUnittest GetVertexShader002 start";
-    /**
-     * @tc.steps: step1. Create a Filter pointer
-     */
-    auto contrast = std::make_shared<ContrastFilter>();
-    bool testResult = contrast != nullptr;
-    EXPECT_TRUE(testResult);
-    /**
-     * @tc.steps: step2. Call GetVertexShader to get the strings
-     */
-    string result = "";
-    EXPECT_TRUE(contrast->GetVertexShader() != result);
+HWTEST_F(ContrastFilterUnittest, GetVertexShader002, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "ContrastFilterUnittest GetVertexShader002 start";
+  /**
+   * @tc.steps: step1. Create a Filter pointer
+   */
+  auto contrast = std::make_shared<ContrastFilter>();
+  bool testResult = contrast != nullptr;
+  EXPECT_TRUE(testResult);
+  /**
+   * @tc.steps: step2. Call GetVertexShader to get the strings
+   */
+  string result = "";
+  EXPECT_TRUE(contrast->GetVertexShader() != result);
 }
 
 /**
@@ -158,19 +153,18 @@ HWTEST_F(ContrastFilterUnittest, GetVertexShader002, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(ContrastFilterUnittest, GetFragmentShader001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "ContrastFilterUnittest GetFragmentShader001 start";
-    /**
-     * @tc.steps: step1. Create a Filter pointer
-     */
-    auto contrast = std::make_shared<ContrastFilter>();
-    bool testResult = contrast != nullptr;
-    EXPECT_TRUE(testResult);
-    /**
-     * @tc.steps: step2. Call GetFragmentShader to get the strings
-     */
-    std::string result = R"SHADER(#version 320 es
+HWTEST_F(ContrastFilterUnittest, GetFragmentShader001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "ContrastFilterUnittest GetFragmentShader001 start";
+  /**
+   * @tc.steps: step1. Create a Filter pointer
+   */
+  auto contrast = std::make_shared<ContrastFilter>();
+  bool testResult = contrast != nullptr;
+  EXPECT_TRUE(testResult);
+  /**
+   * @tc.steps: step2. Call GetFragmentShader to get the strings
+   */
+  std::string result = R"SHADER(#version 320 es
         precision mediump float;
         in vec2 texCoord;
         out vec4 fragColor;
@@ -182,7 +176,7 @@ HWTEST_F(ContrastFilterUnittest, GetFragmentShader001, TestSize.Level1)
             fragColor = vec4(((textureColor.rgb - 0.5) * contrast + 0.5), textureColor.a);
         }
     )SHADER";
-    EXPECT_TRUE(contrast->GetFragmentShader() == result);
+  EXPECT_TRUE(contrast->GetFragmentShader() == result);
 }
 
 /**
@@ -192,20 +186,19 @@ HWTEST_F(ContrastFilterUnittest, GetFragmentShader001, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(ContrastFilterUnittest, GetFragmentShader002, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "ContrastFilterUnittest GetFragmentShader002 start";
-    /**
-     * @tc.steps: step1. Create a Filter pointer
-     */
-    auto contrast = std::make_shared<ContrastFilter>();
-    bool testResult = contrast != nullptr;
-    EXPECT_TRUE(testResult);
-    /**
-     * @tc.steps: step2. Call GetFragmentShader to get the strings
-     */
-    string result = "";
-    EXPECT_TRUE(contrast->GetFragmentShader() != result);
+HWTEST_F(ContrastFilterUnittest, GetFragmentShader002, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "ContrastFilterUnittest GetFragmentShader002 start";
+  /**
+   * @tc.steps: step1. Create a Filter pointer
+   */
+  auto contrast = std::make_shared<ContrastFilter>();
+  bool testResult = contrast != nullptr;
+  EXPECT_TRUE(testResult);
+  /**
+   * @tc.steps: step2. Call GetFragmentShader to get the strings
+   */
+  string result = "";
+  EXPECT_TRUE(contrast->GetFragmentShader() != result);
 }
 } // namespace Rosen
 } // namespace OHOS

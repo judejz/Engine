@@ -16,36 +16,36 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_BADGE_COMPOSED_ELEMENT_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_BADGE_COMPOSED_ELEMENT_H
 
-#include "core/components_v2/inspector/inspector_composed_element.h"
-#include "core/pipeline/base/composed_element.h"
 #include "core/components/badge/badge_element.h"
 #include "core/components/badge/render_badge.h"
+#include "core/components_v2/inspector/inspector_composed_element.h"
+#include "core/pipeline/base/composed_element.h"
 
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT BadgeComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(BadgeComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(BadgeComposedElement, InspectorComposedElement)
 
 public:
-    explicit BadgeComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~BadgeComposedElement() override = default;
+  explicit BadgeComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~BadgeComposedElement() override = default;
 
-    void Dump(void) override;
-    std::unique_ptr<OHOS::Ace::JsonValue> ToJsonObject() const override;
-    std::string GetCount(void) const;
-    std::string GetMaxCount(void) const;
-    std::string GetBadgePosition(void) const;
-    std::string GetLabel(void) const;
-    std::string GetStyle() const;
-    RefPtr<Element> GetRenderElement() const override
-    {
-        return GetContentElement<BadgeElement>(BadgeElement::TypeId());
-    }
+  void Dump(void) override;
+  std::unique_ptr<OHOS::Ace::JsonValue> ToJsonObject() const override;
+  std::string GetCount(void) const;
+  std::string GetMaxCount(void) const;
+  std::string GetBadgePosition(void) const;
+  std::string GetLabel(void) const;
+  std::string GetStyle() const;
+  RefPtr<Element> GetRenderElement() const override {
+    return GetContentElement<BadgeElement>(BadgeElement::TypeId());
+  }
 
 private:
-    OHOS::Ace::RefPtr<OHOS::Ace::RenderBadge> GetRenderBadge() const;
+  OHOS::Ace::RefPtr<OHOS::Ace::RenderBadge> GetRenderBadge() const;
 };
 
 } // namespace OHOS::Ace::V2
 
-#endif  // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_BADGE_COMPOSED_ELEMENT_H
+#endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_BADGE_COMPOSED_ELEMENT_H

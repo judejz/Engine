@@ -24,19 +24,20 @@ class PlatformIoWaiter;
 
 class PlatformEventRunner final : public EventInnerRunner {
 public:
-    static bool CheckCurrent();
+  static bool CheckCurrent();
 
-    explicit PlatformEventRunner(const std::shared_ptr<EventRunner>& runner);
-    ~PlatformEventRunner() final;
+  explicit PlatformEventRunner(const std::shared_ptr<EventRunner> &runner);
+  ~PlatformEventRunner() final;
 
-    void Run() final;
-    void Stop() final;
-    bool Init();
+  void Run() final;
+  void Stop() final;
+  bool Init();
 
 private:
-    std::shared_ptr<PlatformIoWaiter> ioWaiter_;
+  std::shared_ptr<PlatformIoWaiter> ioWaiter_;
 };
 } // namespace AppExecFwk
 } // namespace OHOS
 
-#endif // #ifndef BASE_EVENTHANDLER_FRAMEWORKS_EVENTHANDLER_INCLUDE_PLATFORM_EVENT_HANDLER_H
+#endif // #ifndef
+       // BASE_EVENTHANDLER_FRAMEWORKS_EVENTHANDLER_INCLUDE_PLATFORM_EVENT_HANDLER_H

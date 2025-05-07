@@ -25,51 +25,48 @@
 namespace OHOS::Ace::NG {
 
 class GroupManager : public virtual AceType {
-    DECLARE_ACE_TYPE(GroupManager, AceType)
+  DECLARE_ACE_TYPE(GroupManager, AceType)
 
 public:
-    GroupManager() = default;
-    ~GroupManager() override = default;
+  GroupManager() = default;
+  ~GroupManager() override = default;
 
-    void AddRadioToGroup(const std::string& group, int32_t radioId);
-    void RemoveRadioFromGroup(const std::string& group, int32_t radioId);
-    bool HasRadioId(const std::string& group, int32_t radioId);
-    void UpdateRadioGroupValue(const std::string& group, int32_t radioId);
+  void AddRadioToGroup(const std::string &group, int32_t radioId);
+  void RemoveRadioFromGroup(const std::string &group, int32_t radioId);
+  bool HasRadioId(const std::string &group, int32_t radioId);
+  void UpdateRadioGroupValue(const std::string &group, int32_t radioId);
 
-    void AddCheckBoxToGroup(const std::string& group, const WeakPtr<FrameNode>& checkBoxNode);
-    void RemoveCheckBoxFromGroup(const std::string& group, int32_t checkBoxId);
-    void AddCheckBoxGroup(const std::string& group, const WeakPtr<FrameNode>& checkBoxGroupNode);
-    void RemoveCheckBoxGroup(const std::string& group, int32_t checkBoxGroupId);
-    std::list<RefPtr<FrameNode>> GetCheckboxList(const std::string& group);
-    RefPtr<FrameNode> GetCheckboxGroup(const std::string& group);
-    bool GetCheckboxGroupIsChange(const std::string& group)
-    {
-        return checkboxChangedMap_[group];
-    };
+  void AddCheckBoxToGroup(const std::string &group,
+                          const WeakPtr<FrameNode> &checkBoxNode);
+  void RemoveCheckBoxFromGroup(const std::string &group, int32_t checkBoxId);
+  void AddCheckBoxGroup(const std::string &group,
+                        const WeakPtr<FrameNode> &checkBoxGroupNode);
+  void RemoveCheckBoxGroup(const std::string &group, int32_t checkBoxGroupId);
+  std::list<RefPtr<FrameNode>> GetCheckboxList(const std::string &group);
+  RefPtr<FrameNode> GetCheckboxGroup(const std::string &group);
+  bool GetCheckboxGroupIsChange(const std::string &group) {
+    return checkboxChangedMap_[group];
+  };
 
-    void SetCheckboxGroupIsChange(const std::string& group, bool flag)
-    {
-        checkboxChangedMap_[group] = flag;
-    };
+  void SetCheckboxGroupIsChange(const std::string &group, bool flag) {
+    checkboxChangedMap_[group] = flag;
+  };
 
-    std::string GetLastNavId()
-    {
-        return lastNavId_.value_or("");
-    }
+  std::string GetLastNavId() { return lastNavId_.value_or(""); }
 
-    void SetLastNavId(std::optional<std::string> lastNavId)
-    {
-        lastNavId_ = lastNavId;
-    }
+  void SetLastNavId(std::optional<std::string> lastNavId) {
+    lastNavId_ = lastNavId;
+  }
 
-    static WeakPtr<GroupManager> GetGroupManager();
+  static WeakPtr<GroupManager> GetGroupManager();
 
 private:
-    std::unordered_map<std::string, std::list<int32_t>> radioGroupNotify_;
-    std::unordered_map<std::string, std::list<WeakPtr<FrameNode>>> checkBoxListMap_;
-    std::unordered_map<std::string, WeakPtr<FrameNode>> checkBoxGroupMap_;
-    std::optional<std::string> lastNavId_;
-    std::unordered_map<std::string, bool> checkboxChangedMap_;
+  std::unordered_map<std::string, std::list<int32_t>> radioGroupNotify_;
+  std::unordered_map<std::string, std::list<WeakPtr<FrameNode>>>
+      checkBoxListMap_;
+  std::unordered_map<std::string, WeakPtr<FrameNode>> checkBoxGroupMap_;
+  std::optional<std::string> lastNavId_;
+  std::unordered_map<std::string, bool> checkboxChangedMap_;
 };
 
 } // namespace OHOS::Ace::NG

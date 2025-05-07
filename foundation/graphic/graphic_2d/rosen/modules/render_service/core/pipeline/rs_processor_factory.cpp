@@ -23,21 +23,21 @@
 namespace OHOS {
 namespace Rosen {
 
-std::shared_ptr<RSProcessor> RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType type)
-{
-    switch (type) {
-        case RSDisplayRenderNode::CompositeType::SOFTWARE_COMPOSITE:
-            return std::make_shared<RSVirtualScreenProcessor>();
-        case RSDisplayRenderNode::CompositeType::HARDWARE_COMPOSITE:
-            return std::make_shared<RSPhysicalScreenProcessor>();
-        case RSDisplayRenderNode::CompositeType::UNI_RENDER_COMPOSITE:
-            return std::make_shared<RSUniRenderProcessor>();
-        case RSDisplayRenderNode::CompositeType::UNI_RENDER_MIRROR_COMPOSITE:
-        case RSDisplayRenderNode::CompositeType::UNI_RENDER_EXPAND_COMPOSITE:
-            return std::make_shared<RSUniRenderVirtualProcessor>();
-        default:
-            return nullptr;
-    }
+std::shared_ptr<RSProcessor>
+RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType type) {
+  switch (type) {
+  case RSDisplayRenderNode::CompositeType::SOFTWARE_COMPOSITE:
+    return std::make_shared<RSVirtualScreenProcessor>();
+  case RSDisplayRenderNode::CompositeType::HARDWARE_COMPOSITE:
+    return std::make_shared<RSPhysicalScreenProcessor>();
+  case RSDisplayRenderNode::CompositeType::UNI_RENDER_COMPOSITE:
+    return std::make_shared<RSUniRenderProcessor>();
+  case RSDisplayRenderNode::CompositeType::UNI_RENDER_MIRROR_COMPOSITE:
+  case RSDisplayRenderNode::CompositeType::UNI_RENDER_EXPAND_COMPOSITE:
+    return std::make_shared<RSUniRenderVirtualProcessor>();
+  default:
+    return nullptr;
+  }
 }
 } // namespace Rosen
 } // namespace OHOS

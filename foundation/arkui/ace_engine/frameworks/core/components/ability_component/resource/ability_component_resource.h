@@ -33,44 +33,38 @@ extern const char ABILITY_COMPONENT_METHOD[];
 extern const char ABILITY_COMPONENT_EVENT[];
 
 class AbilityComponentResource : public virtual AceType {
-    DECLARE_ACE_TYPE(AbilityComponentResource, AceType);
+  DECLARE_ACE_TYPE(AbilityComponentResource, AceType);
 
 public:
-    using Method = std::string;
+  using Method = std::string;
 
-    AbilityComponentResource(const std::string& type, const WeakPtr<PipelineContext>& context)
-        : type_(type), context_(context)
-    {}
-    virtual ~AbilityComponentResource() = default;
+  AbilityComponentResource(const std::string &type,
+                           const WeakPtr<PipelineContext> &context)
+      : type_(type), context_(context) {}
+  virtual ~AbilityComponentResource() = default;
 
-    void Release(const std::function<void(bool)>& onRelease = nullptr);
-    std::string CallResRegisterMethod(const Method& method, const std::string& param, bool useSyncTask);
+  void Release(const std::function<void(bool)> &onRelease = nullptr);
+  std::string CallResRegisterMethod(const Method &method,
+                                    const std::string &param, bool useSyncTask);
 
-    int64_t GetId() const
-    {
-        return id_;
-    }
+  int64_t GetId() const { return id_; }
 
-    const std::string& GetHashCode() const
-    {
-        return hash_;
-    }
+  const std::string &GetHashCode() const { return hash_; }
 
 protected:
-    std::string MakeResourceHash() const;
-    std::string MakeEventHash(const std::string& event) const;
-    std::string MakeMethodHash(const std::string& method) const;
+  std::string MakeResourceHash() const;
+  std::string MakeEventHash(const std::string &event) const;
+  std::string MakeMethodHash(const std::string &method) const;
 
-    void Reset()
-    {
-        id_ = INVALID_ID;
-        hash_.clear();
-    }
+  void Reset() {
+    id_ = INVALID_ID;
+    hash_.clear();
+  }
 
-    int64_t id_ = INVALID_ID;
-    std::string hash_;
-    std::string type_;
-    WeakPtr<PipelineContext> context_;
+  int64_t id_ = INVALID_ID;
+  std::string hash_;
+  std::string type_;
+  WeakPtr<PipelineContext> context_;
 };
 
 } // namespace OHOS::Ace

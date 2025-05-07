@@ -26,48 +26,44 @@
 namespace OHOS::Ace::NG {
 
 class ImageObject : public virtual AceType {
-    DECLARE_ACE_TYPE(ImageObject, AceType);
+  DECLARE_ACE_TYPE(ImageObject, AceType);
 
 public:
-    ImageObject() = delete;
-    ImageObject(const ImageSourceInfo& sourceInfo, const SizeF& imageSize, const RefPtr<ImageData>& data)
-        : src_(sourceInfo), imageSize_(imageSize), data_(data)
-    {}
-    ~ImageObject() override = default;
+  ImageObject() = delete;
+  ImageObject(const ImageSourceInfo &sourceInfo, const SizeF &imageSize,
+              const RefPtr<ImageData> &data)
+      : src_(sourceInfo), imageSize_(imageSize), data_(data) {}
+  ~ImageObject() override = default;
 
-    const SizeF& GetImageSize() const;
-    const ImageSourceInfo& GetSourceInfo() const;
-    const RefPtr<ImageData>& GetData() const;
-    int32_t GetFrameCount() const;
+  const SizeF &GetImageSize() const;
+  const ImageSourceInfo &GetSourceInfo() const;
+  const RefPtr<ImageData> &GetData() const;
+  int32_t GetFrameCount() const;
 
-    void SetData(const RefPtr<ImageData>& data);
-    void SetImageSize(const SizeF& imageSize);
-    virtual void ClearData();
-    void SetFrameCount(int32_t frameCount);
+  void SetData(const RefPtr<ImageData> &data);
+  void SetImageSize(const SizeF &imageSize);
+  virtual void ClearData();
+  void SetFrameCount(int32_t frameCount);
 
-    virtual RefPtr<SvgDomBase> GetSVGDom() const
-    {
-        return nullptr;
-    }
+  virtual RefPtr<SvgDomBase> GetSVGDom() const { return nullptr; }
 
-    virtual RefPtr<ImageObject> Clone() = 0;
-    virtual std::string GetDumpInfo() { return ""; }
-    bool IsSupportCache() const
-    {
-        return src_.SupportObjCache();
-    }
+  virtual RefPtr<ImageObject> Clone() = 0;
+  virtual std::string GetDumpInfo() { return ""; }
+  bool IsSupportCache() const { return src_.SupportObjCache(); }
 
-    virtual void MakeCanvasImage(const RefPtr<ImageLoadingContext>& ctx, const SizeF& resizeTarget, bool forceResize,
-        bool syncLoad, bool loadInVipChannel = false) = 0;
+  virtual void MakeCanvasImage(const RefPtr<ImageLoadingContext> &ctx,
+                               const SizeF &resizeTarget, bool forceResize,
+                               bool syncLoad,
+                               bool loadInVipChannel = false) = 0;
 
 protected:
-    const ImageSourceInfo src_;
-    SizeF imageSize_ { -1.0, -1.0 };
-    // no longer needed after making canvas image
-    RefPtr<ImageData> data_;
-    int32_t frameCount_ = 1;
+  const ImageSourceInfo src_;
+  SizeF imageSize_{-1.0, -1.0};
+  // no longer needed after making canvas image
+  RefPtr<ImageData> data_;
+  int32_t frameCount_ = 1;
 
-    ACE_DISALLOW_COPY_AND_MOVE(ImageObject);
+  ACE_DISALLOW_COPY_AND_MOVE(ImageObject);
 };
 } // namespace OHOS::Ace::NG
 

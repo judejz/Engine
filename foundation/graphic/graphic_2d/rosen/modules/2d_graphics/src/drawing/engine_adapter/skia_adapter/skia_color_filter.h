@@ -25,38 +25,38 @@ namespace Rosen {
 namespace Drawing {
 class SkiaColorFilter : public ColorFilterImpl {
 public:
-    static inline constexpr AdapterType TYPE = AdapterType::SKIA_ADAPTER;
+  static inline constexpr AdapterType TYPE = AdapterType::SKIA_ADAPTER;
 
-    SkiaColorFilter() noexcept;
-    ~SkiaColorFilter() override {};
+  SkiaColorFilter() noexcept;
+  ~SkiaColorFilter() override{};
 
-    AdapterType GetType() const override
-    {
-        return AdapterType::SKIA_ADAPTER;
-    }
+  AdapterType GetType() const override { return AdapterType::SKIA_ADAPTER; }
 
-    void InitWithBlendMode(ColorQuad c, BlendMode mode) override;
-    void InitWithColorMatrix(const ColorMatrix& m) override;
-    void InitWithColorFloat(const float f[20]) override;
-    void InitWithLinearToSrgbGamma() override;
-    void InitWithSrgbGammaToLinear() override;
-    void InitWithCompose(const ColorFilter& f1, const ColorFilter& f2) override;
-    void InitWithCompose(const float f1[MATRIX_SIZE], const float f2[MATRIX_SIZE]) override;
-    void Compose(const ColorFilter& f) override;
-    void InitWithLuma() override;
-    void InitWithOverDrawColor(const ColorQuad colors[OVER_DRAW_COLOR_NUM]) override;
-    sk_sp<SkColorFilter> GetColorFilter() const;
+  void InitWithBlendMode(ColorQuad c, BlendMode mode) override;
+  void InitWithColorMatrix(const ColorMatrix &m) override;
+  void InitWithColorFloat(const float f[20]) override;
+  void InitWithLinearToSrgbGamma() override;
+  void InitWithSrgbGammaToLinear() override;
+  void InitWithCompose(const ColorFilter &f1, const ColorFilter &f2) override;
+  void InitWithCompose(const float f1[MATRIX_SIZE],
+                       const float f2[MATRIX_SIZE]) override;
+  void Compose(const ColorFilter &f) override;
+  void InitWithLuma() override;
+  void
+  InitWithOverDrawColor(const ColorQuad colors[OVER_DRAW_COLOR_NUM]) override;
+  sk_sp<SkColorFilter> GetColorFilter() const;
 
-    /*
-     * @brief  Update the member variable to filter, adaptation layer calls.
-     */
-    void SetColorFilter(const sk_sp<SkColorFilter>& filter);
+  /*
+   * @brief  Update the member variable to filter, adaptation layer calls.
+   */
+  void SetColorFilter(const sk_sp<SkColorFilter> &filter);
 
-    std::shared_ptr<Data> Serialize() const override;
-    bool Deserialize(std::shared_ptr<Data> data) override;
-    bool AsAColorMatrix(scalar matrix[MATRIX_SIZE]) const override;
+  std::shared_ptr<Data> Serialize() const override;
+  bool Deserialize(std::shared_ptr<Data> data) override;
+  bool AsAColorMatrix(scalar matrix[MATRIX_SIZE]) const override;
+
 private:
-    sk_sp<SkColorFilter> filter_;
+  sk_sp<SkColorFilter> filter_;
 };
 } // namespace Drawing
 } // namespace Rosen

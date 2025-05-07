@@ -26,10 +26,10 @@ namespace OHOS {
 namespace Rosen {
 class RSValueEstimatorTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSValueEstimatorTest::SetUpTestCase() {}
@@ -42,30 +42,29 @@ void RSValueEstimatorTest::TearDown() {}
  * @tc.desc: Verify the Estimate
  * @tc.type:FUNC
  */
-HWTEST_F(RSValueEstimatorTest, EstimateTest001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSValueEstimatorTest EstimateTest001 start";
-    auto startValue = RSFilter::CreateBlurFilter(1.f, 1.f);
-    auto endValue = RSFilter::CreateBlurFilter(10.f, 10.f);
-    auto curveValueEstimator = std::make_shared<RSCurveValueEstimator<float>>();
+HWTEST_F(RSValueEstimatorTest, EstimateTest001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "RSValueEstimatorTest EstimateTest001 start";
+  auto startValue = RSFilter::CreateBlurFilter(1.f, 1.f);
+  auto endValue = RSFilter::CreateBlurFilter(10.f, 10.f);
+  auto curveValueEstimator = std::make_shared<RSCurveValueEstimator<float>>();
 
-    auto filter1 = curveValueEstimator->Estimate(0.0f, nullptr, endValue);
-    EXPECT_TRUE(filter1 != nullptr);
+  auto filter1 = curveValueEstimator->Estimate(0.0f, nullptr, endValue);
+  EXPECT_TRUE(filter1 != nullptr);
 
-    auto filter2 = curveValueEstimator->Estimate(0.0f, startValue, nullptr);
-    EXPECT_TRUE(filter2 != nullptr);
+  auto filter2 = curveValueEstimator->Estimate(0.0f, startValue, nullptr);
+  EXPECT_TRUE(filter2 != nullptr);
 
-    auto filter3 = curveValueEstimator->Estimate(0.1f, startValue, endValue);
-    EXPECT_TRUE(filter3 != nullptr);
+  auto filter3 = curveValueEstimator->Estimate(0.1f, startValue, endValue);
+  EXPECT_TRUE(filter3 != nullptr);
 
-    auto endValue2 = RSFilter::CreateMaterialFilter(1, 0.1f);
-    auto filter4 = curveValueEstimator->Estimate(0.1f, startValue, endValue2);
-    EXPECT_TRUE(filter4 != nullptr);
+  auto endValue2 = RSFilter::CreateMaterialFilter(1, 0.1f);
+  auto filter4 = curveValueEstimator->Estimate(0.1f, startValue, endValue2);
+  EXPECT_TRUE(filter4 != nullptr);
 
-    auto endValue3 = RSFilter::CreateMaterialFilter(1, 0.1f);
-    auto filter5 = curveValueEstimator->Estimate(0.1f, nullptr, endValue3);
-    EXPECT_TRUE(filter5 != nullptr);
-    GTEST_LOG_(INFO) << "RSValueEstimatorTest EstimateTest001 end";
+  auto endValue3 = RSFilter::CreateMaterialFilter(1, 0.1f);
+  auto filter5 = curveValueEstimator->Estimate(0.1f, nullptr, endValue3);
+  EXPECT_TRUE(filter5 != nullptr);
+  GTEST_LOG_(INFO) << "RSValueEstimatorTest EstimateTest001 end";
 }
 
 /**
@@ -73,26 +72,27 @@ HWTEST_F(RSValueEstimatorTest, EstimateTest001, TestSize.Level1)
  * @tc.desc: Verify the EstimateFraction
  * @tc.type:FUNC
  */
-HWTEST_F(RSValueEstimatorTest, EstimateFraction001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSValueEstimatorTest EstimateFraction001 start";
+HWTEST_F(RSValueEstimatorTest, EstimateFraction001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "RSValueEstimatorTest EstimateFraction001 start";
 
-    auto interpolator = std::make_shared<RSStepsInterpolator>(1, StepsCurvePosition::START);
-    auto curveValueEstimator = std::make_shared<RSCurveValueEstimator<float>>();
+  auto interpolator =
+      std::make_shared<RSStepsInterpolator>(1, StepsCurvePosition::START);
+  auto curveValueEstimator = std::make_shared<RSCurveValueEstimator<float>>();
 
-    auto property = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
-    auto startValue = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
-    auto endValue = std::make_shared<RSRenderAnimatableProperty<float>>(1.0f);
-    auto lastValue = std::make_shared<RSRenderAnimatableProperty<float>>(1.0f);
+  auto property = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
+  auto startValue = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
+  auto endValue = std::make_shared<RSRenderAnimatableProperty<float>>(1.0f);
+  auto lastValue = std::make_shared<RSRenderAnimatableProperty<float>>(1.0f);
 
-    curveValueEstimator->InitCurveAnimationValue(property, startValue, endValue, lastValue);
-    auto result = curveValueEstimator->EstimateFraction(interpolator);
-    EXPECT_TRUE(result != 0.0f);
+  curveValueEstimator->InitCurveAnimationValue(property, startValue, endValue,
+                                               lastValue);
+  auto result = curveValueEstimator->EstimateFraction(interpolator);
+  EXPECT_TRUE(result != 0.0f);
 
-    std::shared_ptr<RSStepsInterpolator> interpolator2;
-    result = curveValueEstimator->EstimateFraction(interpolator2);
-    EXPECT_FLOAT_EQ(result, FRACTION_MIN);
-    GTEST_LOG_(INFO) << "RSValueEstimatorTest EstimateFraction001 end";
+  std::shared_ptr<RSStepsInterpolator> interpolator2;
+  result = curveValueEstimator->EstimateFraction(interpolator2);
+  EXPECT_FLOAT_EQ(result, FRACTION_MIN);
+  GTEST_LOG_(INFO) << "RSValueEstimatorTest EstimateFraction001 end";
 }
 
 } // namespace Rosen

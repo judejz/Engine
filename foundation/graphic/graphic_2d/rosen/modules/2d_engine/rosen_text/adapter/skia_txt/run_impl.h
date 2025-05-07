@@ -24,17 +24,17 @@ namespace Rosen {
 namespace AdapterTxt {
 class RunImpl : public ::OHOS::Rosen::Run {
 public:
-    explicit RunImpl(std::unique_ptr<SPText::Run> run);
+  explicit RunImpl(std::unique_ptr<SPText::Run> run);
 
-    Drawing::Font GetFont() const override;
-    size_t GetGlyphCount() const override;
-    std::vector<uint16_t> GetGlyphs() const override;
-    std::vector<Drawing::Point> GetPositions() override;
-    std::vector<Drawing::Point> GetOffsets() override;
-    void Paint(Drawing::Canvas *canvas, double x, double y) override;
+  Drawing::Font GetFont() const override;
+  size_t GetGlyphCount() const override;
+  std::vector<uint16_t> GetGlyphs() const override;
+  std::vector<Drawing::Point> GetPositions() override;
+  std::vector<Drawing::Point> GetOffsets() override;
+  void Paint(Drawing::Canvas *canvas, double x, double y) override;
 
 private:
-    std::unique_ptr<SPText::Run> run_ = nullptr;
+  std::unique_ptr<SPText::Run> run_ = nullptr;
 };
 } // namespace AdapterTxt
 } // namespace Rosen

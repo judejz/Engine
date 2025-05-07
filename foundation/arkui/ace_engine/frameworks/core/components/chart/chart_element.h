@@ -21,11 +21,11 @@
 namespace OHOS::Ace {
 
 class ChartElement : public RenderElement {
-    DECLARE_ACE_TYPE(ChartElement, RenderElement);
+  DECLARE_ACE_TYPE(ChartElement, RenderElement);
 
 public:
-    ChartElement() = default;
-    ~ChartElement() override = default;
+  ChartElement() = default;
+  ~ChartElement() override = default;
 };
 
 } // namespace OHOS::Ace

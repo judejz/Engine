@@ -20,7 +20,7 @@
 namespace OHOS::Ace {
 namespace {
 
-std::atomic<BaseId::IdType> g_currentId = { 0 };
+std::atomic<BaseId::IdType> g_currentId = {0};
 
 }
 

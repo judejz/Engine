@@ -15,99 +15,86 @@
 #ifndef ACE_MOKC_INTERFACES_INNER_API_SECURITY_COMPONENT_KIT_H
 #define ACE_MOKC_INTERFACES_INNER_API_SECURITY_COMPONENT_KIT_H
 
-#include <string>
-#include "iremote_object.h"
 #include "i_sec_comp_probe.h"
+#include "iremote_object.h"
 #include "sec_comp_base_mock.h"
+#include <string>
 
 namespace OHOS {
 namespace Security {
 namespace SecurityComponent {
 struct ExtraInfo {
-    uint32_t dataSize;
-    uint8_t* data;
+  uint32_t dataSize;
+  uint8_t *data;
 };
 
 enum class ClickEventType : int32_t {
-    UNKNOWN_EVENT_TYPE,
-    POINT_EVENT_TYPE,
-    KEY_EVENT_TYPE
+  UNKNOWN_EVENT_TYPE,
+  POINT_EVENT_TYPE,
+  KEY_EVENT_TYPE
 };
 
 struct SecCompPointEvent {
-    double touchX;
-    double touchY;
-    uint64_t timestamp;
+  double touchX;
+  double touchY;
+  uint64_t timestamp;
 };
 
 struct SecCompKeyEvent {
-    uint64_t timestamp;
-    int32_t keyCode;
+  uint64_t timestamp;
+  int32_t keyCode;
 };
 
 struct SecCompClickEvent {
-    ClickEventType type;
-    union {
-        SecCompPointEvent point;
-        SecCompKeyEvent key;
-    };
-    ExtraInfo extraInfo;
+  ClickEventType type;
+  union {
+    SecCompPointEvent point;
+    SecCompKeyEvent key;
+  };
+  ExtraInfo extraInfo;
 };
 using OnFirstUseDialogCloseFunc = std::function<void(int32_t)>;
 
 class SecCompUiRegister {
 public:
-    SecCompUiRegister(std::vector<uintptr_t>& callerList, ISecCompProbe* probe) {};
-    virtual ~SecCompUiRegister() = default;
-    static ISecCompProbe* callbackProbe;
+  SecCompUiRegister(std::vector<uintptr_t> &callerList, ISecCompProbe *probe){};
+  virtual ~SecCompUiRegister() = default;
+  static ISecCompProbe *callbackProbe;
 };
 
 class SecCompKit {
 public:
-    static int32_t RegisterSecurityComponent(SecCompType type, std::string& componentInfo, int32_t& scId)
-    {
-        scId = 1;
-        return 0;
-    };
+  static int32_t RegisterSecurityComponent(SecCompType type,
+                                           std::string &componentInfo,
+                                           int32_t &scId) {
+    scId = 1;
+    return 0;
+  };
 
-    static int32_t UpdateSecurityComponent(int32_t scId, std::string& componentInfo)
-    {
-        return 0;
-    };
+  static int32_t UpdateSecurityComponent(int32_t scId,
+                                         std::string &componentInfo) {
+    return 0;
+  };
 
-    static int32_t UnregisterSecurityComponent(int32_t scId)
-    {
-        return 0;
-    };
+  static int32_t UnregisterSecurityComponent(int32_t scId) { return 0; };
 
-    static int32_t PreRegisterSecCompProcess()
-    {
-        return 0;
-    };
+  static int32_t PreRegisterSecCompProcess() { return 0; };
 
-    static int32_t ReportSecurityComponentClickEvent(int32_t scId,
-        std::string& componentInfo, const SecCompClickEvent& clickInfo,
-        sptr<IRemoteObject> callerToken, OnFirstUseDialogCloseFunc&& func)
-    {
-        return 0;
-    };
+  static int32_t
+  ReportSecurityComponentClickEvent(int32_t scId, std::string &componentInfo,
+                                    const SecCompClickEvent &clickInfo,
+                                    sptr<IRemoteObject> callerToken,
+                                    OnFirstUseDialogCloseFunc &&func) {
+    return 0;
+  };
 
-    static bool IsServiceExist()
-    {
-        return false;
-    };
+  static bool IsServiceExist() { return false; };
 
-    static bool LoadService()
-    {
-        return true;
-    };
+  static bool LoadService() { return true; };
 
-    static bool IsSystemAppCalling()
-    {
-        return false;
-    };
+  static bool IsSystemAppCalling() { return false; };
 };
-}  // namespace SecurityComponent
-}  // namespace Security
-}  // namespace OHOS
-#endif  // ACE_MOKC_INTERFACES_INNER_API_SECURITY_COMPONENT_KIT_H
+} // namespace SecurityComponent
+} // namespace Security
+} // namespace OHOS
+#endif // ACE_MOKC_INTERFACES_INNER_API_SECURITY_COMPONENT_KIT_H

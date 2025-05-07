@@ -23,26 +23,26 @@ namespace OHOS {
 namespace NetManagerStandard {
 namespace {
 using namespace OHOS::EventFwk;
-constexpr const char* UID = "uid";
-};
+constexpr const char *UID = "uid";
+}; // namespace
 
-NetPolicyListener::NetPolicyListener(const EventFwk::CommonEventSubscribeInfo &sp,
-                                     std::shared_ptr<NetPolicyService> NetPolicy)
-    : CommonEventSubscriber(sp)
-{
-    netPolicyService_ = NetPolicy;
+NetPolicyListener::NetPolicyListener(
+    const EventFwk::CommonEventSubscribeInfo &sp,
+    std::shared_ptr<NetPolicyService> NetPolicy)
+    : CommonEventSubscriber(sp) {
+  netPolicyService_ = NetPolicy;
 }
 
-void NetPolicyListener::OnReceiveEvent(const CommonEventData &data)
-{
-    auto &want = data.GetWant();
-    std::string wantAction = want.GetAction();
-    if (wantAction == EventFwk::CommonEventSupport::COMMON_EVENT_PACKAGE_REMOVED) {
-        uint32_t uid = want.GetIntParam(UID, 0);
-        netPolicyService_->GetNetAccessPolicyDBHandler().DeleteByUid(uid);
-        netPolicyService_->DeleteNetworkAccessPolicy(uid);
-        NETMGR_LOG_I("packet remove uid:[%{public}d]", uid);
-    }
+void NetPolicyListener::OnReceiveEvent(const CommonEventData &data) {
+  auto &want = data.GetWant();
+  std::string wantAction = want.GetAction();
+  if (wantAction ==
+      EventFwk::CommonEventSupport::COMMON_EVENT_PACKAGE_REMOVED) {
+    uint32_t uid = want.GetIntParam(UID, 0);
+    netPolicyService_->GetNetAccessPolicyDBHandler().DeleteByUid(uid);
+    netPolicyService_->DeleteNetworkAccessPolicy(uid);
+    NETMGR_LOG_I("packet remove uid:[%{public}d]", uid);
+  }
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

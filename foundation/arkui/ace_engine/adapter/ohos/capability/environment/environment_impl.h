@@ -22,10 +22,10 @@ namespace OHOS::Ace {
 
 class EnvironmentImpl : public Environment {
 public:
-    explicit EnvironmentImpl(const RefPtr<TaskExecutor>& taskExecutor);
-    ~EnvironmentImpl() override = default;
+  explicit EnvironmentImpl(const RefPtr<TaskExecutor> &taskExecutor);
+  ~EnvironmentImpl() override = default;
 
-    std::string GetAccessibilityEnabled() override;
+  std::string GetAccessibilityEnabled() override;
 };
 
 } // namespace OHOS::Ace

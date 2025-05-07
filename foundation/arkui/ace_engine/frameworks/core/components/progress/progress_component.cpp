@@ -20,65 +20,63 @@
 
 namespace OHOS::Ace {
 
-ProgressComponent::ProgressComponent(double min, double value, double cachedValue, double max, ProgressType type)
-{
-    switch (type) {
-        case ProgressType::LINEAR: {
-            track_ = AceType::MakeRefPtr<LinearTrack>();
-            break;
-        }
-        case ProgressType::RING: {
-            track_ = AceType::MakeRefPtr<CircularTrack>();
-            break;
-        }
-        case ProgressType::SCALE: {
-            track_ = AceType::MakeRefPtr<ScaleRingTrack>();
-            break;
-        }
-        case ProgressType::GAUGE:
-        case ProgressType::ARC: {
-            track_ = AceType::MakeRefPtr<ArcTrack>();
-            break;
-        }
-        case ProgressType::MOON: {
-            track_ = AceType::MakeRefPtr<MoonTrack>();
-            break;
-        }
-        case ProgressType::CAPSULE: {
-            track_ = AceType::MakeRefPtr<CapsuleTrack>();
-            break;
-        }
-        default: {
-            track_ = AceType::MakeRefPtr<LinearTrack>();
-            break;
-        }
-    }
-    data_.SetMinValue(min);
-    data_.SetValue(value);
-    data_.SetMaxValue(max);
-    data_.SetCachedValue(cachedValue);
-    type_ = type;
+ProgressComponent::ProgressComponent(double min, double value,
+                                     double cachedValue, double max,
+                                     ProgressType type) {
+  switch (type) {
+  case ProgressType::LINEAR: {
+    track_ = AceType::MakeRefPtr<LinearTrack>();
+    break;
+  }
+  case ProgressType::RING: {
+    track_ = AceType::MakeRefPtr<CircularTrack>();
+    break;
+  }
+  case ProgressType::SCALE: {
+    track_ = AceType::MakeRefPtr<ScaleRingTrack>();
+    break;
+  }
+  case ProgressType::GAUGE:
+  case ProgressType::ARC: {
+    track_ = AceType::MakeRefPtr<ArcTrack>();
+    break;
+  }
+  case ProgressType::MOON: {
+    track_ = AceType::MakeRefPtr<MoonTrack>();
+    break;
+  }
+  case ProgressType::CAPSULE: {
+    track_ = AceType::MakeRefPtr<CapsuleTrack>();
+    break;
+  }
+  default: {
+    track_ = AceType::MakeRefPtr<LinearTrack>();
+    break;
+  }
+  }
+  data_.SetMinValue(min);
+  data_.SetValue(value);
+  data_.SetMaxValue(max);
+  data_.SetCachedValue(cachedValue);
+  type_ = type;
 }
 
-void ProgressComponent::InitStyle(const RefPtr<ProgressTheme>& theme)
-{
-    if (!theme) {
-        return;
-    }
-    track_->SetSelectColor(theme->GetTrackSelectedColor());
-    track_->SetCachedColor(theme->GetTrackCachedColor());
-    track_->SetBackgroundColor(theme->GetTrackBgColor());
-    track_->SetTrackThickness(theme->GetTrackThickness());
+void ProgressComponent::InitStyle(const RefPtr<ProgressTheme> &theme) {
+  if (!theme) {
+    return;
+  }
+  track_->SetSelectColor(theme->GetTrackSelectedColor());
+  track_->SetCachedColor(theme->GetTrackCachedColor());
+  track_->SetBackgroundColor(theme->GetTrackBgColor());
+  track_->SetTrackThickness(theme->GetTrackThickness());
 }
 
-RefPtr<RenderNode> ProgressComponent::CreateRenderNode()
-{
-    return RenderProgress::Create();
+RefPtr<RenderNode> ProgressComponent::CreateRenderNode() {
+  return RenderProgress::Create();
 }
 
-RefPtr<Element> ProgressComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<ProgressElement>();
+RefPtr<Element> ProgressComponent::CreateElement() {
+  return AceType::MakeRefPtr<ProgressElement>();
 }
 
 } // namespace OHOS::Ace

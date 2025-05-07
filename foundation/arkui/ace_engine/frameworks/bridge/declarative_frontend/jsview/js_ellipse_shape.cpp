@@ -17,50 +17,51 @@
 
 namespace OHOS::Ace::Framework {
 
-void JSEllipseShape::ConstructorCallback(const JSCallbackInfo& info)
-{
-    auto ellipse = AceType::MakeRefPtr<Ellipse>();
+void JSEllipseShape::ConstructorCallback(const JSCallbackInfo &info) {
+  auto ellipse = AceType::MakeRefPtr<Ellipse>();
 
-    if (info.Length() == 1 && info[0]->IsObject()) {
-        JSRef<JSObject> params = JSRef<JSObject>::Cast(info[0]);
-        JSRef<JSVal> width = params->GetProperty("width");
-        CalcDimension dimWidth;
-        if (ParseJsDimensionVpNG(width, dimWidth) && dimWidth.IsValid()) {
-            ellipse->SetWidth(dimWidth);
-        }
-        JSRef<JSVal> height = params->GetProperty("height");
-        CalcDimension dimHeight;
-        if (ParseJsDimensionVpNG(height, dimHeight) && dimHeight.IsValid()) {
-            ellipse->SetHeight(dimHeight);
-        }
+  if (info.Length() == 1 && info[0]->IsObject()) {
+    JSRef<JSObject> params = JSRef<JSObject>::Cast(info[0]);
+    JSRef<JSVal> width = params->GetProperty("width");
+    CalcDimension dimWidth;
+    if (ParseJsDimensionVpNG(width, dimWidth) && dimWidth.IsValid()) {
+      ellipse->SetWidth(dimWidth);
     }
+    JSRef<JSVal> height = params->GetProperty("height");
+    CalcDimension dimHeight;
+    if (ParseJsDimensionVpNG(height, dimHeight) && dimHeight.IsValid()) {
+      ellipse->SetHeight(dimHeight);
+    }
+  }
 
-    auto jsEllipse = AceType::MakeRefPtr<JSEllipseShape>();
-    jsEllipse->SetBasicShape(ellipse);
-    jsEllipse->IncRefCount();
-    info.SetReturnValue(AceType::RawPtr(jsEllipse));
+  auto jsEllipse = AceType::MakeRefPtr<JSEllipseShape>();
+  jsEllipse->SetBasicShape(ellipse);
+  jsEllipse->IncRefCount();
+  info.SetReturnValue(AceType::RawPtr(jsEllipse));
 }
 
-void JSEllipseShape::DestructorCallback(JSEllipseShape* jsEllipseShape)
-{
-    if (jsEllipseShape != nullptr) {
-        jsEllipseShape->DecRefCount();
-    }
+void JSEllipseShape::DestructorCallback(JSEllipseShape *jsEllipseShape) {
+  if (jsEllipseShape != nullptr) {
+    jsEllipseShape->DecRefCount();
+  }
 }
 
-void JSEllipseShape::JSBind(BindingTarget globalObj)
-{
-    JSClass<JSEllipseShape>::Declare("__EllipseShape__");
+void JSEllipseShape::JSBind(BindingTarget globalObj) {
+  JSClass<JSEllipseShape>::Declare("__EllipseShape__");
 
-    JSClass<JSEllipseShape>::CustomMethod("width", &JSShapeAbstract::ObjectWidth);
-    JSClass<JSEllipseShape>::CustomMethod("height", &JSShapeAbstract::ObjectHeight);
-    JSClass<JSEllipseShape>::CustomMethod("size", &JSShapeAbstract::ObjectSize);
-    JSClass<JSEllipseShape>::CustomMethod("offset", &JSShapeAbstract::ObjectOffset);
-    JSClass<JSEllipseShape>::CustomMethod("fill", &JSShapeAbstract::ObjectFill);
-    JSClass<JSEllipseShape>::CustomMethod("position", &JSShapeAbstract::ObjectPosition);
+  JSClass<JSEllipseShape>::CustomMethod("width", &JSShapeAbstract::ObjectWidth);
+  JSClass<JSEllipseShape>::CustomMethod("height",
+                                        &JSShapeAbstract::ObjectHeight);
+  JSClass<JSEllipseShape>::CustomMethod("size", &JSShapeAbstract::ObjectSize);
+  JSClass<JSEllipseShape>::CustomMethod("offset",
+                                        &JSShapeAbstract::ObjectOffset);
+  JSClass<JSEllipseShape>::CustomMethod("fill", &JSShapeAbstract::ObjectFill);
+  JSClass<JSEllipseShape>::CustomMethod("position",
+                                        &JSShapeAbstract::ObjectPosition);
 
-    JSClass<JSEllipseShape>::InheritAndBind<JSShapeAbstract>(
-        globalObj, JSEllipseShape::ConstructorCallback, JSEllipseShape::DestructorCallback);
+  JSClass<JSEllipseShape>::InheritAndBind<JSShapeAbstract>(
+      globalObj, JSEllipseShape::ConstructorCallback,
+      JSEllipseShape::DestructorCallback);
 }
 
 } // namespace OHOS::Ace::Framework

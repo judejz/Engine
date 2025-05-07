@@ -19,36 +19,35 @@
 #include "core/pipeline/base/element_register.h"
 
 namespace OHOS::Ace::NG {
-void Rebuild(int32_t nodeId)
-{
-    auto nativeNodePt = OHOS::Ace::ElementRegister::GetInstance()->GetNodeById(nodeId);
-    auto frameNode = AceType::DynamicCast<FrameNode>(nativeNodePt);
-    CHECK_NULL_VOID(frameNode);
-    auto pattern = AceType::DynamicCast<NodeContainerPattern>(frameNode->GetPattern());
-    CHECK_NULL_VOID(pattern);
-    pattern->RemakeNode();
+void Rebuild(int32_t nodeId) {
+  auto nativeNodePt =
+      OHOS::Ace::ElementRegister::GetInstance()->GetNodeById(nodeId);
+  auto frameNode = AceType::DynamicCast<FrameNode>(nativeNodePt);
+  CHECK_NULL_VOID(frameNode);
+  auto pattern =
+      AceType::DynamicCast<NodeContainerPattern>(frameNode->GetPattern());
+  CHECK_NULL_VOID(pattern);
+  pattern->RemakeNode();
 }
 
-void Clean(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    auto pattern = AceType::DynamicCast<NodeContainerPattern>(frameNode->GetPattern());
-    CHECK_NULL_VOID(pattern);
-    pattern->CleanChild();
+void Clean(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  auto pattern =
+      AceType::DynamicCast<NodeContainerPattern>(frameNode->GetPattern());
+  CHECK_NULL_VOID(pattern);
+  pattern->CleanChild();
 }
 
 namespace NodeModifier {
-const ArkUINodeContainerModifier* GetNodeContainerModifier()
-{
-    static const ArkUINodeContainerModifier modifier = { Rebuild, Clean };
-    return &modifier;
+const ArkUINodeContainerModifier *GetNodeContainerModifier() {
+  static const ArkUINodeContainerModifier modifier = {Rebuild, Clean};
+  return &modifier;
 }
 
-const CJUINodeContainerModifier* GetCJUINodeContainerModifier()
-{
-    static const CJUINodeContainerModifier modifier = { Rebuild, Clean };
-    return &modifier;
+const CJUINodeContainerModifier *GetCJUINodeContainerModifier() {
+  static const CJUINodeContainerModifier modifier = {Rebuild, Clean};
+  return &modifier;
 }
-}
-}
+} // namespace NodeModifier
+} // namespace OHOS::Ace::NG

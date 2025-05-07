@@ -22,20 +22,20 @@
 namespace OHOS::Ace::Framework {
 class JSDumpLog {
 public:
-    JSDumpLog() = default;
-    ~JSDumpLog() = default;
+  JSDumpLog() = default;
+  ~JSDumpLog() = default;
 
-    static void JSBind(BindingTarget globalObj);
-    static void Print(const JSCallbackInfo& info);
+  static void JSBind(BindingTarget globalObj);
+  static void Print(const JSCallbackInfo &info);
 };
 
 class JSDumpRegister {
 public:
-    JSDumpRegister() = default;
-    ~JSDumpRegister() = default;
+  JSDumpRegister() = default;
+  ~JSDumpRegister() = default;
 
-    static void JSBind(BindingTarget globalObj);
-    static void AddListener(const JSCallbackInfo& info);
+  static void JSBind(BindingTarget globalObj);
+  static void AddListener(const JSCallbackInfo &info);
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_DUMP_LOG_H

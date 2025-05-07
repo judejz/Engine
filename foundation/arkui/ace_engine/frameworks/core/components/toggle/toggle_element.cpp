@@ -17,33 +17,30 @@
 
 namespace OHOS::Ace {
 
-void ToggleElement::Update()
-{
-    RenderElement::Update();
-    toggle_ = AceType::DynamicCast<RenderToggle>(renderNode_);
+void ToggleElement::Update() {
+  RenderElement::Update();
+  toggle_ = AceType::DynamicCast<RenderToggle>(renderNode_);
 }
 
-void ToggleElement::OnFocus()
-{
-    if (!toggle_) {
-        return;
-    }
-    toggle_->UpdateFocusAnimation();
-    toggle_->ChangeStatus(RenderStatus::FOCUS);
+void ToggleElement::OnFocus() {
+  if (!toggle_) {
+    return;
+  }
+  toggle_->UpdateFocusAnimation();
+  toggle_->ChangeStatus(RenderStatus::FOCUS);
 }
 
-void ToggleElement::OnBlur()
-{
-    if (!toggle_) {
-        return;
-    }
-    toggle_->ChangeStatus(RenderStatus::BLUR);
-    auto context = context_.Upgrade();
-    if (!context) {
-        return;
-    }
-    context->CancelFocusAnimation();
-    context->CancelShadow();
+void ToggleElement::OnBlur() {
+  if (!toggle_) {
+    return;
+  }
+  toggle_->ChangeStatus(RenderStatus::BLUR);
+  auto context = context_.Upgrade();
+  if (!context) {
+    return;
+  }
+  context->CancelFocusAnimation();
+  context->CancelShadow();
 }
 
 } // namespace OHOS::Ace

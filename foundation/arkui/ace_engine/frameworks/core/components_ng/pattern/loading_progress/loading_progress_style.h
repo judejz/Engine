@@ -22,7 +22,7 @@
 namespace OHOS::Ace::NG {
 
 struct LoadingProgressStyle {
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(Color, Color);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(Color, Color);
 };
 
 } // namespace OHOS::Ace::NG

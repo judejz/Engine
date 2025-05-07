@@ -25,17 +25,18 @@ namespace OHOS::Ace {
 
 class ACE_FORCE_EXPORT EnvironmentProxy : public EnvironmentInterface {
 public:
-    static EnvironmentProxy* GetInstance();
+  static EnvironmentProxy *GetInstance();
 
-    void SetDelegate(std::unique_ptr<EnvironmentInterface>&& delegate);
-    RefPtr<Environment> GetEnvironment(const RefPtr<TaskExecutor>& taskExecutor) const override;
-    EnvironmentProxy() = default;
-    ~EnvironmentProxy() override = default;
+  void SetDelegate(std::unique_ptr<EnvironmentInterface> &&delegate);
+  RefPtr<Environment>
+  GetEnvironment(const RefPtr<TaskExecutor> &taskExecutor) const override;
+  EnvironmentProxy() = default;
+  ~EnvironmentProxy() override = default;
 
 private:
-    std::unique_ptr<EnvironmentInterface> delegate_;
-    static EnvironmentProxy* inst_;
-    static std::mutex mutex_;
+  std::unique_ptr<EnvironmentInterface> delegate_;
+  static EnvironmentProxy *inst_;
+  static std::mutex mutex_;
 };
 
 } // namespace OHOS::Ace

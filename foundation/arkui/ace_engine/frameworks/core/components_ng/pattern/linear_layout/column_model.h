@@ -30,19 +30,20 @@ namespace OHOS::Ace {
 
 class ACE_FORCE_EXPORT ColumnModel {
 public:
-    static ColumnModel* GetInstance();
-    virtual ~ColumnModel() = default;
+  static ColumnModel *GetInstance();
+  virtual ~ColumnModel() = default;
 
-    virtual void Create(
-        const std::optional<Dimension>& space, AlignDeclaration* declaration, const std::string& tag) = 0;
-    virtual void CreateWithWrap() = 0;
-    virtual void SetAlignItems(FlexAlign flexAlign) = 0;
-    virtual void SetJustifyContent(FlexAlign flexAlign) = 0;
-    virtual void SetIsReverse(bool isReverse) = 0;
+  virtual void Create(const std::optional<Dimension> &space,
+                      AlignDeclaration *declaration,
+                      const std::string &tag) = 0;
+  virtual void CreateWithWrap() = 0;
+  virtual void SetAlignItems(FlexAlign flexAlign) = 0;
+  virtual void SetJustifyContent(FlexAlign flexAlign) = 0;
+  virtual void SetIsReverse(bool isReverse) = 0;
 
 private:
-    static std::unique_ptr<ColumnModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<ColumnModel> instance_;
+  static std::mutex mutex_;
 };
 
 } // namespace OHOS::Ace

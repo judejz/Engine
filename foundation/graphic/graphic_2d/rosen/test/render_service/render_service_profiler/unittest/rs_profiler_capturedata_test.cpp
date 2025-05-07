@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "rs_profiler_capturedata.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -22,10 +22,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSProfilerCaptureDataTest : public testing::Test {
 public:
-    static void SetUpTestCase() {};
-    static void TearDownTestCase() {};
-    void SetUp() override {};
-    void TearDown() override {};
+  static void SetUpTestCase(){};
+  static void TearDownTestCase(){};
+  void SetUp() override{};
+  void TearDown() override{};
 };
 
 /*
@@ -34,12 +34,11 @@ public:
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSProfilerCaptureDataTest, TimeTest, testing::ext::TestSize.Level1)
-{
-    const float initial = 32.45f;
-    RSCaptureData data;
-    data.SetTime(initial);
-    EXPECT_EQ(initial, data.GetTime());
+HWTEST_F(RSProfilerCaptureDataTest, TimeTest, testing::ext::TestSize.Level1) {
+  const float initial = 32.45f;
+  RSCaptureData data;
+  data.SetTime(initial);
+  EXPECT_EQ(initial, data.GetTime());
 }
 
 /*
@@ -48,13 +47,13 @@ HWTEST_F(RSProfilerCaptureDataTest, TimeTest, testing::ext::TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSProfilerCaptureDataTest, StringPropertyTest, testing::ext::TestSize.Level1)
-{
-    const std::string initial = "hello";
-    const std::string name = "String";
-    RSCaptureData data;
-    data.SetProperty(name, initial);
-    EXPECT_EQ(initial, data.GetProperty(name));
+HWTEST_F(RSProfilerCaptureDataTest, StringPropertyTest,
+         testing::ext::TestSize.Level1) {
+  const std::string initial = "hello";
+  const std::string name = "String";
+  RSCaptureData data;
+  data.SetProperty(name, initial);
+  EXPECT_EQ(initial, data.GetProperty(name));
 }
 
 /*
@@ -63,13 +62,13 @@ HWTEST_F(RSProfilerCaptureDataTest, StringPropertyTest, testing::ext::TestSize.L
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSProfilerCaptureDataTest, FloatPropertyTest, testing::ext::TestSize.Level1)
-{
-    const float initial = 435.542f;
-    const std::string name = "Float";
-    RSCaptureData data;
-    data.SetProperty(name, initial);
-    EXPECT_EQ(initial, data.GetPropertyFloat(name));
+HWTEST_F(RSProfilerCaptureDataTest, FloatPropertyTest,
+         testing::ext::TestSize.Level1) {
+  const float initial = 435.542f;
+  const std::string name = "Float";
+  RSCaptureData data;
+  data.SetProperty(name, initial);
+  EXPECT_EQ(initial, data.GetPropertyFloat(name));
 }
 
 /*
@@ -78,13 +77,13 @@ HWTEST_F(RSProfilerCaptureDataTest, FloatPropertyTest, testing::ext::TestSize.Le
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSProfilerCaptureDataTest, DoublePropertyTest, testing::ext::TestSize.Level1)
-{
-    const double initial = 98.327;
-    const std::string name = "Double";
-    RSCaptureData data;
-    data.SetProperty(name, initial);
-    EXPECT_EQ(initial, data.GetPropertyDouble(name));
+HWTEST_F(RSProfilerCaptureDataTest, DoublePropertyTest,
+         testing::ext::TestSize.Level1) {
+  const double initial = 98.327;
+  const std::string name = "Double";
+  RSCaptureData data;
+  data.SetProperty(name, initial);
+  EXPECT_EQ(initial, data.GetPropertyDouble(name));
 }
 
 /*
@@ -93,13 +92,13 @@ HWTEST_F(RSProfilerCaptureDataTest, DoublePropertyTest, testing::ext::TestSize.L
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSProfilerCaptureDataTest, Int8PropertyTest, testing::ext::TestSize.Level1)
-{
-    const int8_t initial = -7;
-    const std::string name = "Int8";
-    RSCaptureData data;
-    data.SetProperty(name, initial);
-    EXPECT_EQ(initial, data.GetPropertyInt8(name));
+HWTEST_F(RSProfilerCaptureDataTest, Int8PropertyTest,
+         testing::ext::TestSize.Level1) {
+  const int8_t initial = -7;
+  const std::string name = "Int8";
+  RSCaptureData data;
+  data.SetProperty(name, initial);
+  EXPECT_EQ(initial, data.GetPropertyInt8(name));
 }
 
 /*
@@ -108,13 +107,13 @@ HWTEST_F(RSProfilerCaptureDataTest, Int8PropertyTest, testing::ext::TestSize.Lev
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSProfilerCaptureDataTest, Uint8PropertyTest, testing::ext::TestSize.Level1)
-{
-    const uint8_t initial = 86;
-    const std::string name = "Uint8";
-    RSCaptureData data;
-    data.SetProperty(name, initial);
-    EXPECT_EQ(initial, data.GetPropertyUint8(name));
+HWTEST_F(RSProfilerCaptureDataTest, Uint8PropertyTest,
+         testing::ext::TestSize.Level1) {
+  const uint8_t initial = 86;
+  const std::string name = "Uint8";
+  RSCaptureData data;
+  data.SetProperty(name, initial);
+  EXPECT_EQ(initial, data.GetPropertyUint8(name));
 }
 
 /*
@@ -123,13 +122,13 @@ HWTEST_F(RSProfilerCaptureDataTest, Uint8PropertyTest, testing::ext::TestSize.Le
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSProfilerCaptureDataTest, Int16PropertyTest, testing::ext::TestSize.Level1)
-{
-    const int16_t initial = 2789;
-    const std::string name = "Int16";
-    RSCaptureData data;
-    data.SetProperty(name, initial);
-    EXPECT_EQ(initial, data.GetPropertyInt16(name));
+HWTEST_F(RSProfilerCaptureDataTest, Int16PropertyTest,
+         testing::ext::TestSize.Level1) {
+  const int16_t initial = 2789;
+  const std::string name = "Int16";
+  RSCaptureData data;
+  data.SetProperty(name, initial);
+  EXPECT_EQ(initial, data.GetPropertyInt16(name));
 }
 
 /*
@@ -138,13 +137,13 @@ HWTEST_F(RSProfilerCaptureDataTest, Int16PropertyTest, testing::ext::TestSize.Le
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSProfilerCaptureDataTest, Uint16PropertyTest, testing::ext::TestSize.Level1)
-{
-    const uint16_t initial = 5342;
-    const std::string name = "Uint16";
-    RSCaptureData data;
-    data.SetProperty(name, initial);
-    EXPECT_EQ(initial, data.GetPropertyUint16(name));
+HWTEST_F(RSProfilerCaptureDataTest, Uint16PropertyTest,
+         testing::ext::TestSize.Level1) {
+  const uint16_t initial = 5342;
+  const std::string name = "Uint16";
+  RSCaptureData data;
+  data.SetProperty(name, initial);
+  EXPECT_EQ(initial, data.GetPropertyUint16(name));
 }
 
 /*
@@ -153,13 +152,13 @@ HWTEST_F(RSProfilerCaptureDataTest, Uint16PropertyTest, testing::ext::TestSize.L
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSProfilerCaptureDataTest, Int32PropertyTest, testing::ext::TestSize.Level1)
-{
-    const int32_t initial = 235832;
-    const std::string name = "Int32";
-    RSCaptureData data;
-    data.SetProperty(name, initial);
-    EXPECT_EQ(initial, data.GetPropertyInt32(name));
+HWTEST_F(RSProfilerCaptureDataTest, Int32PropertyTest,
+         testing::ext::TestSize.Level1) {
+  const int32_t initial = 235832;
+  const std::string name = "Int32";
+  RSCaptureData data;
+  data.SetProperty(name, initial);
+  EXPECT_EQ(initial, data.GetPropertyInt32(name));
 }
 
 /*
@@ -168,13 +167,13 @@ HWTEST_F(RSProfilerCaptureDataTest, Int32PropertyTest, testing::ext::TestSize.Le
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSProfilerCaptureDataTest, Uint32PropertyTest, testing::ext::TestSize.Level1)
-{
-    const uint32_t initial = 3572989;
-    const std::string name = "Uint32";
-    RSCaptureData data;
-    data.SetProperty(name, initial);
-    EXPECT_EQ(initial, data.GetPropertyUint32(name));
+HWTEST_F(RSProfilerCaptureDataTest, Uint32PropertyTest,
+         testing::ext::TestSize.Level1) {
+  const uint32_t initial = 3572989;
+  const std::string name = "Uint32";
+  RSCaptureData data;
+  data.SetProperty(name, initial);
+  EXPECT_EQ(initial, data.GetPropertyUint32(name));
 }
 
 /*
@@ -183,13 +182,13 @@ HWTEST_F(RSProfilerCaptureDataTest, Uint32PropertyTest, testing::ext::TestSize.L
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSProfilerCaptureDataTest, Int64PropertyTest, testing::ext::TestSize.Level1)
-{
-    const int64_t initial = -2315235234;
-    const std::string name = "Int64";
-    RSCaptureData data;
-    data.SetProperty(name, initial);
-    EXPECT_EQ(initial, data.GetPropertyInt64(name));
+HWTEST_F(RSProfilerCaptureDataTest, Int64PropertyTest,
+         testing::ext::TestSize.Level1) {
+  const int64_t initial = -2315235234;
+  const std::string name = "Int64";
+  RSCaptureData data;
+  data.SetProperty(name, initial);
+  EXPECT_EQ(initial, data.GetPropertyInt64(name));
 }
 
 /*
@@ -198,13 +197,13 @@ HWTEST_F(RSProfilerCaptureDataTest, Int64PropertyTest, testing::ext::TestSize.Le
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSProfilerCaptureDataTest, Uint64PropertyTest, testing::ext::TestSize.Level1)
-{
-    const uint64_t initial = 37258975989;
-    const std::string name = "Uint64";
-    RSCaptureData data;
-    data.SetProperty(name, initial);
-    EXPECT_EQ(initial, data.GetPropertyUint64(name));
+HWTEST_F(RSProfilerCaptureDataTest, Uint64PropertyTest,
+         testing::ext::TestSize.Level1) {
+  const uint64_t initial = 37258975989;
+  const std::string name = "Uint64";
+  RSCaptureData data;
+  data.SetProperty(name, initial);
+  EXPECT_EQ(initial, data.GetPropertyUint64(name));
 }
 
 /*
@@ -213,20 +212,20 @@ HWTEST_F(RSProfilerCaptureDataTest, Uint64PropertyTest, testing::ext::TestSize.L
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSProfilerCaptureDataTest, SerializationTest, testing::ext::TestSize.Level1)
-{
-    std::vector<char> buf;
-    RSCaptureData initialData;
-    RSCaptureData recoveredData;
-    initialData.SetTime(78.354f);
-    initialData.SetProperty("qwe", 4353);
-    initialData.SetProperty("asd", 675.234);
-    initialData.SetProperty("zxc", std::string { "important data" });
-    initialData.Serialize(buf);
+HWTEST_F(RSProfilerCaptureDataTest, SerializationTest,
+         testing::ext::TestSize.Level1) {
+  std::vector<char> buf;
+  RSCaptureData initialData;
+  RSCaptureData recoveredData;
+  initialData.SetTime(78.354f);
+  initialData.SetProperty("qwe", 4353);
+  initialData.SetProperty("asd", 675.234);
+  initialData.SetProperty("zxc", std::string{"important data"});
+  initialData.Serialize(buf);
 
-    recoveredData.Deserialize(buf);
-    EXPECT_EQ(initialData.time_, recoveredData.time_);
-    EXPECT_EQ(initialData.properties_, recoveredData.properties_);
+  recoveredData.Deserialize(buf);
+  EXPECT_EQ(initialData.time_, recoveredData.time_);
+  EXPECT_EQ(initialData.properties_, recoveredData.properties_);
 }
 
 } // namespace OHOS::Rosen

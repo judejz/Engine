@@ -21,66 +21,68 @@
 
 namespace OHOS::Ace::Framework {
 
-void JSCamera::Create(const JSCallbackInfo& info)
-{
-    RefPtr<CameraComponent> cameraComponent = AceType::MakeRefPtr<OHOS::Ace::CameraComponent>();
-    if (info.Length() > 0 && info[0]->IsObject()) {
-        JSRef<JSObject> sizeObj = JSRef<JSObject>::Cast(info[0]);
-        JSRef<JSVal> idValue = sizeObj->GetProperty("id");
-        if (!idValue->IsNull() && !idValue->IsEmpty()) {
-            cameraComponent->SetCameraId(idValue->ToString());
-        }
-
-        JSRef<JSVal> resolutionWidthValue = sizeObj->GetProperty("resolutionWidth");
-        int32_t resolutionWidth = -1;
-        if (!resolutionWidthValue->IsNull() && !resolutionWidthValue->IsEmpty()
-            && resolutionWidthValue->IsNumber()) {
-            resolutionWidth = resolutionWidthValue->ToNumber<int32_t>();
-        }
-
-        JSRef<JSVal> resolutionHeightValue = sizeObj->GetProperty("resolutionHeight");
-        int32_t resolutionHeight = -1;
-        if (!resolutionHeightValue->IsNull() && !resolutionHeightValue->IsEmpty() &&
-            resolutionHeightValue->IsNumber()) {
-            resolutionHeight = resolutionHeightValue->ToNumber<int32_t>();
-        }
-
-        if (resolutionWidth != -1 && resolutionHeight != -1) {
-            cameraComponent->SetResolutionWidth(resolutionWidth);
-            cameraComponent->SetResolutionHeight(resolutionHeight);
-            cameraComponent->SignSetResolution(true);
-        }
+void JSCamera::Create(const JSCallbackInfo &info) {
+  RefPtr<CameraComponent> cameraComponent =
+      AceType::MakeRefPtr<OHOS::Ace::CameraComponent>();
+  if (info.Length() > 0 && info[0]->IsObject()) {
+    JSRef<JSObject> sizeObj = JSRef<JSObject>::Cast(info[0]);
+    JSRef<JSVal> idValue = sizeObj->GetProperty("id");
+    if (!idValue->IsNull() && !idValue->IsEmpty()) {
+      cameraComponent->SetCameraId(idValue->ToString());
     }
 
-    ViewStackProcessor::GetInstance()->Push(cameraComponent);
-    auto box = ViewStackProcessor::GetInstance()->GetBoxComponent();
-    box->SetColor(Color::BLACK);
-}
-
-void JSCamera::JsDevicePosition(int32_t value)
-{
-    auto stack = ViewStackProcessor::GetInstance();
-    auto cameraComponent = AceType::DynamicCast<CameraComponent>(stack->GetMainComponent());
-    if (!cameraComponent) {
-        return;
+    JSRef<JSVal> resolutionWidthValue = sizeObj->GetProperty("resolutionWidth");
+    int32_t resolutionWidth = -1;
+    if (!resolutionWidthValue->IsNull() && !resolutionWidthValue->IsEmpty() &&
+        resolutionWidthValue->IsNumber()) {
+      resolutionWidth = resolutionWidthValue->ToNumber<int32_t>();
     }
-    cameraComponent->SetDevicePosition(static_cast<DevicePosition>(value));
+
+    JSRef<JSVal> resolutionHeightValue =
+        sizeObj->GetProperty("resolutionHeight");
+    int32_t resolutionHeight = -1;
+    if (!resolutionHeightValue->IsNull() && !resolutionHeightValue->IsEmpty() &&
+        resolutionHeightValue->IsNumber()) {
+      resolutionHeight = resolutionHeightValue->ToNumber<int32_t>();
+    }
+
+    if (resolutionWidth != -1 && resolutionHeight != -1) {
+      cameraComponent->SetResolutionWidth(resolutionWidth);
+      cameraComponent->SetResolutionHeight(resolutionHeight);
+      cameraComponent->SignSetResolution(true);
+    }
+  }
+
+  ViewStackProcessor::GetInstance()->Push(cameraComponent);
+  auto box = ViewStackProcessor::GetInstance()->GetBoxComponent();
+  box->SetColor(Color::BLACK);
 }
 
-void JSCamera::JSBind(BindingTarget globalObj)
-{
-    JSClass<JSCamera>::Declare("Camera");
-    MethodOptions opt = MethodOptions::NONE;
-    JSClass<JSCamera>::StaticMethod("create", &JSCamera::Create, opt);
-    JSClass<JSCamera>::StaticMethod("devicePosition", &JSCamera::JsDevicePosition, opt);
+void JSCamera::JsDevicePosition(int32_t value) {
+  auto stack = ViewStackProcessor::GetInstance();
+  auto cameraComponent =
+      AceType::DynamicCast<CameraComponent>(stack->GetMainComponent());
+  if (!cameraComponent) {
+    return;
+  }
+  cameraComponent->SetDevicePosition(static_cast<DevicePosition>(value));
+}
 
-    JSClass<JSCamera>::StaticMethod("onTouch", &JSInteractableView::JsOnTouch);
-    JSClass<JSCamera>::StaticMethod("onHover", &JSInteractableView::JsOnHover);
-    JSClass<JSCamera>::StaticMethod("onKeyEvent", &JSInteractableView::JsOnKey);
-    JSClass<JSCamera>::StaticMethod("onDeleteEvent", &JSInteractableView::JsOnDelete);
-    JSClass<JSCamera>::StaticMethod("onClick", &JSInteractableView::JsOnClick);
+void JSCamera::JSBind(BindingTarget globalObj) {
+  JSClass<JSCamera>::Declare("Camera");
+  MethodOptions opt = MethodOptions::NONE;
+  JSClass<JSCamera>::StaticMethod("create", &JSCamera::Create, opt);
+  JSClass<JSCamera>::StaticMethod("devicePosition", &JSCamera::JsDevicePosition,
+                                  opt);
 
-    JSClass<JSCamera>::InheritAndBind<JSViewAbstract>(globalObj);
+  JSClass<JSCamera>::StaticMethod("onTouch", &JSInteractableView::JsOnTouch);
+  JSClass<JSCamera>::StaticMethod("onHover", &JSInteractableView::JsOnHover);
+  JSClass<JSCamera>::StaticMethod("onKeyEvent", &JSInteractableView::JsOnKey);
+  JSClass<JSCamera>::StaticMethod("onDeleteEvent",
+                                  &JSInteractableView::JsOnDelete);
+  JSClass<JSCamera>::StaticMethod("onClick", &JSInteractableView::JsOnClick);
+
+  JSClass<JSCamera>::InheritAndBind<JSViewAbstract>(globalObj);
 }
 
 } // namespace OHOS::Ace::Framework

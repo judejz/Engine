@@ -22,98 +22,97 @@ using namespace OHOS::AbilityRuntime;
 
 namespace {
 // g_cjAbilityStageFuncs is used to save cj functions.
-// It is assigned by the global variable REGISTER_ABILITY_STAGE on the cj side which invokes
-// RegisterCJAbilityStageFuncs. And it is never released.
-CJAbilityStageFuncs* g_cjAbilityStageFuncs = nullptr;
+// It is assigned by the global variable REGISTER_ABILITY_STAGE on the cj side
+// which invokes RegisterCJAbilityStageFuncs. And it is never released.
+CJAbilityStageFuncs *g_cjAbilityStageFuncs = nullptr;
 } // namespace
 
-void RegisterCJAbilityStageFuncs(void (*registerFunc)(CJAbilityStageFuncs* result))
-{
-    if (g_cjAbilityStageFuncs != nullptr) {
-        HILOG_ERROR("Repeated registration for cj functions of CJAbilityStage.");
-        return;
-    }
+void RegisterCJAbilityStageFuncs(
+    void (*registerFunc)(CJAbilityStageFuncs *result)) {
+  if (g_cjAbilityStageFuncs != nullptr) {
+    HILOG_ERROR("Repeated registration for cj functions of CJAbilityStage.");
+    return;
+  }
 
-    if (registerFunc == nullptr) {
-        HILOG_ERROR("RegisterCJAbilityStageFuncs failed, registerFunc is nullptr.");
-        return;
-    }
+  if (registerFunc == nullptr) {
+    HILOG_ERROR("RegisterCJAbilityStageFuncs failed, registerFunc is nullptr.");
+    return;
+  }
 
-    g_cjAbilityStageFuncs = new CJAbilityStageFuncs();
-    registerFunc(g_cjAbilityStageFuncs);
+  g_cjAbilityStageFuncs = new CJAbilityStageFuncs();
+  registerFunc(g_cjAbilityStageFuncs);
 }
 
-std::shared_ptr<CJAbilityStageObject> CJAbilityStageObject::LoadModule(const std::string& moduleName)
-{
-    if (g_cjAbilityStageFuncs == nullptr) {
-        HILOG_ERROR("cj functions for CJAbilityStage are not registered");
-        return nullptr;
-    }
+std::shared_ptr<CJAbilityStageObject>
+CJAbilityStageObject::LoadModule(const std::string &moduleName) {
+  if (g_cjAbilityStageFuncs == nullptr) {
+    HILOG_ERROR("cj functions for CJAbilityStage are not registered");
+    return nullptr;
+  }
 
-    HILOG_INFO("CJAbilityStageObject::LoadModule");
-    auto handle = g_cjAbilityStageFuncs->LoadAbilityStage(moduleName.c_str());
-    if (!handle) {
-        HILOG_ERROR("Failed to invoke CJAbilityStageObject::LoadModule. AbilityStage"
-            " is not registered: %{public}s.", moduleName.c_str());
-        return nullptr;
-    }
+  HILOG_INFO("CJAbilityStageObject::LoadModule");
+  auto handle = g_cjAbilityStageFuncs->LoadAbilityStage(moduleName.c_str());
+  if (!handle) {
+    HILOG_ERROR(
+        "Failed to invoke CJAbilityStageObject::LoadModule. AbilityStage"
+        " is not registered: %{public}s.",
+        moduleName.c_str());
+    return nullptr;
+  }
 
-    return std::make_shared<CJAbilityStageObject>(handle);
+  return std::make_shared<CJAbilityStageObject>(handle);
 }
 
-CJAbilityStageObject::~CJAbilityStageObject()
-{
-    g_cjAbilityStageFuncs->ReleaseAbilityStage(id_);
-    id_ = 0;
+CJAbilityStageObject::~CJAbilityStageObject() {
+  g_cjAbilityStageFuncs->ReleaseAbilityStage(id_);
+  id_ = 0;
 }
 
-void CJAbilityStageObject::Init(AbilityStageHandle abilityStage) const
-{
-    if (g_cjAbilityStageFuncs == nullptr) {
-        HILOG_ERROR("cj functions for CJAbilityStage are not registered");
-        return;
-    }
-    g_cjAbilityStageFuncs->AbilityStageInit(id_, abilityStage);
+void CJAbilityStageObject::Init(AbilityStageHandle abilityStage) const {
+  if (g_cjAbilityStageFuncs == nullptr) {
+    HILOG_ERROR("cj functions for CJAbilityStage are not registered");
+    return;
+  }
+  g_cjAbilityStageFuncs->AbilityStageInit(id_, abilityStage);
 }
 
-void CJAbilityStageObject::OnCreate() const
-{
-    if (g_cjAbilityStageFuncs == nullptr) {
-        HILOG_ERROR("cj functions for CJAbilityStage are not registered");
-        return;
-    }
-    g_cjAbilityStageFuncs->AbilityStageOnCreate(id_);
+void CJAbilityStageObject::OnCreate() const {
+  if (g_cjAbilityStageFuncs == nullptr) {
+    HILOG_ERROR("cj functions for CJAbilityStage are not registered");
+    return;
+  }
+  g_cjAbilityStageFuncs->AbilityStageOnCreate(id_);
 }
 
-std::string CJAbilityStageObject::OnAcceptWant(const AAFwk::Want& want) const
-{
-    if (g_cjAbilityStageFuncs == nullptr) {
-        HILOG_ERROR("cj functions for CJAbilityStage are not registered");
-        return "";
-    }
+std::string CJAbilityStageObject::OnAcceptWant(const AAFwk::Want &want) const {
+  if (g_cjAbilityStageFuncs == nullptr) {
+    HILOG_ERROR("cj functions for CJAbilityStage are not registered");
+    return "";
+  }
 
-    auto wantHandle = const_cast<AAFwk::Want*>(&want);
-    auto unsafeStr = g_cjAbilityStageFuncs->AbilityStageOnAcceptWant(id_, wantHandle);
-    std::string result = unsafeStr == nullptr ? "" : unsafeStr;
-    if (unsafeStr != nullptr) {
-        free(static_cast<void*>(unsafeStr));
-    }
-    return result;
+  auto wantHandle = const_cast<AAFwk::Want *>(&want);
+  auto unsafeStr =
+      g_cjAbilityStageFuncs->AbilityStageOnAcceptWant(id_, wantHandle);
+  std::string result = unsafeStr == nullptr ? "" : unsafeStr;
+  if (unsafeStr != nullptr) {
+    free(static_cast<void *>(unsafeStr));
+  }
+  return result;
 }
 
-void CJAbilityStageObject::OnConfigurationUpdated(const std::shared_ptr<AbilityRuntime::Platform::Configuration>& configuration) const
-{
-    if (g_cjAbilityStageFuncs == nullptr) {
-        HILOG_ERROR("cj functions for CJAbilityStage are not registered");
-        return;
-    }
+void CJAbilityStageObject::OnConfigurationUpdated(
+    const std::shared_ptr<AbilityRuntime::Platform::Configuration>
+        &configuration) const {
+  if (g_cjAbilityStageFuncs == nullptr) {
+    HILOG_ERROR("cj functions for CJAbilityStage are not registered");
+    return;
+  }
 }
 
-void CJAbilityStageObject::OnMemoryLevel(int32_t level) const
-{
-    if (g_cjAbilityStageFuncs == nullptr) {
-        HILOG_ERROR("cj functions for CJAbilityStage are not registered");
-        return;
-    }
-    g_cjAbilityStageFuncs->AbilityStageOnMemoryLevel(id_, level);
+void CJAbilityStageObject::OnMemoryLevel(int32_t level) const {
+  if (g_cjAbilityStageFuncs == nullptr) {
+    HILOG_ERROR("cj functions for CJAbilityStage are not registered");
+    return;
+  }
+  g_cjAbilityStageFuncs->AbilityStageOnMemoryLevel(id_, level);
 }

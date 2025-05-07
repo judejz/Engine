@@ -23,21 +23,21 @@
 namespace OHOS::Ace::Framework {
 class JSTextClockTheme {
 public:
-    static void ApplyTheme()
-    {
-        if (auto themeColors = JSThemeUtils::GetThemeColors(); themeColors.has_value()) {
-            TextClockModel::GetInstance()->SetTextColor(themeColors->FontSecondary());
-        }
+  static void ApplyTheme() {
+    if (auto themeColors = JSThemeUtils::GetThemeColors();
+        themeColors.has_value()) {
+      TextClockModel::GetInstance()->SetTextColor(themeColors->FontSecondary());
     }
+  }
 
-    static bool ObtainTextColor(Color &color)
-    {
-        if (auto themeColors = JSThemeUtils::GetThemeColors(); themeColors.has_value()) {
-            color = themeColors->FontSecondary();
-            return true;
-        }
-        return false;
+  static bool ObtainTextColor(Color &color) {
+    if (auto themeColors = JSThemeUtils::GetThemeColors();
+        themeColors.has_value()) {
+      color = themeColors->FontSecondary();
+      return true;
     }
+    return false;
+  }
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_THEME_JS_TEXT_CLOCK_THEME_H

@@ -16,26 +16,30 @@
 #ifndef INCLUDE_BUFFER_HANDLE_UTILS_H
 #define INCLUDE_BUFFER_HANDLE_UTILS_H
 
-#include <stdint.h>
 #include <buffer_handle.h>
+#include <stdint.h>
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 /**
-* @Description: Init buffer handle, and must be freeed by FreeBufferHandle to avoid memory leak
-* @param reserveInts The number of reserved integers
-* @param reserveFds The number of reserved fds
-* @return Returns pointer to buffer handle if the operation is successful; returns <b>nullptr</b> otherwise.
-*/
+ * @Description: Init buffer handle, and must be freeed by FreeBufferHandle to
+ * avoid memory leak
+ * @param reserveInts The number of reserved integers
+ * @param reserveFds The number of reserved fds
+ * @return Returns pointer to buffer handle if the operation is successful;
+ * returns <b>nullptr</b> otherwise.
+ */
 BufferHandle *AllocateBufferHandle(uint32_t reserveInts, uint32_t reserveFds);
 
 /**
-* @Description: Free buffer handle allocated by AllocateBufferHandle, and close the fd at the same time.
-* @param handle Buffer handle which is to be freed.
-* @return  Returns <b>0</b> if the operation is successful; returns <b>-1</b> if failed
-*/
+ * @Description: Free buffer handle allocated by AllocateBufferHandle, and close
+ * the fd at the same time.
+ * @param handle Buffer handle which is to be freed.
+ * @return  Returns <b>0</b> if the operation is successful; returns <b>-1</b>
+ * if failed
+ */
 int32_t FreeBufferHandle(BufferHandle *handle);
 
 #ifdef __cplusplus

@@ -19,66 +19,62 @@
 
 namespace OHOS::Ace {
 
-void RenderChart::Update(const RefPtr<Component>& component)
-{
-    auto chartComponent = AceType::DynamicCast<ChartComponent>(component);
-    if (!chartComponent) {
-        LOGI("convert to chart component fail");
-        return;
-    }
-    type_ = chartComponent->GetChartType();
-    horizontal_ = chartComponent->GetHorizontalOption();
-    vertical_ = chartComponent->GetVerticalOption();
-    mainCharts_ = chartComponent->GetMainCharts();
+void RenderChart::Update(const RefPtr<Component> &component) {
+  auto chartComponent = AceType::DynamicCast<ChartComponent>(component);
+  if (!chartComponent) {
+    LOGI("convert to chart component fail");
+    return;
+  }
+  type_ = chartComponent->GetChartType();
+  horizontal_ = chartComponent->GetHorizontalOption();
+  vertical_ = chartComponent->GetVerticalOption();
+  mainCharts_ = chartComponent->GetMainCharts();
 
-    auto context = context_.Upgrade();
-    if (!context) {
-        return;
+  auto context = context_.Upgrade();
+  if (!context) {
+    return;
+  }
+  auto fontManager = context->GetFontManager();
+  if (!fontManager) {
+    return;
+  }
+  auto finishLoadFontCallback = [weakchart = AceType::WeakClaim(this)] {
+    auto chart = weakchart.Upgrade();
+    if (chart) {
+      chart->MarkNeedLayout();
     }
-    auto fontManager = context->GetFontManager();
-    if (!fontManager) {
-        return;
-    }
-    auto finishLoadFontCallback = [weakchart = AceType::WeakClaim(this)] {
-        auto chart = weakchart.Upgrade();
-        if (chart) {
-            chart->MarkNeedLayout();
-        }
-    };
-    if (mainCharts_.empty()) {
-        return;
-    }
-    for (const auto& familyName : mainCharts_[0].GetFontFamily()) {
-        fontManager->RegisterCallback(AceType::WeakClaim(this), familyName, finishLoadFontCallback);
-    }
+  };
+  if (mainCharts_.empty()) {
+    return;
+  }
+  for (const auto &familyName : mainCharts_[0].GetFontFamily()) {
+    fontManager->RegisterCallback(AceType::WeakClaim(this), familyName,
+                                  finishLoadFontCallback);
+  }
 }
 
-void RenderChart::PerformLayout()
-{
-    SetLayoutSize(GetLayoutParam().GetMaxSize());
+void RenderChart::PerformLayout() {
+  SetLayoutSize(GetLayoutParam().GetMaxSize());
 }
 
-void RenderChart::OnPaintFinish()
-{
-    UpdateAccessibilityAttr();
-}
+void RenderChart::OnPaintFinish() { UpdateAccessibilityAttr(); }
 
-void RenderChart::UpdateAccessibilityAttr()
-{
-    auto accessibilityNode = GetAccessibilityNode().Upgrade();
-    if (!accessibilityNode) {
-        return;
+void RenderChart::UpdateAccessibilityAttr() {
+  auto accessibilityNode = GetAccessibilityNode().Upgrade();
+  if (!accessibilityNode) {
+    return;
+  }
+  int index = 0;
+  for (const auto &data : mainCharts_) {
+    std::vector<std::pair<std::string, double>> info;
+    for (const auto &pointInfo : data.GetData()) {
+      const auto &point = pointInfo.GetPointInfo();
+      info.emplace_back(std::make_pair<std::string, double>(
+          std::to_string(point.GetX()), point.GetY()));
     }
-    int index = 0;
-    for (const auto& data : mainCharts_) {
-        std::vector<std::pair<std::string, double>> info;
-        for (const auto& pointInfo : data.GetData()) {
-            const auto& point = pointInfo.GetPointInfo();
-            info.emplace_back(std::make_pair<std::string, double>(std::to_string(point.GetX()), point.GetY()));
-        }
-        accessibilityNode->PutChartValue(std::to_string(index), info);
-        index += 1;
-    }
+    accessibilityNode->PutChartValue(std::to_string(index), info);
+    index += 1;
+  }
 }
 
 } // namespace OHOS::Ace

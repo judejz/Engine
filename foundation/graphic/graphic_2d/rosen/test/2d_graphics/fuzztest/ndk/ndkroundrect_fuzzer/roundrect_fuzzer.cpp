@@ -31,57 +31,66 @@ constexpr size_t ROUND_RECT_CORNER_POS_ENUM_SIZE = 4;
 } // namespace
 
 namespace Drawing {
-void NativeDrawingRoundRectTest001(const uint8_t* data, size_t size)
-{
-    if (data == nullptr || size < DATA_MIN_SIZE) {
-        return;
-    }
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+void NativeDrawingRoundRectTest001(const uint8_t *data, size_t size) {
+  if (data == nullptr || size < DATA_MIN_SIZE) {
+    return;
+  }
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    float left = GetObject<float>();
-    float top = GetObject<float>();
-    float right = GetObject<float>();
-    float bottom = GetObject<float>();
-    float xRad = GetObject<float>();
-    float yRad = GetObject<float>();
-    float dx = GetObject<float>();
-    float dy = GetObject<float>();
-    uint32_t cornerPos = GetObject<uint32_t>();
-    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(left, top, right, bottom);
+  float left = GetObject<float>();
+  float top = GetObject<float>();
+  float right = GetObject<float>();
+  float bottom = GetObject<float>();
+  float xRad = GetObject<float>();
+  float yRad = GetObject<float>();
+  float dx = GetObject<float>();
+  float dy = GetObject<float>();
+  uint32_t cornerPos = GetObject<uint32_t>();
+  OH_Drawing_Rect *rect = OH_Drawing_RectCreate(left, top, right, bottom);
 
-    OH_Drawing_RoundRect* roundRect = OH_Drawing_RoundRectCreate(nullptr, xRad, yRad);
-    roundRect = OH_Drawing_RoundRectCreate(rect, xRad, yRad);
+  OH_Drawing_RoundRect *roundRect =
+      OH_Drawing_RoundRectCreate(nullptr, xRad, yRad);
+  roundRect = OH_Drawing_RoundRectCreate(rect, xRad, yRad);
 
-    OH_Drawing_Corner_Radii radiusXY = {GetObject<float>(), GetObject<float>()};
-    OH_Drawing_RoundRectSetCorner(nullptr,
-        static_cast<OH_Drawing_CornerPos>(cornerPos % ROUND_RECT_CORNER_POS_ENUM_SIZE), radiusXY);
-    OH_Drawing_RoundRectSetCorner(roundRect,
-        static_cast<OH_Drawing_CornerPos>(cornerPos % ROUND_RECT_CORNER_POS_ENUM_SIZE), radiusXY);
-    OH_Drawing_RoundRectSetCorner(roundRect, static_cast<OH_Drawing_CornerPos>(cornerPos), radiusXY);
+  OH_Drawing_Corner_Radii radiusXY = {GetObject<float>(), GetObject<float>()};
+  OH_Drawing_RoundRectSetCorner(
+      nullptr,
+      static_cast<OH_Drawing_CornerPos>(cornerPos %
+                                        ROUND_RECT_CORNER_POS_ENUM_SIZE),
+      radiusXY);
+  OH_Drawing_RoundRectSetCorner(
+      roundRect,
+      static_cast<OH_Drawing_CornerPos>(cornerPos %
+                                        ROUND_RECT_CORNER_POS_ENUM_SIZE),
+      radiusXY);
+  OH_Drawing_RoundRectSetCorner(
+      roundRect, static_cast<OH_Drawing_CornerPos>(cornerPos), radiusXY);
 
-    OH_Drawing_RoundRectGetCorner(nullptr,
-        static_cast<OH_Drawing_CornerPos>(cornerPos % ROUND_RECT_CORNER_POS_ENUM_SIZE));
-    OH_Drawing_RoundRectGetCorner(roundRect,
-        static_cast<OH_Drawing_CornerPos>(cornerPos % ROUND_RECT_CORNER_POS_ENUM_SIZE));
-    OH_Drawing_RoundRectGetCorner(roundRect, static_cast<OH_Drawing_CornerPos>(cornerPos));
+  OH_Drawing_RoundRectGetCorner(
+      nullptr, static_cast<OH_Drawing_CornerPos>(
+                   cornerPos % ROUND_RECT_CORNER_POS_ENUM_SIZE));
+  OH_Drawing_RoundRectGetCorner(
+      roundRect, static_cast<OH_Drawing_CornerPos>(
+                     cornerPos % ROUND_RECT_CORNER_POS_ENUM_SIZE));
+  OH_Drawing_RoundRectGetCorner(roundRect,
+                                static_cast<OH_Drawing_CornerPos>(cornerPos));
 
-    OH_Drawing_RoundRectOffset(roundRect, dx, dy);
-    OH_Drawing_RoundRectOffset(nullptr, dx, dy);
+  OH_Drawing_RoundRectOffset(roundRect, dx, dy);
+  OH_Drawing_RoundRectOffset(nullptr, dx, dy);
 
-    OH_Drawing_RectDestroy(rect);
-    OH_Drawing_RoundRectDestroy(roundRect);
+  OH_Drawing_RectDestroy(rect);
+  OH_Drawing_RoundRectDestroy(roundRect);
 }
 } // namespace Drawing
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::Drawing::NativeDrawingRoundRectTest001(data, size);
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::Drawing::NativeDrawingRoundRectTest001(data, size);
 
-    return 0;
+  return 0;
 }

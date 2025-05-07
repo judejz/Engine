@@ -25,18 +25,21 @@
 namespace OHOS::Ace {
 class FormUtilsImpl final : public FormUtils {
 public:
-    FormUtilsImpl() = default;
-    ~FormUtilsImpl() override = default;
+  FormUtilsImpl() = default;
+  ~FormUtilsImpl() override = default;
 
-    int32_t RouterEvent(
-        int64_t formId, const std::string& action, int32_t containerId, const std::string& defaultBundleName) override;
-    
-    int32_t RequestPublishFormEvent(const AAFwk::Want& want,
-        const std::string& formBindingDataStr,
-        std::function<void(int32_t, int64_t&, std::string&)> numCallBack) override;
+  int32_t RouterEvent(int64_t formId, const std::string &action,
+                      int32_t containerId,
+                      const std::string &defaultBundleName) override;
 
-    int32_t BackgroundEvent(
-        int64_t formId, const std::string& action, int32_t containerId, const std::string& defaultBundleName) override;
+  int32_t RequestPublishFormEvent(
+      const AAFwk::Want &want, const std::string &formBindingDataStr,
+      std::function<void(int32_t, int64_t &, std::string &)> numCallBack)
+      override;
+
+  int32_t BackgroundEvent(int64_t formId, const std::string &action,
+                          int32_t containerId,
+                          const std::string &defaultBundleName) override;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_ENTRANCE_ACE_FORM_UTILS_IMPL_H

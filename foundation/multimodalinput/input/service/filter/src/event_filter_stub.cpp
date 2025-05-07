@@ -29,68 +29,71 @@
 
 namespace OHOS {
 namespace MMI {
-int32_t EventFilterStub::OnRemoteRequest(
-    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
-{
-    CALL_DEBUG_ENTER;
-    MMI_HILOGD("code:%{public}d", code);
+int32_t EventFilterStub::OnRemoteRequest(uint32_t code, MessageParcel &data,
+                                         MessageParcel &reply,
+                                         MessageOption &option) {
+  CALL_DEBUG_ENTER;
+  MMI_HILOGD("code:%{public}d", code);
 
-    std::u16string descriptor = data.ReadInterfaceToken();
-    if (descriptor != IEventFilter::GetDescriptor()) {
-        MMI_HILOGE("Get unexpect descriptor:%{public}s", Str16ToStr8(descriptor).c_str());
-        return ERR_INVALID_STATE;
-    }
+  std::u16string descriptor = data.ReadInterfaceToken();
+  if (descriptor != IEventFilter::GetDescriptor()) {
+    MMI_HILOGE("Get unexpect descriptor:%{public}s",
+               Str16ToStr8(descriptor).c_str());
+    return ERR_INVALID_STATE;
+  }
 
-    switch (code) {
-        case static_cast<uint32_t>(MultimodalinputEventInterfaceCode::HANDLE_KEY_EVENT): {
-            return StubHandleKeyEvent(data, reply);
-        }
-        case static_cast<uint32_t>(MultimodalinputEventInterfaceCode::HANDLE_POINTER_EVENT): {
-            return StubHandlePointerEvent(data, reply);
-        }
-        default: {
-            MMI_HILOGE("Unknown code:%{public}u, go switch default", code);
-            return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
-        }
-    }
+  switch (code) {
+  case static_cast<uint32_t>(
+      MultimodalinputEventInterfaceCode::HANDLE_KEY_EVENT): {
+    return StubHandleKeyEvent(data, reply);
+  }
+  case static_cast<uint32_t>(
+      MultimodalinputEventInterfaceCode::HANDLE_POINTER_EVENT): {
+    return StubHandlePointerEvent(data, reply);
+  }
+  default: {
+    MMI_HILOGE("Unknown code:%{public}u, go switch default", code);
+    return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
+  }
+  }
 }
 
-int32_t EventFilterStub::StubHandleKeyEvent(MessageParcel& data, MessageParcel& reply)
-{
-    CALL_DEBUG_ENTER;
-    std::shared_ptr<KeyEvent> event = KeyEvent::Create();
-    if (event == nullptr) {
-        MMI_HILOGE("The event is nullptr");
-        return RET_ERR;
-    }
+int32_t EventFilterStub::StubHandleKeyEvent(MessageParcel &data,
+                                            MessageParcel &reply) {
+  CALL_DEBUG_ENTER;
+  std::shared_ptr<KeyEvent> event = KeyEvent::Create();
+  if (event == nullptr) {
+    MMI_HILOGE("The event is nullptr");
+    return RET_ERR;
+  }
 
-    if (!event->ReadFromParcel(data)) {
-        MMI_HILOGE("Read data error");
-        return RET_ERR;
-    }
+  if (!event->ReadFromParcel(data)) {
+    MMI_HILOGE("Read data error");
+    return RET_ERR;
+  }
 
-    bool ret = HandleKeyEvent(event);
-    WRITEBOOL(reply, ret, RET_ERR);
-    return RET_OK;
+  bool ret = HandleKeyEvent(event);
+  WRITEBOOL(reply, ret, RET_ERR);
+  return RET_OK;
 }
 
-int32_t EventFilterStub::StubHandlePointerEvent(MessageParcel& data, MessageParcel& reply)
-{
-    CALL_DEBUG_ENTER;
-    std::shared_ptr<PointerEvent> event = PointerEvent::Create();
-    if (event == nullptr) {
-        MMI_HILOGE("The event is nullptr");
-        return RET_ERR;
-    }
+int32_t EventFilterStub::StubHandlePointerEvent(MessageParcel &data,
+                                                MessageParcel &reply) {
+  CALL_DEBUG_ENTER;
+  std::shared_ptr<PointerEvent> event = PointerEvent::Create();
+  if (event == nullptr) {
+    MMI_HILOGE("The event is nullptr");
+    return RET_ERR;
+  }
 
-    if (!event->ReadFromParcel(data)) {
-        MMI_HILOGE("Read data error");
-        return RET_ERR;
-    }
+  if (!event->ReadFromParcel(data)) {
+    MMI_HILOGE("Read data error");
+    return RET_ERR;
+  }
 
-    bool ret = HandlePointerEvent(event);
-    WRITEBOOL(reply, ret, RET_ERR);
-    return RET_OK;
+  bool ret = HandlePointerEvent(event);
+  WRITEBOOL(reply, ret, RET_ERR);
+  return RET_OK;
 }
 } // namespace MMI
 } // namespace OHOS

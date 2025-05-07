@@ -30,139 +30,128 @@
 
 namespace OHOS::Ace {
 
-RenderHyperlink::RenderHyperlink()
-{
-    Initialize();
+RenderHyperlink::RenderHyperlink() { Initialize(); }
+
+RefPtr<RenderNode> RenderHyperlink::Create() {
+  return AceType::MakeRefPtr<RenderHyperlink>();
 }
 
-RefPtr<RenderNode> RenderHyperlink::Create()
-{
-    return AceType::MakeRefPtr<RenderHyperlink>();
-}
-
-void RenderHyperlink::Initialize()
-{
-    auto wp = AceType::WeakClaim(this);
-    clickRecognizer_ = AceType::MakeRefPtr<ClickRecognizer>();
-    clickRecognizer_->SetOnClick([wp](const ClickInfo& info) {
-        auto hyperlink = wp.Upgrade();
-        if (!hyperlink) {
-            return;
-        }
-        hyperlink->JumpToAddress();
-    });
-}
-
-void RenderHyperlink::Update(const RefPtr<Component>& component)
-{
-    hyperlinkComponent_ = AceType::DynamicCast<HyperlinkComponent>(component);
-    if (!hyperlinkComponent_) {
-        LOGE("update error, hyperlink is null.");
-        return;
+void RenderHyperlink::Initialize() {
+  auto wp = AceType::WeakClaim(this);
+  clickRecognizer_ = AceType::MakeRefPtr<ClickRecognizer>();
+  clickRecognizer_->SetOnClick([wp](const ClickInfo &info) {
+    auto hyperlink = wp.Upgrade();
+    if (!hyperlink) {
+      return;
     }
-    address_ = hyperlinkComponent_->GetAddress();
-    color_ = hyperlinkComponent_->GetColor();
-    SetImageChildColor(hyperlinkComponent_);
-    if (!hyperlinkResources_) {
-        hyperlinkResources_ = AceType::MakeRefPtr<HyperlinkResources>(context_);
-        hyperlinkResources_->CreatePlatformResource(context_);
-    }
-    MarkNeedLayout();
+    hyperlink->JumpToAddress();
+  });
 }
 
-void RenderHyperlink::PerformLayout()
-{
-    if (!GetChildren().empty()) {
-        const auto& child = GetChildren().front();
-        child->Layout(GetLayoutParam());
-        auto childSize = child->GetLayoutSize();
-        SetLayoutSize(childSize);
-    }
-}
-
-void RenderHyperlink::OnTouchTestHit(
-    const Offset& coordinateOffset, const TouchRestrict& touchRestrict, TouchTestResult& result)
-{
-    if (!clickRecognizer_) {
-        return;
-    }
-    clickRecognizer_->SetCoordinateOffset(coordinateOffset);
-    result.emplace_back(clickRecognizer_);
-}
-
-void RenderHyperlink::JumpToAddress()
-{
-#if defined(PREVIEW)
-    LOGW("[Engine Log] Unable to use the Hyperlink in the Previewer. "
-         "Perform this operation on the emulator or a real device instead.");
+void RenderHyperlink::Update(const RefPtr<Component> &component) {
+  hyperlinkComponent_ = AceType::DynamicCast<HyperlinkComponent>(component);
+  if (!hyperlinkComponent_) {
+    LOGE("update error, hyperlink is null.");
     return;
+  }
+  address_ = hyperlinkComponent_->GetAddress();
+  color_ = hyperlinkComponent_->GetColor();
+  SetImageChildColor(hyperlinkComponent_);
+  if (!hyperlinkResources_) {
+    hyperlinkResources_ = AceType::MakeRefPtr<HyperlinkResources>(context_);
+    hyperlinkResources_->CreatePlatformResource(context_);
+  }
+  MarkNeedLayout();
+}
+
+void RenderHyperlink::PerformLayout() {
+  if (!GetChildren().empty()) {
+    const auto &child = GetChildren().front();
+    child->Layout(GetLayoutParam());
+    auto childSize = child->GetLayoutSize();
+    SetLayoutSize(childSize);
+  }
+}
+
+void RenderHyperlink::OnTouchTestHit(const Offset &coordinateOffset,
+                                     const TouchRestrict &touchRestrict,
+                                     TouchTestResult &result) {
+  if (!clickRecognizer_) {
+    return;
+  }
+  clickRecognizer_->SetCoordinateOffset(coordinateOffset);
+  result.emplace_back(clickRecognizer_);
+}
+
+void RenderHyperlink::JumpToAddress() {
+#if defined(PREVIEW)
+  LOGW("[Engine Log] Unable to use the Hyperlink in the Previewer. "
+       "Perform this operation on the emulator or a real device instead.");
+  return;
 #endif
-    auto context = context_.Upgrade();
-    if (context) {
-        context->HyperlinkStartAbility(address_);
-    }
+  auto context = context_.Upgrade();
+  if (context) {
+    context->HyperlinkStartAbility(address_);
+  }
 }
 
-void RenderHyperlink::SetImageChildColor(const RefPtr<Component> node)
-{
-    if (node == nullptr) {
-        return;
+void RenderHyperlink::SetImageChildColor(const RefPtr<Component> node) {
+  if (node == nullptr) {
+    return;
+  }
+  auto componentGroup = AceType::DynamicCast<ComponentGroup>(node);
+  auto multiComposedComponent =
+      AceType::DynamicCast<MultiComposedComponent>(node);
+  auto composedComponent = AceType::DynamicCast<ComposedComponent>(node);
+  auto singleChildComponent = AceType::DynamicCast<SoleChildComponent>(node);
+  auto imageComponent = AceType::DynamicCast<ImageComponent>(node);
+  auto textComponent = AceType::DynamicCast<TextComponent>(node);
+  if (imageComponent) {
+    imageComponent->SetImageFill(GetColor());
+    return;
+  }
+  if (textComponent) {
+    auto textStyle = textComponent->GetTextStyle();
+    textStyle.SetTextColor(GetColor());
+    textComponent->SetTextStyle(std::move(textStyle));
+    return;
+  }
+  if (componentGroup) {
+    std::list<RefPtr<Component>> children = componentGroup->GetChildren();
+    for (const auto &child : children) {
+      SetImageChildColor(child);
     }
-    auto componentGroup = AceType::DynamicCast<ComponentGroup>(node);
-    auto multiComposedComponent = AceType::DynamicCast<MultiComposedComponent>(node);
-    auto composedComponent = AceType::DynamicCast<ComposedComponent>(node);
-    auto singleChildComponent = AceType::DynamicCast<SoleChildComponent>(node);
-    auto imageComponent = AceType::DynamicCast<ImageComponent>(node);
-    auto textComponent = AceType::DynamicCast<TextComponent>(node);
-    if (imageComponent) {
-        imageComponent->SetImageFill(GetColor());
-        return;
+  } else if (multiComposedComponent) {
+    std::list<RefPtr<Component>> children =
+        multiComposedComponent->GetChildren();
+    for (const auto &child : children) {
+      SetImageChildColor(child);
     }
-    if (textComponent) {
-        auto textStyle = textComponent->GetTextStyle();
-        textStyle.SetTextColor(GetColor());
-        textComponent->SetTextStyle(std::move(textStyle));
-        return;
-    }
-    if (componentGroup) {
-        std::list<RefPtr<Component>> children = componentGroup->GetChildren();
-        for (const auto& child : children) {
-            SetImageChildColor(child);
-        }
-    } else if (multiComposedComponent) {
-        std::list<RefPtr<Component>> children = multiComposedComponent->GetChildren();
-        for (const auto& child : children) {
-            SetImageChildColor(child);
-        }
-    } else if (composedComponent) {
-        auto child = composedComponent->GetChild();
-        SetImageChildColor(child);
-    } else if (singleChildComponent) {
-        auto child = singleChildComponent->GetChild();
-        SetImageChildColor(child);
-    }
+  } else if (composedComponent) {
+    auto child = composedComponent->GetChild();
+    SetImageChildColor(child);
+  } else if (singleChildComponent) {
+    auto child = singleChildComponent->GetChild();
+    SetImageChildColor(child);
+  }
 }
 
-bool RenderHyperlink::HandleMouseEvent(const MouseEvent& event)
-{
-    return true;
-}
+bool RenderHyperlink::HandleMouseEvent(const MouseEvent &event) { return true; }
 
-void RenderHyperlink::HandleMouseHoverEvent(MouseState mouseState)
-{
-    auto mousestyle = MouseStyle::CreateMouseStyle();
-    auto pipeline = context_.Upgrade();
-    if (!pipeline) {
-        return;
-    }
-    uint32_t windowId = pipeline->GetWindowId();
-    MouseFormat handPointStyle = MouseFormat::HAND_POINTING;
-    MouseFormat defaultStyle = MouseFormat::DEFAULT;
-    if (mouseState == MouseState::HOVER) {
-        mousestyle->SetPointerStyle(windowId, handPointStyle);
-    } else {
-        mousestyle->SetPointerStyle(windowId, defaultStyle);
-    }
+void RenderHyperlink::HandleMouseHoverEvent(MouseState mouseState) {
+  auto mousestyle = MouseStyle::CreateMouseStyle();
+  auto pipeline = context_.Upgrade();
+  if (!pipeline) {
+    return;
+  }
+  uint32_t windowId = pipeline->GetWindowId();
+  MouseFormat handPointStyle = MouseFormat::HAND_POINTING;
+  MouseFormat defaultStyle = MouseFormat::DEFAULT;
+  if (mouseState == MouseState::HOVER) {
+    mousestyle->SetPointerStyle(windowId, handPointStyle);
+  } else {
+    mousestyle->SetPointerStyle(windowId, defaultStyle);
+  }
 }
 
 } // namespace OHOS::Ace

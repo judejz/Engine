@@ -19,36 +19,30 @@
 
 namespace OHOS::Ace {
 
-RenderNodeFactory::~RenderNodeFactory()
-{
-    for (auto it = nodeCache_.begin(); it != nodeCache_.end(); ++it) {
-        delete *it;
-    }
-    nodeCache_.clear();
+RenderNodeFactory::~RenderNodeFactory() {
+  for (auto it = nodeCache_.begin(); it != nodeCache_.end(); ++it) {
+    delete *it;
+  }
+  nodeCache_.clear();
 }
 
-RefPtr<RenderNode> RenderNodeFactory::Get()
-{
-    return GetNodeFromCache();
+RefPtr<RenderNode> RenderNodeFactory::Get() { return GetNodeFromCache(); }
+
+bool RenderNodeFactory::Recycle(RenderNode *node) {
+  if (USE_CACHE && nodeCache_.size() < cacheSize_) {
+    nodeCache_.emplace_back(node);
+    return true;
+  }
+  return false;
 }
 
-bool RenderNodeFactory::Recycle(RenderNode* node)
-{
-    if (USE_CACHE && nodeCache_.size() < cacheSize_) {
-        nodeCache_.emplace_back(node);
-        return true;
-    }
-    return false;
-}
-
-RefPtr<RenderNode> RenderNodeFactory::GetNodeFromCache()
-{
-    if (!nodeCache_.empty()) {
-        auto node = *(nodeCache_.rbegin());
-        nodeCache_.pop_back();
-        return Referenced::Claim(node);
-    }
-    return nullptr;
+RefPtr<RenderNode> RenderNodeFactory::GetNodeFromCache() {
+  if (!nodeCache_.empty()) {
+    auto node = *(nodeCache_.rbegin());
+    nodeCache_.pop_back();
+    return Referenced::Claim(node);
+  }
+  return nullptr;
 }
 
 } // namespace OHOS::Ace

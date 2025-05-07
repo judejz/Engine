@@ -25,140 +25,145 @@ namespace OHOS::Ace::NG {
 constexpr float CHECKBOXGROUP_MARK_STROKEWIDTH_LIMIT_RATIO = 0.25f;
 
 class CheckBoxGroupPaintMethod : public NodePaintMethod {
-    DECLARE_ACE_TYPE(CheckBoxGroupPaintMethod, NodePaintMethod)
+  DECLARE_ACE_TYPE(CheckBoxGroupPaintMethod, NodePaintMethod)
 
 public:
-    explicit CheckBoxGroupPaintMethod(const RefPtr<CheckBoxGroupModifier>& checkboxGroupModifier)
-        : checkboxGroupModifier_(checkboxGroupModifier) {};
+  explicit CheckBoxGroupPaintMethod(
+      const RefPtr<CheckBoxGroupModifier> &checkboxGroupModifier)
+      : checkboxGroupModifier_(checkboxGroupModifier){};
 
-    ~CheckBoxGroupPaintMethod() override = default;
+  ~CheckBoxGroupPaintMethod() override = default;
 
-    RefPtr<Modifier> GetContentModifier(PaintWrapper* /*paintWrapper*/) override
-    {
-        CHECK_NULL_RETURN(checkboxGroupModifier_, nullptr);
-        return checkboxGroupModifier_;
+  RefPtr<Modifier>
+  GetContentModifier(PaintWrapper * /*paintWrapper*/) override {
+    CHECK_NULL_RETURN(checkboxGroupModifier_, nullptr);
+    return checkboxGroupModifier_;
+  }
+
+  void UpdateContentModifier(PaintWrapper *paintWrapper) override {
+    CHECK_NULL_VOID(checkboxGroupModifier_);
+    CHECK_NULL_VOID(paintWrapper);
+    auto paintProperty = DynamicCast<CheckBoxGroupPaintProperty>(
+        paintWrapper->GetPaintProperty());
+    auto size = paintWrapper->GetContentSize();
+    auto offset = paintWrapper->GetContentOffset();
+    float strokePaintSize = size.Width();
+    SetModifierContentType(paintProperty);
+    if (paintProperty->GetCheckBoxGroupCheckMarkSize().has_value()) {
+      if (paintProperty->GetCheckBoxGroupCheckMarkSizeValue().ConvertToPx() >=
+          0) {
+        strokePaintSize =
+            paintProperty->GetCheckBoxGroupCheckMarkSizeValue().ConvertToPx();
+      }
+      if (strokePaintSize > size.Width()) {
+        strokePaintSize = size.Width();
+      }
     }
-
-    void UpdateContentModifier(PaintWrapper* paintWrapper) override
-    {
-        CHECK_NULL_VOID(checkboxGroupModifier_);
-        CHECK_NULL_VOID(paintWrapper);
-        auto paintProperty = DynamicCast<CheckBoxGroupPaintProperty>(paintWrapper->GetPaintProperty());
-        auto size = paintWrapper->GetContentSize();
-        auto offset = paintWrapper->GetContentOffset();
-        float strokePaintSize = size.Width();
-        SetModifierContentType(paintProperty);
-        if (paintProperty->GetCheckBoxGroupCheckMarkSize().has_value()) {
-            if (paintProperty->GetCheckBoxGroupCheckMarkSizeValue().ConvertToPx() >= 0) {
-                strokePaintSize = paintProperty->GetCheckBoxGroupCheckMarkSizeValue().ConvertToPx();
-            }
-            if (strokePaintSize > size.Width()) {
-                strokePaintSize = size.Width();
-            }
-        }
-        checkboxGroupModifier_->SetCheckMarkPaintSize(strokePaintSize);
-        if (paintProperty->GetCheckBoxGroupCheckMarkWidth().has_value()) {
-            auto strokeWidth = paintProperty->GetCheckBoxGroupCheckMarkWidthValue().ConvertToPx();
-            auto strokeLimitByMarkSize = strokePaintSize * CHECKBOXGROUP_MARK_STROKEWIDTH_LIMIT_RATIO;
-            if (strokeWidth > strokeLimitByMarkSize) {
-                strokeWidth = strokeLimitByMarkSize;
-            }
-            checkboxGroupModifier_->SetCheckStroke(strokeWidth);
-        }
-        auto selectStatus = paintProperty->GetSelectStatus();
-
-        checkboxGroupModifier_->SetEnabled(enabled_);
-        checkboxGroupModifier_->SetUiStatus(uiStatus_);
-        checkboxGroupModifier_->SetSelectStatus(selectStatus);
-        checkboxGroupModifier_->SetOffset(offset);
-        checkboxGroupModifier_->SetSize(size);
-        checkboxGroupModifier_->SetTouchHoverAnimationType(touchHoverType_);
-        checkboxGroupModifier_->UpdateAnimatableProperty();
-        auto pipeline = PipelineBase::GetCurrentContext();
-        CHECK_NULL_VOID(pipeline);
-        auto checkboxTheme = pipeline->GetTheme<CheckboxTheme>();
-        auto horizontalPadding = checkboxTheme->GetHotZoneHorizontalPadding().ConvertToPx();
-        auto verticalPadding = checkboxTheme->GetHotZoneVerticalPadding().ConvertToPx();
-        float boundsRectOriginX = offset.GetX() - horizontalPadding;
-        float boundsRectOriginY = offset.GetY() - verticalPadding;
-        float boundsRectWidth = size.Width() + 2 * horizontalPadding;
-        float boundsRectHeight = size.Height() + 2 * verticalPadding;
-        RectF boundsRect(boundsRectOriginX, boundsRectOriginY, boundsRectWidth, boundsRectHeight);
-        checkboxGroupModifier_->SetBoundsRect(boundsRect);
-        SetHoverEffectType(paintProperty);
-        checkboxGroupModifier_->SetInactivePointColor(checkboxTheme->GetInactivePointColor());
+    checkboxGroupModifier_->SetCheckMarkPaintSize(strokePaintSize);
+    if (paintProperty->GetCheckBoxGroupCheckMarkWidth().has_value()) {
+      auto strokeWidth =
+          paintProperty->GetCheckBoxGroupCheckMarkWidthValue().ConvertToPx();
+      auto strokeLimitByMarkSize =
+          strokePaintSize * CHECKBOXGROUP_MARK_STROKEWIDTH_LIMIT_RATIO;
+      if (strokeWidth > strokeLimitByMarkSize) {
+        strokeWidth = strokeLimitByMarkSize;
+      }
+      checkboxGroupModifier_->SetCheckStroke(strokeWidth);
     }
+    auto selectStatus = paintProperty->GetSelectStatus();
 
-    void SetModifierContentType(const RefPtr<CheckBoxGroupPaintProperty>& paintProperty)
-    {
-        CHECK_NULL_VOID(paintProperty);
-        if (paintProperty->GetCheckBoxGroupSelectedColor().has_value()) {
-            checkboxGroupModifier_->SetActiveColor(paintProperty->GetCheckBoxGroupSelectedColor().value());
-        }
-        if (paintProperty->GetCheckBoxGroupUnSelectedColor().has_value()) {
-            checkboxGroupModifier_->SetInactiveColor(paintProperty->GetCheckBoxGroupUnSelectedColor().value());
-        }
-        if (Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE)) {
-            if (paintProperty->HasCheckBoxGroupSelectedStyle()) {
-                checkboxGroupModifier_->SetCheckboxGroupStyle(paintProperty->GetCheckBoxGroupSelectedStyleValue());
-            }
-        }
-        if (paintProperty->GetCheckBoxGroupCheckMarkColor().has_value()) {
-            checkboxGroupModifier_->SetPointColor(paintProperty->GetCheckBoxGroupCheckMarkColor().value());
-        }
-    }
+    checkboxGroupModifier_->SetEnabled(enabled_);
+    checkboxGroupModifier_->SetUiStatus(uiStatus_);
+    checkboxGroupModifier_->SetSelectStatus(selectStatus);
+    checkboxGroupModifier_->SetOffset(offset);
+    checkboxGroupModifier_->SetSize(size);
+    checkboxGroupModifier_->SetTouchHoverAnimationType(touchHoverType_);
+    checkboxGroupModifier_->UpdateAnimatableProperty();
+    auto pipeline = PipelineBase::GetCurrentContext();
+    CHECK_NULL_VOID(pipeline);
+    auto checkboxTheme = pipeline->GetTheme<CheckboxTheme>();
+    auto horizontalPadding =
+        checkboxTheme->GetHotZoneHorizontalPadding().ConvertToPx();
+    auto verticalPadding =
+        checkboxTheme->GetHotZoneVerticalPadding().ConvertToPx();
+    float boundsRectOriginX = offset.GetX() - horizontalPadding;
+    float boundsRectOriginY = offset.GetY() - verticalPadding;
+    float boundsRectWidth = size.Width() + 2 * horizontalPadding;
+    float boundsRectHeight = size.Height() + 2 * verticalPadding;
+    RectF boundsRect(boundsRectOriginX, boundsRectOriginY, boundsRectWidth,
+                     boundsRectHeight);
+    checkboxGroupModifier_->SetBoundsRect(boundsRect);
+    SetHoverEffectType(paintProperty);
+    checkboxGroupModifier_->SetInactivePointColor(
+        checkboxTheme->GetInactivePointColor());
+  }
 
-    void SetHoverEffectType(const RefPtr<CheckBoxGroupPaintProperty>& checkBoxgroupPaintProperty)
-    {
-        auto host = checkBoxgroupPaintProperty->GetHost();
-        CHECK_NULL_VOID(host);
-        auto eventHub = host->GetEventHub<EventHub>();
-        CHECK_NULL_VOID(eventHub);
-        auto inputEventHub = eventHub->GetInputEventHub();
-        HoverEffectType hoverEffectType = HoverEffectType::AUTO;
-        if (inputEventHub) {
-            hoverEffectType = inputEventHub->GetHoverEffect();
-            if (HoverEffectType::UNKNOWN == hoverEffectType || HoverEffectType::OPACITY == hoverEffectType) {
-                hoverEffectType = HoverEffectType::AUTO;
-            }
-            if (checkboxGroupModifier_) {
-                checkboxGroupModifier_->SetHoverEffectType(hoverEffectType);
-            }
-        }
+  void SetModifierContentType(
+      const RefPtr<CheckBoxGroupPaintProperty> &paintProperty) {
+    CHECK_NULL_VOID(paintProperty);
+    if (paintProperty->GetCheckBoxGroupSelectedColor().has_value()) {
+      checkboxGroupModifier_->SetActiveColor(
+          paintProperty->GetCheckBoxGroupSelectedColor().value());
     }
+    if (paintProperty->GetCheckBoxGroupUnSelectedColor().has_value()) {
+      checkboxGroupModifier_->SetInactiveColor(
+          paintProperty->GetCheckBoxGroupUnSelectedColor().value());
+    }
+    if (Container::GreatOrEqualAPITargetVersion(
+            PlatformVersion::VERSION_TWELVE)) {
+      if (paintProperty->HasCheckBoxGroupSelectedStyle()) {
+        checkboxGroupModifier_->SetCheckboxGroupStyle(
+            paintProperty->GetCheckBoxGroupSelectedStyleValue());
+      }
+    }
+    if (paintProperty->GetCheckBoxGroupCheckMarkColor().has_value()) {
+      checkboxGroupModifier_->SetPointColor(
+          paintProperty->GetCheckBoxGroupCheckMarkColor().value());
+    }
+  }
 
-    void SetEnabled(bool enabled)
-    {
-        enabled_ = enabled;
+  void SetHoverEffectType(
+      const RefPtr<CheckBoxGroupPaintProperty> &checkBoxgroupPaintProperty) {
+    auto host = checkBoxgroupPaintProperty->GetHost();
+    CHECK_NULL_VOID(host);
+    auto eventHub = host->GetEventHub<EventHub>();
+    CHECK_NULL_VOID(eventHub);
+    auto inputEventHub = eventHub->GetInputEventHub();
+    HoverEffectType hoverEffectType = HoverEffectType::AUTO;
+    if (inputEventHub) {
+      hoverEffectType = inputEventHub->GetHoverEffect();
+      if (HoverEffectType::UNKNOWN == hoverEffectType ||
+          HoverEffectType::OPACITY == hoverEffectType) {
+        hoverEffectType = HoverEffectType::AUTO;
+      }
+      if (checkboxGroupModifier_) {
+        checkboxGroupModifier_->SetHoverEffectType(hoverEffectType);
+      }
     }
+  }
 
-    void SetUiStatus(const UIStatus uiStatus)
-    {
-        uiStatus_ = uiStatus;
-    }
+  void SetEnabled(bool enabled) { enabled_ = enabled; }
 
-    void SetTouchHoverAnimationType(const TouchHoverAnimationType touchHoverType)
-    {
-        touchHoverType_ = touchHoverType;
-    }
+  void SetUiStatus(const UIStatus uiStatus) { uiStatus_ = uiStatus; }
 
-    void SetHotZoneOffset(OffsetF& hotZoneOffset)
-    {
-        hotZoneOffset_ = hotZoneOffset;
-    }
+  void
+  SetTouchHoverAnimationType(const TouchHoverAnimationType touchHoverType) {
+    touchHoverType_ = touchHoverType;
+  }
 
-    void SetHotZoneSize(SizeF& hotZoneSize)
-    {
-        hotZoneSize_ = hotZoneSize;
-    }
+  void SetHotZoneOffset(OffsetF &hotZoneOffset) {
+    hotZoneOffset_ = hotZoneOffset;
+  }
+
+  void SetHotZoneSize(SizeF &hotZoneSize) { hotZoneSize_ = hotZoneSize; }
 
 private:
-    bool enabled_ = true;
-    UIStatus uiStatus_ = UIStatus::UNSELECTED;
-    OffsetF hotZoneOffset_;
-    SizeF hotZoneSize_;
-    TouchHoverAnimationType touchHoverType_ = TouchHoverAnimationType::NONE;
-    RefPtr<CheckBoxGroupModifier> checkboxGroupModifier_;
+  bool enabled_ = true;
+  UIStatus uiStatus_ = UIStatus::UNSELECTED;
+  OffsetF hotZoneOffset_;
+  SizeF hotZoneSize_;
+  TouchHoverAnimationType touchHoverType_ = TouchHoverAnimationType::NONE;
+  RefPtr<CheckBoxGroupModifier> checkboxGroupModifier_;
 };
 } // namespace OHOS::Ace::NG
 

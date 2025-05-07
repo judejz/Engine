@@ -14,114 +14,113 @@
  */
 
 #include "cj_menu_item_ffi.h"
-#include "core/components_ng/base/view_stack_model.h"
-#include "core/components_ng/base/view_stack_processor.h"
-#include "cj_lambda.h"
 #include "bridge/common/utils/utils.h"
 #include "bridge/declarative_frontend/jsview/models/menu_item_model_impl.h"
+#include "cj_lambda.h"
+#include "core/components_ng/base/view_stack_model.h"
+#include "core/components_ng/base/view_stack_processor.h"
 using namespace OHOS::Ace;
 using namespace OHOS::Ace::Framework;
 
 extern "C" {
-void FfiOHOSAceFrameworkMenuItemCreateByBuilder(void(*builder)())
-{
-    auto builderFunc = CJLambda::Create(builder);
-    RefPtr<NG::UINode> customNode;
-    {
-        ViewStackModel::GetInstance()->NewScope();
-        builderFunc();
-        customNode = AceType::DynamicCast<NG::UINode>(ViewStackModel::GetInstance()->Finish());
-    }
-    MenuItemModel::GetInstance()->Create(customNode);
+void FfiOHOSAceFrameworkMenuItemCreateByBuilder(void (*builder)()) {
+  auto builderFunc = CJLambda::Create(builder);
+  RefPtr<NG::UINode> customNode;
+  {
+    ViewStackModel::GetInstance()->NewScope();
+    builderFunc();
+    customNode = AceType::DynamicCast<NG::UINode>(
+        ViewStackModel::GetInstance()->Finish());
+  }
+  MenuItemModel::GetInstance()->Create(customNode);
 }
 
-void FfiOHOSAceFrameworkMenuItemCreateByOption(const char* startIcon,
-    const char* content, const char* endIcon, const char* labelInfo, void(*builder)())
-{
-    std::string startIconPath = startIcon;
-    std::string contentStr = content;
-    std::string endIconPath = endIcon;
-    std::string labelStr = labelInfo;
-    MenuItemProperties menuItemProps;
-    {
-        ImageSourceInfo imageSourceInfo(startIconPath, "", "");
-        menuItemProps.startIcon = imageSourceInfo;
-    }
-    {
-        ImageSourceInfo imageSourceInfo(endIconPath, "", "");
-        menuItemProps.endIcon = imageSourceInfo;
-    }
-    menuItemProps.content = contentStr;
-    menuItemProps.labelInfo = labelStr;
-    if (builder) {
-        menuItemProps.buildFunc = CJLambda::Create(builder);
-    }
-    MenuItemModel::GetInstance()->Create(menuItemProps);
+void FfiOHOSAceFrameworkMenuItemCreateByOption(const char *startIcon,
+                                               const char *content,
+                                               const char *endIcon,
+                                               const char *labelInfo,
+                                               void (*builder)()) {
+  std::string startIconPath = startIcon;
+  std::string contentStr = content;
+  std::string endIconPath = endIcon;
+  std::string labelStr = labelInfo;
+  MenuItemProperties menuItemProps;
+  {
+    ImageSourceInfo imageSourceInfo(startIconPath, "", "");
+    menuItemProps.startIcon = imageSourceInfo;
+  }
+  {
+    ImageSourceInfo imageSourceInfo(endIconPath, "", "");
+    menuItemProps.endIcon = imageSourceInfo;
+  }
+  menuItemProps.content = contentStr;
+  menuItemProps.labelInfo = labelStr;
+  if (builder) {
+    menuItemProps.buildFunc = CJLambda::Create(builder);
+  }
+  MenuItemModel::GetInstance()->Create(menuItemProps);
 }
 
-void FfiOHOSAceFrameworkMenuItemIsSelected(bool value)
-{
-    MenuItemModel::GetInstance()->SetSelected(value);
+void FfiOHOSAceFrameworkMenuItemIsSelected(bool value) {
+  MenuItemModel::GetInstance()->SetSelected(value);
 }
 
-void FfiOHOSAceFrameworkMenuItemSelectIconByBool(bool value)
-{
-    MenuItemModel::GetInstance()->SetSelectIcon(value);
+void FfiOHOSAceFrameworkMenuItemSelectIconByBool(bool value) {
+  MenuItemModel::GetInstance()->SetSelectIcon(value);
 }
 
-void FfiOHOSAceFrameworkMenuItemSelectIconByResource(const char* value)
-{
-    std::string icon = value;
-    MenuItemModel::GetInstance()->SetSelectIcon(true);
-    MenuItemModel::GetInstance()->SetSelectIconSrc(icon);
+void FfiOHOSAceFrameworkMenuItemSelectIconByResource(const char *value) {
+  std::string icon = value;
+  MenuItemModel::GetInstance()->SetSelectIcon(true);
+  MenuItemModel::GetInstance()->SetSelectIconSrc(icon);
 }
 
-void FfiOHOSAceFrameworkMenuItemContentFont(
-    double size, int32_t unit, const char* weight, const char* family, int32_t style)
-{
-    MenuItemModel::GetInstance()->SetFontStyle(static_cast<FontStyle>(style));
+void FfiOHOSAceFrameworkMenuItemContentFont(double size, int32_t unit,
+                                            const char *weight,
+                                            const char *family, int32_t style) {
+  MenuItemModel::GetInstance()->SetFontStyle(static_cast<FontStyle>(style));
 
-    std::string familyVal = family;
-    auto fontFamilies = ConvertStrToFontFamilies(familyVal);
-    MenuItemModel::GetInstance()->SetFontFamily(fontFamilies);
+  std::string familyVal = family;
+  auto fontFamilies = ConvertStrToFontFamilies(familyVal);
+  MenuItemModel::GetInstance()->SetFontFamily(fontFamilies);
 
-    CalcDimension fontSize = CalcDimension(size, DimensionUnit(unit));
-    MenuItemModel::GetInstance()->SetFontSize(fontSize);
+  CalcDimension fontSize = CalcDimension(size, DimensionUnit(unit));
+  MenuItemModel::GetInstance()->SetFontSize(fontSize);
 
-    std::string weightVal = weight;
-    MenuItemModel::GetInstance()->SetFontWeight(ConvertStrToFontWeight(weightVal));
+  std::string weightVal = weight;
+  MenuItemModel::GetInstance()->SetFontWeight(
+      ConvertStrToFontWeight(weightVal));
 }
 
-void FfiOHOSAceFrameworkMenuItemContentFontColor(uint32_t value)
-{
-    std::optional<Color> color = Color(value);
-    MenuItemModel::GetInstance()->SetFontColor(color);
+void FfiOHOSAceFrameworkMenuItemContentFontColor(uint32_t value) {
+  std::optional<Color> color = Color(value);
+  MenuItemModel::GetInstance()->SetFontColor(color);
 }
 
-void FfiOHOSAceFrameworkMenuItemLabelFont(
-    double size, int32_t unit, const char* weight, const char* family, int32_t style)
-{
-    MenuItemModel::GetInstance()->SetLabelFontStyle(static_cast<FontStyle>(style));
+void FfiOHOSAceFrameworkMenuItemLabelFont(double size, int32_t unit,
+                                          const char *weight,
+                                          const char *family, int32_t style) {
+  MenuItemModel::GetInstance()->SetLabelFontStyle(
+      static_cast<FontStyle>(style));
 
-    std::string familyVal = family;
-    auto fontFamilies = ConvertStrToFontFamilies(familyVal);
-    MenuItemModel::GetInstance()->SetLabelFontFamily(fontFamilies);
+  std::string familyVal = family;
+  auto fontFamilies = ConvertStrToFontFamilies(familyVal);
+  MenuItemModel::GetInstance()->SetLabelFontFamily(fontFamilies);
 
-    CalcDimension fontSize = CalcDimension(size, DimensionUnit(unit));
-    MenuItemModel::GetInstance()->SetLabelFontSize(fontSize);
+  CalcDimension fontSize = CalcDimension(size, DimensionUnit(unit));
+  MenuItemModel::GetInstance()->SetLabelFontSize(fontSize);
 
-    std::string weightVal = weight;
-    MenuItemModel::GetInstance()->SetLabelFontWeight(ConvertStrToFontWeight(weightVal));
+  std::string weightVal = weight;
+  MenuItemModel::GetInstance()->SetLabelFontWeight(
+      ConvertStrToFontWeight(weightVal));
 }
 
-void FfiOHOSAceFrameworkMenuItemLabelFontColor(uint32_t value)
-{
-    std::optional<Color> color = Color(value);
-    MenuItemModel::GetInstance()->SetLabelFontColor(color);
+void FfiOHOSAceFrameworkMenuItemLabelFontColor(uint32_t value) {
+  std::optional<Color> color = Color(value);
+  MenuItemModel::GetInstance()->SetLabelFontColor(color);
 }
 
-void FfiOHOSAceFrameworkMenuItemOnChange(void (*callback)(bool isChecked))
-{
-    MenuItemModel::GetInstance()->SetOnChange(CJLambda::Create(callback));
+void FfiOHOSAceFrameworkMenuItemOnChange(void (*callback)(bool isChecked)) {
+  MenuItemModel::GetInstance()->SetOnChange(CJLambda::Create(callback));
 }
 }

@@ -24,44 +24,48 @@ namespace OHOS::Ace::Framework {
 
 class JSNavigation : public JSContainerBase {
 public:
-    static void Create();
-    static void Create(const JSCallbackInfo& info);
-    static void JSBind(BindingTarget globalObj);
-    static void SetTitleMode(int32_t value);
-    static void SetTitle(const JSCallbackInfo& info);
-    static void SetSubTitle(const std::string& subTitle);
-    static void SetHideTitleBar(bool hide);
-    static void SetHideBackButton(bool hide);
-    static void SetHideToolBar(bool hide);
-    static void SetToolBar(const JSCallbackInfo& info);
-    static void SetToolbarConfiguration(const JSCallbackInfo& info);
-    static void SetMenus(const JSCallbackInfo& info);
-    static void SetMenuCount(int32_t menuCount);
-    static void SetOnTitleModeChanged(const JSCallbackInfo& info);
-    static void SetUsrNavigationMode(const JSCallbackInfo& info);
-    static void SetOnNavigationModeChange(const JSCallbackInfo& info);
-    static void SetNavBarWidth(const JSCallbackInfo& info);
-    static void SetNavBarWidthRange(const JSCallbackInfo& info);
-    static void SetMinContentWidth(const JSCallbackInfo& info);
-    static void SetNavBarPosition(int32_t value);
-    static void SetHideNavBar(bool hide);
-    static void SetBackButtonIcon(const JSCallbackInfo& info);
-    static void SetOnNavBarStateChange(const JSCallbackInfo& info);
-    static void SetNavDestination(const JSCallbackInfo& info);
+  static void Create();
+  static void Create(const JSCallbackInfo &info);
+  static void JSBind(BindingTarget globalObj);
+  static void SetTitleMode(int32_t value);
+  static void SetTitle(const JSCallbackInfo &info);
+  static void SetSubTitle(const std::string &subTitle);
+  static void SetHideTitleBar(bool hide);
+  static void SetHideBackButton(bool hide);
+  static void SetHideToolBar(bool hide);
+  static void SetToolBar(const JSCallbackInfo &info);
+  static void SetToolbarConfiguration(const JSCallbackInfo &info);
+  static void SetMenus(const JSCallbackInfo &info);
+  static void SetMenuCount(int32_t menuCount);
+  static void SetOnTitleModeChanged(const JSCallbackInfo &info);
+  static void SetUsrNavigationMode(const JSCallbackInfo &info);
+  static void SetOnNavigationModeChange(const JSCallbackInfo &info);
+  static void SetNavBarWidth(const JSCallbackInfo &info);
+  static void SetNavBarWidthRange(const JSCallbackInfo &info);
+  static void SetMinContentWidth(const JSCallbackInfo &info);
+  static void SetNavBarPosition(int32_t value);
+  static void SetHideNavBar(bool hide);
+  static void SetBackButtonIcon(const JSCallbackInfo &info);
+  static void SetOnNavBarStateChange(const JSCallbackInfo &info);
+  static void SetNavDestination(const JSCallbackInfo &info);
 
-    static void ParseToolBarItems(const JSCallbackInfo& info, std::list<RefPtr<AceType>>& items);
-    static void ParseBarItems(
-        const JSCallbackInfo& info, const JSRef<JSArray>& jsArray, std::vector<NG::BarItem>& items);
-    static bool ParseCommonTitle(const JSRef<JSObject>& jsObj);
-    static void ParseToolbarItemsConfiguration(
-        const JSCallbackInfo& info, const JSRef<JSArray>& jsArray, std::vector<NG::BarItem>& items);
-    static void ParseSymbolAndIcon(const JSCallbackInfo& info, NG::BarItem& toolBarItem,
-        const JSRef<JSObject>& itemObject);
+  static void ParseToolBarItems(const JSCallbackInfo &info,
+                                std::list<RefPtr<AceType>> &items);
+  static void ParseBarItems(const JSCallbackInfo &info,
+                            const JSRef<JSArray> &jsArray,
+                            std::vector<NG::BarItem> &items);
+  static bool ParseCommonTitle(const JSRef<JSObject> &jsObj);
+  static void ParseToolbarItemsConfiguration(const JSCallbackInfo &info,
+                                             const JSRef<JSArray> &jsArray,
+                                             std::vector<NG::BarItem> &items);
+  static void ParseSymbolAndIcon(const JSCallbackInfo &info,
+                                 NG::BarItem &toolBarItem,
+                                 const JSRef<JSObject> &itemObject);
 
-    static void SetCustomNavContentTransition(const JSCallbackInfo& info);
+  static void SetCustomNavContentTransition(const JSCallbackInfo &info);
 
-    static void SetIgnoreLayoutSafeArea(const JSCallbackInfo& info);
-    static void SetSystemBarStyle(const JSCallbackInfo& info);
+  static void SetIgnoreLayoutSafeArea(const JSCallbackInfo &info);
+  static void SetSystemBarStyle(const JSCallbackInfo &info);
 };
 } // namespace OHOS::Ace::Framework
 

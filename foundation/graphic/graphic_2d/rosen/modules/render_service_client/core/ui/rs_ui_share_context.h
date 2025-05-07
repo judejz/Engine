@@ -26,13 +26,14 @@ namespace OHOS {
 namespace Rosen {
 class RSC_EXPORT RSUIShareContext final {
 public:
-    static RSUIShareContext& GetInstance();
-    ~RSUIShareContext() = default;
-    EGLContext GetRsRenderContext() const;
+  static RSUIShareContext &GetInstance();
+  ~RSUIShareContext() = default;
+  EGLContext GetRsRenderContext() const;
+
 private:
-    RSUIShareContext() = default;
-    RSUIShareContext(const RSUIShareContext&) = delete;
-    RSUIShareContext& operator=(const RSUIShareContext&) = delete;
+  RSUIShareContext() = default;
+  RSUIShareContext(const RSUIShareContext &) = delete;
+  RSUIShareContext &operator=(const RSUIShareContext &) = delete;
 };
 } // namespace Rosen
 } // namespace OHOS

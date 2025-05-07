@@ -18,64 +18,37 @@
 namespace OHOS {
 namespace Media {
 
-std::unique_ptr<PixelMap> PixelMap::Create(const InitializationOptions &opts)
-{
-    return nullptr;
+std::unique_ptr<PixelMap> PixelMap::Create(const InitializationOptions &opts) {
+  return nullptr;
 }
 
-int32_t PixelMap::GetRowBytes()
-{
-    return 0;
-}
+int32_t PixelMap::GetRowBytes() { return 0; }
 
-int32_t PixelMap::GetWidth()
-{
-    return 0;
-}
+int32_t PixelMap::GetWidth() { return 0; }
 
-int32_t PixelMap::GetHeight()
-{
-    return 0;
-}
+int32_t PixelMap::GetHeight() { return 0; }
 
-int32_t PixelMap::GetByteCount()
-{
-    return 0;
-}
+int32_t PixelMap::GetByteCount() { return 0; }
 
-const uint32_t *PixelMap::GetPixel32(int32_t x, int32_t y)
-{
-    return nullptr;
-}
+const uint32_t *PixelMap::GetPixel32(int32_t x, int32_t y) { return nullptr; }
 
-void PixelMap::GetImageInfo(ImageInfo &imageInfo)
-{
-}
+void PixelMap::GetImageInfo(ImageInfo &imageInfo) {}
 
-const uint8_t *PixelMap::GetPixels()
-{
-    return nullptr;
-}
+const uint8_t *PixelMap::GetPixels() { return nullptr; }
 
-AllocatorType PixelMap::GetAllocatorType()
-{
-    return allocatorType_;
-}
+AllocatorType PixelMap::GetAllocatorType() { return allocatorType_; }
 
-PixelMap *PixelMap::Unmarshalling(Parcel &data)
-{
-    return nullptr;
-}
+PixelMap *PixelMap::Unmarshalling(Parcel &data) { return nullptr; }
 
 #ifdef IMAGE_COLORSPACE_FLAG
-void PixelMap::InnerSetColorSpace(const OHOS::ColorManager::ColorSpace &grColorSpace)
-{
-    return;
+void PixelMap::InnerSetColorSpace(
+    const OHOS::ColorManager::ColorSpace &grColorSpace) {
+  return;
 }
 
-OHOS::ColorManager::ColorSpace PixelMap::InnerGetGrColorSpace()
-{
-    return OHOS::ColorManager::ColorSpace(OHOS::ColorManager::ColorSpaceName::SRGB);
+OHOS::ColorManager::ColorSpace PixelMap::InnerGetGrColorSpace() {
+  return OHOS::ColorManager::ColorSpace(
+      OHOS::ColorManager::ColorSpaceName::SRGB);
 }
 #endif
 } // namespace Media

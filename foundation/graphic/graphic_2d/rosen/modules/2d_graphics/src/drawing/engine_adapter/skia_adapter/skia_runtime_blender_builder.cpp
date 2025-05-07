@@ -21,31 +21,30 @@
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
-SkiaRuntimeBlenderBuilder::SkiaRuntimeBlenderBuilder(std::shared_ptr<RuntimeEffect> effect) noexcept
-{
-    auto effectImpl = effect ? effect->GetImpl<SkiaRuntimeEffect>() : nullptr;
-    if (effectImpl != nullptr) {
-        skRuntimeBlendBuilder_ = std::make_shared<SkRuntimeBlendBuilder>(effectImpl->GetRuntimeEffect());
-    }
+SkiaRuntimeBlenderBuilder::SkiaRuntimeBlenderBuilder(
+    std::shared_ptr<RuntimeEffect> effect) noexcept {
+  auto effectImpl = effect ? effect->GetImpl<SkiaRuntimeEffect>() : nullptr;
+  if (effectImpl != nullptr) {
+    skRuntimeBlendBuilder_ =
+        std::make_shared<SkRuntimeBlendBuilder>(effectImpl->GetRuntimeEffect());
+  }
 }
 
-std::shared_ptr<Blender> SkiaRuntimeBlenderBuilder::MakeBlender()
-{
-    if (!skRuntimeBlendBuilder_) {
-        return nullptr;
-    }
-    sk_sp<SkBlender> skBlender = skRuntimeBlendBuilder_->makeBlender();
-    auto blender = std::make_shared<Blender>();
-    blender->GetImpl<SkiaBlender>()->SetSkBlender(skBlender);
-    return blender;
+std::shared_ptr<Blender> SkiaRuntimeBlenderBuilder::MakeBlender() {
+  if (!skRuntimeBlendBuilder_) {
+    return nullptr;
+  }
+  sk_sp<SkBlender> skBlender = skRuntimeBlendBuilder_->makeBlender();
+  auto blender = std::make_shared<Blender>();
+  blender->GetImpl<SkiaBlender>()->SetSkBlender(skBlender);
+  return blender;
 }
 
-void SkiaRuntimeBlenderBuilder::SetUniform(const std::string& name, float val)
-{
-    if (!skRuntimeBlendBuilder_) {
-        return;
-    }
-    skRuntimeBlendBuilder_->uniform(name.c_str()) = val;
+void SkiaRuntimeBlenderBuilder::SetUniform(const std::string &name, float val) {
+  if (!skRuntimeBlendBuilder_) {
+    return;
+  }
+  skRuntimeBlendBuilder_->uniform(name.c_str()) = val;
 }
 } // namespace Drawing
 } // namespace Rosen

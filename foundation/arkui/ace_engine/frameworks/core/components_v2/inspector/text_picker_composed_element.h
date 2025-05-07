@@ -22,21 +22,22 @@
 
 namespace OHOS::Ace::V2 {
 class ACE_EXPORT TextPickerComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(TextPickerComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(TextPickerComposedElement, InspectorComposedElement)
 
 public:
-    explicit TextPickerComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~TextPickerComposedElement() override = default;
+  explicit TextPickerComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~TextPickerComposedElement() override = default;
 
-    void Dump() override;
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
+  void Dump() override;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
 
-    std::string GetDefaultPickerItemHeight() const;
-    std::string GetSelected() const;
-    std::string GetRange() const;
+  std::string GetDefaultPickerItemHeight() const;
+  std::string GetSelected() const;
+  std::string GetRange() const;
 
 private:
-    RefPtr<RenderPickerBase> GetRenderPickerBase() const;
+  RefPtr<RenderPickerBase> GetRenderPickerBase() const;
 };
 } // namespace OHOS::Ace::V2
 

@@ -22,108 +22,109 @@
 #include "core/event/ace_event_handler.h"
 
 namespace OHOS::Ace::Framework {
-void FormModelImpl::Create(const RequestFormInfo& info)
-{
-    RefPtr<FormComponent> form = AceType::MakeRefPtr<OHOS::Ace::FormComponent>();
-    form->SetFormRequestInfo(info);
-    form->SetInspectorTag("FormComponent");
-    ViewStackProcessor::GetInstance()->Push(form, false);
-    auto boxComponent = ViewStackProcessor::GetInstance()->GetBoxComponent();
-    boxComponent->SetMouseAnimationType(HoverAnimationType::SCALE);
+void FormModelImpl::Create(const RequestFormInfo &info) {
+  RefPtr<FormComponent> form = AceType::MakeRefPtr<OHOS::Ace::FormComponent>();
+  form->SetFormRequestInfo(info);
+  form->SetInspectorTag("FormComponent");
+  ViewStackProcessor::GetInstance()->Push(form, false);
+  auto boxComponent = ViewStackProcessor::GetInstance()->GetBoxComponent();
+  boxComponent->SetMouseAnimationType(HoverAnimationType::SCALE);
 }
 
-void FormModelImpl::SetSize(const Dimension& width, const Dimension& height)
-{
-    auto form = AceType::DynamicCast<FormComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    if (form) {
-        form->SetCardSize(width.IsValid() ? width : 0.0_vp, height.IsValid() ? height : 0.0_vp);
-    }
+void FormModelImpl::SetSize(const Dimension &width, const Dimension &height) {
+  auto form = AceType::DynamicCast<FormComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  if (form) {
+    form->SetCardSize(width.IsValid() ? width : 0.0_vp,
+                      height.IsValid() ? height : 0.0_vp);
+  }
 }
 
-void FormModelImpl::SetDimension(int32_t value)
-{
-    auto form = AceType::DynamicCast<FormComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    if (form) {
-        form->SetDimension(value);
-    }
+void FormModelImpl::SetDimension(int32_t value) {
+  auto form = AceType::DynamicCast<FormComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  if (form) {
+    form->SetDimension(value);
+  }
 }
 
-void FormModelImpl::AllowUpdate(bool value)
-{
-    auto form = AceType::DynamicCast<FormComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    if (form) {
-        form->SetAllowUpdate(value);
-    }
+void FormModelImpl::AllowUpdate(bool value) {
+  auto form = AceType::DynamicCast<FormComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  if (form) {
+    form->SetAllowUpdate(value);
+  }
 }
 
 void FormModelImpl::SetVisible(VisibleType visible) {}
 
-void FormModelImpl::SetVisibility(VisibleType visible)
-{
-    auto component = ViewStackProcessor::GetInstance()->GetDisplayComponent();
-    auto display = AceType::DynamicCast<DisplayComponent>(component);
-    display->SetVisible(visible);
+void FormModelImpl::SetVisibility(VisibleType visible) {
+  auto component = ViewStackProcessor::GetInstance()->GetDisplayComponent();
+  auto display = AceType::DynamicCast<DisplayComponent>(component);
+  display->SetVisible(visible);
 }
 
-void FormModelImpl::SetModuleName(const std::string& value)
-{
-    auto form = AceType::DynamicCast<FormComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    if (form) {
-        form->SetModuleName(value);
-    }
+void FormModelImpl::SetModuleName(const std::string &value) {
+  auto form = AceType::DynamicCast<FormComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  if (form) {
+    form->SetModuleName(value);
+  }
 }
 
-void FormModelImpl::SetOnAcquired(std::function<void(const std::string&)>&& onAcquired)
-{
-    auto form = AceType::DynamicCast<FormComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    auto onAppearId = EventMarker(std::move(onAcquired));
-    if (form) {
-        form->SetOnAcquireFormEventId(onAppearId);
-    }
+void FormModelImpl::SetOnAcquired(
+    std::function<void(const std::string &)> &&onAcquired) {
+  auto form = AceType::DynamicCast<FormComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  auto onAppearId = EventMarker(std::move(onAcquired));
+  if (form) {
+    form->SetOnAcquireFormEventId(onAppearId);
+  }
 }
 
-void FormModelImpl::SetOnError(std::function<void(const std::string&)>&& onError)
-{
-    auto form = AceType::DynamicCast<FormComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    auto onErrorId = EventMarker(std::move(onError));
-    if (form) {
-        form->SetOnErrorEventId(onErrorId);
-    }
+void FormModelImpl::SetOnError(
+    std::function<void(const std::string &)> &&onError) {
+  auto form = AceType::DynamicCast<FormComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  auto onErrorId = EventMarker(std::move(onError));
+  if (form) {
+    form->SetOnErrorEventId(onErrorId);
+  }
 }
 
-void FormModelImpl::SetOnUninstall(std::function<void(const std::string&)>&& onUninstall)
-{
-    auto form = AceType::DynamicCast<FormComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    auto onUninstallId = EventMarker(std::move(onUninstall));
-    if (form) {
-        form->SetOnUninstallEventId(onUninstallId);
-    }
+void FormModelImpl::SetOnUninstall(
+    std::function<void(const std::string &)> &&onUninstall) {
+  auto form = AceType::DynamicCast<FormComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  auto onUninstallId = EventMarker(std::move(onUninstall));
+  if (form) {
+    form->SetOnUninstallEventId(onUninstallId);
+  }
 }
 
-void FormModelImpl::SetOnRouter(std::function<void(const std::string&)>&& onRouter)
-{
-    auto form = AceType::DynamicCast<FormComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    auto onRouterId = EventMarker(std::move(onRouter));
-    if (form) {
-        form->SetOnRouterEventId(onRouterId);
-    }
+void FormModelImpl::SetOnRouter(
+    std::function<void(const std::string &)> &&onRouter) {
+  auto form = AceType::DynamicCast<FormComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  auto onRouterId = EventMarker(std::move(onRouter));
+  if (form) {
+    form->SetOnRouterEventId(onRouterId);
+  }
 }
 
-void FormModelImpl::SetOnLoad(std::function<void(const std::string&)>&& onLoad)
-{
-    LOGE("Not support onLoad in old pipeline");
+void FormModelImpl::SetOnLoad(
+    std::function<void(const std::string &)> &&onLoad) {
+  LOGE("Not support onLoad in old pipeline");
 }
 
-void FormModelImpl::SetObscured(const std::vector<ObscuredReasons>& reasons)
-{
-    LOGE("Not support SetObscured in old pipeline");
+void FormModelImpl::SetObscured(const std::vector<ObscuredReasons> &reasons) {
+  LOGE("Not support SetObscured in old pipeline");
 }
 
-int32_t FormModelImpl::RequestPublishFormWithSnapshot(const AAFwk::Want& want,
-    const std::string& formBindingDataStr,
-    std::function<void(int32_t, int64_t&, std::string&)> numCallBack)
-{
-    LOGE("Not support RequestPublishFormWithSnapshot in old pipeline");
-    return 0;
+int32_t FormModelImpl::RequestPublishFormWithSnapshot(
+    const AAFwk::Want &want, const std::string &formBindingDataStr,
+    std::function<void(int32_t, int64_t &, std::string &)> numCallBack) {
+  LOGE("Not support RequestPublishFormWithSnapshot in old pipeline");
+  return 0;
 }
 } // namespace OHOS::Ace::Framework

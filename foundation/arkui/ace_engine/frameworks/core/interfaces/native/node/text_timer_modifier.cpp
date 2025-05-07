@@ -25,196 +25,169 @@
 
 namespace OHOS::Ace::NG {
 constexpr Dimension DEFAULT_FONT_SIZE = Dimension(16.0, DimensionUnit::FP);
-const std::vector<std::string> DEFAULT_FONT_FAMILY = { "HarmonyOS Sans" };
+const std::vector<std::string> DEFAULT_FONT_FAMILY = {"HarmonyOS Sans"};
 const std::string DEFAULT_FORMAT = "HH:mm:ss.SS";
 constexpr Ace::FontWeight DEFAULT_FONT_WEIGHT = Ace::FontWeight::NORMAL;
 
 namespace TextTimerModifier {
-void SetFontColor(ArkUINodeHandle node, ArkUI_Uint32 color)
-{
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
-    CHECK_NULL_VOID(frameNode);
-    TextTimerModelNG::SetFontColor(frameNode, Color(color));
+void SetFontColor(ArkUINodeHandle node, ArkUI_Uint32 color) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  TextTimerModelNG::SetFontColor(frameNode, Color(color));
 }
 
-void ResetFontColor(ArkUINodeHandle node)
-{
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
-    CHECK_NULL_VOID(frameNode);
-    auto pipelineContext = PipelineBase::GetCurrentContext();
-    CHECK_NULL_VOID(pipelineContext);
-    auto theme = pipelineContext->GetTheme<TextTheme>();
-    CHECK_NULL_VOID(theme);
-    TextTimerModelNG::SetFontColor(frameNode, theme->GetTextStyle().GetTextColor());
+void ResetFontColor(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  auto pipelineContext = PipelineBase::GetCurrentContext();
+  CHECK_NULL_VOID(pipelineContext);
+  auto theme = pipelineContext->GetTheme<TextTheme>();
+  CHECK_NULL_VOID(theme);
+  TextTimerModelNG::SetFontColor(frameNode,
+                                 theme->GetTextStyle().GetTextColor());
 }
 
-void SetFontSize(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit)
-{
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
-    CHECK_NULL_VOID(frameNode);
-    TextTimerModelNG::SetFontSize(frameNode, Dimension(value, static_cast<DimensionUnit>(unit)));
+void SetFontSize(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  TextTimerModelNG::SetFontSize(
+      frameNode, Dimension(value, static_cast<DimensionUnit>(unit)));
 }
 
-void ResetFontSize(ArkUINodeHandle node)
-{
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
-    CHECK_NULL_VOID(frameNode);
-    TextTimerModelNG::SetFontSize(frameNode, DEFAULT_FONT_SIZE);
+void ResetFontSize(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  TextTimerModelNG::SetFontSize(frameNode, DEFAULT_FONT_SIZE);
 }
 
-void SetFontStyle(ArkUINodeHandle node, ArkUI_Uint32 value)
-{
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
-    CHECK_NULL_VOID(frameNode);
-    TextTimerModelNG::SetFontStyle(frameNode, static_cast<Ace::FontStyle>(value));
+void SetFontStyle(ArkUINodeHandle node, ArkUI_Uint32 value) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  TextTimerModelNG::SetFontStyle(frameNode, static_cast<Ace::FontStyle>(value));
 }
 
-void ResetFontStyle(ArkUINodeHandle node)
-{
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
-    CHECK_NULL_VOID(frameNode);
-    TextTimerModelNG::SetFontStyle(frameNode, OHOS::Ace::FontStyle::NORMAL);
+void ResetFontStyle(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  TextTimerModelNG::SetFontStyle(frameNode, OHOS::Ace::FontStyle::NORMAL);
 }
 
-void SetFontWeight(ArkUINodeHandle node, ArkUI_CharPtr fontWeight)
-{
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
-    CHECK_NULL_VOID(frameNode);
-    std::string fontWeightStr = fontWeight;
-    TextTimerModelNG::SetFontWeight(frameNode, Framework::ConvertStrToFontWeight(fontWeightStr));
+void SetFontWeight(ArkUINodeHandle node, ArkUI_CharPtr fontWeight) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  std::string fontWeightStr = fontWeight;
+  TextTimerModelNG::SetFontWeight(
+      frameNode, Framework::ConvertStrToFontWeight(fontWeightStr));
 }
 
-void ResetFontWeight(ArkUINodeHandle node)
-{
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
-    CHECK_NULL_VOID(frameNode);
-    TextTimerModelNG::SetFontWeight(frameNode, DEFAULT_FONT_WEIGHT);
+void ResetFontWeight(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  TextTimerModelNG::SetFontWeight(frameNode, DEFAULT_FONT_WEIGHT);
 }
 
-void SetFontFamily(ArkUINodeHandle node, ArkUI_CharPtr fontFamily)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    std::string familiesStr = fontFamily;
-    std::vector<std::string> fontFamilyResult = Framework::ConvertStrToFontFamilies(familiesStr);
-    TextTimerModelNG::SetFontFamily(frameNode, fontFamilyResult);
+void SetFontFamily(ArkUINodeHandle node, ArkUI_CharPtr fontFamily) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  std::string familiesStr = fontFamily;
+  std::vector<std::string> fontFamilyResult =
+      Framework::ConvertStrToFontFamilies(familiesStr);
+  TextTimerModelNG::SetFontFamily(frameNode, fontFamilyResult);
 }
 
-void ResetFontFamily(ArkUINodeHandle node)
-{
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
-    CHECK_NULL_VOID(frameNode);
-    TextTimerModelNG::SetFontFamily(frameNode, DEFAULT_FONT_FAMILY);
+void ResetFontFamily(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  TextTimerModelNG::SetFontFamily(frameNode, DEFAULT_FONT_FAMILY);
 }
 
-void SetFormat(ArkUINodeHandle node, ArkUI_CharPtr format)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    std::string formatStr = format;
-    std::smatch result;
-    std::regex pattern("(([YyMdD]+))");
-    if (std::regex_search(formatStr, result, pattern)) {
-        if (!result.empty()) {
-            formatStr = DEFAULT_FORMAT;
-        }
+void SetFormat(ArkUINodeHandle node, ArkUI_CharPtr format) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  std::string formatStr = format;
+  std::smatch result;
+  std::regex pattern("(([YyMdD]+))");
+  if (std::regex_search(formatStr, result, pattern)) {
+    if (!result.empty()) {
+      formatStr = DEFAULT_FORMAT;
     }
+  }
 
-    std::string target = "HmsS:.";
-    for (auto ch : formatStr) {
-        if (target.find(ch) == std::string::npos) {
-            formatStr = DEFAULT_FORMAT;
-        }
+  std::string target = "HmsS:.";
+  for (auto ch : formatStr) {
+    if (target.find(ch) == std::string::npos) {
+      formatStr = DEFAULT_FORMAT;
     }
+  }
 
-    auto pos = formatStr.find("hh");
-    if (pos != std::string::npos) {
-        formatStr.replace(pos, sizeof("hh") - 1, "HH");
-    }
-    TextTimerModelNG::SetFormat(frameNode, formatStr);
+  auto pos = formatStr.find("hh");
+  if (pos != std::string::npos) {
+    formatStr.replace(pos, sizeof("hh") - 1, "HH");
+  }
+  TextTimerModelNG::SetFormat(frameNode, formatStr);
 }
 
-void ResetFormat(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    TextTimerModelNG::SetFormat(frameNode, DEFAULT_FORMAT);
+void ResetFormat(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  TextTimerModelNG::SetFormat(frameNode, DEFAULT_FORMAT);
 }
 
-void SetTextShadow(ArkUINodeHandle node, struct ArkUITextShadowStruct* shadows, ArkUI_Uint32 length)
-{
-    CHECK_NULL_VOID(shadows);
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    std::vector<Shadow> shadowList(length);
-    for (uint32_t i = 0; i < length; i++) {
-        Shadow shadow;
-        ArkUITextShadowStruct* shadowStruct = shadows + i;
-        shadow.SetBlurRadius(shadowStruct->radius);
-        shadow.SetShadowType(static_cast<ShadowType>(shadowStruct->type));
-        shadow.SetColor(Color(shadowStruct->color));
-        shadow.SetOffsetX(shadowStruct->offsetX);
-        shadow.SetOffsetY(shadowStruct->offsetY);
-        shadow.SetIsFilled(static_cast<bool>(shadowStruct->fill));
-        shadowList.at(i) = shadow;
-    }
-    TextTimerModelNG::SetTextShadow(frameNode, shadowList);
-}
-
-void ResetTextShadow(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
+void SetTextShadow(ArkUINodeHandle node, struct ArkUITextShadowStruct *shadows,
+                   ArkUI_Uint32 length) {
+  CHECK_NULL_VOID(shadows);
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  std::vector<Shadow> shadowList(length);
+  for (uint32_t i = 0; i < length; i++) {
     Shadow shadow;
-    shadow.SetOffsetX(0.0);
-    shadow.SetOffsetY(0.0);
-    TextTimerModelNG::SetTextShadow(frameNode, std::vector<Shadow> { shadow });
+    ArkUITextShadowStruct *shadowStruct = shadows + i;
+    shadow.SetBlurRadius(shadowStruct->radius);
+    shadow.SetShadowType(static_cast<ShadowType>(shadowStruct->type));
+    shadow.SetColor(Color(shadowStruct->color));
+    shadow.SetOffsetX(shadowStruct->offsetX);
+    shadow.SetOffsetY(shadowStruct->offsetY);
+    shadow.SetIsFilled(static_cast<bool>(shadowStruct->fill));
+    shadowList.at(i) = shadow;
+  }
+  TextTimerModelNG::SetTextShadow(frameNode, shadowList);
+}
+
+void ResetTextShadow(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  Shadow shadow;
+  shadow.SetOffsetX(0.0);
+  shadow.SetOffsetY(0.0);
+  TextTimerModelNG::SetTextShadow(frameNode, std::vector<Shadow>{shadow});
 }
 } // namespace TextTimerModifier
 
 namespace NodeModifier {
-const ArkUITextTimerModifier* GetTextTimerModifier()
-{
-    static const ArkUITextTimerModifier modifier = {
-        TextTimerModifier::SetFontColor,
-        TextTimerModifier::ResetFontColor,
-        TextTimerModifier::SetFontSize,
-        TextTimerModifier::ResetFontSize,
-        TextTimerModifier::SetFontStyle,
-        TextTimerModifier::ResetFontStyle,
-        TextTimerModifier::SetFontWeight,
-        TextTimerModifier::ResetFontWeight,
-        TextTimerModifier::SetFontFamily,
-        TextTimerModifier::ResetFontFamily,
-        TextTimerModifier::SetFormat,
-        TextTimerModifier::ResetFormat,
-        TextTimerModifier::SetTextShadow,
-        TextTimerModifier::ResetTextShadow
-    };
+const ArkUITextTimerModifier *GetTextTimerModifier() {
+  static const ArkUITextTimerModifier modifier = {
+      TextTimerModifier::SetFontColor,  TextTimerModifier::ResetFontColor,
+      TextTimerModifier::SetFontSize,   TextTimerModifier::ResetFontSize,
+      TextTimerModifier::SetFontStyle,  TextTimerModifier::ResetFontStyle,
+      TextTimerModifier::SetFontWeight, TextTimerModifier::ResetFontWeight,
+      TextTimerModifier::SetFontFamily, TextTimerModifier::ResetFontFamily,
+      TextTimerModifier::SetFormat,     TextTimerModifier::ResetFormat,
+      TextTimerModifier::SetTextShadow, TextTimerModifier::ResetTextShadow};
 
-    return &modifier;
+  return &modifier;
 }
 
-const CJUITextTimerModifier* GetCJUITextTimerModifier()
-{
-    static const CJUITextTimerModifier modifier = {
-        TextTimerModifier::SetFontColor,
-        TextTimerModifier::ResetFontColor,
-        TextTimerModifier::SetFontSize,
-        TextTimerModifier::ResetFontSize,
-        TextTimerModifier::SetFontStyle,
-        TextTimerModifier::ResetFontStyle,
-        TextTimerModifier::SetFontWeight,
-        TextTimerModifier::ResetFontWeight,
-        TextTimerModifier::SetFontFamily,
-        TextTimerModifier::ResetFontFamily,
-        TextTimerModifier::SetFormat,
-        TextTimerModifier::ResetFormat,
-        TextTimerModifier::SetTextShadow,
-        TextTimerModifier::ResetTextShadow
-    };
+const CJUITextTimerModifier *GetCJUITextTimerModifier() {
+  static const CJUITextTimerModifier modifier = {
+      TextTimerModifier::SetFontColor,  TextTimerModifier::ResetFontColor,
+      TextTimerModifier::SetFontSize,   TextTimerModifier::ResetFontSize,
+      TextTimerModifier::SetFontStyle,  TextTimerModifier::ResetFontStyle,
+      TextTimerModifier::SetFontWeight, TextTimerModifier::ResetFontWeight,
+      TextTimerModifier::SetFontFamily, TextTimerModifier::ResetFontFamily,
+      TextTimerModifier::SetFormat,     TextTimerModifier::ResetFormat,
+      TextTimerModifier::SetTextShadow, TextTimerModifier::ResetTextShadow};
 
-    return &modifier;
+  return &modifier;
 }
 } // namespace NodeModifier
 } // namespace OHOS::Ace::NG

@@ -21,7 +21,7 @@
 namespace OHOS::Ace::Framework {
 class WaterFlowItemModelImpl : public OHOS::Ace::WaterFlowItemModel {
 public:
-    void Create() override;
+  void Create() override;
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_WATER_FLOW_ITEM_MODEL_IMPL_H

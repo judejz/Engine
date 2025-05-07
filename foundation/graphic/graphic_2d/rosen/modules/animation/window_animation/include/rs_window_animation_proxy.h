@@ -24,42 +24,59 @@
 
 namespace OHOS {
 namespace Rosen {
-class RSWindowAnimationProxy : public IRemoteProxy<RSIWindowAnimationController> {
+class RSWindowAnimationProxy
+    : public IRemoteProxy<RSIWindowAnimationController> {
 public:
-    explicit RSWindowAnimationProxy(const sptr<IRemoteObject>& impl);
-    virtual ~RSWindowAnimationProxy() = default;
+  explicit RSWindowAnimationProxy(const sptr<IRemoteObject> &impl);
+  virtual ~RSWindowAnimationProxy() = default;
 
-    void OnStartApp(StartingAppType type, const sptr<RSWindowAnimationTarget>& startingWindowTarget,
-        const sptr<RSIWindowAnimationFinishedCallback>& finishedCallback) override;
+  void OnStartApp(StartingAppType type,
+                  const sptr<RSWindowAnimationTarget> &startingWindowTarget,
+                  const sptr<RSIWindowAnimationFinishedCallback>
+                      &finishedCallback) override;
 
-    void OnAppTransition(const sptr<RSWindowAnimationTarget>& fromWindowTarget,
-        const sptr<RSWindowAnimationTarget>& toWindowTarget,
-        const sptr<RSIWindowAnimationFinishedCallback>& finishedCallback) override;
+  void OnAppTransition(const sptr<RSWindowAnimationTarget> &fromWindowTarget,
+                       const sptr<RSWindowAnimationTarget> &toWindowTarget,
+                       const sptr<RSIWindowAnimationFinishedCallback>
+                           &finishedCallback) override;
 
-    void OnAppBackTransition(const sptr<RSWindowAnimationTarget>& fromWindowTarget,
-        const sptr<RSWindowAnimationTarget>& toWindowTarget,
-        const sptr<RSIWindowAnimationFinishedCallback>& finishedCallback) override;
+  void
+  OnAppBackTransition(const sptr<RSWindowAnimationTarget> &fromWindowTarget,
+                      const sptr<RSWindowAnimationTarget> &toWindowTarget,
+                      const sptr<RSIWindowAnimationFinishedCallback>
+                          &finishedCallback) override;
 
-    void OnMinimizeWindow(const sptr<RSWindowAnimationTarget>& minimizingWindowTarget,
-        const sptr<RSIWindowAnimationFinishedCallback>& finishedCallback) override;
+  void
+  OnMinimizeWindow(const sptr<RSWindowAnimationTarget> &minimizingWindowTarget,
+                   const sptr<RSIWindowAnimationFinishedCallback>
+                       &finishedCallback) override;
 
-    void OnMinimizeAllWindow(std::vector<sptr<RSWindowAnimationTarget>> minimizingWindowsTarget,
-        const sptr<RSIWindowAnimationFinishedCallback>& finishedCallback) override;
+  void OnMinimizeAllWindow(
+      std::vector<sptr<RSWindowAnimationTarget>> minimizingWindowsTarget,
+      const sptr<RSIWindowAnimationFinishedCallback> &finishedCallback)
+      override;
 
-    void OnCloseWindow(const sptr<RSWindowAnimationTarget>& closingWindowTarget,
-        const sptr<RSIWindowAnimationFinishedCallback>& finishedCallback) override;
+  void OnCloseWindow(const sptr<RSWindowAnimationTarget> &closingWindowTarget,
+                     const sptr<RSIWindowAnimationFinishedCallback>
+                         &finishedCallback) override;
 
-    void OnScreenUnlock(const sptr<RSIWindowAnimationFinishedCallback>& finishedCallback) override;
+  void OnScreenUnlock(const sptr<RSIWindowAnimationFinishedCallback>
+                          &finishedCallback) override;
 
-    void OnWindowAnimationTargetsUpdate(const sptr<RSWindowAnimationTarget>& fullScreenWindowTarget,
-        const std::vector<sptr<RSWindowAnimationTarget>>& floatingWindowTargets) override;
+  void OnWindowAnimationTargetsUpdate(
+      const sptr<RSWindowAnimationTarget> &fullScreenWindowTarget,
+      const std::vector<sptr<RSWindowAnimationTarget>> &floatingWindowTargets)
+      override;
 
-    void OnWallpaperUpdate(const sptr<RSWindowAnimationTarget>& wallpaperTarget) override;
+  void OnWallpaperUpdate(
+      const sptr<RSWindowAnimationTarget> &wallpaperTarget) override;
+
 private:
-    bool WriteInterfaceToken(MessageParcel& data);
-    bool WriteTargetAndCallback(MessageParcel& data, const sptr<RSWindowAnimationTarget>& windowTarget,
-        const sptr<RSIWindowAnimationFinishedCallback>& finishedCallback);
-    static inline BrokerDelegator<RSWindowAnimationProxy> delegator_;
+  bool WriteInterfaceToken(MessageParcel &data);
+  bool WriteTargetAndCallback(
+      MessageParcel &data, const sptr<RSWindowAnimationTarget> &windowTarget,
+      const sptr<RSIWindowAnimationFinishedCallback> &finishedCallback);
+  static inline BrokerDelegator<RSWindowAnimationProxy> delegator_;
 };
 } // namespace Rosen
 } // namespace OHOS

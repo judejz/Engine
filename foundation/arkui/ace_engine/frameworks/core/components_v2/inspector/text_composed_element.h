@@ -24,43 +24,43 @@
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT TextComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(TextComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(TextComposedElement, InspectorComposedElement)
 
 public:
-    explicit TextComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~TextComposedElement() override = default;
+  explicit TextComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~TextComposedElement() override = default;
 
-    void Dump() override;
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
-    AceType::IdType GetTargetTypeId() const override
-    {
-        return TextElement::TypeId();
-    }
+  void Dump() override;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
+  AceType::IdType GetTargetTypeId() const override {
+    return TextElement::TypeId();
+  }
 
-    std::string GetData() const;
-    std::string GetTextAlign() const;
-    std::string GetTextOverflow() const;
-    std::string GetTextDecoration() const;
-    std::string GetTextCase() const;
-    std::string GetTextFontColor() const;
-    std::string GetTextFontStyle() const;
-    std::string GetTextFontWeight() const;
-    std::string GetTextFontFamily() const;
+  std::string GetData() const;
+  std::string GetTextAlign() const;
+  std::string GetTextOverflow() const;
+  std::string GetTextDecoration() const;
+  std::string GetTextCase() const;
+  std::string GetTextFontColor() const;
+  std::string GetTextFontStyle() const;
+  std::string GetTextFontWeight() const;
+  std::string GetTextFontFamily() const;
 
-    std::string GetMaxLines() const;
-    std::string GetLineHeight() const;
-    std::string GetBaseLineOffset() const;
-    std::string GetTextFontSize() const;
-    std::string GetWidth() const override;
-    std::string GetHeight() const override;
-    RefPtr<Element> GetRenderElement() const override
-    {
-        return GetContentElement<TextElement>(TextElement::TypeId());
-    }
+  std::string GetMaxLines() const;
+  std::string GetLineHeight() const;
+  std::string GetBaseLineOffset() const;
+  std::string GetTextFontSize() const;
+  std::string GetWidth() const override;
+  std::string GetHeight() const override;
+  RefPtr<Element> GetRenderElement() const override {
+    return GetContentElement<TextElement>(TextElement::TypeId());
+  }
 
 private:
-    RefPtr<RenderText> GetRenderText() const;
-    std::string ConvertFontFamily(const std::vector<std::string>& fontFamily) const;
+  RefPtr<RenderText> GetRenderText() const;
+  std::string
+  ConvertFontFamily(const std::vector<std::string> &fontFamily) const;
 };
 
 } // namespace OHOS::Ace::V2

@@ -23,41 +23,44 @@
 namespace OHOS {
 namespace AbilityRuntime {
 namespace {
-uint64_t GetNowTime()
-{
-    auto now = std::chrono::system_clock::now();
-    return std::chrono::duration_cast<std::chrono::microseconds>(now.time_since_epoch()).count();
+uint64_t GetNowTime() {
+  auto now = std::chrono::system_clock::now();
+  return std::chrono::duration_cast<std::chrono::microseconds>(
+             now.time_since_epoch())
+      .count();
 }
+} // namespace
+JsModuleReader::JsModuleReader(const std::string &bundleName)
+    : bundleName_(bundleName) {}
+
+bool JsModuleReader::operator()(const std::string &inputPath, uint8_t **buff,
+                                size_t *buffSize, std::string &errorMsg) {
+  HILOG_INFO("Begin: %{private}s, time is: %{public}ld.", inputPath.c_str(),
+             GetNowTime());
+  if (inputPath.empty() || buff == nullptr || buffSize == nullptr) {
+    HILOG_ERROR("Invalid param");
+    return false;
+  }
+  moduleBuffer_.clear();
+  std::string moduleName = GetModuleName(inputPath);
+  std::string modulePath;
+  moduleBuffer_ = Platform::StageAssetManager::GetInstance()->GetModuleBuffer(
+      moduleName, modulePath, true);
+  if (moduleBuffer_.empty()) {
+    errorMsg = "modulePath:" + modulePath;
+    HILOG_ERROR("GetModuleBuffer failed.");
+    return false;
+  }
+  Platform::AppMain::GetInstance()->ParseHspModuleJson(moduleName);
+
+  *buff = moduleBuffer_.data();
+  *buffSize = moduleBuffer_.size();
+  HILOG_INFO("End, time is: %{public}ld.", GetNowTime());
+  return true;
 }
-JsModuleReader::JsModuleReader(const std::string& bundleName) : bundleName_(bundleName) {}
 
-bool JsModuleReader::operator()(const std::string& inputPath, uint8_t** buff, size_t* buffSize, std::string& errorMsg)
-{
-    HILOG_INFO("Begin: %{private}s, time is: %{public}ld.", inputPath.c_str(), GetNowTime());
-    if (inputPath.empty() || buff == nullptr || buffSize == nullptr) {
-        HILOG_ERROR("Invalid param");
-        return false;
-    }
-    moduleBuffer_.clear();
-    std::string moduleName = GetModuleName(inputPath);
-    std::string modulePath;
-    moduleBuffer_ = Platform::StageAssetManager::GetInstance()->GetModuleBuffer(moduleName, modulePath, true);
-    if (moduleBuffer_.empty()) {
-        errorMsg = "modulePath:" + modulePath;
-        HILOG_ERROR("GetModuleBuffer failed.");
-        return false;
-    }
-    Platform::AppMain::GetInstance()->ParseHspModuleJson(moduleName);
-
-    *buff = moduleBuffer_.data();
-    *buffSize = moduleBuffer_.size();
-    HILOG_INFO("End, time is: %{public}ld.", GetNowTime());
-    return true;
-}
-
-std::string JsModuleReader::GetModuleName(const std::string& inputPath) const
-{
-    return inputPath.substr(inputPath.find_last_of("/") + 1);
+std::string JsModuleReader::GetModuleName(const std::string &inputPath) const {
+  return inputPath.substr(inputPath.find_last_of("/") + 1);
 }
 
 } // namespace AbilityRuntime

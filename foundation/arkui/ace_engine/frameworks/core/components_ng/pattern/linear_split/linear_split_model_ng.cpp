@@ -20,8 +20,8 @@
 #include "base/memory/referenced.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/base/view_stack_processor.h"
-#include "core/components_ng/pattern/linear_split/linear_split_pattern.h"
 #include "core/components_ng/pattern/linear_split/linear_split_layout_property.h"
+#include "core/components_ng/pattern/linear_split/linear_split_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
 namespace OHOS::Ace {
@@ -29,59 +29,62 @@ namespace OHOS::Ace {
 std::unique_ptr<LinearSplitModel> LinearSplitModel::instance_ = nullptr;
 std::mutex LinearSplitModel::mutex_;
 
-LinearSplitModel* LinearSplitModel::GetInstance()
-{
+LinearSplitModel *LinearSplitModel::GetInstance() {
+  if (!instance_) {
+    std::lock_guard<std::mutex> lock(mutex_);
     if (!instance_) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (!instance_) {
 #ifdef NG_BUILD
-            instance_.reset(new NG::LinearSplitModelNG());
+      instance_.reset(new NG::LinearSplitModelNG());
 #else
-            if (Container::IsCurrentUseNewPipeline()) {
-                instance_.reset(new NG::LinearSplitModelNG());
-            } else {
-                instance_.reset(new Framework::LinearSplitModelImpl());
-            }
+      if (Container::IsCurrentUseNewPipeline()) {
+        instance_.reset(new NG::LinearSplitModelNG());
+      } else {
+        instance_.reset(new Framework::LinearSplitModelImpl());
+      }
 #endif
-        }
     }
-    return instance_.get();
+  }
+  return instance_.get();
 }
 
 } // namespace OHOS::Ace
 
 namespace OHOS::Ace::NG {
-void LinearSplitModelNG::Create(SplitType splitType)
-{
-    std::string tag = splitType == SplitType::ROW_SPLIT ? V2::ROW_SPLIT_ETS_TAG : V2::COLUMN_SPLIT_ETS_TAG;
-    auto* stack = ViewStackProcessor::GetInstance();
-    int32_t nodeId = (stack == nullptr ? 0 : stack->ClaimNodeId());
-    ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", tag.c_str(), nodeId);
-    auto frameNode = FrameNode::GetOrCreateFrameNode(
-        tag, nodeId, [splitType]() { return AceType::MakeRefPtr<LinearSplitPattern>(splitType); });
-    stack->Push(frameNode);
-    ACE_UPDATE_RENDER_CONTEXT(ClipEdge, true);
+void LinearSplitModelNG::Create(SplitType splitType) {
+  std::string tag = splitType == SplitType::ROW_SPLIT
+                        ? V2::ROW_SPLIT_ETS_TAG
+                        : V2::COLUMN_SPLIT_ETS_TAG;
+  auto *stack = ViewStackProcessor::GetInstance();
+  int32_t nodeId = (stack == nullptr ? 0 : stack->ClaimNodeId());
+  ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", tag.c_str(), nodeId);
+  auto frameNode = FrameNode::GetOrCreateFrameNode(tag, nodeId, [splitType]() {
+    return AceType::MakeRefPtr<LinearSplitPattern>(splitType);
+  });
+  stack->Push(frameNode);
+  ACE_UPDATE_RENDER_CONTEXT(ClipEdge, true);
 }
 
-void LinearSplitModelNG::SetResizable(NG::SplitType splitType, bool resizable)
-{
-    ACE_UPDATE_LAYOUT_PROPERTY(LinearSplitLayoutProperty, Resizable, resizable);
+void LinearSplitModelNG::SetResizable(NG::SplitType splitType, bool resizable) {
+  ACE_UPDATE_LAYOUT_PROPERTY(LinearSplitLayoutProperty, Resizable, resizable);
 }
 
-void LinearSplitModelNG::SetDivider(NG::SplitType splitType, const ItemDivider& divider)
-{
-    ACE_UPDATE_LAYOUT_PROPERTY(LinearSplitLayoutProperty, Divider, divider);
+void LinearSplitModelNG::SetDivider(NG::SplitType splitType,
+                                    const ItemDivider &divider) {
+  ACE_UPDATE_LAYOUT_PROPERTY(LinearSplitLayoutProperty, Divider, divider);
 }
 
-void LinearSplitModelNG::SetResizable(FrameNode* frameNode, NG::SplitType splitType, bool resizable)
-{
-    CHECK_NULL_VOID(frameNode);
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(LinearSplitLayoutProperty, Resizable, resizable, frameNode);
+void LinearSplitModelNG::SetResizable(FrameNode *frameNode,
+                                      NG::SplitType splitType, bool resizable) {
+  CHECK_NULL_VOID(frameNode);
+  ACE_UPDATE_NODE_LAYOUT_PROPERTY(LinearSplitLayoutProperty, Resizable,
+                                  resizable, frameNode);
 }
-void LinearSplitModelNG::SetDivider(FrameNode* frameNode, NG::SplitType splitType, const ItemDivider& divider)
-{
-    CHECK_NULL_VOID(frameNode);
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(LinearSplitLayoutProperty, Divider, divider, frameNode);
+void LinearSplitModelNG::SetDivider(FrameNode *frameNode,
+                                    NG::SplitType splitType,
+                                    const ItemDivider &divider) {
+  CHECK_NULL_VOID(frameNode);
+  ACE_UPDATE_NODE_LAYOUT_PROPERTY(LinearSplitLayoutProperty, Divider, divider,
+                                  frameNode);
 }
-}
+} // namespace OHOS::Ace::NG
 // namespace OHOS::Ace::NG

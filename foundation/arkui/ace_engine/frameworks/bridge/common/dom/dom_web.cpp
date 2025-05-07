@@ -22,18 +22,17 @@
 
 namespace OHOS::Ace::Framework {
 
-DOMWeb::DOMWeb(NodeId nodeId, const std::string& nodeName) : DOMNode(nodeId, nodeName)
-{
-    webChild_ = AceType::MakeRefPtr<WebComponent>(nodeName);
+DOMWeb::DOMWeb(NodeId nodeId, const std::string &nodeName)
+    : DOMNode(nodeId, nodeName) {
+  webChild_ = AceType::MakeRefPtr<WebComponent>(nodeName);
 }
 
-void DOMWeb::PrepareSpecializedComponent()
-{
-    auto webDeclaration = AceType::DynamicCast<WebDeclaration>(declaration_);
-    if (!webDeclaration) {
-        return;
-    }
-    webChild_->SetDeclaration(webDeclaration);
+void DOMWeb::PrepareSpecializedComponent() {
+  auto webDeclaration = AceType::DynamicCast<WebDeclaration>(declaration_);
+  if (!webDeclaration) {
+    return;
+  }
+  webChild_->SetDeclaration(webDeclaration);
 }
 
 } // namespace OHOS::Ace::Framework

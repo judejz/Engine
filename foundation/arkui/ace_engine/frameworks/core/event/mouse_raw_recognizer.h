@@ -23,81 +23,61 @@
 namespace OHOS::Ace {
 
 class MouseEventInfo : public BaseEventInfo {
-    DECLARE_RELATIONSHIP_OF_CLASSES(MouseEventInfo, BaseEventInfo);
+  DECLARE_RELATIONSHIP_OF_CLASSES(MouseEventInfo, BaseEventInfo);
 
 public:
-    explicit MouseEventInfo(const std::string& type) : BaseEventInfo(type) {}
-    ~MouseEventInfo() override = default;
+  explicit MouseEventInfo(const std::string &type) : BaseEventInfo(type) {}
+  ~MouseEventInfo() override = default;
 
-    void SetMouseLocationInfo(const MouseEvent& event)
-    {
-        localMouse_ = event;
-    }
-    void SetMouseGlobalInfo(const MouseEvent& event)
-    {
-        globalMouse_ = event;
-    }
+  void SetMouseLocationInfo(const MouseEvent &event) { localMouse_ = event; }
+  void SetMouseGlobalInfo(const MouseEvent &event) { globalMouse_ = event; }
 
-    const MouseEvent& GetGlobalMouse() const
-    {
-        return globalMouse_;
-    }
-    const MouseEvent& GetLocalMouse() const
-    {
-        return localMouse_;
-    }
+  const MouseEvent &GetGlobalMouse() const { return globalMouse_; }
+  const MouseEvent &GetLocalMouse() const { return localMouse_; }
 
 private:
-    MouseEvent localMouse_;
-    MouseEvent globalMouse_;
+  MouseEvent localMouse_;
+  MouseEvent globalMouse_;
 };
 
-using MouseCallback = std::function<void(const MouseEventInfo&)>;
+using MouseCallback = std::function<void(const MouseEventInfo &)>;
 using MouseHoverCallback = std::function<void()>;
-using OnHoverCallback = std::function<void(bool, HoverInfo& info)>;
+using OnHoverCallback = std::function<void(bool, HoverInfo &info)>;
 
 class MouseRawRecognizer : public virtual AceType {
-    DECLARE_ACE_TYPE(MouseRawRecognizer, AceType);
+  DECLARE_ACE_TYPE(MouseRawRecognizer, AceType);
 
 public:
-    void HandleEvent(const MouseEvent& event);
-    void HandleHoverEvent(MouseState mouseState);
+  void HandleEvent(const MouseEvent &event);
+  void HandleHoverEvent(MouseState mouseState);
 
-    void SetOnMouse(const MouseCallback& onMouse)
-    {
-        onMouse_ = onMouse;
-    }
+  void SetOnMouse(const MouseCallback &onMouse) { onMouse_ = onMouse; }
 
-    void SetOnMouseHover(const MouseHoverCallback& onMouseHover)
-    {
-        onMouseHover_ = onMouseHover;
-    }
+  void SetOnMouseHover(const MouseHoverCallback &onMouseHover) {
+    onMouseHover_ = onMouseHover;
+  }
 
-    void SetOnHover(const OnHoverCallback& onHover)
-    {
-        onHover_ = onHover;
-    }
+  void SetOnHover(const OnHoverCallback &onHover) { onHover_ = onHover; }
 
-    void SetOnMouseHoverExit(const MouseHoverCallback& onMouseHoverExit)
-    {
-        onMouseHoverExit_ = onMouseHoverExit;
-    }
+  void SetOnMouseHoverExit(const MouseHoverCallback &onMouseHoverExit) {
+    onMouseHoverExit_ = onMouseHoverExit;
+  }
 
-    // Coordinate offset is used to calculate the local location of the mouse point in the render node.
-    void SetCoordinateOffset(const Offset& coordinateOffset)
-    {
-        coordinateOffset_ = coordinateOffset;
-    }
+  // Coordinate offset is used to calculate the local location of the mouse
+  // point in the render node.
+  void SetCoordinateOffset(const Offset &coordinateOffset) {
+    coordinateOffset_ = coordinateOffset;
+  }
 
 private:
-    MouseEventInfo CreateMouseEventInfo(const MouseEvent& event) const;
+  MouseEventInfo CreateMouseEventInfo(const MouseEvent &event) const;
 
-    MouseCallback onMouse_;
-    Offset coordinateOffset_;
-    MouseEvent lastEvent_;
-    MouseHoverCallback onMouseHover_;
-    MouseHoverCallback onMouseHoverExit_;
-    OnHoverCallback onHover_;
+  MouseCallback onMouse_;
+  Offset coordinateOffset_;
+  MouseEvent lastEvent_;
+  MouseHoverCallback onMouseHover_;
+  MouseHoverCallback onMouseHoverExit_;
+  OnHoverCallback onHover_;
 };
 
 using MouseRawResult = std::list<RefPtr<MouseRawRecognizer>>;

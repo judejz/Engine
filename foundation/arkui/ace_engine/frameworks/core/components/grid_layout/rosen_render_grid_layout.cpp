@@ -20,108 +20,111 @@
 
 namespace OHOS::Ace {
 
-void RosenRenderGridLayout::Update(const RefPtr<Component>& component)
-{
-    RenderGridLayout::Update(component);
-    auto rsNode = GetRSNode();
-    if (rsNode == nullptr) {
-        return;
-    }
-    rsNode->SetClipToFrame(true);
+void RosenRenderGridLayout::Update(const RefPtr<Component> &component) {
+  RenderGridLayout::Update(component);
+  auto rsNode = GetRSNode();
+  if (rsNode == nullptr) {
+    return;
+  }
+  rsNode->SetClipToFrame(true);
 }
 
-void RosenRenderGridLayout::Paint(RenderContext& context, const Offset& offset)
-{
-    for (const auto& child : GetChildren()) {
-        auto gridLayoutItem = FindChildOfClass<RenderGridLayoutItem>(child);
-        if (gridLayoutItem && gridLayoutItem->IsSelected()) {
-            PaintItemZone(context, child->GetPaintRect());
-        }
-        PaintChild(child, context, offset);
+void RosenRenderGridLayout::Paint(RenderContext &context,
+                                  const Offset &offset) {
+  for (const auto &child : GetChildren()) {
+    auto gridLayoutItem = FindChildOfClass<RenderGridLayoutItem>(child);
+    if (gridLayoutItem && gridLayoutItem->IsSelected()) {
+      PaintItemZone(context, child->GetPaintRect());
     }
-    PaintSelectedZone(context);
+    PaintChild(child, context, offset);
+  }
+  PaintSelectedZone(context);
 }
 
-void RosenRenderGridLayout::PaintSelectedZone(RenderContext& context)
-{
-    auto canvas = static_cast<RosenRenderContext*>(&context)->GetCanvas();
-    if (canvas == nullptr) {
-        LOGE("skia canvas is null");
-        return;
-    }
+void RosenRenderGridLayout::PaintSelectedZone(RenderContext &context) {
+  auto canvas = static_cast<RosenRenderContext *>(&context)->GetCanvas();
+  if (canvas == nullptr) {
+    LOGE("skia canvas is null");
+    return;
+  }
 
 #ifndef USE_ROSEN_DRAWING
-    SkRect skRect = SkRect::MakeXYWH(mouseStartOffset_.GetX(), mouseStartOffset_.GetY(),
-        mouseEndOffset_.GetX()-mouseStartOffset_.GetX(), mouseEndOffset_.GetY()-mouseStartOffset_.GetY());
+  SkRect skRect =
+      SkRect::MakeXYWH(mouseStartOffset_.GetX(), mouseStartOffset_.GetY(),
+                       mouseEndOffset_.GetX() - mouseStartOffset_.GetX(),
+                       mouseEndOffset_.GetY() - mouseStartOffset_.GetY());
 
-    SkPaint fillGeometry;
-    fillGeometry.setAntiAlias(true);
-    fillGeometry.setStyle(SkPaint::Style::kFill_Style);
-    fillGeometry.setColor(0x1A000000);
+  SkPaint fillGeometry;
+  fillGeometry.setAntiAlias(true);
+  fillGeometry.setStyle(SkPaint::Style::kFill_Style);
+  fillGeometry.setColor(0x1A000000);
 
-    SkPaint strokeGeometry;
-    strokeGeometry.setAntiAlias(true);
-    strokeGeometry.setStyle(SkPaint::Style::kStroke_Style);
-    strokeGeometry.setColor(0x33FFFFFF);
-    strokeGeometry.setStrokeWidth(NormalizeToPx(1.0_vp));
+  SkPaint strokeGeometry;
+  strokeGeometry.setAntiAlias(true);
+  strokeGeometry.setStyle(SkPaint::Style::kStroke_Style);
+  strokeGeometry.setColor(0x33FFFFFF);
+  strokeGeometry.setStrokeWidth(NormalizeToPx(1.0_vp));
 
-    canvas->drawRect(skRect, fillGeometry);
-    canvas->drawRect(skRect, strokeGeometry);
+  canvas->drawRect(skRect, fillGeometry);
+  canvas->drawRect(skRect, strokeGeometry);
 #else
-    RSRect rect = RSRect(mouseStartOffset_.GetX(), mouseStartOffset_.GetY(),
-        mouseEndOffset_.GetX(), mouseEndOffset_.GetY());
-    RSBrush fillGeometry;
-    fillGeometry.SetAntiAlias(true);
-    fillGeometry.SetColor(0x1A000000);
+  RSRect rect = RSRect(mouseStartOffset_.GetX(), mouseStartOffset_.GetY(),
+                       mouseEndOffset_.GetX(), mouseEndOffset_.GetY());
+  RSBrush fillGeometry;
+  fillGeometry.SetAntiAlias(true);
+  fillGeometry.SetColor(0x1A000000);
 
-    RSPen strokeGeometry;
-    strokeGeometry.SetAntiAlias(true);
-    strokeGeometry.SetColor(0x33FFFFFF);
-    strokeGeometry.SetWidth(NormalizeToPx(1.0_vp));
+  RSPen strokeGeometry;
+  strokeGeometry.SetAntiAlias(true);
+  strokeGeometry.SetColor(0x33FFFFFF);
+  strokeGeometry.SetWidth(NormalizeToPx(1.0_vp));
 
-    canvas->AttachBrush(fillGeometry);
-    canvas->DrawRect(rect);
-    canvas->DetachBrush();
+  canvas->AttachBrush(fillGeometry);
+  canvas->DrawRect(rect);
+  canvas->DetachBrush();
 
-    canvas->AttachPen(strokeGeometry);
-    canvas->DrawRect(rect);
-    canvas->DetachPen();
+  canvas->AttachPen(strokeGeometry);
+  canvas->DrawRect(rect);
+  canvas->DetachPen();
 #endif
 }
 
-void RosenRenderGridLayout::PaintItemZone(RenderContext& context, const Rect& paintRect)
-{
-    auto canvas = static_cast<RosenRenderContext*>(&context)->GetCanvas();
-    if (canvas == nullptr) {
+void RosenRenderGridLayout::PaintItemZone(RenderContext &context,
+                                          const Rect &paintRect) {
+  auto canvas = static_cast<RosenRenderContext *>(&context)->GetCanvas();
+  if (canvas == nullptr) {
 #ifndef USE_ROSEN_DRAWING
-        LOGE("skia canvas is null");
+    LOGE("skia canvas is null");
 #else
-        LOGE("Drawing canvas is null");
+    LOGE("Drawing canvas is null");
 #endif
-        return;
-    }
+    return;
+  }
 
 #ifndef USE_ROSEN_DRAWING
-    SkRect skRect = SkRect::MakeXYWH(paintRect.GetOffset().GetX(), paintRect.GetOffset().GetY(),
-        paintRect.Width(), paintRect.Height());
+  SkRect skRect = SkRect::MakeXYWH(paintRect.GetOffset().GetX(),
+                                   paintRect.GetOffset().GetY(),
+                                   paintRect.Width(), paintRect.Height());
 
-    SkPaint fillGeometry;
-    fillGeometry.setAntiAlias(true);
-    fillGeometry.setStyle(SkPaint::Style::kFill_Style);
-    fillGeometry.setColor(0x1A0A59f7);
+  SkPaint fillGeometry;
+  fillGeometry.setAntiAlias(true);
+  fillGeometry.setStyle(SkPaint::Style::kFill_Style);
+  fillGeometry.setColor(0x1A0A59f7);
 
-    canvas->drawRect(skRect, fillGeometry);
+  canvas->drawRect(skRect, fillGeometry);
 #else
-    RSRect rect = RSRect(paintRect.GetOffset().GetX(), paintRect.GetOffset().GetY(),
-        paintRect.Width() + paintRect.GetOffset().GetX(), paintRect.Height() + paintRect.GetOffset().GetY());
+  RSRect rect =
+      RSRect(paintRect.GetOffset().GetX(), paintRect.GetOffset().GetY(),
+             paintRect.Width() + paintRect.GetOffset().GetX(),
+             paintRect.Height() + paintRect.GetOffset().GetY());
 
-    RSBrush fillGeometry;
-    fillGeometry.SetAntiAlias(true);
-    fillGeometry.SetColor(0x1A0A59f7);
+  RSBrush fillGeometry;
+  fillGeometry.SetAntiAlias(true);
+  fillGeometry.SetColor(0x1A0A59f7);
 
-    canvas->AttachBrush(fillGeometry);
-    canvas->DrawRect(rect);
-    canvas->DetachBrush();
+  canvas->AttachBrush(fillGeometry);
+  canvas->DrawRect(rect);
+  canvas->DetachBrush();
 #endif
 }
 

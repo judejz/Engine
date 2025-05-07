@@ -26,26 +26,24 @@
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
-void SystemPropertiesFuzzTest000(const uint8_t* data, size_t size)
-{
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+void SystemPropertiesFuzzTest000(const uint8_t *data, size_t size) {
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    SystemProperties::GetGpuApiType();
-    SystemProperties::GetHMSymbolEnable();
-    SystemProperties::GetSystemGraphicGpuType();
+  SystemProperties::GetGpuApiType();
+  SystemProperties::GetHMSymbolEnable();
+  SystemProperties::GetSystemGraphicGpuType();
 }
 } // namespace Drawing
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::Drawing::SystemPropertiesFuzzTest000(data, size);
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::Drawing::SystemPropertiesFuzzTest000(data, size);
 
-    return 0;
+  return 0;
 }

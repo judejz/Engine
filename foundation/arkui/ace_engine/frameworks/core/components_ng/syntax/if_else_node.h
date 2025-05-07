@@ -25,42 +25,36 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT IfElseNode : public UINode {
-    DECLARE_ACE_TYPE(IfElseNode, UINode);
+  DECLARE_ACE_TYPE(IfElseNode, UINode);
 
 public:
-    static RefPtr<IfElseNode> GetOrCreateIfElseNode(int32_t nodeId);
+  static RefPtr<IfElseNode> GetOrCreateIfElseNode(int32_t nodeId);
 
-    explicit IfElseNode(int32_t nodeId) : UINode(V2::JS_IF_ELSE_ETS_TAG, nodeId) {}
-    ~IfElseNode() override = default;
+  explicit IfElseNode(int32_t nodeId)
+      : UINode(V2::JS_IF_ELSE_ETS_TAG, nodeId) {}
+  ~IfElseNode() override = default;
 
-    bool IsAtomicNode() const override
-    {
-        return false;
-    }
+  bool IsAtomicNode() const override { return false; }
 
-    void SetBranchId(int32_t value, std::list<int32_t>& removedElmtId);
+  void SetBranchId(int32_t value, std::list<int32_t> &removedElmtId);
 
-    int32_t GetBranchId() const
-    {
-        return branchId_;
-    }
+  int32_t GetBranchId() const { return branchId_; }
 
-    void FlushUpdateAndMarkDirty() override;
+  void FlushUpdateAndMarkDirty() override;
 
-    bool TryRetake(const std::string& id);
+  bool TryRetake(const std::string &id);
 
 private:
+  // uniquely identifies branches within if elseif else construct:
+  // if() { branch } else if () { branch } else { branch}
+  // -1 means uninitialized, before first rerender
+  int32_t branchId_ = -1;
 
-    // uniquely identifies branches within if elseif else construct:
-    // if() { branch } else if () { branch } else { branch}
-    // -1 means uninitialized, before first rerender
-    int32_t branchId_ = -1;
+  // set by CompareBranchId
+  // unset by FlushUpdateAndMarkDirty
+  bool branchIdChanged_ = false;
 
-    // set by CompareBranchId
-    // unset by FlushUpdateAndMarkDirty
-    bool branchIdChanged_ = false;
-
-    ACE_DISALLOW_COPY_AND_MOVE(IfElseNode);
+  ACE_DISALLOW_COPY_AND_MOVE(IfElseNode);
 };
 
 } // namespace OHOS::Ace::NG

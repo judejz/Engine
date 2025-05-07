@@ -26,34 +26,34 @@
 namespace OHOS::Ace::NG {
 class ACE_EXPORT LazyForEachModelNG : public LazyForEachModel {
 public:
-    void Create(const RefPtr<LazyForEachActuator>& actuator) override
-    {
-        auto builder = AceType::DynamicCast<LazyForEachBuilder>(actuator);
-        Create(builder);
-    }
+  void Create(const RefPtr<LazyForEachActuator> &actuator) override {
+    auto builder = AceType::DynamicCast<LazyForEachBuilder>(actuator);
+    Create(builder);
+  }
 
-    void OnMove(std::function<void(int32_t, int32_t)>&& onMove) override
-    {
-        auto* stack = ViewStackProcessor::GetInstance();
-        auto node = AceType::DynamicCast<LazyForEachNode>(stack->GetMainElementNode());
-        CHECK_NULL_VOID(node);
-        node->SetOnMove(std::move(onMove));
-    }
+  void OnMove(std::function<void(int32_t, int32_t)> &&onMove) override {
+    auto *stack = ViewStackProcessor::GetInstance();
+    auto node =
+        AceType::DynamicCast<LazyForEachNode>(stack->GetMainElementNode());
+    CHECK_NULL_VOID(node);
+    node->SetOnMove(std::move(onMove));
+  }
 
 private:
-    void Create(const RefPtr<LazyForEachBuilder>& forEachBuilder)
-    {
-        auto* stack = ViewStackProcessor::GetInstance();
-        auto nodeId = stack->ClaimNodeId();
+  void Create(const RefPtr<LazyForEachBuilder> &forEachBuilder) {
+    auto *stack = ViewStackProcessor::GetInstance();
+    auto nodeId = stack->ClaimNodeId();
 
-        if (stack->GetMainFrameNode() && stack->GetMainFrameNode()->GetTag() == V2::TABS_ETS_TAG) {
-            forEachBuilder->ExpandChildrenOnInitial();
-            return;
-        }
-
-        auto lazyForEach = LazyForEachNode::GetOrCreateLazyForEachNode(nodeId, forEachBuilder);
-        stack->Push(lazyForEach);
+    if (stack->GetMainFrameNode() &&
+        stack->GetMainFrameNode()->GetTag() == V2::TABS_ETS_TAG) {
+      forEachBuilder->ExpandChildrenOnInitial();
+      return;
     }
+
+    auto lazyForEach =
+        LazyForEachNode::GetOrCreateLazyForEachNode(nodeId, forEachBuilder);
+    stack->Push(lazyForEach);
+  }
 };
 } // namespace OHOS::Ace::NG
 

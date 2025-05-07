@@ -23,23 +23,23 @@
 
 namespace OHOS::Ace::NG {
 class SideBarContainerPaintMethod : public NodePaintMethod {
-    DECLARE_ACE_TYPE(SideBarContainerPaintMethod, NodePaintMethod)
+  DECLARE_ACE_TYPE(SideBarContainerPaintMethod, NodePaintMethod)
 
 public:
-    SideBarContainerPaintMethod() = default;
-    ~SideBarContainerPaintMethod() override = default;
+  SideBarContainerPaintMethod() = default;
+  ~SideBarContainerPaintMethod() override = default;
 
-    CanvasDrawFunction GetContentDrawFunction(PaintWrapper* paintWrapper) override;
+  CanvasDrawFunction
+  GetContentDrawFunction(PaintWrapper *paintWrapper) override;
 
-    void SetNeedClipPadding(bool needClipPadding)
-    {
-        needClipPadding_ = needClipPadding;
-    }
+  void SetNeedClipPadding(bool needClipPadding) {
+    needClipPadding_ = needClipPadding;
+  }
 
 private:
-    void ClipPadding(PaintWrapper* paintWrapper, RSCanvas& canvas) const;
+  void ClipPadding(PaintWrapper *paintWrapper, RSCanvas &canvas) const;
 
-    bool needClipPadding_ = false;
+  bool needClipPadding_ = false;
 };
 } // namespace OHOS::Ace::NG
 

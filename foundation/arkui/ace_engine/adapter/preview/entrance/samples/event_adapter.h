@@ -34,38 +34,41 @@ using OHOS::MMI::TouchPoint;
 using OHOS::MMI::TouchType;
 using OHOS::Rosen::GlfwRenderContext;
 
-using MMIKeyEventCallback = std::function<void(const std::shared_ptr<KeyEvent>&)>;
-using MMIPointerEventCallback = std::function<void(const std::shared_ptr<PointerEvent>&)>;
+using MMIKeyEventCallback =
+    std::function<void(const std::shared_ptr<KeyEvent> &)>;
+using MMIPointerEventCallback =
+    std::function<void(const std::shared_ptr<PointerEvent> &)>;
 using InspectorCallback = std::function<void(void)>;
 
 namespace OHOS::Ace::Sample {
 
 class EventAdapter : public Singleton<EventAdapter> {
-    DECLARE_SINGLETON(EventAdapter);
+  DECLARE_SINGLETON(EventAdapter);
 
 public:
-    void Initialize(std::shared_ptr<GlfwRenderContext>& glfwRenderContext);
-    bool RecognizeKeyEvent(int key, int action, int mods);
-    void RecognizePointerEvent(const TouchType type);
-    void RegisterKeyEventCallback(MMIKeyEventCallback&& callback);
-    void RegisterPointerEventCallback(MMIPointerEventCallback&& callback);
-    // Register the callback for inspector
-    void RegisterInspectorCallback(InspectorCallback&& callback);
-    // This function is used to perform specific operations, by recognize some special shortcut keys.
-    bool RunSpecialOperations(int key, int action, int mods);
+  void Initialize(std::shared_ptr<GlfwRenderContext> &glfwRenderContext);
+  bool RecognizeKeyEvent(int key, int action, int mods);
+  void RecognizePointerEvent(const TouchType type);
+  void RegisterKeyEventCallback(MMIKeyEventCallback &&callback);
+  void RegisterPointerEventCallback(MMIPointerEventCallback &&callback);
+  // Register the callback for inspector
+  void RegisterInspectorCallback(InspectorCallback &&callback);
+  // This function is used to perform specific operations, by recognize some
+  // special shortcut keys.
+  bool RunSpecialOperations(int key, int action, int mods);
 
 private:
-    std::shared_ptr<KeyEvent> keyEvent_;
-    std::shared_ptr<PointerEvent> pointerEvent_;
-    MMIKeyEventCallback keyEventCallback_;
-    MMIPointerEventCallback pointerEventCallback_;
-    InspectorCallback inspectorCallback_;
+  std::shared_ptr<KeyEvent> keyEvent_;
+  std::shared_ptr<PointerEvent> pointerEvent_;
+  MMIKeyEventCallback keyEventCallback_;
+  MMIPointerEventCallback pointerEventCallback_;
+  InspectorCallback inspectorCallback_;
 
-    // for mouse event
-    std::mutex mouseMutex_;
-    bool isMousePressed_ = false;
-    double posX_ = 0;
-    double posY_ = 0;
+  // for mouse event
+  std::mutex mouseMutex_;
+  bool isMousePressed_ = false;
+  double posX_ = 0;
+  double posY_ = 0;
 };
 
 } // namespace OHOS::Ace::Sample

@@ -21,7 +21,7 @@
 namespace OHOS::Ace::NG {
 class ACE_EXPORT GridContainerModelNG : public GridContainerModel {
 public:
-    void Create(const RefPtr<GridContainerInfo>& containerInfo) override;
+  void Create(const RefPtr<GridContainerInfo> &containerInfo) override;
 };
 } // namespace OHOS::Ace::NG
 

@@ -16,16 +16,15 @@
 #include "rosen_render_column_split.h"
 
 namespace OHOS::Ace {
-RefPtr<RenderNode> RenderColumnSplit::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderColumnSplit::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderColumnSplit>();
+    return AceType::MakeRefPtr<RosenRenderColumnSplit>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 } // namespace OHOS::Ace

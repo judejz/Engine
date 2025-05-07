@@ -26,65 +26,82 @@ void FormManagerDelegate::Stop() {}
 void FormManagerDelegate::UnregisterEvent() {}
 
 #if OHOS_STANDARD_SYSTEM
-void FormManagerDelegate::AddForm(const WeakPtr<PipelineBase>& context, const RequestFormInfo& info,
-    const AppExecFwk::FormInfo& formInfo) {}
+void FormManagerDelegate::AddForm(const WeakPtr<PipelineBase> &context,
+                                  const RequestFormInfo &info,
+                                  const AppExecFwk::FormInfo &formInfo) {}
 #else
-void FormManagerDelegate::AddForm(const WeakPtr<PipelineBase>& context, const RequestFormInfo& info) {}
+void FormManagerDelegate::AddForm(const WeakPtr<PipelineBase> &context,
+                                  const RequestFormInfo &info) {}
 #endif
 
-std::string FormManagerDelegate::ConvertRequestInfo(const RequestFormInfo& info) const
-{
-    std::stringstream paramStream;
-    return paramStream.str();
+std::string
+FormManagerDelegate::ConvertRequestInfo(const RequestFormInfo &info) const {
+  std::stringstream paramStream;
+  return paramStream.str();
 }
 
-void FormManagerDelegate::CreatePlatformResource(const WeakPtr<PipelineBase>& context, const RequestFormInfo& info) {}
+void FormManagerDelegate::CreatePlatformResource(
+    const WeakPtr<PipelineBase> &context, const RequestFormInfo &info) {}
 
-void FormManagerDelegate::AddFormAcquireCallback(const OnFormAcquiredCallback& callback) {}
+void FormManagerDelegate::AddFormAcquireCallback(
+    const OnFormAcquiredCallback &callback) {}
 
-void FormManagerDelegate::AddFormUpdateCallback(const OnFormUpdateCallback& callback) {}
+void FormManagerDelegate::AddFormUpdateCallback(
+    const OnFormUpdateCallback &callback) {}
 
-void FormManagerDelegate::AddFormErrorCallback(const OnFormErrorCallback& callback) {}
+void FormManagerDelegate::AddFormErrorCallback(
+    const OnFormErrorCallback &callback) {}
 
-void FormManagerDelegate::AddFormUninstallCallback(const OnFormUninstallCallback& callback) {}
+void FormManagerDelegate::AddFormUninstallCallback(
+    const OnFormUninstallCallback &callback) {}
 
-void FormManagerDelegate::AddUnTrustFormCallback(const UnTrustFormCallback& callback) {}
+void FormManagerDelegate::AddUnTrustFormCallback(
+    const UnTrustFormCallback &callback) {}
 
-void FormManagerDelegate::OnActionEvent(const std::string& action) {}
+void FormManagerDelegate::OnActionEvent(const std::string &action) {}
 
-void FormManagerDelegate::SetFormUtils(const std::shared_ptr<FormUtils>& formUtils)
-{
-    if (formUtils) {
-        formUtils_ = formUtils;
-    }
+void FormManagerDelegate::SetFormUtils(
+    const std::shared_ptr<FormUtils> &formUtils) {
+  if (formUtils) {
+    formUtils_ = formUtils;
+  }
 }
 
 void FormManagerDelegate::AddRenderDelegate() {}
 
 void FormManagerDelegate::RegisterRenderDelegateEvent() {}
 
-void FormManagerDelegate::AddFormSurfaceNodeCallback(const OnFormSurfaceNodeCallback& callback) {}
+void FormManagerDelegate::AddFormSurfaceNodeCallback(
+    const OnFormSurfaceNodeCallback &callback) {}
 
-void FormManagerDelegate::AddActionEventHandle(const ActionEventHandle& callback) {}
+void FormManagerDelegate::AddActionEventHandle(
+    const ActionEventHandle &callback) {}
 
 void FormManagerDelegate::SetAllowUpdate(bool allowUpdate) {}
 
-void FormManagerDelegate::DispatchPointerEvent(const std::shared_ptr<MMI::PointerEvent>& pointerEvent,
-    SerializedGesture& serializedGesture) {}
+void FormManagerDelegate::DispatchPointerEvent(
+    const std::shared_ptr<MMI::PointerEvent> &pointerEvent,
+    SerializedGesture &serializedGesture) {}
 
-void FormManagerDelegate::NotifySurfaceChange(float width, float height, float borderWidth) {}
+void FormManagerDelegate::NotifySurfaceChange(float width, float height,
+                                              float borderWidth) {}
 
-void FormManagerDelegate::AddFormSurfaceChangeCallback(OnFormSurfaceChangeCallback&& callback) {}
+void FormManagerDelegate::AddFormSurfaceChangeCallback(
+    OnFormSurfaceChangeCallback &&callback) {}
 
-void FormManagerDelegate::AddFormSurfaceDetachCallback(OnFormSurfaceDetachCallback&& callback) {}
+void FormManagerDelegate::AddFormSurfaceDetachCallback(
+    OnFormSurfaceDetachCallback &&callback) {}
 
-void FormManagerDelegate::AddFormLinkInfoUpdateCallback(OnFormLinkInfoUpdateCallback&& callback) {}
+void FormManagerDelegate::AddFormLinkInfoUpdateCallback(
+    OnFormLinkInfoUpdateCallback &&callback) {}
 
-void FormManagerDelegate::AddGetRectRelativeToWindowCallback(OnGetRectRelativeToWindowCallback&& callback) {}
+void FormManagerDelegate::AddGetRectRelativeToWindowCallback(
+    OnGetRectRelativeToWindowCallback &&callback) {}
 
-void FormManagerDelegate::AddSnapshotCallback(SnapshotCallback&& callback) {}
+void FormManagerDelegate::AddSnapshotCallback(SnapshotCallback &&callback) {}
 
-void FormManagerDelegate::AddEnableFormCallback(EnableFormCallback&& callback) {}
+void FormManagerDelegate::AddEnableFormCallback(EnableFormCallback &&callback) {
+}
 
 void FormManagerDelegate::ResetForm() {}
 
@@ -92,9 +109,11 @@ void FormManagerDelegate::ReleaseForm() {}
 
 void FormManagerDelegate::ReleaseRenderer() {}
 
-void FormManagerDelegate::OnFormLinkInfoUpdate(const std::vector<std::string>& formLinkInfos) {}
+void FormManagerDelegate::OnFormLinkInfoUpdate(
+    const std::vector<std::string> &formLinkInfos) {}
 
-void FormManagerDelegate::OnGetRectRelativeToWindow(int32_t &top, int32_t &left) {}
+void FormManagerDelegate::OnGetRectRelativeToWindow(int32_t &top,
+                                                    int32_t &left) {}
 
 void FormManagerDelegate::SetObscured(bool isObscured) {}
 
@@ -102,22 +121,26 @@ void FormManagerDelegate::OnAccessibilityChildTreeRegister(
     uint32_t windowId, int32_t treeId, int64_t accessibilityId) {}
 void FormManagerDelegate::OnAccessibilityChildTreeDeregister() {}
 void FormManagerDelegate::OnAccessibilityDumpChildInfo(
-    const std::vector<std::string>& params, std::vector<std::string>& info) {}
-void FormManagerDelegate::OnAccessibilityTransferHoverEvent(float pointX, float pointY, int32_t sourceType,
-    int32_t eventType, int64_t timeMs) {}
+    const std::vector<std::string> &params, std::vector<std::string> &info) {}
+void FormManagerDelegate::OnAccessibilityTransferHoverEvent(float pointX,
+                                                            float pointY,
+                                                            int32_t sourceType,
+                                                            int32_t eventType,
+                                                            int64_t timeMs) {}
 
 void FormManagerDelegate::HandleCachedClickEvents() {}
 
 #if OHOS_STANDARD_SYSTEM
-bool FormManagerDelegate::GetFormInfo(const std::string& bundleName, const std::string& moduleName,
-    const std::string& cardName, AppExecFwk::FormInfo& formInfo)
-{
-    return true;
+bool FormManagerDelegate::GetFormInfo(const std::string &bundleName,
+                                      const std::string &moduleName,
+                                      const std::string &cardName,
+                                      AppExecFwk::FormInfo &formInfo) {
+  return true;
 }
 #endif
 
-bool FormManagerDelegate::CheckFormBundleForbidden(const std::string& bundleName)
-{
-    return false;
+bool FormManagerDelegate::CheckFormBundleForbidden(
+    const std::string &bundleName) {
+  return false;
 }
 } // namespace OHOS::Ace

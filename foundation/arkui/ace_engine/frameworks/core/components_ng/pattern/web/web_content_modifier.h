@@ -34,13 +34,14 @@ namespace OHOS::Ace::NG {
 class Pattern;
 
 class WebContentModifier : public ContentModifier {
-    DECLARE_ACE_TYPE(WebContentModifier, ContentModifier)
+  DECLARE_ACE_TYPE(WebContentModifier, ContentModifier)
 
 public:
-    WebContentModifier(RefPtr<NG::RenderSurface> renderSuface) : renderSuface_(renderSuface) {}
-    ~WebContentModifier() override = default;
-    void onDraw(DrawingContext& drawingContext) override;
-    RefPtr<NG::RenderSurface> renderSuface_;
+  WebContentModifier(RefPtr<NG::RenderSurface> renderSuface)
+      : renderSuface_(renderSuface) {}
+  ~WebContentModifier() override = default;
+  void onDraw(DrawingContext &drawingContext) override;
+  RefPtr<NG::RenderSurface> renderSuface_;
 };
 } // namespace OHOS::Ace::NG
 

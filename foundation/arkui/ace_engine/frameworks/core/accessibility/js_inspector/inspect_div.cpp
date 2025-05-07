@@ -18,24 +18,24 @@
 #include "frameworks/bridge/common/utils/utils.h"
 
 namespace OHOS::Ace::Framework {
-InspectDiv::InspectDiv(NodeId nodeId, const std::string& nodeName) : InspectNode(nodeId, nodeName) {}
+InspectDiv::InspectDiv(NodeId nodeId, const std::string &nodeName)
+    : InspectNode(nodeId, nodeName) {}
 
-void InspectDiv::PackAttrAndStyle()
-{
-    // add for the attrs
-    attrs_.insert(std::make_pair("disabled", "false"));
-    attrs_.insert(std::make_pair("focusable", "true"));
+void InspectDiv::PackAttrAndStyle() {
+  // add for the attrs
+  attrs_.insert(std::make_pair("disabled", "false"));
+  attrs_.insert(std::make_pair("focusable", "true"));
 
-    // add for the styles
-    styles_.insert(std::make_pair("flex-direction", "row"));
-    styles_.insert(std::make_pair("flex-wrap", "nowrap"));
-    styles_.insert(std::make_pair("justify-content", "flex-start"));
-    styles_.insert(std::make_pair("align-items", "stretch"));
-    styles_.insert(std::make_pair("align-content", "flex-start"));
-    styles_.insert(std::make_pair("display", "flex"));
-    styles_.insert(std::make_pair("grid-template-columns", "1"));
-    styles_.insert(std::make_pair("grid-template-rows", "1"));
-    styles_.insert(std::make_pair("grid-columns-gap", "0"));
-    styles_.insert(std::make_pair("grid-rows-gap", "0"));
+  // add for the styles
+  styles_.insert(std::make_pair("flex-direction", "row"));
+  styles_.insert(std::make_pair("flex-wrap", "nowrap"));
+  styles_.insert(std::make_pair("justify-content", "flex-start"));
+  styles_.insert(std::make_pair("align-items", "stretch"));
+  styles_.insert(std::make_pair("align-content", "flex-start"));
+  styles_.insert(std::make_pair("display", "flex"));
+  styles_.insert(std::make_pair("grid-template-columns", "1"));
+  styles_.insert(std::make_pair("grid-template-rows", "1"));
+  styles_.insert(std::make_pair("grid-columns-gap", "0"));
+  styles_.insert(std::make_pair("grid-rows-gap", "0"));
 }
 } // namespace OHOS::Ace::Framework

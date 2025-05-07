@@ -15,23 +15,27 @@
 #ifndef OHOS_ACE_UI_SERVICE_PROXY_H
 #define OHOS_ACE_UI_SERVICE_PROXY_H
 
-#include <iremote_proxy.h>
 #include "ui_service_interface.h"
+#include <iremote_proxy.h>
 
 namespace OHOS {
 namespace Ace {
 class UIServiceProxy : public IRemoteProxy<IUIService> {
 public:
-    explicit UIServiceProxy(const sptr<IRemoteObject>& remote);
-    virtual ~UIServiceProxy();
-    void OnPushCallBack(const AAFwk::Want& want, const std::string& name, const std::string& jsonPath,
-        const std::string& data, const std::string& extraData) override;
-    void OnRequestCallBack(const AAFwk::Want& want, const std::string& name, const std::string& data) override;
-    void OnReturnRequest(const AAFwk::Want& want, const std::string& source, const std::string& data,
-        const std::string& extraData) override;
+  explicit UIServiceProxy(const sptr<IRemoteObject> &remote);
+  virtual ~UIServiceProxy();
+  void OnPushCallBack(const AAFwk::Want &want, const std::string &name,
+                      const std::string &jsonPath, const std::string &data,
+                      const std::string &extraData) override;
+  void OnRequestCallBack(const AAFwk::Want &want, const std::string &name,
+                         const std::string &data) override;
+  void OnReturnRequest(const AAFwk::Want &want, const std::string &source,
+                       const std::string &data,
+                       const std::string &extraData) override;
+
 private:
-    static inline BrokerDelegator<UIServiceProxy> delegator_;
+  static inline BrokerDelegator<UIServiceProxy> delegator_;
 };
-}  // namespace Ace
-}  // namespace OHOS
-#endif  // OHOS_AAFWK_UI_SERVICE_PROXY_H
+} // namespace Ace
+} // namespace OHOS
+#endif // OHOS_AAFWK_UI_SERVICE_PROXY_H

@@ -17,19 +17,18 @@
 #include "dns_quality_diag.h"
 
 namespace OHOS::nmd {
-DnsQualityEventHandler::DnsQualityEventHandler(const std::shared_ptr<AppExecFwk::EventRunner> &runner)
-    : EventHandler(runner)
-{
-}
+DnsQualityEventHandler::DnsQualityEventHandler(
+    const std::shared_ptr<AppExecFwk::EventRunner> &runner)
+    : EventHandler(runner) {}
 
 DnsQualityEventHandler::~DnsQualityEventHandler() = default;
 
-void DnsQualityEventHandler::ProcessEvent(const AppExecFwk::InnerEvent::Pointer &event)
-{
-    if (event == nullptr) {
-        NETNATIVE_LOGE("DnsQualityEventHandler::ProcessEvent::parameter error");
-        return;
-    }
-    DnsQualityDiag::GetInstance().HandleEvent(event);
+void DnsQualityEventHandler::ProcessEvent(
+    const AppExecFwk::InnerEvent::Pointer &event) {
+  if (event == nullptr) {
+    NETNATIVE_LOGE("DnsQualityEventHandler::ProcessEvent::parameter error");
+    return;
+  }
+  DnsQualityDiag::GetInstance().HandleEvent(event);
 }
 } // namespace OHOS::nmd

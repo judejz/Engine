@@ -27,161 +27,134 @@ namespace OHOS::Ace::NG {
 class InspectorFilter;
 
 class ACE_EXPORT ImageAnimatorPattern : public Pattern {
-    DECLARE_ACE_TYPE(ImageAnimatorPattern, Pattern);
+  DECLARE_ACE_TYPE(ImageAnimatorPattern, Pattern);
 
 public:
-    ImageAnimatorPattern();
-    ~ImageAnimatorPattern() override
-    {
-        animator_ = nullptr;
+  ImageAnimatorPattern();
+  ~ImageAnimatorPattern() override { animator_ = nullptr; }
+
+  struct CacheImageStruct {
+    CacheImageStruct() = default;
+    CacheImageStruct(const RefPtr<FrameNode> &imageNode)
+        : imageNode(imageNode) {}
+    virtual ~CacheImageStruct() = default;
+    RefPtr<FrameNode> imageNode;
+    int32_t index = 0;
+    bool isLoaded = false;
+  };
+
+  void OnModifyDone() override;
+
+  void OnAttachToFrameNode() override;
+
+  bool IsAtomicNode() const override { return true; }
+
+  RefPtr<EventHub> CreateEventHub() override {
+    return MakeRefPtr<ImageAnimatorEventHub>();
+  }
+
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override;
+
+  void SetImages(std::vector<ImageProperties> &&images) {
+    images_ = std::move(images);
+    durationTotal_ = 0;
+    for (const auto &childImage : images_) {
+      if ((!childImage.src.empty() || childImage.pixelMap != nullptr) &&
+          childImage.duration > 0) {
+        durationTotal_ += childImage.duration;
+      }
     }
+    imagesChangedFlag_ = true;
+  }
 
-    struct CacheImageStruct {
-        CacheImageStruct() = default;
-        CacheImageStruct(const RefPtr<FrameNode>& imageNode) : imageNode(imageNode) {}
-        virtual ~CacheImageStruct() = default;
-        RefPtr<FrameNode> imageNode;
-        int32_t index = 0;
-        bool isLoaded = false;
-    };
+  void SetStatus(Animator::Status status) { status_ = status; }
 
-    void OnModifyDone() override;
+  void SetFillMode(FillMode fillMode) { animator_->SetFillMode(fillMode); }
 
-    void OnAttachToFrameNode() override;
+  void SetPreDecode(int32_t preDecode) {}
 
-    bool IsAtomicNode() const override
-    {
-        return true;
+  void SetIsReverse(bool isReverse) { isReverse_ = isReverse; }
+
+  void SetFixedSize(bool fixedSize) { fixedSize_ = fixedSize; }
+
+  void OnInActive() override {
+    if (status_ == Animator::Status::RUNNING) {
+      animator_->Pause();
     }
+  }
 
-    RefPtr<EventHub> CreateEventHub() override
-    {
-        return MakeRefPtr<ImageAnimatorEventHub>();
+  void OnActive() override {
+    if (status_ == Animator::Status::RUNNING &&
+        animator_->GetStatus() != Animator::Status::RUNNING) {
+      isReverse_ ? animator_->Backward() : animator_->Forward();
     }
+  }
 
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override;
+  void SetDuration(int32_t duration);
+  void SetIteration(int32_t iteration);
+  int32_t GetIteration() { return iteration_; }
 
-    void SetImages(std::vector<ImageProperties>&& images)
-    {
-        images_ = std::move(images);
-        durationTotal_ = 0;
-        for (const auto& childImage : images_) {
-            if ((!childImage.src.empty() || childImage.pixelMap != nullptr) && childImage.duration > 0) {
-                durationTotal_ += childImage.duration;
-            }
-        }
-        imagesChangedFlag_ = true;
-    }
+  bool IsReverse() { return isReverse_; }
 
-    void SetStatus(Animator::Status status)
-    {
-        status_ = status;
-    }
+  int32_t GetDuration() { return animator_->GetDuration(); }
 
-    void SetFillMode(FillMode fillMode)
-    {
-        animator_->SetFillMode(fillMode);
-    }
+  Animator::Status GetStatus() { return status_; }
 
-    void SetPreDecode(int32_t preDecode) {}
+  bool IsFixedSize() { return fixedSize_; }
 
-    void SetIsReverse(bool isReverse)
-    {
-        isReverse_ = isReverse;
-    }
+  FillMode GetFillMode() { return animator_->GetFillMode(); }
 
-    void SetFixedSize(bool fixedSize)
-    {
-        fixedSize_ = fixedSize;
-    }
-
-    void OnInActive() override
-    {
-        if (status_ == Animator::Status::RUNNING) {
-            animator_->Pause();
-        }
-    }
-
-    void OnActive() override
-    {
-        if (status_ == Animator::Status::RUNNING && animator_->GetStatus() != Animator::Status::RUNNING) {
-            isReverse_ ? animator_->Backward() : animator_->Forward();
-        }
-    }
-
-    void SetDuration(int32_t duration);
-    void SetIteration(int32_t iteration);
-    int32_t GetIteration()
-    {
-        return iteration_;
-    }
-
-    bool IsReverse() {
-        return isReverse_;
-    }
-
-    int32_t GetDuration() {
-        return animator_->GetDuration();
-    }
-
-    Animator::Status GetStatus() {
-        return status_;
-    }
-
-    bool IsFixedSize() {
-        return fixedSize_;
-    }
-
-    FillMode GetFillMode() {
-        return animator_->GetFillMode();
-    }
-
-    int32_t GetImagesSize() {
-        return static_cast<int32_t>(images_.size());
-    }
+  int32_t GetImagesSize() { return static_cast<int32_t>(images_.size()); }
 
 private:
-    RefPtr<PictureAnimation<int32_t>> CreatePictureAnimation(int32_t size);
-    void UpdateEventCallback();
-    std::string ImagesToString() const;
-    void AdaptSelfSize();
-    void SetShowingIndex(int32_t index);
-    void DisablePreAnimatedImageAnimation(int32_t index);
-    void EnableFirstAnimatedImageAnimation();
-    void UpdateShowingImageInfo(const RefPtr<FrameNode>& imageFrameNode, int32_t index);
-    void UpdateCacheImageInfo(CacheImageStruct& cacheImage, int32_t index);
-    std::list<CacheImageStruct>::iterator FindCacheImageNode(const std::string& src);
-    std::list<CacheImageStruct>::iterator FindCacheImageNode(const RefPtr<PixelMap>& src);
-    int32_t GetNextIndex(int32_t preIndex);
-    void GenerateCachedImages();
-    void AddImageLoadSuccessEvent(const RefPtr<FrameNode>& imageFrameNode);
-    static bool IsShowingSrc(const RefPtr<FrameNode>& imageFrameNode, const std::string& src);
-    static bool IsShowingSrc(const RefPtr<FrameNode>& imageFrameNode, const RefPtr<PixelMap>& src);
-    bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& wrapper, const DirtySwapConfig& config) override;
-    bool IsFormRender();
-    void UpdateFormDurationByRemainder();
-    void ResetFormAnimationStartTime();
-    void ResetFormAnimationFlag();
-    void RunAnimatorByStatus(int32_t index);
+  RefPtr<PictureAnimation<int32_t>> CreatePictureAnimation(int32_t size);
+  void UpdateEventCallback();
+  std::string ImagesToString() const;
+  void AdaptSelfSize();
+  void SetShowingIndex(int32_t index);
+  void DisablePreAnimatedImageAnimation(int32_t index);
+  void EnableFirstAnimatedImageAnimation();
+  void UpdateShowingImageInfo(const RefPtr<FrameNode> &imageFrameNode,
+                              int32_t index);
+  void UpdateCacheImageInfo(CacheImageStruct &cacheImage, int32_t index);
+  std::list<CacheImageStruct>::iterator
+  FindCacheImageNode(const std::string &src);
+  std::list<CacheImageStruct>::iterator
+  FindCacheImageNode(const RefPtr<PixelMap> &src);
+  int32_t GetNextIndex(int32_t preIndex);
+  void GenerateCachedImages();
+  void AddImageLoadSuccessEvent(const RefPtr<FrameNode> &imageFrameNode);
+  static bool IsShowingSrc(const RefPtr<FrameNode> &imageFrameNode,
+                           const std::string &src);
+  static bool IsShowingSrc(const RefPtr<FrameNode> &imageFrameNode,
+                           const RefPtr<PixelMap> &src);
+  bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper> &wrapper,
+                                const DirtySwapConfig &config) override;
+  bool IsFormRender();
+  void UpdateFormDurationByRemainder();
+  void ResetFormAnimationStartTime();
+  void ResetFormAnimationFlag();
+  void RunAnimatorByStatus(int32_t index);
 
-    int32_t iteration_ = 1;
-    RefPtr<Animator> animator_;
-    std::vector<ImageProperties> images_;
-    std::list<CacheImageStruct> cacheImages_;
-    Animator::Status status_ = Animator::Status::IDLE;
-    int32_t durationTotal_ = 0;
-    int32_t nowImageIndex_ = 0;
-    uint64_t repeatCallbackId_ = 0;
-    bool isReverse_ = false;
-    bool fixedSize_ = true;
+  int32_t iteration_ = 1;
+  RefPtr<Animator> animator_;
+  std::vector<ImageProperties> images_;
+  std::list<CacheImageStruct> cacheImages_;
+  Animator::Status status_ = Animator::Status::IDLE;
+  int32_t durationTotal_ = 0;
+  int32_t nowImageIndex_ = 0;
+  uint64_t repeatCallbackId_ = 0;
+  bool isReverse_ = false;
+  bool fixedSize_ = true;
 
-    bool imagesChangedFlag_ = false;
-    bool firstUpdateEvent_ = true;
-    bool isLayouted_ = false;
-    int64_t formAnimationStartTime_ = 0;
-    int32_t formAnimationRemainder_ = 0;
-    bool isFormAnimationStart_ = true;
-    bool isFormAnimationEnd_ = false;
+  bool imagesChangedFlag_ = false;
+  bool firstUpdateEvent_ = true;
+  bool isLayouted_ = false;
+  int64_t formAnimationStartTime_ = 0;
+  int32_t formAnimationRemainder_ = 0;
+  bool isFormAnimationStart_ = true;
+  bool isFormAnimationEnd_ = false;
 };
 
 } // namespace OHOS::Ace::NG

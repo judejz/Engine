@@ -17,18 +17,16 @@
 #include "plugins/util/plugin/android/java/jni/util_plugin_jni.h"
 
 namespace OHOS::Plugin {
-std::unique_ptr<Util> Util::Create()
-{
-    return std::make_unique<UtilPluginImpl>();
+std::unique_ptr<Util> Util::Create() {
+  return std::make_unique<UtilPluginImpl>();
 }
 
-std::string UtilPluginImpl::EncodeIntoChinese(std::string input, std::string encoding)
-{
-    return UtilPluginJni::EncodeIntoChinese(input, encoding);
+std::string UtilPluginImpl::EncodeIntoChinese(std::string input,
+                                              std::string encoding) {
+  return UtilPluginJni::EncodeIntoChinese(input, encoding);
 }
 
-std::string UtilPluginImpl::Decode(std::string input, std::string encoding)
-{
-    return UtilPluginJni::Decode(input, encoding);
+std::string UtilPluginImpl::Decode(std::string input, std::string encoding) {
+  return UtilPluginJni::Decode(input, encoding);
 }
 } // namespace OHOS::Plugin

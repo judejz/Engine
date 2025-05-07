@@ -24,51 +24,67 @@
 namespace OHOS::Ace {
 class UnifiedDataImpl;
 class UdmfClientImpl : public UdmfClient {
-    DECLARE_ACE_TYPE(UdmfClientImpl, UdmfClient);
+  DECLARE_ACE_TYPE(UdmfClientImpl, UdmfClient);
 
 public:
-    RefPtr<UnifiedData> TransformUnifiedData(napi_value napiValue) override;
-    RefPtr<UnifiedData> TransformUnifiedDataForNative(void* rawData) override;
-    void* TransformUnifiedDataPtr(RefPtr<UnifiedData>& unifiedData) override;
-    RefPtr<UnifiedData> CreateUnifiedData() override;
-    int32_t SetData(const RefPtr<UnifiedData>& unifiedData, std::string& key) override;
-    int32_t GetData(const RefPtr<UnifiedData>& unifiedData, const std::string& key) override;
-    int32_t GetSummary(std::string& key, std::map<std::string, int64_t>& summaryMap) override;
-    bool GetRemoteStatus(std::string& key) override;
-    void AddFormRecord(
-        const RefPtr<UnifiedData>& unifiedData, int32_t formId, const RequestFormInfo& cardInfo) override;
-    void AddLinkRecord(
-        const RefPtr<UnifiedData>& unifiedData, const std::string& url, const std::string& description) override;
-    void GetLinkRecord(const RefPtr<UnifiedData>& unifiedData, std::string& url, std::string& description) override;
-    bool GetFileUriRecord(const RefPtr<UnifiedData>& unifiedData, std::vector<std::string>& uri) override;
-    bool AddFileUriRecord(const RefPtr<UnifiedData>& unifiedData, std::vector<std::string>& uri) override;
-    void AddHtmlRecord(const RefPtr<UnifiedData>& unifiedData, const std::string& htmlContent,
-        const std::string& plainContent) override;
-    void GetHtmlRecord(
-        const RefPtr<UnifiedData>& unifiedData, std::string& htmlContent, std::string& plainContent) override;
-    void AddPixelMapRecord(
-        const RefPtr<UnifiedData>& unifiedData, std::vector<uint8_t>& data, PixelMapRecordDetails& details) override;
-    void AddImageRecord(const RefPtr<UnifiedData>& unifiedData, const std::string& uri) override;
-    void AddPlainTextRecord(const RefPtr<UnifiedData>& unifiedData, const std::string& selectedStr) override;
-    std::string GetSinglePlainTextRecord(const RefPtr<UnifiedData>& unifiedData) override;
-    std::vector<std::string> GetPlainTextRecords(const RefPtr<UnifiedData>& unifiedData) override;
-    int32_t GetVideoRecordUri(const RefPtr<UnifiedData>& unifiedData, std::string& uri) override;
-    std::pair<int32_t, std::string> GetErrorInfo(int32_t errorCode) override;
-    void AddSpanStringRecord(
-        const RefPtr<UnifiedData>& unifiedData, std::vector<uint8_t>& data) override;
-    std::vector<uint8_t> GetSpanStringRecord(const RefPtr<UnifiedData>& unifiedData) override;
+  RefPtr<UnifiedData> TransformUnifiedData(napi_value napiValue) override;
+  RefPtr<UnifiedData> TransformUnifiedDataForNative(void *rawData) override;
+  void *TransformUnifiedDataPtr(RefPtr<UnifiedData> &unifiedData) override;
+  RefPtr<UnifiedData> CreateUnifiedData() override;
+  int32_t SetData(const RefPtr<UnifiedData> &unifiedData,
+                  std::string &key) override;
+  int32_t GetData(const RefPtr<UnifiedData> &unifiedData,
+                  const std::string &key) override;
+  int32_t GetSummary(std::string &key,
+                     std::map<std::string, int64_t> &summaryMap) override;
+  bool GetRemoteStatus(std::string &key) override;
+  void AddFormRecord(const RefPtr<UnifiedData> &unifiedData, int32_t formId,
+                     const RequestFormInfo &cardInfo) override;
+  void AddLinkRecord(const RefPtr<UnifiedData> &unifiedData,
+                     const std::string &url,
+                     const std::string &description) override;
+  void GetLinkRecord(const RefPtr<UnifiedData> &unifiedData, std::string &url,
+                     std::string &description) override;
+  bool GetFileUriRecord(const RefPtr<UnifiedData> &unifiedData,
+                        std::vector<std::string> &uri) override;
+  bool AddFileUriRecord(const RefPtr<UnifiedData> &unifiedData,
+                        std::vector<std::string> &uri) override;
+  void AddHtmlRecord(const RefPtr<UnifiedData> &unifiedData,
+                     const std::string &htmlContent,
+                     const std::string &plainContent) override;
+  void GetHtmlRecord(const RefPtr<UnifiedData> &unifiedData,
+                     std::string &htmlContent,
+                     std::string &plainContent) override;
+  void AddPixelMapRecord(const RefPtr<UnifiedData> &unifiedData,
+                         std::vector<uint8_t> &data,
+                         PixelMapRecordDetails &details) override;
+  void AddImageRecord(const RefPtr<UnifiedData> &unifiedData,
+                      const std::string &uri) override;
+  void AddPlainTextRecord(const RefPtr<UnifiedData> &unifiedData,
+                          const std::string &selectedStr) override;
+  std::string
+  GetSinglePlainTextRecord(const RefPtr<UnifiedData> &unifiedData) override;
+  std::vector<std::string>
+  GetPlainTextRecords(const RefPtr<UnifiedData> &unifiedData) override;
+  int32_t GetVideoRecordUri(const RefPtr<UnifiedData> &unifiedData,
+                            std::string &uri) override;
+  std::pair<int32_t, std::string> GetErrorInfo(int32_t errorCode) override;
+  void AddSpanStringRecord(const RefPtr<UnifiedData> &unifiedData,
+                           std::vector<uint8_t> &data) override;
+  std::vector<uint8_t>
+  GetSpanStringRecord(const RefPtr<UnifiedData> &unifiedData) override;
 };
 
 class UnifiedDataImpl : public UnifiedData {
-    DECLARE_ACE_TYPE(UnifiedDataImpl, UnifiedData);
+  DECLARE_ACE_TYPE(UnifiedDataImpl, UnifiedData);
 
 public:
-    UnifiedDataImpl() = default;
-    ~UnifiedDataImpl() = default;
+  UnifiedDataImpl() = default;
+  ~UnifiedDataImpl() = default;
 
-    int64_t GetSize() override;
-    std::shared_ptr<UnifiedData> GetUnifiedData();
-    void SetUnifiedData(std::shared_ptr<UnifiedData> unifiedData);
+  int64_t GetSize() override;
+  std::shared_ptr<UnifiedData> GetUnifiedData();
+  void SetUnifiedData(std::shared_ptr<UnifiedData> unifiedData);
 };
 
 } // namespace OHOS::Ace

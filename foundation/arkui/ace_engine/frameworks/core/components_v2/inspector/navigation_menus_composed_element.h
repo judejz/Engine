@@ -21,16 +21,18 @@
 
 namespace OHOS::Ace::V2 {
 
-class ACE_EXPORT NavigationMenusComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(NavigationMenusComposedElement, InspectorComposedElement)
+class ACE_EXPORT NavigationMenusComposedElement
+    : public InspectorComposedElement {
+  DECLARE_ACE_TYPE(NavigationMenusComposedElement, InspectorComposedElement)
 
 public:
-    explicit NavigationMenusComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~NavigationMenusComposedElement() override = default;
+  explicit NavigationMenusComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~NavigationMenusComposedElement() override = default;
 
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
-    void UpdateChildWithSlot(int32_t slot, const RefPtr<Component>& newComponent) override;
-    
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
+  void UpdateChildWithSlot(int32_t slot,
+                           const RefPtr<Component> &newComponent) override;
 };
 
 } // namespace OHOS::Ace::V2

@@ -30,71 +30,68 @@
 namespace OHOS {
 namespace Rosen {
 namespace {
-const uint8_t* g_data = nullptr;
+const uint8_t *g_data = nullptr;
 size_t g_size = 0;
 size_t g_pos;
 } // namespace
 
-template<class T>
-T GetData()
-{
-    T object {};
-    size_t objectSize = sizeof(object);
-    if (g_data == nullptr || objectSize > g_size - g_pos) {
-        return object;
-    }
-    errno_t ret = memcpy_s(&object, objectSize, g_data + g_pos, objectSize);
-    if (ret != EOK) {
-        return {};
-    }
-    g_pos += objectSize;
+template <class T> T GetData() {
+  T object{};
+  size_t objectSize = sizeof(object);
+  if (g_data == nullptr || objectSize > g_size - g_pos) {
     return object;
+  }
+  errno_t ret = memcpy_s(&object, objectSize, g_data + g_pos, objectSize);
+  if (ret != EOK) {
+    return {};
+  }
+  g_pos += objectSize;
+  return object;
 }
-bool DoSomethingInterestingWithMyAPI(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoSomethingInterestingWithMyAPI(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    float animationScale = GetData<float>();
-    int64_t time = GetData<int64_t>();
-    int64_t startDelayNs = GetData<int64_t>();
+  float animationScale = GetData<float>();
+  int64_t time = GetData<int64_t>();
+  int64_t startDelayNs = GetData<int64_t>();
 
-    RSAnimationFraction::Init();
-    RSAnimationFraction::GetAnimationScale();
-    RSAnimationFraction::SetAnimationScale(animationScale);
-    RSAnimationFraction::OnAnimationScaleChangedCallback("persist.sys.graphic.animationscale", "0", nullptr);
-    RSAnimationFraction fraction;
-    fraction.GetAnimationFraction(time);
-    fraction.UpdateRemainTimeFraction(animationScale);
-    fraction.GetStartFraction();
-    fraction.GetEndFraction();
-    fraction.SetDirectionAfterStart(ForwardDirection::REVERSE);
-    fraction.SetLastFrameTime(time);
-    fraction.GetLastFrameTime();
-    fraction.ResetFraction();
-    fraction.GetRemainingRepeatCount();
-    fraction.GetCurrentIsReverseCycle();
-    fraction.SetRepeatCallbackEnable(true);
-    fraction.GetRepeatCallbackEnable();
-    fraction.IsInRepeat();
-    fraction.IsFinished();
-    fraction.UpdateReverseState(true);
-    fraction.IsStartRunning(time, startDelayNs);
-    return true;
+  RSAnimationFraction::Init();
+  RSAnimationFraction::GetAnimationScale();
+  RSAnimationFraction::SetAnimationScale(animationScale);
+  RSAnimationFraction::OnAnimationScaleChangedCallback(
+      "persist.sys.graphic.animationscale", "0", nullptr);
+  RSAnimationFraction fraction;
+  fraction.GetAnimationFraction(time);
+  fraction.UpdateRemainTimeFraction(animationScale);
+  fraction.GetStartFraction();
+  fraction.GetEndFraction();
+  fraction.SetDirectionAfterStart(ForwardDirection::REVERSE);
+  fraction.SetLastFrameTime(time);
+  fraction.GetLastFrameTime();
+  fraction.ResetFraction();
+  fraction.GetRemainingRepeatCount();
+  fraction.GetCurrentIsReverseCycle();
+  fraction.SetRepeatCallbackEnable(true);
+  fraction.GetRepeatCallbackEnable();
+  fraction.IsInRepeat();
+  fraction.IsFinished();
+  fraction.UpdateReverseState(true);
+  fraction.IsStartRunning(time, startDelayNs);
+  return true;
 }
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::DoSomethingInterestingWithMyAPI(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::DoSomethingInterestingWithMyAPI(data, size);
+  return 0;
 }

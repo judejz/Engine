@@ -23,73 +23,51 @@ namespace OHOS {
 namespace Rosen {
 class WebGLRenderbuffer final : public NExporter, public WebGLObject {
 public:
-    inline static const std::string className = "WebGLRenderbuffer";
-    inline static const int objectType = WEBGL_OBJECT_RENDER_BUFFER;
-    inline static const int DEFAULT_RENDER_BUFFER = 0;
+  inline static const std::string className = "WebGLRenderbuffer";
+  inline static const int objectType = WEBGL_OBJECT_RENDER_BUFFER;
+  inline static const int DEFAULT_RENDER_BUFFER = 0;
 
-    bool Export(napi_env env, napi_value exports) override;
+  bool Export(napi_env env, napi_value exports) override;
 
-    std::string GetClassName() override;
+  std::string GetClassName() override;
 
-    static napi_value Constructor(napi_env env, napi_callback_info info);
-    static NVal CreateObjectInstance(napi_env env, WebGLRenderbuffer** instance)
-    {
-        return WebGLObject::CreateObjectInstance<WebGLRenderbuffer>(env, instance);
-    }
+  static napi_value Constructor(napi_env env, napi_callback_info info);
+  static NVal CreateObjectInstance(napi_env env, WebGLRenderbuffer **instance) {
+    return WebGLObject::CreateObjectInstance<WebGLRenderbuffer>(env, instance);
+  }
 
-    void SetRenderbuffer(uint32_t renderbuffer)
-    {
-        renderbuffer_ = renderbuffer;
-    }
+  void SetRenderbuffer(uint32_t renderbuffer) { renderbuffer_ = renderbuffer; }
 
-    uint32_t GetRenderbuffer() const
-    {
-        return renderbuffer_;
-    }
+  uint32_t GetRenderbuffer() const { return renderbuffer_; }
 
-    explicit WebGLRenderbuffer() : renderbuffer_(0) {};
+  explicit WebGLRenderbuffer() : renderbuffer_(0){};
 
-    WebGLRenderbuffer(napi_env env, napi_value exports) : NExporter(env, exports), renderbuffer_(0) {};
+  WebGLRenderbuffer(napi_env env, napi_value exports)
+      : NExporter(env, exports), renderbuffer_(0){};
 
-    ~WebGLRenderbuffer() {};
+  ~WebGLRenderbuffer(){};
 
-    GLenum GetTarget() const
-    {
-        return target_;
-    }
-    void SetTarget(GLenum target)
-    {
-        target_ = target;
-    }
+  GLenum GetTarget() const { return target_; }
+  void SetTarget(GLenum target) { target_ = target; }
 
-    void SetInternalFormat(GLenum internalFormat)
-    {
-        internalFormat_ = internalFormat;
-    }
-    GLenum GetInternalFormat() const
-    {
-        return internalFormat_;
-    }
+  void SetInternalFormat(GLenum internalFormat) {
+    internalFormat_ = internalFormat;
+  }
+  GLenum GetInternalFormat() const { return internalFormat_; }
 
-    void SetSize(GLsizei width, GLsizei height)
-    {
-        width_ = width;
-        height_ = height;
-    }
-    GLsizei GetWidth() const
-    {
-        return width_;
-    }
-    GLsizei GetHeight() const
-    {
-        return height_;
-    }
+  void SetSize(GLsizei width, GLsizei height) {
+    width_ = width;
+    height_ = height;
+  }
+  GLsizei GetWidth() const { return width_; }
+  GLsizei GetHeight() const { return height_; }
+
 private:
-    uint32_t renderbuffer_;
-    GLenum target_ { 0 };
-    GLenum internalFormat_ { GL_RGBA4 };
-    GLsizei width_ { 0 };
-    GLsizei height_ { 0 };
+  uint32_t renderbuffer_;
+  GLenum target_{0};
+  GLenum internalFormat_{GL_RGBA4};
+  GLsizei width_{0};
+  GLsizei height_{0};
 };
 } // namespace Rosen
 } // namespace OHOS

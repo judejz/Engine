@@ -16,8 +16,5 @@
 #include "base/image/file_uri_helper.h"
 
 namespace OHOS::Ace {
-std::string FileUriHelper::GetRealPath(std::string fileUriStr)
-{
-    return "";
-}
+std::string FileUriHelper::GetRealPath(std::string fileUriStr) { return ""; }
 } // namespace OHOS::Ace

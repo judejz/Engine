@@ -19,42 +19,43 @@
 #include <cstdint>
 #include <functional>
 #include <list>
-#include <string>
-#include <vector>
 #include <memory>
 #include <mutex>
+#include <string>
+#include <vector>
 
 #include "base/utils/macros.h"
 
 namespace OHOS::Ace {
 
 struct ForEachFunc {
-    std::function<std::vector<std::string>()> idGenFunc_;
-    std::function<void(int32_t index)> itemGenFunc_;
+  std::function<std::vector<std::string>()> idGenFunc_;
+  std::function<void(int32_t index)> itemGenFunc_;
 };
 
 class ACE_FORCE_EXPORT ForEachModel {
 public:
-    static ForEachModel* GetInstance();
-    virtual ~ForEachModel() = default;
+  static ForEachModel *GetInstance();
+  virtual ~ForEachModel() = default;
 
-    virtual void Pop() = 0;
+  virtual void Pop() = 0;
 
-    // classic / full update code path
-    virtual void Create(const std::string& compilerGenId, const ForEachFunc& ForEachFunc) = 0;
+  // classic / full update code path
+  virtual void Create(const std::string &compilerGenId,
+                      const ForEachFunc &ForEachFunc) = 0;
 
-    // Only implemented by ForEachModelNG
-    virtual void Create() = 0;
+  // Only implemented by ForEachModelNG
+  virtual void Create() = 0;
 
-    virtual std::list<std::string> GetCurrentIdList(int32_t nodeId) = 0;
-    virtual void SetNewIds(std::list<std::string>&& newIds) = 0;
-    virtual void SetRemovedElmtIds(std::list<int32_t>& removedElmtId) = 0;
+  virtual std::list<std::string> GetCurrentIdList(int32_t nodeId) = 0;
+  virtual void SetNewIds(std::list<std::string> &&newIds) = 0;
+  virtual void SetRemovedElmtIds(std::list<int32_t> &removedElmtId) = 0;
 
-    virtual void CreateNewChildStart(const std::string& id) = 0;
-    virtual void CreateNewChildFinish(const std::string& id) = 0;
+  virtual void CreateNewChildStart(const std::string &id) = 0;
+  virtual void CreateNewChildFinish(const std::string &id) = 0;
 
-    virtual void OnMove(std::function<void(int32_t, int32_t)>&& onMove) = 0;
+  virtual void OnMove(std::function<void(int32_t, int32_t)> &&onMove) = 0;
 };
-} // namespace OHOS::Ace::NG
+} // namespace OHOS::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SYNTAX_FOR_EACH_H

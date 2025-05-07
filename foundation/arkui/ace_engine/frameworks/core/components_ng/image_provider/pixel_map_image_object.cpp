@@ -22,42 +22,46 @@
 
 namespace OHOS::Ace::NG {
 
-void PixelMapImageObject::MakeCanvasImage(const RefPtr<ImageLoadingContext>& ctx, const SizeF& /*resizeTarget*/,
-    bool /*forceResize*/, bool syncLoad, bool loadInVipChannel)
-{
-    if (!pixmap_) {
-        ctx->FailCallback("pixmap is null when PixelMapImageObject try MakeCanvasImage");
-        return;
-    }
-    if (!AceApplicationInfo::GetInstance().GreatOrEqualTargetAPIVersion(PlatformVersion::VERSION_TWELVE)) {
-        ctx->SuccessCallback(CanvasImage::Create(pixmap_));
-        return;
-    }
-    if (syncLoad) {
-        ctx->SuccessCallback(CanvasImage::Create(pixmap_));
-    } else {
-        auto task = [ctx, weak = AceType::WeakClaim(this)]() {
-            auto pixelmapObject = weak.Upgrade();
-            CHECK_NULL_VOID(pixelmapObject);
-            ctx->SuccessCallback(CanvasImage::Create(pixelmapObject->pixmap_));
-        };
-        NG::ImageUtils::PostToUI(task, "ArkUIImageCreateCanvasSuccess");
-    }
+void PixelMapImageObject::MakeCanvasImage(
+    const RefPtr<ImageLoadingContext> &ctx, const SizeF & /*resizeTarget*/,
+    bool /*forceResize*/, bool syncLoad, bool loadInVipChannel) {
+  if (!pixmap_) {
+    ctx->FailCallback(
+        "pixmap is null when PixelMapImageObject try MakeCanvasImage");
+    return;
+  }
+  if (!AceApplicationInfo::GetInstance().GreatOrEqualTargetAPIVersion(
+          PlatformVersion::VERSION_TWELVE)) {
+    ctx->SuccessCallback(CanvasImage::Create(pixmap_));
+    return;
+  }
+  if (syncLoad) {
+    ctx->SuccessCallback(CanvasImage::Create(pixmap_));
+  } else {
+    auto task = [ctx, weak = AceType::WeakClaim(this)]() {
+      auto pixelmapObject = weak.Upgrade();
+      CHECK_NULL_VOID(pixelmapObject);
+      ctx->SuccessCallback(CanvasImage::Create(pixelmapObject->pixmap_));
+    };
+    NG::ImageUtils::PostToUI(task, "ArkUIImageCreateCanvasSuccess");
+  }
 }
 
-RefPtr<PixelMapImageObject> PixelMapImageObject::Create(const ImageSourceInfo& src, const RefPtr<ImageData>& data)
-{
-    auto pixmapData = DynamicCast<PixmapData>(data);
-    CHECK_NULL_RETURN(pixmapData, nullptr);
-    auto&& pixelMap = pixmapData->GetPixmap();
-    if (!pixelMap) {
-        TAG_LOGW(AceLogTag::ACE_IMAGE,
-            "ImageData has no pixel map data when try CreateImageEncodedInfoForDecodedPixelMap, src: %{private}s",
-            src.ToString().c_str());
-        return nullptr;
-    }
-    return AceType::MakeRefPtr<NG::PixelMapImageObject>(
-        pixelMap, src, SizeF(pixelMap->GetWidth(), pixelMap->GetHeight()));
+RefPtr<PixelMapImageObject>
+PixelMapImageObject::Create(const ImageSourceInfo &src,
+                            const RefPtr<ImageData> &data) {
+  auto pixmapData = DynamicCast<PixmapData>(data);
+  CHECK_NULL_RETURN(pixmapData, nullptr);
+  auto &&pixelMap = pixmapData->GetPixmap();
+  if (!pixelMap) {
+    TAG_LOGW(AceLogTag::ACE_IMAGE,
+             "ImageData has no pixel map data when try "
+             "CreateImageEncodedInfoForDecodedPixelMap, src: %{private}s",
+             src.ToString().c_str());
+    return nullptr;
+  }
+  return AceType::MakeRefPtr<NG::PixelMapImageObject>(
+      pixelMap, src, SizeF(pixelMap->GetWidth(), pixelMap->GetHeight()));
 }
 
 } // namespace OHOS::Ace::NG

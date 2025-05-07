@@ -34,148 +34,151 @@ std::once_flag RSRenderServiceConnectHub::flag_;
 sptr<RSRenderServiceConnectHub> RSRenderServiceConnectHub::instance_ = nullptr;
 OnConnectCallback RSRenderServiceConnectHub::onConnectCallback_ = nullptr;
 
-sptr<RSRenderServiceConnectHub> RSRenderServiceConnectHub::GetInstance()
-{
-    std::call_once(flag_, &RSRenderServiceConnectHub::Init);
-    return instance_;
+sptr<RSRenderServiceConnectHub> RSRenderServiceConnectHub::GetInstance() {
+  std::call_once(flag_, &RSRenderServiceConnectHub::Init);
+  return instance_;
 }
 
-void RSRenderServiceConnectHub::Init()
-{
-    RS_LOGD("RSRenderServiceConnectHub::Init");
-    instance_ = new RSRenderServiceConnectHub();
-    ::atexit(&RSRenderServiceConnectHub::Destroy);
+void RSRenderServiceConnectHub::Init() {
+  RS_LOGD("RSRenderServiceConnectHub::Init");
+  instance_ = new RSRenderServiceConnectHub();
+  ::atexit(&RSRenderServiceConnectHub::Destroy);
 }
 
-void RSRenderServiceConnectHub::Destroy()
-{
-    RS_LOGI("RSRenderServiceConnectHub::Destroy");
-    instance_ = nullptr;
+void RSRenderServiceConnectHub::Destroy() {
+  RS_LOGI("RSRenderServiceConnectHub::Destroy");
+  instance_ = nullptr;
 }
 
-RSRenderServiceConnectHub::RSRenderServiceConnectHub()
-{
-    RS_LOGD("RSRenderServiceConnectHub: ctor");
+RSRenderServiceConnectHub::RSRenderServiceConnectHub() {
+  RS_LOGD("RSRenderServiceConnectHub: ctor");
 }
 
-RSRenderServiceConnectHub::~RSRenderServiceConnectHub() noexcept
-{
-    if (renderService_ && renderService_->AsObject() && deathRecipient_) {
-        renderService_->AsObject()->RemoveDeathRecipient(deathRecipient_);
-    }
-    RS_LOGI("~RSRenderServiceConnectHub: dtor");
+RSRenderServiceConnectHub::~RSRenderServiceConnectHub() noexcept {
+  if (renderService_ && renderService_->AsObject() && deathRecipient_) {
+    renderService_->AsObject()->RemoveDeathRecipient(deathRecipient_);
+  }
+  RS_LOGI("~RSRenderServiceConnectHub: dtor");
 }
 
-sptr<RSIRenderServiceConnection> RSRenderServiceConnectHub::GetRenderService()
-{
-    auto connHub = RSRenderServiceConnectHub::GetInstance();
-    return connHub == nullptr ? nullptr : connHub->GetRenderServiceConnection();
+sptr<RSIRenderServiceConnection> RSRenderServiceConnectHub::GetRenderService() {
+  auto connHub = RSRenderServiceConnectHub::GetInstance();
+  return connHub == nullptr ? nullptr : connHub->GetRenderServiceConnection();
 }
 
-sptr<RSIRenderServiceConnection> RSRenderServiceConnectHub::GetRenderServiceConnection()
-{
-    std::lock_guard<std::mutex> lock(mutex_);
-    if (conn_ != nullptr && renderService_ != nullptr) {
-        return conn_;
-    }
-
-    if (!Connect()) {
-        ROSEN_LOGE("RenderService connect fail");
-        return nullptr;
-    }
-
+sptr<RSIRenderServiceConnection>
+RSRenderServiceConnectHub::GetRenderServiceConnection() {
+  std::lock_guard<std::mutex> lock(mutex_);
+  if (conn_ != nullptr && renderService_ != nullptr) {
     return conn_;
+  }
+
+  if (!Connect()) {
+    ROSEN_LOGE("RenderService connect fail");
+    return nullptr;
+  }
+
+  return conn_;
 }
 
-bool RSRenderServiceConnectHub::Connect()
-{
-    RS_LOGD("RSRenderServiceConnectHub::Connect");
-    int tryCnt = 0;
-    sptr<RSIRenderService> renderService = nullptr;
-    do {
-        // sleep move time (1000us * tryCnt) when tryCnt++
-        usleep(1000 * tryCnt);
-        ++tryCnt;
-        // try most 5 times to get render service.
-        if (tryCnt == 5) {
-            ROSEN_LOGD("RSRenderServiceConnectHub::Connect failed, tried %{public}d times.", tryCnt);
-            break;
-        }
-
-        auto samgr = SystemAbilityManagerClient::GetInstance().GetSystemAbilityManager();
-        if (samgr == nullptr) {
-            continue;
-        }
-        auto remoteObject = samgr->GetSystemAbility(RENDER_SERVICE);
-        if (remoteObject == nullptr || !remoteObject->IsProxyObject()) {
-            continue;
-        }
-        renderService = iface_cast<RSRenderServiceProxy>(remoteObject);
-        if (renderService != nullptr) {
-            break;
-        }
-    } while (true);
-
-    if (renderService == nullptr) {
-        ROSEN_LOGD("RSRenderServiceConnectHub::Connect, failed to get render service proxy.");
-        return false;
-    }
-    wptr<RSRenderServiceConnectHub> rsConnhub = this;
-    deathRecipient_ = new RenderServiceDeathRecipient(rsConnhub);
-    if (!renderService->AsObject()->AddDeathRecipient(deathRecipient_)) {
-        ROSEN_LOGW("RSRenderServiceConnectHub::Connect, failed to AddDeathRecipient of render service.");
+bool RSRenderServiceConnectHub::Connect() {
+  RS_LOGD("RSRenderServiceConnectHub::Connect");
+  int tryCnt = 0;
+  sptr<RSIRenderService> renderService = nullptr;
+  do {
+    // sleep move time (1000us * tryCnt) when tryCnt++
+    usleep(1000 * tryCnt);
+    ++tryCnt;
+    // try most 5 times to get render service.
+    if (tryCnt == 5) {
+      ROSEN_LOGD(
+          "RSRenderServiceConnectHub::Connect failed, tried %{public}d times.",
+          tryCnt);
+      break;
     }
 
-    if (token_ == nullptr) {
-        token_ = new IRemoteStub<RSIConnectionToken>();
+    auto samgr =
+        SystemAbilityManagerClient::GetInstance().GetSystemAbilityManager();
+    if (samgr == nullptr) {
+      continue;
     }
-    sptr<RSIRenderServiceConnection> conn = renderService->CreateConnection(token_);
-
-    if (conn == nullptr) {
-        ROSEN_LOGD("RSRenderServiceConnectHub::Connect, failed to CreateConnection to render service.");
-        return false;
+    auto remoteObject = samgr->GetSystemAbility(RENDER_SERVICE);
+    if (remoteObject == nullptr || !remoteObject->IsProxyObject()) {
+      continue;
     }
-
-    renderService_ = renderService;
-    conn_ = conn;
-
-    if (onConnectCallback_) {
-        onConnectCallback_(conn_);
+    renderService = iface_cast<RSRenderServiceProxy>(remoteObject);
+    if (renderService != nullptr) {
+      break;
     }
+  } while (true);
 
-    return true;
+  if (renderService == nullptr) {
+    ROSEN_LOGD("RSRenderServiceConnectHub::Connect, failed to get render "
+               "service proxy.");
+    return false;
+  }
+  wptr<RSRenderServiceConnectHub> rsConnhub = this;
+  deathRecipient_ = new RenderServiceDeathRecipient(rsConnhub);
+  if (!renderService->AsObject()->AddDeathRecipient(deathRecipient_)) {
+    ROSEN_LOGW("RSRenderServiceConnectHub::Connect, failed to "
+               "AddDeathRecipient of render service.");
+  }
+
+  if (token_ == nullptr) {
+    token_ = new IRemoteStub<RSIConnectionToken>();
+  }
+  sptr<RSIRenderServiceConnection> conn =
+      renderService->CreateConnection(token_);
+
+  if (conn == nullptr) {
+    ROSEN_LOGD("RSRenderServiceConnectHub::Connect, failed to CreateConnection "
+               "to render service.");
+    return false;
+  }
+
+  renderService_ = renderService;
+  conn_ = conn;
+
+  if (onConnectCallback_) {
+    onConnectCallback_(conn_);
+  }
+
+  return true;
 }
 
-void RSRenderServiceConnectHub::ConnectDied()
-{
-    mutex_.lock();
-    RS_LOGI("RSRenderServiceConnectHub::ConnectDied lock pid: %{public}d", getpid());
-    renderService_ = nullptr;
-    if (conn_) {
-        conn_->RunOnRemoteDiedCallback();
-    }
-    conn_ = nullptr;
-    deathRecipient_ = nullptr;
-    token_ = nullptr;
-    mutex_.unlock();
-    RS_LOGI("RSRenderServiceConnectHub::ConnectDied unlock pid: %{public}d", getpid());
+void RSRenderServiceConnectHub::ConnectDied() {
+  mutex_.lock();
+  RS_LOGI("RSRenderServiceConnectHub::ConnectDied lock pid: %{public}d",
+          getpid());
+  renderService_ = nullptr;
+  if (conn_) {
+    conn_->RunOnRemoteDiedCallback();
+  }
+  conn_ = nullptr;
+  deathRecipient_ = nullptr;
+  token_ = nullptr;
+  mutex_.unlock();
+  RS_LOGI("RSRenderServiceConnectHub::ConnectDied unlock pid: %{public}d",
+          getpid());
 }
 
-void RSRenderServiceConnectHub::RenderServiceDeathRecipient::OnRemoteDied(const wptr<IRemoteObject>& remote)
-{
-    auto remoteSptr = remote.promote();
-    if (remoteSptr == nullptr) {
-        ROSEN_LOGW("RSRenderServiceConnectHub::RenderServiceDeathRecipient::OnRemoteDied: can't promote.");
-        return;
-    }
+void RSRenderServiceConnectHub::RenderServiceDeathRecipient::OnRemoteDied(
+    const wptr<IRemoteObject> &remote) {
+  auto remoteSptr = remote.promote();
+  if (remoteSptr == nullptr) {
+    ROSEN_LOGW("RSRenderServiceConnectHub::RenderServiceDeathRecipient::"
+               "OnRemoteDied: can't promote.");
+    return;
+  }
 
-    auto rsConnHub = rsConnHub_.promote();
-    if (rsConnHub == nullptr) {
-        ROSEN_LOGW("RSRenderServiceConnectHub::RenderServiceDeathRecipient::OnRemoteDied: connHub was dead.");
-        return;
-    }
+  auto rsConnHub = rsConnHub_.promote();
+  if (rsConnHub == nullptr) {
+    ROSEN_LOGW("RSRenderServiceConnectHub::RenderServiceDeathRecipient::"
+               "OnRemoteDied: connHub was dead.");
+    return;
+  }
 
-    rsConnHub->ConnectDied();
+  rsConnHub->ConnectDied();
 }
 } // namespace Rosen
 } // namespace OHOS

@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
 #include "platform/common/rs_log.h"
+#include <gtest/gtest.h>
 #include <hilog/log.h>
 
 using namespace testing;
@@ -24,10 +24,10 @@ namespace OHOS {
 namespace Rosen {
 class RSLogTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSLogTest::SetUpTestCase() {}
@@ -41,15 +41,14 @@ void RSLogTest::TearDown() {}
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSLogTest, RSLogOutput001, TestSize.Level1)
-{
-    RSLog rsLog;
-    RSLog::Tag tag = RSLog::Tag::RS_CLIENT;
-    RSLogOutput(tag, RSLog::Level::LEVEL_DEBUG, "format");
-    RSLogOutput(tag, RSLog::Level::LEVEL_WARN, "format");
-    RSLogOutput(tag, RSLog::Level::LEVEL_ERROR, "format");
-    RSLogOutput(tag, RSLog::Level::LEVEL_INFO, "format");
-    RSLogOutput(tag, RSLog::Level::LEVEL_FATAL, "format");
+HWTEST_F(RSLogTest, RSLogOutput001, TestSize.Level1) {
+  RSLog rsLog;
+  RSLog::Tag tag = RSLog::Tag::RS_CLIENT;
+  RSLogOutput(tag, RSLog::Level::LEVEL_DEBUG, "format");
+  RSLogOutput(tag, RSLog::Level::LEVEL_WARN, "format");
+  RSLogOutput(tag, RSLog::Level::LEVEL_ERROR, "format");
+  RSLogOutput(tag, RSLog::Level::LEVEL_INFO, "format");
+  RSLogOutput(tag, RSLog::Level::LEVEL_FATAL, "format");
 }
 
 } // namespace Rosen

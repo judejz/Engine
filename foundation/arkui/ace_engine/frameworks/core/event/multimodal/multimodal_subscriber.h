@@ -24,17 +24,20 @@
 
 namespace OHOS::Ace {
 
-using MultimodalEventCallback = std::function<void(const AceMultimodalEvent&)>;
+using MultimodalEventCallback = std::function<void(const AceMultimodalEvent &)>;
 
 class MultimodalSubscriber : public AceType {
-    DECLARE_ACE_TYPE(MultimodalSubscriber, AceType)
+  DECLARE_ACE_TYPE(MultimodalSubscriber, AceType)
 
 public:
-    virtual void RegisterCallback(
-        const MultimodalEventCallback& callback, const std::function<void()>& successCallback) = 0;
-    virtual bool SubscribeVoiceEvents(const std::vector<VoiceEvent>& voiceEvents) = 0;
-    virtual void UnSubscribeVoiceEvents(const std::vector<VoiceEvent>& voiceEvents) = 0;
-    virtual void UnSubscribeAllEvents() = 0;
+  virtual void
+  RegisterCallback(const MultimodalEventCallback &callback,
+                   const std::function<void()> &successCallback) = 0;
+  virtual bool
+  SubscribeVoiceEvents(const std::vector<VoiceEvent> &voiceEvents) = 0;
+  virtual void
+  UnSubscribeVoiceEvents(const std::vector<VoiceEvent> &voiceEvents) = 0;
+  virtual void UnSubscribeAllEvents() = 0;
 };
 
 } // namespace OHOS::Ace

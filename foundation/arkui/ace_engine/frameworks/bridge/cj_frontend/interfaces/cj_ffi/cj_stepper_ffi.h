@@ -24,9 +24,12 @@ extern "C" {
 CJ_EXPORT void FfiOHOSAceFrameworkStepperCreate(uint32_t value);
 CJ_EXPORT void FfiOHOSAceFrameworkStepperOnFinish(void (*callback)());
 CJ_EXPORT void FfiOHOSAceFrameworkStepperOnSkip(void (*callback)());
-CJ_EXPORT void FfiOHOSAceFrameworkStepperOnChange(void (*callback)(int32_t prevIndex, int32_t index));
-CJ_EXPORT void FfiOHOSAceFrameworkStepperOnNext(void (*callback)(int32_t index, int32_t prevIndex));
-CJ_EXPORT void FfiOHOSAceFrameworkStepperOnPrevious(void (*callback)(int32_t index, int32_t prevIndex));
+CJ_EXPORT void FfiOHOSAceFrameworkStepperOnChange(
+    void (*callback)(int32_t prevIndex, int32_t index));
+CJ_EXPORT void FfiOHOSAceFrameworkStepperOnNext(
+    void (*callback)(int32_t index, int32_t prevIndex));
+CJ_EXPORT void FfiOHOSAceFrameworkStepperOnPrevious(
+    void (*callback)(int32_t index, int32_t prevIndex));
 }
 
 #endif // OHOS_ACE_FRAMEWORK_CJ_STEPPER_FFI_H

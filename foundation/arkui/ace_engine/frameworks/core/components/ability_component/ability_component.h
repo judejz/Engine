@@ -25,23 +25,24 @@
 namespace OHOS::Ace {
 
 class ACE_EXPORT AbilityComponent : public RenderComponent {
-    DECLARE_ACE_TYPE(AbilityComponent, RenderComponent);
+  DECLARE_ACE_TYPE(AbilityComponent, RenderComponent);
 
 public:
-    AbilityComponent() = default;
-    ~AbilityComponent() override = default;
+  AbilityComponent() = default;
+  ~AbilityComponent() override = default;
 
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
 
-    ACE_DEFINE_COMPONENT_PROP(Want, std::string, "");
-    ACE_DEFINE_COMPONENT_PROP(Controller, RefPtr<AbilityComponentController>, nullptr);
+  ACE_DEFINE_COMPONENT_PROP(Want, std::string, "");
+  ACE_DEFINE_COMPONENT_PROP(Controller, RefPtr<AbilityComponentController>,
+                            nullptr);
 
-    ACE_DEFINE_COMPONENT_EVENT(OnAbilityCreated, void(const std::string&));
-    ACE_DEFINE_COMPONENT_EVENT(OnReady, void());
-    ACE_DEFINE_COMPONENT_EVENT(OnDestroy, void());
-    ACE_DEFINE_COMPONENT_EVENT(OnAbilityMovedFront, void());
-    ACE_DEFINE_COMPONENT_EVENT(OnAbilityWillRemove, void());
+  ACE_DEFINE_COMPONENT_EVENT(OnAbilityCreated, void(const std::string &));
+  ACE_DEFINE_COMPONENT_EVENT(OnReady, void());
+  ACE_DEFINE_COMPONENT_EVENT(OnDestroy, void());
+  ACE_DEFINE_COMPONENT_EVENT(OnAbilityMovedFront, void());
+  ACE_DEFINE_COMPONENT_EVENT(OnAbilityWillRemove, void());
 };
 
 } // namespace OHOS::Ace

@@ -15,10 +15,10 @@
 
 #include <gtest/gtest.h>
 
-#include "setting_datashare.h"
-#include "setting_observer.h"
 #include "event_log_helper.h"
 #include "mmi_log.h"
+#include "setting_datashare.h"
+#include "setting_observer.h"
 
 #undef MMI_LOG_TAG
 #define MMI_LOG_TAG "SettingDatashareTest"
@@ -31,16 +31,16 @@ using namespace testing::ext;
 
 class SettingDatashareTest : public testing::Test {
 public:
-    static void SetUpTestCase(void) {}
-    static void TearDownTestCase(void) {}
-    void SetUp(void) {}
-    void TearDown(void) {}
+  static void SetUpTestCase(void) {}
+  static void TearDownTestCase(void) {}
+  void SetUp(void) {}
+  void TearDown(void) {}
 };
 
 class SettingObserverTest : public testing::Test {
 public:
-    static void SetUpTestCase(void) {}
-    static void TearDownTestCase(void) {}
+  static void SetUpTestCase(void) {}
+  static void TearDownTestCase(void) {}
 };
 
 /**
@@ -49,13 +49,13 @@ public:
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(SettingDatashareTest, SettingDatashareTest_GetIntValue, TestSize.Level1)
-{
-    CALL_DEBUG_ENTER;
-    SettingDataShare settingDataShare;
-    std::string key = "settingDateShare";
-    int32_t value = 123;
-    ASSERT_NE(settingDataShare.GetIntValue(key, value), ERR_OK);
+HWTEST_F(SettingDatashareTest, SettingDatashareTest_GetIntValue,
+         TestSize.Level1) {
+  CALL_DEBUG_ENTER;
+  SettingDataShare settingDataShare;
+  std::string key = "settingDateShare";
+  int32_t value = 123;
+  ASSERT_NE(settingDataShare.GetIntValue(key, value), ERR_OK);
 }
 
 /**
@@ -64,14 +64,14 @@ HWTEST_F(SettingDatashareTest, SettingDatashareTest_GetIntValue, TestSize.Level1
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(SettingDatashareTest, SettingDatashareTest_PutIntValue, TestSize.Level1)
-{
-    CALL_DEBUG_ENTER;
-    SettingDataShare settingDataShare;
-    std::string key = "settingDateShare";
-    int32_t value = 123;
-    bool needNotify = true;
-    ASSERT_EQ(settingDataShare.PutIntValue(key, value, needNotify), ERR_OK);
+HWTEST_F(SettingDatashareTest, SettingDatashareTest_PutIntValue,
+         TestSize.Level1) {
+  CALL_DEBUG_ENTER;
+  SettingDataShare settingDataShare;
+  std::string key = "settingDateShare";
+  int32_t value = 123;
+  bool needNotify = true;
+  ASSERT_EQ(settingDataShare.PutIntValue(key, value, needNotify), ERR_OK);
 }
 
 /**
@@ -80,14 +80,14 @@ HWTEST_F(SettingDatashareTest, SettingDatashareTest_PutIntValue, TestSize.Level1
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(SettingDatashareTest, SettingDatashareTest_PutLongValue, TestSize.Level1)
-{
-    CALL_DEBUG_ENTER;
-    SettingDataShare settingDataShare;
-    std::string key = "settingDateShare";
-    int64_t value = 123;
-    bool needNotify = true;
-    ASSERT_EQ(settingDataShare.PutLongValue(key, value, needNotify), ERR_OK);
+HWTEST_F(SettingDatashareTest, SettingDatashareTest_PutLongValue,
+         TestSize.Level1) {
+  CALL_DEBUG_ENTER;
+  SettingDataShare settingDataShare;
+  std::string key = "settingDateShare";
+  int64_t value = 123;
+  bool needNotify = true;
+  ASSERT_EQ(settingDataShare.PutLongValue(key, value, needNotify), ERR_OK);
 }
 
 /**
@@ -96,14 +96,14 @@ HWTEST_F(SettingDatashareTest, SettingDatashareTest_PutLongValue, TestSize.Level
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(SettingDatashareTest, SettingDatashareTest_PutBoolValue, TestSize.Level1)
-{
-    CALL_DEBUG_ENTER;
-    SettingDataShare settingDataShare;
-    std::string key = "settingDateShare";
-    bool value = true;
-    bool needNotify = true;
-    ASSERT_EQ(settingDataShare.PutBoolValue(key, value, needNotify), ERR_OK);
+HWTEST_F(SettingDatashareTest, SettingDatashareTest_PutBoolValue,
+         TestSize.Level1) {
+  CALL_DEBUG_ENTER;
+  SettingDataShare settingDataShare;
+  std::string key = "settingDateShare";
+  bool value = true;
+  bool needNotify = true;
+  ASSERT_EQ(settingDataShare.PutBoolValue(key, value, needNotify), ERR_OK);
 }
 
 /**
@@ -112,12 +112,12 @@ HWTEST_F(SettingDatashareTest, SettingDatashareTest_PutBoolValue, TestSize.Level
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(SettingDatashareTest, SettingDatashareTest_IsValidKey, TestSize.Level1)
-{
-    CALL_DEBUG_ENTER;
-    SettingDataShare settingDataShare;
-    std::string key = "settingDateShare";
-    ASSERT_FALSE(settingDataShare.IsValidKey(key));
+HWTEST_F(SettingDatashareTest, SettingDatashareTest_IsValidKey,
+         TestSize.Level1) {
+  CALL_DEBUG_ENTER;
+  SettingDataShare settingDataShare;
+  std::string key = "settingDateShare";
+  ASSERT_FALSE(settingDataShare.IsValidKey(key));
 }
 
 /**
@@ -126,13 +126,13 @@ HWTEST_F(SettingDatashareTest, SettingDatashareTest_IsValidKey, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(SettingDatashareTest, SettingDatashareTest_ExecRegisterCb, TestSize.Level1)
-{
-    CALL_DEBUG_ENTER;
-    SettingDataShare settingDataShare;
-    std::string key = "settingDateShare";
-    sptr<SettingObserver> observer = nullptr;
-    ASSERT_NO_FATAL_FAILURE(settingDataShare.ExecRegisterCb(observer));
+HWTEST_F(SettingDatashareTest, SettingDatashareTest_ExecRegisterCb,
+         TestSize.Level1) {
+  CALL_DEBUG_ENTER;
+  SettingDataShare settingDataShare;
+  std::string key = "settingDateShare";
+  sptr<SettingObserver> observer = nullptr;
+  ASSERT_NO_FATAL_FAILURE(settingDataShare.ExecRegisterCb(observer));
 }
 
 /**
@@ -141,13 +141,13 @@ HWTEST_F(SettingDatashareTest, SettingDatashareTest_ExecRegisterCb, TestSize.Lev
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(SettingDatashareTest, SettingDatashareTest_RegisterObserver, TestSize.Level1)
-{
-    CALL_DEBUG_ENTER;
-    SettingDataShare settingDataShare;
-    std::string key = "settingDateShare";
-    sptr<SettingObserver> observer = nullptr;
-    ASSERT_EQ(settingDataShare.RegisterObserver(observer), RET_ERR);
+HWTEST_F(SettingDatashareTest, SettingDatashareTest_RegisterObserver,
+         TestSize.Level1) {
+  CALL_DEBUG_ENTER;
+  SettingDataShare settingDataShare;
+  std::string key = "settingDateShare";
+  sptr<SettingObserver> observer = nullptr;
+  ASSERT_EQ(settingDataShare.RegisterObserver(observer), RET_ERR);
 }
 
 /**
@@ -156,16 +156,16 @@ HWTEST_F(SettingDatashareTest, SettingDatashareTest_RegisterObserver, TestSize.L
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(SettingDatashareTest, SettingDatashareTest_UnregisterObserver, TestSize.Level1)
-{
-    CALL_DEBUG_ENTER;
-    SettingDataShare settingDataShare;
-    std::string key = "settingDateShare";
-    sptr<SettingObserver> observer = nullptr;
-    ASSERT_EQ(settingDataShare.UnregisterObserver(observer), RET_ERR);
+HWTEST_F(SettingDatashareTest, SettingDatashareTest_UnregisterObserver,
+         TestSize.Level1) {
+  CALL_DEBUG_ENTER;
+  SettingDataShare settingDataShare;
+  std::string key = "settingDateShare";
+  sptr<SettingObserver> observer = nullptr;
+  ASSERT_EQ(settingDataShare.UnregisterObserver(observer), RET_ERR);
 
-    observer = new (std::nothrow) SettingObserver;
-    ASSERT_NE(settingDataShare.UnregisterObserver(observer), RET_ERR);
+  observer = new (std::nothrow) SettingObserver;
+  ASSERT_NE(settingDataShare.UnregisterObserver(observer), RET_ERR);
 }
 
 /**
@@ -174,14 +174,14 @@ HWTEST_F(SettingDatashareTest, SettingDatashareTest_UnregisterObserver, TestSize
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(SettingDatashareTest, SettingDatashareTest_PutStringValue, TestSize.Level1)
-{
-    CALL_DEBUG_ENTER;
-    SettingDataShare settingDataShare;
-    std::string key = "settingDateShare";
-    std::string value = "valueObj";
-    bool needNotify = true;
-    ASSERT_NE(settingDataShare.PutStringValue(key, value, needNotify), RET_ERR);
+HWTEST_F(SettingDatashareTest, SettingDatashareTest_PutStringValue,
+         TestSize.Level1) {
+  CALL_DEBUG_ENTER;
+  SettingDataShare settingDataShare;
+  std::string key = "settingDateShare";
+  std::string value = "valueObj";
+  bool needNotify = true;
+  ASSERT_NE(settingDataShare.PutStringValue(key, value, needNotify), RET_ERR);
 }
 
 /**
@@ -190,14 +190,13 @@ HWTEST_F(SettingDatashareTest, SettingDatashareTest_PutStringValue, TestSize.Lev
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(SettingObserverTest, SettingObserverTest_OnChange, TestSize.Level1)
-{
-    CALL_DEBUG_ENTER;
-    SettingObserver observer;
-    std::string key = "SettingObserver";
-    observer.SetKey(key);
-    observer.update_ = nullptr;
-    ASSERT_NO_FATAL_FAILURE(observer.OnChange());
+HWTEST_F(SettingObserverTest, SettingObserverTest_OnChange, TestSize.Level1) {
+  CALL_DEBUG_ENTER;
+  SettingObserver observer;
+  std::string key = "SettingObserver";
+  observer.SetKey(key);
+  observer.update_ = nullptr;
+  ASSERT_NO_FATAL_FAILURE(observer.OnChange());
 }
 } // namespace MMI
 } // namespace OHOS

@@ -16,9 +16,8 @@
 #include "mock_frame_trace_adapter.h"
 
 namespace OHOS::Ace {
-FrameTraceAdapter* FrameTraceAdapter::GetInstance()
-{
-    static MockFrameTraceAdapter instance;
-    return &instance;
+FrameTraceAdapter *FrameTraceAdapter::GetInstance() {
+  static MockFrameTraceAdapter instance;
+  return &instance;
 }
 } // namespace OHOS::Ace

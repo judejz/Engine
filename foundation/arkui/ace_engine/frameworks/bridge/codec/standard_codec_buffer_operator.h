@@ -28,35 +28,37 @@ namespace OHOS::Ace::Framework {
 
 class ACE_EXPORT StandardCodecBufferReader final {
 public:
-    explicit StandardCodecBufferReader(const std::vector<uint8_t>& buffer) : byteBufferReader_(buffer) {}
-    ~StandardCodecBufferReader() = default;
+  explicit StandardCodecBufferReader(const std::vector<uint8_t> &buffer)
+      : byteBufferReader_(buffer) {}
+  ~StandardCodecBufferReader() = default;
 
-    bool ReadData(CodecData& resultData);
-    bool ReadDataList(std::vector<CodecData>& resultDataList);
-    bool ReadMapSize(int32_t& size);
+  bool ReadData(CodecData &resultData);
+  bool ReadDataList(std::vector<CodecData> &resultDataList);
+  bool ReadMapSize(int32_t &size);
 
 private:
-    bool ReadType(BufferDataType& type);
+  bool ReadType(BufferDataType &type);
 
-    ByteBufferReader byteBufferReader_;
+  ByteBufferReader byteBufferReader_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(StandardCodecBufferReader);
+  ACE_DISALLOW_COPY_AND_MOVE(StandardCodecBufferReader);
 };
 
 class StandardCodecBufferWriter final {
 public:
-    explicit StandardCodecBufferWriter(std::vector<uint8_t>& buffer) : byteBufferWriter_(buffer) {}
-    ~StandardCodecBufferWriter() = default;
+  explicit StandardCodecBufferWriter(std::vector<uint8_t> &buffer)
+      : byteBufferWriter_(buffer) {}
+  ~StandardCodecBufferWriter() = default;
 
-    void WriteData(const CodecData& data);
-    void WriteDataList(const std::vector<CodecData>& dataList);
+  void WriteData(const CodecData &data);
+  void WriteDataList(const std::vector<CodecData> &dataList);
 
 private:
-    void WriteType(BufferDataType type);
+  void WriteType(BufferDataType type);
 
-    ByteBufferWriter byteBufferWriter_;
+  ByteBufferWriter byteBufferWriter_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(StandardCodecBufferWriter);
+  ACE_DISALLOW_COPY_AND_MOVE(StandardCodecBufferWriter);
 };
 
 } // namespace OHOS::Ace::Framework

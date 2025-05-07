@@ -16,56 +16,61 @@
 #ifndef AUDIO_MANAGER_UNIT_TEST_H
 #define AUDIO_MANAGER_UNIT_TEST_H
 
-#include "gtest/gtest.h"
 #include "audio_system_manager.h"
+#include "gtest/gtest.h"
 
 namespace OHOS {
 namespace AudioStandard {
 class AudioManagerUnitTest : public testing::Test {
 public:
-    // SetUpTestCase: Called before all test cases
-    static void SetUpTestCase(void);
-    // TearDownTestCase: Called after all test case
-    static void TearDownTestCase(void);
-    // SetUp: Called before each test cases
-    void SetUp(void);
-    // TearDown: Called after each test cases
-    void TearDown(void);
-    // Init Renderer Options for music
-    static AudioRendererOptions InitializeRendererOptionsForMusic();
-    // Init Renderer Options for ring
-    static AudioRendererOptions InitializeRendererOptionsForRing();
-    // Wait for Callback invoke
-    static void WaitForCallback();
+  // SetUpTestCase: Called before all test cases
+  static void SetUpTestCase(void);
+  // TearDownTestCase: Called after all test case
+  static void TearDownTestCase(void);
+  // SetUp: Called before each test cases
+  void SetUp(void);
+  // TearDown: Called after each test cases
+  void TearDown(void);
+  // Init Renderer Options for music
+  static AudioRendererOptions InitializeRendererOptionsForMusic();
+  // Init Renderer Options for ring
+  static AudioRendererOptions InitializeRendererOptionsForRing();
+  // Wait for Callback invoke
+  static void WaitForCallback();
 };
 
 class AudioManagerCallbackImpl : public AudioManagerCallback {
 public:
-    AudioManagerCallbackImpl() {}
-    ~AudioManagerCallbackImpl() {}
-    void OnInterrupt(const InterruptAction &interruptAction) override {}
+  AudioManagerCallbackImpl() {}
+  ~AudioManagerCallbackImpl() {}
+  void OnInterrupt(const InterruptAction &interruptAction) override {}
 };
 
-class AudioManagerAvailableDeviceChangeCallbackImpl : public AudioManagerAvailableDeviceChangeCallback {
+class AudioManagerAvailableDeviceChangeCallbackImpl
+    : public AudioManagerAvailableDeviceChangeCallback {
 public:
-    AudioManagerAvailableDeviceChangeCallbackImpl() {}
-    ~AudioManagerAvailableDeviceChangeCallbackImpl() {}
-    void OnAvailableDeviceChange(const AudioDeviceUsage usage,
-        const DeviceChangeAction &deviceChangeAction) override {}
+  AudioManagerAvailableDeviceChangeCallbackImpl() {}
+  ~AudioManagerAvailableDeviceChangeCallbackImpl() {}
+  void OnAvailableDeviceChange(
+      const AudioDeviceUsage usage,
+      const DeviceChangeAction &deviceChangeAction) override {}
 };
 
-class AudioDistributedRoutingRoleCallbackTest : public AudioDistributedRoutingRoleCallback {
+class AudioDistributedRoutingRoleCallbackTest
+    : public AudioDistributedRoutingRoleCallback {
 public:
-    AudioDistributedRoutingRoleCallbackTest() {}
-    ~AudioDistributedRoutingRoleCallbackTest() {}
-    void OnDistributedRoutingRoleChange(const AudioDeviceDescriptor *descriptor,
-        const CastType type) override {}
+  AudioDistributedRoutingRoleCallbackTest() {}
+  ~AudioDistributedRoutingRoleCallbackTest() {}
+  void OnDistributedRoutingRoleChange(const AudioDeviceDescriptor *descriptor,
+                                      const CastType type) override {}
 };
 
 class AudioFocusInfoChangeCallbackTest : public AudioFocusInfoChangeCallback {
 public:
-    ~AudioFocusInfoChangeCallbackTest() = default;
-    void OnAudioFocusInfoChange(const std::list<std::pair<AudioInterrupt, AudioFocuState>> &focusInfoList) override;
+  ~AudioFocusInfoChangeCallbackTest() = default;
+  void OnAudioFocusInfoChange(
+      const std::list<std::pair<AudioInterrupt, AudioFocuState>> &focusInfoList)
+      override;
 };
 } // namespace AudioStandard
 } // namespace OHOS

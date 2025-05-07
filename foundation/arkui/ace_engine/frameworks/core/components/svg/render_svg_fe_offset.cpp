@@ -19,20 +19,20 @@
 
 namespace OHOS::Ace {
 
-void RenderSvgFeOffset::Update(const RefPtr<Component> &component)
-{
-    const RefPtr<SvgFeOffsetComponent> feComponent = AceType::DynamicCast<SvgFeOffsetComponent>(component);
-    if (!feComponent) {
-        LOGW("fe offset component is null");
-        return;
-    }
+void RenderSvgFeOffset::Update(const RefPtr<Component> &component) {
+  const RefPtr<SvgFeOffsetComponent> feComponent =
+      AceType::DynamicCast<SvgFeOffsetComponent>(component);
+  if (!feComponent) {
+    LOGW("fe offset component is null");
+    return;
+  }
 
-    auto& declaration = feComponent->GetDeclaration();
-    if (declaration) {
-        dx_ = declaration->GetDx();
-        dy_ = declaration->GetDy();
-        SetFeCommonAttrs(declaration);
-    }
+  auto &declaration = feComponent->GetDeclaration();
+  if (declaration) {
+    dx_ = declaration->GetDx();
+    dy_ = declaration->GetDy();
+    SetFeCommonAttrs(declaration);
+  }
 }
 
 } // namespace OHOS::Ace

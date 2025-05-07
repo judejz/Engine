@@ -29,63 +29,53 @@
 namespace OHOS {
 namespace Media {
 namespace {
-    using uint_8 = byte;
+using uint_8 = byte;
 }
 
-DngExifMetadataAccessor::DngExifMetadataAccessor(std::shared_ptr<MetadataStream> &stream)
-    : AbstractExifMetadataAccessor(stream)
-{
-}
+DngExifMetadataAccessor::DngExifMetadataAccessor(
+    std::shared_ptr<MetadataStream> &stream)
+    : AbstractExifMetadataAccessor(stream) {}
 
 DngExifMetadataAccessor::~DngExifMetadataAccessor() {}
 
-uint32_t DngExifMetadataAccessor::Read()
-{
-    if (!imageStream_->IsOpen()) {
-        IMAGE_LOGE("Input image stream is not open.");
-        return ERR_IMAGE_SOURCE_DATA;
-    }
+uint32_t DngExifMetadataAccessor::Read() {
+  if (!imageStream_->IsOpen()) {
+    IMAGE_LOGE("Input image stream is not open.");
+    return ERR_IMAGE_SOURCE_DATA;
+  }
 
-    imageStream_->Seek(0, SeekPos::BEGIN);
-    ssize_t size = imageStream_->GetSize();
-    byte *byteStream = imageStream_->GetAddr();
-    if ((size == 0) || (byteStream == nullptr)) {
-        IMAGE_LOGE("Input image stream is empty.");
-        return ERR_IMAGE_SOURCE_DATA;
-    }
+  imageStream_->Seek(0, SeekPos::BEGIN);
+  ssize_t size = imageStream_->GetSize();
+  byte *byteStream = imageStream_->GetAddr();
+  if ((size == 0) || (byteStream == nullptr)) {
+    IMAGE_LOGE("Input image stream is empty.");
+    return ERR_IMAGE_SOURCE_DATA;
+  }
 
-    size_t tiffHeaderPos = TiffParser::FindTiffPos(byteStream, size);
-    if (tiffHeaderPos == std::numeric_limits<size_t>::max()) {
-        IMAGE_LOGE("Input image stream is not tiff type.");
-        return ERR_IMAGE_SOURCE_DATA;
-    }
+  size_t tiffHeaderPos = TiffParser::FindTiffPos(byteStream, size);
+  if (tiffHeaderPos == std::numeric_limits<size_t>::max()) {
+    IMAGE_LOGE("Input image stream is not tiff type.");
+    return ERR_IMAGE_SOURCE_DATA;
+  }
 
-    ExifData *exifData;
-    TiffParser::Decode(reinterpret_cast<const unsigned char *>(byteStream + tiffHeaderPos),
-                       (size - tiffHeaderPos), &exifData);
-    if (exifData == nullptr) {
-        IMAGE_LOGE("Failed to decode TIFF buffer.");
-        return ERR_EXIF_DECODE_FAILED;
-    }
+  ExifData *exifData;
+  TiffParser::Decode(
+      reinterpret_cast<const unsigned char *>(byteStream + tiffHeaderPos),
+      (size - tiffHeaderPos), &exifData);
+  if (exifData == nullptr) {
+    IMAGE_LOGE("Failed to decode TIFF buffer.");
+    return ERR_EXIF_DECODE_FAILED;
+  }
 
-    tiffOffset_ = static_cast<long>(tiffHeaderPos);
-    exifMetadata_ = std::make_shared<OHOS::Media::ExifMetadata>(exifData);
-    return SUCCESS;
+  tiffOffset_ = static_cast<long>(tiffHeaderPos);
+  exifMetadata_ = std::make_shared<OHOS::Media::ExifMetadata>(exifData);
+  return SUCCESS;
 }
 
-bool DngExifMetadataAccessor::ReadBlob(DataBuf &blob)
-{
-    return false;
-}
+bool DngExifMetadataAccessor::ReadBlob(DataBuf &blob) { return false; }
 
-uint32_t DngExifMetadataAccessor::Write()
-{
-    return ERROR;
-}
+uint32_t DngExifMetadataAccessor::Write() { return ERROR; }
 
-uint32_t DngExifMetadataAccessor::WriteBlob(DataBuf &blob)
-{
-    return ERROR;
-}
+uint32_t DngExifMetadataAccessor::WriteBlob(DataBuf &blob) { return ERROR; }
 } // namespace Media
 } // namespace OHOS

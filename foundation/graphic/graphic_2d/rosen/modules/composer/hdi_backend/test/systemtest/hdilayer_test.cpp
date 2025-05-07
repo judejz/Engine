@@ -24,37 +24,35 @@ namespace OHOS {
 namespace Rosen {
 class HdiLayerSysTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
 
-    static inline std::shared_ptr<HdiLayer> hdiLayer_;
+  static inline std::shared_ptr<HdiLayer> hdiLayer_;
 };
 
-void HdiLayerSysTest::SetUpTestCase()
-{
-    hdiLayer_ = HdiLayer::CreateHdiLayer(0);
-    LayerInfoPtr layerInfo;
-    hdiLayer_->Init(layerInfo);
-    hdiLayer_->UpdateLayerInfo(layerInfo);
+void HdiLayerSysTest::SetUpTestCase() {
+  hdiLayer_ = HdiLayer::CreateHdiLayer(0);
+  LayerInfoPtr layerInfo;
+  hdiLayer_->Init(layerInfo);
+  hdiLayer_->UpdateLayerInfo(layerInfo);
 }
 
 void HdiLayerSysTest::TearDownTestCase() {}
 
 namespace {
 /*
-* Function: TestHdiLayer001
-* Type: Function
-* Rank: Important(3)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetLayerStatus()
-*                  2. call GetLayerStatus()
-*                  3. check ret
-*/
-HWTEST_F(HdiLayerSysTest, TestHdiLayer001, Function | MediumTest| Level3)
-{
-    bool isUsing = true;
-    HdiLayerSysTest::hdiLayer_->SetLayerStatus(isUsing);
-    ASSERT_EQ(HdiLayerSysTest::hdiLayer_->GetLayerStatus(), true);
+ * Function: TestHdiLayer001
+ * Type: Function
+ * Rank: Important(3)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetLayerStatus()
+ *                  2. call GetLayerStatus()
+ *                  3. check ret
+ */
+HWTEST_F(HdiLayerSysTest, TestHdiLayer001, Function | MediumTest | Level3) {
+  bool isUsing = true;
+  HdiLayerSysTest::hdiLayer_->SetLayerStatus(isUsing);
+  ASSERT_EQ(HdiLayerSysTest::hdiLayer_->GetLayerStatus(), true);
 }
 } // namespace
 } // namespace Rosen

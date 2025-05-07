@@ -22,16 +22,17 @@
 namespace OHOS::Ace::NG {
 class ACE_EXPORT HyperlinkModelNG : public HyperlinkModel {
 public:
-    void Create(const std::string& address, const std::string& content) override;
-    void Pop() override {};
-    void SetColor(const Color& value) override;
-    void SetDraggable(bool draggable) override;
-    void SetResponseRegion(bool isUserSetResponseRegion) override;
-    static void SetColor(FrameNode* frameNode, const Color& value);
-    static void SetDraggable(FrameNode* frameNode, bool draggable);
+  void Create(const std::string &address, const std::string &content) override;
+  void Pop() override{};
+  void SetColor(const Color &value) override;
+  void SetDraggable(bool draggable) override;
+  void SetResponseRegion(bool isUserSetResponseRegion) override;
+  static void SetColor(FrameNode *frameNode, const Color &value);
+  static void SetDraggable(FrameNode *frameNode, bool draggable);
 
 private:
-    void SetTextStyle(const RefPtr<FrameNode>& textNode, const std::string& content, const std::string& address);
+  void SetTextStyle(const RefPtr<FrameNode> &textNode,
+                    const std::string &content, const std::string &address);
 };
 } // namespace OHOS::Ace::NG
 

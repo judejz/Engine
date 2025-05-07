@@ -21,7 +21,7 @@
 namespace OHOS::Ace::NG {
 class ACE_EXPORT PreviewMockModelNG : public PreviewMockModel {
 public:
-    void Create(const std::string& content) override;
+  void Create(const std::string &content) override;
 };
 } // namespace OHOS::Ace::NG
 

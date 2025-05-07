@@ -23,19 +23,22 @@
 namespace OHOS::Ace::Framework {
 class JSSliderTheme {
 public:
-    static void ApplyTheme()
-    {
-        auto themeColors = JSThemeUtils::GetThemeColors();
-        if (!themeColors) {
-            // no need to apply custom theme colors
-            return;
-        }
-        auto gradient = NG::SliderModelNG::CreateSolidGradient(themeColors->CompBackgroundSecondary());
-        SliderModel::GetInstance()->SetTrackBackgroundColor(gradient);
-        SliderModel::GetInstance()->SetSelectColor(themeColors->BackgroundEmphasize());
-        SliderModel::GetInstance()->SetBlockColor(themeColors->CompBackgroundPrimaryContrary());
-        SliderModel::GetInstance()->SetStepColor(themeColors->CompBackgroundSecondary());
+  static void ApplyTheme() {
+    auto themeColors = JSThemeUtils::GetThemeColors();
+    if (!themeColors) {
+      // no need to apply custom theme colors
+      return;
     }
+    auto gradient = NG::SliderModelNG::CreateSolidGradient(
+        themeColors->CompBackgroundSecondary());
+    SliderModel::GetInstance()->SetTrackBackgroundColor(gradient);
+    SliderModel::GetInstance()->SetSelectColor(
+        themeColors->BackgroundEmphasize());
+    SliderModel::GetInstance()->SetBlockColor(
+        themeColors->CompBackgroundPrimaryContrary());
+    SliderModel::GetInstance()->SetStepColor(
+        themeColors->CompBackgroundSecondary());
+  }
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_THEME_JS_SLIDER_THEME_H

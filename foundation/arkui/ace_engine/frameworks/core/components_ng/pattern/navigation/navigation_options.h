@@ -24,69 +24,61 @@
 
 namespace OHOS::Ace::NG {
 struct NavigationBackgroundOptions {
-    std::optional<Color> color;
-    std::optional<BlurStyle> blurStyle;
+  std::optional<Color> color;
+  std::optional<BlurStyle> blurStyle;
 
-    bool operator== (const NavigationBackgroundOptions& other) const
-    {
-        return color == other.color && blurStyle == other.blurStyle;
-    }
+  bool operator==(const NavigationBackgroundOptions &other) const {
+    return color == other.color && blurStyle == other.blurStyle;
+  }
 
-    bool operator!= (const NavigationBackgroundOptions& other) const
-    {
-        return !(*this == other);
-    }
+  bool operator!=(const NavigationBackgroundOptions &other) const {
+    return !(*this == other);
+  }
 };
 
 struct NavigationBarOptions {
-    std::optional<BarStyle> barStyle;
-    std::optional<CalcDimension> paddingStart;
-    std::optional<CalcDimension> paddingEnd;
+  std::optional<BarStyle> barStyle;
+  std::optional<CalcDimension> paddingStart;
+  std::optional<CalcDimension> paddingEnd;
 
-    bool operator== (const NavigationBarOptions& other) const
-    {
-        return barStyle == other.barStyle && paddingStart == other.paddingStart
-            && paddingEnd == other.paddingEnd;
-    }
+  bool operator==(const NavigationBarOptions &other) const {
+    return barStyle == other.barStyle && paddingStart == other.paddingStart &&
+           paddingEnd == other.paddingEnd;
+  }
 
-    bool operator!= (const NavigationBarOptions& other) const
-    {
-        return !(*this == other);
-    }
+  bool operator!=(const NavigationBarOptions &other) const {
+    return !(*this == other);
+  }
 };
 
 struct NavigationTitlebarOptions {
-    NavigationBackgroundOptions bgOptions;
-    NavigationBarOptions brOptions;
+  NavigationBackgroundOptions bgOptions;
+  NavigationBarOptions brOptions;
 
-    bool operator== (const NavigationTitlebarOptions& other) const
-    {
-        return bgOptions == other.bgOptions &&  brOptions == other.brOptions;
-    }
+  bool operator==(const NavigationTitlebarOptions &other) const {
+    return bgOptions == other.bgOptions && brOptions == other.brOptions;
+  }
 
-    bool operator!= (const NavigationTitlebarOptions& other) const
-    {
-        return !(*this == other);
-    }
+  bool operator!=(const NavigationTitlebarOptions &other) const {
+    return !(*this == other);
+  }
 };
 
 struct NavigationToolbarOptions {
-    NavigationBackgroundOptions bgOptions;
+  NavigationBackgroundOptions bgOptions;
 
-    bool operator== (const NavigationToolbarOptions& other) const
-    {
-        return bgOptions == other.bgOptions;
-    }
+  bool operator==(const NavigationToolbarOptions &other) const {
+    return bgOptions == other.bgOptions;
+  }
 
-    bool operator!= (const NavigationToolbarOptions& other) const
-    {
-        return !(*this == other);
-    }
+  bool operator!=(const NavigationToolbarOptions &other) const {
+    return !(*this == other);
+  }
 };
 
 struct ImageOption {
-    bool noPixMap;
-    bool isValidImage;
+  bool noPixMap;
+  bool isValidImage;
 };
 
 } // namespace OHOS::Ace::NG

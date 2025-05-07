@@ -28,92 +28,71 @@ namespace OHOS::Ace::NG {
 const char ENTRY_ANY_FOCUSVIEW[] = "entry_any_view";
 
 class FocusView : public virtual AceType {
-    DECLARE_ACE_TYPE(FocusView, AceType);
+  DECLARE_ACE_TYPE(FocusView, AceType);
 
 public:
-    FocusView() = default;
-    ~FocusView() override = default;
+  FocusView() = default;
+  ~FocusView() override = default;
 
-    virtual std::list<int32_t> GetRouteOfFirstScope() = 0;
-    virtual bool IsEntryFocusView()
-    {
-        return true;
+  virtual std::list<int32_t> GetRouteOfFirstScope() = 0;
+  virtual bool IsEntryFocusView() { return true; }
+  virtual bool IsFocusViewLegal() { return true; }
+
+  RefPtr<FrameNode> GetFrameNode();
+  std::string GetFrameName();
+  int32_t GetFrameId();
+
+  void FocusViewShow(bool isTriggerByStep = false);
+  void FocusViewHide();
+  void FocusViewClose();
+
+  virtual void LostViewFocus();
+
+  RefPtr<FocusHub> GetFocusHub();
+
+  static RefPtr<FocusView> GetCurrentFocusView();
+  RefPtr<FocusView> GetEntryFocusView();
+  RefPtr<FocusHub> GetViewRootScope();
+  bool IsRootScopeCurrentFocus();
+  bool IsChildFocusViewOf(const RefPtr<FocusView> &parent);
+  bool HasParentFocusHub();
+
+  bool RequestDefaultFocus();
+  bool TriggerFocusMove();
+
+  void SetIsViewRootScopeFocused(bool isViewRootScopeFocused);
+  bool GetIsViewRootScopeFocused() const { return isViewRootScopeFocused_; }
+
+  void SetIsViewHasFocused(bool isViewHasFocused) {
+    isViewHasFocused_ = isViewHasFocused;
+  }
+  bool GetIsViewHasFocused() const { return isViewHasFocused_; }
+
+  void SetIsDefaultHasBeFocused(bool isDefaultHasBeFocused) {
+    isDefaultHasBeFocused_ = isDefaultHasBeFocused;
+  }
+
+  void SetViewRootScope(const RefPtr<FocusHub> &viewRootScope) {
+    if (!viewRootScope) {
+      rootScopeSpecified_ = nullptr;
+      return;
     }
-    virtual bool IsFocusViewLegal()
-    {
-        return true;
-    }
+    rootScopeSpecified_ = AceType::WeakClaim(AceType::RawPtr(viewRootScope));
+  }
 
-    RefPtr<FrameNode> GetFrameNode();
-    std::string GetFrameName();
-    int32_t GetFrameId();
+  void SetIsViewHasShow(bool isViewHasShow) { isViewHasShow_ = isViewHasShow; }
 
-    void FocusViewShow(bool isTriggerByStep = false);
-    void FocusViewHide();
-    void FocusViewClose();
-
-    virtual void LostViewFocus();
-
-    RefPtr<FocusHub> GetFocusHub();
-
-    static RefPtr<FocusView> GetCurrentFocusView();
-    RefPtr<FocusView> GetEntryFocusView();
-    RefPtr<FocusHub> GetViewRootScope();
-    bool IsRootScopeCurrentFocus();
-    bool IsChildFocusViewOf(const RefPtr<FocusView>& parent);
-    bool HasParentFocusHub();
-
-    bool RequestDefaultFocus();
-    bool TriggerFocusMove();
-
-    void SetIsViewRootScopeFocused(bool isViewRootScopeFocused);
-    bool GetIsViewRootScopeFocused() const
-    {
-        return isViewRootScopeFocused_;
-    }
-
-    void SetIsViewHasFocused(bool isViewHasFocused)
-    {
-        isViewHasFocused_ = isViewHasFocused;
-    }
-    bool GetIsViewHasFocused() const
-    {
-        return isViewHasFocused_;
-    }
-
-    void SetIsDefaultHasBeFocused(bool isDefaultHasBeFocused)
-    {
-        isDefaultHasBeFocused_ = isDefaultHasBeFocused;
-    }
-
-    void SetViewRootScope(const RefPtr<FocusHub>& viewRootScope)
-    {
-        if (!viewRootScope) {
-            rootScopeSpecified_ = nullptr;
-            return;
-        }
-        rootScopeSpecified_ = AceType::WeakClaim(AceType::RawPtr(viewRootScope));
-    }
-
-    void SetIsViewHasShow(bool isViewHasShow)
-    {
-        isViewHasShow_ = isViewHasShow;
-    }
-
-    bool GetIsViewHasShow() const
-    {
-        return isViewHasShow_;
-    }
+  bool GetIsViewHasShow() const { return isViewHasShow_; }
 
 private:
-    bool isDefaultHasBeFocused_ = false;
-    bool isViewRootScopeFocused_ = true;
-    bool isViewHasFocused_ = false;
-    bool isViewHasShow_ = false;
+  bool isDefaultHasBeFocused_ = false;
+  bool isViewRootScopeFocused_ = true;
+  bool isViewHasFocused_ = false;
+  bool isViewHasShow_ = false;
 
-    WeakPtr<FocusHub> rootScopeSpecified_;
+  WeakPtr<FocusHub> rootScopeSpecified_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(FocusView);
+  ACE_DISALLOW_COPY_AND_MOVE(FocusView);
 };
 } // namespace OHOS::Ace::NG
 

@@ -22,70 +22,68 @@ using namespace OHOS::AppExecFwk;
 using namespace OHOS::AbilityRuntime;
 using namespace OHOS::AbilityRuntime::Platform;
 
-using WantHandle = void*;
+using WantHandle = void *;
 
 namespace {
 // g_cjAbilityFuncs is used to save cj functions.
-// It is assigned by the global variable REGISTER_ABILITY on the cj side which invokes RegisterCJAbilityFuncs.
-// And it is never released.
-CJAbilityFuncs* g_cjAbilityFuncs = nullptr;
+// It is assigned by the global variable REGISTER_ABILITY on the cj side which
+// invokes RegisterCJAbilityFuncs. And it is never released.
+CJAbilityFuncs *g_cjAbilityFuncs = nullptr;
 } // namespace
 
-void RegisterCJAbilityFuncs(void (*registerFunc)(CJAbilityFuncs*))
-{
-    HILOG_INFO("RegisterCJAbilityFuncs called");
-    if (g_cjAbilityFuncs != nullptr) {
-        HILOG_ERROR("repeated registration for cj functions");
-        return;
-    }
+void RegisterCJAbilityFuncs(void (*registerFunc)(CJAbilityFuncs *)) {
+  HILOG_INFO("RegisterCJAbilityFuncs called");
+  if (g_cjAbilityFuncs != nullptr) {
+    HILOG_ERROR("repeated registration for cj functions");
+    return;
+  }
 
-    if (registerFunc == nullptr) {
-        HILOG_ERROR("null registerFunc");
-        return;
-    }
+  if (registerFunc == nullptr) {
+    HILOG_ERROR("null registerFunc");
+    return;
+  }
 
-    g_cjAbilityFuncs = new CJAbilityFuncs();
-    registerFunc(g_cjAbilityFuncs);
-    HILOG_INFO("RegisterCJAbilityFuncs end");
+  g_cjAbilityFuncs = new CJAbilityFuncs();
+  registerFunc(g_cjAbilityFuncs);
+  HILOG_INFO("RegisterCJAbilityFuncs end");
 }
 
 namespace OHOS {
 namespace AbilityRuntime {
 namespace Platform {
-std::shared_ptr<CJAbilityObject> CJAbilityObject::LoadModule(const std::string& name)
-{
-    if (g_cjAbilityFuncs == nullptr) {
-        HILOG_ERROR("null cjAbilityFunc");
-        return nullptr;
-    }
-    auto id = g_cjAbilityFuncs->cjAbilityCreate(name.c_str());
-    if (id == 0) {
-        HILOG_ERROR(
-            "failed to invoke , ability: %{public}s is not registered", name.c_str());
-        return nullptr;
-    }
-    return std::make_shared<CJAbilityObject>(id);
+std::shared_ptr<CJAbilityObject>
+CJAbilityObject::LoadModule(const std::string &name) {
+  if (g_cjAbilityFuncs == nullptr) {
+    HILOG_ERROR("null cjAbilityFunc");
+    return nullptr;
+  }
+  auto id = g_cjAbilityFuncs->cjAbilityCreate(name.c_str());
+  if (id == 0) {
+    HILOG_ERROR("failed to invoke , ability: %{public}s is not registered",
+                name.c_str());
+    return nullptr;
+  }
+  return std::make_shared<CJAbilityObject>(id);
 }
 
-CJAbilityObject::~CJAbilityObject()
-{
-    if (g_cjAbilityFuncs != nullptr) {
-        g_cjAbilityFuncs->cjAbilityRelease(id_);
-    }
-    id_ = 0;
+CJAbilityObject::~CJAbilityObject() {
+  if (g_cjAbilityFuncs != nullptr) {
+    g_cjAbilityFuncs->cjAbilityRelease(id_);
+  }
+  id_ = 0;
 }
 
-void CJAbilityObject::OnCreate(const AAFwk::Want& want, const LaunchParam& launchParam) const
-{
-    if (g_cjAbilityFuncs == nullptr) {
-        HILOG_ERROR("null cjAbilityFunc");
-        return;
-    }
-    WantHandle wantHandle = const_cast<AAFwk::Want*>(&want);
-    CJLaunchParam param;
-    param.launchReason = launchParam.launchReason;
-    param.lastExitReason = launchParam.lastExitReason;
-    g_cjAbilityFuncs->cjAbilityOnStart(id_, wantHandle, param);
+void CJAbilityObject::OnCreate(const AAFwk::Want &want,
+                               const LaunchParam &launchParam) const {
+  if (g_cjAbilityFuncs == nullptr) {
+    HILOG_ERROR("null cjAbilityFunc");
+    return;
+  }
+  WantHandle wantHandle = const_cast<AAFwk::Want *>(&want);
+  CJLaunchParam param;
+  param.launchReason = launchParam.launchReason;
+  param.lastExitReason = launchParam.lastExitReason;
+  g_cjAbilityFuncs->cjAbilityOnStart(id_, wantHandle, param);
 }
 
 // void CJAbilityObject::OnStop() const
@@ -97,23 +95,25 @@ void CJAbilityObject::OnCreate(const AAFwk::Want& want, const LaunchParam& launc
 //     g_cjAbilityFuncs->cjAbilityOnStop(id_);
 // }
 
-void CJAbilityObject::OnWindowStageCreated(OHOS::Rosen::CJWindowStageImpl* cjWindowStage) const
-{
-    if (g_cjAbilityFuncs == nullptr) {
-        HILOG_ERROR("null cjAbilityFunc");
-        return;
-    }
-    WindowStagePtr windowStage = reinterpret_cast<WindowStagePtr>(cjWindowStage);
-    g_cjAbilityFuncs->cjAbilityOnSceneCreated(id_, windowStage);
+void CJAbilityObject::OnWindowStageCreated(
+    OHOS::Rosen::CJWindowStageImpl *cjWindowStage) const {
+  if (g_cjAbilityFuncs == nullptr) {
+    HILOG_ERROR("null cjAbilityFunc");
+    return;
+  }
+  WindowStagePtr windowStage = reinterpret_cast<WindowStagePtr>(cjWindowStage);
+  g_cjAbilityFuncs->cjAbilityOnSceneCreated(id_, windowStage);
 }
 
-// void CJAbilityObject::OnSceneRestored(OHOS::Rosen::CJWindowStageImpl* cjWindowStage) const
+// void CJAbilityObject::OnSceneRestored(OHOS::Rosen::CJWindowStageImpl*
+// cjWindowStage) const
 // {
 //     if (g_cjAbilityFuncs == nullptr) {
 //         HILOG_ERROR("null cjAbilityFunc");
 //         return;
 //     }
-//     WindowStagePtr windowStage = reinterpret_cast<WindowStagePtr>(cjWindowStage);
+//     WindowStagePtr windowStage =
+//     reinterpret_cast<WindowStagePtr>(cjWindowStage);
 //     g_cjAbilityFuncs->cjAbilityOnSceneRestored(id_, windowStage);
 // }
 
@@ -126,14 +126,13 @@ void CJAbilityObject::OnWindowStageCreated(OHOS::Rosen::CJWindowStageImpl* cjWin
 //     g_cjAbilityFuncs->cjAbilityOnSceneDestroyed(id_);
 // }
 
-void CJAbilityObject::OnForeground(const Want& want) const
-{
-    if (g_cjAbilityFuncs == nullptr) {
-        HILOG_ERROR("null cjAbilityFunc");
-        return;
-    }
-    WantHandle wantHandle = const_cast<AAFwk::Want*>(&want);
-    g_cjAbilityFuncs->cjAbilityOnForeground(id_, wantHandle);
+void CJAbilityObject::OnForeground(const Want &want) const {
+  if (g_cjAbilityFuncs == nullptr) {
+    HILOG_ERROR("null cjAbilityFunc");
+    return;
+  }
+  WantHandle wantHandle = const_cast<AAFwk::Want *>(&want);
+  g_cjAbilityFuncs->cjAbilityOnForeground(id_, wantHandle);
 }
 
 // void CJAbilityObject::OnBackground() const
@@ -145,7 +144,8 @@ void CJAbilityObject::OnForeground(const Want& want) const
 //     g_cjAbilityFuncs->cjAbilityOnBackground(id_);
 // }
 
-// void CJAbilityObject::OnConfigurationUpdated(const std::shared_ptr<AppExecFwk::Configuration>& configuration) const
+// void CJAbilityObject::OnConfigurationUpdated(const
+// std::shared_ptr<AppExecFwk::Configuration>& configuration) const
 // {
 //     if (g_cjAbilityFuncs == nullptr) {
 //         HILOG_ERROR("null cjAbilityFunc");
@@ -153,7 +153,8 @@ void CJAbilityObject::OnForeground(const Want& want) const
 //     }
 // }
 
-// void CJAbilityObject::OnNewWant(const AAFwk::Want& want, const AAFwk::LaunchParam& launchParam) const
+// void CJAbilityObject::OnNewWant(const AAFwk::Want& want, const
+// AAFwk::LaunchParam& launchParam) const
 // {
 //     if (g_cjAbilityFuncs == nullptr) {
 //         HILOG_ERROR("null cjAbilityFunc");
@@ -166,16 +167,18 @@ void CJAbilityObject::OnForeground(const Want& want) const
 //     g_cjAbilityFuncs->cjAbilityOnNewWant(id_, wantHandle, param);
 // }
 
-// void CJAbilityObject::Dump(const std::vector<std::string>& params, std::vector<std::string>& info) const
+// void CJAbilityObject::Dump(const std::vector<std::string>& params,
+// std::vector<std::string>& info) const
 // {
 //     if (g_cjAbilityFuncs == nullptr) {
 //         HILOG_ERROR("null cjAbilityFunc");
 //         return;
 //     }
 
-//     VectorStringHandle paramHandle = const_cast<std::vector<std::string>*>(&params);
-//     VectorStringHandle cjInfo = g_cjAbilityFuncs->cjAbilityDump(id_, paramHandle);
-//     if (cjInfo == nullptr) {
+//     VectorStringHandle paramHandle =
+//     const_cast<std::vector<std::string>*>(&params); VectorStringHandle cjInfo
+//     = g_cjAbilityFuncs->cjAbilityDump(id_, paramHandle); if (cjInfo ==
+//     nullptr) {
 //         HILOG_ERROR("null cj info");
 //         return;
 //     }
@@ -198,13 +201,12 @@ void CJAbilityObject::OnForeground(const Want& want) const
 //     return 0;
 // }
 
-void CJAbilityObject::Init(AbilityHandle ability) const
-{
-    if (g_cjAbilityFuncs == nullptr) {
-        HILOG_ERROR("null cjAbilityFunc");
-        return;
-    }
-    g_cjAbilityFuncs->cjAbilityInit(id_, ability);
+void CJAbilityObject::Init(AbilityHandle ability) const {
+  if (g_cjAbilityFuncs == nullptr) {
+    HILOG_ERROR("null cjAbilityFunc");
+    return;
+  }
+  g_cjAbilityFuncs->cjAbilityInit(id_, ability);
 }
 } // namespace Platform
 } // namespace AbilityRuntime

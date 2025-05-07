@@ -32,35 +32,32 @@ std::shared_ptr<NetPolicyFile> netPolicyFile_ = nullptr;
 using namespace testing::ext;
 class UtNetPolicyFile : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
-    std::set<uint32_t> white_;
-    std::set<uint32_t> black_;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
+  std::set<uint32_t> white_;
+  std::set<uint32_t> black_;
 };
 
-void UtNetPolicyFile::SetUpTestCase()
-{
-    netPolicyFile_ = DelayedSingleton<NetPolicyFile>::GetInstance();
-    ASSERT_TRUE(DelayedSingleton<NetPolicyFile>::GetInstance());
-    netPolicyFile_->InitPolicy();
+void UtNetPolicyFile::SetUpTestCase() {
+  netPolicyFile_ = DelayedSingleton<NetPolicyFile>::GetInstance();
+  ASSERT_TRUE(DelayedSingleton<NetPolicyFile>::GetInstance());
+  netPolicyFile_->InitPolicy();
 }
 
-void UtNetPolicyFile::TearDownTestCase()
-{
-    sleep(SLEEP_SECOND_TIME);
-    netPolicyFile_.reset();
+void UtNetPolicyFile::TearDownTestCase() {
+  sleep(SLEEP_SECOND_TIME);
+  netPolicyFile_.reset();
 }
 
-void UtNetPolicyFile::SetUp()
-{
-    netPolicyFile_->ReadFirewallRules(FIREWALL_CHAIN_DEVICE_IDLE, white_, black_);
+void UtNetPolicyFile::SetUp() {
+  netPolicyFile_->ReadFirewallRules(FIREWALL_CHAIN_DEVICE_IDLE, white_, black_);
 }
 
-void UtNetPolicyFile::TearDown()
-{
-    netPolicyFile_->WriteFirewallRules(FIREWALL_CHAIN_DEVICE_IDLE, white_, black_);
+void UtNetPolicyFile::TearDown() {
+  netPolicyFile_->WriteFirewallRules(FIREWALL_CHAIN_DEVICE_IDLE, white_,
+                                     black_);
 }
 
 /**
@@ -68,21 +65,22 @@ void UtNetPolicyFile::TearDown()
  * @tc.desc: Test NetPolicyFile ReadFirewallRules.
  * @tc.type: FUNC
  */
-HWTEST_F(UtNetPolicyFile, NetPolicyFile001, TestSize.Level1)
-{
-    std::set<uint32_t> allowedList;
-    std::set<uint32_t> deniedList;
-    for (uint32_t i = 0; i <= MAX_LIST_SIZE; i++) {
-        allowedList.insert(i);
-        deniedList.insert(i);
-    }
+HWTEST_F(UtNetPolicyFile, NetPolicyFile001, TestSize.Level1) {
+  std::set<uint32_t> allowedList;
+  std::set<uint32_t> deniedList;
+  for (uint32_t i = 0; i <= MAX_LIST_SIZE; i++) {
+    allowedList.insert(i);
+    deniedList.insert(i);
+  }
 
-    netPolicyFile_->WriteFirewallRules(FIREWALL_CHAIN_DEVICE_IDLE, allowedList, deniedList);
-    std::set<uint32_t> allowedList1;
-    std::set<uint32_t> deniedList1;
-    netPolicyFile_->ReadFirewallRules(FIREWALL_CHAIN_DEVICE_IDLE, allowedList1, deniedList1);
-    ASSERT_TRUE(allowedList == allowedList1);
-    ASSERT_TRUE(deniedList == deniedList1);
+  netPolicyFile_->WriteFirewallRules(FIREWALL_CHAIN_DEVICE_IDLE, allowedList,
+                                     deniedList);
+  std::set<uint32_t> allowedList1;
+  std::set<uint32_t> deniedList1;
+  netPolicyFile_->ReadFirewallRules(FIREWALL_CHAIN_DEVICE_IDLE, allowedList1,
+                                    deniedList1);
+  ASSERT_TRUE(allowedList == allowedList1);
+  ASSERT_TRUE(deniedList == deniedList1);
 }
 
 /**
@@ -90,22 +88,23 @@ HWTEST_F(UtNetPolicyFile, NetPolicyFile001, TestSize.Level1)
  * @tc.desc: Test NetPolicyFile WriteFirewallRules.
  * @tc.type: FUNC
  */
-HWTEST_F(UtNetPolicyFile, NetPolicyFile002, TestSize.Level1)
-{
-    std::set<uint32_t> allowedList;
-    std::set<uint32_t> deniedList;
-    for (uint32_t i = 0; i <= MAX_LIST_SIZE; i++) {
-        allowedList.insert(i);
-        deniedList.insert(i);
-    }
-    netPolicyFile_->WriteFirewallRules(FIREWALL_CHAIN_DEVICE_IDLE, allowedList, deniedList);
-    sleep(SLEEP_SECOND_TIME);
-    netPolicyFile_->InitPolicy();
-    std::set<uint32_t> allowedList1;
-    std::set<uint32_t> deniedList1;
-    netPolicyFile_->ReadFirewallRules(FIREWALL_CHAIN_DEVICE_IDLE, allowedList1, deniedList1);
-    ASSERT_TRUE(allowedList == allowedList1);
-    ASSERT_TRUE(deniedList == deniedList1);
+HWTEST_F(UtNetPolicyFile, NetPolicyFile002, TestSize.Level1) {
+  std::set<uint32_t> allowedList;
+  std::set<uint32_t> deniedList;
+  for (uint32_t i = 0; i <= MAX_LIST_SIZE; i++) {
+    allowedList.insert(i);
+    deniedList.insert(i);
+  }
+  netPolicyFile_->WriteFirewallRules(FIREWALL_CHAIN_DEVICE_IDLE, allowedList,
+                                     deniedList);
+  sleep(SLEEP_SECOND_TIME);
+  netPolicyFile_->InitPolicy();
+  std::set<uint32_t> allowedList1;
+  std::set<uint32_t> deniedList1;
+  netPolicyFile_->ReadFirewallRules(FIREWALL_CHAIN_DEVICE_IDLE, allowedList1,
+                                    deniedList1);
+  ASSERT_TRUE(allowedList == allowedList1);
+  ASSERT_TRUE(deniedList == deniedList1);
 }
 
 } // namespace NetManagerStandard

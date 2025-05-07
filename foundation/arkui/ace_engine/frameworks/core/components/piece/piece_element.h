@@ -21,12 +21,12 @@
 namespace OHOS::Ace {
 
 class PieceElement : public RenderElement, public FocusNode {
-    DECLARE_ACE_TYPE(PieceElement, RenderElement, FocusNode)
+  DECLARE_ACE_TYPE(PieceElement, RenderElement, FocusNode)
 
 public:
-    void PerformBuild() override;
-    void OnFocus() override;
-    void OnBlur() override;
+  void PerformBuild() override;
+  void OnFocus() override;
+  void OnBlur() override;
 };
 
 } // namespace OHOS::Ace

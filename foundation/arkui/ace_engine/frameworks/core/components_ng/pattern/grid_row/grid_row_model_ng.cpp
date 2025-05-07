@@ -27,112 +27,117 @@ namespace OHOS::Ace {
 std::unique_ptr<GridRowModel> GridRowModel::instance_;
 std::mutex GridRowModel::mutex_;
 
-GridRowModel* GridRowModel::GetInstance()
-{
+GridRowModel *GridRowModel::GetInstance() {
+  if (!instance_) {
+    std::lock_guard<std::mutex> lock(mutex_);
     if (!instance_) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (!instance_) {
 #ifdef NG_BUILD
-            instance_.reset(new NG::GridRowModelNG());
+      instance_.reset(new NG::GridRowModelNG());
 #else
-            if (Container::IsCurrentUseNewPipeline()) {
-                instance_.reset(new NG::GridRowModelNG());
-            } else {
-                instance_.reset(new Framework::GridRowModelImpl());
-            }
+      if (Container::IsCurrentUseNewPipeline()) {
+        instance_.reset(new NG::GridRowModelNG());
+      } else {
+        instance_.reset(new Framework::GridRowModelImpl());
+      }
 #endif
-        }
     }
-    return instance_.get();
+  }
+  return instance_.get();
 }
 
 } // namespace OHOS::Ace
 
 namespace OHOS::Ace::NG {
-void GridRowModelNG::Create()
-{
-    auto col = Referenced::MakeRefPtr<V2::GridContainerSize>();
-    auto gutter = Referenced::MakeRefPtr<V2::Gutter>();
-    auto breakpoints = Referenced::MakeRefPtr<V2::BreakPoints>();
-    auto direction = V2::GridRowDirection::Row;
-    Create(col, gutter, breakpoints, direction);
+void GridRowModelNG::Create() {
+  auto col = Referenced::MakeRefPtr<V2::GridContainerSize>();
+  auto gutter = Referenced::MakeRefPtr<V2::Gutter>();
+  auto breakpoints = Referenced::MakeRefPtr<V2::BreakPoints>();
+  auto direction = V2::GridRowDirection::Row;
+  Create(col, gutter, breakpoints, direction);
 }
 
-void GridRowModelNG::Create(const RefPtr<V2::GridContainerSize>& col, const RefPtr<V2::Gutter>& gutter,
-    const RefPtr<V2::BreakPoints>& breakpoints, V2::GridRowDirection direction)
-{
-    auto* stack = ViewStackProcessor::GetInstance();
-    auto nodeId = stack->ClaimNodeId();
-    ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::GRID_ROW_ETS_TAG, nodeId);
-    auto frameNode = FrameNode::GetOrCreateFrameNode(
-        V2::GRID_ROW_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<GridRowLayoutPattern>(); });
-    stack->Push(frameNode);
-    ACE_UPDATE_LAYOUT_PROPERTY(GridRowLayoutProperty, Columns, *col);
-    ACE_UPDATE_LAYOUT_PROPERTY(GridRowLayoutProperty, Gutter, *gutter);
-    ACE_UPDATE_LAYOUT_PROPERTY(GridRowLayoutProperty, BreakPoints, *breakpoints);
-    ACE_UPDATE_LAYOUT_PROPERTY(GridRowLayoutProperty, Direction, direction);
+void GridRowModelNG::Create(const RefPtr<V2::GridContainerSize> &col,
+                            const RefPtr<V2::Gutter> &gutter,
+                            const RefPtr<V2::BreakPoints> &breakpoints,
+                            V2::GridRowDirection direction) {
+  auto *stack = ViewStackProcessor::GetInstance();
+  auto nodeId = stack->ClaimNodeId();
+  ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::GRID_ROW_ETS_TAG, nodeId);
+  auto frameNode =
+      FrameNode::GetOrCreateFrameNode(V2::GRID_ROW_ETS_TAG, nodeId, []() {
+        return AceType::MakeRefPtr<GridRowLayoutPattern>();
+      });
+  stack->Push(frameNode);
+  ACE_UPDATE_LAYOUT_PROPERTY(GridRowLayoutProperty, Columns, *col);
+  ACE_UPDATE_LAYOUT_PROPERTY(GridRowLayoutProperty, Gutter, *gutter);
+  ACE_UPDATE_LAYOUT_PROPERTY(GridRowLayoutProperty, BreakPoints, *breakpoints);
+  ACE_UPDATE_LAYOUT_PROPERTY(GridRowLayoutProperty, Direction, direction);
 }
 
-RefPtr<FrameNode> GridRowModelNG::CreateFrameNode(int32_t nodeId)
-{
-    auto frameNode = FrameNode::GetOrCreateFrameNode(
-        V2::GRID_ROW_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<GridRowLayoutPattern>(); });
-    return frameNode;
+RefPtr<FrameNode> GridRowModelNG::CreateFrameNode(int32_t nodeId) {
+  auto frameNode =
+      FrameNode::GetOrCreateFrameNode(V2::GRID_ROW_ETS_TAG, nodeId, []() {
+        return AceType::MakeRefPtr<GridRowLayoutPattern>();
+      });
+  return frameNode;
 }
 
-void GridRowModelNG::SetOnBreakPointChange(std::function<void(const std::string)>&& onChange)
-{
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    CHECK_NULL_VOID(frameNode);
-    auto eventHub = frameNode->GetEventHub<GridRowEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetOnBreakpointChange(std::move(onChange));
+void GridRowModelNG::SetOnBreakPointChange(
+    std::function<void(const std::string)> &&onChange) {
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  CHECK_NULL_VOID(frameNode);
+  auto eventHub = frameNode->GetEventHub<GridRowEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetOnBreakpointChange(std::move(onChange));
 }
 
-void GridRowModelNG::SetAlignItems(FlexAlign alignItem)
-{
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    CHECK_NULL_VOID(frameNode);
-    auto layoutPriority = frameNode->GetLayoutProperty<GridRowLayoutProperty>();
-    CHECK_NULL_VOID(layoutPriority);
-    layoutPriority->UpdateAlignItems(alignItem);
-    ACE_UPDATE_LAYOUT_PROPERTY(GridRowLayoutProperty, AlignItems, alignItem);
+void GridRowModelNG::SetAlignItems(FlexAlign alignItem) {
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  CHECK_NULL_VOID(frameNode);
+  auto layoutPriority = frameNode->GetLayoutProperty<GridRowLayoutProperty>();
+  CHECK_NULL_VOID(layoutPriority);
+  layoutPriority->UpdateAlignItems(alignItem);
+  ACE_UPDATE_LAYOUT_PROPERTY(GridRowLayoutProperty, AlignItems, alignItem);
 }
 
-void GridRowModelNG::SetAlignItems(FrameNode* frameNode, FlexAlign alignItem)
-{
-    CHECK_NULL_VOID(frameNode);
-    auto layoutPriority = frameNode->GetLayoutProperty<GridRowLayoutProperty>();
-    CHECK_NULL_VOID(layoutPriority);
-    layoutPriority->UpdateAlignItems(alignItem);
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(GridRowLayoutProperty, AlignItems, alignItem, frameNode);
+void GridRowModelNG::SetAlignItems(FrameNode *frameNode, FlexAlign alignItem) {
+  CHECK_NULL_VOID(frameNode);
+  auto layoutPriority = frameNode->GetLayoutProperty<GridRowLayoutProperty>();
+  CHECK_NULL_VOID(layoutPriority);
+  layoutPriority->UpdateAlignItems(alignItem);
+  ACE_UPDATE_NODE_LAYOUT_PROPERTY(GridRowLayoutProperty, AlignItems, alignItem,
+                                  frameNode);
 }
 
-void GridRowModelNG::SetGutter(FrameNode* frameNode, const RefPtr<V2::Gutter>& gutter)
-{
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(GridRowLayoutProperty, Gutter, *gutter, frameNode);
+void GridRowModelNG::SetGutter(FrameNode *frameNode,
+                               const RefPtr<V2::Gutter> &gutter) {
+  ACE_UPDATE_NODE_LAYOUT_PROPERTY(GridRowLayoutProperty, Gutter, *gutter,
+                                  frameNode);
 }
 
-void GridRowModelNG::SetColumns(FrameNode* frameNode, const RefPtr<V2::GridContainerSize>& col)
-{
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(GridRowLayoutProperty, Columns, *col, frameNode);
+void GridRowModelNG::SetColumns(FrameNode *frameNode,
+                                const RefPtr<V2::GridContainerSize> &col) {
+  ACE_UPDATE_NODE_LAYOUT_PROPERTY(GridRowLayoutProperty, Columns, *col,
+                                  frameNode);
 }
 
-void GridRowModelNG::SetBreakpoints(FrameNode* frameNode, const RefPtr<V2::BreakPoints>& breakpoints)
-{
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(GridRowLayoutProperty, BreakPoints, *breakpoints, frameNode);
+void GridRowModelNG::SetBreakpoints(
+    FrameNode *frameNode, const RefPtr<V2::BreakPoints> &breakpoints) {
+  ACE_UPDATE_NODE_LAYOUT_PROPERTY(GridRowLayoutProperty, BreakPoints,
+                                  *breakpoints, frameNode);
 }
 
-void GridRowModelNG::SetDirection(FrameNode* frameNode, V2::GridRowDirection direction)
-{
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(GridRowLayoutProperty, Direction, direction, frameNode);
+void GridRowModelNG::SetDirection(FrameNode *frameNode,
+                                  V2::GridRowDirection direction) {
+  ACE_UPDATE_NODE_LAYOUT_PROPERTY(GridRowLayoutProperty, Direction, direction,
+                                  frameNode);
 }
 
-void GridRowModelNG::SetOnBreakPointChange(FrameNode* frameNode,
-    std::function<void(const std::string)>&& onBreakPointChange)
-{
-    auto eventHub = frameNode->GetEventHub<GridRowEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetOnBreakpointChange(std::move(onBreakPointChange));
+void GridRowModelNG::SetOnBreakPointChange(
+    FrameNode *frameNode,
+    std::function<void(const std::string)> &&onBreakPointChange) {
+  auto eventHub = frameNode->GetEventHub<GridRowEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetOnBreakpointChange(std::move(onBreakPointChange));
 }
 } // namespace OHOS::Ace::NG

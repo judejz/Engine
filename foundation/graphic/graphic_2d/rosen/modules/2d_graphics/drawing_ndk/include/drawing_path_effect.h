@@ -20,7 +20,8 @@
  * @addtogroup Drawing
  * @{
  *
- * @brief Provides functions such as 2D graphics rendering, text drawing, and image display.
+ * @brief Provides functions such as 2D graphics rendering, text drawing, and
+ * image display.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
  *
@@ -31,7 +32,8 @@
 /**
  * @file drawing_path_effect.h
  *
- * @brief Declares functions related to the <b>pathEffect</b> object in the drawing module.
+ * @brief Declares functions related to the <b>pathEffect</b> object in the
+ * drawing module.
  *
  * @since 12
  * @version 1.0
@@ -50,21 +52,25 @@ extern "C" {
  * @param intervals Indicates a array which contain an even number of entries.
  * @param count Indicates the number of elements of the intervals array.
  * @param phase Indicates the offset into intervals array.
- * @return Returns the pointer to the <b>OH_Drawing_PathEffect</b> object created.
+ * @return Returns the pointer to the <b>OH_Drawing_PathEffect</b> object
+ * created.
  * @since 12
  * @version 1.0
  */
-OH_Drawing_PathEffect* OH_Drawing_CreateDashPathEffect(float* intervals, int count, float phase);
+OH_Drawing_PathEffect *OH_Drawing_CreateDashPathEffect(float *intervals,
+                                                       int count, float phase);
 
 /**
- * @brief Destroys an <b>OH_Drawing_PathEffect</b> object and reclaims the memory occupied by the object.
+ * @brief Destroys an <b>OH_Drawing_PathEffect</b> object and reclaims the
+ * memory occupied by the object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_PathEffect Indicates the pointer to an <b>OH_Drawing_PathEffect</b> object.
+ * @param OH_Drawing_PathEffect Indicates the pointer to an
+ * <b>OH_Drawing_PathEffect</b> object.
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_PathEffectDestroy(OH_Drawing_PathEffect*);
+void OH_Drawing_PathEffectDestroy(OH_Drawing_PathEffect *);
 
 #ifdef __cplusplus
 }

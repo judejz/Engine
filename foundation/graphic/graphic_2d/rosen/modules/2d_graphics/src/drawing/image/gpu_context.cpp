@@ -26,179 +26,149 @@ namespace Rosen {
 namespace Drawing {
 GPUContext::GPUContext() : impl_(ImplFactory::CreateGPUContextImpl()) {}
 
-bool GPUContext::BuildFromGL(const GPUContextOptions& options)
-{
-    return impl_->BuildFromGL(options);
+bool GPUContext::BuildFromGL(const GPUContextOptions &options) {
+  return impl_->BuildFromGL(options);
 }
 
 #ifdef RS_ENABLE_VK
-bool GPUContext::BuildFromVK(const GrVkBackendContext& context)
-{
-    if (SystemProperties::GetGpuApiType() != GpuApiType::VULKAN &&
-        SystemProperties::GetGpuApiType() != GpuApiType::DDGR) {
-        return false;
-    }
-    return impl_->BuildFromVK(context);
+bool GPUContext::BuildFromVK(const GrVkBackendContext &context) {
+  if (SystemProperties::GetGpuApiType() != GpuApiType::VULKAN &&
+      SystemProperties::GetGpuApiType() != GpuApiType::DDGR) {
+    return false;
+  }
+  return impl_->BuildFromVK(context);
 }
 
-bool GPUContext::BuildFromVK(const GrVkBackendContext& context, const GPUContextOptions& options)
-{
-    if (SystemProperties::GetGpuApiType() != GpuApiType::VULKAN &&
-        SystemProperties::GetGpuApiType() != GpuApiType::DDGR) {
-        return false;
-    }
-    return impl_->BuildFromVK(context, options);
+bool GPUContext::BuildFromVK(const GrVkBackendContext &context,
+                             const GPUContextOptions &options) {
+  if (SystemProperties::GetGpuApiType() != GpuApiType::VULKAN &&
+      SystemProperties::GetGpuApiType() != GpuApiType::DDGR) {
+    return false;
+  }
+  return impl_->BuildFromVK(context, options);
 }
 #endif
 
-void GPUContext::GetResourceCacheLimits(int* maxResource, size_t* maxResourceBytes) const
-{
-    if (impl_ != nullptr) {
-        impl_->GetResourceCacheLimits(maxResource, maxResourceBytes);
-    }
+void GPUContext::GetResourceCacheLimits(int *maxResource,
+                                        size_t *maxResourceBytes) const {
+  if (impl_ != nullptr) {
+    impl_->GetResourceCacheLimits(maxResource, maxResourceBytes);
+  }
 }
 
-void GPUContext::SetResourceCacheLimits(int maxResource, size_t maxResourceBytes)
-{
-    impl_->SetResourceCacheLimits(maxResource, maxResourceBytes);
+void GPUContext::SetResourceCacheLimits(int maxResource,
+                                        size_t maxResourceBytes) {
+  impl_->SetResourceCacheLimits(maxResource, maxResourceBytes);
 }
 
-void GPUContext::Flush()
-{
-    impl_->Flush();
+void GPUContext::Flush() { impl_->Flush(); }
+
+void GPUContext::FlushAndSubmit(bool syncCpu) {
+  impl_->FlushAndSubmit(syncCpu);
 }
 
-void GPUContext::FlushAndSubmit(bool syncCpu)
-{
-    impl_->FlushAndSubmit(syncCpu);
+void GPUContext::Submit() { impl_->Submit(); }
+
+void GPUContext::PerformDeferredCleanup(std::chrono::milliseconds msNotUsed) {
+  impl_->PerformDeferredCleanup(msNotUsed);
 }
 
-void GPUContext::Submit()
-{
-    impl_->Submit();
+void GPUContextOptions::SetPersistentCache(PersistentCache *persistentCache) {
+  persistentCache_ = persistentCache;
 }
 
-void GPUContext::PerformDeferredCleanup(std::chrono::milliseconds msNotUsed)
-{
-    impl_->PerformDeferredCleanup(msNotUsed);
+void GPUContextOptions::SetAllowPathMaskCaching(bool allowPathMaskCaching) {
+  allowPathMaskCaching_ = allowPathMaskCaching;
 }
 
-void GPUContextOptions::SetPersistentCache(PersistentCache* persistentCache)
-{
-    persistentCache_ = persistentCache;
+bool GPUContextOptions::GetAllowPathMaskCaching() const {
+  return allowPathMaskCaching_;
 }
 
-void GPUContextOptions::SetAllowPathMaskCaching(bool allowPathMaskCaching)
-{
-    allowPathMaskCaching_ = allowPathMaskCaching;
+void GPUContext::GetResourceCacheUsage(int *resourceCount,
+                                       size_t *resourceBytes) const {
+  impl_->GetResourceCacheUsage(resourceCount, resourceBytes);
 }
 
-bool GPUContextOptions::GetAllowPathMaskCaching() const
-{
-    return allowPathMaskCaching_;
+void GPUContext::FreeGpuResources() { impl_->FreeGpuResources(); }
+
+void GPUContext::DumpGpuStats(std::string &out) const {
+  impl_->DumpGpuStats(out);
 }
 
-void GPUContext::GetResourceCacheUsage(int* resourceCount, size_t* resourceBytes) const
-{
-    impl_->GetResourceCacheUsage(resourceCount, resourceBytes);
+void GPUContext::ReleaseResourcesAndAbandonContext() {
+  impl_->ReleaseResourcesAndAbandonContext();
 }
 
-void GPUContext::FreeGpuResources()
-{
-    impl_->FreeGpuResources();
+void GPUContext::PurgeUnlockedResources(bool scratchResourcesOnly) {
+  impl_->PurgeUnlockedResources(scratchResourcesOnly);
 }
 
-void GPUContext::DumpGpuStats(std::string& out) const
-{
-    impl_->DumpGpuStats(out);
+void GPUContext::PurgeUnlockedResourcesByTag(bool scratchResourcesOnly,
+                                             const GPUResourceTag &tag) {
+  impl_->PurgeUnlockedResourcesByTag(scratchResourcesOnly, tag);
 }
 
-void GPUContext::ReleaseResourcesAndAbandonContext()
-{
-    impl_->ReleaseResourcesAndAbandonContext();
+void GPUContext::PurgeUnlockedResourcesByPid(
+    bool scratchResourcesOnly, const std::set<pid_t> &exitedPidSet) {
+  impl_->PurgeUnlockedResourcesByPid(scratchResourcesOnly, exitedPidSet);
 }
 
-void GPUContext::PurgeUnlockedResources(bool scratchResourcesOnly)
-{
-    impl_->PurgeUnlockedResources(scratchResourcesOnly);
+void GPUContext::PurgeUnlockAndSafeCacheGpuResources() {
+  impl_->PurgeUnlockAndSafeCacheGpuResources();
+}
+void GPUContext::PurgeCacheBetweenFrames(
+    bool scratchResourcesOnly, const std::set<pid_t> &exitedPidSet,
+    const std::set<pid_t> &protectedPidSet) {
+  impl_->PurgeCacheBetweenFrames(scratchResourcesOnly, exitedPidSet,
+                                 protectedPidSet);
 }
 
-void GPUContext::PurgeUnlockedResourcesByTag(bool scratchResourcesOnly, const GPUResourceTag &tag)
-{
-    impl_->PurgeUnlockedResourcesByTag(scratchResourcesOnly, tag);
+void GPUContext::ReleaseByTag(const GPUResourceTag &tag) {
+  impl_->ReleaseByTag(tag);
 }
 
-void GPUContext::PurgeUnlockedResourcesByPid(bool scratchResourcesOnly, const std::set<pid_t>& exitedPidSet)
-{
-    impl_->PurgeUnlockedResourcesByPid(scratchResourcesOnly, exitedPidSet);
+void GPUContext::DumpMemoryStatisticsByTag(TraceMemoryDump *traceMemoryDump,
+                                           GPUResourceTag &tag) const {
+  impl_->DumpMemoryStatisticsByTag(traceMemoryDump, tag);
 }
 
-void GPUContext::PurgeUnlockAndSafeCacheGpuResources()
-{
-    impl_->PurgeUnlockAndSafeCacheGpuResources();
-}
-void GPUContext::PurgeCacheBetweenFrames(bool scratchResourcesOnly, const std::set<pid_t>& exitedPidSet,
-    const std::set<pid_t>& protectedPidSet)
-{
-    impl_->PurgeCacheBetweenFrames(scratchResourcesOnly, exitedPidSet, protectedPidSet);
+void GPUContext::DumpMemoryStatistics(TraceMemoryDump *traceMemoryDump) const {
+  impl_->DumpMemoryStatistics(traceMemoryDump);
 }
 
-void GPUContext::ReleaseByTag(const GPUResourceTag &tag)
-{
-    impl_->ReleaseByTag(tag);
+void GPUContext::SetCurrentGpuResourceTag(const GPUResourceTag &tag) {
+  impl_->SetCurrentGpuResourceTag(tag);
 }
 
-void GPUContext::DumpMemoryStatisticsByTag(TraceMemoryDump* traceMemoryDump, GPUResourceTag &tag) const
-{
-    impl_->DumpMemoryStatisticsByTag(traceMemoryDump, tag);
+void GPUContext::GetUpdatedMemoryMap(std::unordered_map<pid_t, size_t> &out) {
+  impl_->GetUpdatedMemoryMap(out);
 }
 
-void GPUContext::DumpMemoryStatistics(TraceMemoryDump* traceMemoryDump) const
-{
-    impl_->DumpMemoryStatistics(traceMemoryDump);
+void GPUContext::InitGpuMemoryLimit(MemoryOverflowCalllback callback,
+                                    uint64_t size) {
+  impl_->InitGpuMemoryLimit(callback, size);
 }
 
-void GPUContext::SetCurrentGpuResourceTag(const GPUResourceTag &tag)
-{
-    impl_->SetCurrentGpuResourceTag(tag);
-}
-
-void GPUContext::GetUpdatedMemoryMap(std::unordered_map<pid_t, size_t> &out)
-{
-    impl_->GetUpdatedMemoryMap(out);
-}
-
-void GPUContext::InitGpuMemoryLimit(MemoryOverflowCalllback callback, uint64_t size)
-{
-    impl_->InitGpuMemoryLimit(callback, size);
-}
-
-void GPUContext::ResetContext()
-{
-    impl_->ResetContext();
-}
+void GPUContext::ResetContext() { impl_->ResetContext(); }
 
 #ifdef RS_ENABLE_VK
-void GPUContext::StoreVkPipelineCacheData()
-{
-    impl_->StoreVkPipelineCacheData();
+void GPUContext::StoreVkPipelineCacheData() {
+  impl_->StoreVkPipelineCacheData();
 }
 #endif
 
-void GPUContext::RegisterPostFunc(const std::function<void(const std::function<void()>& task)>& func)
-{
-    impl_->RegisterPostFunc(func);
+void GPUContext::RegisterPostFunc(
+    const std::function<void(const std::function<void()> &task)> &func) {
+  impl_->RegisterPostFunc(func);
 }
 
-GPUContextOptions::PersistentCache* GPUContextOptions::GetPersistentCache() const
-{
-    return persistentCache_;
+GPUContextOptions::PersistentCache *
+GPUContextOptions::GetPersistentCache() const {
+  return persistentCache_;
 }
 
-void GPUContext::VmaDefragment()
-{
-    impl_->VmaDefragment();
-}
+void GPUContext::VmaDefragment() { impl_->VmaDefragment(); }
 } // namespace Drawing
 } // namespace Rosen
 } // namespace OHOS

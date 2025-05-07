@@ -27,49 +27,39 @@
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT ListItemGroupComponent : public ComponentGroup {
-    DECLARE_ACE_TYPE(V2::ListItemGroupComponent, ComponentGroup);
+  DECLARE_ACE_TYPE(V2::ListItemGroupComponent, ComponentGroup);
 
 public:
-    ListItemGroupComponent() = default;
-    ~ListItemGroupComponent() override = default;
+  ListItemGroupComponent() = default;
+  ~ListItemGroupComponent() override = default;
 
-    RefPtr<Element> CreateElement() override;
-    RefPtr<RenderNode> CreateRenderNode() override;
-    uint32_t Compare(const RefPtr<Component>& component) const override;
+  RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
+  uint32_t Compare(const RefPtr<Component> &component) const override;
 
-    ACE_DEFINE_COMPONENT_PROP(Space, Dimension, 0.0_vp);
+  ACE_DEFINE_COMPONENT_PROP(Space, Dimension, 0.0_vp);
 
-    const std::unique_ptr<ItemDivider>& GetItemDivider() const
-    {
-        return itemDivider_;
-    }
-    void SetItemDivider(std::unique_ptr<ItemDivider>&& divider)
-    {
-        itemDivider_ = std::move(divider);
-    }
+  const std::unique_ptr<ItemDivider> &GetItemDivider() const {
+    return itemDivider_;
+  }
+  void SetItemDivider(std::unique_ptr<ItemDivider> &&divider) {
+    itemDivider_ = std::move(divider);
+  }
 
-    void SetHeaderComponent(RefPtr<Component> component)
-    {
-        headerComponent_ = component;
-    }
-    void SetFooterComponent(RefPtr<Component> component)
-    {
-        footerComponent_ = component;
-    }
-    RefPtr<Component> GetHeaderComponent() const
-    {
-        return headerComponent_;
-    }
-    RefPtr<Component> GetFooterComponent() const
-    {
-        return footerComponent_;
-    }
+  void SetHeaderComponent(RefPtr<Component> component) {
+    headerComponent_ = component;
+  }
+  void SetFooterComponent(RefPtr<Component> component) {
+    footerComponent_ = component;
+  }
+  RefPtr<Component> GetHeaderComponent() const { return headerComponent_; }
+  RefPtr<Component> GetFooterComponent() const { return footerComponent_; }
 
 private:
-    std::unique_ptr<ItemDivider> itemDivider_;
-    RefPtr<Component> headerComponent_;
-    RefPtr<Component> footerComponent_;
-    ACE_DISALLOW_COPY_AND_MOVE(ListItemGroupComponent);
+  std::unique_ptr<ItemDivider> itemDivider_;
+  RefPtr<Component> headerComponent_;
+  RefPtr<Component> footerComponent_;
+  ACE_DISALLOW_COPY_AND_MOVE(ListItemGroupComponent);
 };
 } // namespace OHOS::Ace::V2
 

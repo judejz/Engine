@@ -25,265 +25,238 @@ namespace OHOS::Ace {
 namespace {
 constexpr uint32_t FILE_SUFFIX_LEN = 4;
 
-bool CheckSvgExtension(const std::string& src)
-{
-    if (src.size() <= FILE_SUFFIX_LEN) {
-        return false;
-    }
-    auto srcSuffix = src.substr(src.size() - FILE_SUFFIX_LEN);
-    StringUtils::TransformStrCase(srcSuffix, StringUtils::TEXT_CASE_LOWERCASE);
-    return srcSuffix == ".svg";
+bool CheckSvgExtension(const std::string &src) {
+  if (src.size() <= FILE_SUFFIX_LEN) {
+    return false;
+  }
+  auto srcSuffix = src.substr(src.size() - FILE_SUFFIX_LEN);
+  StringUtils::TransformStrCase(srcSuffix, StringUtils::TEXT_CASE_LOWERCASE);
+  return srcSuffix == ".svg";
 }
 
 } // namespace
 
-bool ImageSourceInfo::IsSVGSource(const std::string& src, SrcType srcType, InternalResource::ResourceId resourceId)
-{
-    // 4 is the length of ".svg".
-    if (CheckSvgExtension(src)) {
-        return true;
-    } else if (srcType == SrcType::NETWORK) {
-        size_t queryPos = src.find('?');
-        std::string cleanUrl = (queryPos != std::string::npos) ? src.substr(0, queryPos) : src;
-        if (CheckSvgExtension(cleanUrl)) {
-            return true;
-        }
-    }
-    return (src.empty() && resourceId > InternalResource::ResourceId::SVG_START &&
-            resourceId < InternalResource::ResourceId::SVG_END);
-}
-
-bool ImageSourceInfo::IsPngSource(const std::string& src, InternalResource::ResourceId resourceId)
-{
-    return false;
-}
-
-bool ImageSourceInfo::IsValidBase64Head(const std::string& uri, const std::string& pattern)
-{
+bool ImageSourceInfo::IsSVGSource(const std::string &src, SrcType srcType,
+                                  InternalResource::ResourceId resourceId) {
+  // 4 is the length of ".svg".
+  if (CheckSvgExtension(src)) {
     return true;
-}
-
-bool ImageSourceInfo::IsUriOfDataAbilityEncoded(const std::string& uri, const std::string& pattern)
-{
-    std::regex regular(pattern);
-    return std::regex_match(uri, regular);
-}
-
-SrcType ImageSourceInfo::ResolveURIType(const std::string& uri)
-{
-    if (uri.empty()) {
-        return SrcType::UNSUPPORTED;
+  } else if (srcType == SrcType::NETWORK) {
+    size_t queryPos = src.find('?');
+    std::string cleanUrl =
+        (queryPos != std::string::npos) ? src.substr(0, queryPos) : src;
+    if (CheckSvgExtension(cleanUrl)) {
+      return true;
     }
-    auto iter = uri.find_first_of(':');
-    if (iter == std::string::npos) {
-        return SrcType::ASSET;
-    }
-    std::string head = uri.substr(0, iter);
-    std::transform(head.begin(), head.end(), head.begin(), [](unsigned char c) { return std::tolower(c); });
-    if (head == "http" || head == "https") {
-        return SrcType::NETWORK;
-    } else if (head == "file") {
-        if (IsUriOfDataAbilityEncoded(uri, "^file://media/.*thumbnail.*$")) {
-            return SrcType::DATA_ABILITY_DECODED;
-        } else if (IsUriOfDataAbilityEncoded(uri, "^file://media/.*")) {
-            return SrcType::DATA_ABILITY;
-        }
-        return SrcType::FILE;
-    } else if (head == "internal") {
-        return SrcType::INTERNAL;
-    } else if (head == "data") {
-        static constexpr char BASE64_PATTERN[] =
-            "^data:image/(jpeg|JPEG|jpg|JPG|png|PNG|ico|ICO|gif|GIF|bmp|BMP|webp|WEBP);base64$";
-        if (IsValidBase64Head(uri, BASE64_PATTERN)) {
-            return SrcType::BASE64;
-        }
-        return SrcType::UNSUPPORTED;
-    } else if (head == "memory") {
-        return SrcType::MEMORY;
-    } else if (head == "resource") {
-        return SrcType::RESOURCE;
-    } else if (head == "dataability" || head == "datashare") {
-        if (IsUriOfDataAbilityEncoded(uri, "^dataability://.*?/media/.*thumbnail.*$") ||
-            IsUriOfDataAbilityEncoded(uri, "^datashare://.*?/media/.*thumbnail.*$")) {
-            return SrcType::DATA_ABILITY_DECODED;
-        }
-        return SrcType::DATA_ABILITY;
-    } else {
-        return SrcType::UNSUPPORTED;
-    }
+  }
+  return (src.empty() && resourceId > InternalResource::ResourceId::SVG_START &&
+          resourceId < InternalResource::ResourceId::SVG_END);
 }
 
-ImageSourceInfo::ImageSourceInfo(std::string imageSrc, std::string bundleName, std::string moduleName, Dimension width,
-    Dimension height, InternalResource::ResourceId resourceId, const RefPtr<PixelMap>& pixmap)
-    : src_(std::move(imageSrc)), bundleName_(std::move(bundleName)), moduleName_(std::move(moduleName)),
-      sourceWidth_(width), sourceHeight_(height), resourceId_(resourceId), pixmap_(pixmap),
-      isPng_(IsPngSource(src_, resourceId_)), srcType_(ResolveSrcType())
-{
-    isSvg_ = IsSVGSource(src_, srcType_, resourceId_);
+bool ImageSourceInfo::IsPngSource(const std::string &src,
+                                  InternalResource::ResourceId resourceId) {
+  return false;
 }
 
-ImageSourceInfo::ImageSourceInfo(const std::shared_ptr<std::string>& imageSrc, std::string bundleName,
-    std::string moduleName, Dimension width, Dimension height, InternalResource::ResourceId resourceId,
-    const RefPtr<PixelMap>& pixmap)
-    : bundleName_(std::move(bundleName)), moduleName_(std::move(moduleName)), sourceWidth_(width),
-      sourceHeight_(height), resourceId_(resourceId), pixmap_(pixmap),
-      isPng_(IsPngSource(src_, resourceId_)), srcType_(ResolveSrcType())
-{
-    isSvg_ = IsSVGSource(src_, srcType_, resourceId_);
+bool ImageSourceInfo::IsValidBase64Head(const std::string &uri,
+                                        const std::string &pattern) {
+  return true;
 }
 
-SrcType ImageSourceInfo::ResolveSrcType() const
-{
-    if (pixmap_) {
-        return SrcType::PIXMAP;
+bool ImageSourceInfo::IsUriOfDataAbilityEncoded(const std::string &uri,
+                                                const std::string &pattern) {
+  std::regex regular(pattern);
+  return std::regex_match(uri, regular);
+}
+
+SrcType ImageSourceInfo::ResolveURIType(const std::string &uri) {
+  if (uri.empty()) {
+    return SrcType::UNSUPPORTED;
+  }
+  auto iter = uri.find_first_of(':');
+  if (iter == std::string::npos) {
+    return SrcType::ASSET;
+  }
+  std::string head = uri.substr(0, iter);
+  std::transform(head.begin(), head.end(), head.begin(),
+                 [](unsigned char c) { return std::tolower(c); });
+  if (head == "http" || head == "https") {
+    return SrcType::NETWORK;
+  } else if (head == "file") {
+    if (IsUriOfDataAbilityEncoded(uri, "^file://media/.*thumbnail.*$")) {
+      return SrcType::DATA_ABILITY_DECODED;
+    } else if (IsUriOfDataAbilityEncoded(uri, "^file://media/.*")) {
+      return SrcType::DATA_ABILITY;
     }
-    if (!src_.empty()) {
-        return ResolveURIType(src_);
+    return SrcType::FILE;
+  } else if (head == "internal") {
+    return SrcType::INTERNAL;
+  } else if (head == "data") {
+    static constexpr char BASE64_PATTERN[] =
+        "^data:image/"
+        "(jpeg|JPEG|jpg|JPG|png|PNG|ico|ICO|gif|GIF|bmp|BMP|webp|WEBP);base64$";
+    if (IsValidBase64Head(uri, BASE64_PATTERN)) {
+      return SrcType::BASE64;
     }
     return SrcType::UNSUPPORTED;
-}
-
-void ImageSourceInfo::SetFillColor(const Color& color)
-{
-    fillColor_.emplace(color.GetValue());
-}
-
-bool ImageSourceInfo::operator==(const ImageSourceInfo& info) const
-{
-    // only svg uses fillColor
-    if (isSvg_ && fillColor_ != info.fillColor_) {
-        return false;
+  } else if (head == "memory") {
+    return SrcType::MEMORY;
+  } else if (head == "resource") {
+    return SrcType::RESOURCE;
+  } else if (head == "dataability" || head == "datashare") {
+    if (IsUriOfDataAbilityEncoded(uri,
+                                  "^dataability://.*?/media/.*thumbnail.*$") ||
+        IsUriOfDataAbilityEncoded(uri,
+                                  "^datashare://.*?/media/.*thumbnail.*$")) {
+      return SrcType::DATA_ABILITY_DECODED;
     }
-    if (sourceWidth_ != info.sourceWidth_ || sourceHeight_ != info.sourceHeight_) {
-        return false;
-    }
-    return ((!pixmap_ && !info.pixmap_) || (pixmap_ && info.pixmap_ && pixmap_ == info.pixmap_)) && src_ == info.src_ &&
-           resourceId_ == info.resourceId_;
+    return SrcType::DATA_ABILITY;
+  } else {
+    return SrcType::UNSUPPORTED;
+  }
 }
 
-bool ImageSourceInfo::operator!=(const ImageSourceInfo& info) const
-{
-    return !(operator==(info));
+ImageSourceInfo::ImageSourceInfo(std::string imageSrc, std::string bundleName,
+                                 std::string moduleName, Dimension width,
+                                 Dimension height,
+                                 InternalResource::ResourceId resourceId,
+                                 const RefPtr<PixelMap> &pixmap)
+    : src_(std::move(imageSrc)), bundleName_(std::move(bundleName)),
+      moduleName_(std::move(moduleName)), sourceWidth_(width),
+      sourceHeight_(height), resourceId_(resourceId), pixmap_(pixmap),
+      isPng_(IsPngSource(src_, resourceId_)), srcType_(ResolveSrcType()) {
+  isSvg_ = IsSVGSource(src_, srcType_, resourceId_);
 }
 
-void ImageSourceInfo::SetSrc(const std::string& src, std::optional<Color> fillColor)
-{
-    src_ = src;
-    srcType_ = ResolveURIType(src_);
-    resourceId_ = InternalResource::ResourceId::NO_ID;
-    isSvg_ = IsSVGSource(src_, srcType_, resourceId_);
-    fillColor_ = fillColor;
-    pixmap_ = nullptr;
+ImageSourceInfo::ImageSourceInfo(const std::shared_ptr<std::string> &imageSrc,
+                                 std::string bundleName, std::string moduleName,
+                                 Dimension width, Dimension height,
+                                 InternalResource::ResourceId resourceId,
+                                 const RefPtr<PixelMap> &pixmap)
+    : bundleName_(std::move(bundleName)), moduleName_(std::move(moduleName)),
+      sourceWidth_(width), sourceHeight_(height), resourceId_(resourceId),
+      pixmap_(pixmap), isPng_(IsPngSource(src_, resourceId_)),
+      srcType_(ResolveSrcType()) {
+  isSvg_ = IsSVGSource(src_, srcType_, resourceId_);
 }
 
-const std::string& ImageSourceInfo::GetSrc() const
-{
-    return src_;
+SrcType ImageSourceInfo::ResolveSrcType() const {
+  if (pixmap_) {
+    return SrcType::PIXMAP;
+  }
+  if (!src_.empty()) {
+    return ResolveURIType(src_);
+  }
+  return SrcType::UNSUPPORTED;
 }
 
-void ImageSourceInfo::SetResourceId(InternalResource::ResourceId id, std::optional<Color> fillColor)
-{
-    resourceId_ = id;
-    srcType_ = SrcType::RESOURCE_ID;
-    src_.clear();
-    isSvg_ = IsSVGSource(src_, srcType_, resourceId_);
-    fillColor_ = fillColor;
-    pixmap_ = nullptr;
+void ImageSourceInfo::SetFillColor(const Color &color) {
+  fillColor_.emplace(color.GetValue());
 }
 
-InternalResource::ResourceId ImageSourceInfo::GetResourceId() const
-{
-    return resourceId_;
+bool ImageSourceInfo::operator==(const ImageSourceInfo &info) const {
+  // only svg uses fillColor
+  if (isSvg_ && fillColor_ != info.fillColor_) {
+    return false;
+  }
+  if (sourceWidth_ != info.sourceWidth_ ||
+      sourceHeight_ != info.sourceHeight_) {
+    return false;
+  }
+  return ((!pixmap_ && !info.pixmap_) ||
+          (pixmap_ && info.pixmap_ && pixmap_ == info.pixmap_)) &&
+         src_ == info.src_ && resourceId_ == info.resourceId_;
 }
 
-void ImageSourceInfo::SetPixMap(const RefPtr<PixelMap>& pixmap, std::optional<Color> fillColor) {}
-
-bool ImageSourceInfo::IsInternalResource() const
-{
-    return src_.empty() && resourceId_ != InternalResource::ResourceId::NO_ID && !pixmap_;
+bool ImageSourceInfo::operator!=(const ImageSourceInfo &info) const {
+  return !(operator==(info));
 }
 
-bool ImageSourceInfo::IsValid() const
-{
-    return true;
+void ImageSourceInfo::SetSrc(const std::string &src,
+                             std::optional<Color> fillColor) {
+  src_ = src;
+  srcType_ = ResolveURIType(src_);
+  resourceId_ = InternalResource::ResourceId::NO_ID;
+  isSvg_ = IsSVGSource(src_, srcType_, resourceId_);
+  fillColor_ = fillColor;
+  pixmap_ = nullptr;
 }
 
-bool ImageSourceInfo::IsPng() const
-{
-    return isPng_;
+const std::string &ImageSourceInfo::GetSrc() const { return src_; }
+
+void ImageSourceInfo::SetResourceId(InternalResource::ResourceId id,
+                                    std::optional<Color> fillColor) {
+  resourceId_ = id;
+  srcType_ = SrcType::RESOURCE_ID;
+  src_.clear();
+  isSvg_ = IsSVGSource(src_, srcType_, resourceId_);
+  fillColor_ = fillColor;
+  pixmap_ = nullptr;
 }
 
-bool ImageSourceInfo::IsSvg() const
-{
-    return isSvg_;
+InternalResource::ResourceId ImageSourceInfo::GetResourceId() const {
+  return resourceId_;
 }
 
-bool ImageSourceInfo::IsPixmap() const
-{
-    return pixmap_ || srcType_ == SrcType::DATA_ABILITY_DECODED;
+void ImageSourceInfo::SetPixMap(const RefPtr<PixelMap> &pixmap,
+                                std::optional<Color> fillColor) {}
+
+bool ImageSourceInfo::IsInternalResource() const {
+  return src_.empty() && resourceId_ != InternalResource::ResourceId::NO_ID &&
+         !pixmap_;
 }
 
-SrcType ImageSourceInfo::GetSrcType() const
-{
-    return srcType_;
+bool ImageSourceInfo::IsValid() const { return true; }
+
+bool ImageSourceInfo::IsPng() const { return isPng_; }
+
+bool ImageSourceInfo::IsSvg() const { return isSvg_; }
+
+bool ImageSourceInfo::IsPixmap() const {
+  return pixmap_ || srcType_ == SrcType::DATA_ABILITY_DECODED;
 }
 
-std::string ImageSourceInfo::ToString() const
-{
-    return std::string("empty source");
+SrcType ImageSourceInfo::GetSrcType() const { return srcType_; }
+
+std::string ImageSourceInfo::ToString() const {
+  return std::string("empty source");
 }
 
-void ImageSourceInfo::SetDimension(Dimension width, Dimension Height)
-{
-    sourceWidth_ = width;
-    sourceHeight_ = Height;
+void ImageSourceInfo::SetDimension(Dimension width, Dimension Height) {
+  sourceWidth_ = width;
+  sourceHeight_ = Height;
 }
 
-bool ImageSourceInfo::IsSourceDimensionValid() const
-{
-    return sourceWidth_.IsValid() && sourceHeight_.IsValid();
+bool ImageSourceInfo::IsSourceDimensionValid() const {
+  return sourceWidth_.IsValid() && sourceHeight_.IsValid();
 }
 
-Size ImageSourceInfo::GetSourceSize() const
-{
-    return Size(sourceWidth_.Value(), sourceHeight_.Value());
+Size ImageSourceInfo::GetSourceSize() const {
+  return Size(sourceWidth_.Value(), sourceHeight_.Value());
 }
 
 void ImageSourceInfo::Reset() {}
 
-const std::optional<Color>& ImageSourceInfo::GetFillColor() const
-{
-    return fillColor_;
+const std::optional<Color> &ImageSourceInfo::GetFillColor() const {
+  return fillColor_;
 }
 
-const RefPtr<PixelMap>& ImageSourceInfo::GetPixmap() const
-{
-    return pixmap_;
+const RefPtr<PixelMap> &ImageSourceInfo::GetPixmap() const { return pixmap_; }
+
+std::string ImageSourceInfo::GetKey() const { return std::string(""); }
+
+bool ImageSourceInfo::SupportObjCache() const { return false; }
+
+const std::string &ImageSourceInfo::GetModuleName() const {
+  return moduleName_;
 }
 
-std::string ImageSourceInfo::GetKey() const
-{
-    return std::string("");
+void ImageSourceInfo::SetBundleName(const std::string &bundleName) {
+  bundleName_ = bundleName;
 }
 
-bool ImageSourceInfo::SupportObjCache() const
-{
-    return false;
-}
-
-const std::string& ImageSourceInfo::GetModuleName() const
-{
-    return moduleName_;
-}
-
-void ImageSourceInfo::SetBundleName(const std::string& bundleName)
-{
-    bundleName_ = bundleName;
-}
-
-void ImageSourceInfo::SetModuleName(const std::string& moduleName)
-{
-    moduleName_ = moduleName;
+void ImageSourceInfo::SetModuleName(const std::string &moduleName) {
+  moduleName_ = moduleName;
 }
 
 void ImageSourceInfo::GenerateCacheKey() {}

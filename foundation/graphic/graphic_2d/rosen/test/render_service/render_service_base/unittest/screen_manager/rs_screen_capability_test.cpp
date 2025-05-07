@@ -25,10 +25,10 @@ namespace OHOS {
 namespace Rosen {
 class RSScreenCapabilityTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSScreenCapabilityTest::SetUpTestCase() {}
@@ -42,11 +42,10 @@ void RSScreenCapabilityTest::TearDown() {}
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSScreenCapabilityTest, Marshalling001, TestSize.Level1)
-{
-    RSScreenCapability capability;
-    Parcel parcel;
-    ASSERT_TRUE(capability.Marshalling(parcel));
+HWTEST_F(RSScreenCapabilityTest, Marshalling001, TestSize.Level1) {
+  RSScreenCapability capability;
+  Parcel parcel;
+  ASSERT_TRUE(capability.Marshalling(parcel));
 }
 
 /**
@@ -55,11 +54,10 @@ HWTEST_F(RSScreenCapabilityTest, Marshalling001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSScreenCapabilityTest, Unmarshalling001, TestSize.Level1)
-{
-    RSScreenCapability capability;
-    Parcel parcel;
-    std::shared_ptr<RSScreenCapability>(capability.Unmarshalling(parcel));
+HWTEST_F(RSScreenCapabilityTest, Unmarshalling001, TestSize.Level1) {
+  RSScreenCapability capability;
+  Parcel parcel;
+  std::shared_ptr<RSScreenCapability>(capability.Unmarshalling(parcel));
 }
 
 /**
@@ -68,31 +66,33 @@ HWTEST_F(RSScreenCapabilityTest, Unmarshalling001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSScreenCapabilityTest, marshallingAndUnmarshallling001, TestSize.Level1)
-{
-    RSScreenProps rp1;
-    RSScreenProps rp2;
-    std::vector<RSScreenProps> props = { rp1, rp2 };
-    RSScreenCapability capability("1", ScreenInterfaceType::DISP_INTF_LCD, 2, 4, 3, 3, true, props);
-    Parcel parcel;
-    auto bufferSize = parcel.GetMaxCapacity();
-    char* buffer = static_cast<char*>(malloc(parcel.GetMaxCapacity()));
-    memset_s(buffer, parcel.GetMaxCapacity(), 0, parcel.GetMaxCapacity());
-    ASSERT_TRUE(parcel.WriteUnpadBuffer(buffer, parcel.GetMaxCapacity()));
-    bool ret = false;
-    parcel.SkipBytes(bufferSize);
-    while (!ret) {
-        size_t position = parcel.GetWritePosition();
-        ret = capability.Marshalling(parcel) &&
-              (std::shared_ptr<RSScreenCapability>(RSScreenCapability::Unmarshalling(parcel)) != nullptr);
-        parcel.SetMaxCapacity(parcel.GetMaxCapacity() + 1);
-        if (!ret) {
-            parcel.RewindWrite(position);
-            parcel.RewindRead(bufferSize);
-        }
+HWTEST_F(RSScreenCapabilityTest, marshallingAndUnmarshallling001,
+         TestSize.Level1) {
+  RSScreenProps rp1;
+  RSScreenProps rp2;
+  std::vector<RSScreenProps> props = {rp1, rp2};
+  RSScreenCapability capability("1", ScreenInterfaceType::DISP_INTF_LCD, 2, 4,
+                                3, 3, true, props);
+  Parcel parcel;
+  auto bufferSize = parcel.GetMaxCapacity();
+  char *buffer = static_cast<char *>(malloc(parcel.GetMaxCapacity()));
+  memset_s(buffer, parcel.GetMaxCapacity(), 0, parcel.GetMaxCapacity());
+  ASSERT_TRUE(parcel.WriteUnpadBuffer(buffer, parcel.GetMaxCapacity()));
+  bool ret = false;
+  parcel.SkipBytes(bufferSize);
+  while (!ret) {
+    size_t position = parcel.GetWritePosition();
+    ret = capability.Marshalling(parcel) &&
+          (std::shared_ptr<RSScreenCapability>(
+               RSScreenCapability::Unmarshalling(parcel)) != nullptr);
+    parcel.SetMaxCapacity(parcel.GetMaxCapacity() + 1);
+    if (!ret) {
+      parcel.RewindWrite(position);
+      parcel.RewindRead(bufferSize);
     }
-    free(buffer);
-    ASSERT_TRUE(ret);
+  }
+  free(buffer);
+  ASSERT_TRUE(ret);
 }
 } // namespace Rosen
 } // namespace OHOS

@@ -23,16 +23,17 @@
 namespace OHOS::Ace {
 
 class Environment : public AceType {
-    DECLARE_ACE_TYPE(Environment, AceType);
+  DECLARE_ACE_TYPE(Environment, AceType);
 
 public:
-    ~Environment() override = default;
+  ~Environment() override = default;
 
-    virtual std::string GetAccessibilityEnabled() = 0;
+  virtual std::string GetAccessibilityEnabled() = 0;
 
 protected:
-    explicit Environment(const RefPtr<TaskExecutor>& taskExecutor) : taskExecutor_(taskExecutor) {}
-    RefPtr<TaskExecutor> taskExecutor_;
+  explicit Environment(const RefPtr<TaskExecutor> &taskExecutor)
+      : taskExecutor_(taskExecutor) {}
+  RefPtr<TaskExecutor> taskExecutor_;
 };
 
 } // namespace OHOS::Ace

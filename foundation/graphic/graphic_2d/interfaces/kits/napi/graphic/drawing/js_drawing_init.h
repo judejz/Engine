@@ -29,9 +29,10 @@ DRAWING_API napi_value DrawingInit(napi_env env, napi_value exportObj);
 napi_value CreateFont(napi_env env);
 class JsDraw final {
 public:
-    static napi_value CreateFont(napi_env env, napi_callback_info info);
+  static napi_value CreateFont(napi_env env, napi_callback_info info);
+
 private:
-    napi_value OnCreateFont(napi_env env, napi_callback_info info);
+  napi_value OnCreateFont(napi_env env, napi_callback_info info);
 };
 } // namespace Drawing
 } // namespace OHOS::Rosen

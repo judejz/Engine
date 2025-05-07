@@ -29,20 +29,20 @@ using Callback = std::function<void(int fd, std::string str)>;
 
 class HdcRegister {
 public:
-    ~HdcRegister() = default;
-    static HdcRegister& Get();
-    void StartHdcRegister(int32_t instanceId, Callback callback);
-    void StopHdcRegister(int32_t instanceId);
+  ~HdcRegister() = default;
+  static HdcRegister &Get();
+  void StartHdcRegister(int32_t instanceId, Callback callback);
+  void StopHdcRegister(int32_t instanceId);
 
 private:
-    HdcRegister();
-    void LoadRegisterSo();
+  HdcRegister();
+  void LoadRegisterSo();
 
-    bool isDebugVersion_;
-    void* registerHandler_;
-    std::string pkgName_;
+  bool isDebugVersion_;
+  void *registerHandler_;
+  std::string pkgName_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(HdcRegister);
+  ACE_DISALLOW_COPY_AND_MOVE(HdcRegister);
 };
 } // namespace OHOS::Ace
 

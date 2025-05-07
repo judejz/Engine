@@ -24,22 +24,23 @@
 namespace OHOS::Ace {
 
 class ManagerInterface : public AceType {
-    DECLARE_ACE_TYPE(ManagerInterface, AceType);
+  DECLARE_ACE_TYPE(ManagerInterface, AceType);
 
 public:
-    virtual void SetClickPosition(const Offset& position) {}
-    virtual const Offset& GetClickPosition()
-    {
-        static Offset empty;
-        return empty;
-    }
-    virtual void MovePage(int32_t pageId, const Offset& rootRect, double offsetHeight) {}
-    virtual void SetScrollElement(int32_t pageId, const WeakPtr<ScrollElement>& scrollElement) {}
-    virtual void RemovePageId(int32_t pageId) {}
-    virtual bool GetImeShow() const { return false; }
-    virtual void SetUIExtensionImeShow(bool imeShow) {}
-    virtual bool GetNeedToRequestKeyboard() {return true;}
-    virtual void SetNeedToRequestKeyboard(bool val) {}
+  virtual void SetClickPosition(const Offset &position) {}
+  virtual const Offset &GetClickPosition() {
+    static Offset empty;
+    return empty;
+  }
+  virtual void MovePage(int32_t pageId, const Offset &rootRect,
+                        double offsetHeight) {}
+  virtual void SetScrollElement(int32_t pageId,
+                                const WeakPtr<ScrollElement> &scrollElement) {}
+  virtual void RemovePageId(int32_t pageId) {}
+  virtual bool GetImeShow() const { return false; }
+  virtual void SetUIExtensionImeShow(bool imeShow) {}
+  virtual bool GetNeedToRequestKeyboard() { return true; }
+  virtual void SetNeedToRequestKeyboard(bool val) {}
 };
 
 } // namespace OHOS::Ace

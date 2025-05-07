@@ -22,31 +22,30 @@ namespace OHOS {
 namespace Rosen {
 RSRcdRenderListener::~RSRcdRenderListener() {}
 
-RSRcdRenderListener::RSRcdRenderListener(std::weak_ptr<RSRcdSurfaceRenderNode> surfaceRenderNode)
+RSRcdRenderListener::RSRcdRenderListener(
+    std::weak_ptr<RSRcdSurfaceRenderNode> surfaceRenderNode)
     : surfaceRenderNode_(surfaceRenderNode) {}
 
-void RSRcdRenderListener::OnBufferAvailable()
-{
-    auto node = surfaceRenderNode_.lock();
-    if (node == nullptr) {
-        RS_LOGE("RSRcdRenderListener::OnBufferAvailable node is nullptr");
-        return;
-    }
-    node->IncreaseAvailableBuffer();
+void RSRcdRenderListener::OnBufferAvailable() {
+  auto node = surfaceRenderNode_.lock();
+  if (node == nullptr) {
+    RS_LOGE("RSRcdRenderListener::OnBufferAvailable node is nullptr");
+    return;
+  }
+  node->IncreaseAvailableBuffer();
 }
 
-void RSRcdRenderListener::OnGoBackground()
-{
-    std::weak_ptr<RSRcdSurfaceRenderNode> surfaceNode = surfaceRenderNode_;
-    RSMainThread::Instance()->PostTask([surfaceNode]() {
-        auto node = surfaceNode.lock();
-        if (node == nullptr) {
-            RS_LOGW("RSRcdRenderListener::OnGoBackground node is nullptr");
-            return;
-        }
-        node->ResetBufferAvailableCount();
-        node->CleanCache();
-    });
+void RSRcdRenderListener::OnGoBackground() {
+  std::weak_ptr<RSRcdSurfaceRenderNode> surfaceNode = surfaceRenderNode_;
+  RSMainThread::Instance()->PostTask([surfaceNode]() {
+    auto node = surfaceNode.lock();
+    if (node == nullptr) {
+      RS_LOGW("RSRcdRenderListener::OnGoBackground node is nullptr");
+      return;
+    }
+    node->ResetBufferAvailableCount();
+    node->CleanCache();
+  });
 }
 } // namespace Rosen
 } // namespace OHOS

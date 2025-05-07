@@ -38,29 +38,34 @@ constexpr Dimension PADDING = 16.0_vp;
 } // namespace
 
 std::optional<SizeF> DragBarLayoutAlgorithm::MeasureContent(
-    const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper)
-{
-    CHECK_NULL_RETURN(layoutWrapper, std::nullopt);
-    auto layoutProperty = AceType::DynamicCast<DragBarLayoutProperty>(layoutWrapper->GetLayoutProperty());
-    CHECK_NULL_RETURN(layoutProperty, std::nullopt);
-    const auto& layoutConstraint = layoutProperty->GetLayoutConstraint();
-    CHECK_NULL_RETURN(layoutConstraint, std::nullopt);
+    const LayoutConstraintF &contentConstraint, LayoutWrapper *layoutWrapper) {
+  CHECK_NULL_RETURN(layoutWrapper, std::nullopt);
+  auto layoutProperty = AceType::DynamicCast<DragBarLayoutProperty>(
+      layoutWrapper->GetLayoutProperty());
+  CHECK_NULL_RETURN(layoutProperty, std::nullopt);
+  const auto &layoutConstraint = layoutProperty->GetLayoutConstraint();
+  CHECK_NULL_RETURN(layoutConstraint, std::nullopt);
 
-    auto idealSize = CreateIdealSize(contentConstraint, Axis::HORIZONTAL, layoutProperty->GetMeasureType(), true);
-    auto hotRegionHeight = layoutProperty->GetHotRegionHeight().value_or(HOT_REGION_HEIGHT.ConvertToPx());
+  auto idealSize = CreateIdealSize(contentConstraint, Axis::HORIZONTAL,
+                                   layoutProperty->GetMeasureType(), true);
+  auto hotRegionHeight = layoutProperty->GetHotRegionHeight().value_or(
+      HOT_REGION_HEIGHT.ConvertToPx());
 
-    idealSize.SetWidth(static_cast<float>(HOT_REGION_WIDTH.ConvertToPx()));
+  idealSize.SetWidth(static_cast<float>(HOT_REGION_WIDTH.ConvertToPx()));
+  idealSize.SetHeight(static_cast<float>(hotRegionHeight));
+
+  auto fullScreenMode = layoutProperty->GetFullScreenMode().value_or(false);
+  if (fullScreenMode) {
+    idealSize.SetWidth(layoutConstraint->maxSize.Width());
     idealSize.SetHeight(static_cast<float>(hotRegionHeight));
-
-    auto fullScreenMode = layoutProperty->GetFullScreenMode().value_or(false);
-    if (fullScreenMode) {
-        idealSize.SetWidth(layoutConstraint->maxSize.Width());
-        idealSize.SetHeight(static_cast<float>(hotRegionHeight));
-    }
-    layoutProperty->UpdatePadding({ CalcLength(PADDING), CalcLength(PADDING), {}, {} });
-    auto realSize = SizeF(DRAG_ICON_WIDTH.ConvertToPx(), DRAG_ICON_HEIGHT.ConvertToPx());
-    iconOffset_ = Alignment::GetAlignPosition(idealSize, realSize, Alignment::CENTER);
-    return idealSize;
+  }
+  layoutProperty->UpdatePadding(
+      {CalcLength(PADDING), CalcLength(PADDING), {}, {}});
+  auto realSize =
+      SizeF(DRAG_ICON_WIDTH.ConvertToPx(), DRAG_ICON_HEIGHT.ConvertToPx());
+  iconOffset_ =
+      Alignment::GetAlignPosition(idealSize, realSize, Alignment::CENTER);
+  return idealSize;
 }
 
 } // namespace OHOS::Ace::NG

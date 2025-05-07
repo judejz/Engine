@@ -20,15 +20,15 @@
 
 namespace OHOS::Ace {
 class FoldableWindowOhos : public FoldableWindow {
-    DECLARE_ACE_TYPE(FoldableWindowOhos, FoldableWindow)
+  DECLARE_ACE_TYPE(FoldableWindowOhos, FoldableWindow)
 
 public:
-    explicit FoldableWindowOhos(int32_t instanceId);
-    ~FoldableWindowOhos() = default;
-    bool IsFoldExpand() override;
+  explicit FoldableWindowOhos(int32_t instanceId);
+  ~FoldableWindowOhos() = default;
+  bool IsFoldExpand() override;
 
 private:
-    int32_t windowId_ = 0;
+  int32_t windowId_ = 0;
 };
 } // namespace OHOS::Ace
 

@@ -23,35 +23,31 @@
 namespace OHOS::Ace::NG {
 // NavigationContentPattern is the content container for navigation destination
 class ACE_EXPORT NavigationContentPattern : public Pattern {
-    DECLARE_ACE_TYPE(NavigationContentPattern, Pattern);
+  DECLARE_ACE_TYPE(NavigationContentPattern, Pattern);
 
 public:
-    NavigationContentPattern() = default;
-    ~NavigationContentPattern() override = default;
+  NavigationContentPattern() = default;
+  ~NavigationContentPattern() override = default;
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<NavigationContentLayoutAlgorithm>();
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<NavigationContentLayoutAlgorithm>();
+  }
+
+  bool IsAtomicNode() const override { return false; }
+
+  void OnAttachToFrameNode() override {
+    auto host = GetHost();
+    CHECK_NULL_VOID(host);
+    host->GetRenderContext()->SetClipToBounds(true);
+    if (Container::GreatOrEqualAPIVersion(PlatformVersion::VERSION_ELEVEN)) {
+      SafeAreaExpandOpts opts = {.type = SAFE_AREA_TYPE_SYSTEM |
+                                         SAFE_AREA_TYPE_CUTOUT,
+                                 .edges = SAFE_AREA_EDGE_ALL};
+      host->GetLayoutProperty()->UpdateSafeAreaExpandOpts(opts);
     }
+  }
 
-    bool IsAtomicNode() const override
-    {
-        return false;
-    }
-
-    void OnAttachToFrameNode() override
-    {
-        auto host = GetHost();
-        CHECK_NULL_VOID(host);
-        host->GetRenderContext()->SetClipToBounds(true);
-        if (Container::GreatOrEqualAPIVersion(PlatformVersion::VERSION_ELEVEN)) {
-            SafeAreaExpandOpts opts = { .type = SAFE_AREA_TYPE_SYSTEM | SAFE_AREA_TYPE_CUTOUT,
-                .edges = SAFE_AREA_EDGE_ALL };
-            host->GetLayoutProperty()->UpdateSafeAreaExpandOpts(opts);
-        }
-    }
-
-    ACE_DISALLOW_COPY_AND_MOVE(NavigationContentPattern);
+  ACE_DISALLOW_COPY_AND_MOVE(NavigationContentPattern);
 };
 } // namespace OHOS::Ace::NG
 

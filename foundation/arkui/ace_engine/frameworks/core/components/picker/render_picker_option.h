@@ -26,102 +26,95 @@
 namespace OHOS::Ace {
 
 class RenderPickerOption : public RenderNode {
-    DECLARE_ACE_TYPE(RenderPickerOption, RenderNode);
+  DECLARE_ACE_TYPE(RenderPickerOption, RenderNode);
 
 public:
-    RenderPickerOption();
-    ~RenderPickerOption() override = default;
+  RenderPickerOption();
+  ~RenderPickerOption() override = default;
 
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
-    void OnPaintFinish() override;
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
+  void OnPaintFinish() override;
 
-    bool GetSelected() const;
+  bool GetSelected() const;
 
-    void UpdateValue(uint32_t newIndex, const std::string& newText);
-    void UpdateFocus(bool focus);
-    void UpdatePhoneFocus(bool focus);
-    void UpdateTextFocus(bool focus);
-    void UpdateScrollDelta(double delta);
-    void UpdateRenders();
-    void HandleMouseHoverEvent(MouseState mouseState) override;
+  void UpdateValue(uint32_t newIndex, const std::string &newText);
+  void UpdateFocus(bool focus);
+  void UpdatePhoneFocus(bool focus);
+  void UpdateTextFocus(bool focus);
+  void UpdateScrollDelta(double delta);
+  void UpdateRenders();
+  void HandleMouseHoverEvent(MouseState mouseState) override;
 
-    const Color& GetFocusAnimationColor() const
-    {
-        return focusColor_;
+  const Color &GetFocusAnimationColor() const { return focusColor_; }
+
+  Color GetFocusBackColor() const {
+    if (!focusDecoration_) {
+      return Color::WHITE;
     }
+    return focusDecoration_->GetBackgroundColor();
+  }
 
-    Color GetFocusBackColor() const
-    {
-        if (!focusDecoration_) {
-            return Color::WHITE;
-        }
-        return focusDecoration_->GetBackgroundColor();
+  Color GetNormalBackColor() const {
+    if (!selectedDecoration_) {
+      return Color::TRANSPARENT;
     }
+    return selectedDecoration_->GetBackgroundColor();
+  }
 
-    Color GetNormalBackColor() const
-    {
-        if (!selectedDecoration_) {
-            return Color::TRANSPARENT;
-        }
-        return selectedDecoration_->GetBackgroundColor();
-    }
-
-    RefPtr<RenderBox> GetRenderBox() const
-    {
-        return renderBox_;
-    }
+  RefPtr<RenderBox> GetRenderBox() const { return renderBox_; }
 
 protected:
-    void OnTouchTestHit(const Offset&, const TouchRestrict&, TouchTestResult& result) override;
-    void OnMouseHoverEnterTest() override;
-    void OnMouseHoverExitTest() override;
-    void StartHoverAnimation(bool isEnter);
-    void StartPressAnimation(bool isDown);
-    bool ResetHoverAnimation(bool isEnter);
-    bool ResetPressAnimation(bool isDown);
-    void ResetMouseController();
-    void UpdateBackgroundDecoration(const Color& color);
+  void OnTouchTestHit(const Offset &, const TouchRestrict &,
+                      TouchTestResult &result) override;
+  void OnMouseHoverEnterTest() override;
+  void OnMouseHoverExitTest() override;
+  void StartHoverAnimation(bool isEnter);
+  void StartPressAnimation(bool isDown);
+  bool ResetHoverAnimation(bool isEnter);
+  bool ResetPressAnimation(bool isDown);
+  void ResetMouseController();
+  void UpdateBackgroundDecoration(const Color &color);
 
 private:
-    double LayoutBox();
-    void GetRenders(const RefPtr<RenderNode>& render);
-    void GetRenders();
-    void ClearRenders();
-    void RefreshFocus();
+  double LayoutBox();
+  void GetRenders(const RefPtr<RenderNode> &render);
+  void GetRenders();
+  void ClearRenders();
+  void RefreshFocus();
 
-    Size optionSize_;
-    bool optionDefaultHeight_ = false;
-    DimensionUnit optionSizeUnit_ = DimensionUnit::PX;
-    Size realSize_;
-    double deltaSize_ = 0.0;
-    double optionPadding_ = 0.0;
-    double realPadding_ = 0.0;
+  Size optionSize_;
+  bool optionDefaultHeight_ = false;
+  DimensionUnit optionSizeUnit_ = DimensionUnit::PX;
+  Size realSize_;
+  double deltaSize_ = 0.0;
+  double optionPadding_ = 0.0;
+  double realPadding_ = 0.0;
 
-    TextStyle selectedStyle_;
-    TextStyle focusStyle_;
-    Color focusColor_;
-    Radius rrectRadius_;
+  TextStyle selectedStyle_;
+  TextStyle focusStyle_;
+  Color focusColor_;
+  Radius rrectRadius_;
 
-    RefPtr<Decoration> selectedDecoration_;
-    RefPtr<Decoration> focusDecoration_;
-    RefPtr<Decoration> pressDecoration_;
-    RefPtr<Decoration> hoverDecoration_;
-    RefPtr<TextComponent> textComponent_;
-    RefPtr<RenderText> renderText_;
-    RefPtr<BoxComponent> boxComponent_;
-    RefPtr<RenderBox> renderBox_;
-    RefPtr<Animator> mouseAnimationController_;
-    RefPtr<PressRecognizer> pressDetect_;
+  RefPtr<Decoration> selectedDecoration_;
+  RefPtr<Decoration> focusDecoration_;
+  RefPtr<Decoration> pressDecoration_;
+  RefPtr<Decoration> hoverDecoration_;
+  RefPtr<TextComponent> textComponent_;
+  RefPtr<RenderText> renderText_;
+  RefPtr<BoxComponent> boxComponent_;
+  RefPtr<RenderBox> renderBox_;
+  RefPtr<Animator> mouseAnimationController_;
+  RefPtr<PressRecognizer> pressDetect_;
 
-    uint32_t index_ = 0;
-    std::string text_;
-    bool selected_ = false;
-    bool autoLayout_ = false;
-    bool hasAnimate_ = false;
-    bool alignTop_ = false;
-    bool alignBottom_ = false;
-    bool hasTextFocus_ = false;
+  uint32_t index_ = 0;
+  std::string text_;
+  bool selected_ = false;
+  bool autoLayout_ = false;
+  bool hasAnimate_ = false;
+  bool alignTop_ = false;
+  bool alignBottom_ = false;
+  bool hasTextFocus_ = false;
 };
 
 } // namespace OHOS::Ace

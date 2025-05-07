@@ -22,36 +22,33 @@
 namespace OHOS::Ace {
 
 class SvgLine : public SvgNode {
-    DECLARE_ACE_TYPE(SvgLine, SvgNode);
+  DECLARE_ACE_TYPE(SvgLine, SvgNode);
 
 public:
-    SvgLine();
-    ~SvgLine() override = default;
-    static RefPtr<SvgNode> Create();
+  SvgLine();
+  ~SvgLine() override = default;
+  static RefPtr<SvgNode> Create();
 
-    void SetAttr(const std::string& name, const std::string& value) override;
-    RefPtr<RenderNode> CreateRender(
-        const LayoutParam& layoutParam, const RefPtr<SvgBaseDeclaration>& parent, bool useBox = true) override;
-    void AppendChild(const RefPtr<SvgNode>& child) override;
+  void SetAttr(const std::string &name, const std::string &value) override;
+  RefPtr<RenderNode> CreateRender(const LayoutParam &layoutParam,
+                                  const RefPtr<SvgBaseDeclaration> &parent,
+                                  bool useBox = true) override;
+  void AppendChild(const RefPtr<SvgNode> &child) override;
 
-    void Inherit(const RefPtr<SvgBaseDeclaration>& parent) override
-    {
-        component_->Inherit(parent);
-    }
+  void Inherit(const RefPtr<SvgBaseDeclaration> &parent) override {
+    component_->Inherit(parent);
+  }
 
-    RefPtr<Component> GetComponent() const override
-    {
-        return component_;
-    }
+  RefPtr<Component> GetComponent() const override { return component_; }
 
 #ifndef USE_ROSEN_DRAWING
-    SkPath AsPath(const Size& viewPort) const override;
+  SkPath AsPath(const Size &viewPort) const override;
 #else
-    RSPath AsPath(const Size& viewPort) const override;
+  RSPath AsPath(const Size &viewPort) const override;
 #endif
 
 private:
-    RefPtr<SvgLineComponent> component_;
+  RefPtr<SvgLineComponent> component_;
 };
 
 } // namespace OHOS::Ace

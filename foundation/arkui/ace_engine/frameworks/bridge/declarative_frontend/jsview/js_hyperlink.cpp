@@ -30,98 +30,98 @@ namespace OHOS::Ace {
 std::unique_ptr<HyperlinkModel> HyperlinkModel::instance_ = nullptr;
 std::mutex HyperlinkModel::mutex_;
 
-HyperlinkModel* HyperlinkModel::GetInstance()
-{
+HyperlinkModel *HyperlinkModel::GetInstance() {
+  if (!instance_) {
+    std::lock_guard<std::mutex> lock(mutex_);
     if (!instance_) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (!instance_) {
 #ifdef NG_BUILD
-            instance_.reset(new NG::HyperlinkModelNG());
+      instance_.reset(new NG::HyperlinkModelNG());
 #else
-            if (Container::IsCurrentUseNewPipeline()) {
-                instance_.reset(new NG::HyperlinkModelNG());
-            } else {
-                instance_.reset(new Framework::HyperlinkModelImpl());
-            }
+      if (Container::IsCurrentUseNewPipeline()) {
+        instance_.reset(new NG::HyperlinkModelNG());
+      } else {
+        instance_.reset(new Framework::HyperlinkModelImpl());
+      }
 #endif
-        }
     }
-    return instance_.get();
+  }
+  return instance_.get();
 }
 
 } // namespace OHOS::Ace
 
 namespace OHOS::Ace::Framework {
 
-void JSHyperlink::JSBind(BindingTarget globalObj)
-{
-    JSClass<JSHyperlink>::Declare("Hyperlink");
+void JSHyperlink::JSBind(BindingTarget globalObj) {
+  JSClass<JSHyperlink>::Declare("Hyperlink");
 
-    MethodOptions opt = MethodOptions::NONE;
-    JSClass<JSHyperlink>::StaticMethod("create", &JSHyperlink::Create, opt);
-    JSClass<JSHyperlink>::StaticMethod("color", &JSHyperlink::SetColor, opt);
-    JSClass<JSHyperlink>::StaticMethod("pop", &JSHyperlink::Pop);
-    JSClass<JSHyperlink>::StaticMethod("onAttach", &JSInteractableView::JsOnAttach);
-    JSClass<JSHyperlink>::StaticMethod("onAppear", &JSInteractableView::JsOnAppear);
-    JSClass<JSHyperlink>::StaticMethod("onDetach", &JSInteractableView::JsOnDetach);
-    JSClass<JSHyperlink>::StaticMethod("onDisAppear", &JSInteractableView::JsOnDisAppear);
-    JSClass<JSHyperlink>::StaticMethod("onTouch", &JSInteractableView::JsOnTouch);
-    JSClass<JSHyperlink>::StaticMethod("onHover", &JSInteractableView::JsOnHover);
-    JSClass<JSHyperlink>::StaticMethod("onKeyEvent", &JSInteractableView::JsOnKey);
-    JSClass<JSHyperlink>::StaticMethod("onDeleteEvent", &JSInteractableView::JsOnDelete);
+  MethodOptions opt = MethodOptions::NONE;
+  JSClass<JSHyperlink>::StaticMethod("create", &JSHyperlink::Create, opt);
+  JSClass<JSHyperlink>::StaticMethod("color", &JSHyperlink::SetColor, opt);
+  JSClass<JSHyperlink>::StaticMethod("pop", &JSHyperlink::Pop);
+  JSClass<JSHyperlink>::StaticMethod("onAttach",
+                                     &JSInteractableView::JsOnAttach);
+  JSClass<JSHyperlink>::StaticMethod("onAppear",
+                                     &JSInteractableView::JsOnAppear);
+  JSClass<JSHyperlink>::StaticMethod("onDetach",
+                                     &JSInteractableView::JsOnDetach);
+  JSClass<JSHyperlink>::StaticMethod("onDisAppear",
+                                     &JSInteractableView::JsOnDisAppear);
+  JSClass<JSHyperlink>::StaticMethod("onTouch", &JSInteractableView::JsOnTouch);
+  JSClass<JSHyperlink>::StaticMethod("onHover", &JSInteractableView::JsOnHover);
+  JSClass<JSHyperlink>::StaticMethod("onKeyEvent",
+                                     &JSInteractableView::JsOnKey);
+  JSClass<JSHyperlink>::StaticMethod("onDeleteEvent",
+                                     &JSInteractableView::JsOnDelete);
 
-    JSClass<JSHyperlink>::StaticMethod("draggable", &JSHyperlink::JsSetDraggable);
-    JSClass<JSHyperlink>::StaticMethod("responseRegion", &JSHyperlink::JsResponseRegion);
-    JSClass<JSHyperlink>::Inherit<JSInteractableView>();
+  JSClass<JSHyperlink>::StaticMethod("draggable", &JSHyperlink::JsSetDraggable);
+  JSClass<JSHyperlink>::StaticMethod("responseRegion",
+                                     &JSHyperlink::JsResponseRegion);
+  JSClass<JSHyperlink>::Inherit<JSInteractableView>();
 
-    JSClass<JSHyperlink>::InheritAndBind<JSViewAbstract>(globalObj);
+  JSClass<JSHyperlink>::InheritAndBind<JSViewAbstract>(globalObj);
 }
 
-void JSHyperlink::Create(const JSCallbackInfo& args)
-{
-    std::string address;
-    ParseJsString(args[0], address);
+void JSHyperlink::Create(const JSCallbackInfo &args) {
+  std::string address;
+  ParseJsString(args[0], address);
 
-    std::string summary;
-    if (args.Length() == 2) {
-        ParseJsString(args[1], summary);
-    }
+  std::string summary;
+  if (args.Length() == 2) {
+    ParseJsString(args[1], summary);
+  }
 
-    HyperlinkModel::GetInstance()->Create(address, summary);
+  HyperlinkModel::GetInstance()->Create(address, summary);
 }
 
-void JSHyperlink::SetColor(const JSCallbackInfo& info)
-{
-    Color color;
-    if (!ParseJsColor(info[0], color)) {
-        auto pipelineContext = PipelineBase::GetCurrentContext();
-        CHECK_NULL_VOID(pipelineContext);
-        auto theme = pipelineContext->GetTheme<HyperlinkTheme>();
-        CHECK_NULL_VOID(theme);
-        color = theme->GetTextColor();
-    }
-    HyperlinkModel::GetInstance()->SetColor(color);
+void JSHyperlink::SetColor(const JSCallbackInfo &info) {
+  Color color;
+  if (!ParseJsColor(info[0], color)) {
+    auto pipelineContext = PipelineBase::GetCurrentContext();
+    CHECK_NULL_VOID(pipelineContext);
+    auto theme = pipelineContext->GetTheme<HyperlinkTheme>();
+    CHECK_NULL_VOID(theme);
+    color = theme->GetTextColor();
+  }
+  HyperlinkModel::GetInstance()->SetColor(color);
 }
 
-void JSHyperlink::Pop()
-{
-    if (Container::IsCurrentUseNewPipeline()) {
-        ViewStackModel::GetInstance()->PopContainer();
-        return;
-    }
+void JSHyperlink::Pop() {
+  if (Container::IsCurrentUseNewPipeline()) {
+    ViewStackModel::GetInstance()->PopContainer();
+    return;
+  }
 
-    HyperlinkModel::GetInstance()->Pop();
+  HyperlinkModel::GetInstance()->Pop();
 }
 
-void JSHyperlink::JsSetDraggable(bool draggable)
-{
-    HyperlinkModel::GetInstance()->SetDraggable(draggable);
+void JSHyperlink::JsSetDraggable(bool draggable) {
+  HyperlinkModel::GetInstance()->SetDraggable(draggable);
 }
 
-void JSHyperlink::JsResponseRegion(const JSCallbackInfo& info)
-{
-    JSViewAbstract::JsResponseRegion(info);
-    HyperlinkModel::GetInstance()->SetResponseRegion(true);
+void JSHyperlink::JsResponseRegion(const JSCallbackInfo &info) {
+  JSViewAbstract::JsResponseRegion(info);
+  HyperlinkModel::GetInstance()->SetResponseRegion(true);
 }
 
 } // namespace OHOS::Ace::Framework

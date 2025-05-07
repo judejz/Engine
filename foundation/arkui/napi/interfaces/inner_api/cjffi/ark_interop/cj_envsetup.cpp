@@ -1,5 +1,5 @@
 /*
-* Copyright (c) 2024 Huawei Device Co., Ltd.
+ * Copyright (c) 2024 Huawei Device Co., Ltd.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
@@ -17,13 +17,9 @@
 
 #ifdef __LINUX__
 #include <dlfcn.h>
-static void* OpenLib(const char* name)
-{
-    return dlopen(name, RTLD_NOW);
-}
-static void* FindSym(void* handle, const char* name)
-{
-    return dlsym(handle, name);
+static void *OpenLib(const char *name) { return dlopen(name, RTLD_NOW); }
+static void *FindSym(void *handle, const char *name) {
+  return dlsym(handle, name);
 }
 #ifndef __OHOS__
 #define LIB_NAME "libcj_environment.so"
@@ -32,13 +28,10 @@ static void* FindSym(void* handle, const char* name)
 #endif
 #elif defined(__WINDOWS__)
 #include <libloaderapi.h>
-static void* OpenLib(const char* name)
-{
-    return LoadLibraryA(name);
-}
-static void* FindSym(void* handle, const char* name)
-{
-    return reinterpret_cast<void*>(GetProcAddress(reinterpret_cast<HMODULE>(handle), name));
+static void *OpenLib(const char *name) { return LoadLibraryA(name); }
+static void *FindSym(void *handle, const char *name) {
+  return reinterpret_cast<void *>(
+      GetProcAddress(reinterpret_cast<HMODULE>(handle), name));
 }
 #define LIB_NAME "libcj_environment.dll"
 #else
@@ -47,18 +40,17 @@ static void* FindSym(void* handle, const char* name)
 #define GET_ENV_INS_NAME "OHOS_GetCJEnvInstance"
 
 namespace OHOS {
-CJEnvMethodsArkInterop* CJEnvArkInterop::LoadInstance()
-{
-    auto handle = OpenLib(LIB_NAME);
-    if (!handle) {
-        return nullptr;
-    }
-    auto symbol = FindSym(handle, GET_ENV_INS_NAME);
-    if (!symbol) {
-        return nullptr;
-    }
-    auto func = reinterpret_cast<CJEnvMethodsArkInterop* (*)()>(symbol);
-    return func();
+CJEnvMethodsArkInterop *CJEnvArkInterop::LoadInstance() {
+  auto handle = OpenLib(LIB_NAME);
+  if (!handle) {
+    return nullptr;
+  }
+  auto symbol = FindSym(handle, GET_ENV_INS_NAME);
+  if (!symbol) {
+    return nullptr;
+  }
+  auto func = reinterpret_cast<CJEnvMethodsArkInterop *(*)()>(symbol);
+  return func();
 }
 
-} // OHOS
+} // namespace OHOS

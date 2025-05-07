@@ -24,26 +24,27 @@
 namespace OHOS::Ace::Framework {
 // This is the primary class by which the CardFrontend delegates
 class CardFrontendDelegate : public AceType {
-    DECLARE_ACE_TYPE(CardFrontendDelegate, AceType);
+  DECLARE_ACE_TYPE(CardFrontendDelegate, AceType);
 
 public:
-    CardFrontendDelegate();
-    ~CardFrontendDelegate() override;
-    void FireCardEvent(const EventMarker& eventMarker, const std::string& params = "");
-    RefPtr<JsAcePage>& CreatePage(int32_t pageId, const std::string& url);
-    RefPtr<JsAcePage>& CreatePage(int32_t pageId, const std::string& url, const WeakPtr<StageElement>& container);
-    RefPtr<JsAcePage>& GetPage();
+  CardFrontendDelegate();
+  ~CardFrontendDelegate() override;
+  void FireCardEvent(const EventMarker &eventMarker,
+                     const std::string &params = "");
+  RefPtr<JsAcePage> &CreatePage(int32_t pageId, const std::string &url);
+  RefPtr<JsAcePage> &CreatePage(int32_t pageId, const std::string &url,
+                                const WeakPtr<StageElement> &container);
+  RefPtr<JsAcePage> &GetPage();
 
-    RefPtr<AccessibilityNodeManager> GetJsAccessibilityManager() const
-    {
-        return jsAccessibilityManager_;
-    }
+  RefPtr<AccessibilityNodeManager> GetJsAccessibilityManager() const {
+    return jsAccessibilityManager_;
+  }
 
 private:
-    RefPtr<JsAcePage> page_;
-    RefPtr<AccessibilityNodeManager> jsAccessibilityManager_;
+  RefPtr<JsAcePage> page_;
+  RefPtr<AccessibilityNodeManager> jsAccessibilityManager_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(CardFrontendDelegate);
+  ACE_DISALLOW_COPY_AND_MOVE(CardFrontendDelegate);
 };
 } // namespace OHOS::Ace::Framework
 

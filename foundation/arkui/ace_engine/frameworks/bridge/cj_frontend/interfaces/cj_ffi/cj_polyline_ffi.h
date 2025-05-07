@@ -22,11 +22,15 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_common_ffi.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 
-using VectorFloat64Ptr = void*;
+using VectorFloat64Ptr = void *;
 
 extern "C" {
-CJ_EXPORT void FfiOHOSAceFrameworkPolylineCreate(double width, int32_t widthUnit, double height, int32_t heightUnit);
-CJ_EXPORT void FfiOHOSAceFrameworkPolylineSetPoints(VectorFloat64Ptr xPointVec, VectorFloat64Ptr yPointVec);
+CJ_EXPORT void FfiOHOSAceFrameworkPolylineCreate(double width,
+                                                 int32_t widthUnit,
+                                                 double height,
+                                                 int32_t heightUnit);
+CJ_EXPORT void FfiOHOSAceFrameworkPolylineSetPoints(VectorFloat64Ptr xPointVec,
+                                                    VectorFloat64Ptr yPointVec);
 }
 
 #endif // OHOS_ACE_FRAMEWORK_CJ_POLYLINE_FFI_H

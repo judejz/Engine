@@ -16,8 +16,8 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TEXT_SPAN_TLV_UTIL_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TEXT_SPAN_TLV_UTIL_H
 
-#include <string>
 #include <sstream>
+#include <string>
 #include <utility>
 #include <vector>
 
@@ -137,109 +137,128 @@ constexpr uint8_t TLV_SPAN_BACKGROUND_BACKGROUNDCOLOR = 0x94;
 constexpr uint8_t TLV_SPAN_BACKGROUND_BACKGROUNDRADIUS = 0x95;
 constexpr uint8_t TLV_SPAN_BACKGROUND_GROUPID = 0x96;
 
-#define TLV_DEFINE_ENUM_TYPE(type, tag) \
-public:                                                                     \
-    static void Write##type(std::vector<uint8_t>& buff, type value)         \
-    {                                                                       \
-        WriteUint8(buff, tag);                                              \
-        WriteInt32(buff, static_cast<int32_t>(value));                      \
-    }                                                                       \
-    static type Read##type(std::vector<uint8_t>& buff, int32_t& cursor)     \
-    {                                                                       \
-        if (ReadUint8(buff, cursor) != (tag)) {                             \
-            return static_cast<type>(0);                                    \
-        }                                                                   \
-        auto val = ReadInt32(buff, cursor);                                 \
-        return static_cast<type>(val);                                      \
-    }
+#define TLV_DEFINE_ENUM_TYPE(type, tag)                                        \
+public:                                                                        \
+  static void Write##type(std::vector<uint8_t> &buff, type value) {            \
+    WriteUint8(buff, tag);                                                     \
+    WriteInt32(buff, static_cast<int32_t>(value));                             \
+  }                                                                            \
+  static type Read##type(std::vector<uint8_t> &buff, int32_t &cursor) {        \
+    if (ReadUint8(buff, cursor) != (tag)) {                                    \
+      return static_cast<type>(0);                                             \
+    }                                                                          \
+    auto val = ReadInt32(buff, cursor);                                        \
+    return static_cast<type>(val);                                             \
+  }
 
 class TLVUtil {
 public:
-    static void WriteUint8(std::vector<uint8_t>& buff, uint8_t value)
-    {
-        buff.push_back(value);
+  static void WriteUint8(std::vector<uint8_t> &buff, uint8_t value) {
+    buff.push_back(value);
+  }
+
+  static uint8_t ReadUint8(std::vector<uint8_t> &buff, int32_t &cursor) {
+    if (static_cast<size_t>(cursor + 1) > buff.size()) {
+      return TLV_END;
     }
+    return buff[cursor++];
+  }
 
-    static uint8_t ReadUint8(std::vector<uint8_t>& buff, int32_t& cursor)
-    {
-        if (static_cast<size_t>(cursor + 1) > buff.size()) {
-            return TLV_END;
-        }
-        return buff[cursor++];
+  static void WriteInt32(std::vector<uint8_t> &buff, int32_t value) {
+    while (value > TLV_VARINT_MASK) {
+      buff.push_back(TLV_VARINT_MORE | uint8_t(value & TLV_VARINT_MASK));
+      value >>= TLV_VARINT_BITS;
     }
+    buff.push_back(uint8_t(value));
+  }
 
-    static void WriteInt32(std::vector<uint8_t>& buff, int32_t value)
-    {
-        while (value > TLV_VARINT_MASK) {
-            buff.push_back(TLV_VARINT_MORE | uint8_t(value & TLV_VARINT_MASK));
-            value >>= TLV_VARINT_BITS;
-        }
-        buff.push_back(uint8_t(value));
-    }
+  static int32_t ReadInt32(std::vector<uint8_t> &buff, int32_t &cursor) {
+    int32_t value = 0;
+    uint8_t shift = 0;
+    int32_t item = 0;
+    do {
+      if (static_cast<size_t>(cursor + 1) > buff.size()) {
+        return static_cast<int32_t>(TLV_END);
+      }
+      item = int32_t(buff[cursor++]);
+      value |= (item & TLV_VARINT_MASK) << shift;
+      shift += TLV_VARINT_BITS;
+    } while ((item & TLV_VARINT_MORE) != 0);
+    return value;
+  }
 
-    static int32_t ReadInt32(std::vector<uint8_t>& buff, int32_t& cursor)
-    {
-        int32_t value = 0;
-        uint8_t shift = 0;
-        int32_t item = 0;
-        do {
-            if (static_cast<size_t>(cursor + 1) > buff.size()) {
-                return static_cast<int32_t>(TLV_END);
-            }
-            item = int32_t(buff[cursor++]);
-            value |= (item & TLV_VARINT_MASK) << shift;
-            shift += TLV_VARINT_BITS;
-        } while ((item & TLV_VARINT_MORE) != 0);
-        return value;
-    }
+  TLV_DEFINE_ENUM_TYPE(FontStyle, TLV_ITALICSFONTSTYLE_TAG);
+  TLV_DEFINE_ENUM_TYPE(FontWeight, TLV_FONTWEIGHT_TAG);
+  TLV_DEFINE_ENUM_TYPE(TextDecoration, TLV_TEXTDECORATION_TAG);
+  TLV_DEFINE_ENUM_TYPE(TextDecorationStyle, TLV_TEXTDECORATIONSTYLE_TAG);
+  TLV_DEFINE_ENUM_TYPE(TextCase, TLV_TEXTCASE_TAG);
+  TLV_DEFINE_ENUM_TYPE(TextBaseline, TLV_TEXTBASELINE_TAG);
+  TLV_DEFINE_ENUM_TYPE(TextOverflow, TLV_TEXTOVERFLOW_TAG);
+  TLV_DEFINE_ENUM_TYPE(TextAlign, TLV_TEXTALIGN_TAG);
+  TLV_DEFINE_ENUM_TYPE(TextHeightAdaptivePolicy,
+                       TLV_TEXTHEIGHTADAPTIVEPOLICY_TAG);
+  TLV_DEFINE_ENUM_TYPE(WordBreak, TLV_WORDBREAK_TAG);
+  TLV_DEFINE_ENUM_TYPE(EllipsisMode, TLV_ELLIPSISMODE_TAG);
+  TLV_DEFINE_ENUM_TYPE(LineBreakStrategy, TLV_LINEBREAKSTRATEGY_TAG);
+  TLV_DEFINE_ENUM_TYPE(VerticalAlign, TLV_VERTICALALIGN_TAG);
+  TLV_DEFINE_ENUM_TYPE(ImageFit, TLV_IMAGEFIT_TAG);
 
-    TLV_DEFINE_ENUM_TYPE(FontStyle, TLV_ITALICSFONTSTYLE_TAG);
-    TLV_DEFINE_ENUM_TYPE(FontWeight, TLV_FONTWEIGHT_TAG);
-    TLV_DEFINE_ENUM_TYPE(TextDecoration, TLV_TEXTDECORATION_TAG);
-    TLV_DEFINE_ENUM_TYPE(TextDecorationStyle, TLV_TEXTDECORATIONSTYLE_TAG);
-    TLV_DEFINE_ENUM_TYPE(TextCase, TLV_TEXTCASE_TAG);
-    TLV_DEFINE_ENUM_TYPE(TextBaseline, TLV_TEXTBASELINE_TAG);
-    TLV_DEFINE_ENUM_TYPE(TextOverflow, TLV_TEXTOVERFLOW_TAG);
-    TLV_DEFINE_ENUM_TYPE(TextAlign, TLV_TEXTALIGN_TAG);
-    TLV_DEFINE_ENUM_TYPE(TextHeightAdaptivePolicy, TLV_TEXTHEIGHTADAPTIVEPOLICY_TAG);
-    TLV_DEFINE_ENUM_TYPE(WordBreak, TLV_WORDBREAK_TAG);
-    TLV_DEFINE_ENUM_TYPE(EllipsisMode, TLV_ELLIPSISMODE_TAG);
-    TLV_DEFINE_ENUM_TYPE(LineBreakStrategy, TLV_LINEBREAKSTRATEGY_TAG);
-    TLV_DEFINE_ENUM_TYPE(VerticalAlign, TLV_VERTICALALIGN_TAG);
-    TLV_DEFINE_ENUM_TYPE(ImageFit, TLV_IMAGEFIT_TAG);
-
-    static void WriteString(std::vector<uint8_t>& buff, const std::string& value);
-    static std::string ReadString(std::vector<uint8_t>& buff, int32_t& cursor);
-    static void WriteDouble(std::vector<uint8_t>& buff, double value);
-    static double ReadDouble(std::vector<uint8_t>& buff, int32_t& cursor);
-    static void WriteColor(std::vector<uint8_t>& buff, Color& value);
-    static Color ReadColor(std::vector<uint8_t>& buff, int32_t& cursor);
-    static void WriteDimension(std::vector<uint8_t>& buff, const Dimension& value);
-    static Dimension ReadDimension(std::vector<uint8_t>& buff, int32_t& cursor);
-    static void WriteFontFamily(std::vector<uint8_t>& buff, std::vector<std::string>& value);
-    static std::vector<std::string> ReadFontFamily(std::vector<uint8_t>& buff, int32_t& cursor);
-    static void WriteTextShadow(std::vector<uint8_t>& buff, Shadow& value);
-    static Shadow ReadTextShadow(std::vector<uint8_t>& buff, int32_t& cursor);
-    static void WriteTextShadows(std::vector<uint8_t>& buff, std::vector<Shadow>& value);
-    static std::vector<Shadow> ReadTextShadows(std::vector<uint8_t>& buff, int32_t& cursor);
-    static void WriteFontFeature(std::vector<uint8_t>& buff, std::list<std::pair<std::string, int32_t>>& value);
-    static std::list<std::pair<std::string, int32_t>> ReadFontFeature(std::vector<uint8_t>& buff, int32_t& cursor);
-    static void WriteBorderRadiusProperty(std::vector<uint8_t>& buff, NG::BorderRadiusProperty& value);
-    static NG::BorderRadiusProperty ReadBorderRadiusProperty(std::vector<uint8_t>& buff, int32_t& cursor);
-    static void WritePixelMap(std::vector<uint8_t>& buff, RefPtr<Ace::PixelMap>& pixelMap);
-    static RefPtr<Ace::PixelMap> ReadPixelMap(std::vector<uint8_t>& buff, int32_t& cursor);
-    static void WriteCalcDimension(std::vector<uint8_t>& buff, CalcDimension& value);
-    static CalcDimension ReadCalcDimension(std::vector<uint8_t>& buff, int32_t& cursor);
-    static void WriteCalcLength(std::vector<uint8_t>& buff, NG::CalcLength& value);
-    static NG::CalcLength ReadCalcLength(std::vector<uint8_t>& buff, int32_t& cursor);
-    static void WriteImageSpanSize(std::vector<uint8_t>& buff, ImageSpanSize& value);
-    static ImageSpanSize ReadImageSpanSize(std::vector<uint8_t>& buff, int32_t& cursor);
-    static void WritePaddingProperty(std::vector<uint8_t>& buff, NG::PaddingProperty& value);
-    static NG::PaddingProperty ReadPaddingProperty(std::vector<uint8_t>& buff, int32_t& cursor);
-    static void WriteImageSpanAttribute(std::vector<uint8_t>& buff, ImageSpanAttribute& value);
-    static ImageSpanAttribute ReadImageSpanAttribute(std::vector<uint8_t>& buff, int32_t& cursor);
-    static void WriteLeadingMargin(std::vector<uint8_t>& buff, NG::LeadingMargin& value);
-    static NG::LeadingMargin ReadLeadingMargin(std::vector<uint8_t>& buff, int32_t& cursor);
+  static void WriteString(std::vector<uint8_t> &buff, const std::string &value);
+  static std::string ReadString(std::vector<uint8_t> &buff, int32_t &cursor);
+  static void WriteDouble(std::vector<uint8_t> &buff, double value);
+  static double ReadDouble(std::vector<uint8_t> &buff, int32_t &cursor);
+  static void WriteColor(std::vector<uint8_t> &buff, Color &value);
+  static Color ReadColor(std::vector<uint8_t> &buff, int32_t &cursor);
+  static void WriteDimension(std::vector<uint8_t> &buff,
+                             const Dimension &value);
+  static Dimension ReadDimension(std::vector<uint8_t> &buff, int32_t &cursor);
+  static void WriteFontFamily(std::vector<uint8_t> &buff,
+                              std::vector<std::string> &value);
+  static std::vector<std::string> ReadFontFamily(std::vector<uint8_t> &buff,
+                                                 int32_t &cursor);
+  static void WriteTextShadow(std::vector<uint8_t> &buff, Shadow &value);
+  static Shadow ReadTextShadow(std::vector<uint8_t> &buff, int32_t &cursor);
+  static void WriteTextShadows(std::vector<uint8_t> &buff,
+                               std::vector<Shadow> &value);
+  static std::vector<Shadow> ReadTextShadows(std::vector<uint8_t> &buff,
+                                             int32_t &cursor);
+  static void
+  WriteFontFeature(std::vector<uint8_t> &buff,
+                   std::list<std::pair<std::string, int32_t>> &value);
+  static std::list<std::pair<std::string, int32_t>>
+  ReadFontFeature(std::vector<uint8_t> &buff, int32_t &cursor);
+  static void WriteBorderRadiusProperty(std::vector<uint8_t> &buff,
+                                        NG::BorderRadiusProperty &value);
+  static NG::BorderRadiusProperty
+  ReadBorderRadiusProperty(std::vector<uint8_t> &buff, int32_t &cursor);
+  static void WritePixelMap(std::vector<uint8_t> &buff,
+                            RefPtr<Ace::PixelMap> &pixelMap);
+  static RefPtr<Ace::PixelMap> ReadPixelMap(std::vector<uint8_t> &buff,
+                                            int32_t &cursor);
+  static void WriteCalcDimension(std::vector<uint8_t> &buff,
+                                 CalcDimension &value);
+  static CalcDimension ReadCalcDimension(std::vector<uint8_t> &buff,
+                                         int32_t &cursor);
+  static void WriteCalcLength(std::vector<uint8_t> &buff,
+                              NG::CalcLength &value);
+  static NG::CalcLength ReadCalcLength(std::vector<uint8_t> &buff,
+                                       int32_t &cursor);
+  static void WriteImageSpanSize(std::vector<uint8_t> &buff,
+                                 ImageSpanSize &value);
+  static ImageSpanSize ReadImageSpanSize(std::vector<uint8_t> &buff,
+                                         int32_t &cursor);
+  static void WritePaddingProperty(std::vector<uint8_t> &buff,
+                                   NG::PaddingProperty &value);
+  static NG::PaddingProperty ReadPaddingProperty(std::vector<uint8_t> &buff,
+                                                 int32_t &cursor);
+  static void WriteImageSpanAttribute(std::vector<uint8_t> &buff,
+                                      ImageSpanAttribute &value);
+  static ImageSpanAttribute ReadImageSpanAttribute(std::vector<uint8_t> &buff,
+                                                   int32_t &cursor);
+  static void WriteLeadingMargin(std::vector<uint8_t> &buff,
+                                 NG::LeadingMargin &value);
+  static NG::LeadingMargin ReadLeadingMargin(std::vector<uint8_t> &buff,
+                                             int32_t &cursor);
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TEXT_SPAN_TLV_UTIL_H

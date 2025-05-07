@@ -23,32 +23,32 @@ namespace OHOS::Ace {
 class InputMethodManager final {
 
 public:
-    static InputMethodManager* GetInstance();
-    void OnFocusNodeChange(const RefPtr<NG::FrameNode>& focusNode);
-    void SetWindowFocus(bool windowFocus);
-    bool NeedSoftKeyboard() const;
-    // Close the keyboard in-process
-    void CloseKeyboard();
-    void CloseKeyboardInPipelineDestroy();
-    void CloseKeyboard(const RefPtr<NG::FrameNode>& focusNode);
-    // Hide the keyboard across processes
-    void HideKeyboardAcrossProcesses();
-    void ProcessModalPageScene();
+  static InputMethodManager *GetInstance();
+  void OnFocusNodeChange(const RefPtr<NG::FrameNode> &focusNode);
+  void SetWindowFocus(bool windowFocus);
+  bool NeedSoftKeyboard() const;
+  // Close the keyboard in-process
+  void CloseKeyboard();
+  void CloseKeyboardInPipelineDestroy();
+  void CloseKeyboard(const RefPtr<NG::FrameNode> &focusNode);
+  // Hide the keyboard across processes
+  void HideKeyboardAcrossProcesses();
+  void ProcessModalPageScene();
 
 private:
-    InputMethodManager() = default;
-    InputMethodManager(const InputMethodManager&) = delete;
-    InputMethodManager& operator=(const InputMethodManager&) = delete;
+  InputMethodManager() = default;
+  InputMethodManager(const InputMethodManager &) = delete;
+  InputMethodManager &operator=(const InputMethodManager &) = delete;
 
-    void ProcessKeyboardInWindowScene(const RefPtr<NG::FrameNode>& curFocusNode);
-    void ProcessKeyboard(const RefPtr<NG::FrameNode>& curFocusNode);
+  void ProcessKeyboardInWindowScene(const RefPtr<NG::FrameNode> &curFocusNode);
+  void ProcessKeyboard(const RefPtr<NG::FrameNode> &curFocusNode);
 
-    static std::unique_ptr<InputMethodManager> instance_;
-    static std::mutex mtx_;
+  static std::unique_ptr<InputMethodManager> instance_;
+  static std::mutex mtx_;
 
-    std::optional<bool> windowFocus_;
-    WeakPtr<NG::FrameNode> curFocusNode_;
-    bool lastKeep_ = false;
+  std::optional<bool> windowFocus_;
+  WeakPtr<NG::FrameNode> curFocusNode_;
+  bool lastKeep_ = false;
 };
 } // namespace OHOS::Ace
 

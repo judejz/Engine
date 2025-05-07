@@ -30,161 +30,163 @@
 
 namespace OHOS::Ace::Framework {
 class JsiEngineInstance final : public AceType, public JsEngineInstance {
-    DECLARE_ACE_TYPE(JsiEngineInstance, AceType)
+  DECLARE_ACE_TYPE(JsiEngineInstance, AceType)
 public:
-    explicit JsiEngineInstance(const RefPtr<FrontendDelegate>& delegate, int32_t instanceId)
-        : frontendDelegate_(delegate), instanceId_(instanceId)
-    {}
-    ~JsiEngineInstance() override;
-    static std::map<const std::string, std::string> dataMap_;
-    RefPtr<JsAcePage> GetRunningPage() const;
-    void SetRunningPage(const RefPtr<JsAcePage>& page);
-    RefPtr<JsAcePage> GetStagingPage() const;
-    void SetStagingPage(const RefPtr<JsAcePage>& page);
-    void ResetStagingPage(const RefPtr<JsAcePage>& page);
-    void SetJsMessageDispatcher(const WeakPtr<JsMessageDispatcher>& dispatcher);
-    WeakPtr<JsMessageDispatcher> GetJsMessageDispatcher() const;
-    RefPtr<FrontendDelegate> GetFrontendDelegate() const;
-    bool FireJsEvent(const std::string& eventStr);
-    void CallJs(const std::string& callbackId, const std::string& args, bool keepAlive = false, bool isGlobal = false);
-    shared_ptr<JsRuntime> GetJsRuntime() const;
-    bool InitJsEnv(bool debugger_mode, const std::unordered_map<std::string, void*>& extraNativeObject);
-    // add Console object to worker
-    void RegisterConsoleModule(ArkNativeEngine* engine);
+  explicit JsiEngineInstance(const RefPtr<FrontendDelegate> &delegate,
+                             int32_t instanceId)
+      : frontendDelegate_(delegate), instanceId_(instanceId) {}
+  ~JsiEngineInstance() override;
+  static std::map<const std::string, std::string> dataMap_;
+  RefPtr<JsAcePage> GetRunningPage() const;
+  void SetRunningPage(const RefPtr<JsAcePage> &page);
+  RefPtr<JsAcePage> GetStagingPage() const;
+  void SetStagingPage(const RefPtr<JsAcePage> &page);
+  void ResetStagingPage(const RefPtr<JsAcePage> &page);
+  void SetJsMessageDispatcher(const WeakPtr<JsMessageDispatcher> &dispatcher);
+  WeakPtr<JsMessageDispatcher> GetJsMessageDispatcher() const;
+  RefPtr<FrontendDelegate> GetFrontendDelegate() const;
+  bool FireJsEvent(const std::string &eventStr);
+  void CallJs(const std::string &callbackId, const std::string &args,
+              bool keepAlive = false, bool isGlobal = false);
+  shared_ptr<JsRuntime> GetJsRuntime() const;
+  bool
+  InitJsEnv(bool debugger_mode,
+            const std::unordered_map<std::string, void *> &extraNativeObject);
+  // add Console object to worker
+  void RegisterConsoleModule(ArkNativeEngine *engine);
 
-    void FlushCommandBuffer(void* context, const std::string& command) override;
+  void FlushCommandBuffer(void *context, const std::string &command) override;
 
-    void SetDebugMode(bool isDebugMode)
-    {
-        isDebugMode_ = isDebugMode;
-    }
+  void SetDebugMode(bool isDebugMode) { isDebugMode_ = isDebugMode; }
 
-    void SetDebuggerPostTask(std::string& library_path);
+  void SetDebuggerPostTask(std::string &library_path);
 
-    RefPtr<FrontendDelegate> GetDelegate() const
-    {
-        return frontendDelegate_;
-    }
+  RefPtr<FrontendDelegate> GetDelegate() const { return frontendDelegate_; }
 #if defined(PREVIEW)
-    bool CallCurlFunction(const OHOS::Ace::RequestData& requestData, int32_t callbackId);
+  bool CallCurlFunction(const OHOS::Ace::RequestData &requestData,
+                        int32_t callbackId);
 #endif
-    void SetArkNativeEngine(ArkNativeEngine* nativeEngine)
-    {
-        nativeEngine_ = nativeEngine;
-    }
+  void SetArkNativeEngine(ArkNativeEngine *nativeEngine) {
+    nativeEngine_ = nativeEngine;
+  }
 
-    ArkNativeEngine const *GetArkNativeEngine() const
-    {
-        return static_cast<ArkNativeEngine*>(nativeEngine_);
-    }
+  ArkNativeEngine const *GetArkNativeEngine() const {
+    return static_cast<ArkNativeEngine *>(nativeEngine_);
+  }
 
-    void RegisterFaPlugin(); // load ReatureAbility plugin
+  void RegisterFaPlugin(); // load ReatureAbility plugin
 
 private:
-    void RegisterAceModule();             // add ace object to global
-    void RegisterConsoleModule();         // add Console object to global
-    void RegisterSyscapModule();          // add Syscap object to global
-    void RegisterDocumentModule();        // add dom object to global
-    void RegisterPerfUtilModule();        // add perfutil object to global
-    void RegisterHiViewModule();          // add hiView object to global
-    void RegisterI18nPluralRulesModule(); // add i18nPluralRules object to global
-    void InitGroupJsBridge();
-    bool IsDragEvent(const std::string& param);
+  void RegisterAceModule();             // add ace object to global
+  void RegisterConsoleModule();         // add Console object to global
+  void RegisterSyscapModule();          // add Syscap object to global
+  void RegisterDocumentModule();        // add dom object to global
+  void RegisterPerfUtilModule();        // add perfutil object to global
+  void RegisterHiViewModule();          // add hiView object to global
+  void RegisterI18nPluralRulesModule(); // add i18nPluralRules object to global
+  void InitGroupJsBridge();
+  bool IsDragEvent(const std::string &param);
 
-    int32_t GetInstanceId() const
-    {
-        return instanceId_;
-    }
+  int32_t GetInstanceId() const { return instanceId_; }
 
-    shared_ptr<JsRuntime> runtime_;
-    RefPtr<JsAcePage> runningPage_;
-    RefPtr<JsAcePage> stagingPage_;
-    WeakPtr<JsMessageDispatcher> dispatcher_;
-    RefPtr<FrontendDelegate> frontendDelegate_;
-    int32_t instanceId_ = 0;
-    mutable std::mutex mutex_;
-    bool isDebugMode_ = true;
+  shared_ptr<JsRuntime> runtime_;
+  RefPtr<JsAcePage> runningPage_;
+  RefPtr<JsAcePage> stagingPage_;
+  WeakPtr<JsMessageDispatcher> dispatcher_;
+  RefPtr<FrontendDelegate> frontendDelegate_;
+  int32_t instanceId_ = 0;
+  mutable std::mutex mutex_;
+  bool isDebugMode_ = true;
 };
 
 class JsiEngine : public JsEngine {
-    DECLARE_ACE_TYPE(JsiEngine, JsEngine);
+  DECLARE_ACE_TYPE(JsiEngine, JsEngine);
 
 public:
-    explicit JsiEngine(int32_t instanceId) : instanceId_(instanceId) {}
-    ~JsiEngine() override;
+  explicit JsiEngine(int32_t instanceId) : instanceId_(instanceId) {}
+  ~JsiEngine() override;
 
-    bool Initialize(const RefPtr<FrontendDelegate>& delegate) override;
+  bool Initialize(const RefPtr<FrontendDelegate> &delegate) override;
 
-    void LoadJs(const std::string& url, const RefPtr<JsAcePage>& page, bool isMainPage) override;
+  void LoadJs(const std::string &url, const RefPtr<JsAcePage> &page,
+              bool isMainPage) override;
 
-    void UpdateRunningPage(const RefPtr<JsAcePage>& page) override;
+  void UpdateRunningPage(const RefPtr<JsAcePage> &page) override;
 
-    void UpdateStagingPage(const RefPtr<JsAcePage>& page) override;
+  void UpdateStagingPage(const RefPtr<JsAcePage> &page) override;
 
-    void ResetStagingPage() override;
+  void ResetStagingPage() override;
 
-    void SetJsMessageDispatcher(const RefPtr<JsMessageDispatcher>& dispatcher) override;
+  void SetJsMessageDispatcher(
+      const RefPtr<JsMessageDispatcher> &dispatcher) override;
 
-    void DestroyPageInstance(int32_t pageId) override;
+  void DestroyPageInstance(int32_t pageId) override;
 
-    void DestroyApplication(const std::string& packageName) override;
+  void DestroyApplication(const std::string &packageName) override;
 
-    void FireAsyncEvent(const std::string& eventId, const std::string& param) override;
+  void FireAsyncEvent(const std::string &eventId,
+                      const std::string &param) override;
 
-    void FireSyncEvent(const std::string& eventId, const std::string& param) override;
+  void FireSyncEvent(const std::string &eventId,
+                     const std::string &param) override;
 
-    void FireExternalEvent(const std::string& componentId, const uint32_t nodeId, const bool isDestroy) override;
+  void FireExternalEvent(const std::string &componentId, const uint32_t nodeId,
+                         const bool isDestroy) override;
 
-    void TimerCallback(const std::string& callbackId, const std::string& delay, bool isInterval) override;
+  void TimerCallback(const std::string &callbackId, const std::string &delay,
+                     bool isInterval) override;
 
-    void MediaQueryCallback(const std::string& callbackId, const std::string& args) override;
+  void MediaQueryCallback(const std::string &callbackId,
+                          const std::string &args) override;
 
-    void RequestAnimationCallback(const std::string& callbackId, uint64_t timeStamp) override;
+  void RequestAnimationCallback(const std::string &callbackId,
+                                uint64_t timeStamp) override;
 
-    void JsCallback(const std::string& callbackId, const std::string& args) override;
+  void JsCallback(const std::string &callbackId,
+                  const std::string &args) override;
 
-    bool OnStartContinuation() override;
+  bool OnStartContinuation() override;
 
-    void OnCompleteContinuation(int32_t code) override;
+  void OnCompleteContinuation(int32_t code) override;
 
-    void OnRemoteTerminated() override;
+  void OnRemoteTerminated() override;
 
-    void OnSaveData(std::string& data) override;
+  void OnSaveData(std::string &data) override;
 
-    bool OnRestoreData(const std::string& data) override;
+  bool OnRestoreData(const std::string &data) override;
 
-    void RunGarbageCollection() override;
+  void RunGarbageCollection() override;
 
-    void DumpHeapSnapshot(bool isPrivate) override;
+  void DumpHeapSnapshot(bool isPrivate) override;
 
-    void DestroyHeapProfiler() override;
+  void DestroyHeapProfiler() override;
 
-    void ForceFullGC() override;
+  void ForceFullGC() override;
 
-    void NotifyUIIdle() override;
+  void NotifyUIIdle() override;
 
-    std::string GetStacktraceMessage() override;
+  std::string GetStacktraceMessage() override;
 
-    RefPtr<GroupJsBridge> GetGroupJsBridge() override;
+  RefPtr<GroupJsBridge> GetGroupJsBridge() override;
 
-    RefPtr<FrontendDelegate> GetFrontend() override
-    {
-        return engineInstance_->GetDelegate();
-    }
+  RefPtr<FrontendDelegate> GetFrontend() override {
+    return engineInstance_->GetDelegate();
+  }
 
 private:
-    void SetPostTask(NativeEngine* nativeEngine);
-    void GetLoadOptions(std::string& optionStr, bool isMainPage, bool hasAppCode);
-    void RegisterWorker();
-    void RegisterInitWorkerFunc();
-    void RegisterOffWorkerFunc();
-    void RegisterAssetFunc();
-    bool ExecuteAbc(const std::string& fileName);
-    bool CallAppFunc(const std::string& appFuncName);
-    bool CallAppFunc(const std::string& appFuncName, std::vector<shared_ptr<JsValue>>& argv);
+  void SetPostTask(NativeEngine *nativeEngine);
+  void GetLoadOptions(std::string &optionStr, bool isMainPage, bool hasAppCode);
+  void RegisterWorker();
+  void RegisterInitWorkerFunc();
+  void RegisterOffWorkerFunc();
+  void RegisterAssetFunc();
+  bool ExecuteAbc(const std::string &fileName);
+  bool CallAppFunc(const std::string &appFuncName);
+  bool CallAppFunc(const std::string &appFuncName,
+                   std::vector<shared_ptr<JsValue>> &argv);
 
-    int32_t instanceId_ = 0;
-    RefPtr<JsiEngineInstance> engineInstance_;
+  int32_t instanceId_ = 0;
+  RefPtr<JsiEngineInstance> engineInstance_;
 };
 } // namespace OHOS::Ace::Framework
 

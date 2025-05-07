@@ -28,64 +28,61 @@ WindowViewAdapter::WindowViewAdapter() {}
 
 WindowViewAdapter::~WindowViewAdapter() {}
 
-std::shared_ptr<WindowViewAdapter> WindowViewAdapter::GetInstance()
-{
+std::shared_ptr<WindowViewAdapter> WindowViewAdapter::GetInstance() {
+  if (instance_ == nullptr) {
+    std::lock_guard<std::mutex> lock(mutex_);
     if (instance_ == nullptr) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (instance_ == nullptr) {
-            instance_ = std::make_shared<WindowViewAdapter>();
-        }
+      instance_ = std::make_shared<WindowViewAdapter>();
     }
+  }
 
-    return instance_;
+  return instance_;
 }
 
-void WindowViewAdapter::AddWindowView(const std::string& instanceName, jobject windowView)
-{
-    auto env = Ace::Platform::JniEnvironment::GetInstance().GetJniEnv();
-    if (env == nullptr) {
-        LOGE("env is nullptr");
-        return;
-    }
-    jobjects_.emplace(instanceName, Ace::Platform::JniEnvironment::MakeJavaGlobalRef(env, windowView));
+void WindowViewAdapter::AddWindowView(const std::string &instanceName,
+                                      jobject windowView) {
+  auto env = Ace::Platform::JniEnvironment::GetInstance().GetJniEnv();
+  if (env == nullptr) {
+    LOGE("env is nullptr");
+    return;
+  }
+  jobjects_.emplace(
+      instanceName,
+      Ace::Platform::JniEnvironment::MakeJavaGlobalRef(env, windowView));
 }
 
-jobject WindowViewAdapter::GetWindowView(const std::string& instanceName)
-{
-    LOGI("Get window view, instancename: %{public}s", instanceName.c_str());
-    auto finder = jobjects_.find(instanceName);
-    if (finder != jobjects_.end()) {
-        return finder->second.get();
-    }
-    return nullptr;
+jobject WindowViewAdapter::GetWindowView(const std::string &instanceName) {
+  LOGI("Get window view, instancename: %{public}s", instanceName.c_str());
+  auto finder = jobjects_.find(instanceName);
+  if (finder != jobjects_.end()) {
+    return finder->second.get();
+  }
+  return nullptr;
 }
 
-std::shared_ptr<JNIEnv> WindowViewAdapter::GetJniEnv()
-{
-    return Ace::Platform::JniEnvironment::GetInstance().GetJniEnv();
+std::shared_ptr<JNIEnv> WindowViewAdapter::GetJniEnv() {
+  return Ace::Platform::JniEnvironment::GetInstance().GetJniEnv();
 }
 
-void WindowViewAdapter::RemoveWindowView(const std::string& instanceName)
-{
-    LOGI("Remove window view, instancename: %{public}s", instanceName.c_str());
-    auto finder = jobjects_.find(instanceName);
-    if (finder != jobjects_.end()) {
-        jobjects_.erase(finder);
-    }
+void WindowViewAdapter::RemoveWindowView(const std::string &instanceName) {
+  LOGI("Remove window view, instancename: %{public}s", instanceName.c_str());
+  auto finder = jobjects_.find(instanceName);
+  if (finder != jobjects_.end()) {
+    jobjects_.erase(finder);
+  }
 }
 
-std::string WindowViewAdapter::GetWindowName(void* windowView)
-{
-    if (windowView != nullptr) {
-        auto iterator = jobjects_.begin();
-        while (iterator != jobjects_.end()) {
-            if (iterator->second.get() == windowView) {
-                return iterator->first;
-            }
-            iterator++;
-        }
+std::string WindowViewAdapter::GetWindowName(void *windowView) {
+  if (windowView != nullptr) {
+    auto iterator = jobjects_.begin();
+    while (iterator != jobjects_.end()) {
+      if (iterator->second.get() == windowView) {
+        return iterator->first;
+      }
+      iterator++;
     }
-    return std::string("");
+  }
+  return std::string("");
 }
 } // namespace Platform
 } // namespace AbilityRuntime

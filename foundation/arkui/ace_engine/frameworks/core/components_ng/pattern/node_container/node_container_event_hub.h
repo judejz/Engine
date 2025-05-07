@@ -16,31 +16,30 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_NODE_CONTAINER_EVENT_HUB_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_NODE_CONTAINER_EVENT_HUB_H
 
-#include <utility>
 #include "core/components_ng/event/event_hub.h"
+#include <utility>
 
 namespace OHOS::Ace::NG {
 
 class NodeContainerEventHub : public EventHub {
-    DECLARE_ACE_TYPE(NodeContainerEventHub, EventHub)
+  DECLARE_ACE_TYPE(NodeContainerEventHub, EventHub)
 public:
-    void SetControllerAboutToAppear(std::function<void()>&& onAppearCallback)
-    {
-        onAppearCallback_ = std::move(onAppearCallback);
-    }
+  void SetControllerAboutToAppear(std::function<void()> &&onAppearCallback) {
+    onAppearCallback_ = std::move(onAppearCallback);
+  }
 
-    void SetControllerAboutToDisappear(std::function<void()>&& onDisAppearCallback)
-    {
-        onDisAppearCallback_ = std::move(onDisAppearCallback);
-    }
+  void
+  SetControllerAboutToDisappear(std::function<void()> &&onDisAppearCallback) {
+    onDisAppearCallback_ = std::move(onDisAppearCallback);
+  }
 
-    void FireOnAppear() override;
+  void FireOnAppear() override;
 
-    void FireOnDisappear() override;
+  void FireOnDisappear() override;
 
 private:
-    std::function<void()> onAppearCallback_;
-    std::function<void()> onDisAppearCallback_;
+  std::function<void()> onAppearCallback_;
+  std::function<void()> onDisAppearCallback_;
 };
 
 } // namespace OHOS::Ace::NG

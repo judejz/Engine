@@ -23,19 +23,19 @@ namespace OHOS::Ace::NG {
 class FrameNode;
 // define of response controller, affected by monopolize attribute
 class ResponseCtrl : public AceType {
-    DECLARE_ACE_TYPE(ResponseCtrl, AceType);
+  DECLARE_ACE_TYPE(ResponseCtrl, AceType);
 
 public:
-    ResponseCtrl() = default;
-    bool ShouldResponse(const WeakPtr<NG::FrameNode>& frameNode);
-    void TrySetFirstResponse(const WeakPtr<NG::FrameNode>& frameNode);
-    void Reset();
+  ResponseCtrl() = default;
+  bool ShouldResponse(const WeakPtr<NG::FrameNode> &frameNode);
+  void TrySetFirstResponse(const WeakPtr<NG::FrameNode> &frameNode);
+  void Reset();
 
 private:
-    enum class MonopolizeState { INIT, ON, OFF };
+  enum class MonopolizeState { INIT, ON, OFF };
 
-    MonopolizeState state_ = MonopolizeState::INIT;
-    WeakPtr<NG::FrameNode> firstResponseNode_ = nullptr;
+  MonopolizeState state_ = MonopolizeState::INIT;
+  WeakPtr<NG::FrameNode> firstResponseNode_ = nullptr;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_EVENT_RESPONSE_CTRL_H

@@ -27,43 +27,45 @@ namespace OHOS::Ace::NG {
 class InspectorFilter;
 
 struct ScrollBarProperty {
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(ScrollBarMode, DisplayMode);
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(ScrollBarWidth, Dimension);
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(ScrollBarColor, Color);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(ScrollBarMode, DisplayMode);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(ScrollBarWidth, Dimension);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(ScrollBarColor, Color);
 };
 
 class ScrollablePaintProperty : public PaintProperty {
-    DECLARE_ACE_TYPE(ScrollablePaintProperty, PaintProperty)
+  DECLARE_ACE_TYPE(ScrollablePaintProperty, PaintProperty)
 
 public:
-    ScrollablePaintProperty() = default;
-    ~ScrollablePaintProperty() override = default;
+  ScrollablePaintProperty() = default;
+  ~ScrollablePaintProperty() override = default;
 
-    RefPtr<PaintProperty> Clone() const override
-    {
-        auto paintProperty = MakeRefPtr<ScrollablePaintProperty>();
-        paintProperty->UpdatePaintProperty(this);
-        paintProperty->propScrollBarProperty_ = CloneScrollBarProperty();
-        return paintProperty;
-    }
+  RefPtr<PaintProperty> Clone() const override {
+    auto paintProperty = MakeRefPtr<ScrollablePaintProperty>();
+    paintProperty->UpdatePaintProperty(this);
+    paintProperty->propScrollBarProperty_ = CloneScrollBarProperty();
+    return paintProperty;
+  }
 
-    void Reset() override
-    {
-        ResetScrollBarProperty();
-        PaintProperty::Reset();
-    }
+  void Reset() override {
+    ResetScrollBarProperty();
+    PaintProperty::Reset();
+  }
 
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override;
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override;
 
-    ACE_DEFINE_PROPERTY_GROUP(ScrollBarProperty, ScrollBarProperty);
-    ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(ScrollBarProperty, ScrollBarMode, DisplayMode, PROPERTY_UPDATE_RENDER);
-    ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(ScrollBarProperty, ScrollBarWidth, Dimension, PROPERTY_UPDATE_RENDER);
-    ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(ScrollBarProperty, ScrollBarColor, Color, PROPERTY_UPDATE_RENDER);
-    Dimension GetBarWidth() const;
-    Color GetBarColor() const;
+  ACE_DEFINE_PROPERTY_GROUP(ScrollBarProperty, ScrollBarProperty);
+  ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(ScrollBarProperty, ScrollBarMode,
+                                      DisplayMode, PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(ScrollBarProperty, ScrollBarWidth,
+                                      Dimension, PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(ScrollBarProperty, ScrollBarColor, Color,
+                                      PROPERTY_UPDATE_RENDER);
+  Dimension GetBarWidth() const;
+  Color GetBarColor() const;
 
 private:
-    std::string GetBarStateString() const;
+  std::string GetBarStateString() const;
 };
 } // namespace OHOS::Ace::NG
 

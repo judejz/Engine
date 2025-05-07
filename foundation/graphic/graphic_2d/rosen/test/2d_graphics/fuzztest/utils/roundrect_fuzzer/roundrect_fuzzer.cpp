@@ -26,72 +26,75 @@ namespace OHOS {
 namespace Rosen {
 namespace Drawing {
 namespace {
-    constexpr uint32_t PATH_FIVE = 5;
-    constexpr double PATH_DOUBLE = 1.0;
+constexpr uint32_t PATH_FIVE = 5;
+constexpr double PATH_DOUBLE = 1.0;
 } // namespace
 
-void RoundRectFuzzTest000(const uint8_t* data, size_t size)
-{
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+void RoundRectFuzzTest000(const uint8_t *data, size_t size) {
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    scalar dx = GetObject<scalar>();
-    scalar dy = GetObject<scalar>();
-    uint32_t cornerPosA = GetObject<uint32_t>();
+  scalar dx = GetObject<scalar>();
+  scalar dy = GetObject<scalar>();
+  uint32_t cornerPosA = GetObject<uint32_t>();
 
-    RoundRect roundRect;
-    roundRect.Offset(dx, dy);
-    roundRect.IsSimpleRoundRect();
-    roundRect.GetSimpleX();
-    roundRect.GetSimpleY();
+  RoundRect roundRect;
+  roundRect.Offset(dx, dy);
+  roundRect.IsSimpleRoundRect();
+  roundRect.GetSimpleX();
+  roundRect.GetSimpleY();
 
-    roundRect.AdjustRadiiX(PATH_DOUBLE, PATH_DOUBLE, static_cast<RoundRect::CornerPos>(cornerPosA % PATH_FIVE),
-        static_cast<RoundRect::CornerPos>(cornerPosA % PATH_FIVE));
-    roundRect.AdjustRadiiY(PATH_DOUBLE, PATH_DOUBLE, static_cast<RoundRect::CornerPos>(cornerPosA % PATH_FIVE),
-        static_cast<RoundRect::CornerPos>(cornerPosA % PATH_FIVE));
-    roundRect.ClampToZero();
-    roundRect.ScaleRadii();
-    roundRect.SetCornerRadius(static_cast<RoundRect::CornerPos>(cornerPosA % PATH_FIVE), dx, dy);
-    roundRect.GetCornerRadius(static_cast<RoundRect::CornerPos>(cornerPosA % PATH_FIVE));
+  roundRect.AdjustRadiiX(
+      PATH_DOUBLE, PATH_DOUBLE,
+      static_cast<RoundRect::CornerPos>(cornerPosA % PATH_FIVE),
+      static_cast<RoundRect::CornerPos>(cornerPosA % PATH_FIVE));
+  roundRect.AdjustRadiiY(
+      PATH_DOUBLE, PATH_DOUBLE,
+      static_cast<RoundRect::CornerPos>(cornerPosA % PATH_FIVE),
+      static_cast<RoundRect::CornerPos>(cornerPosA % PATH_FIVE));
+  roundRect.ClampToZero();
+  roundRect.ScaleRadii();
+  roundRect.SetCornerRadius(
+      static_cast<RoundRect::CornerPos>(cornerPosA % PATH_FIVE), dx, dy);
+  roundRect.GetCornerRadius(
+      static_cast<RoundRect::CornerPos>(cornerPosA % PATH_FIVE));
 }
 
-void RoundRectFuzzTest001(const uint8_t* data, size_t size)
-{
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+void RoundRectFuzzTest001(const uint8_t *data, size_t size) {
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    scalar xRad = GetObject<scalar>();
-    scalar yRad = GetObject<scalar>();
-    scalar x = GetObject<scalar>();
-    scalar y = GetObject<scalar>();
-    Point point{xRad, yRad};
-    std::vector<Point> radiusXY;
-    radiusXY.push_back(point);
-    Point point1{x, y};
-    std::vector<Point> radiusXY1;
-    radiusXY1.push_back(point1);
+  scalar xRad = GetObject<scalar>();
+  scalar yRad = GetObject<scalar>();
+  scalar x = GetObject<scalar>();
+  scalar y = GetObject<scalar>();
+  Point point{xRad, yRad};
+  std::vector<Point> radiusXY;
+  radiusXY.push_back(point);
+  Point point1{x, y};
+  std::vector<Point> radiusXY1;
+  radiusXY1.push_back(point1);
 
-    Rect r;
-    RoundRect roundRect = RoundRect(r, xRad, yRad);
-    RoundRect roundRect1 = RoundRect(roundRect);
-    RoundRect roundRect2 = RoundRect(r, radiusXY1);
+  Rect r;
+  RoundRect roundRect = RoundRect(r, xRad, yRad);
+  RoundRect roundRect1 = RoundRect(roundRect);
+  RoundRect roundRect2 = RoundRect(r, radiusXY1);
 
-    roundRect.SetRect(r);
-    roundRect.GetRect();
+  roundRect.SetRect(r);
+  roundRect.GetRect();
 }
 } // namespace Drawing
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::Drawing::RoundRectFuzzTest000(data, size);
-    OHOS::Rosen::Drawing::RoundRectFuzzTest001(data, size);
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::Drawing::RoundRectFuzzTest000(data, size);
+  OHOS::Rosen::Drawing::RoundRectFuzzTest001(data, size);
 
-    return 0;
+  return 0;
 }

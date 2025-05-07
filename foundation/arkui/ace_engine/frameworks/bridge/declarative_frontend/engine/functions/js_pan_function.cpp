@@ -19,55 +19,50 @@
 
 namespace OHOS::Ace::Framework {
 
-JSRef<JSObject> JsPanFunction::createPanInfo(const TouchLocationInfo& info)
-{
-    JSRef<JSObject> panInfoObj = JSRef<JSObject>::New();
-    const OHOS::Ace::Offset& globalLocation = info.GetGlobalLocation();
-    const OHOS::Ace::Offset& localLocation = info.GetLocalLocation();
-    panInfoObj->SetProperty<double>("globalX", globalLocation.GetX());
-    panInfoObj->SetProperty<double>("globalY", globalLocation.GetY());
-    panInfoObj->SetProperty<double>("localX", localLocation.GetX());
-    panInfoObj->SetProperty<double>("localY", localLocation.GetY());
-    return panInfoObj;
+JSRef<JSObject> JsPanFunction::createPanInfo(const TouchLocationInfo &info) {
+  JSRef<JSObject> panInfoObj = JSRef<JSObject>::New();
+  const OHOS::Ace::Offset &globalLocation = info.GetGlobalLocation();
+  const OHOS::Ace::Offset &localLocation = info.GetLocalLocation();
+  panInfoObj->SetProperty<double>("globalX", globalLocation.GetX());
+  panInfoObj->SetProperty<double>("globalY", globalLocation.GetY());
+  panInfoObj->SetProperty<double>("localX", localLocation.GetX());
+  panInfoObj->SetProperty<double>("localY", localLocation.GetY());
+  return panInfoObj;
 }
 
-void JsPanFunction::Execute(const DragStartInfo& info)
-{
-    JSRef<JSVal> param = createPanInfo(static_cast<TouchLocationInfo>(info));
-    JsFunction::ExecuteJS(1, &param);
+void JsPanFunction::Execute(const DragStartInfo &info) {
+  JSRef<JSVal> param = createPanInfo(static_cast<TouchLocationInfo>(info));
+  JsFunction::ExecuteJS(1, &param);
 }
 
-void JsPanFunction::Execute(const DragUpdateInfo& info)
-{
-    JSRef<JSObject> paramObj = createPanInfo(static_cast<TouchLocationInfo>(info));
-    const OHOS::Ace::Offset& deltaLocation = info.GetDelta();
-    JSRef<JSObject> deltaInfoObj = JSRef<JSObject>::New();
-    deltaInfoObj->SetProperty<double>("x", deltaLocation.GetX());
-    deltaInfoObj->SetProperty<double>("y", deltaLocation.GetY());
-    paramObj->SetPropertyObject("delta", deltaInfoObj);
-    paramObj->SetProperty<double>("mainDelta", info.GetMainDelta());
+void JsPanFunction::Execute(const DragUpdateInfo &info) {
+  JSRef<JSObject> paramObj =
+      createPanInfo(static_cast<TouchLocationInfo>(info));
+  const OHOS::Ace::Offset &deltaLocation = info.GetDelta();
+  JSRef<JSObject> deltaInfoObj = JSRef<JSObject>::New();
+  deltaInfoObj->SetProperty<double>("x", deltaLocation.GetX());
+  deltaInfoObj->SetProperty<double>("y", deltaLocation.GetY());
+  paramObj->SetPropertyObject("delta", deltaInfoObj);
+  paramObj->SetProperty<double>("mainDelta", info.GetMainDelta());
 
-    JSRef<JSVal> param = paramObj;
-    JsFunction::ExecuteJS(1, &param);
+  JSRef<JSVal> param = paramObj;
+  JsFunction::ExecuteJS(1, &param);
 }
 
-void JsPanFunction::Execute(const DragEndInfo& info)
-{
-    JSRef<JSObject> paramObj = createPanInfo(static_cast<TouchLocationInfo>(info));
-    const OHOS::Ace::Velocity& velocityLocation = info.GetVelocity();
-    JSRef<JSObject> velocityInfoObj = JSRef<JSObject>::New();
-    velocityInfoObj->SetProperty<double>("x", velocityLocation.GetVelocityX());
-    velocityInfoObj->SetProperty<double>("y", velocityLocation.GetVelocityY());
-    paramObj->SetPropertyObject("velocity", velocityInfoObj);
-    paramObj->SetProperty<double>("mainVelocity", info.GetMainVelocity());
+void JsPanFunction::Execute(const DragEndInfo &info) {
+  JSRef<JSObject> paramObj =
+      createPanInfo(static_cast<TouchLocationInfo>(info));
+  const OHOS::Ace::Velocity &velocityLocation = info.GetVelocity();
+  JSRef<JSObject> velocityInfoObj = JSRef<JSObject>::New();
+  velocityInfoObj->SetProperty<double>("x", velocityLocation.GetVelocityX());
+  velocityInfoObj->SetProperty<double>("y", velocityLocation.GetVelocityY());
+  paramObj->SetPropertyObject("velocity", velocityInfoObj);
+  paramObj->SetProperty<double>("mainVelocity", info.GetMainVelocity());
 
-    JSRef<JSVal> param = paramObj;
-    JsFunction::ExecuteJS(1, &param);
+  JSRef<JSVal> param = paramObj;
+  JsFunction::ExecuteJS(1, &param);
 }
 
-void JsPanFunction::Execute()
-{
-    JsFunction::ExecuteJS();
-}
+void JsPanFunction::Execute() { JsFunction::ExecuteJS(); }
 
 } // namespace OHOS::Ace::Framework

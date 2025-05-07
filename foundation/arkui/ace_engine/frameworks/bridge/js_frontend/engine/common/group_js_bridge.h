@@ -27,29 +27,30 @@
 namespace OHOS::Ace {
 
 class GroupJsBridge : public virtual AceType {
-    DECLARE_ACE_TYPE(GroupJsBridge, AceType)
+  DECLARE_ACE_TYPE(GroupJsBridge, AceType)
 public:
-    virtual void TriggerModuleJsCallback(int32_t callbackId, int32_t code,
-        std::vector<uint8_t>&& messageData) = 0;
+  virtual void TriggerModuleJsCallback(int32_t callbackId, int32_t code,
+                                       std::vector<uint8_t> &&messageData) = 0;
 #if defined(PREVIEW)
-    virtual void TriggerModuleJsCallbackPreview(int32_t callbackId, int32_t code, ResponseData responseData) = 0;
+  virtual void TriggerModuleJsCallbackPreview(int32_t callbackId, int32_t code,
+                                              ResponseData responseData) = 0;
 #endif
 
-    virtual void TriggerModulePluginGetErrorCallback(
-        int32_t callbackId, int32_t errorCode, std::string&& errorMessage) = 0;
+  virtual void
+  TriggerModulePluginGetErrorCallback(int32_t callbackId, int32_t errorCode,
+                                      std::string &&errorMessage) = 0;
 
-    virtual void TriggerEventJsCallback(int32_t callbackId, int32_t code, std::vector<uint8_t>&& eventData) = 0;
+  virtual void TriggerEventJsCallback(int32_t callbackId, int32_t code,
+                                      std::vector<uint8_t> &&eventData) = 0;
 
-    virtual void LoadPluginJsCode(std::string&& jsCode) {}
+  virtual void LoadPluginJsCode(std::string &&jsCode) {}
 
-    virtual void LoadPluginJsByteCode(std::vector<uint8_t>&& jsCode, std::vector<int32_t>&& jsCodeLen) {}
+  virtual void LoadPluginJsByteCode(std::vector<uint8_t> &&jsCode,
+                                    std::vector<int32_t> &&jsCodeLen) {}
 
-    virtual bool ForwardToWorker(int32_t callbackId)
-    {
-        return false;
-    }
+  virtual bool ForwardToWorker(int32_t callbackId) { return false; }
 
-    virtual void Destroy() {}
+  virtual void Destroy() {}
 };
 
 } // namespace OHOS::Ace

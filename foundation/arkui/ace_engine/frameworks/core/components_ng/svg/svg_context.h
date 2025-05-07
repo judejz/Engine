@@ -31,117 +31,98 @@
 namespace OHOS::Ace::NG {
 using AttrMap = std::unordered_map<std::string, std::string>;
 using ClassStyleMap = std::unordered_map<std::string, AttrMap>;
-using FuncNormalizeToPx = std::function<double(const Dimension&)>;
+using FuncNormalizeToPx = std::function<double(const Dimension &)>;
 using FuncAnimateFlush = std::function<void()>;
 
 class SvgDumpInfo {
 public:
-    SvgDumpInfo(Size contentSize, std::string drawTime) : contentSize_(contentSize), drawTime_(drawTime) {}
-    SvgDumpInfo() = default;
-    ~SvgDumpInfo() = default;
-    std::string ToString()
-    {
-        return std::string("contentSize: ").append(contentSize_.ToString()).append(", drawTime: ").append(drawTime_);
-    }
+  SvgDumpInfo(Size contentSize, std::string drawTime)
+      : contentSize_(contentSize), drawTime_(drawTime) {}
+  SvgDumpInfo() = default;
+  ~SvgDumpInfo() = default;
+  std::string ToString() {
+    return std::string("contentSize: ")
+        .append(contentSize_.ToString())
+        .append(", drawTime: ")
+        .append(drawTime_);
+  }
+
 private:
-   Size contentSize_;
-   std::string drawTime_;
+  Size contentSize_;
+  std::string drawTime_;
 };
 
 class SvgNode;
 
 class SvgContext : public AceType {
-    DECLARE_ACE_TYPE(SvgContext, AceType);
+  DECLARE_ACE_TYPE(SvgContext, AceType);
 
 public:
-    SvgContext() = default;
-    ~SvgContext() override
-    {
-        idMapper_.clear();
-    }
+  SvgContext() = default;
+  ~SvgContext() override { idMapper_.clear(); }
 
-    void Push(const std::string& value, const RefPtr<SvgNode>& svgNode)
-    {
-        idMapper_.emplace(value, svgNode);
-    }
+  void Push(const std::string &value, const RefPtr<SvgNode> &svgNode) {
+    idMapper_.emplace(value, svgNode);
+  }
 
-    RefPtr<SvgNode> GetSvgNodeById(const std::string& id) const;
+  RefPtr<SvgNode> GetSvgNodeById(const std::string &id) const;
 
-    void PushStyle(const std::string& styleName, const std::pair<std::string, std::string>& attrPair);
+  void PushStyle(const std::string &styleName,
+                 const std::pair<std::string, std::string> &attrPair);
 
-    const AttrMap& GetAttrMap(const std::string& key) const;
+  const AttrMap &GetAttrMap(const std::string &key) const;
 
-    void AddAnimator(int32_t key, const RefPtr<Animator>& animator);
+  void AddAnimator(int32_t key, const RefPtr<Animator> &animator);
 
-    void RemoveAnimator(int32_t key);
+  void RemoveAnimator(int32_t key);
 
-    void ControlAnimators(bool play);
+  void ControlAnimators(bool play);
 
-    size_t GetAnimatorCount();
+  size_t GetAnimatorCount();
 
-    void SetFuncNormalizeToPx(const FuncNormalizeToPx& funcNormalizeToPx);
+  void SetFuncNormalizeToPx(const FuncNormalizeToPx &funcNormalizeToPx);
 
-    double NormalizeToPx(const Dimension& value);
+  double NormalizeToPx(const Dimension &value);
 
-    void SetFuncAnimateFlush(FuncAnimateFlush&& funcAnimateFlush, const WeakPtr<CanvasImage>& imagePtr);
+  void SetFuncAnimateFlush(FuncAnimateFlush &&funcAnimateFlush,
+                           const WeakPtr<CanvasImage> &imagePtr);
 
-    void AnimateFlush();
+  void AnimateFlush();
 
-    void SetRootViewBox(const Rect& viewBox)
-    {
-        rootViewBox_ = viewBox;
-    }
+  void SetRootViewBox(const Rect &viewBox) { rootViewBox_ = viewBox; }
 
-    const Rect& GetRootViewBox() const
-    {
-        return rootViewBox_;
-    }
+  const Rect &GetRootViewBox() const { return rootViewBox_; }
 
-    void SetViewPort(const Size& viewPort)
-    {
-        viewPort_ = viewPort;
-    }
+  void SetViewPort(const Size &viewPort) { viewPort_ = viewPort; }
 
-    const Size& GetViewPort() const
-    {
-        return viewPort_;
-    }
+  const Size &GetViewPort() const { return viewPort_; }
 
-    uint32_t ReleaseAndGetAnimatorNeedFinishCnt()
-    {
-        return --animatorNeedFinishCnt_;
-    }
+  uint32_t ReleaseAndGetAnimatorNeedFinishCnt() {
+    return --animatorNeedFinishCnt_;
+  }
 
-    void InitAnimatorNeedFinishCnt()
-    {
-        animatorNeedFinishCnt_ = animatorSumCnt_;
-    }
-    void CreateDumpInfo(SvgDumpInfo dumpInfo);
-    void SetContentSize(Size& contentSize)
-    {
-        contentSize_ = contentSize;
-    }
-    const Size& GetContentSize()
-    {
-        return contentSize_;
-    }
-    SvgDumpInfo& GetDumpInfo();
-    std::string GetCurrentTimeString();
+  void InitAnimatorNeedFinishCnt() { animatorNeedFinishCnt_ = animatorSumCnt_; }
+  void CreateDumpInfo(SvgDumpInfo dumpInfo);
+  void SetContentSize(Size &contentSize) { contentSize_ = contentSize; }
+  const Size &GetContentSize() { return contentSize_; }
+  SvgDumpInfo &GetDumpInfo();
+  std::string GetCurrentTimeString();
+
 private:
-    std::unordered_map<std::string, WeakPtr<SvgNode>> idMapper_;
-    uint32_t animatorNeedFinishCnt_ = 0;
-    uint32_t animatorSumCnt_ = 0;
-    // weak references to animators in svgDom
-    std::unordered_map<int32_t, WeakPtr<Animator>> animators_;
-    ClassStyleMap styleMap_;
-    FuncNormalizeToPx funcNormalizeToPx_ = nullptr;
-    // svg dom shared by multiple images
-    std::map<WeakPtr<CanvasImage>, FuncAnimateFlush> animateCallbacks_;
-    Rect rootViewBox_;
-    Size viewPort_;
-    Size contentSize_;
-    SvgDumpInfo dumpInfo_;
-    ACE_DISALLOW_COPY_AND_MOVE(SvgContext);
+  std::unordered_map<std::string, WeakPtr<SvgNode>> idMapper_;
+  uint32_t animatorNeedFinishCnt_ = 0;
+  uint32_t animatorSumCnt_ = 0;
+  // weak references to animators in svgDom
+  std::unordered_map<int32_t, WeakPtr<Animator>> animators_;
+  ClassStyleMap styleMap_;
+  FuncNormalizeToPx funcNormalizeToPx_ = nullptr;
+  // svg dom shared by multiple images
+  std::map<WeakPtr<CanvasImage>, FuncAnimateFlush> animateCallbacks_;
+  Rect rootViewBox_;
+  Size viewPort_;
+  Size contentSize_;
+  SvgDumpInfo dumpInfo_;
+  ACE_DISALLOW_COPY_AND_MOVE(SvgContext);
 };
 } // namespace OHOS::Ace::NG
 

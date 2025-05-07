@@ -20,20 +20,21 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 
 namespace OHOS::Ace::NG {
-void CommonViewModelNG::Create(bool isLayoutNode)
-{
-    auto* stack = ViewStackProcessor::GetInstance();
-    int32_t nodeId = stack->ClaimNodeId();
-    ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::COMMON_VIEW_ETS_TAG, nodeId);
-    auto blankNode = FrameNode::GetOrCreateCommonNode(
-        V2::COMMON_VIEW_ETS_TAG, nodeId, isLayoutNode, []() { return AceType::MakeRefPtr<CommonViewPattern>(); });
-    blankNode->GetLayoutProperty()->UpdateAlignment(Alignment::TOP_LEFT);
-    stack->Push(blankNode);
+void CommonViewModelNG::Create(bool isLayoutNode) {
+  auto *stack = ViewStackProcessor::GetInstance();
+  int32_t nodeId = stack->ClaimNodeId();
+  ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::COMMON_VIEW_ETS_TAG,
+                          nodeId);
+  auto blankNode = FrameNode::GetOrCreateCommonNode(
+      V2::COMMON_VIEW_ETS_TAG, nodeId, isLayoutNode,
+      []() { return AceType::MakeRefPtr<CommonViewPattern>(); });
+  blankNode->GetLayoutProperty()->UpdateAlignment(Alignment::TOP_LEFT);
+  stack->Push(blankNode);
 }
-RefPtr<FrameNode> CommonViewModelNG::CreateFrameNode(int32_t nodeId)
-{
-    auto frameNode = FrameNode::CreateFrameNode(V2::COMMON_VIEW_ETS_TAG, nodeId,
-        AceType::MakeRefPtr<CommonViewPattern>());
-    return frameNode;
+RefPtr<FrameNode> CommonViewModelNG::CreateFrameNode(int32_t nodeId) {
+  auto frameNode =
+      FrameNode::CreateFrameNode(V2::COMMON_VIEW_ETS_TAG, nodeId,
+                                 AceType::MakeRefPtr<CommonViewPattern>());
+  return frameNode;
 }
 } // namespace OHOS::Ace::NG

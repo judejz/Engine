@@ -19,14 +19,14 @@ namespace OHOS {
 namespace NetManagerStandard {
 int32_t NetSupplierCallbackBase::RequestNetwork(const std::string &ident,
                                                 const std::set<NetCap> &netCaps,
-                                                const NetRequest &netrequest)
-{
-    return 0;
+                                                const NetRequest &netrequest) {
+  return 0;
 }
 
-int32_t NetSupplierCallbackBase::ReleaseNetwork(const std::string &ident, const std::set<NetCap> &netCaps)
-{
-    return 0;
+int32_t
+NetSupplierCallbackBase::ReleaseNetwork(const std::string &ident,
+                                        const std::set<NetCap> &netCaps) {
+  return 0;
 }
-} // NetManagerStandard
-} // OHOS
+} // namespace NetManagerStandard
+} // namespace OHOS

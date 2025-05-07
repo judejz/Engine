@@ -24,68 +24,46 @@ namespace OHOS::Ace::NG {
 using AnimatorEvent = std::function<void()>;
 
 class ImageAnimatorEventHub : public EventHub {
-    DECLARE_ACE_TYPE(ImageAnimatorEventHub, EventHub)
+  DECLARE_ACE_TYPE(ImageAnimatorEventHub, EventHub)
 
 public:
-    ImageAnimatorEventHub() = default;
-    ~ImageAnimatorEventHub() override = default;
+  ImageAnimatorEventHub() = default;
+  ~ImageAnimatorEventHub() override = default;
 
-    void SetStartEvent(const AnimatorEvent& startEvent)
-    {
-        startEvent_ = startEvent;
-    }
+  void SetStartEvent(const AnimatorEvent &startEvent) {
+    startEvent_ = startEvent;
+  }
 
-    const AnimatorEvent& GetStartEvent() const
-    {
-        return startEvent_;
-    }
+  const AnimatorEvent &GetStartEvent() const { return startEvent_; }
 
-    void SetStopEvent(const AnimatorEvent& stopEvent)
-    {
-        stopEvent_ = stopEvent;
-    }
+  void SetStopEvent(const AnimatorEvent &stopEvent) { stopEvent_ = stopEvent; }
 
-    const AnimatorEvent& GetStopEvent() const
-    {
-        return stopEvent_;
-    }
+  const AnimatorEvent &GetStopEvent() const { return stopEvent_; }
 
-    void SetPauseEvent(const AnimatorEvent& pauseEvent)
-    {
-        pauseEvent_ = pauseEvent;
-    }
+  void SetPauseEvent(const AnimatorEvent &pauseEvent) {
+    pauseEvent_ = pauseEvent;
+  }
 
-    const AnimatorEvent& GetPauseEvent() const
-    {
-        return pauseEvent_;
-    }
+  const AnimatorEvent &GetPauseEvent() const { return pauseEvent_; }
 
-    void SetRepeatEvent(const AnimatorEvent& repeatEvent)
-    {
-        repeatEvent_ = repeatEvent;
-    }
+  void SetRepeatEvent(const AnimatorEvent &repeatEvent) {
+    repeatEvent_ = repeatEvent;
+  }
 
-    const AnimatorEvent& GetRepeatEvent() const
-    {
-        return repeatEvent_;
-    }
+  const AnimatorEvent &GetRepeatEvent() const { return repeatEvent_; }
 
-    void SetCancelEvent(const AnimatorEvent& cancelEvent)
-    {
-        cancelEvent_ = cancelEvent;
-    }
+  void SetCancelEvent(const AnimatorEvent &cancelEvent) {
+    cancelEvent_ = cancelEvent;
+  }
 
-    const AnimatorEvent& GetCancelEvent() const
-    {
-        return cancelEvent_;
-    }
+  const AnimatorEvent &GetCancelEvent() const { return cancelEvent_; }
 
 private:
-    AnimatorEvent startEvent_;
-    AnimatorEvent stopEvent_;
-    AnimatorEvent pauseEvent_;
-    AnimatorEvent repeatEvent_;
-    AnimatorEvent cancelEvent_;
+  AnimatorEvent startEvent_;
+  AnimatorEvent stopEvent_;
+  AnimatorEvent pauseEvent_;
+  AnimatorEvent repeatEvent_;
+  AnimatorEvent cancelEvent_;
 };
 
 } // namespace OHOS::Ace::NG

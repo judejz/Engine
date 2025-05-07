@@ -18,106 +18,113 @@
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-static void MergePath(RSPath& multPath, const std::vector<RSGroupInfo>& groupInfos, std::vector<RSPath>& pathLayers)
-{
-    for (const auto& groupInfo : groupInfos) {
-        RSPath pathTemp;
-        for (auto k : groupInfo.layerIndexes) {
-            if (k >= pathLayers.size()) {
-                continue;
-            }
-            pathTemp.AddPath(pathLayers[k]);
-        }
-        for (size_t h : groupInfo.maskIndexes) {
-            if (h >= pathLayers.size()) {
-                continue;
-            }
-            RSPath outPath;
-            auto isOk = outPath.Op(pathTemp, pathLayers[h], RSPathOp::DIFFERENCE);
-            if (isOk) {
-                pathTemp = outPath;
-            }
-        }
-        multPath.AddPath(pathTemp);
+static void MergePath(RSPath &multPath,
+                      const std::vector<RSGroupInfo> &groupInfos,
+                      std::vector<RSPath> &pathLayers) {
+  for (const auto &groupInfo : groupInfos) {
+    RSPath pathTemp;
+    for (auto k : groupInfo.layerIndexes) {
+      if (k >= pathLayers.size()) {
+        continue;
+      }
+      pathTemp.AddPath(pathLayers[k]);
     }
+    for (size_t h : groupInfo.maskIndexes) {
+      if (h >= pathLayers.size()) {
+        continue;
+      }
+      RSPath outPath;
+      auto isOk = outPath.Op(pathTemp, pathLayers[h], RSPathOp::DIFFERENCE);
+      if (isOk) {
+        pathTemp = outPath;
+      }
+    }
+    multPath.AddPath(pathTemp);
+  }
 }
 
-SymbolNodeBuild::SymbolNodeBuild(const RSAnimationSetting animationSetting, const RSHMSymbolData symbolData,
-    const RSEffectStrategy effectStrategy,
-    const std::pair<double, double> offset) : animationSetting_(animationSetting),
-    symbolData_(symbolData), effectStrategy_(effectStrategy),
-    offsetX_(offset.first), offsetY_(offset.second) {}
+SymbolNodeBuild::SymbolNodeBuild(const RSAnimationSetting animationSetting,
+                                 const RSHMSymbolData symbolData,
+                                 const RSEffectStrategy effectStrategy,
+                                 const std::pair<double, double> offset)
+    : animationSetting_(animationSetting), symbolData_(symbolData),
+      effectStrategy_(effectStrategy), offsetX_(offset.first),
+      offsetY_(offset.second) {}
 
-void SymbolNodeBuild::AddWholeAnimation(const RSHMSymbolData &symbolData, const Vector4f &nodeBounds,
-    std::shared_ptr<SymbolAnimationConfig> symbolAnimationConfig)
-{
-    SymbolNode symbolNode;
-    symbolNode.symbolData = symbolData;
-    symbolNode.nodeBoundary = nodeBounds;
+void SymbolNodeBuild::AddWholeAnimation(
+    const RSHMSymbolData &symbolData, const Vector4f &nodeBounds,
+    std::shared_ptr<SymbolAnimationConfig> symbolAnimationConfig) {
+  SymbolNode symbolNode;
+  symbolNode.symbolData = symbolData;
+  symbolNode.nodeBoundary = nodeBounds;
+  symbolAnimationConfig->symbolNodes.push_back(symbolNode);
+  symbolAnimationConfig->numNodes = symbolAnimationConfig->symbolNodes.size();
+}
+
+void SymbolNodeBuild::AddHierarchicalAnimation(
+    RSHMSymbolData &symbolData, const Vector4f &nodeBounds,
+    std::vector<RSGroupSetting> &groupSettings,
+    std::shared_ptr<SymbolAnimationConfig> symbolAnimationConfig) {
+  std::vector<RSPath> paths;
+  RSHMSymbol::PathOutlineDecompose(symbolData.path_, paths);
+  std::vector<RSPath> pathLayers;
+  RSHMSymbol::MultilayerPath(symbolData.symbolInfo_.layers, paths, pathLayers);
+  RSSColor color;
+  size_t i = 0;
+  auto renderGroups = symbolData.symbolInfo_.renderGroups;
+  for (auto &groupSetting : groupSettings) {
+    RSPath multPath;
+    MergePath(multPath, groupSetting.groupInfos, pathLayers);
+    if (i < renderGroups.size()) {
+      color = renderGroups[i].color;
+      i++;
+    }
+    SymbolNode symbolNode = {multPath, color, nodeBounds, symbolData,
+                             groupSetting.animationIndex};
     symbolAnimationConfig->symbolNodes.push_back(symbolNode);
-    symbolAnimationConfig->numNodes = symbolAnimationConfig->symbolNodes.size();
+  }
+  symbolAnimationConfig->numNodes = symbolAnimationConfig->symbolNodes.size();
 }
 
-void SymbolNodeBuild::AddHierarchicalAnimation(RSHMSymbolData &symbolData, const Vector4f &nodeBounds,
-    std::vector<RSGroupSetting> &groupSettings, std::shared_ptr<SymbolAnimationConfig> symbolAnimationConfig)
-{
-    std::vector<RSPath> paths;
-    RSHMSymbol::PathOutlineDecompose(symbolData.path_, paths);
-    std::vector<RSPath> pathLayers;
-    RSHMSymbol::MultilayerPath(symbolData.symbolInfo_.layers, paths, pathLayers);
-    RSSColor color;
-    size_t i = 0;
-    auto renderGroups = symbolData.symbolInfo_.renderGroups;
-    for (auto& groupSetting: groupSettings) {
-        RSPath multPath;
-        MergePath(multPath, groupSetting.groupInfos, pathLayers);
-        if (i < renderGroups.size()) {
-            color = renderGroups[i].color;
-            i++;
-        }
-        SymbolNode symbolNode = {multPath, color, nodeBounds, symbolData, groupSetting.animationIndex};
-        symbolAnimationConfig->symbolNodes.push_back(symbolNode);
-    }
-    symbolAnimationConfig->numNodes = symbolAnimationConfig->symbolNodes.size();
+void SymbolNodeBuild::ClearAnimation() {
+  if (animationFunc_ == nullptr) {
+    return;
+  }
+  auto symbolAnimationConfig = std::make_shared<SymbolAnimationConfig>();
+  symbolAnimationConfig->effectStrategy = Drawing::DrawingEffectStrategy::NONE;
+  symbolAnimationConfig->symbolSpanId = symblSpanId_;
+  animationFunc_(symbolAnimationConfig);
 }
 
-void SymbolNodeBuild::ClearAnimation()
-{
-    if (animationFunc_ == nullptr) {
-        return;
-    }
-    auto symbolAnimationConfig = std::make_shared<SymbolAnimationConfig>();
-    symbolAnimationConfig->effectStrategy = Drawing::DrawingEffectStrategy::NONE;
-    symbolAnimationConfig->symbolSpanId = symblSpanId_;
-    animationFunc_(symbolAnimationConfig);
-}
+bool SymbolNodeBuild::DecomposeSymbolAndDraw() {
+  if (symbolData_.symbolInfo_.renderGroups.size() <= 0) {
+    return false;
+  }
+  if (animationFunc_ == nullptr) {
+    return false;
+  }
+  auto symbolAnimationConfig = std::make_shared<SymbolAnimationConfig>();
+  auto rect = symbolData_.path_.GetBounds();
+  float nodeWidth = rect.GetWidth();
+  float nodeHeight = rect.GetHeight();
+  Vector4f nodeBounds = Vector4f(offsetX_, offsetY_, nodeWidth, nodeHeight);
 
-bool SymbolNodeBuild::DecomposeSymbolAndDraw()
-{
-    if (symbolData_.symbolInfo_.renderGroups.size() <= 0) {
-        return false;
-    }
-    if (animationFunc_ == nullptr) {
-        return false;
-    }
-    auto symbolAnimationConfig = std::make_shared<SymbolAnimationConfig>();
-    auto rect = symbolData_.path_.GetBounds();
-    float nodeWidth = rect.GetWidth();
-    float nodeHeight = rect.GetHeight();
-    Vector4f nodeBounds = Vector4f(offsetX_, offsetY_, nodeWidth, nodeHeight);
-
-    if (effectStrategy_ == RSEffectStrategy::SCALE) {
-        AddWholeAnimation(symbolData_, nodeBounds, symbolAnimationConfig);
-        symbolAnimationConfig->effectStrategy = Drawing::DrawingEffectStrategy::SCALE;
-    }
-    if (effectStrategy_ == RSEffectStrategy::VARIABLE_COLOR) {
-        AddHierarchicalAnimation(symbolData_, nodeBounds, animationSetting_.groupSettings, symbolAnimationConfig);
-        symbolAnimationConfig->effectStrategy = Drawing::DrawingEffectStrategy::VARIABLE_COLOR;
-    }
-    symbolAnimationConfig->symbolSpanId = symblSpanId_;
-    animationFunc_(symbolAnimationConfig);
-    return true;
+  if (effectStrategy_ == RSEffectStrategy::SCALE) {
+    AddWholeAnimation(symbolData_, nodeBounds, symbolAnimationConfig);
+    symbolAnimationConfig->effectStrategy =
+        Drawing::DrawingEffectStrategy::SCALE;
+  }
+  if (effectStrategy_ == RSEffectStrategy::VARIABLE_COLOR) {
+    AddHierarchicalAnimation(symbolData_, nodeBounds,
+                             animationSetting_.groupSettings,
+                             symbolAnimationConfig);
+    symbolAnimationConfig->effectStrategy =
+        Drawing::DrawingEffectStrategy::VARIABLE_COLOR;
+  }
+  symbolAnimationConfig->symbolSpanId = symblSpanId_;
+  animationFunc_(symbolAnimationConfig);
+  return true;
 }
-}
-}
-}
+} // namespace TextEngine
+} // namespace Rosen
+} // namespace OHOS

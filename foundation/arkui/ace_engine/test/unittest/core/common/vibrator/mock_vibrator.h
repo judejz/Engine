@@ -14,26 +14,29 @@
  */
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_TEST_UNITTEST_VIBRATOR_MOCK_VIBRATOR_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_TEST_UNITTEST_VIBRATOR_MOCK_VIBRATOR_H
-#include "gmock/gmock.h"
 #include "core/common/vibrator/vibrator.h"
 #include "core/common/vibrator/vibrator_interface.h"
+#include "gmock/gmock.h"
 
 namespace OHOS::Ace {
 class MockVibrator : public Vibrator {
-    DECLARE_ACE_TYPE(MockVibrator, Vibrator);
-public:
-    ~MockVibrator() override = default;
+  DECLARE_ACE_TYPE(MockVibrator, Vibrator);
 
-    MOCK_METHOD(void, Vibrate, (int32_t duration), (override));
-    MOCK_METHOD(void, Vibrate, (const std::string& effectId), (override));
+public:
+  ~MockVibrator() override = default;
+
+  MOCK_METHOD(void, Vibrate, (int32_t duration), (override));
+  MOCK_METHOD(void, Vibrate, (const std::string &effectId), (override));
 };
 
-class MockVibratorProxy : public Singleton<VibratorProxy>, public VibratorInterface {
+class MockVibratorProxy : public Singleton<VibratorProxy>,
+                          public VibratorInterface {
 public:
-    ~MockVibratorProxy() = default;
-    static RefPtr<MockVibratorProxy> GetCurrent();
+  ~MockVibratorProxy() = default;
+  static RefPtr<MockVibratorProxy> GetCurrent();
 
-    MOCK_METHOD(RefPtr<Vibrator>, GetVibrator, (const RefPtr<TaskExecutor>& taskExecutor), (override));
+  MOCK_METHOD(RefPtr<Vibrator>, GetVibrator,
+              (const RefPtr<TaskExecutor> &taskExecutor), (override));
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_TEST_UNITTEST_VIBRATOR_MOCK_VIBRATOR_H

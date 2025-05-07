@@ -17,191 +17,159 @@
 
 namespace OHOS {
 namespace Rosen {
-RSScreenCapability::RSScreenCapability(std::string name, ScreenInterfaceType type, uint32_t phyWidth,
+RSScreenCapability::RSScreenCapability(
+    std::string name, ScreenInterfaceType type, uint32_t phyWidth,
     uint32_t phyHeight, uint32_t supportLayers, uint32_t virtualDispCount,
-    bool supportWriteBack, const std::vector<RSScreenProps>& props)
-    : name_(name), type_(type), phyWidth_(phyWidth),
-    phyHeight_(phyHeight), supportLayers_(supportLayers),
-    virtualDispCount_(virtualDispCount), supportWriteBack_(supportWriteBack), props_(props)
-{
+    bool supportWriteBack, const std::vector<RSScreenProps> &props)
+    : name_(name), type_(type), phyWidth_(phyWidth), phyHeight_(phyHeight),
+      supportLayers_(supportLayers), virtualDispCount_(virtualDispCount),
+      supportWriteBack_(supportWriteBack), props_(props) {}
+
+void RSScreenCapability::SetName(const std::string &name) { name_ = name; }
+
+void RSScreenCapability::SetType(ScreenInterfaceType type) { type_ = type; }
+
+void RSScreenCapability::SetPhyWidth(uint32_t phyWidth) {
+  phyWidth_ = phyWidth;
 }
 
-void RSScreenCapability::SetName(const std::string& name)
-{
-    name_ = name;
+void RSScreenCapability::SetPhyHeight(uint32_t phyHeight) {
+  phyHeight_ = phyHeight;
 }
 
-void RSScreenCapability::SetType(ScreenInterfaceType type)
-{
-    type_ = type;
+void RSScreenCapability::SetSupportLayers(uint32_t supportLayers) {
+  supportLayers_ = supportLayers;
 }
 
-void RSScreenCapability::SetPhyWidth(uint32_t phyWidth)
-{
-    phyWidth_ = phyWidth;
+void RSScreenCapability::SetVirtualDispCount(uint32_t virtualDispCount) {
+  virtualDispCount_ = virtualDispCount;
 }
 
-void RSScreenCapability::SetPhyHeight(uint32_t phyHeight)
-{
-    phyHeight_ = phyHeight;
+void RSScreenCapability::SetSupportWriteBack(bool supportWriteBack) {
+  supportWriteBack_ = supportWriteBack;
 }
 
-void RSScreenCapability::SetSupportLayers(uint32_t supportLayers)
-{
-    supportLayers_ = supportLayers;
+void RSScreenCapability::SetProps(const std::vector<RSScreenProps> &props) {
+  props_ = props;
 }
 
-void RSScreenCapability::SetVirtualDispCount(uint32_t virtualDispCount)
-{
-    virtualDispCount_ = virtualDispCount;
+const std::string &RSScreenCapability::GetName() const { return name_; }
+
+ScreenInterfaceType RSScreenCapability::GetType() const { return type_; }
+
+uint32_t RSScreenCapability::GetPhyWidth() const { return phyWidth_; }
+
+uint32_t RSScreenCapability::GetPhyHeight() const { return phyHeight_; }
+
+uint32_t RSScreenCapability::GetSupportLayers() const { return supportLayers_; }
+
+uint32_t RSScreenCapability::GetVirtualDispCount() const {
+  return virtualDispCount_;
 }
 
-void RSScreenCapability::SetSupportWriteBack(bool supportWriteBack)
-{
-    supportWriteBack_ = supportWriteBack;
+bool RSScreenCapability::GetSupportWriteBack() const {
+  return supportWriteBack_;
 }
 
-void RSScreenCapability::SetProps(const std::vector<RSScreenProps>& props)
-{
-    props_ = props;
+const std::vector<RSScreenProps> &RSScreenCapability::GetProps() const {
+  return props_;
 }
 
-const std::string& RSScreenCapability::GetName() const
-{
-    return name_;
+bool RSScreenCapability::WriteVector(const std::vector<RSScreenProps> &props,
+                                     Parcel &parcel) const {
+  for (uint32_t propIndex = 0; propIndex < props.size(); propIndex++) {
+    if (!parcel.WriteParcelable(&props[propIndex])) {
+      return false;
+    }
+  }
+  return true;
 }
 
-ScreenInterfaceType RSScreenCapability::GetType() const
-{
-    return type_;
+bool RSScreenCapability::ReadVector(std::vector<RSScreenProps> &unmarProps,
+                                    uint32_t unmarPropCount, Parcel &parcel) {
+  for (uint32_t propIndex = 0; propIndex < unmarPropCount; propIndex++) {
+    sptr<RSScreenProps> itemProp = parcel.ReadParcelable<RSScreenProps>();
+    if (itemProp == nullptr) {
+      return false;
+    } else {
+      unmarProps.push_back(*itemProp);
+    }
+  }
+  return true;
 }
 
-uint32_t RSScreenCapability::GetPhyWidth() const
-{
-    return phyWidth_;
+bool RSScreenCapability::Marshalling(Parcel &parcel) const {
+  if (!parcel.WriteString(name_)) {
+    return false;
+  }
+  if (!parcel.WriteUint32(static_cast<uint32_t>(type_))) {
+    return false;
+  }
+  if (!parcel.WriteUint32(phyWidth_)) {
+    return false;
+  }
+  if (!parcel.WriteUint32(phyHeight_)) {
+    return false;
+  }
+  if (!parcel.WriteUint32(supportLayers_)) {
+    return false;
+  }
+  if (!parcel.WriteUint32(virtualDispCount_)) {
+    return false;
+  }
+  if (!parcel.WriteBool(supportWriteBack_)) {
+    return false;
+  }
+  if (!parcel.WriteUint32(static_cast<uint32_t>(props_.size()))) {
+    return false;
+  }
+  if (!WriteVector(props_, parcel)) {
+    return false;
+  }
+  return true;
 }
 
-uint32_t RSScreenCapability::GetPhyHeight() const
-{
-    return phyHeight_;
+RSScreenCapability *RSScreenCapability::Unmarshalling(Parcel &parcel) {
+  std::string name;
+  uint32_t type;
+  uint32_t phyWidth;
+  uint32_t phyHeight;
+  uint32_t supportLayers;
+  uint32_t virtualDispCount;
+  bool supportWriteBack = false;
+  uint32_t propCount;
+  std::vector<RSScreenProps> props;
+  if (!parcel.ReadString(name)) {
+    return nullptr;
+  }
+  if (!parcel.ReadUint32(type)) {
+    return nullptr;
+  }
+  if (!parcel.ReadUint32(phyWidth)) {
+    return nullptr;
+  }
+  if (!parcel.ReadUint32(phyHeight)) {
+    return nullptr;
+  }
+  if (!parcel.ReadUint32(supportLayers)) {
+    return nullptr;
+  }
+  if (!parcel.ReadUint32(virtualDispCount)) {
+    return nullptr;
+  }
+  if (!parcel.ReadBool(supportWriteBack)) {
+    return nullptr;
+  }
+  if (!parcel.ReadUint32(propCount)) {
+    return nullptr;
+  }
+  if (!ReadVector(props, propCount, parcel)) {
+    return nullptr;
+  }
+  RSScreenCapability *screenCapability = new RSScreenCapability(
+      name, static_cast<ScreenInterfaceType>(type), phyWidth, phyHeight,
+      supportLayers, virtualDispCount, supportWriteBack, props);
+  return screenCapability;
 }
-
-uint32_t RSScreenCapability::GetSupportLayers() const
-{
-    return supportLayers_;
-}
-
-uint32_t RSScreenCapability::GetVirtualDispCount() const
-{
-    return virtualDispCount_;
-}
-
-bool RSScreenCapability::GetSupportWriteBack() const
-{
-    return supportWriteBack_;
-}
-
-const std::vector<RSScreenProps>& RSScreenCapability::GetProps() const
-{
-    return props_;
-}
-
-bool RSScreenCapability::WriteVector(const std::vector<RSScreenProps> &props, Parcel &parcel) const
-{
-    for (uint32_t propIndex = 0; propIndex < props.size(); propIndex++) {
-        if (!parcel.WriteParcelable(&props[propIndex])) {
-            return false;
-        }
-    }
-    return true;
-}
-
-bool RSScreenCapability::ReadVector(std::vector<RSScreenProps> &unmarProps, uint32_t unmarPropCount, Parcel &parcel)
-{
-    for (uint32_t propIndex = 0; propIndex < unmarPropCount; propIndex++) {
-        sptr<RSScreenProps> itemProp = parcel.ReadParcelable<RSScreenProps>();
-        if (itemProp == nullptr) {
-            return false;
-        } else {
-            unmarProps.push_back(*itemProp);
-        }
-    }
-    return true;
-}
-
-bool RSScreenCapability::Marshalling(Parcel &parcel) const
-{
-    if (!parcel.WriteString(name_)) {
-        return false;
-    }
-    if (!parcel.WriteUint32(static_cast<uint32_t>(type_))) {
-        return false;
-    }
-    if (!parcel.WriteUint32(phyWidth_)) {
-        return false;
-    }
-    if (!parcel.WriteUint32(phyHeight_)) {
-        return false;
-    }
-    if (!parcel.WriteUint32(supportLayers_)) {
-        return false;
-    }
-    if (!parcel.WriteUint32(virtualDispCount_)) {
-        return false;
-    }
-    if (!parcel.WriteBool(supportWriteBack_)) {
-        return false;
-    }
-    if (!parcel.WriteUint32(static_cast<uint32_t>(props_.size()))) {
-        return false;
-    }
-    if (!WriteVector(props_, parcel)) {
-        return false;
-    }
-    return true;
-}
-
-RSScreenCapability* RSScreenCapability::Unmarshalling(Parcel &parcel)
-{
-    std::string name;
-    uint32_t type;
-    uint32_t phyWidth;
-    uint32_t phyHeight;
-    uint32_t supportLayers;
-    uint32_t virtualDispCount;
-    bool supportWriteBack = false;
-    uint32_t propCount;
-    std::vector<RSScreenProps> props;
-    if (!parcel.ReadString(name)) {
-        return nullptr;
-    }
-    if (!parcel.ReadUint32(type)) {
-        return nullptr;
-    }
-    if (!parcel.ReadUint32(phyWidth)) {
-        return nullptr;
-    }
-    if (!parcel.ReadUint32(phyHeight)) {
-        return nullptr;
-    }
-    if (!parcel.ReadUint32(supportLayers)) {
-        return nullptr;
-    }
-    if (!parcel.ReadUint32(virtualDispCount)) {
-        return nullptr;
-    }
-    if (!parcel.ReadBool(supportWriteBack)) {
-        return nullptr;
-    }
-    if (!parcel.ReadUint32(propCount)) {
-        return nullptr;
-    }
-    if (!ReadVector(props, propCount, parcel)) {
-        return nullptr;
-    }
-    RSScreenCapability* screenCapability = new RSScreenCapability(name, static_cast<ScreenInterfaceType>(type),
-        phyWidth, phyHeight, supportLayers, virtualDispCount, supportWriteBack, props);
-    return screenCapability;
-}
-}
-}
+} // namespace Rosen
+} // namespace OHOS

@@ -20,34 +20,32 @@
 #include "core/components_v2/inspector/inspector_composed_element.h"
 #include "core/pipeline/base/composed_element.h"
 
-
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT RefreshComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(RefreshComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(RefreshComposedElement, InspectorComposedElement)
 
 public:
-    explicit RefreshComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~RefreshComposedElement() override = default;
+  explicit RefreshComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~RefreshComposedElement() override = default;
 
-    void Dump() override;
+  void Dump() override;
 
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
-    std::string GetRefreshing() const;
-    std::string GetRefreshOffset() const;
-    std::string GetFriction() const;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
+  std::string GetRefreshing() const;
+  std::string GetRefreshOffset() const;
+  std::string GetFriction() const;
 
-    AceType::IdType GetTargetTypeId() const override
-    {
-        return RefreshElement::TypeId();
-    }
+  AceType::IdType GetTargetTypeId() const override {
+    return RefreshElement::TypeId();
+  }
 
-    RefPtr<Element> GetRenderElement() const override
-    {
-        return GetContentElement<RefreshElement>(RefreshElement::TypeId());
-    }
+  RefPtr<Element> GetRenderElement() const override {
+    return GetContentElement<RefreshElement>(RefreshElement::TypeId());
+  }
 };
 
-} // namespace OHOS::Ace
+} // namespace OHOS::Ace::V2
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_REFRESH_COMPOSED_ELEMENT_H

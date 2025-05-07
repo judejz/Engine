@@ -22,81 +22,91 @@
 
 namespace OHOS::Ace::NG {
 class MockParagraph : public Paragraph {
-    DECLARE_ACE_TYPE(MockParagraph, Paragraph);
+  DECLARE_ACE_TYPE(MockParagraph, Paragraph);
 
 public:
-    MockParagraph() = default;
-    ~MockParagraph() override = default;
+  MockParagraph() = default;
+  ~MockParagraph() override = default;
 
-    MOCK_METHOD0(IsValid, bool());
-    MOCK_METHOD0(PopStyle, void());
-    MOCK_METHOD0(Build, void());
-    MOCK_METHOD0(Reset, void());
-    MOCK_METHOD0(GetHeight, float());
-    MOCK_METHOD0(GetTextWidth, float());
-    MOCK_METHOD0(GetLineCount, size_t());
-    MOCK_METHOD0(GetMaxIntrinsicWidth, float());
-    MOCK_METHOD0(DidExceedMaxLines, bool());
-    MOCK_METHOD0(GetLongestLine, float());
-    MOCK_METHOD0(GetLongestLineWithIndent, float());
-    MOCK_METHOD0(GetMaxWidth, float());
-    MOCK_METHOD0(GetAlphabeticBaseline, float());
-    MOCK_METHOD0(GetParagraphText, std::u16string());
-    MOCK_CONST_METHOD0(GetParagraphStyle, const ParagraphStyle&());
-    MOCK_METHOD1(PushStyle, void(const TextStyle& style));
-    MOCK_METHOD1(AddText, void(const std::u16string& text));
-    MOCK_METHOD1(AddSymbol, void(const uint32_t& symbolId));
-    MOCK_METHOD1(Layout, void(float width));
-    MOCK_METHOD1(AddPlaceholder, int32_t(const PlaceholderRun& span));
-    MOCK_METHOD1(GetRectsForPlaceholders, void(std::vector<RectF>& selectedRects));
-    MOCK_METHOD1(SetIndents, void(const std::vector<float>& indents));
-    MOCK_METHOD1(GetCharacterWidth, float(int32_t index));
-    MOCK_METHOD1(SetParagraphSymbolAnimation, void(const RefPtr<FrameNode>& frameNode));
-    MOCK_METHOD1(GetLineMetrics, TextLineMetrics(size_t lineNumber));
-    MOCK_METHOD1(GetGlyphPositionAtCoordinate, PositionWithAffinity(const Offset& offset));
-    MOCK_METHOD2(GetGlyphIndexByCoordinate, int32_t(const Offset& offset, bool isSelectionPos));
-    MOCK_METHOD3(ComputeOffsetForCaretDownstream, bool(int32_t extent, CaretMetricsF& result,
-        bool needLineHighest));
-    MOCK_METHOD3(ComputeOffsetForCaretUpstream, bool(int32_t extent, CaretMetricsF& result,
-        bool needLineHighest));
-    MOCK_METHOD3(GetRectsForRange, void(int32_t start, int32_t end, std::vector<RectF>& selectedRects));
-    MOCK_METHOD3(GetTightRectsForRange, void(int32_t start, int32_t end, std::vector<RectF>& selectedRects));
-    MOCK_METHOD3(Paint, void(RSCanvas& canvas, float x, float y));
+  MOCK_METHOD0(IsValid, bool());
+  MOCK_METHOD0(PopStyle, void());
+  MOCK_METHOD0(Build, void());
+  MOCK_METHOD0(Reset, void());
+  MOCK_METHOD0(GetHeight, float());
+  MOCK_METHOD0(GetTextWidth, float());
+  MOCK_METHOD0(GetLineCount, size_t());
+  MOCK_METHOD0(GetMaxIntrinsicWidth, float());
+  MOCK_METHOD0(DidExceedMaxLines, bool());
+  MOCK_METHOD0(GetLongestLine, float());
+  MOCK_METHOD0(GetLongestLineWithIndent, float());
+  MOCK_METHOD0(GetMaxWidth, float());
+  MOCK_METHOD0(GetAlphabeticBaseline, float());
+  MOCK_METHOD0(GetParagraphText, std::u16string());
+  MOCK_CONST_METHOD0(GetParagraphStyle, const ParagraphStyle &());
+  MOCK_METHOD1(PushStyle, void(const TextStyle &style));
+  MOCK_METHOD1(AddText, void(const std::u16string &text));
+  MOCK_METHOD1(AddSymbol, void(const uint32_t &symbolId));
+  MOCK_METHOD1(Layout, void(float width));
+  MOCK_METHOD1(AddPlaceholder, int32_t(const PlaceholderRun &span));
+  MOCK_METHOD1(GetRectsForPlaceholders,
+               void(std::vector<RectF> &selectedRects));
+  MOCK_METHOD1(SetIndents, void(const std::vector<float> &indents));
+  MOCK_METHOD1(GetCharacterWidth, float(int32_t index));
+  MOCK_METHOD1(SetParagraphSymbolAnimation,
+               void(const RefPtr<FrameNode> &frameNode));
+  MOCK_METHOD1(GetLineMetrics, TextLineMetrics(size_t lineNumber));
+  MOCK_METHOD1(GetGlyphPositionAtCoordinate,
+               PositionWithAffinity(const Offset &offset));
+  MOCK_METHOD2(GetGlyphIndexByCoordinate,
+               int32_t(const Offset &offset, bool isSelectionPos));
+  MOCK_METHOD3(ComputeOffsetForCaretDownstream,
+               bool(int32_t extent, CaretMetricsF &result,
+                    bool needLineHighest));
+  MOCK_METHOD3(ComputeOffsetForCaretUpstream,
+               bool(int32_t extent, CaretMetricsF &result,
+                    bool needLineHighest));
+  MOCK_METHOD3(GetRectsForRange, void(int32_t start, int32_t end,
+                                      std::vector<RectF> &selectedRects));
+  MOCK_METHOD3(GetTightRectsForRange, void(int32_t start, int32_t end,
+                                           std::vector<RectF> &selectedRects));
+  MOCK_METHOD3(Paint, void(RSCanvas &canvas, float x, float y));
 #ifndef USE_ROSEN_DRAWING
-    MOCK_METHOD3(Paint, void(SkCanvas* skCanvas, float x, float y));
+  MOCK_METHOD3(Paint, void(SkCanvas *skCanvas, float x, float y));
 #endif
-    MOCK_METHOD3(GetWordBoundary, bool(int32_t offset, int32_t& start, int32_t& end));
+  MOCK_METHOD3(GetWordBoundary,
+               bool(int32_t offset, int32_t &start, int32_t &end));
 
-    bool CalcCaretMetricsByPosition(
-        int32_t extent, CaretMetricsF& caretCaretMetric, TextAffinity textAffinity, bool needLineHighest) override
-    {
-        return false;
-    }
+  bool CalcCaretMetricsByPosition(int32_t extent,
+                                  CaretMetricsF &caretCaretMetric,
+                                  TextAffinity textAffinity,
+                                  bool needLineHighest) override {
+    return false;
+  }
 
-    bool CalcCaretMetricsByPosition(int32_t extent, CaretMetricsF& caretCaretMetric, const OffsetF& lastTouchOffsetF,
-        TextAffinity& textAffinity) override
-    {
-        return false;
-    }
+  bool CalcCaretMetricsByPosition(int32_t extent,
+                                  CaretMetricsF &caretCaretMetric,
+                                  const OffsetF &lastTouchOffsetF,
+                                  TextAffinity &textAffinity) override {
+    return false;
+  }
 
-    LineMetrics GetLineMetricsByRectF(RectF& rect) override
-    {
-        LineMetrics lineMetrics;
-        return lineMetrics;
-    }
-    
-    bool GetLineMetricsByCoordinate(const Offset& offset, LineMetrics& lineMetrics) override
-    {
-        return true;
-    }
+  LineMetrics GetLineMetricsByRectF(RectF &rect) override {
+    LineMetrics lineMetrics;
+    return lineMetrics;
+  }
 
-    void UpdateColor(size_t from, size_t to, const Color& color) override;
+  bool GetLineMetricsByCoordinate(const Offset &offset,
+                                  LineMetrics &lineMetrics) override {
+    return true;
+  }
 
-    static RefPtr<MockParagraph> GetOrCreateMockParagraph();
-    static void TearDown();
+  void UpdateColor(size_t from, size_t to, const Color &color) override;
 
-    static RefPtr<MockParagraph> paragraph_;
-    static bool enabled_;
+  static RefPtr<MockParagraph> GetOrCreateMockParagraph();
+  static void TearDown();
+
+  static RefPtr<MockParagraph> paragraph_;
+  static bool enabled_;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_TEST_MOCK_CORE_RENDER_MOCK_PARAGRAPH_H

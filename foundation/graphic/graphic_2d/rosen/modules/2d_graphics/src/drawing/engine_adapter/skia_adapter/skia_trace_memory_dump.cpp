@@ -19,75 +19,75 @@
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
-SkiaTraceMemoryDump::SkiaTraceMemoryDump(const char* categoryKey, bool itemizeType)
+SkiaTraceMemoryDump::SkiaTraceMemoryDump(const char *categoryKey,
+                                         bool itemizeType)
     : TraceMemoryDumpImpl(categoryKey, itemizeType),
-      skiaMemoryTrace_(std::make_shared<SkiaMemoryTracer>(categoryKey, itemizeType)) {}
+      skiaMemoryTrace_(
+          std::make_shared<SkiaMemoryTracer>(categoryKey, itemizeType)) {}
 
-void SkiaTraceMemoryDump::DumpNumericValue(const char* dumpName,
-    const char* valueName, const char* units, uint64_t value)
-{
-    if (skiaMemoryTrace_ == nullptr) {
-        LOGD("SkiaTraceMemoryDump::DumpNumericValue, skiaMemoryTrace_ is nullptr");
-        return;
-    }
+void SkiaTraceMemoryDump::DumpNumericValue(const char *dumpName,
+                                           const char *valueName,
+                                           const char *units, uint64_t value) {
+  if (skiaMemoryTrace_ == nullptr) {
+    LOGD("SkiaTraceMemoryDump::DumpNumericValue, skiaMemoryTrace_ is nullptr");
+    return;
+  }
 
-    skiaMemoryTrace_->dumpNumericValue(dumpName, valueName, units, value);
+  skiaMemoryTrace_->dumpNumericValue(dumpName, valueName, units, value);
 }
 
-void SkiaTraceMemoryDump::DumpStringValue(const char* dumpName, const char* valueName, const char* value)
-{
-    if (skiaMemoryTrace_ == nullptr) {
-        LOGD("SkiaTraceMemoryDump::DumpStringValue, skiaMemoryTrace_ is nullptr");
-        return;
-    }
+void SkiaTraceMemoryDump::DumpStringValue(const char *dumpName,
+                                          const char *valueName,
+                                          const char *value) {
+  if (skiaMemoryTrace_ == nullptr) {
+    LOGD("SkiaTraceMemoryDump::DumpStringValue, skiaMemoryTrace_ is nullptr");
+    return;
+  }
 
-    skiaMemoryTrace_->dumpStringValue(dumpName, valueName, value);
+  skiaMemoryTrace_->dumpStringValue(dumpName, valueName, value);
 }
 
-void SkiaTraceMemoryDump::LogOutput(OHOS::Rosen::DfxString& log)
-{
-    if (skiaMemoryTrace_ == nullptr) {
-        LOGD("SkiaTraceMemoryDump::LogOutput, skiaMemoryTrace_ is nullptr");
-        return;
-    }
+void SkiaTraceMemoryDump::LogOutput(OHOS::Rosen::DfxString &log) {
+  if (skiaMemoryTrace_ == nullptr) {
+    LOGD("SkiaTraceMemoryDump::LogOutput, skiaMemoryTrace_ is nullptr");
+    return;
+  }
 
-    skiaMemoryTrace_->LogOutput(log);
+  skiaMemoryTrace_->LogOutput(log);
 }
 
-void SkiaTraceMemoryDump::LogTotals(OHOS::Rosen::DfxString& log)
-{
-    if (skiaMemoryTrace_ == nullptr) {
-        LOGD("SkiaTraceMemoryDump::LogTotals, skiaMemoryTrace_ is nullptr");
-        return;
-    }
+void SkiaTraceMemoryDump::LogTotals(OHOS::Rosen::DfxString &log) {
+  if (skiaMemoryTrace_ == nullptr) {
+    LOGD("SkiaTraceMemoryDump::LogTotals, skiaMemoryTrace_ is nullptr");
+    return;
+  }
 
-    skiaMemoryTrace_->LogTotals(log);
-}
-
-float SkiaTraceMemoryDump::GetGpuMemorySizeInMB()
-{
-    if (skiaMemoryTrace_ == nullptr) {
-        LOGD("SkiaTraceMemoryDump::GetGpuMemorySizeInMB, skiaMemoryTrace_ is nullptr");
-        return 0.0f;
-    }
-
-    return skiaMemoryTrace_->GetGpuMemorySizeInMB();
+  skiaMemoryTrace_->LogTotals(log);
 }
 
-float SkiaTraceMemoryDump::GetGLMemorySize()
-{
-    if (skiaMemoryTrace_ == nullptr) {
-        LOGD("SkiaTraceMemoryDump::GetGLMemorySize, skiaMemoryTrace_ is nullptr");
-        return 0.0f;
-    }
+float SkiaTraceMemoryDump::GetGpuMemorySizeInMB() {
+  if (skiaMemoryTrace_ == nullptr) {
+    LOGD("SkiaTraceMemoryDump::GetGpuMemorySizeInMB, skiaMemoryTrace_ is "
+         "nullptr");
+    return 0.0f;
+  }
 
-    return skiaMemoryTrace_->GetGLMemorySize();
+  return skiaMemoryTrace_->GetGpuMemorySizeInMB();
 }
 
-std::shared_ptr<SkiaMemoryTracer> SkiaTraceMemoryDump::GetTraceMemoryDump() const
-{
-    return skiaMemoryTrace_;
+float SkiaTraceMemoryDump::GetGLMemorySize() {
+  if (skiaMemoryTrace_ == nullptr) {
+    LOGD("SkiaTraceMemoryDump::GetGLMemorySize, skiaMemoryTrace_ is nullptr");
+    return 0.0f;
+  }
+
+  return skiaMemoryTrace_->GetGLMemorySize();
 }
+
+std::shared_ptr<SkiaMemoryTracer>
+SkiaTraceMemoryDump::GetTraceMemoryDump() const {
+  return skiaMemoryTrace_;
 }
-}
-}
+} // namespace Drawing
+} // namespace Rosen
+} // namespace OHOS

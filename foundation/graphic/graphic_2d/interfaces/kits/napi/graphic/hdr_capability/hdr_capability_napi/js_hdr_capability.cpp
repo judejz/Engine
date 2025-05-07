@@ -21,23 +21,23 @@
 
 namespace OHOS {
 namespace HdrCapability {
-void JsHdrCapability::Finalizer(napi_env env, void* data, void* hint)
-{
-    std::unique_ptr<JsHdrCapability>(static_cast<JsHdrCapability*>(data));
+void JsHdrCapability::Finalizer(napi_env env, void *data, void *hint) {
+  std::unique_ptr<JsHdrCapability>(static_cast<JsHdrCapability *>(data));
 }
 
-napi_value JsHdrCapabilityInit(napi_env env, napi_value exportObj)
-{
-    if (env == nullptr || exportObj == nullptr) {
-        HCLOGE("[NAPI]JsHdrCapabilityInit engine or exportObj is nullptr");
-        return nullptr;
-    }
+napi_value JsHdrCapabilityInit(napi_env env, napi_value exportObj) {
+  if (env == nullptr || exportObj == nullptr) {
+    HCLOGE("[NAPI]JsHdrCapabilityInit engine or exportObj is nullptr");
+    return nullptr;
+  }
 
-    std::unique_ptr<JsHdrCapability> jsHdrCapability = std::make_unique<JsHdrCapability>();
-    napi_wrap(env, exportObj, jsHdrCapability.release(), JsHdrCapability::Finalizer, nullptr, nullptr);
-    auto valueHDRFormat = HDRFormatInit(env);
-    napi_set_named_property(env, exportObj, "HDRFormat", valueHDRFormat);
-    return exportObj;
+  std::unique_ptr<JsHdrCapability> jsHdrCapability =
+      std::make_unique<JsHdrCapability>();
+  napi_wrap(env, exportObj, jsHdrCapability.release(),
+            JsHdrCapability::Finalizer, nullptr, nullptr);
+  auto valueHDRFormat = HDRFormatInit(env);
+  napi_set_named_property(env, exportObj, "HDRFormat", valueHDRFormat);
+  return exportObj;
 }
-}  // namespace HdrCapability
-}  // namespace OHOS
+} // namespace HdrCapability
+} // namespace OHOS

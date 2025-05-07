@@ -26,89 +26,88 @@
 namespace OHOS::Ace {
 
 class RenderSwitch : public RenderCheckable {
-    DECLARE_ACE_TYPE(RenderSwitch, RenderCheckable);
+  DECLARE_ACE_TYPE(RenderSwitch, RenderCheckable);
 
 public:
-    RenderSwitch() = default;
-    ~RenderSwitch() override;
+  RenderSwitch() = default;
+  ~RenderSwitch() override;
 
-    static RefPtr<RenderNode> Create();
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
+  static RefPtr<RenderNode> Create();
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
 
-    void HandleClick() override;
-    void HandleDragStart(const Offset& updatePoint);
-    void HandleDragUpdate(const Offset& updatePoint);
-    void HandleDragEnd(const Offset& updatePoint);
-    void OnDrag(const Offset& updatePoint);
-    void UpdatePointPosition(const Offset& updatePoint);
-    void OpenSwitch();
-    void CloseSwitch();
+  void HandleClick() override;
+  void HandleDragStart(const Offset &updatePoint);
+  void HandleDragUpdate(const Offset &updatePoint);
+  void HandleDragEnd(const Offset &updatePoint);
+  void OnDrag(const Offset &updatePoint);
+  void UpdatePointPosition(const Offset &updatePoint);
+  void OpenSwitch();
+  void CloseSwitch();
 
-    virtual Size CalculateTextSize(const std::string& text, RefPtr<RenderText>& renderText) = 0;
-    void PaintText(const Offset& textOffset, RenderContext& context) const;
+  virtual Size CalculateTextSize(const std::string &text,
+                                 RefPtr<RenderText> &renderText) = 0;
+  void PaintText(const Offset &textOffset, RenderContext &context) const;
 
-    void InitCurrentPointPosition();
-    RefPtr<SwitchComponent> GetSwitchComponent() const
-    {
-        return component_;
-    }
+  void InitCurrentPointPosition();
+  RefPtr<SwitchComponent> GetSwitchComponent() const { return component_; }
 
-    std::string ProvideRestoreInfo() override;
+  std::string ProvideRestoreInfo() override;
 
 protected:
-    void UpdateRenderText(const RefPtr<SwitchComponent>& component);
-    void InitRenderText();
-    void HandleDrag();
-    void UpdateAnimation();
-    void OnAnimationStop();
-    void UpdateAccessibilityAttr();
+  void UpdateRenderText(const RefPtr<SwitchComponent> &component);
+  void InitRenderText();
+  void HandleDrag();
+  void UpdateAnimation();
+  void OnAnimationStop();
+  void UpdateAccessibilityAttr();
 #ifndef WEARABLE_PRODUCT
-    void PrepareMultiModalEvent();
-    bool SubscribeMultiModal();
-    bool UnSubscribeMultiModal();
+  void PrepareMultiModalEvent();
+  bool SubscribeMultiModal();
+  bool UnSubscribeMultiModal();
 #endif
-    // switch attributes
-    bool oldChecked_ = true;
-    bool needReverse_ = false;
-    Dimension pointPadding_ = 0.0_px;
-    double pointRadius_ = 0.0;
-    double pointPositionDelta_ = 0.0;
-    double dragStartPosition_ = 0.0;
-    double currentPointOriginX_ = 0.0;
-    Size rawPointSize_;
-    Size switchSize_;
+  // switch attributes
+  bool oldChecked_ = true;
+  bool needReverse_ = false;
+  Dimension pointPadding_ = 0.0_px;
+  double pointRadius_ = 0.0;
+  double pointPositionDelta_ = 0.0;
+  double dragStartPosition_ = 0.0;
+  double currentPointOriginX_ = 0.0;
+  Size rawPointSize_;
+  Size switchSize_;
 
-    // text attributes
-    bool showText_ = false;
-    Dimension pointTextPadding_ = 0.0_vp;
-    std::string textOn_ = "On";
-    std::string textOff_ = "Off";
-    TextStyle textStyle_;
-    RefPtr<RenderText> renderTextOn_;
-    RefPtr<RenderText> renderTextOff_;
-    Size textOnSize_;
-    Size textOffSize_;
-    Color textColorOn_ = Color::BLACK;
-    Color textColorOff_ = Color::BLACK;
-    RefPtr<TextComponent> textOnComponent_;
-    RefPtr<TextComponent> textOffComponent_;
+  // text attributes
+  bool showText_ = false;
+  Dimension pointTextPadding_ = 0.0_vp;
+  std::string textOn_ = "On";
+  std::string textOff_ = "Off";
+  TextStyle textStyle_;
+  RefPtr<RenderText> renderTextOn_;
+  RefPtr<RenderText> renderTextOff_;
+  Size textOnSize_;
+  Size textOffSize_;
+  Color textColorOn_ = Color::BLACK;
+  Color textColorOff_ = Color::BLACK;
+  RefPtr<TextComponent> textOnComponent_;
+  RefPtr<TextComponent> textOffComponent_;
 #ifndef WEARABLE_PRODUCT
-    bool isSubscribeMultimodal_ = false;
-    VoiceEvent switchEvent_;
-    WeakPtr<MultiModalScene> multiModalScene_;
-    MultimodalEventCallback multimodalSwitchEvent_;
+  bool isSubscribeMultimodal_ = false;
+  VoiceEvent switchEvent_;
+  WeakPtr<MultiModalScene> multiModalScene_;
+  MultimodalEventCallback multimodalSwitchEvent_;
 #endif
-    // animation control
-    RefPtr<Animator> controller_;
-    RefPtr<CurveAnimation<double>> translate_;
-    bool isSwitchDuringAnimation_ = false;
-    RefPtr<SwitchComponent> component_;
+  // animation control
+  RefPtr<Animator> controller_;
+  RefPtr<CurveAnimation<double>> translate_;
+  bool isSwitchDuringAnimation_ = false;
+  RefPtr<SwitchComponent> component_;
 
-    bool isDragging = false;
+  bool isDragging = false;
+
 private:
-    void SetAccessibilityClickImpl();
-    void ApplyRestoreInfo();
+  void SetAccessibilityClickImpl();
+  void ApplyRestoreInfo();
 };
 
 } // namespace OHOS::Ace

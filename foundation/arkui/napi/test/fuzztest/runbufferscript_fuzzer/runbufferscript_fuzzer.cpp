@@ -21,66 +21,61 @@ using namespace panda;
 using namespace panda::ecmascript;
 using panda::RuntimeOption;
 
-
 #define MAXBYTELEN sizeof(uint32_t)
 
 class Engine {
 public:
-    Engine()
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        vm_ = JSNApi::CreateJSVM(option);
-        arkNativeEngine_ = new ArkNativeEngine(vm_, nullptr);
-    }
+  Engine() {
+    RuntimeOption option;
+    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+    vm_ = JSNApi::CreateJSVM(option);
+    arkNativeEngine_ = new ArkNativeEngine(vm_, nullptr);
+  }
 
-    void RunBufferScript(std::vector<uint8_t>& buffer)
-    {
-        arkNativeEngine_->RunBufferScript(buffer);
-    }
+  void RunBufferScript(std::vector<uint8_t> &buffer) {
+    arkNativeEngine_->RunBufferScript(buffer);
+  }
 
-    ~Engine()
-    {
-        if (arkNativeEngine_ != nullptr) {
-            delete arkNativeEngine_;
-            arkNativeEngine_ = nullptr;
-        }
-        if (vm_ != nullptr) {
-            JSNApi::DestroyJSVM(vm_);
-            vm_ = nullptr;
-        }
+  ~Engine() {
+    if (arkNativeEngine_ != nullptr) {
+      delete arkNativeEngine_;
+      arkNativeEngine_ = nullptr;
     }
+    if (vm_ != nullptr) {
+      JSNApi::DestroyJSVM(vm_);
+      vm_ = nullptr;
+    }
+  }
+
 private:
-    EcmaVM* vm_ {nullptr};
-    ArkNativeEngine* arkNativeEngine_ {nullptr};
+  EcmaVM *vm_{nullptr};
+  ArkNativeEngine *arkNativeEngine_{nullptr};
 };
 
 static Engine g_nativeEngine;
 
 namespace OHOS {
-    void RunBufferScriptFuzzTest(const uint8_t* data, size_t size)
-    {
-        if (size <= 0) {
-            return;
-        }
-        double input = 0;
-        if (size > MAXBYTELEN) {
-            size = MAXBYTELEN;
-        }
-        if (memcpy_s(&input, MAXBYTELEN, data, size) != 0) {
-            std::cout << "memcpy_s failed!" << std::endl;
-            UNREACHABLE();
-        }
+void RunBufferScriptFuzzTest(const uint8_t *data, size_t size) {
+  if (size <= 0) {
+    return;
+  }
+  double input = 0;
+  if (size > MAXBYTELEN) {
+    size = MAXBYTELEN;
+  }
+  if (memcpy_s(&input, MAXBYTELEN, data, size) != 0) {
+    std::cout << "memcpy_s failed!" << std::endl;
+    UNREACHABLE();
+  }
 
-        std::vector<uint8_t> vec(size, *data);
-        g_nativeEngine.RunBufferScript(vec);
-    }
+  std::vector<uint8_t> vec(size, *data);
+  g_nativeEngine.RunBufferScript(vec);
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::RunBufferScriptFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::RunBufferScriptFuzzTest(data, size);
+  return 0;
 }

@@ -22,18 +22,21 @@
 namespace OHOS::Ace::NG {
 
 class SvgPattern : public SvgQuote {
-    DECLARE_ACE_TYPE(SvgPattern, SvgQuote);
+  DECLARE_ACE_TYPE(SvgPattern, SvgQuote);
 
 public:
-    SvgPattern();
-    ~SvgPattern() override = default;
-    static RefPtr<SvgNode> Create();
-    void OnDrawTraversedBefore(RSCanvas& canvas, const Size& viewPort, const std::optional<Color>& color) override;
-    void OnDrawTraversedAfter(RSCanvas& canvas, const Size& viewPort, const std::optional<Color>& color) override;
-    bool ParseAndSetSpecializedAttr(const std::string& name, const std::string& value) override;
+  SvgPattern();
+  ~SvgPattern() override = default;
+  static RefPtr<SvgNode> Create();
+  void OnDrawTraversedBefore(RSCanvas &canvas, const Size &viewPort,
+                             const std::optional<Color> &color) override;
+  void OnDrawTraversedAfter(RSCanvas &canvas, const Size &viewPort,
+                            const std::optional<Color> &color) override;
+  bool ParseAndSetSpecializedAttr(const std::string &name,
+                                  const std::string &value) override;
 
 private:
-    SvgPatternAttribute patternAttr_;
+  SvgPatternAttribute patternAttr_;
 };
 
 } // namespace OHOS::Ace::NG

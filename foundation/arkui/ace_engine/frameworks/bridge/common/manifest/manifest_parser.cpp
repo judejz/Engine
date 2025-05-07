@@ -21,50 +21,45 @@ ManifestParser::ManifestParser()
     : manifestAppInfo_(Referenced::MakeRefPtr<ManifestAppInfo>()),
       manifestRouter_(Referenced::MakeRefPtr<ManifestRouter>()),
       manifestWidget_(Referenced::MakeRefPtr<ManifestWidgetGroup>()),
-      manifestWindow_(Referenced::MakeRefPtr<ManifestWindow>())
-{}
+      manifestWindow_(Referenced::MakeRefPtr<ManifestWindow>()) {}
 
-const RefPtr<ManifestAppInfo>& ManifestParser::GetAppInfo() const
-{
-    return manifestAppInfo_;
+const RefPtr<ManifestAppInfo> &ManifestParser::GetAppInfo() const {
+  return manifestAppInfo_;
 }
 
-const RefPtr<ManifestRouter>& ManifestParser::GetRouter() const
-{
-    return manifestRouter_;
+const RefPtr<ManifestRouter> &ManifestParser::GetRouter() const {
+  return manifestRouter_;
 }
 
-const RefPtr<ManifestWidgetGroup>& ManifestParser::GetWidget() const
-{
-    return manifestWidget_;
+const RefPtr<ManifestWidgetGroup> &ManifestParser::GetWidget() const {
+  return manifestWidget_;
 }
 
-WindowConfig& ManifestParser::GetWindowConfig()
-{
-    return manifestWindow_->GetWindowConfig();
+WindowConfig &ManifestParser::GetWindowConfig() {
+  return manifestWindow_->GetWindowConfig();
 }
 
-void ManifestParser::Parse(const std::string& contents)
-{
-    auto rootJson = JsonUtil::ParseJsonString(contents);
-    if (!rootJson || !rootJson->IsValid()) {
-        return;
+void ManifestParser::Parse(const std::string &contents) {
+  auto rootJson = JsonUtil::ParseJsonString(contents);
+  if (!rootJson || !rootJson->IsValid()) {
+    return;
+  }
+  manifestAppInfo_->AppInfoParse(rootJson);
+  manifestRouter_->RouterParse(rootJson);
+  manifestWidget_->WidgetParse(rootJson);
+  manifestWindow_->WindowParse(rootJson);
+  webFeature_ = rootJson->GetBool("webFeature", false);
+  auto deviceTypes = rootJson->GetValue("deviceType");
+  if (deviceTypes && deviceTypes->IsArray()) {
+    for (int32_t index = 0; index < deviceTypes->GetArraySize(); ++index) {
+      auto device = deviceTypes->GetArrayItem(index);
+      if (device && device->IsString() &&
+          device->GetString() == "liteWearable") {
+        useLiteStyle_ = true;
+        break;
+      }
     }
-    manifestAppInfo_->AppInfoParse(rootJson);
-    manifestRouter_->RouterParse(rootJson);
-    manifestWidget_->WidgetParse(rootJson);
-    manifestWindow_->WindowParse(rootJson);
-    webFeature_ = rootJson->GetBool("webFeature", false);
-    auto deviceTypes = rootJson->GetValue("deviceType");
-    if (deviceTypes && deviceTypes->IsArray()) {
-        for (int32_t index = 0; index < deviceTypes->GetArraySize(); ++index) {
-            auto device = deviceTypes->GetArrayItem(index);
-            if (device && device->IsString() && device->GetString() == "liteWearable") {
-                useLiteStyle_ = true;
-                break;
-            }
-        }
-    }
+  }
 }
 
 void ManifestParser::Printer() {}

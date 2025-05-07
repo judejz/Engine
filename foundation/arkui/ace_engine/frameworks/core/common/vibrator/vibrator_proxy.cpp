@@ -21,17 +21,16 @@ VibratorProxy::VibratorProxy() = default;
 
 VibratorProxy::~VibratorProxy() = default;
 
-void VibratorProxy::SetDelegate(std::unique_ptr<VibratorInterface>&& delegate)
-{
-    delegate_ = std::move(delegate);
+void VibratorProxy::SetDelegate(std::unique_ptr<VibratorInterface> &&delegate) {
+  delegate_ = std::move(delegate);
 }
 
-RefPtr<Vibrator> VibratorProxy::GetVibrator(const RefPtr<TaskExecutor>& taskExecutor)
-{
-    if (!delegate_) {
-        return nullptr;
-    }
-    return delegate_->GetVibrator(taskExecutor);
+RefPtr<Vibrator>
+VibratorProxy::GetVibrator(const RefPtr<TaskExecutor> &taskExecutor) {
+  if (!delegate_) {
+    return nullptr;
+  }
+  return delegate_->GetVibrator(taskExecutor);
 }
 
 } // namespace OHOS::Ace

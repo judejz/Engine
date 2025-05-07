@@ -29,34 +29,39 @@ constexpr int IDLE_FPS = 60;
 
 class HgmEnergyConsumptionPolicyTest : public testing::Test {
 public:
-    static void SetUpTestCase() {}
-    static void TearDownTestCase() {}
-    void SetUp() {}
-    void TearDown() {}
-    void SetConfigEnable(std::string isEnable);
-    void SetIdleStateEnable(bool isIdle);
+  static void SetUpTestCase() {}
+  static void TearDownTestCase() {}
+  void SetUp() {}
+  void TearDown() {}
+  void SetConfigEnable(std::string isEnable);
+  void SetIdleStateEnable(bool isIdle);
 };
 
-void HgmEnergyConsumptionPolicyTest::SetConfigEnable(std::string isEnable)
-{
-    std::unordered_map<std::string, std::string> animationPowerConfig = {
-        { "animation_energy_assurance_enable", isEnable },
-        { "animation_idle_fps", "60" },
-        { "animation_idle_duration", "2000" } };
-    std::unordered_map<std::string, std::string> uiPowerConfig = { { "ui_animation", "30" }, { "display_sync", "31" },
-    { "ace_component", "32" }, { "display_soloist", "33" } };
+void HgmEnergyConsumptionPolicyTest::SetConfigEnable(std::string isEnable) {
+  std::unordered_map<std::string, std::string> animationPowerConfig = {
+      {"animation_energy_assurance_enable", isEnable},
+      {"animation_idle_fps", "60"},
+      {"animation_idle_duration", "2000"}};
+  std::unordered_map<std::string, std::string> uiPowerConfig = {
+      {"ui_animation", "30"},
+      {"display_sync", "31"},
+      {"ace_component", "32"},
+      {"display_soloist", "33"}};
 
-    HgmEnergyConsumptionPolicy::Instance().SetEnergyConsumptionConfig(animationPowerConfig);
-    if (isEnable != "true") {
-        uiPowerConfig.clear();
-    }
-    HgmEnergyConsumptionPolicy::Instance().SetUiEnergyConsumptionConfig(uiPowerConfig);
+  HgmEnergyConsumptionPolicy::Instance().SetEnergyConsumptionConfig(
+      animationPowerConfig);
+  if (isEnable != "true") {
+    uiPowerConfig.clear();
+  }
+  HgmEnergyConsumptionPolicy::Instance().SetUiEnergyConsumptionConfig(
+      uiPowerConfig);
 }
 
-void HgmEnergyConsumptionPolicyTest::SetIdleStateEnable(bool isIdle)
-{
-    HgmEnergyConsumptionPolicy::Instance().SetAnimationEnergyConsumptionAssuranceMode(isIdle);
-    HgmEnergyConsumptionPolicy::Instance().SetUiEnergyConsumptionAssuranceMode(isIdle);
+void HgmEnergyConsumptionPolicyTest::SetIdleStateEnable(bool isIdle) {
+  HgmEnergyConsumptionPolicy::Instance()
+      .SetAnimationEnergyConsumptionAssuranceMode(isIdle);
+  HgmEnergyConsumptionPolicy::Instance().SetUiEnergyConsumptionAssuranceMode(
+      isIdle);
 }
 
 /**
@@ -65,9 +70,9 @@ void HgmEnergyConsumptionPolicyTest::SetIdleStateEnable(bool isIdle)
  * @tc.type: FUNC
  * @tc.require: issuesIA96Q3
  */
-HWTEST_F(HgmEnergyConsumptionPolicyTest, SetEnergyConsumptionConfigTest1, TestSize.Level1)
-{
-    SetConfigEnable("true");
+HWTEST_F(HgmEnergyConsumptionPolicyTest, SetEnergyConsumptionConfigTest1,
+         TestSize.Level1) {
+  SetConfigEnable("true");
 }
 
 /**
@@ -76,9 +81,9 @@ HWTEST_F(HgmEnergyConsumptionPolicyTest, SetEnergyConsumptionConfigTest1, TestSi
  * @tc.type: FUNC
  * @tc.require: issuesIA96Q3
  */
-HWTEST_F(HgmEnergyConsumptionPolicyTest, SetEnergyConsumptionConfigTest2, TestSize.Level1)
-{
-    SetConfigEnable("false");
+HWTEST_F(HgmEnergyConsumptionPolicyTest, SetEnergyConsumptionConfigTest2,
+         TestSize.Level1) {
+  SetConfigEnable("false");
 }
 
 /**
@@ -87,11 +92,11 @@ HWTEST_F(HgmEnergyConsumptionPolicyTest, SetEnergyConsumptionConfigTest2, TestSi
  * @tc.type: FUNC
  * @tc.require: issuesIA96Q3
  */
-HWTEST_F(HgmEnergyConsumptionPolicyTest, SetEnergyConsumptionAssuranceModeTest1, TestSize.Level1)
-{
-    SetConfigEnable("true");
-    SetIdleStateEnable(true);
-    SetIdleStateEnable(false);
+HWTEST_F(HgmEnergyConsumptionPolicyTest, SetEnergyConsumptionAssuranceModeTest1,
+         TestSize.Level1) {
+  SetConfigEnable("true");
+  SetIdleStateEnable(true);
+  SetIdleStateEnable(false);
 }
 
 /**
@@ -100,11 +105,11 @@ HWTEST_F(HgmEnergyConsumptionPolicyTest, SetEnergyConsumptionAssuranceModeTest1,
  * @tc.type: FUNC
  * @tc.require: issuesIA96Q3
  */
-HWTEST_F(HgmEnergyConsumptionPolicyTest, SetEnergyConsumptionAssuranceModeTest2, TestSize.Level1)
-{
-    SetConfigEnable("true");
-    SetIdleStateEnable(true);
-    SetIdleStateEnable(true);
+HWTEST_F(HgmEnergyConsumptionPolicyTest, SetEnergyConsumptionAssuranceModeTest2,
+         TestSize.Level1) {
+  SetConfigEnable("true");
+  SetIdleStateEnable(true);
+  SetIdleStateEnable(true);
 }
 
 /**
@@ -113,11 +118,11 @@ HWTEST_F(HgmEnergyConsumptionPolicyTest, SetEnergyConsumptionAssuranceModeTest2,
  * @tc.type: FUNC
  * @tc.require: issuesIA96Q3
  */
-HWTEST_F(HgmEnergyConsumptionPolicyTest, SetEnergyConsumptionAssuranceModeTest3, TestSize.Level1)
-{
-    SetConfigEnable("false");
-    SetIdleStateEnable(false);
-    SetIdleStateEnable(true);
+HWTEST_F(HgmEnergyConsumptionPolicyTest, SetEnergyConsumptionAssuranceModeTest3,
+         TestSize.Level1) {
+  SetConfigEnable("false");
+  SetIdleStateEnable(false);
+  SetIdleStateEnable(true);
 }
 
 /**
@@ -126,12 +131,12 @@ HWTEST_F(HgmEnergyConsumptionPolicyTest, SetEnergyConsumptionAssuranceModeTest3,
  * @tc.type: FUNC
  * @tc.require: issuesIA96Q3
  */
-HWTEST_F(HgmEnergyConsumptionPolicyTest, StatisticAnimationTimeTest1, TestSize.Level1)
-{
-    SetConfigEnable("false");
-    SetIdleStateEnable(false);
-    uint64_t currentTime = 1719544264071;
-    HgmEnergyConsumptionPolicy::Instance().StatisticAnimationTime(currentTime);
+HWTEST_F(HgmEnergyConsumptionPolicyTest, StatisticAnimationTimeTest1,
+         TestSize.Level1) {
+  SetConfigEnable("false");
+  SetIdleStateEnable(false);
+  uint64_t currentTime = 1719544264071;
+  HgmEnergyConsumptionPolicy::Instance().StatisticAnimationTime(currentTime);
 }
 
 /**
@@ -140,12 +145,12 @@ HWTEST_F(HgmEnergyConsumptionPolicyTest, StatisticAnimationTimeTest1, TestSize.L
  * @tc.type: FUNC
  * @tc.require: issuesIA96Q3
  */
-HWTEST_F(HgmEnergyConsumptionPolicyTest, StatisticAnimationTimeTest2, TestSize.Level1)
-{
-    SetConfigEnable("true");
-    SetIdleStateEnable(false);
-    uint64_t currentTime = 1719544264071;
-    HgmEnergyConsumptionPolicy::Instance().StatisticAnimationTime(currentTime);
+HWTEST_F(HgmEnergyConsumptionPolicyTest, StatisticAnimationTimeTest2,
+         TestSize.Level1) {
+  SetConfigEnable("true");
+  SetIdleStateEnable(false);
+  uint64_t currentTime = 1719544264071;
+  HgmEnergyConsumptionPolicy::Instance().StatisticAnimationTime(currentTime);
 }
 
 /**
@@ -154,12 +159,12 @@ HWTEST_F(HgmEnergyConsumptionPolicyTest, StatisticAnimationTimeTest2, TestSize.L
  * @tc.type: FUNC
  * @tc.require: issuesIA96Q3
  */
-HWTEST_F(HgmEnergyConsumptionPolicyTest, StatisticAnimationTimeTest3, TestSize.Level1)
-{
-    SetConfigEnable("true");
-    SetIdleStateEnable(true);
-    uint64_t currentTime = 1719544264071;
-    HgmEnergyConsumptionPolicy::Instance().StatisticAnimationTime(currentTime);
+HWTEST_F(HgmEnergyConsumptionPolicyTest, StatisticAnimationTimeTest3,
+         TestSize.Level1) {
+  SetConfigEnable("true");
+  SetIdleStateEnable(true);
+  uint64_t currentTime = 1719544264071;
+  HgmEnergyConsumptionPolicy::Instance().StatisticAnimationTime(currentTime);
 }
 
 /**
@@ -168,10 +173,10 @@ HWTEST_F(HgmEnergyConsumptionPolicyTest, StatisticAnimationTimeTest3, TestSize.L
  * @tc.type: FUNC
  * @tc.require: issuesIA96Q3
  */
-HWTEST_F(HgmEnergyConsumptionPolicyTest, StartNewAnimationTest1, TestSize.Level1)
-{
-    SetConfigEnable("true");
-    HgmEnergyConsumptionPolicy::Instance().StartNewAnimation();
+HWTEST_F(HgmEnergyConsumptionPolicyTest, StartNewAnimationTest1,
+         TestSize.Level1) {
+  SetConfigEnable("true");
+  HgmEnergyConsumptionPolicy::Instance().StartNewAnimation();
 }
 
 /**
@@ -180,10 +185,10 @@ HWTEST_F(HgmEnergyConsumptionPolicyTest, StartNewAnimationTest1, TestSize.Level1
  * @tc.type: FUNC
  * @tc.require: issuesIA96Q3
  */
-HWTEST_F(HgmEnergyConsumptionPolicyTest, StartNewAnimationTest2, TestSize.Level1)
-{
-    SetConfigEnable("true");
-    RsCommonHook::Instance().OnStartNewAnimation();
+HWTEST_F(HgmEnergyConsumptionPolicyTest, StartNewAnimationTest2,
+         TestSize.Level1) {
+  SetConfigEnable("true");
+  RsCommonHook::Instance().OnStartNewAnimation();
 }
 
 /**
@@ -192,14 +197,14 @@ HWTEST_F(HgmEnergyConsumptionPolicyTest, StartNewAnimationTest2, TestSize.Level1
  * @tc.type: FUNC
  * @tc.require: issuesIA96Q3
  */
-HWTEST_F(HgmEnergyConsumptionPolicyTest, GetAnimationIdleFpsTest1, TestSize.Level1)
-{
-    SetConfigEnable("false");
-    FrameRateRange rsRange = { DEFAULT_MAX_FPS, DEFAULT_MAX_FPS, DEFAULT_MAX_FPS };
-    HgmEnergyConsumptionPolicy::Instance().GetAnimationIdleFps(rsRange);
-    ASSERT_EQ(rsRange.max_, DEFAULT_MAX_FPS);
-    ASSERT_EQ(rsRange.min_, DEFAULT_MAX_FPS);
-    ASSERT_EQ(rsRange.preferred_, DEFAULT_MAX_FPS);
+HWTEST_F(HgmEnergyConsumptionPolicyTest, GetAnimationIdleFpsTest1,
+         TestSize.Level1) {
+  SetConfigEnable("false");
+  FrameRateRange rsRange = {DEFAULT_MAX_FPS, DEFAULT_MAX_FPS, DEFAULT_MAX_FPS};
+  HgmEnergyConsumptionPolicy::Instance().GetAnimationIdleFps(rsRange);
+  ASSERT_EQ(rsRange.max_, DEFAULT_MAX_FPS);
+  ASSERT_EQ(rsRange.min_, DEFAULT_MAX_FPS);
+  ASSERT_EQ(rsRange.preferred_, DEFAULT_MAX_FPS);
 }
 
 /**
@@ -208,16 +213,18 @@ HWTEST_F(HgmEnergyConsumptionPolicyTest, GetAnimationIdleFpsTest1, TestSize.Leve
  * @tc.type: FUNC
  * @tc.require: issuesIA96Q3
  */
-HWTEST_F(HgmEnergyConsumptionPolicyTest, GetAnimationIdleFpsTest2, TestSize.Level1)
-{
-    SetConfigEnable("true");
-    HgmEnergyConsumptionPolicy::Instance().lastAnimationTimestamp_ = 1719544264071;
-    HgmEnergyConsumptionPolicy::Instance().firstAnimationTimestamp_ = 1719544263071;
-    FrameRateRange rsRange = { DEFAULT_MAX_FPS, DEFAULT_MAX_FPS, DEFAULT_MAX_FPS };
-    HgmEnergyConsumptionPolicy::Instance().GetAnimationIdleFps(rsRange);
-    ASSERT_EQ(rsRange.max_, DEFAULT_MAX_FPS);
-    ASSERT_EQ(rsRange.min_, DEFAULT_MAX_FPS);
-    ASSERT_EQ(rsRange.preferred_, DEFAULT_MAX_FPS);
+HWTEST_F(HgmEnergyConsumptionPolicyTest, GetAnimationIdleFpsTest2,
+         TestSize.Level1) {
+  SetConfigEnable("true");
+  HgmEnergyConsumptionPolicy::Instance().lastAnimationTimestamp_ =
+      1719544264071;
+  HgmEnergyConsumptionPolicy::Instance().firstAnimationTimestamp_ =
+      1719544263071;
+  FrameRateRange rsRange = {DEFAULT_MAX_FPS, DEFAULT_MAX_FPS, DEFAULT_MAX_FPS};
+  HgmEnergyConsumptionPolicy::Instance().GetAnimationIdleFps(rsRange);
+  ASSERT_EQ(rsRange.max_, DEFAULT_MAX_FPS);
+  ASSERT_EQ(rsRange.min_, DEFAULT_MAX_FPS);
+  ASSERT_EQ(rsRange.preferred_, DEFAULT_MAX_FPS);
 }
 
 /**
@@ -226,16 +233,18 @@ HWTEST_F(HgmEnergyConsumptionPolicyTest, GetAnimationIdleFpsTest2, TestSize.Leve
  * @tc.type: FUNC
  * @tc.require: issuesIA96Q3
  */
-HWTEST_F(HgmEnergyConsumptionPolicyTest, GetAnimationIdleFpsTest3, TestSize.Level1)
-{
-    SetConfigEnable("true");
-    HgmEnergyConsumptionPolicy::Instance().lastAnimationTimestamp_ = 1719544264071;
-    HgmEnergyConsumptionPolicy::Instance().firstAnimationTimestamp_ = 1719544261071;
-    FrameRateRange rsRange = { DEFAULT_MAX_FPS, DEFAULT_MAX_FPS, DEFAULT_MAX_FPS };
-    HgmEnergyConsumptionPolicy::Instance().GetAnimationIdleFps(rsRange);
-    ASSERT_EQ(rsRange.max_, IDLE_FPS);
-    ASSERT_EQ(rsRange.min_, IDLE_FPS);
-    ASSERT_EQ(rsRange.preferred_, IDLE_FPS);
+HWTEST_F(HgmEnergyConsumptionPolicyTest, GetAnimationIdleFpsTest3,
+         TestSize.Level1) {
+  SetConfigEnable("true");
+  HgmEnergyConsumptionPolicy::Instance().lastAnimationTimestamp_ =
+      1719544264071;
+  HgmEnergyConsumptionPolicy::Instance().firstAnimationTimestamp_ =
+      1719544261071;
+  FrameRateRange rsRange = {DEFAULT_MAX_FPS, DEFAULT_MAX_FPS, DEFAULT_MAX_FPS};
+  HgmEnergyConsumptionPolicy::Instance().GetAnimationIdleFps(rsRange);
+  ASSERT_EQ(rsRange.max_, IDLE_FPS);
+  ASSERT_EQ(rsRange.min_, IDLE_FPS);
+  ASSERT_EQ(rsRange.preferred_, IDLE_FPS);
 }
 
 /**
@@ -244,20 +253,21 @@ HWTEST_F(HgmEnergyConsumptionPolicyTest, GetAnimationIdleFpsTest3, TestSize.Leve
  * @tc.type: FUNC
  * @tc.require: issuesIA96Q3
  */
-HWTEST_F(HgmEnergyConsumptionPolicyTest, GetUiAnimationIdleFpsTest1, TestSize.Level1)
-{
-    FrameRateRange rsRange = { DEFAULT_MAX_FPS, DEFAULT_MAX_FPS, DEFAULT_MAX_FPS, UI_ANIMATION_FRAME_RATE_TYPE };
-    SetConfigEnable("false");
-    HgmEnergyConsumptionPolicy::Instance().GetUiIdleFps(rsRange);
-    ASSERT_EQ(rsRange.max_, DEFAULT_MAX_FPS);
-    ASSERT_EQ(rsRange.min_, DEFAULT_MAX_FPS);
-    ASSERT_EQ(rsRange.preferred_, DEFAULT_MAX_FPS);
+HWTEST_F(HgmEnergyConsumptionPolicyTest, GetUiAnimationIdleFpsTest1,
+         TestSize.Level1) {
+  FrameRateRange rsRange = {DEFAULT_MAX_FPS, DEFAULT_MAX_FPS, DEFAULT_MAX_FPS,
+                            UI_ANIMATION_FRAME_RATE_TYPE};
+  SetConfigEnable("false");
+  HgmEnergyConsumptionPolicy::Instance().GetUiIdleFps(rsRange);
+  ASSERT_EQ(rsRange.max_, DEFAULT_MAX_FPS);
+  ASSERT_EQ(rsRange.min_, DEFAULT_MAX_FPS);
+  ASSERT_EQ(rsRange.preferred_, DEFAULT_MAX_FPS);
 
-    SetConfigEnable("true");
-    HgmEnergyConsumptionPolicy::Instance().GetUiIdleFps(rsRange);
-    ASSERT_EQ(rsRange.max_, 30);
-    ASSERT_EQ(rsRange.min_, 30);
-    ASSERT_EQ(rsRange.preferred_, 30);
+  SetConfigEnable("true");
+  HgmEnergyConsumptionPolicy::Instance().GetUiIdleFps(rsRange);
+  ASSERT_EQ(rsRange.max_, 30);
+  ASSERT_EQ(rsRange.min_, 30);
+  ASSERT_EQ(rsRange.preferred_, 30);
 }
 
 /**
@@ -266,20 +276,21 @@ HWTEST_F(HgmEnergyConsumptionPolicyTest, GetUiAnimationIdleFpsTest1, TestSize.Le
  * @tc.type: FUNC
  * @tc.require: issuesIA96Q3
  */
-HWTEST_F(HgmEnergyConsumptionPolicyTest, GetDisplaySyncIdleFpsTest1, TestSize.Level1)
-{
-    FrameRateRange rsRange = { DEFAULT_MAX_FPS, DEFAULT_MAX_FPS, DEFAULT_MAX_FPS, DISPLAY_SYNC_FRAME_RATE_TYPE };
-    SetConfigEnable("false");
-    HgmEnergyConsumptionPolicy::Instance().GetUiIdleFps(rsRange);
-    ASSERT_EQ(rsRange.max_, DEFAULT_MAX_FPS);
-    ASSERT_EQ(rsRange.min_, DEFAULT_MAX_FPS);
-    ASSERT_EQ(rsRange.preferred_, DEFAULT_MAX_FPS);
+HWTEST_F(HgmEnergyConsumptionPolicyTest, GetDisplaySyncIdleFpsTest1,
+         TestSize.Level1) {
+  FrameRateRange rsRange = {DEFAULT_MAX_FPS, DEFAULT_MAX_FPS, DEFAULT_MAX_FPS,
+                            DISPLAY_SYNC_FRAME_RATE_TYPE};
+  SetConfigEnable("false");
+  HgmEnergyConsumptionPolicy::Instance().GetUiIdleFps(rsRange);
+  ASSERT_EQ(rsRange.max_, DEFAULT_MAX_FPS);
+  ASSERT_EQ(rsRange.min_, DEFAULT_MAX_FPS);
+  ASSERT_EQ(rsRange.preferred_, DEFAULT_MAX_FPS);
 
-    SetConfigEnable("true");
-    HgmEnergyConsumptionPolicy::Instance().GetUiIdleFps(rsRange);
-    ASSERT_EQ(rsRange.max_, 31);
-    ASSERT_EQ(rsRange.min_, 31);
-    ASSERT_EQ(rsRange.preferred_, 31);
+  SetConfigEnable("true");
+  HgmEnergyConsumptionPolicy::Instance().GetUiIdleFps(rsRange);
+  ASSERT_EQ(rsRange.max_, 31);
+  ASSERT_EQ(rsRange.min_, 31);
+  ASSERT_EQ(rsRange.preferred_, 31);
 }
 
 /**
@@ -288,20 +299,21 @@ HWTEST_F(HgmEnergyConsumptionPolicyTest, GetDisplaySyncIdleFpsTest1, TestSize.Le
  * @tc.type: FUNC
  * @tc.require: issuesIA96Q3
  */
-HWTEST_F(HgmEnergyConsumptionPolicyTest, GetAceComponentIdleFpsTest1, TestSize.Level1)
-{
-    FrameRateRange rsRange = { DEFAULT_MAX_FPS, DEFAULT_MAX_FPS, DEFAULT_MAX_FPS, ACE_COMPONENT_FRAME_RATE_TYPE };
-    SetConfigEnable("false");
-    HgmEnergyConsumptionPolicy::Instance().GetUiIdleFps(rsRange);
-    ASSERT_EQ(rsRange.max_, DEFAULT_MAX_FPS);
-    ASSERT_EQ(rsRange.min_, DEFAULT_MAX_FPS);
-    ASSERT_EQ(rsRange.preferred_, DEFAULT_MAX_FPS);
+HWTEST_F(HgmEnergyConsumptionPolicyTest, GetAceComponentIdleFpsTest1,
+         TestSize.Level1) {
+  FrameRateRange rsRange = {DEFAULT_MAX_FPS, DEFAULT_MAX_FPS, DEFAULT_MAX_FPS,
+                            ACE_COMPONENT_FRAME_RATE_TYPE};
+  SetConfigEnable("false");
+  HgmEnergyConsumptionPolicy::Instance().GetUiIdleFps(rsRange);
+  ASSERT_EQ(rsRange.max_, DEFAULT_MAX_FPS);
+  ASSERT_EQ(rsRange.min_, DEFAULT_MAX_FPS);
+  ASSERT_EQ(rsRange.preferred_, DEFAULT_MAX_FPS);
 
-    SetConfigEnable("true");
-    HgmEnergyConsumptionPolicy::Instance().GetUiIdleFps(rsRange);
-    ASSERT_EQ(rsRange.max_, 32);
-    ASSERT_EQ(rsRange.min_, 32);
-    ASSERT_EQ(rsRange.preferred_, 32);
+  SetConfigEnable("true");
+  HgmEnergyConsumptionPolicy::Instance().GetUiIdleFps(rsRange);
+  ASSERT_EQ(rsRange.max_, 32);
+  ASSERT_EQ(rsRange.min_, 32);
+  ASSERT_EQ(rsRange.preferred_, 32);
 }
 
 /**
@@ -310,20 +322,21 @@ HWTEST_F(HgmEnergyConsumptionPolicyTest, GetAceComponentIdleFpsTest1, TestSize.L
  * @tc.type: FUNC
  * @tc.require: issuesIA96Q3
  */
-HWTEST_F(HgmEnergyConsumptionPolicyTest, GetDisplaySoloistIdleFpsTest1, TestSize.Level1)
-{
-    FrameRateRange rsRange = { DEFAULT_MAX_FPS, DEFAULT_MAX_FPS, DEFAULT_MAX_FPS, DISPLAY_SOLOIST_FRAME_RATE_TYPE };
-    SetConfigEnable("false");
-    HgmEnergyConsumptionPolicy::Instance().GetUiIdleFps(rsRange);
-    ASSERT_EQ(rsRange.max_, DEFAULT_MAX_FPS);
-    ASSERT_EQ(rsRange.min_, DEFAULT_MAX_FPS);
-    ASSERT_EQ(rsRange.preferred_, DEFAULT_MAX_FPS);
+HWTEST_F(HgmEnergyConsumptionPolicyTest, GetDisplaySoloistIdleFpsTest1,
+         TestSize.Level1) {
+  FrameRateRange rsRange = {DEFAULT_MAX_FPS, DEFAULT_MAX_FPS, DEFAULT_MAX_FPS,
+                            DISPLAY_SOLOIST_FRAME_RATE_TYPE};
+  SetConfigEnable("false");
+  HgmEnergyConsumptionPolicy::Instance().GetUiIdleFps(rsRange);
+  ASSERT_EQ(rsRange.max_, DEFAULT_MAX_FPS);
+  ASSERT_EQ(rsRange.min_, DEFAULT_MAX_FPS);
+  ASSERT_EQ(rsRange.preferred_, DEFAULT_MAX_FPS);
 
-    SetConfigEnable("true");
-    HgmEnergyConsumptionPolicy::Instance().GetUiIdleFps(rsRange);
-    ASSERT_EQ(rsRange.max_, 33);
-    ASSERT_EQ(rsRange.min_, 33);
-    ASSERT_EQ(rsRange.preferred_, 33);
+  SetConfigEnable("true");
+  HgmEnergyConsumptionPolicy::Instance().GetUiIdleFps(rsRange);
+  ASSERT_EQ(rsRange.max_, 33);
+  ASSERT_EQ(rsRange.min_, 33);
+  ASSERT_EQ(rsRange.preferred_, 33);
 }
 } // namespace Rosen
 } // namespace OHOS

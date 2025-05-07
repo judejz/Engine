@@ -13,17 +13,16 @@
  * limitations under the License.
  */
 
-
 #include "core/common/font_loader.h"
 
 namespace OHOS::Ace {
-const std::string& FontLoader::GetFamilyName() const
-{
-    static const std::string emptyString = "";
-    return emptyString;
+const std::string &FontLoader::GetFamilyName() const {
+  static const std::string emptyString = "";
+  return emptyString;
 }
 
-void FontLoader::SetOnLoadedNG(const WeakPtr<NG::UINode>& node, const std::function<void()>& callback) {}
+void FontLoader::SetOnLoadedNG(const WeakPtr<NG::UINode> &node,
+                               const std::function<void()> &callback) {}
 
-void FontLoader::RemoveCallbackNG(const WeakPtr<NG::UINode>& node) {}
+void FontLoader::RemoveCallbackNG(const WeakPtr<NG::UINode> &node) {}
 } // namespace OHOS::Ace

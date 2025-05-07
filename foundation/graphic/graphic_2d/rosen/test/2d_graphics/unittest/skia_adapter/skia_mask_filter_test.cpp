@@ -13,10 +13,10 @@
  * limitations under the License.
  */
 
-#include <cstddef>
-#include "gtest/gtest.h"
-#include "skia_adapter/skia_mask_filter.h"
 #include "effect/mask_filter.h"
+#include "skia_adapter/skia_mask_filter.h"
+#include "gtest/gtest.h"
+#include <cstddef>
 
 using namespace testing;
 using namespace testing::ext;
@@ -26,10 +26,10 @@ namespace Rosen {
 namespace Drawing {
 class SkiaMaskFilterTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void SkiaMaskFilterTest::SetUpTestCase() {}
@@ -43,13 +43,13 @@ void SkiaMaskFilterTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaMaskFilterTest, SkiaMaskFilter001, TestSize.Level1)
-{
-    std::shared_ptr<SkiaMaskFilter> skiaMaskFilter = std::make_shared<SkiaMaskFilter>();
-    skiaMaskFilter->InitWithBlur(BlurType::NORMAL, 1, true); // 1: sigma
-    skiaMaskFilter->Serialize();
-    skiaMaskFilter->Deserialize(nullptr);
-    skiaMaskFilter->SetSkMaskFilter(nullptr);
+HWTEST_F(SkiaMaskFilterTest, SkiaMaskFilter001, TestSize.Level1) {
+  std::shared_ptr<SkiaMaskFilter> skiaMaskFilter =
+      std::make_shared<SkiaMaskFilter>();
+  skiaMaskFilter->InitWithBlur(BlurType::NORMAL, 1, true); // 1: sigma
+  skiaMaskFilter->Serialize();
+  skiaMaskFilter->Deserialize(nullptr);
+  skiaMaskFilter->SetSkMaskFilter(nullptr);
 }
 } // namespace Drawing
 } // namespace Rosen

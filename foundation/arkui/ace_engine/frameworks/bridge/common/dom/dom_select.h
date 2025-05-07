@@ -25,58 +25,58 @@
 namespace OHOS::Ace::Framework {
 
 class DOMSelect final : public DOMNode {
-    DECLARE_ACE_TYPE(DOMSelect, DOMNode);
+  DECLARE_ACE_TYPE(DOMSelect, DOMNode);
 
 public:
-    DOMSelect(NodeId nodeId, const std::string& nodeName);
-    ~DOMSelect() override = default;
-    void PrepareSpecializedComponent() override;
+  DOMSelect(NodeId nodeId, const std::string &nodeName);
+  ~DOMSelect() override = default;
+  void PrepareSpecializedComponent() override;
 
-    RefPtr<Component> GetSpecializedComponent() override
-    {
-        return selectComponent_;
-    }
+  RefPtr<Component> GetSpecializedComponent() override {
+    return selectComponent_;
+  }
 
-    void InitializeStyle() override;
+  void InitializeStyle() override;
 
-    void ResetInitializedStyle() override;
+  void ResetInitializedStyle() override;
 
 protected:
-    bool SetSpecializedStyle(const std::pair<std::string, std::string>& style) override;
-    bool AddSpecializedEvent(int32_t pageId, const std::string& event) override;
-    void OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot) override;
-    void OnChildNodeRemoved(const RefPtr<DOMNode>& child) override;
+  bool SetSpecializedStyle(
+      const std::pair<std::string, std::string> &style) override;
+  bool AddSpecializedEvent(int32_t pageId, const std::string &event) override;
+  void OnChildNodeAdded(const RefPtr<DOMNode> &child, int32_t slot) override;
+  void OnChildNodeRemoved(const RefPtr<DOMNode> &child) override;
 
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override
-    {
-        if (attr.first == DOM_DISABLED) {
-            if (selectComponent_) {
-                selectComponent_->SetDisabled((attr.second == "true"));
-            }
-            return true;
-        }
-        return false;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override {
+    if (attr.first == DOM_DISABLED) {
+      if (selectComponent_) {
+        selectComponent_->SetDisabled((attr.second == "true"));
+      }
+      return true;
     }
+    return false;
+  }
 
-    void OnSetStyleFinished() override
-    {
-        if (!selectComponent_) {
-            return;
-        }
-        selectComponent_->FlushRefresh();
+  void OnSetStyleFinished() override {
+    if (!selectComponent_) {
+      return;
     }
+    selectComponent_->FlushRefresh();
+  }
 
-    void UpdateBoxSize(const CalcDimension& width, const CalcDimension& height) override;
-    void UpdateBoxPadding(const Edge& padding) override;
-    void UpdateBoxBorder(const Border& border) override;
+  void UpdateBoxSize(const CalcDimension &width,
+                     const CalcDimension &height) override;
+  void UpdateBoxPadding(const Edge &padding) override;
+  void UpdateBoxBorder(const Border &border) override;
 
 private:
-    bool IsParentNavigation() const;
+  bool IsParentNavigation() const;
 
-    EventMarker onChanged_;
-    RefPtr<SelectTheme> theme_;
-    RefPtr<SelectComponent> selectComponent_;
-    RefPtr<TextComponent> tipText_;
+  EventMarker onChanged_;
+  RefPtr<SelectTheme> theme_;
+  RefPtr<SelectComponent> selectComponent_;
+  RefPtr<TextComponent> tipText_;
 };
 
 } // namespace OHOS::Ace::Framework

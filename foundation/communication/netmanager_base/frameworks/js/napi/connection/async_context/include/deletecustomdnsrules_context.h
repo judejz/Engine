@@ -27,13 +27,13 @@ namespace OHOS {
 namespace NetManagerStandard {
 class DeleteCustomDNSRulesContext : public BaseContext {
 public:
-    DeleteCustomDNSRulesContext() = delete;
-    DeleteCustomDNSRulesContext(napi_env env, EventManager *manager);
+  DeleteCustomDNSRulesContext() = delete;
+  DeleteCustomDNSRulesContext(napi_env env, EventManager *manager);
 
-    void ParseParams(napi_value *params, size_t paramsCount);
+  void ParseParams(napi_value *params, size_t paramsCount);
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+  bool CheckParamsType(napi_value *params, size_t paramsCount);
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

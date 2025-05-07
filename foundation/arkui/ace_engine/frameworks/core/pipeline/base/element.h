@@ -30,7 +30,8 @@ namespace OHOS::Ace {
 class PageElement;
 class PipelineContext;
 
-// If no insertion location is specified, new child will be added to the end of children list by default.
+// If no insertion location is specified, new child will be added to the end of
+// children list by default.
 constexpr int32_t DEFAULT_ELEMENT_SLOT = -1;
 constexpr int32_t DEFAULT_RENDER_SLOT = -1;
 
@@ -38,297 +39,239 @@ constexpr int32_t DEFAULT_RENDER_SLOT = -1;
 // unit to construct a view hierarchy.
 // There are two types inherited element: RenderElement and ComposedElement.
 class ACE_EXPORT Element : public virtual AceType {
-    DECLARE_ACE_TYPE(Element, AceType);
+  DECLARE_ACE_TYPE(Element, AceType);
 
 public:
-    Element() = default;
-    ~Element();
+  Element() = default;
+  ~Element();
 
-    void AddChild(const RefPtr<Element>& child, int32_t slot = DEFAULT_ELEMENT_SLOT);
-    void RemoveChild(const RefPtr<Element>& child);
-    RefPtr<Element> GetChildBySlot(int32_t slot);
-    void DeactivateChild(RefPtr<Element> child);
-    void Rebuild();
+  void AddChild(const RefPtr<Element> &child,
+                int32_t slot = DEFAULT_ELEMENT_SLOT);
+  void RemoveChild(const RefPtr<Element> &child);
+  RefPtr<Element> GetChildBySlot(int32_t slot);
+  void DeactivateChild(RefPtr<Element> child);
+  void Rebuild();
 
-    // create a new child element and mount to element tree.
-    RefPtr<Element> InflateComponent(const RefPtr<Component>& newComponent, int32_t slot, int32_t renderSlot);
-    void Mount(
-        const RefPtr<Element>& parent, int32_t slot = DEFAULT_ELEMENT_SLOT, int32_t renderSlot = DEFAULT_RENDER_SLOT);
-    void AddToFocus();
-    virtual RefPtr<Element> UpdateChild(const RefPtr<Element>& child, const RefPtr<Component>& newComponent) = 0;
-    RefPtr<Element> UpdateChildWithSlot(
-        const RefPtr<Element>& child, const RefPtr<Component>& newComponent, int32_t slot, int32_t renderSlot);
+  // create a new child element and mount to element tree.
+  RefPtr<Element> InflateComponent(const RefPtr<Component> &newComponent,
+                                   int32_t slot, int32_t renderSlot);
+  void Mount(const RefPtr<Element> &parent, int32_t slot = DEFAULT_ELEMENT_SLOT,
+             int32_t renderSlot = DEFAULT_RENDER_SLOT);
+  void AddToFocus();
+  virtual RefPtr<Element>
+  UpdateChild(const RefPtr<Element> &child,
+              const RefPtr<Component> &newComponent) = 0;
+  RefPtr<Element> UpdateChildWithSlot(const RefPtr<Element> &child,
+                                      const RefPtr<Component> &newComponent,
+                                      int32_t slot, int32_t renderSlot);
 
-    void DetachChild(const RefPtr<Element>&);
-    RefPtr<Element> RetakeDeactivateElement(const RefPtr<Component>& newComponent);
+  void DetachChild(const RefPtr<Element> &);
+  RefPtr<Element>
+  RetakeDeactivateElement(const RefPtr<Component> &newComponent);
 
-    virtual void OnMount() {}
-    virtual void Detached() {}
-    virtual void Activate() {}
-    virtual void Deactivate() {}
-    virtual void UmountRender() {}
-    virtual void Prepare(const WeakPtr<Element>& parent) {}
-    virtual void PerformBuild() {}
-    virtual void Update() {}
-    virtual void DumpTree(int32_t depth);
-    virtual void Dump();
-    virtual bool CanUpdate(const RefPtr<Component>& newComponent);
+  virtual void OnMount() {}
+  virtual void Detached() {}
+  virtual void Activate() {}
+  virtual void Deactivate() {}
+  virtual void UmountRender() {}
+  virtual void Prepare(const WeakPtr<Element> &parent) {}
+  virtual void PerformBuild() {}
+  virtual void Update() {}
+  virtual void DumpTree(int32_t depth);
+  virtual void Dump();
+  virtual bool CanUpdate(const RefPtr<Component> &newComponent);
 
-    virtual void MarkDirty();
+  virtual void MarkDirty();
 
-    virtual bool NeedUpdateWithComponent(const RefPtr<Component>& newComponent)
-    {
-        return true;
+  virtual bool NeedUpdateWithComponent(const RefPtr<Component> &newComponent) {
+    return true;
+  }
+
+  void SetUpdateComponent(const RefPtr<Component> &newComponent);
+
+  bool NeedUpdate() const { return component_ != nullptr; }
+
+  void SetDepth(int32_t depth) { depth_ = depth; }
+
+  int32_t GetDepth() const { return depth_; }
+
+  void SetPipelineContext(const WeakPtr<PipelineContext> &context);
+
+  enum ElementType {
+    BASE_ELEMENT,
+    RENDER_ELEMENT,
+    COMPOSED_ELEMENT,
+  };
+
+  virtual ElementType GetType() const { return type_; }
+
+  virtual void SetNewComponent(const RefPtr<Component> &newComponent) {
+    component_ = newComponent;
+    if (newComponent) {
+      retakeId_ = newComponent->GetRetakeId();
+      componentTypeId_ = AceType::TypeId(component_);
+      ignoreInspector_ = newComponent->IsIgnoreInspector();
+      SetElementId(newComponent->GetElementId());
+      MarkNeedRebuild();
     }
+  }
 
-    void SetUpdateComponent(const RefPtr<Component>& newComponent);
+  RefPtr<FocusGroup> GetFocusScope();
 
-    bool NeedUpdate() const
-    {
-        return component_ != nullptr;
+  RefPtr<Element> GetFirstChild() const;
+  RefPtr<Element> GetLastChild() const;
+
+  virtual RefPtr<RenderNode> GetRenderNode() const {
+    if (children_.empty()) {
+      return nullptr;
+    } else {
+      return children_.front()->GetRenderNode();
     }
+  }
 
-    void SetDepth(int32_t depth)
-    {
-        depth_ = depth;
+  Rect GetRenderRect() const {
+    auto renderNode = GetRenderNode();
+    if (renderNode) {
+      return renderNode->GetHidden() ? Rect()
+                                     : renderNode->GetRectBasedWindowTopLeft();
     }
+    return Rect();
+  }
 
-    int32_t GetDepth() const
-    {
-        return depth_;
+  Rect GetRenderRectInLocal() const {
+    auto renderNode = GetRenderNode();
+    if (renderNode) {
+      return renderNode->GetPaintRect();
     }
+    return Rect();
+  }
 
-    void SetPipelineContext(const WeakPtr<PipelineContext>& context);
+  const std::list<RefPtr<Element>> &GetChildren() const;
 
-    enum ElementType {
-        BASE_ELEMENT,
-        RENDER_ELEMENT,
-        COMPOSED_ELEMENT,
-    };
+  const WeakPtr<PipelineContext> &GetContext() const { return context_; }
 
-    virtual ElementType GetType() const
-    {
-        return type_;
-    }
+  void SetSlot(int32_t slot) { slot_ = slot; }
 
-    virtual void SetNewComponent(const RefPtr<Component>& newComponent)
-    {
-        component_ = newComponent;
-        if (newComponent) {
-            retakeId_ = newComponent->GetRetakeId();
-            componentTypeId_ = AceType::TypeId(component_);
-            ignoreInspector_ = newComponent->IsIgnoreInspector();
-            SetElementId(newComponent->GetElementId());
-            MarkNeedRebuild();
-        }
-    }
+  int32_t GetSlot() const { return slot_; }
 
-    RefPtr<FocusGroup> GetFocusScope();
+  void SetRenderSlot(int32_t slot) { renderSlot_ = slot; }
 
-    RefPtr<Element> GetFirstChild() const;
-    RefPtr<Element> GetLastChild() const;
+  int32_t GetRenderSlot() const { return renderSlot_; }
 
-    virtual RefPtr<RenderNode> GetRenderNode() const
-    {
-        if (children_.empty()) {
-            return nullptr;
-        } else {
-            return children_.front()->GetRenderNode();
-        }
-    }
+  virtual int32_t CountRenderNode() const = 0;
 
-    Rect GetRenderRect() const
-    {
-        auto renderNode = GetRenderNode();
-        if (renderNode) {
-            return renderNode->GetHidden() ? Rect() : renderNode->GetRectBasedWindowTopLeft();
-        }
-        return Rect();
-    }
+  const WeakPtr<Element> &GetElementParent() const { return parent_; }
 
-    Rect GetRenderRectInLocal() const
-    {
-        auto renderNode = GetRenderNode();
-        if (renderNode) {
-            return renderNode->GetPaintRect();
-        }
-        return Rect();
-    }
+  RefPtr<PageElement> GetPageElement();
 
-    const std::list<RefPtr<Element>>& GetChildren() const;
+  bool IsAutoAccessibility() const { return autoAccessibility_; }
 
-    const WeakPtr<PipelineContext>& GetContext() const
-    {
-        return context_;
-    }
+  void SetAutoAccessibility(bool value) { autoAccessibility_ = value; }
 
-    void SetSlot(int32_t slot)
-    {
-        slot_ = slot;
-    }
+  void SetRetakeId(int32_t retakeId) { retakeId_ = retakeId; }
 
-    int32_t GetSlot() const
-    {
-        return slot_;
-    }
+  int32_t GetRetakeId() const { return retakeId_; }
 
-    void SetRenderSlot(int32_t slot)
-    {
-        renderSlot_ = slot;
-    }
+  RefPtr<Component> GetComponent() const { return component_; }
 
-    int32_t GetRenderSlot() const
-    {
-        return renderSlot_;
-    }
+  void RebuildFocusTree();
 
-    virtual int32_t CountRenderNode() const = 0;
+  std::list<RefPtr<FocusNode>> RebuildFocusChild();
 
-    const WeakPtr<Element>& GetElementParent() const
-    {
-        return parent_;
-    }
-
-    RefPtr<PageElement> GetPageElement();
-
-    bool IsAutoAccessibility() const
-    {
-        return autoAccessibility_;
-    }
-
-    void SetAutoAccessibility(bool value)
-    {
-        autoAccessibility_ = value;
-    }
-
-    void SetRetakeId(int32_t retakeId)
-    {
-        retakeId_ = retakeId;
-    }
-
-    int32_t GetRetakeId() const
-    {
-        return retakeId_;
-    }
-
-    RefPtr<Component> GetComponent() const
-    {
-        return component_;
-    }
-
-    void RebuildFocusTree();
-
-    std::list<RefPtr<FocusNode>> RebuildFocusChild();
-
-    void SetParent(const WeakPtr<Element>& parent)
-    {
-        parent_ = parent;
-    }
+  void SetParent(const WeakPtr<Element> &parent) { parent_ = parent; }
 
 #if defined(PREVIEW)
-    int32_t GetChildrenSize() {
-        return children_.size();
-    }
+  int32_t GetChildrenSize() { return children_.size(); }
 #endif
 
-    void MarkNeedRebuild()
-    {
-        needRebuild_ = true;
-    }
+  void MarkNeedRebuild() { needRebuild_ = true; }
 
-    bool IsActive() const
-    {
-        return active_;
-    }
+  bool IsActive() const { return active_; }
 
-    void SetIgnoreInspector(bool ignoreInspector)
-    {
-        ignoreInspector_ = ignoreInspector;
-    }
+  void SetIgnoreInspector(bool ignoreInspector) {
+    ignoreInspector_ = ignoreInspector;
+  }
 
-    bool IsIgnoreInspector() const
-    {
-        return ignoreInspector_;
-    }
+  bool IsIgnoreInspector() const { return ignoreInspector_; }
 
-    /* extra public members for partial update */
+  /* extra public members for partial update */
 
-    /**
-     * perform a localized update with given pair of Components
-     * uses virtual LocalizedUpdate() for each Component to Element update
-     * in the chain mainComponent .... > parent > ... outmostWrappingComponent
-     */
-    void LocalizedUpdateWithComponent(
-        const RefPtr<Component>& newComponent, const RefPtr<Component>& outmostWrappingComponent);
+  /**
+   * perform a localized update with given pair of Components
+   * uses virtual LocalizedUpdate() for each Component to Element update
+   * in the chain mainComponent .... > parent > ... outmostWrappingComponent
+   */
+  void LocalizedUpdateWithComponent(
+      const RefPtr<Component> &newComponent,
+      const RefPtr<Component> &outmostWrappingComponent);
 
-    /*
-     * Element gets the elmtId from the
-     * Component on creation, never changes
-     * afterwards.
-     */
-    void SetElementId(int32_t elmtId);
-    int32_t GetElementId() const
-    {
-        return elmtId_;
-    }
+  /*
+   * Element gets the elmtId from the
+   * Component on creation, never changes
+   * afterwards.
+   */
+  void SetElementId(int32_t elmtId);
+  int32_t GetElementId() const { return elmtId_; }
 
-    /**
-     * perform Component to Element localized update on 'this'
-     * does not recurse to children.
-     */
-    virtual void LocalizedUpdate();
+  /**
+   * perform Component to Element localized update on 'this'
+   * does not recurse to children.
+   */
+  virtual void LocalizedUpdate();
 
-    virtual void UnregisterForPartialUpdates();
-    void UnregisterChildrenForPartialUpdates();
+  virtual void UnregisterForPartialUpdates();
+  void UnregisterChildrenForPartialUpdates();
 
 protected:
-    inline RefPtr<Element> DoUpdateChildWithNewComponent(
-        const RefPtr<Element>& child, const RefPtr<Component>& newComponent, int32_t slot, int32_t renderSlot);
+  inline RefPtr<Element>
+  DoUpdateChildWithNewComponent(const RefPtr<Element> &child,
+                                const RefPtr<Component> &newComponent,
+                                int32_t slot, int32_t renderSlot);
 
-    virtual void Apply(const RefPtr<Element>& child) = 0;
+  virtual void Apply(const RefPtr<Element> &child) = 0;
 
-    virtual void OnContextAttached() {}
+  virtual void OnContextAttached() {}
 
-    void MarkActive(bool active);
+  void MarkActive(bool active);
 
-    virtual void OnActive() {}
+  virtual void OnActive() {}
 
-    virtual void OnInactive() {}
+  virtual void OnInactive() {}
 
-    RefPtr<ThemeManager> GetThemeManager() const
-    {
-        auto context = context_.Upgrade();
-        if (!context) {
-            return nullptr;
-        }
-        return context->GetThemeManager();
+  RefPtr<ThemeManager> GetThemeManager() const {
+    auto context = context_.Upgrade();
+    if (!context) {
+      return nullptr;
     }
+    return context->GetThemeManager();
+  }
 
-    ElementType type_ = BASE_ELEMENT;
-    std::list<RefPtr<Element>> children_;
-    RefPtr<Component> component_;
-    WeakPtr<PipelineContext> context_;
-    IdType componentTypeId_ = 0;
-    bool active_ = false;
+  ElementType type_ = BASE_ELEMENT;
+  std::list<RefPtr<Element>> children_;
+  RefPtr<Component> component_;
+  WeakPtr<PipelineContext> context_;
+  IdType componentTypeId_ = 0;
+  bool active_ = false;
 
 protected:
-    void ChangeChildSlot(const RefPtr<Element>& child, int32_t slot);
-    void ChangeChildRenderSlot(const RefPtr<Element>& child, int32_t renderSlot, bool effectDescendant);
+  void ChangeChildSlot(const RefPtr<Element> &child, int32_t slot);
+  void ChangeChildRenderSlot(const RefPtr<Element> &child, int32_t renderSlot,
+                             bool effectDescendant);
 
 private:
-    WeakPtr<Element> parent_;
-    int32_t depth_ = 0;
-    int32_t slot_ = DEFAULT_ELEMENT_SLOT;
-    int32_t renderSlot_ = DEFAULT_RENDER_SLOT;
-    bool autoAccessibility_ = true;
-    bool needRebuild_ = false;
-    // One-to-one correspondence with component through retakeId
-    int32_t retakeId_ = 0;
-    bool ignoreInspector_ = false;
+  WeakPtr<Element> parent_;
+  int32_t depth_ = 0;
+  int32_t slot_ = DEFAULT_ELEMENT_SLOT;
+  int32_t renderSlot_ = DEFAULT_RENDER_SLOT;
+  bool autoAccessibility_ = true;
+  bool needRebuild_ = false;
+  // One-to-one correspondence with component through retakeId
+  int32_t retakeId_ = 0;
+  bool ignoreInspector_ = false;
 
 private:
-    // globally unique id for Elements, used by partial update
-    int32_t elmtId_ = ElementRegister::UndefinedElementId;
+  // globally unique id for Elements, used by partial update
+  int32_t elmtId_ = ElementRegister::UndefinedElementId;
 };
 
 } // namespace OHOS::Ace

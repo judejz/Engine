@@ -43,173 +43,178 @@ constexpr int32_t DEFAULT_DURATION_VALUE = 1000;
 
 class DragPreview {
 public:
-    DragPreview() = default;
-    ~DragPreview() = default;
+  DragPreview() = default;
+  ~DragPreview() = default;
 
-    static napi_value SetForegroundColor(napi_env env, napi_callback_info info)
-    {
-        napi_handle_scope scope = nullptr;
-        napi_open_handle_scope(env, &scope);
-        CHECK_NULL_RETURN(scope, nullptr);
-        size_t argc = argCount1;
-        napi_value argv[argCount1] = { 0 };
-        napi_value result = nullptr;
-        void* data = nullptr;
-        napi_get_cb_info(env, info, &argc, argv, &result, &data);
-        NAPI_ASSERT(env, argc == argCount1, "require 1 parameter");
+  static napi_value SetForegroundColor(napi_env env, napi_callback_info info) {
+    napi_handle_scope scope = nullptr;
+    napi_open_handle_scope(env, &scope);
+    CHECK_NULL_RETURN(scope, nullptr);
+    size_t argc = argCount1;
+    napi_value argv[argCount1] = {0};
+    napi_value result = nullptr;
+    void *data = nullptr;
+    napi_get_cb_info(env, info, &argc, argv, &result, &data);
+    NAPI_ASSERT(env, argc == argCount1, "require 1 parameter");
 
-        Color foregroundColor;
-        if (!ParseColor(env, argv[0], foregroundColor)) {
-            LOGE("Parse foregroundColor failed");
-            napi_close_handle_scope(env, scope);
-            return nullptr;
-        }
-
-        DragPreview* dragPreview = nullptr;
-        napi_unwrap(env, result, (void**)&dragPreview);
-        if (dragPreview == nullptr) {
-            LOGE("dragPreview is nullptr");
-            napi_close_handle_scope(env, scope);
-            return nullptr;
-        }
-        dragPreview->SetColor(foregroundColor);
-        LOGI("foregroundColor is %{public}x", dragPreview->previewStyle_.foregroundColor);
-        if (!dragPreview->hasAnimation_) {
-            int32_t instanceId = Container::CurrentId();
-            auto container = AceEngine::Get().GetContainer(instanceId);
-            auto taskExecutor = container->GetTaskExecutor();
-            taskExecutor->PostTask(
-                [previewStyle = dragPreview->previewStyle_]() {
-                    int32_t ret = Msdp::DeviceStatus::InteractionManager::
-                        GetInstance()->UpdatePreviewStyle(previewStyle);
-                    if (ret != 0) {
-                        LOGE("Update preview style failed");
-                        return;
-                    };
-                },
-                TaskExecutor::TaskType::JS, "ArkUIDragUpdatePreviewStyle");
-            dragPreview->previewStyle_.types.clear();
-        }
-        napi_close_handle_scope(env, scope);
-        return nullptr;
+    Color foregroundColor;
+    if (!ParseColor(env, argv[0], foregroundColor)) {
+      LOGE("Parse foregroundColor failed");
+      napi_close_handle_scope(env, scope);
+      return nullptr;
     }
 
-    static napi_value Animate(napi_env env, napi_callback_info info)
-    {
-        napi_handle_scope scope = nullptr;
-        napi_open_handle_scope(env, &scope);
-        CHECK_NULL_RETURN(scope, nullptr);
-        size_t argc = argCount2;
-        napi_value argv[argCount2] = { 0 };
-        napi_value result = nullptr;
-        void* data = nullptr;
-        napi_get_cb_info(env, info, &argc, argv, &result, &data);
-        NAPI_ASSERT(env, argc == argCount2, "require 2 parameter");
-
-        DragPreview* dragPreview = nullptr;
-        napi_unwrap(env, result, (void**)&dragPreview);
-        if (dragPreview == nullptr) {
-            LOGE("dragPreview is nullptr");
-            napi_close_handle_scope(env, scope);
-            return nullptr;
-        }
-        dragPreview->hasAnimation_ = true;
-        PreviewAnimation previewAnimation;
-        ParseAnimationInfo(env, argv[0], previewAnimation);
-
-        napi_call_function(env, nullptr, argv[1], 0, nullptr, nullptr);
-        int32_t instanceId = Container::CurrentId();
-        auto container = AceEngine::Get().GetContainer(instanceId);
-        auto taskExecutor = container->GetTaskExecutor();
-        taskExecutor->PostTask(
-            [previewStyle = dragPreview->previewStyle_, previewAnimation]() {
-                int32_t ret = Msdp::DeviceStatus::InteractionManager::
-                    GetInstance()->UpdatePreviewStyleWithAnimation(previewStyle, previewAnimation);
-                if (ret != 0) {
-                    LOGE("Update preview style with animation failed");
-                    return;
-                };
-            },
-            TaskExecutor::TaskType::JS, "ArkUIDragUpdatePreviewAnimationStyle");
-        dragPreview->hasAnimation_ = false;
-        dragPreview->previewStyle_.types.clear();
-        napi_close_handle_scope(env, scope);
-        return nullptr;
+    DragPreview *dragPreview = nullptr;
+    napi_unwrap(env, result, (void **)&dragPreview);
+    if (dragPreview == nullptr) {
+      LOGE("dragPreview is nullptr");
+      napi_close_handle_scope(env, scope);
+      return nullptr;
     }
+    dragPreview->SetColor(foregroundColor);
+    LOGI("foregroundColor is %{public}x",
+         dragPreview->previewStyle_.foregroundColor);
+    if (!dragPreview->hasAnimation_) {
+      int32_t instanceId = Container::CurrentId();
+      auto container = AceEngine::Get().GetContainer(instanceId);
+      auto taskExecutor = container->GetTaskExecutor();
+      taskExecutor->PostTask(
+          [previewStyle = dragPreview->previewStyle_]() {
+            int32_t ret = Msdp::DeviceStatus::InteractionManager::GetInstance()
+                              ->UpdatePreviewStyle(previewStyle);
+            if (ret != 0) {
+              LOGE("Update preview style failed");
+              return;
+            };
+          },
+          TaskExecutor::TaskType::JS, "ArkUIDragUpdatePreviewStyle");
+      dragPreview->previewStyle_.types.clear();
+    }
+    napi_close_handle_scope(env, scope);
+    return nullptr;
+  }
 
-    void NapiSerializer(napi_env& env, napi_value& result)
-    {
-        napi_status status = napi_wrap(
-            env, result, this,
-            [](napi_env env, void* data, void* hint) {
-                DragPreview* dragPreview = static_cast<DragPreview*>(data);
-                if (dragPreview != nullptr) {
-                    delete dragPreview;
-                }
-            },
-            nullptr, nullptr);
-        if (status != napi_ok) {
-            LOGE("napi_wrap failed");
+  static napi_value Animate(napi_env env, napi_callback_info info) {
+    napi_handle_scope scope = nullptr;
+    napi_open_handle_scope(env, &scope);
+    CHECK_NULL_RETURN(scope, nullptr);
+    size_t argc = argCount2;
+    napi_value argv[argCount2] = {0};
+    napi_value result = nullptr;
+    void *data = nullptr;
+    napi_get_cb_info(env, info, &argc, argv, &result, &data);
+    NAPI_ASSERT(env, argc == argCount2, "require 2 parameter");
+
+    DragPreview *dragPreview = nullptr;
+    napi_unwrap(env, result, (void **)&dragPreview);
+    if (dragPreview == nullptr) {
+      LOGE("dragPreview is nullptr");
+      napi_close_handle_scope(env, scope);
+      return nullptr;
+    }
+    dragPreview->hasAnimation_ = true;
+    PreviewAnimation previewAnimation;
+    ParseAnimationInfo(env, argv[0], previewAnimation);
+
+    napi_call_function(env, nullptr, argv[1], 0, nullptr, nullptr);
+    int32_t instanceId = Container::CurrentId();
+    auto container = AceEngine::Get().GetContainer(instanceId);
+    auto taskExecutor = container->GetTaskExecutor();
+    taskExecutor->PostTask(
+        [previewStyle = dragPreview->previewStyle_, previewAnimation]() {
+          int32_t ret = Msdp::DeviceStatus::InteractionManager::GetInstance()
+                            ->UpdatePreviewStyleWithAnimation(previewStyle,
+                                                              previewAnimation);
+          if (ret != 0) {
+            LOGE("Update preview style with animation failed");
             return;
-        }
-        /* insert callback functions */
-        const char* funName = "setForegroundColor";
-        napi_value funcValue = nullptr;
-        napi_create_function(env, funName, NAPI_AUTO_LENGTH, SetForegroundColor, nullptr, &funcValue);
-        napi_set_named_property(env, result, funName, funcValue);
+          };
+        },
+        TaskExecutor::TaskType::JS, "ArkUIDragUpdatePreviewAnimationStyle");
+    dragPreview->hasAnimation_ = false;
+    dragPreview->previewStyle_.types.clear();
+    napi_close_handle_scope(env, scope);
+    return nullptr;
+  }
 
-        funName = "animate";
-        napi_create_function(env, funName, NAPI_AUTO_LENGTH, Animate, nullptr, &funcValue);
-        napi_set_named_property(env, result, funName, funcValue);
+  void NapiSerializer(napi_env &env, napi_value &result) {
+    napi_status status = napi_wrap(
+        env, result, this,
+        [](napi_env env, void *data, void *hint) {
+          DragPreview *dragPreview = static_cast<DragPreview *>(data);
+          if (dragPreview != nullptr) {
+            delete dragPreview;
+          }
+        },
+        nullptr, nullptr);
+    if (status != napi_ok) {
+      LOGE("napi_wrap failed");
+      return;
     }
+    /* insert callback functions */
+    const char *funName = "setForegroundColor";
+    napi_value funcValue = nullptr;
+    napi_create_function(env, funName, NAPI_AUTO_LENGTH, SetForegroundColor,
+                         nullptr, &funcValue);
+    napi_set_named_property(env, result, funName, funcValue);
+
+    funName = "animate";
+    napi_create_function(env, funName, NAPI_AUTO_LENGTH, Animate, nullptr,
+                         &funcValue);
+    napi_set_named_property(env, result, funName, funcValue);
+  }
+
 private:
-    void SetColor(const Color& color)
-    {
-        auto iter = std::find(previewStyle_.types.begin(), previewStyle_.types.end(),
-            PreviewType::FOREGROUND_COLOR);
-        if (iter == previewStyle_.types.end()) {
-            previewStyle_.types.emplace_back(PreviewType::FOREGROUND_COLOR);
-        }
-        previewStyle_.foregroundColor = color.GetValue();
+  void SetColor(const Color &color) {
+    auto iter =
+        std::find(previewStyle_.types.begin(), previewStyle_.types.end(),
+                  PreviewType::FOREGROUND_COLOR);
+    if (iter == previewStyle_.types.end()) {
+      previewStyle_.types.emplace_back(PreviewType::FOREGROUND_COLOR);
     }
+    previewStyle_.foregroundColor = color.GetValue();
+  }
 
-    static napi_value ParseAnimationInfo(napi_env env, napi_value object, PreviewAnimation& animationInfo)
-    {
-        CHECK_NULL_RETURN(object, nullptr);
-        napi_valuetype valueType = napi_undefined;
-        bool hasProperty = false;
-        double durationValue = 0;
-        napi_has_named_property(env, object, "duration", &hasProperty);
-        if (!hasProperty) {
-            animationInfo.duration = DEFAULT_DURATION_VALUE;
-        } else {
-            napi_value durationNApi = nullptr;
-            napi_get_named_property(env, object, "duration", &durationNApi);
-            napi_typeof(env, durationNApi, &valueType);
-            NAPI_ASSERT(env, valueType == napi_number, "The type of duration is incorrect");
-            napi_status status = napi_get_value_double(env, durationNApi, &durationValue);
-            NAPI_ASSERT(env, status == napi_ok, "Parse duration failed");
-            if (GreatOrEqual(durationValue, INT32_MAX)) {
-                durationValue = INT32_MAX;
-            } else if (LessOrEqual(durationValue, 0)) {
-                durationValue = 0;
-            }
-            animationInfo.duration = static_cast<int32_t>(durationValue);
-        }
-        LOGI("animationInfo duration is %{public}d", animationInfo.duration);
-
-        napi_has_named_property(env, object, "curve", &hasProperty);
-        if (!hasProperty) {
-            ParseCurveInfo(Curves::EASE_IN_OUT->ToString(), animationInfo.curveName, animationInfo.curve);
-            return nullptr;
-        }
-        napi_value curveNApi = nullptr;
-        napi_get_named_property(env, object, "curve", &curveNApi);
-        ParseCurve(env, curveNApi, animationInfo.curveName, animationInfo.curve);
-        return nullptr;
+  static napi_value ParseAnimationInfo(napi_env env, napi_value object,
+                                       PreviewAnimation &animationInfo) {
+    CHECK_NULL_RETURN(object, nullptr);
+    napi_valuetype valueType = napi_undefined;
+    bool hasProperty = false;
+    double durationValue = 0;
+    napi_has_named_property(env, object, "duration", &hasProperty);
+    if (!hasProperty) {
+      animationInfo.duration = DEFAULT_DURATION_VALUE;
+    } else {
+      napi_value durationNApi = nullptr;
+      napi_get_named_property(env, object, "duration", &durationNApi);
+      napi_typeof(env, durationNApi, &valueType);
+      NAPI_ASSERT(env, valueType == napi_number,
+                  "The type of duration is incorrect");
+      napi_status status =
+          napi_get_value_double(env, durationNApi, &durationValue);
+      NAPI_ASSERT(env, status == napi_ok, "Parse duration failed");
+      if (GreatOrEqual(durationValue, INT32_MAX)) {
+        durationValue = INT32_MAX;
+      } else if (LessOrEqual(durationValue, 0)) {
+        durationValue = 0;
+      }
+      animationInfo.duration = static_cast<int32_t>(durationValue);
     }
-    PreviewStyle previewStyle_ { {}, 0, -1, -1, -1 };
-    bool hasAnimation_ { false };
+    LOGI("animationInfo duration is %{public}d", animationInfo.duration);
+
+    napi_has_named_property(env, object, "curve", &hasProperty);
+    if (!hasProperty) {
+      ParseCurveInfo(Curves::EASE_IN_OUT->ToString(), animationInfo.curveName,
+                     animationInfo.curve);
+      return nullptr;
+    }
+    napi_value curveNApi = nullptr;
+    napi_get_named_property(env, object, "curve", &curveNApi);
+    ParseCurve(env, curveNApi, animationInfo.curveName, animationInfo.curve);
+    return nullptr;
+  }
+  PreviewStyle previewStyle_{{}, 0, -1, -1, -1};
+  bool hasAnimation_{false};
 };
 } // namespace OHOS::Ace::Napi
 #endif // #define INTERFACES_NAPI_KITS_DRAG_CONTROLLER_DRAG_PREVIEW_H

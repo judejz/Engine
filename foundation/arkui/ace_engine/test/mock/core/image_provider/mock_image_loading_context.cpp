@@ -18,16 +18,18 @@
 #include "core/components_ng/image_provider/image_loading_context.h"
 
 namespace OHOS::Ace::NG {
-ImageLoadingContext::ImageLoadingContext(const ImageSourceInfo& src, LoadNotifier&& loadNotifier, bool syncLoad)
-    : src_(src), notifiers_(loadNotifier), syncLoad_(syncLoad)
-{}
+ImageLoadingContext::ImageLoadingContext(const ImageSourceInfo &src,
+                                         LoadNotifier &&loadNotifier,
+                                         bool syncLoad)
+    : src_(src), notifiers_(loadNotifier), syncLoad_(syncLoad) {}
 
 ImageLoadingContext::~ImageLoadingContext() = default;
 
-SizeF ImageLoadingContext::CalculateTargetSize(const SizeF& srcSize, const SizeF& dstSize, const SizeF& rawImageSize)
-{
-    SizeF resizeTarget = rawImageSize;
-    return resizeTarget;
+SizeF ImageLoadingContext::CalculateTargetSize(const SizeF &srcSize,
+                                               const SizeF &dstSize,
+                                               const SizeF &rawImageSize) {
+  SizeF resizeTarget = rawImageSize;
+  return resizeTarget;
 }
 
 void ImageLoadingContext::OnUnloaded() {}
@@ -42,113 +44,90 @@ void ImageLoadingContext::OnLoadSuccess() {}
 
 void ImageLoadingContext::OnLoadFail() {}
 
-void ImageLoadingContext::DataReadyCallback(const RefPtr<ImageObject>& imageObj) {}
+void ImageLoadingContext::DataReadyCallback(
+    const RefPtr<ImageObject> &imageObj) {}
 
 void ImageLoadingContext::SetOnProgressCallback(
-    std::function<void(const uint32_t& dlNow, const uint32_t& dlTotal)>&& onProgress) {}
+    std::function<void(const uint32_t &dlNow, const uint32_t &dlTotal)>
+        &&onProgress) {}
 
-void ImageLoadingContext::SuccessCallback(const RefPtr<CanvasImage>& image)
-{
-    canvasImage_ = image;
-    OnLoadSuccess();
+void ImageLoadingContext::SuccessCallback(const RefPtr<CanvasImage> &image) {
+  canvasImage_ = image;
+  OnLoadSuccess();
 
-    if (notifiers_.onDataReady_) {
-        notifiers_.onDataReady_(src_);
-    }
-    if (notifiers_.onLoadSuccess_) {
-        notifiers_.onLoadSuccess_(src_);
-    }
+  if (notifiers_.onDataReady_) {
+    notifiers_.onDataReady_(src_);
+  }
+  if (notifiers_.onLoadSuccess_) {
+    notifiers_.onLoadSuccess_(src_);
+  }
 }
 
-void ImageLoadingContext::FailCallback(const std::string& errorMsg)
-{
-    if (notifiers_.onLoadFail_) {
-        notifiers_.onLoadFail_(src_, errorMsg);
-    }
+void ImageLoadingContext::FailCallback(const std::string &errorMsg) {
+  if (notifiers_.onLoadFail_) {
+    notifiers_.onLoadFail_(src_, errorMsg);
+  }
 }
 
-const RectF& ImageLoadingContext::GetDstRect() const
-{
-    return dstRect_;
-}
+const RectF &ImageLoadingContext::GetDstRect() const { return dstRect_; }
 
-const RectF& ImageLoadingContext::GetSrcRect() const
-{
-    return srcRect_;
-}
+const RectF &ImageLoadingContext::GetSrcRect() const { return srcRect_; }
 
-RefPtr<CanvasImage> ImageLoadingContext::MoveCanvasImage()
-{
-    return MakeRefPtr<MockCanvasImage>();
+RefPtr<CanvasImage> ImageLoadingContext::MoveCanvasImage() {
+  return MakeRefPtr<MockCanvasImage>();
 }
 
 void ImageLoadingContext::CallbackAfterMeasureIfNeed() {}
 
 void ImageLoadingContext::LoadImageData() {}
 
-bool ImageLoadingContext::MakeCanvasImageIfNeed(const SizeF& dstSize, bool incomingNeedResize,
-    ImageFit incomingImageFit, const std::optional<SizeF>& sourceSize, bool hasValidSlice)
-{
-    dstSize_ = dstSize;
-    imageFit_ = incomingImageFit;
-    autoResize_ = incomingNeedResize;
-    return true;
+bool ImageLoadingContext::MakeCanvasImageIfNeed(
+    const SizeF &dstSize, bool incomingNeedResize, ImageFit incomingImageFit,
+    const std::optional<SizeF> &sourceSize, bool hasValidSlice) {
+  dstSize_ = dstSize;
+  imageFit_ = incomingImageFit;
+  autoResize_ = incomingNeedResize;
+  return true;
 }
 
 void ImageLoadingContext::MakeCanvasImage(
-    const SizeF& dstSize, bool needResize, ImageFit imageFit, const std::optional<SizeF>& sourceSize)
-{}
+    const SizeF &dstSize, bool needResize, ImageFit imageFit,
+    const std::optional<SizeF> &sourceSize) {}
 
-SizeF ImageLoadingContext::GetImageSize() const
-{
-    return SizeF(GetSourceInfo().GetSourceSize().Width(), GetSourceInfo().GetSourceSize().Height());
+SizeF ImageLoadingContext::GetImageSize() const {
+  return SizeF(GetSourceInfo().GetSourceSize().Width(),
+               GetSourceInfo().GetSourceSize().Height());
 }
 
-ImageFit ImageLoadingContext::GetImageFit() const
-{
-    return imageFit_;
+ImageFit ImageLoadingContext::GetImageFit() const { return imageFit_; }
+
+void ImageLoadingContext::SetImageFit(ImageFit imageFit) {
+  imageFit_ = imageFit;
 }
 
-void ImageLoadingContext::SetImageFit(ImageFit imageFit)
-{
-    imageFit_ = imageFit;
+const ImageSourceInfo &ImageLoadingContext::GetSourceInfo() const {
+  return src_;
 }
 
-const ImageSourceInfo& ImageLoadingContext::GetSourceInfo() const
-{
-    return src_;
+void ImageLoadingContext::SetAutoResize(bool needResize) {
+  autoResize_ = needResize;
 }
 
-void ImageLoadingContext::SetAutoResize(bool needResize)
-{
-    autoResize_ = needResize;
+const SizeF &ImageLoadingContext::GetDstSize() const { return dstSize_; }
+
+bool ImageLoadingContext::GetAutoResize() const { return autoResize_; }
+
+void ImageLoadingContext::SetSourceSize(
+    const std::optional<SizeF> &sourceSize) {}
+
+std::optional<SizeF> ImageLoadingContext::GetSourceSize() const {
+  return std::optional<SizeF>();
 }
 
-const SizeF& ImageLoadingContext::GetDstSize() const
-{
-    return dstSize_;
-}
+bool ImageLoadingContext::NeedAlt() const { return true; }
 
-bool ImageLoadingContext::GetAutoResize() const
-{
-    return autoResize_;
-}
-
-void ImageLoadingContext::SetSourceSize(const std::optional<SizeF>& sourceSize) {}
-
-std::optional<SizeF> ImageLoadingContext::GetSourceSize() const
-{
-    return std::optional<SizeF>();
-}
-
-bool ImageLoadingContext::NeedAlt() const
-{
-    return true;
-}
-
-const std::optional<Color>& ImageLoadingContext::GetSvgFillColor() const
-{
-    return src_.GetFillColor();
+const std::optional<Color> &ImageLoadingContext::GetSvgFillColor() const {
+  return src_.GetFillColor();
 }
 
 void ImageLoadingContext::ResetLoading() {}
@@ -156,24 +135,18 @@ void ImageLoadingContext::ResumeLoading() {}
 void ImageLoadingContext::DownloadImage() {}
 void ImageLoadingContext::ResizableCalcDstSize() {}
 
-const std::string ImageLoadingContext::GetCurrentLoadingState()
-{
-    return "UNLOADED";
+const std::string ImageLoadingContext::GetCurrentLoadingState() {
+  return "UNLOADED";
 }
 
-int32_t ImageLoadingContext::GetFrameCount() const
-{
-    return 1;
-}
+int32_t ImageLoadingContext::GetFrameCount() const { return 1; }
 
-bool ImageLoadingContext::Downloadable()
-{
-    return true;
-}
+bool ImageLoadingContext::Downloadable() { return true; }
 
 void ImageLoadingContext::PerformDownload() {}
 
-void ImageLoadingContext::DownloadImageSuccess(const std::string& imageData) {}
+void ImageLoadingContext::DownloadImageSuccess(const std::string &imageData) {}
 
-void ImageLoadingContext::DownloadImageFailed(const std::string& errorMessage) {}
+void ImageLoadingContext::DownloadImageFailed(const std::string &errorMessage) {
+}
 } // namespace OHOS::Ace::NG

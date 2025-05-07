@@ -27,86 +27,90 @@ namespace OHOS::Ace {
 std::unique_ptr<GridColModel> GridColModel::instance_;
 std::mutex GridColModel::mutex_;
 
-GridColModel* GridColModel::GetInstance()
-{
+GridColModel *GridColModel::GetInstance() {
+  if (!instance_) {
+    std::lock_guard<std::mutex> lock(mutex_);
     if (!instance_) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (!instance_) {
 #ifdef NG_BUILD
-            instance_.reset(new NG::GridColModelNG());
+      instance_.reset(new NG::GridColModelNG());
 #else
-            if (Container::IsCurrentUseNewPipeline()) {
-                instance_.reset(new NG::GridColModelNG());
-            } else {
-                instance_.reset(new Framework::GridColModelImpl());
-            }
+      if (Container::IsCurrentUseNewPipeline()) {
+        instance_.reset(new NG::GridColModelNG());
+      } else {
+        instance_.reset(new Framework::GridColModelImpl());
+      }
 #endif
-        }
     }
-    return instance_.get();
+  }
+  return instance_.get();
 }
 
 } // namespace OHOS::Ace
 
 namespace OHOS::Ace::NG {
 
-void GridColModelNG::Create()
-{
-    RefPtr<V2::GridContainerSize> span = AceType::MakeRefPtr<V2::GridContainerSize>(1);
-    RefPtr<V2::GridContainerSize> offset = AceType::MakeRefPtr<V2::GridContainerSize>(0);
-    RefPtr<V2::GridContainerSize> order = AceType::MakeRefPtr<V2::GridContainerSize>(0);
-    Create(span, offset, order);
+void GridColModelNG::Create() {
+  RefPtr<V2::GridContainerSize> span =
+      AceType::MakeRefPtr<V2::GridContainerSize>(1);
+  RefPtr<V2::GridContainerSize> offset =
+      AceType::MakeRefPtr<V2::GridContainerSize>(0);
+  RefPtr<V2::GridContainerSize> order =
+      AceType::MakeRefPtr<V2::GridContainerSize>(0);
+  Create(span, offset, order);
 }
 
-void GridColModelNG::Create(const RefPtr<V2::GridContainerSize>& span, const RefPtr<V2::GridContainerSize>& offset,
-    const RefPtr<V2::GridContainerSize>& order)
-{
-    auto* stack = ViewStackProcessor::GetInstance();
-    auto nodeId = stack->ClaimNodeId();
-    ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::GRID_COL_ETS_TAG, nodeId);
-    auto frameNode = FrameNode::GetOrCreateFrameNode(
-        V2::GRID_COL_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<GridColLayoutPattern>(); });
-    stack->Push(frameNode);
+void GridColModelNG::Create(const RefPtr<V2::GridContainerSize> &span,
+                            const RefPtr<V2::GridContainerSize> &offset,
+                            const RefPtr<V2::GridContainerSize> &order) {
+  auto *stack = ViewStackProcessor::GetInstance();
+  auto nodeId = stack->ClaimNodeId();
+  ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::GRID_COL_ETS_TAG, nodeId);
+  auto frameNode =
+      FrameNode::GetOrCreateFrameNode(V2::GRID_COL_ETS_TAG, nodeId, []() {
+        return AceType::MakeRefPtr<GridColLayoutPattern>();
+      });
+  stack->Push(frameNode);
 
-    ACE_UPDATE_LAYOUT_PROPERTY(GridColLayoutProperty, Span, *span);
-    ACE_UPDATE_LAYOUT_PROPERTY(GridColLayoutProperty, Offset, *offset);
-    ACE_UPDATE_LAYOUT_PROPERTY(GridColLayoutProperty, Order, *order);
+  ACE_UPDATE_LAYOUT_PROPERTY(GridColLayoutProperty, Span, *span);
+  ACE_UPDATE_LAYOUT_PROPERTY(GridColLayoutProperty, Offset, *offset);
+  ACE_UPDATE_LAYOUT_PROPERTY(GridColLayoutProperty, Order, *order);
 }
 
-RefPtr<FrameNode> GridColModelNG::CreateFrameNode(int32_t nodeId)
-{
-    auto frameNode = FrameNode::GetOrCreateFrameNode(
-        V2::GRID_COL_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<GridColLayoutPattern>(); });
-    return frameNode;
+RefPtr<FrameNode> GridColModelNG::CreateFrameNode(int32_t nodeId) {
+  auto frameNode =
+      FrameNode::GetOrCreateFrameNode(V2::GRID_COL_ETS_TAG, nodeId, []() {
+        return AceType::MakeRefPtr<GridColLayoutPattern>();
+      });
+  return frameNode;
 }
 
-void GridColModelNG::SetSpan(const RefPtr<V2::GridContainerSize>& span)
-{
-    ACE_UPDATE_LAYOUT_PROPERTY(GridColLayoutProperty, Span, *span);
+void GridColModelNG::SetSpan(const RefPtr<V2::GridContainerSize> &span) {
+  ACE_UPDATE_LAYOUT_PROPERTY(GridColLayoutProperty, Span, *span);
 }
 
-void GridColModelNG::SetOffset(const RefPtr<V2::GridContainerSize>& offset)
-{
-    ACE_UPDATE_LAYOUT_PROPERTY(GridColLayoutProperty, Offset, *offset);
+void GridColModelNG::SetOffset(const RefPtr<V2::GridContainerSize> &offset) {
+  ACE_UPDATE_LAYOUT_PROPERTY(GridColLayoutProperty, Offset, *offset);
 }
 
-void GridColModelNG::SetOrder(const RefPtr<V2::GridContainerSize>& order)
-{
-    ACE_UPDATE_LAYOUT_PROPERTY(GridColLayoutProperty, Order, *order);
+void GridColModelNG::SetOrder(const RefPtr<V2::GridContainerSize> &order) {
+  ACE_UPDATE_LAYOUT_PROPERTY(GridColLayoutProperty, Order, *order);
 }
 
-void GridColModelNG::SetSpan(FrameNode *frameNode, const RefPtr<V2::GridContainerSize> &span)
-{
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(GridColLayoutProperty, Span, *span, frameNode);
+void GridColModelNG::SetSpan(FrameNode *frameNode,
+                             const RefPtr<V2::GridContainerSize> &span) {
+  ACE_UPDATE_NODE_LAYOUT_PROPERTY(GridColLayoutProperty, Span, *span,
+                                  frameNode);
 }
 
-void GridColModelNG::SetOffset(FrameNode *frameNode, const RefPtr<V2::GridContainerSize> &offset)
-{
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(GridColLayoutProperty, Offset, *offset, frameNode);
+void GridColModelNG::SetOffset(FrameNode *frameNode,
+                               const RefPtr<V2::GridContainerSize> &offset) {
+  ACE_UPDATE_NODE_LAYOUT_PROPERTY(GridColLayoutProperty, Offset, *offset,
+                                  frameNode);
 }
 
-void GridColModelNG::SetOrder(FrameNode *frameNode, const RefPtr<V2::GridContainerSize> &order)
-{
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(GridColLayoutProperty, Order, *order, frameNode);
+void GridColModelNG::SetOrder(FrameNode *frameNode,
+                              const RefPtr<V2::GridContainerSize> &order) {
+  ACE_UPDATE_NODE_LAYOUT_PROPERTY(GridColLayoutProperty, Order, *order,
+                                  frameNode);
 }
 } // namespace OHOS::Ace::NG

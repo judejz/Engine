@@ -16,30 +16,32 @@
 #ifndef ROSEN_RENDER_SERVICE_BASE_IAPPLICATION_AGENT_INTERFACE_CODE_ACCESS_VERIFIER_H
 #define ROSEN_RENDER_SERVICE_BASE_IAPPLICATION_AGENT_INTERFACE_CODE_ACCESS_VERIFIER_H
 
-#include "ipc_security/rs_ipc_interface_code_access_verifier_base.h"
 #include "ipc_callbacks/iapplication_agent_ipc_interface_code.h"
+#include "ipc_security/rs_ipc_interface_code_access_verifier_base.h"
 
 namespace OHOS {
 namespace Rosen {
-class IApplicationAgentInterfaceCodeAccessVerifier : public RSInterfaceCodeAccessVerifierBase {
+class IApplicationAgentInterfaceCodeAccessVerifier
+    : public RSInterfaceCodeAccessVerifierBase {
 public:
-    /*
-     * specify the enum class of the associated interface code (i.e. CodeEnumType) here
-     * note that term **CodeEnumType** should not be changed
-     */
-    using CodeEnumType = IApplicationAgentInterfaceCode;
-    static inline const std::string codeEnumTypeName_{"IApplicationAgentInterfaceCode"};
+  /*
+   * specify the enum class of the associated interface code (i.e. CodeEnumType)
+   * here note that term **CodeEnumType** should not be changed
+   */
+  using CodeEnumType = IApplicationAgentInterfaceCode;
+  static inline const std::string codeEnumTypeName_{
+      "IApplicationAgentInterfaceCode"};
 
-    /* specify constructor and destructor here */
-    IApplicationAgentInterfaceCodeAccessVerifier();
-    ~IApplicationAgentInterfaceCodeAccessVerifier() noexcept override = default;
+  /* specify constructor and destructor here */
+  IApplicationAgentInterfaceCodeAccessVerifier();
+  ~IApplicationAgentInterfaceCodeAccessVerifier() noexcept override = default;
 
 protected:
-    /* specify exclusive verification rules here */
-    bool IsExclusiveVerificationPassed(CodeUnderlyingType code) override;
+  /* specify exclusive verification rules here */
+  bool IsExclusiveVerificationPassed(CodeUnderlyingType code) override;
 
 private:
-    DISALLOW_COPY_AND_MOVE(IApplicationAgentInterfaceCodeAccessVerifier);
+  DISALLOW_COPY_AND_MOVE(IApplicationAgentInterfaceCodeAccessVerifier);
 };
 } // namespace Rosen
 } // namespace OHOS

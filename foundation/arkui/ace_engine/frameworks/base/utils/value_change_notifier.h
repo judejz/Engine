@@ -24,16 +24,17 @@
 namespace OHOS::Ace {
 
 class ValueChangeObserver : public virtual AceType {
-    DECLARE_ACE_TYPE(ValueChangeObserver, AceType);
+  DECLARE_ACE_TYPE(ValueChangeObserver, AceType);
 
 public:
-    virtual void OnValueChanged(bool needFireChangeEvent = true, bool needFireSelectChangeEvent = true) = 0;
+  virtual void OnValueChanged(bool needFireChangeEvent = true,
+                              bool needFireSelectChangeEvent = true) = 0;
 
 protected:
-    ValueChangeObserver() = default;
-    ~ValueChangeObserver() override = default;
+  ValueChangeObserver() = default;
+  ~ValueChangeObserver() override = default;
 
-    ACE_DISALLOW_COPY_AND_MOVE(ValueChangeObserver);
+  ACE_DISALLOW_COPY_AND_MOVE(ValueChangeObserver);
 };
 
 /**
@@ -44,74 +45,62 @@ protected:
  *
  * @tparam U is the value type.
  */
-template<class U>
-class ValueChangeNotifier : public virtual AceType {
-    DECLARE_ACE_TYPE(ValueChangeNotifier<U>, AceType);
+template <class U> class ValueChangeNotifier : public virtual AceType {
+  DECLARE_ACE_TYPE(ValueChangeNotifier<U>, AceType);
 
 public:
-    void AddObserver(const WeakPtr<ValueChangeObserver>& observer)
-    {
-        observers_.emplace_back(observer);
+  void AddObserver(const WeakPtr<ValueChangeObserver> &observer) {
+    observers_.emplace_back(observer);
+  }
+
+  void RemoveObserver(const WeakPtr<ValueChangeObserver> &observer) {
+    observers_.remove(observer);
+  }
+
+  void SetValue(U &&newValue, bool needFireChangeEvent = true) {
+    if (newValue == value_) {
+      return;
     }
 
-    void RemoveObserver(const WeakPtr<ValueChangeObserver>& observer)
-    {
-        observers_.remove(observer);
+    preValue_ = value_;
+    value_ = std::move(newValue);
+    Notify(needFireChangeEvent);
+  }
+
+  void SetValue(const U &newValue, bool needFireChangeEvent = true) {
+    if (newValue == value_) {
+      return;
     }
 
-    void SetValue(U&& newValue, bool needFireChangeEvent = true)
-    {
-        if (newValue == value_) {
-            return;
-        }
+    preValue_ = value_;
+    value_ = newValue;
+    Notify(needFireChangeEvent);
+  }
 
-        preValue_ = value_;
-        value_ = std::move(newValue);
-        Notify(needFireChangeEvent);
-    }
+  const U &GetValue() const { return value_; }
 
-    void SetValue(const U& newValue, bool needFireChangeEvent = true)
-    {
-        if (newValue == value_) {
-            return;
-        }
-
-        preValue_ = value_;
-        value_ = newValue;
-        Notify(needFireChangeEvent);
-    }
-
-    const U& GetValue() const
-    {
-        return value_;
-    }
-
-    const U& GetPreValue() const
-    {
-        return preValue_;
-    }
+  const U &GetPreValue() const { return preValue_; }
 
 private:
-    void Notify(bool needFireChangeEvent = true)
-    {
-        auto iter = observers_.begin();
-        while (iter != observers_.end()) {
-            const auto& observer = iter->Upgrade();
-            if (observer) {
-                observer->OnValueChanged(needFireChangeEvent);
-                iter++;
-            } else {
-                iter = observers_.erase(iter);
-            }
-        }
+  void Notify(bool needFireChangeEvent = true) {
+    auto iter = observers_.begin();
+    while (iter != observers_.end()) {
+      const auto &observer = iter->Upgrade();
+      if (observer) {
+        observer->OnValueChanged(needFireChangeEvent);
+        iter++;
+      } else {
+        iter = observers_.erase(iter);
+      }
     }
+  }
 
-    std::list<WeakPtr<ValueChangeObserver>> observers_;
+  std::list<WeakPtr<ValueChangeObserver>> observers_;
 
-    U value_;
-    U preValue_;
+  U value_;
+  U preValue_;
 };
 
-}  // namespace OHOS::Ace
+} // namespace OHOS::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_UTILS_VALUE_CHANGE_NOTIFIER_H

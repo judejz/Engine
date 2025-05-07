@@ -22,27 +22,33 @@
 #include "core/common/container.h"
 namespace OHOS::Ace {
 enum class DialogOperation {
-    DIALOG_OPEN = 0,
-    DIALOG_CLOSE,
+  DIALOG_OPEN = 0,
+  DIALOG_CLOSE,
 };
 
 class ACE_FORCE_EXPORT CustomDialogControllerModel {
 public:
-    static CustomDialogControllerModel* GetInstance();
-    virtual ~CustomDialogControllerModel() = default;
+  static CustomDialogControllerModel *GetInstance();
+  virtual ~CustomDialogControllerModel() = default;
 
-    virtual void SetOpenDialog(DialogProperties& dialogProperties, const WeakPtr<AceType>& controller,
-        std::vector<WeakPtr<AceType>>& dialogs, bool& pending, bool& isShown, std::function<void()>&& cancelTask,
-        std::function<void()>&& buildFunc, RefPtr<AceType>& dialogComponent, RefPtr<AceType>& customDialog,
-        std::list<DialogOperation>& dialogOperation) = 0;
-    virtual void SetCloseDialog(DialogProperties& dialogProperties, const WeakPtr<AceType>& controller,
-        std::vector<WeakPtr<AceType>>& dialogs, bool& pending, bool& isShown, std::function<void()>&& cancelTask,
-        RefPtr<AceType>& dialogComponent, RefPtr<AceType>& customDialog,
-        std::list<DialogOperation>& dialogOperation) = 0;
+  virtual void SetOpenDialog(
+      DialogProperties &dialogProperties, const WeakPtr<AceType> &controller,
+      std::vector<WeakPtr<AceType>> &dialogs, bool &pending, bool &isShown,
+      std::function<void()> &&cancelTask, std::function<void()> &&buildFunc,
+      RefPtr<AceType> &dialogComponent, RefPtr<AceType> &customDialog,
+      std::list<DialogOperation> &dialogOperation) = 0;
+  virtual void SetCloseDialog(DialogProperties &dialogProperties,
+                              const WeakPtr<AceType> &controller,
+                              std::vector<WeakPtr<AceType>> &dialogs,
+                              bool &pending, bool &isShown,
+                              std::function<void()> &&cancelTask,
+                              RefPtr<AceType> &dialogComponent,
+                              RefPtr<AceType> &customDialog,
+                              std::list<DialogOperation> &dialogOperation) = 0;
 
 private:
-    static std::unique_ptr<CustomDialogControllerModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<CustomDialogControllerModel> instance_;
+  static std::mutex mutex_;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_DIALOG_CUSTOM_DIALOG_CONTROLLER_MODEL_NG_H

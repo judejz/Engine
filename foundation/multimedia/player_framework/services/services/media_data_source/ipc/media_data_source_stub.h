@@ -22,20 +22,23 @@
 
 namespace OHOS {
 namespace Media {
-class MediaDataSourceStub : public IRemoteStub<IStandardMediaDataSource>, public NoCopyable {
+class MediaDataSourceStub : public IRemoteStub<IStandardMediaDataSource>,
+                            public NoCopyable {
 public:
-    explicit MediaDataSourceStub(const std::shared_ptr<IMediaDataSource> &dataSrc);
-    virtual ~MediaDataSourceStub();
+  explicit MediaDataSourceStub(
+      const std::shared_ptr<IMediaDataSource> &dataSrc);
+  virtual ~MediaDataSourceStub();
 
-    int OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
-    int32_t ReadAt(const std::shared_ptr<AVSharedMemory> &mem, uint32_t length, int64_t pos = -1,
-        bool isHiStreamer = false) override;
-    int32_t GetSize(int64_t &size) override;
+  int OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
+                      MessageOption &option) override;
+  int32_t ReadAt(const std::shared_ptr<AVSharedMemory> &mem, uint32_t length,
+                 int64_t pos = -1, bool isHiStreamer = false) override;
+  int32_t GetSize(int64_t &size) override;
 
 private:
-    class BufferCache;
-    std::unique_ptr<BufferCache> BufferCache_;
-    std::shared_ptr<IMediaDataSource> dataSrc_ = nullptr;
+  class BufferCache;
+  std::unique_ptr<BufferCache> BufferCache_;
+  std::shared_ptr<IMediaDataSource> dataSrc_ = nullptr;
 };
 } // namespace Media
 } // namespace OHOS

@@ -21,69 +21,76 @@
 
 namespace OHOS::Rosen {
 // defined in js_window_utils.cpp
-void ConvertJSSystemBarStyleToSystemBarProperties(napi_env env, napi_value jsObject,
-    std::map<WindowType, SystemBarProperty>& properties, std::map<WindowType, SystemBarPropertyFlag>& propertyFlags);
-}
+void ConvertJSSystemBarStyleToSystemBarProperties(
+    napi_env env, napi_value jsObject,
+    std::map<WindowType, SystemBarProperty> &properties,
+    std::map<WindowType, SystemBarPropertyFlag> &propertyFlags);
+} // namespace OHOS::Rosen
 
 namespace {
 std::string GetStatusBarContentColor(
-    const std::map<OHOS::Rosen::WindowType, OHOS::Rosen::SystemBarProperty>& properties)
-{
-    auto it = properties.find(OHOS::Rosen::WindowType::WINDOW_TYPE_STATUS_BAR);
-    if (it == properties.end()) {
-        return "None";
-    }
-    return OHOS::Ace::Color(it->second.contentColor_).ToString();
+    const std::map<OHOS::Rosen::WindowType, OHOS::Rosen::SystemBarProperty>
+        &properties) {
+  auto it = properties.find(OHOS::Rosen::WindowType::WINDOW_TYPE_STATUS_BAR);
+  if (it == properties.end()) {
+    return "None";
+  }
+  return OHOS::Ace::Color(it->second.contentColor_).ToString();
 }
 
 std::string GetStatusBarContentColorFlag(
-    const std::map<OHOS::Rosen::WindowType, OHOS::Rosen::SystemBarPropertyFlag>& propertyFlags)
-{
-    auto it = propertyFlags.find(OHOS::Rosen::WindowType::WINDOW_TYPE_STATUS_BAR);
-    if (it == propertyFlags.end()) {
-        return "None";
-    }
-    return it->second.contentColorFlag ? "true" : "false";
+    const std::map<OHOS::Rosen::WindowType, OHOS::Rosen::SystemBarPropertyFlag>
+        &propertyFlags) {
+  auto it = propertyFlags.find(OHOS::Rosen::WindowType::WINDOW_TYPE_STATUS_BAR);
+  if (it == propertyFlags.end()) {
+    return "None";
+  }
+  return it->second.contentColorFlag ? "true" : "false";
 }
-}
+} // namespace
 
 namespace OHOS::Ace {
-RefPtr<SystemBarStyle> SystemBarStyle::CreateStyleFromJsObj(void* env, void* value)
-{
-    auto style = AceType::MakeRefPtr<SystemBarStyleOhos>();
-    CHECK_NULL_RETURN(style, nullptr);
-    Rosen::ConvertJSSystemBarStyleToSystemBarProperties(
-        reinterpret_cast<napi_env>(env), reinterpret_cast<napi_value>(value),
-        style->properties_, style->propertyFlags_);
-    TAG_LOGD(AceLogTag::ACE_NAVIGATION, "style from JsObj, color: %{public}s, flag: %{public}s",
-        GetStatusBarContentColor(style->properties_).c_str(),
-        GetStatusBarContentColorFlag(style->propertyFlags_).c_str());
-    return style;
+RefPtr<SystemBarStyle> SystemBarStyle::CreateStyleFromJsObj(void *env,
+                                                            void *value) {
+  auto style = AceType::MakeRefPtr<SystemBarStyleOhos>();
+  CHECK_NULL_RETURN(style, nullptr);
+  Rosen::ConvertJSSystemBarStyleToSystemBarProperties(
+      reinterpret_cast<napi_env>(env), reinterpret_cast<napi_value>(value),
+      style->properties_, style->propertyFlags_);
+  TAG_LOGD(AceLogTag::ACE_NAVIGATION,
+           "style from JsObj, color: %{public}s, flag: %{public}s",
+           GetStatusBarContentColor(style->properties_).c_str(),
+           GetStatusBarContentColorFlag(style->propertyFlags_).c_str());
+  return style;
 }
 
-RefPtr<SystemBarStyleOhos> SystemBarStyleOhos::GetCurrentSystemBarStyle(const sptr<Rosen::Window>& window)
-{
-    CHECK_NULL_RETURN(window, nullptr);
-    auto style = AceType::MakeRefPtr<SystemBarStyleOhos>();
-    CHECK_NULL_RETURN(style, nullptr);
-    window->GetSystemBarProperties(style->properties_);
-    Rosen::SystemBarPropertyFlag flag;
-    flag.contentColorFlag = true;
-    style->propertyFlags_.emplace(Rosen::WindowType::WINDOW_TYPE_STATUS_BAR, flag);
-    TAG_LOGI(AceLogTag::ACE_NAVIGATION, "current system bar style, color: %{public}s, flag: %{public}s",
-        GetStatusBarContentColor(style->properties_).c_str(),
-        GetStatusBarContentColorFlag(style->propertyFlags_).c_str());
-    return style;
+RefPtr<SystemBarStyleOhos> SystemBarStyleOhos::GetCurrentSystemBarStyle(
+    const sptr<Rosen::Window> &window) {
+  CHECK_NULL_RETURN(window, nullptr);
+  auto style = AceType::MakeRefPtr<SystemBarStyleOhos>();
+  CHECK_NULL_RETURN(style, nullptr);
+  window->GetSystemBarProperties(style->properties_);
+  Rosen::SystemBarPropertyFlag flag;
+  flag.contentColorFlag = true;
+  style->propertyFlags_.emplace(Rosen::WindowType::WINDOW_TYPE_STATUS_BAR,
+                                flag);
+  TAG_LOGI(AceLogTag::ACE_NAVIGATION,
+           "current system bar style, color: %{public}s, flag: %{public}s",
+           GetStatusBarContentColor(style->properties_).c_str(),
+           GetStatusBarContentColorFlag(style->propertyFlags_).c_str());
+  return style;
 }
 
-void SystemBarStyleOhos::SetSystemBarStyle(const sptr<Rosen::Window>& window, const RefPtr<SystemBarStyle>& style)
-{
-    CHECK_NULL_VOID(window);
-    auto tempStyle = AceType::DynamicCast<SystemBarStyleOhos>(style);
-    CHECK_NULL_VOID(tempStyle);
-    window->SetSystemBarProperties(tempStyle->properties_, tempStyle->propertyFlags_);
-    TAG_LOGI(AceLogTag::ACE_NAVIGATION, "set system bar style, color: %{public}s, flag: %{public}s",
-        GetStatusBarContentColor(tempStyle->properties_).c_str(),
-        GetStatusBarContentColorFlag(tempStyle->propertyFlags_).c_str());
+void SystemBarStyleOhos::SetSystemBarStyle(
+    const sptr<Rosen::Window> &window, const RefPtr<SystemBarStyle> &style) {
+  CHECK_NULL_VOID(window);
+  auto tempStyle = AceType::DynamicCast<SystemBarStyleOhos>(style);
+  CHECK_NULL_VOID(tempStyle);
+  window->SetSystemBarProperties(tempStyle->properties_,
+                                 tempStyle->propertyFlags_);
+  TAG_LOGI(AceLogTag::ACE_NAVIGATION,
+           "set system bar style, color: %{public}s, flag: %{public}s",
+           GetStatusBarContentColor(tempStyle->properties_).c_str(),
+           GetStatusBarContentColorFlag(tempStyle->propertyFlags_).c_str());
 }
 } // namespace OHOS::Ace

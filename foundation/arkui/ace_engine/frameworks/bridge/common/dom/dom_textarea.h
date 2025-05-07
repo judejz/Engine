@@ -26,47 +26,50 @@
 namespace OHOS::Ace::Framework {
 
 class DOMTextarea final : public DOMNode {
-    DECLARE_ACE_TYPE(DOMTextarea, DOMNode);
+  DECLARE_ACE_TYPE(DOMTextarea, DOMNode);
 
 public:
-    using DOMTextareaMap = std::unordered_map<std::string, void (*)(const std::string&, DOMTextarea&)>;
+  using DOMTextareaMap =
+      std::unordered_map<std::string,
+                         void (*)(const std::string &, DOMTextarea &)>;
 
-    DOMTextarea(NodeId nodeId, const std::string& nodeName);
-    ~DOMTextarea() override = default;
+  DOMTextarea(NodeId nodeId, const std::string &nodeName);
+  ~DOMTextarea() override = default;
 
-    void InitializeStyle() override;
-    void OnRequestFocus(bool shouldFocus) override;
+  void InitializeStyle() override;
+  void OnRequestFocus(bool shouldFocus) override;
 
-    RefPtr<Component> GetSpecializedComponent() override
-    {
-        return textAreaChild_;
-    }
+  RefPtr<Component> GetSpecializedComponent() override {
+    return textAreaChild_;
+  }
 
-    void SetInputOptions(const std::vector<InputOption>& inputOptions)
-    {
-        inputOptions_ = inputOptions;
-    }
+  void SetInputOptions(const std::vector<InputOption> &inputOptions) {
+    inputOptions_ = inputOptions;
+  }
 
 protected:
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    bool SetSpecializedStyle(const std::pair<std::string, std::string>& style) override;
-    bool AddSpecializedEvent(int32_t pageId, const std::string& event) override;
-    void CallSpecializedMethod(const std::string& method, const std::string& args) override;
-    void PrepareSpecializedComponent() override;
-    void ResetInitializedStyle() override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  bool SetSpecializedStyle(
+      const std::pair<std::string, std::string> &style) override;
+  bool AddSpecializedEvent(int32_t pageId, const std::string &event) override;
+  void CallSpecializedMethod(const std::string &method,
+                             const std::string &args) override;
+  void PrepareSpecializedComponent() override;
+  void ResetInitializedStyle() override;
 
 private:
-    void UpdateDecoration();
+  void UpdateDecoration();
 
-    bool hasBoxRadius_ = false;
-    RefPtr<TextFieldComponent> textAreaChild_;
-    TextStyle textStyle_;
+  bool hasBoxRadius_ = false;
+  RefPtr<TextFieldComponent> textAreaChild_;
+  TextStyle textStyle_;
 
-    // Callback id for when text is changed.
-    EventMarker onTextChange_;
-    Radius defaultRadius_;
+  // Callback id for when text is changed.
+  EventMarker onTextChange_;
+  Radius defaultRadius_;
 
-    std::vector<InputOption> inputOptions_;
+  std::vector<InputOption> inputOptions_;
 };
 
 } // namespace OHOS::Ace::Framework

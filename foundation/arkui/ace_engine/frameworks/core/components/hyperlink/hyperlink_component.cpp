@@ -21,14 +21,12 @@
 
 namespace OHOS::Ace {
 
-RefPtr<Element> HyperlinkComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<HyperlinkElement>();
+RefPtr<Element> HyperlinkComponent::CreateElement() {
+  return AceType::MakeRefPtr<HyperlinkElement>();
 }
 
-RefPtr<RenderNode> HyperlinkComponent::CreateRenderNode()
-{
-    return RenderHyperlink::Create();
+RefPtr<RenderNode> HyperlinkComponent::CreateRenderNode() {
+  return RenderHyperlink::Create();
 }
 
 } // namespace OHOS::Ace

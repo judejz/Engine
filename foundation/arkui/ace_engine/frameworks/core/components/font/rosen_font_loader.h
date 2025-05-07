@@ -25,26 +25,30 @@ extern const char FONT_SRC_NETWORK[5];
 extern const char FONT_SRC_RESOURCE[9];
 
 class RosenFontLoader : public FontLoader {
-    DECLARE_ACE_TYPE(RosenFontLoader, FontLoader);
+  DECLARE_ACE_TYPE(RosenFontLoader, FontLoader);
 
 public:
-    RosenFontLoader(const std::string& familyName, const std::string& familySrc);
-    ~RosenFontLoader() override = default;
+  RosenFontLoader(const std::string &familyName, const std::string &familySrc);
+  ~RosenFontLoader() override = default;
 
-    void AddFont(const RefPtr<PipelineBase>& context, const std::string& bundleName = "",
-        const std::string& moduleName = "") override;
-    void SetDefaultFontFamily(const char* fontFamily, const char* familySrc) override;
+  void AddFont(const RefPtr<PipelineBase> &context,
+               const std::string &bundleName = "",
+               const std::string &moduleName = "") override;
+  void SetDefaultFontFamily(const char *fontFamily,
+                            const char *familySrc) override;
 
 private:
-    void LoadFromNetwork(const RefPtr<PipelineBase>& context);
-    void LoadFromResource(
-        const RefPtr<PipelineBase>& context, const std::string& bundleName = "", const std::string& moduleName = "");
-    void LoadFromAsset(const RefPtr<PipelineBase>& context);
-    void LoadFromFile(const RefPtr<PipelineBase>& context);
-    RefPtr<Asset> GetAssetFromFile(const std::string& fileName) const;
-    std::string RemovePathHead(const std::string& uri);
-    void PostLoadFontTask(const std::vector<uint8_t>& fontData, const RefPtr<PipelineBase>& context);
-    void NotifyCallbacks();
+  void LoadFromNetwork(const RefPtr<PipelineBase> &context);
+  void LoadFromResource(const RefPtr<PipelineBase> &context,
+                        const std::string &bundleName = "",
+                        const std::string &moduleName = "");
+  void LoadFromAsset(const RefPtr<PipelineBase> &context);
+  void LoadFromFile(const RefPtr<PipelineBase> &context);
+  RefPtr<Asset> GetAssetFromFile(const std::string &fileName) const;
+  std::string RemovePathHead(const std::string &uri);
+  void PostLoadFontTask(const std::vector<uint8_t> &fontData,
+                        const RefPtr<PipelineBase> &context);
+  void NotifyCallbacks();
 };
 
 } // namespace OHOS::Ace

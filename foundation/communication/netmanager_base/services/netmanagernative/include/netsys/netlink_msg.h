@@ -35,71 +35,74 @@ namespace nmd {
 constexpr uint32_t NETLINK_MAX_LEN = 1024;
 class NetlinkMsg {
 public:
-    NetlinkMsg(uint16_t flags, size_t maxBufLen, int32_t pid);
-    ~NetlinkMsg();
-    /**
-     * Add route message to nlmsghdr
-     *
-     * @param action Action name
-     * @param msg Added message
-     */
-    void AddRoute(uint16_t action, struct rtmsg msg);
+  NetlinkMsg(uint16_t flags, size_t maxBufLen, int32_t pid);
+  ~NetlinkMsg();
+  /**
+   * Add route message to nlmsghdr
+   *
+   * @param action Action name
+   * @param msg Added message
+   */
+  void AddRoute(uint16_t action, struct rtmsg msg);
 
-    /**
-     * Add rule message to nlmsghdr
-     *
-     * @param action Action name
-     * @param msg Added message
-     */
-    void AddRule(uint16_t action, struct fib_rule_hdr msg);
+  /**
+   * Add rule message to nlmsghdr
+   *
+   * @param action Action name
+   * @param msg Added message
+   */
+  void AddRule(uint16_t action, struct fib_rule_hdr msg);
 
-    /**
-     * Add address message to nlmsghdr
-     *
-     * @param action Action name
-     * @param msg Added message
-     */
-    void AddAddress(uint16_t action, struct ifaddrmsg msg);
+  /**
+   * Add address message to nlmsghdr
+   *
+   * @param action Action name
+   * @param msg Added message
+   */
+  void AddAddress(uint16_t action, struct ifaddrmsg msg);
 
-    /**
-     * Add rtattr to nlmsghdr
-     *
-     * @param rtaType Rta type
-     * @param buf Rta data
-     * @param bufLen Rta data length
-     * @return Returns 0, add rtattr to nlmsghdr successfully, otherwise it will fail
-     */
-    int32_t AddAttr(uint16_t rtaType, void *data, size_t dataLen);
+  /**
+   * Add rtattr to nlmsghdr
+   *
+   * @param rtaType Rta type
+   * @param buf Rta data
+   * @param bufLen Rta data length
+   * @return Returns 0, add rtattr to nlmsghdr successfully, otherwise it will
+   * fail
+   */
+  int32_t AddAttr(uint16_t rtaType, void *data, size_t dataLen);
 
-    /**
-     * Add 16 bit rtattr to nlmsghdr
-     *
-     * @param rtaType Rta type
-     * @param data Rta data
-     * @return Returns 0, add 16 bit rtattr to nlmsghdr successfully, otherwise it will fail
-     */
-    int32_t AddAttr16(uint16_t rtaType, uint16_t data);
+  /**
+   * Add 16 bit rtattr to nlmsghdr
+   *
+   * @param rtaType Rta type
+   * @param data Rta data
+   * @return Returns 0, add 16 bit rtattr to nlmsghdr successfully, otherwise it
+   * will fail
+   */
+  int32_t AddAttr16(uint16_t rtaType, uint16_t data);
 
-    /**
-     * Add 32 bit rtattr to nlmsghdr for
-     *
-     * @param rtaType Rta type
-     * @param data Rta data
-     * @return Returns 0, add 32 bit rtattr to nlmsghdr successfully, otherwise it will fail
-     */
-    int32_t AddAttr32(uint16_t rtaType, uint32_t data);
+  /**
+   * Add 32 bit rtattr to nlmsghdr for
+   *
+   * @param rtaType Rta type
+   * @param data Rta data
+   * @return Returns 0, add 32 bit rtattr to nlmsghdr successfully, otherwise it
+   * will fail
+   */
+  int32_t AddAttr32(uint16_t rtaType, uint32_t data);
 
-    /**
-     * Get the netlink message
-     *
-     * @return Netlink message struct
-     */
-    struct nlmsghdr *GetNetLinkMessage();
+  /**
+   * Get the netlink message
+   *
+   * @return Netlink message struct
+   */
+  struct nlmsghdr *GetNetLinkMessage();
 
 private:
-    std::unique_ptr<char[]> msghdrBuf_;
-    struct nlmsghdr *netlinkMessage_;
-    size_t maxBufLen_;
+  std::unique_ptr<char[]> msghdrBuf_;
+  struct nlmsghdr *netlinkMessage_;
+  size_t maxBufLen_;
 };
 } // namespace nmd
 } // namespace OHOS

@@ -29,10 +29,10 @@
 
 class Gradients : public TestBase {
 public:
-    Gradients();
-    ~Gradients() override {};
+  Gradients();
+  ~Gradients() override{};
 
 protected:
-    void OnTestFunction(OH_Drawing_Canvas* canvas) override;
+  void OnTestFunction(OH_Drawing_Canvas *canvas) override;
 };
 #endif // GRADIENTSGM_H

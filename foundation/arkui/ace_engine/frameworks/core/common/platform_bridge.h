@@ -27,28 +27,28 @@
 
 namespace OHOS::Ace {
 
-using PlatformCallbackHandler = std::function<void(const std::string&)>;
+using PlatformCallbackHandler = std::function<void(const std::string &)>;
 using PlatformCallbackMap = std::map<int32_t, PlatformCallbackHandler>;
 
 class PlatformBridge : public AceType {
-    DECLARE_ACE_TYPE(PlatformBridge, AceType);
+  DECLARE_ACE_TYPE(PlatformBridge, AceType);
 
 public:
-    PlatformBridge() = default;
-    virtual ~PlatformBridge() = default;
+  PlatformBridge() = default;
+  virtual ~PlatformBridge() = default;
 
-    void SetJsMessageDispatcher(const RefPtr<JsMessageDispatcher>& dispatcher)
-    {
-        dispatcher_ = dispatcher;
-    }
+  void SetJsMessageDispatcher(const RefPtr<JsMessageDispatcher> &dispatcher) {
+    dispatcher_ = dispatcher;
+  }
 
-    void SendMessage(const std::vector<Framework::CodecData>& args, const PlatformCallbackHandler& handler);
-    void HandleCallback(int32_t callbackId, std::vector<uint8_t>&& messageData);
+  void SendMessage(const std::vector<Framework::CodecData> &args,
+                   const PlatformCallbackHandler &handler);
+  void HandleCallback(int32_t callbackId, std::vector<uint8_t> &&messageData);
 
 private:
-    WeakPtr<JsMessageDispatcher> dispatcher_;
-    PlatformCallbackMap callBackHandlers_;
-    std::atomic_int callbackIds_ = 1;
+  WeakPtr<JsMessageDispatcher> dispatcher_;
+  PlatformCallbackMap callBackHandlers_;
+  std::atomic_int callbackIds_ = 1;
 };
 
 } // namespace OHOS::Ace

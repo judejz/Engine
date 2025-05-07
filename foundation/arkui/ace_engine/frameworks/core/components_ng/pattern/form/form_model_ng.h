@@ -30,28 +30,33 @@
 namespace OHOS::Ace::NG {
 class ACE_EXPORT FormModelNG : public OHOS::Ace::FormModel {
 public:
-    void Create(const RequestFormInfo& info) override;
-    void SetDimension(int32_t value) override;
-    void SetSize(const Dimension& width, const Dimension& height) override;
-    void AllowUpdate(bool value) override;
-    void SetModuleName(const std::string& value) override;
-    void SetOnAcquired(std::function<void(const std::string&)>&& onAcquired) override;
-    void SetOnError(std::function<void(const std::string&)>&& onError) override;
-    void SetOnUninstall(std::function<void(const std::string&)>&& onUninstall) override;
-    void SetOnRouter(std::function<void(const std::string&)>&& onRouter) override;
-    void SetOnLoad(std::function<void(const std::string&)>&& onLoad) override;
-    void SetVisible(VisibleType visible) override;
-    void SetVisibility(VisibleType visible) override;
-    void SetObscured(const std::vector<ObscuredReasons>& reasons) override;
+  void Create(const RequestFormInfo &info) override;
+  void SetDimension(int32_t value) override;
+  void SetSize(const Dimension &width, const Dimension &height) override;
+  void AllowUpdate(bool value) override;
+  void SetModuleName(const std::string &value) override;
+  void
+  SetOnAcquired(std::function<void(const std::string &)> &&onAcquired) override;
+  void SetOnError(std::function<void(const std::string &)> &&onError) override;
+  void SetOnUninstall(
+      std::function<void(const std::string &)> &&onUninstall) override;
+  void
+  SetOnRouter(std::function<void(const std::string &)> &&onRouter) override;
+  void SetOnLoad(std::function<void(const std::string &)> &&onLoad) override;
+  void SetVisible(VisibleType visible) override;
+  void SetVisibility(VisibleType visible) override;
+  void SetObscured(const std::vector<ObscuredReasons> &reasons) override;
 
-    static void SetVisibility(FrameNode* frameNode, VisibleType visible);
-    static void AllowUpdate(FrameNode* frameNode, bool value);
-    static void SetDimension(FrameNode* frameNode, int32_t value);
-    static void SetModuleName(FrameNode* frameNode, const std::string& value);
-    static void SetSize(FrameNode* frameNode, const Dimension& width, const Dimension& height);
-    int32_t RequestPublishFormWithSnapshot(const AAFwk::Want& want,
-        const std::string& formBindingDataStr,
-        std::function<void(int32_t, int64_t&, std::string&)> numCallBack) override;
+  static void SetVisibility(FrameNode *frameNode, VisibleType visible);
+  static void AllowUpdate(FrameNode *frameNode, bool value);
+  static void SetDimension(FrameNode *frameNode, int32_t value);
+  static void SetModuleName(FrameNode *frameNode, const std::string &value);
+  static void SetSize(FrameNode *frameNode, const Dimension &width,
+                      const Dimension &height);
+  int32_t RequestPublishFormWithSnapshot(
+      const AAFwk::Want &want, const std::string &formBindingDataStr,
+      std::function<void(int32_t, int64_t &, std::string &)> numCallBack)
+      override;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_FORM_FORM_MODEL_NG_H

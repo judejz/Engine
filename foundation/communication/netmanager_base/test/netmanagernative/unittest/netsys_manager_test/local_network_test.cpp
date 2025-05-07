@@ -30,10 +30,10 @@ using namespace testing::ext;
 using namespace OHOS::nmd;
 class LocalNetworkTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
 };
 
 void LocalNetworkTest::SetUpTestCase() {}
@@ -44,21 +44,20 @@ void LocalNetworkTest::SetUp() {}
 
 void LocalNetworkTest::TearDown() {}
 
-HWTEST_F(LocalNetworkTest, AddInterfaceTest001, TestSize.Level1)
-{
-    NETNATIVE_LOGI("AddInterfaceTest001 enter");
-    LocalNetwork localNetwork(1);
-    std::string interfaceName = "waln0";
-    int32_t ret = localNetwork.AddInterface(interfaceName);
-    EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
-    localNetwork.interfaces_.insert(interfaceName);
-    ret = localNetwork.AddInterface(interfaceName);
-    EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
-    ret = localNetwork.RemoveInterface(interfaceName);
-    EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
-    localNetwork.interfaces_.clear();
-    ret = localNetwork.RemoveInterface(interfaceName);
-    EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
+HWTEST_F(LocalNetworkTest, AddInterfaceTest001, TestSize.Level1) {
+  NETNATIVE_LOGI("AddInterfaceTest001 enter");
+  LocalNetwork localNetwork(1);
+  std::string interfaceName = "waln0";
+  int32_t ret = localNetwork.AddInterface(interfaceName);
+  EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
+  localNetwork.interfaces_.insert(interfaceName);
+  ret = localNetwork.AddInterface(interfaceName);
+  EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
+  ret = localNetwork.RemoveInterface(interfaceName);
+  EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
+  localNetwork.interfaces_.clear();
+  ret = localNetwork.RemoveInterface(interfaceName);
+  EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
 }
 } // namespace NetsysNative
 } // namespace OHOS

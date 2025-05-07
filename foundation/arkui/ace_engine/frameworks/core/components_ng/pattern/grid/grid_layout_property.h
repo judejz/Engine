@@ -24,141 +24,138 @@ namespace OHOS::Ace::NG {
 class InspectorFilter;
 
 class ACE_EXPORT GridLayoutProperty : public LayoutProperty {
-    DECLARE_ACE_TYPE(GridLayoutProperty, LayoutProperty);
+  DECLARE_ACE_TYPE(GridLayoutProperty, LayoutProperty);
 
 public:
-    GridLayoutProperty() = default;
-    ~GridLayoutProperty() override = default;
+  GridLayoutProperty() = default;
+  ~GridLayoutProperty() override = default;
 
-    RefPtr<LayoutProperty> Clone() const override
-    {
-        auto value = MakeRefPtr<GridLayoutProperty>();
-        value->LayoutProperty::UpdateLayoutProperty(DynamicCast<LayoutProperty>(this));
-        value->propRowsTemplate_ = CloneRowsTemplate();
-        value->propColumnsTemplate_ = CloneColumnsTemplate();
-        value->propRowsGap_ = CloneRowsGap();
-        value->propColumnsGap_ = CloneColumnsGap();
-        value->propCachedCount_ = CloneCachedCount();
-        value->propGridDirection_ = CloneGridDirection();
-        value->propMaxCount_ = CloneMaxCount();
-        value->propMinCount_ = CloneMinCount();
-        value->propCellLength_ = CloneCellLength();
-        value->propScrollEnabled_ = CloneScrollEnabled();
-        value->propLayoutOptions_ = CloneLayoutOptions();
-        return value;
-    }
+  RefPtr<LayoutProperty> Clone() const override {
+    auto value = MakeRefPtr<GridLayoutProperty>();
+    value->LayoutProperty::UpdateLayoutProperty(
+        DynamicCast<LayoutProperty>(this));
+    value->propRowsTemplate_ = CloneRowsTemplate();
+    value->propColumnsTemplate_ = CloneColumnsTemplate();
+    value->propRowsGap_ = CloneRowsGap();
+    value->propColumnsGap_ = CloneColumnsGap();
+    value->propCachedCount_ = CloneCachedCount();
+    value->propGridDirection_ = CloneGridDirection();
+    value->propMaxCount_ = CloneMaxCount();
+    value->propMinCount_ = CloneMinCount();
+    value->propCellLength_ = CloneCellLength();
+    value->propScrollEnabled_ = CloneScrollEnabled();
+    value->propLayoutOptions_ = CloneLayoutOptions();
+    return value;
+  }
 
-    void Reset() override
-    {
-        LayoutProperty::Reset();
-        ResetColumnsTemplate();
-        ResetRowsTemplate();
-        ResetColumnsGap();
-        ResetRowsGap();
-        ResetCachedCount();
-        ResetGridDirection();
-        ResetMaxCount();
-        ResetMinCount();
-        ResetCellLength();
-        ResetScrollEnabled();
-        ResetLayoutOptions();
-    }
+  void Reset() override {
+    LayoutProperty::Reset();
+    ResetColumnsTemplate();
+    ResetRowsTemplate();
+    ResetColumnsGap();
+    ResetRowsGap();
+    ResetCachedCount();
+    ResetGridDirection();
+    ResetMaxCount();
+    ResetMinCount();
+    ResetCellLength();
+    ResetScrollEnabled();
+    ResetLayoutOptions();
+  }
 
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override;
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override;
 
-    bool IsVertical() const
-    {
-        bool columnsTemplateValid = propColumnsTemplate_.has_value() && !propColumnsTemplate_.value().empty();
-        bool rowsTemplateValid = propRowsTemplate_.has_value() && !propRowsTemplate_.value().empty();
-        return columnsTemplateValid ||
-               (!columnsTemplateValid && !rowsTemplateValid);
-    }
+  bool IsVertical() const {
+    bool columnsTemplateValid = propColumnsTemplate_.has_value() &&
+                                !propColumnsTemplate_.value().empty();
+    bool rowsTemplateValid =
+        propRowsTemplate_.has_value() && !propRowsTemplate_.value().empty();
+    return columnsTemplateValid ||
+           (!columnsTemplateValid && !rowsTemplateValid);
+  }
 
-    bool IsConfiguredScrollable() const
-    {
-        bool columnsTemplateSet = !propColumnsTemplate_.value_or("").empty();
-        bool rowsTemplateSet = !propRowsTemplate_.value_or("").empty();
-        bool verticalScrollable = (columnsTemplateSet && !rowsTemplateSet);
-        bool horizontalScrollable = (!columnsTemplateSet && rowsTemplateSet);
-        return verticalScrollable || horizontalScrollable;
-    }
+  bool IsConfiguredScrollable() const {
+    bool columnsTemplateSet = !propColumnsTemplate_.value_or("").empty();
+    bool rowsTemplateSet = !propRowsTemplate_.value_or("").empty();
+    bool verticalScrollable = (columnsTemplateSet && !rowsTemplateSet);
+    bool horizontalScrollable = (!columnsTemplateSet && rowsTemplateSet);
+    return verticalScrollable || horizontalScrollable;
+  }
 
-    bool IsReverse() const
-    {
-        bool columnsTemplateSet = !propColumnsTemplate_.value_or("").empty();
-        bool rowsTemplateSet = !propRowsTemplate_.value_or("").empty();
-        auto isRtl = GetNonAutoLayoutDirection() == TextDirection::RTL;
-        return isRtl && !columnsTemplateSet && rowsTemplateSet;
-    }
+  bool IsReverse() const {
+    bool columnsTemplateSet = !propColumnsTemplate_.value_or("").empty();
+    bool rowsTemplateSet = !propRowsTemplate_.value_or("").empty();
+    auto isRtl = GetNonAutoLayoutDirection() == TextDirection::RTL;
+    return isRtl && !columnsTemplateSet && rowsTemplateSet;
+  }
 
-    ACE_DEFINE_PROPERTY_ITEM_FUNC_WITHOUT_GROUP(ColumnsTemplate, std::string);
-    void OnColumnsTemplateUpdate(const std::string& /* columnsTemplate */) const
-    {
-        ResetGridLayoutInfoAndMeasure();
-    }
+  ACE_DEFINE_PROPERTY_ITEM_FUNC_WITHOUT_GROUP(ColumnsTemplate, std::string);
+  void
+  OnColumnsTemplateUpdate(const std::string & /* columnsTemplate */) const {
+    ResetGridLayoutInfoAndMeasure();
+  }
 
-    ACE_DEFINE_PROPERTY_ITEM_FUNC_WITHOUT_GROUP(RowsTemplate, std::string);
-    void OnRowsTemplateUpdate(const std::string& /* rowsTemplate */) const
-    {
-        ResetGridLayoutInfoAndMeasure();
-    }
+  ACE_DEFINE_PROPERTY_ITEM_FUNC_WITHOUT_GROUP(RowsTemplate, std::string);
+  void OnRowsTemplateUpdate(const std::string & /* rowsTemplate */) const {
+    ResetGridLayoutInfoAndMeasure();
+  }
 
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP_AND_USING_CALLBACK(ColumnsGap, Dimension, PROPERTY_UPDATE_MEASURE);
-    void OnColumnsGapUpdate(const Dimension& /* columnsGap */) const;
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP_AND_USING_CALLBACK(
+      ColumnsGap, Dimension, PROPERTY_UPDATE_MEASURE);
+  void OnColumnsGapUpdate(const Dimension & /* columnsGap */) const;
 
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP_AND_USING_CALLBACK(RowsGap, Dimension, PROPERTY_UPDATE_MEASURE);
-    void OnRowsGapUpdate(const Dimension& /* rowsGap */) const;
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP_AND_USING_CALLBACK(
+      RowsGap, Dimension, PROPERTY_UPDATE_MEASURE);
+  void OnRowsGapUpdate(const Dimension & /* rowsGap */) const;
 
-    ACE_DEFINE_PROPERTY_ITEM_FUNC_WITHOUT_GROUP(CachedCount, int32_t);
-    void OnCachedCountUpdate(int32_t /* cachedCount */) const {}
+  ACE_DEFINE_PROPERTY_ITEM_FUNC_WITHOUT_GROUP(CachedCount, int32_t);
+  void OnCachedCountUpdate(int32_t /* cachedCount */) const {}
 
-    ACE_DEFINE_PROPERTY_ITEM_FUNC_WITHOUT_GROUP(GridDirection, FlexDirection);
-    void OnGridDirectionUpdate(FlexDirection /* gridDirection */) const
-    {
-        ResetGridLayoutInfoAndMeasure();
-    }
+  ACE_DEFINE_PROPERTY_ITEM_FUNC_WITHOUT_GROUP(GridDirection, FlexDirection);
+  void OnGridDirectionUpdate(FlexDirection /* gridDirection */) const {
+    ResetGridLayoutInfoAndMeasure();
+  }
 
-    ACE_DEFINE_PROPERTY_ITEM_FUNC_WITHOUT_GROUP(MaxCount, int32_t);
-    void OnMaxCountUpdate(int32_t /* maxCount */) const
-    {
-        ResetGridLayoutInfoAndMeasure();
-    }
+  ACE_DEFINE_PROPERTY_ITEM_FUNC_WITHOUT_GROUP(MaxCount, int32_t);
+  void OnMaxCountUpdate(int32_t /* maxCount */) const {
+    ResetGridLayoutInfoAndMeasure();
+  }
 
-    ACE_DEFINE_PROPERTY_ITEM_FUNC_WITHOUT_GROUP(MinCount, int32_t);
-    void OnMinCountUpdate(int32_t /* minCount */) const
-    {
-        ResetGridLayoutInfoAndMeasure();
-    }
+  ACE_DEFINE_PROPERTY_ITEM_FUNC_WITHOUT_GROUP(MinCount, int32_t);
+  void OnMinCountUpdate(int32_t /* minCount */) const {
+    ResetGridLayoutInfoAndMeasure();
+  }
 
-    ACE_DEFINE_PROPERTY_ITEM_FUNC_WITHOUT_GROUP(CellLength, int32_t);
-    void OnCellLengthUpdate(int32_t /* cellLength */) const
-    {
-        ResetGridLayoutInfoAndMeasure();
-    }
+  ACE_DEFINE_PROPERTY_ITEM_FUNC_WITHOUT_GROUP(CellLength, int32_t);
+  void OnCellLengthUpdate(int32_t /* cellLength */) const {
+    ResetGridLayoutInfoAndMeasure();
+  }
 
-    ACE_DEFINE_PROPERTY_ITEM_FUNC_WITHOUT_GROUP(LayoutOptions, GridLayoutOptions);
-    void OnLayoutOptionsUpdate(const GridLayoutOptions& layoutOptions) const;
+  ACE_DEFINE_PROPERTY_ITEM_FUNC_WITHOUT_GROUP(LayoutOptions, GridLayoutOptions);
+  void OnLayoutOptionsUpdate(const GridLayoutOptions &layoutOptions) const;
 
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Editable, bool, PROPERTY_UPDATE_LAYOUT);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ScrollEnabled, bool, PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Editable, bool,
+                                         PROPERTY_UPDATE_LAYOUT);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ScrollEnabled, bool,
+                                         PROPERTY_UPDATE_MEASURE);
 
-    ACE_DEFINE_PROPERTY_ITEM_FUNC_WITHOUT_GROUP(AlignItems, GridItemAlignment);
-    void OnAlignItemsUpdate(GridItemAlignment /* alignItems */) const
-    {
-        ResetGridLayoutInfoAndMeasure();
-    }
+  ACE_DEFINE_PROPERTY_ITEM_FUNC_WITHOUT_GROUP(AlignItems, GridItemAlignment);
+  void OnAlignItemsUpdate(GridItemAlignment /* alignItems */) const {
+    ResetGridLayoutInfoAndMeasure();
+  }
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(GridLayoutProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(GridLayoutProperty);
 
-    void ResetGridLayoutInfoAndMeasure() const;
-    void ResetPositionFlags() const;
-    std::string GetBarStateString() const;
-    std::string GetGridDirectionStr() const;
-    Color GetBarColor() const;
-    Dimension GetBarWidth() const;
+  void ResetGridLayoutInfoAndMeasure() const;
+  void ResetPositionFlags() const;
+  std::string GetBarStateString() const;
+  std::string GetGridDirectionStr() const;
+  Color GetBarColor() const;
+  Dimension GetBarWidth() const;
 
-    void UpdateIrregularFlag(const GridLayoutOptions& layoutOptions) const;
+  void UpdateIrregularFlag(const GridLayoutOptions &layoutOptions) const;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_GRID_GRID_LAYOUT_PROPERTY_H

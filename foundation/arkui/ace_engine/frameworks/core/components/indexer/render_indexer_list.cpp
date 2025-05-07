@@ -19,30 +19,28 @@
 
 namespace OHOS::Ace {
 
-RefPtr<RenderNode> RenderIndexerList::Create()
-{
-    return AceType::MakeRefPtr<RenderIndexerList>();
+RefPtr<RenderNode> RenderIndexerList::Create() {
+  return AceType::MakeRefPtr<RenderIndexerList>();
 }
 
-void RenderIndexerList::Update(const RefPtr<Component>& component)
-{
-    LOGI("[indexer] Update RenderIndexerList");
-    RefPtr<IndexerListComponent> itemComponent = AceType::DynamicCast<IndexerListComponent>(component);
-    if (!itemComponent) {
-        LOGE("[indexer] IndexerListComponent is null");
-    }
+void RenderIndexerList::Update(const RefPtr<Component> &component) {
+  LOGI("[indexer] Update RenderIndexerList");
+  RefPtr<IndexerListComponent> itemComponent =
+      AceType::DynamicCast<IndexerListComponent>(component);
+  if (!itemComponent) {
+    LOGE("[indexer] IndexerListComponent is null");
+  }
 }
 
-void RenderIndexerList::PerformLayout()
-{
-    if (GetChildren().empty()) {
-        LOGE("RenderIndexerList: no child found in RenderIndexerList!");
-    } else {
-        auto child = GetChildren().front();
-        child->Layout(GetLayoutParam());
-        child->SetPosition(Offset::Zero());
-        SetLayoutSize(child->GetLayoutSize());
-    }
+void RenderIndexerList::PerformLayout() {
+  if (GetChildren().empty()) {
+    LOGE("RenderIndexerList: no child found in RenderIndexerList!");
+  } else {
+    auto child = GetChildren().front();
+    child->Layout(GetLayoutParam());
+    child->SetPosition(Offset::Zero());
+    SetLayoutSize(child->GetLayoutSize());
+  }
 }
 
 } // namespace OHOS::Ace

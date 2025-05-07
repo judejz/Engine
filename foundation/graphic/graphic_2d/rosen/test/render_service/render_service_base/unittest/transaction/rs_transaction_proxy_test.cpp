@@ -27,24 +27,25 @@ namespace OHOS {
 namespace Rosen {
 class RSRenderThreadClientTest : public RSIRenderClient {
 public:
-    RSRenderThreadClientTest() = default;
-    ~RSRenderThreadClientTest() = default;
+  RSRenderThreadClientTest() = default;
+  ~RSRenderThreadClientTest() = default;
 
-    void CommitTransaction(std::unique_ptr<RSTransactionData>& transactionData) override {};
-    void ExecuteSynchronousTask(const std::shared_ptr<RSSyncTask>& task) override {};
+  void CommitTransaction(
+      std::unique_ptr<RSTransactionData> &transactionData) override{};
+  void
+  ExecuteSynchronousTask(const std::shared_ptr<RSSyncTask> &task) override{};
 };
 
 class RSTransactionProxyTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 
-    std::unique_ptr<RSIRenderClient> CreateRenderThreadClient()
-    {
-        return std::make_unique<RSRenderThreadClientTest>();
-    }
+  std::unique_ptr<RSIRenderClient> CreateRenderThreadClient() {
+    return std::make_unique<RSRenderThreadClientTest>();
+  }
 };
 
 void RSTransactionProxyTest::SetUpTestCase() {}
@@ -58,11 +59,10 @@ void RSTransactionProxyTest::TearDown() {}
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSTransactionProxyTest, SetRenderThreadClient001, TestSize.Level1)
-{
-    auto renderThreadClient = CreateRenderThreadClient();
-    ASSERT_NE(renderThreadClient, nullptr);
-    RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
+HWTEST_F(RSTransactionProxyTest, SetRenderThreadClient001, TestSize.Level1) {
+  auto renderThreadClient = CreateRenderThreadClient();
+  ASSERT_NE(renderThreadClient, nullptr);
+  RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
 }
 
 /**
@@ -71,12 +71,11 @@ HWTEST_F(RSTransactionProxyTest, SetRenderThreadClient001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSTransactionProxyTest, SetRenderThreadClient002, TestSize.Level1)
-{
-    auto renderThreadClient = CreateRenderThreadClient();
-    renderThreadClient.reset();
-    ASSERT_EQ(renderThreadClient, nullptr);
-    RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
+HWTEST_F(RSTransactionProxyTest, SetRenderThreadClient002, TestSize.Level1) {
+  auto renderThreadClient = CreateRenderThreadClient();
+  renderThreadClient.reset();
+  ASSERT_EQ(renderThreadClient, nullptr);
+  RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
 }
 
 /**
@@ -85,11 +84,11 @@ HWTEST_F(RSTransactionProxyTest, SetRenderThreadClient002, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSTransactionProxyTest, SetRenderServiceClient001, TestSize.Level1)
-{
-    auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
-    ASSERT_NE(renderServiceClient, nullptr);
-    RSTransactionProxy::GetInstance()->SetRenderServiceClient(renderServiceClient);
+HWTEST_F(RSTransactionProxyTest, SetRenderServiceClient001, TestSize.Level1) {
+  auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
+  ASSERT_NE(renderServiceClient, nullptr);
+  RSTransactionProxy::GetInstance()->SetRenderServiceClient(
+      renderServiceClient);
 }
 
 /**
@@ -98,11 +97,11 @@ HWTEST_F(RSTransactionProxyTest, SetRenderServiceClient001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSTransactionProxyTest, SetRenderServiceClient002, TestSize.Level1)
-{
-    auto renderServiceClient = nullptr;
-    ASSERT_EQ(renderServiceClient, nullptr);
-    RSTransactionProxy::GetInstance()->SetRenderServiceClient(renderServiceClient);
+HWTEST_F(RSTransactionProxyTest, SetRenderServiceClient002, TestSize.Level1) {
+  auto renderServiceClient = nullptr;
+  ASSERT_EQ(renderServiceClient, nullptr);
+  RSTransactionProxy::GetInstance()->SetRenderServiceClient(
+      renderServiceClient);
 }
 
 /**
@@ -111,10 +110,9 @@ HWTEST_F(RSTransactionProxyTest, SetRenderServiceClient002, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSTransactionProxyTest, FlushImplicitTransaction001, TestSize.Level1)
-{
-    uint64_t timestamp = 1;
-    RSTransactionProxy::GetInstance()->FlushImplicitTransaction(timestamp);
+HWTEST_F(RSTransactionProxyTest, FlushImplicitTransaction001, TestSize.Level1) {
+  uint64_t timestamp = 1;
+  RSTransactionProxy::GetInstance()->FlushImplicitTransaction(timestamp);
 }
 
 /**
@@ -123,13 +121,12 @@ HWTEST_F(RSTransactionProxyTest, FlushImplicitTransaction001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSTransactionProxyTest, FlushImplicitTransaction002, TestSize.Level1)
-{
-    uint64_t timestamp = 1;
-    auto rsTransactionProxy = RSTransactionProxy::GetInstance();
-    ASSERT_NE(rsTransactionProxy, nullptr);
-    rsTransactionProxy->StartSyncTransaction();
-    rsTransactionProxy->FlushImplicitTransaction(timestamp);
+HWTEST_F(RSTransactionProxyTest, FlushImplicitTransaction002, TestSize.Level1) {
+  uint64_t timestamp = 1;
+  auto rsTransactionProxy = RSTransactionProxy::GetInstance();
+  ASSERT_NE(rsTransactionProxy, nullptr);
+  rsTransactionProxy->StartSyncTransaction();
+  rsTransactionProxy->FlushImplicitTransaction(timestamp);
 }
 
 /**
@@ -138,12 +135,11 @@ HWTEST_F(RSTransactionProxyTest, FlushImplicitTransaction002, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSTransactionProxyTest, FlushImplicitTransaction003, TestSize.Level1)
-{
-    uint64_t timestamp = 1;
-    RSTransactionProxy::GetInstance()->Begin();
-    RSTransactionProxy::GetInstance()->StartSyncTransaction();
-    RSTransactionProxy::GetInstance()->FlushImplicitTransaction(timestamp);
+HWTEST_F(RSTransactionProxyTest, FlushImplicitTransaction003, TestSize.Level1) {
+  uint64_t timestamp = 1;
+  RSTransactionProxy::GetInstance()->Begin();
+  RSTransactionProxy::GetInstance()->StartSyncTransaction();
+  RSTransactionProxy::GetInstance()->FlushImplicitTransaction(timestamp);
 }
 
 /**
@@ -152,13 +148,12 @@ HWTEST_F(RSTransactionProxyTest, FlushImplicitTransaction003, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSTransactionProxyTest, FlushImplicitTransaction004, TestSize.Level1)
-{
-    uint64_t timestamp = 1;
-    auto renderThreadClient = CreateRenderThreadClient();
-    ASSERT_NE(renderThreadClient, nullptr);
-    RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
-    RSTransactionProxy::GetInstance()->FlushImplicitTransaction(timestamp);
+HWTEST_F(RSTransactionProxyTest, FlushImplicitTransaction004, TestSize.Level1) {
+  uint64_t timestamp = 1;
+  auto renderThreadClient = CreateRenderThreadClient();
+  ASSERT_NE(renderThreadClient, nullptr);
+  RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
+  RSTransactionProxy::GetInstance()->FlushImplicitTransaction(timestamp);
 }
 
 /**
@@ -167,16 +162,16 @@ HWTEST_F(RSTransactionProxyTest, FlushImplicitTransaction004, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSTransactionProxyTest, FlushImplicitTransaction005, TestSize.Level1)
-{
-    uint64_t timestamp = 1;
-    auto renderThreadClient = CreateRenderThreadClient();
-    ASSERT_NE(renderThreadClient, nullptr);
-    RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
-    std::unique_ptr<RSCommand> command =
-        std::make_unique<RSAnimationCallback>(1, 1, FINISHED);
-    RSTransactionProxy::GetInstance()->AddCommand(command, false, FollowType::FOLLOW_TO_PARENT, 1);
-    RSTransactionProxy::GetInstance()->FlushImplicitTransaction(timestamp);
+HWTEST_F(RSTransactionProxyTest, FlushImplicitTransaction005, TestSize.Level1) {
+  uint64_t timestamp = 1;
+  auto renderThreadClient = CreateRenderThreadClient();
+  ASSERT_NE(renderThreadClient, nullptr);
+  RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
+  std::unique_ptr<RSCommand> command =
+      std::make_unique<RSAnimationCallback>(1, 1, FINISHED);
+  RSTransactionProxy::GetInstance()->AddCommand(
+      command, false, FollowType::FOLLOW_TO_PARENT, 1);
+  RSTransactionProxy::GetInstance()->FlushImplicitTransaction(timestamp);
 }
 
 /**
@@ -185,20 +180,21 @@ HWTEST_F(RSTransactionProxyTest, FlushImplicitTransaction005, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSTransactionProxyTest, FlushImplicitTransaction006, TestSize.Level1)
-{
-    uint64_t timestamp = 1;
-    auto renderThreadClient = CreateRenderThreadClient();
-    ASSERT_NE(renderThreadClient, nullptr);
-    auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
-    renderServiceClient.reset();
-    ASSERT_EQ(renderServiceClient, nullptr);
-    RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
-    RSTransactionProxy::GetInstance()->SetRenderServiceClient(renderServiceClient);
-    std::unique_ptr<RSCommand> command =
-        std::make_unique<RSAnimationCallback>(1, 1, FINISHED);
-    RSTransactionProxy::GetInstance()->AddCommand(command, false, FollowType::FOLLOW_TO_PARENT, 1);
-    RSTransactionProxy::GetInstance()->FlushImplicitTransaction(timestamp);
+HWTEST_F(RSTransactionProxyTest, FlushImplicitTransaction006, TestSize.Level1) {
+  uint64_t timestamp = 1;
+  auto renderThreadClient = CreateRenderThreadClient();
+  ASSERT_NE(renderThreadClient, nullptr);
+  auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
+  renderServiceClient.reset();
+  ASSERT_EQ(renderServiceClient, nullptr);
+  RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
+  RSTransactionProxy::GetInstance()->SetRenderServiceClient(
+      renderServiceClient);
+  std::unique_ptr<RSCommand> command =
+      std::make_unique<RSAnimationCallback>(1, 1, FINISHED);
+  RSTransactionProxy::GetInstance()->AddCommand(
+      command, false, FollowType::FOLLOW_TO_PARENT, 1);
+  RSTransactionProxy::GetInstance()->FlushImplicitTransaction(timestamp);
 }
 
 /**
@@ -207,21 +203,21 @@ HWTEST_F(RSTransactionProxyTest, FlushImplicitTransaction006, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSTransactionProxyTest, FlushImplicitTransaction007, TestSize.Level1)
-{
-    uint64_t timestamp = 1;
-    auto renderThreadClient = CreateRenderThreadClient();
-    ASSERT_NE(renderThreadClient, nullptr);
-    auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
-    renderServiceClient.reset();
-    ASSERT_EQ(renderServiceClient, nullptr);
-    RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
-    RSTransactionProxy::GetInstance()->SetRenderServiceClient(renderServiceClient);
-    FlushEmptyCallback callback = [](const uint64_t timestamp) -> bool {
-        return true;
-    };
-    RSTransactionProxy::GetInstance()->SetFlushEmptyCallback(callback);
-    RSTransactionProxy::GetInstance()->FlushImplicitTransaction(timestamp);
+HWTEST_F(RSTransactionProxyTest, FlushImplicitTransaction007, TestSize.Level1) {
+  uint64_t timestamp = 1;
+  auto renderThreadClient = CreateRenderThreadClient();
+  ASSERT_NE(renderThreadClient, nullptr);
+  auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
+  renderServiceClient.reset();
+  ASSERT_EQ(renderServiceClient, nullptr);
+  RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
+  RSTransactionProxy::GetInstance()->SetRenderServiceClient(
+      renderServiceClient);
+  FlushEmptyCallback callback = [](const uint64_t timestamp) -> bool {
+    return true;
+  };
+  RSTransactionProxy::GetInstance()->SetFlushEmptyCallback(callback);
+  RSTransactionProxy::GetInstance()->FlushImplicitTransaction(timestamp);
 }
 
 /**
@@ -230,10 +226,10 @@ HWTEST_F(RSTransactionProxyTest, FlushImplicitTransaction007, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSTransactionProxyTest, FlushImplicitTransactionFromRT001, TestSize.Level1)
-{
-    uint64_t timestamp = 1;
-    RSTransactionProxy::GetInstance()->FlushImplicitTransactionFromRT(timestamp);
+HWTEST_F(RSTransactionProxyTest, FlushImplicitTransactionFromRT001,
+         TestSize.Level1) {
+  uint64_t timestamp = 1;
+  RSTransactionProxy::GetInstance()->FlushImplicitTransactionFromRT(timestamp);
 }
 
 /**
@@ -242,14 +238,15 @@ HWTEST_F(RSTransactionProxyTest, FlushImplicitTransactionFromRT001, TestSize.Lev
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSTransactionProxyTest, FlushImplicitTransactionFromRT002, TestSize.Level1)
-{
-    uint64_t timestamp = 1;
-    auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
-    renderServiceClient.reset();
-    ASSERT_EQ(renderServiceClient, nullptr);
-    RSTransactionProxy::GetInstance()->SetRenderServiceClient(renderServiceClient);
-    RSTransactionProxy::GetInstance()->FlushImplicitTransactionFromRT(timestamp);
+HWTEST_F(RSTransactionProxyTest, FlushImplicitTransactionFromRT002,
+         TestSize.Level1) {
+  uint64_t timestamp = 1;
+  auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
+  renderServiceClient.reset();
+  ASSERT_EQ(renderServiceClient, nullptr);
+  RSTransactionProxy::GetInstance()->SetRenderServiceClient(
+      renderServiceClient);
+  RSTransactionProxy::GetInstance()->FlushImplicitTransactionFromRT(timestamp);
 }
 
 /**
@@ -258,16 +255,18 @@ HWTEST_F(RSTransactionProxyTest, FlushImplicitTransactionFromRT002, TestSize.Lev
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSTransactionProxyTest, FlushImplicitTransactionFromRT003, TestSize.Level1)
-{
-    uint64_t timestamp = 1;
-    auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
-    ASSERT_NE(renderServiceClient, nullptr);
-    RSTransactionProxy::GetInstance()->SetRenderServiceClient(renderServiceClient);
-    std::unique_ptr<RSCommand> command =
-        std::make_unique<RSAnimationCallback>(1, 1, FINISHED);
-    RSTransactionProxy::GetInstance()->AddCommandFromRT(command, 1, FollowType::FOLLOW_TO_PARENT);
-    RSTransactionProxy::GetInstance()->FlushImplicitTransactionFromRT(timestamp);
+HWTEST_F(RSTransactionProxyTest, FlushImplicitTransactionFromRT003,
+         TestSize.Level1) {
+  uint64_t timestamp = 1;
+  auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
+  ASSERT_NE(renderServiceClient, nullptr);
+  RSTransactionProxy::GetInstance()->SetRenderServiceClient(
+      renderServiceClient);
+  std::unique_ptr<RSCommand> command =
+      std::make_unique<RSAnimationCallback>(1, 1, FINISHED);
+  RSTransactionProxy::GetInstance()->AddCommandFromRT(
+      command, 1, FollowType::FOLLOW_TO_PARENT);
+  RSTransactionProxy::GetInstance()->FlushImplicitTransactionFromRT(timestamp);
 }
 
 /**
@@ -276,10 +275,9 @@ HWTEST_F(RSTransactionProxyTest, FlushImplicitTransactionFromRT003, TestSize.Lev
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSTransactionProxyTest, Commit001, TestSize.Level1)
-{
-    uint64_t timestamp = 1;
-    RSTransactionProxy::GetInstance()->Commit(timestamp);
+HWTEST_F(RSTransactionProxyTest, Commit001, TestSize.Level1) {
+  uint64_t timestamp = 1;
+  RSTransactionProxy::GetInstance()->Commit(timestamp);
 }
 
 /**
@@ -288,14 +286,14 @@ HWTEST_F(RSTransactionProxyTest, Commit001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSTransactionProxyTest, Commit002, TestSize.Level1)
-{
-    uint64_t timestamp = 1;
-    auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
-    ASSERT_NE(renderServiceClient, nullptr);
-    RSTransactionProxy::GetInstance()->SetRenderServiceClient(renderServiceClient);
-    RSTransactionProxy::GetInstance()->Begin();
-    RSTransactionProxy::GetInstance()->Commit(timestamp);
+HWTEST_F(RSTransactionProxyTest, Commit002, TestSize.Level1) {
+  uint64_t timestamp = 1;
+  auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
+  ASSERT_NE(renderServiceClient, nullptr);
+  RSTransactionProxy::GetInstance()->SetRenderServiceClient(
+      renderServiceClient);
+  RSTransactionProxy::GetInstance()->Begin();
+  RSTransactionProxy::GetInstance()->Commit(timestamp);
 }
 
 /**
@@ -304,14 +302,14 @@ HWTEST_F(RSTransactionProxyTest, Commit002, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSTransactionProxyTest, Commit003, TestSize.Level1)
-{
-    uint64_t timestamp = 1;
-    auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
-    renderServiceClient.reset();
-    ASSERT_EQ(renderServiceClient, nullptr);
-    RSTransactionProxy::GetInstance()->SetRenderServiceClient(renderServiceClient);
-    RSTransactionProxy::GetInstance()->Commit(timestamp);
+HWTEST_F(RSTransactionProxyTest, Commit003, TestSize.Level1) {
+  uint64_t timestamp = 1;
+  auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
+  renderServiceClient.reset();
+  ASSERT_EQ(renderServiceClient, nullptr);
+  RSTransactionProxy::GetInstance()->SetRenderServiceClient(
+      renderServiceClient);
+  RSTransactionProxy::GetInstance()->Commit(timestamp);
 }
 
 /**
@@ -320,15 +318,15 @@ HWTEST_F(RSTransactionProxyTest, Commit003, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSTransactionProxyTest, Commit004, TestSize.Level1)
-{
-    uint64_t timestamp = 1;
-    auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
-    renderServiceClient.reset();
-    ASSERT_EQ(renderServiceClient, nullptr);
-    RSTransactionProxy::GetInstance()->SetRenderServiceClient(renderServiceClient);
-    RSTransactionProxy::GetInstance()->Begin();
-    RSTransactionProxy::GetInstance()->Commit(timestamp);
+HWTEST_F(RSTransactionProxyTest, Commit004, TestSize.Level1) {
+  uint64_t timestamp = 1;
+  auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
+  renderServiceClient.reset();
+  ASSERT_EQ(renderServiceClient, nullptr);
+  RSTransactionProxy::GetInstance()->SetRenderServiceClient(
+      renderServiceClient);
+  RSTransactionProxy::GetInstance()->Begin();
+  RSTransactionProxy::GetInstance()->Commit(timestamp);
 }
 
 /**
@@ -337,11 +335,11 @@ HWTEST_F(RSTransactionProxyTest, Commit004, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSTransactionProxyTest, CommitSyncTransaction001, TestSize.Level1)
-{
-    uint64_t timestamp = 1;
-    RSTransactionProxy::GetInstance()->Begin();
-    RSTransactionProxy::GetInstance()->CommitSyncTransaction(timestamp, "abilityName");
+HWTEST_F(RSTransactionProxyTest, CommitSyncTransaction001, TestSize.Level1) {
+  uint64_t timestamp = 1;
+  RSTransactionProxy::GetInstance()->Begin();
+  RSTransactionProxy::GetInstance()->CommitSyncTransaction(timestamp,
+                                                           "abilityName");
 }
 
 /**
@@ -350,17 +348,18 @@ HWTEST_F(RSTransactionProxyTest, CommitSyncTransaction001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSTransactionProxyTest, CommitSyncTransaction002, TestSize.Level1)
-{
-    uint64_t timestamp = 1;
-    auto renderThreadClient = CreateRenderThreadClient();
-    ASSERT_NE(renderThreadClient, nullptr);
-    auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
-    ASSERT_NE(renderServiceClient, nullptr);
-    RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
-    RSTransactionProxy::GetInstance()->SetRenderServiceClient(renderServiceClient);
-    RSTransactionProxy::GetInstance()->Begin();
-    RSTransactionProxy::GetInstance()->CommitSyncTransaction(timestamp, "abilityName");
+HWTEST_F(RSTransactionProxyTest, CommitSyncTransaction002, TestSize.Level1) {
+  uint64_t timestamp = 1;
+  auto renderThreadClient = CreateRenderThreadClient();
+  ASSERT_NE(renderThreadClient, nullptr);
+  auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
+  ASSERT_NE(renderServiceClient, nullptr);
+  RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
+  RSTransactionProxy::GetInstance()->SetRenderServiceClient(
+      renderServiceClient);
+  RSTransactionProxy::GetInstance()->Begin();
+  RSTransactionProxy::GetInstance()->CommitSyncTransaction(timestamp,
+                                                           "abilityName");
 }
 
 /**
@@ -369,20 +368,22 @@ HWTEST_F(RSTransactionProxyTest, CommitSyncTransaction002, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSTransactionProxyTest, CommitSyncTransaction003, TestSize.Level1)
-{
-    uint64_t timestamp = 1;
-    auto renderThreadClient = CreateRenderThreadClient();
-    ASSERT_NE(renderThreadClient, nullptr);
-    auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
-    ASSERT_NE(renderServiceClient, nullptr);
-    RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
-    RSTransactionProxy::GetInstance()->SetRenderServiceClient(renderServiceClient);
-    RSTransactionProxy::GetInstance()->Begin();
-    std::unique_ptr<RSCommand> command =
-        std::make_unique<RSAnimationCallback>(1, 1, FINISHED);
-    RSTransactionProxy::GetInstance()->AddCommand(command, false, FollowType::FOLLOW_TO_PARENT, 1);
-    RSTransactionProxy::GetInstance()->CommitSyncTransaction(timestamp, "abilityName");
+HWTEST_F(RSTransactionProxyTest, CommitSyncTransaction003, TestSize.Level1) {
+  uint64_t timestamp = 1;
+  auto renderThreadClient = CreateRenderThreadClient();
+  ASSERT_NE(renderThreadClient, nullptr);
+  auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
+  ASSERT_NE(renderServiceClient, nullptr);
+  RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
+  RSTransactionProxy::GetInstance()->SetRenderServiceClient(
+      renderServiceClient);
+  RSTransactionProxy::GetInstance()->Begin();
+  std::unique_ptr<RSCommand> command =
+      std::make_unique<RSAnimationCallback>(1, 1, FINISHED);
+  RSTransactionProxy::GetInstance()->AddCommand(
+      command, false, FollowType::FOLLOW_TO_PARENT, 1);
+  RSTransactionProxy::GetInstance()->CommitSyncTransaction(timestamp,
+                                                           "abilityName");
 }
 
 /**
@@ -391,20 +392,22 @@ HWTEST_F(RSTransactionProxyTest, CommitSyncTransaction003, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSTransactionProxyTest, CommitSyncTransaction004, TestSize.Level1)
-{
-    uint64_t timestamp = 1;
-    auto renderThreadClient = CreateRenderThreadClient();
-    ASSERT_NE(renderThreadClient, nullptr);
-    auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
-    ASSERT_NE(renderServiceClient, nullptr);
-    RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
-    RSTransactionProxy::GetInstance()->SetRenderServiceClient(renderServiceClient);
-    RSTransactionProxy::GetInstance()->Begin();
-    std::unique_ptr<RSCommand> command =
-        std::make_unique<RSAnimationCallback>(1, 1, FINISHED);
-    RSTransactionProxy::GetInstance()->AddCommand(command, true, FollowType::FOLLOW_TO_PARENT, 1);
-    RSTransactionProxy::GetInstance()->CommitSyncTransaction(timestamp, "abilityName");
+HWTEST_F(RSTransactionProxyTest, CommitSyncTransaction004, TestSize.Level1) {
+  uint64_t timestamp = 1;
+  auto renderThreadClient = CreateRenderThreadClient();
+  ASSERT_NE(renderThreadClient, nullptr);
+  auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
+  ASSERT_NE(renderServiceClient, nullptr);
+  RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
+  RSTransactionProxy::GetInstance()->SetRenderServiceClient(
+      renderServiceClient);
+  RSTransactionProxy::GetInstance()->Begin();
+  std::unique_ptr<RSCommand> command =
+      std::make_unique<RSAnimationCallback>(1, 1, FINISHED);
+  RSTransactionProxy::GetInstance()->AddCommand(
+      command, true, FollowType::FOLLOW_TO_PARENT, 1);
+  RSTransactionProxy::GetInstance()->CommitSyncTransaction(timestamp,
+                                                           "abilityName");
 }
 
 /**
@@ -413,21 +416,23 @@ HWTEST_F(RSTransactionProxyTest, CommitSyncTransaction004, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSTransactionProxyTest, CommitSyncTransaction005, TestSize.Level1)
-{
-    uint64_t timestamp = 1;
-    auto renderThreadClient = CreateRenderThreadClient();
-    ASSERT_NE(renderThreadClient, nullptr);
-    auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
-    renderServiceClient.reset();
-    ASSERT_EQ(renderServiceClient, nullptr);
-    RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
-    RSTransactionProxy::GetInstance()->SetRenderServiceClient(renderServiceClient);
-    RSTransactionProxy::GetInstance()->Begin();
-    std::unique_ptr<RSCommand> command =
-        std::make_unique<RSAnimationCallback>(1, 1, FINISHED);
-    RSTransactionProxy::GetInstance()->AddCommand(command, true, FollowType::FOLLOW_TO_PARENT, 1);
-    RSTransactionProxy::GetInstance()->CommitSyncTransaction(timestamp, "abilityName");
+HWTEST_F(RSTransactionProxyTest, CommitSyncTransaction005, TestSize.Level1) {
+  uint64_t timestamp = 1;
+  auto renderThreadClient = CreateRenderThreadClient();
+  ASSERT_NE(renderThreadClient, nullptr);
+  auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
+  renderServiceClient.reset();
+  ASSERT_EQ(renderServiceClient, nullptr);
+  RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
+  RSTransactionProxy::GetInstance()->SetRenderServiceClient(
+      renderServiceClient);
+  RSTransactionProxy::GetInstance()->Begin();
+  std::unique_ptr<RSCommand> command =
+      std::make_unique<RSAnimationCallback>(1, 1, FINISHED);
+  RSTransactionProxy::GetInstance()->AddCommand(
+      command, true, FollowType::FOLLOW_TO_PARENT, 1);
+  RSTransactionProxy::GetInstance()->CommitSyncTransaction(timestamp,
+                                                           "abilityName");
 }
 
 /**
@@ -436,11 +441,10 @@ HWTEST_F(RSTransactionProxyTest, CommitSyncTransaction005, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSTransactionProxyTest, MarkTransactionNeedSync001, TestSize.Level1)
-{
-    auto rsTransactionProxy = RSTransactionProxy::GetInstance();
-    ASSERT_NE(rsTransactionProxy, nullptr);
-    rsTransactionProxy->MarkTransactionNeedSync();
+HWTEST_F(RSTransactionProxyTest, MarkTransactionNeedSync001, TestSize.Level1) {
+  auto rsTransactionProxy = RSTransactionProxy::GetInstance();
+  ASSERT_NE(rsTransactionProxy, nullptr);
+  rsTransactionProxy->MarkTransactionNeedSync();
 }
 
 /**
@@ -449,16 +453,16 @@ HWTEST_F(RSTransactionProxyTest, MarkTransactionNeedSync001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSTransactionProxyTest, MarkTransactionNeedSync002, TestSize.Level1)
-{
-    auto renderThreadClient = CreateRenderThreadClient();
-    ASSERT_NE(renderThreadClient, nullptr);
-    auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
-    ASSERT_NE(renderServiceClient, nullptr);
-    RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
-    RSTransactionProxy::GetInstance()->SetRenderServiceClient(renderServiceClient);
-    RSTransactionProxy::GetInstance()->Begin();
-    RSTransactionProxy::GetInstance()->MarkTransactionNeedSync();
+HWTEST_F(RSTransactionProxyTest, MarkTransactionNeedSync002, TestSize.Level1) {
+  auto renderThreadClient = CreateRenderThreadClient();
+  ASSERT_NE(renderThreadClient, nullptr);
+  auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
+  ASSERT_NE(renderServiceClient, nullptr);
+  RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
+  RSTransactionProxy::GetInstance()->SetRenderServiceClient(
+      renderServiceClient);
+  RSTransactionProxy::GetInstance()->Begin();
+  RSTransactionProxy::GetInstance()->MarkTransactionNeedSync();
 }
 
 /**
@@ -467,11 +471,11 @@ HWTEST_F(RSTransactionProxyTest, MarkTransactionNeedSync002, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSTransactionProxyTest, MarkTransactionNeedCloseSync001, TestSize.Level1)
-{
-    auto rsTransactionProxy = RSTransactionProxy::GetInstance();
-    ASSERT_NE(rsTransactionProxy, nullptr);
-    rsTransactionProxy->MarkTransactionNeedCloseSync(0);
+HWTEST_F(RSTransactionProxyTest, MarkTransactionNeedCloseSync001,
+         TestSize.Level1) {
+  auto rsTransactionProxy = RSTransactionProxy::GetInstance();
+  ASSERT_NE(rsTransactionProxy, nullptr);
+  rsTransactionProxy->MarkTransactionNeedCloseSync(0);
 }
 
 /**
@@ -480,16 +484,17 @@ HWTEST_F(RSTransactionProxyTest, MarkTransactionNeedCloseSync001, TestSize.Level
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSTransactionProxyTest, MarkTransactionNeedCloseSync002, TestSize.Level1)
-{
-    auto renderThreadClient = CreateRenderThreadClient();
-    ASSERT_NE(renderThreadClient, nullptr);
-    auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
-    ASSERT_NE(renderServiceClient, nullptr);
-    RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
-    RSTransactionProxy::GetInstance()->SetRenderServiceClient(renderServiceClient);
-    RSTransactionProxy::GetInstance()->Begin();
-    RSTransactionProxy::GetInstance()->MarkTransactionNeedCloseSync(0);
+HWTEST_F(RSTransactionProxyTest, MarkTransactionNeedCloseSync002,
+         TestSize.Level1) {
+  auto renderThreadClient = CreateRenderThreadClient();
+  ASSERT_NE(renderThreadClient, nullptr);
+  auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
+  ASSERT_NE(renderServiceClient, nullptr);
+  RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
+  RSTransactionProxy::GetInstance()->SetRenderServiceClient(
+      renderServiceClient);
+  RSTransactionProxy::GetInstance()->Begin();
+  RSTransactionProxy::GetInstance()->MarkTransactionNeedCloseSync(0);
 }
 
 /**
@@ -498,20 +503,21 @@ HWTEST_F(RSTransactionProxyTest, MarkTransactionNeedCloseSync002, TestSize.Level
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSTransactionProxyTest, AddCommand001, TestSize.Level1)
-{
-    auto renderThreadClient = CreateRenderThreadClient();
-    renderThreadClient.reset();
-    ASSERT_EQ(renderThreadClient, nullptr);
-    auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
-    renderServiceClient.reset();
-    ASSERT_EQ(renderServiceClient, nullptr);
-    RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
-    RSTransactionProxy::GetInstance()->SetRenderServiceClient(renderServiceClient);
-    std::unique_ptr<RSCommand> command =
-        std::make_unique<RSAnimationCallback>(1, 1, FINISHED);
-    command.reset();
-    RSTransactionProxy::GetInstance()->AddCommand(command, false, FollowType::FOLLOW_TO_PARENT, 1);
+HWTEST_F(RSTransactionProxyTest, AddCommand001, TestSize.Level1) {
+  auto renderThreadClient = CreateRenderThreadClient();
+  renderThreadClient.reset();
+  ASSERT_EQ(renderThreadClient, nullptr);
+  auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
+  renderServiceClient.reset();
+  ASSERT_EQ(renderServiceClient, nullptr);
+  RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
+  RSTransactionProxy::GetInstance()->SetRenderServiceClient(
+      renderServiceClient);
+  std::unique_ptr<RSCommand> command =
+      std::make_unique<RSAnimationCallback>(1, 1, FINISHED);
+  command.reset();
+  RSTransactionProxy::GetInstance()->AddCommand(
+      command, false, FollowType::FOLLOW_TO_PARENT, 1);
 }
 
 /**
@@ -520,18 +526,19 @@ HWTEST_F(RSTransactionProxyTest, AddCommand001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSTransactionProxyTest, AddCommand002, TestSize.Level1)
-{
-    auto renderThreadClient = CreateRenderThreadClient();
-    ASSERT_NE(renderThreadClient, nullptr);
-    auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
-    ASSERT_NE(renderServiceClient, nullptr);
-    RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
-    RSTransactionProxy::GetInstance()->SetRenderServiceClient(renderServiceClient);
-    std::unique_ptr<RSCommand> command =
-        std::make_unique<RSAnimationCallback>(1, 1, FINISHED);
-    command.reset();
-    RSTransactionProxy::GetInstance()->AddCommand(command, false, FollowType::FOLLOW_TO_PARENT, 1);
+HWTEST_F(RSTransactionProxyTest, AddCommand002, TestSize.Level1) {
+  auto renderThreadClient = CreateRenderThreadClient();
+  ASSERT_NE(renderThreadClient, nullptr);
+  auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
+  ASSERT_NE(renderServiceClient, nullptr);
+  RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
+  RSTransactionProxy::GetInstance()->SetRenderServiceClient(
+      renderServiceClient);
+  std::unique_ptr<RSCommand> command =
+      std::make_unique<RSAnimationCallback>(1, 1, FINISHED);
+  command.reset();
+  RSTransactionProxy::GetInstance()->AddCommand(
+      command, false, FollowType::FOLLOW_TO_PARENT, 1);
 }
 
 /**
@@ -540,19 +547,20 @@ HWTEST_F(RSTransactionProxyTest, AddCommand002, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSTransactionProxyTest, AddCommand003, TestSize.Level1)
-{
-    auto renderThreadClient = CreateRenderThreadClient();
-    ASSERT_NE(renderThreadClient, nullptr);
-    auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
-    renderServiceClient.reset();
-    ASSERT_EQ(renderServiceClient, nullptr);
-    RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
-    RSTransactionProxy::GetInstance()->SetRenderServiceClient(renderServiceClient);
-    std::unique_ptr<RSCommand> command =
-        std::make_unique<RSAnimationCallback>(1, 1, FINISHED);
-    command.reset();
-    RSTransactionProxy::GetInstance()->AddCommand(command, true, FollowType::FOLLOW_TO_PARENT, 1);
+HWTEST_F(RSTransactionProxyTest, AddCommand003, TestSize.Level1) {
+  auto renderThreadClient = CreateRenderThreadClient();
+  ASSERT_NE(renderThreadClient, nullptr);
+  auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
+  renderServiceClient.reset();
+  ASSERT_EQ(renderServiceClient, nullptr);
+  RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
+  RSTransactionProxy::GetInstance()->SetRenderServiceClient(
+      renderServiceClient);
+  std::unique_ptr<RSCommand> command =
+      std::make_unique<RSAnimationCallback>(1, 1, FINISHED);
+  command.reset();
+  RSTransactionProxy::GetInstance()->AddCommand(
+      command, true, FollowType::FOLLOW_TO_PARENT, 1);
 }
 
 /**
@@ -561,17 +569,18 @@ HWTEST_F(RSTransactionProxyTest, AddCommand003, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSTransactionProxyTest, AddCommand004, TestSize.Level1)
-{
-    auto renderThreadClient = CreateRenderThreadClient();
-    ASSERT_NE(renderThreadClient, nullptr);
-    auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
-    ASSERT_NE(renderServiceClient, nullptr);
-    RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
-    RSTransactionProxy::GetInstance()->SetRenderServiceClient(renderServiceClient);
-    std::unique_ptr<RSCommand> command =
-        std::make_unique<RSAnimationCallback>(1, 1, FINISHED);
-    RSTransactionProxy::GetInstance()->AddCommand(command, true, FollowType::FOLLOW_TO_PARENT, 1);
+HWTEST_F(RSTransactionProxyTest, AddCommand004, TestSize.Level1) {
+  auto renderThreadClient = CreateRenderThreadClient();
+  ASSERT_NE(renderThreadClient, nullptr);
+  auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
+  ASSERT_NE(renderServiceClient, nullptr);
+  RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
+  RSTransactionProxy::GetInstance()->SetRenderServiceClient(
+      renderServiceClient);
+  std::unique_ptr<RSCommand> command =
+      std::make_unique<RSAnimationCallback>(1, 1, FINISHED);
+  RSTransactionProxy::GetInstance()->AddCommand(
+      command, true, FollowType::FOLLOW_TO_PARENT, 1);
 }
 
 /**
@@ -580,17 +589,18 @@ HWTEST_F(RSTransactionProxyTest, AddCommand004, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSTransactionProxyTest, AddCommand005, TestSize.Level1)
-{
-    auto renderThreadClient = CreateRenderThreadClient();
-    ASSERT_NE(renderThreadClient, nullptr);
-    auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
-    ASSERT_NE(renderServiceClient, nullptr);
-    RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
-    RSTransactionProxy::GetInstance()->SetRenderServiceClient(renderServiceClient);
-    std::unique_ptr<RSCommand> command =
-        std::make_unique<RSAnimationCallback>(1, 1, FINISHED);
-    RSTransactionProxy::GetInstance()->AddCommand(command, false, FollowType::FOLLOW_TO_PARENT, 1);
+HWTEST_F(RSTransactionProxyTest, AddCommand005, TestSize.Level1) {
+  auto renderThreadClient = CreateRenderThreadClient();
+  ASSERT_NE(renderThreadClient, nullptr);
+  auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
+  ASSERT_NE(renderServiceClient, nullptr);
+  RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
+  RSTransactionProxy::GetInstance()->SetRenderServiceClient(
+      renderServiceClient);
+  std::unique_ptr<RSCommand> command =
+      std::make_unique<RSAnimationCallback>(1, 1, FINISHED);
+  RSTransactionProxy::GetInstance()->AddCommand(
+      command, false, FollowType::FOLLOW_TO_PARENT, 1);
 }
 
 /**
@@ -599,18 +609,19 @@ HWTEST_F(RSTransactionProxyTest, AddCommand005, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSTransactionProxyTest, AddCommand006, TestSize.Level1)
-{
-    auto renderThreadClient = CreateRenderThreadClient();
-    renderThreadClient.reset();
-    ASSERT_EQ(renderThreadClient, nullptr);
-    auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
-    ASSERT_NE(renderServiceClient, nullptr);
-    RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
-    RSTransactionProxy::GetInstance()->SetRenderServiceClient(renderServiceClient);
-    std::unique_ptr<RSCommand> command =
-        std::make_unique<RSAnimationCallback>(1, 1, FINISHED);
-    RSTransactionProxy::GetInstance()->AddCommand(command, false, FollowType::FOLLOW_TO_PARENT, 1);
+HWTEST_F(RSTransactionProxyTest, AddCommand006, TestSize.Level1) {
+  auto renderThreadClient = CreateRenderThreadClient();
+  renderThreadClient.reset();
+  ASSERT_EQ(renderThreadClient, nullptr);
+  auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
+  ASSERT_NE(renderServiceClient, nullptr);
+  RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
+  RSTransactionProxy::GetInstance()->SetRenderServiceClient(
+      renderServiceClient);
+  std::unique_ptr<RSCommand> command =
+      std::make_unique<RSAnimationCallback>(1, 1, FINISHED);
+  RSTransactionProxy::GetInstance()->AddCommand(
+      command, false, FollowType::FOLLOW_TO_PARENT, 1);
 }
 
 /**
@@ -619,18 +630,19 @@ HWTEST_F(RSTransactionProxyTest, AddCommand006, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSTransactionProxyTest, AddCommand007, TestSize.Level1)
-{
-    auto renderThreadClient = CreateRenderThreadClient();
-    ASSERT_NE(renderThreadClient, nullptr);
-    auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
-    renderServiceClient.reset();
-    ASSERT_EQ(renderServiceClient, nullptr);
-    RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
-    RSTransactionProxy::GetInstance()->SetRenderServiceClient(renderServiceClient);
-    std::unique_ptr<RSCommand> command =
-        std::make_unique<RSAnimationCallback>(1, 1, FINISHED);
-    RSTransactionProxy::GetInstance()->AddCommand(command, true, FollowType::FOLLOW_TO_PARENT, 1);
+HWTEST_F(RSTransactionProxyTest, AddCommand007, TestSize.Level1) {
+  auto renderThreadClient = CreateRenderThreadClient();
+  ASSERT_NE(renderThreadClient, nullptr);
+  auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
+  renderServiceClient.reset();
+  ASSERT_EQ(renderServiceClient, nullptr);
+  RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
+  RSTransactionProxy::GetInstance()->SetRenderServiceClient(
+      renderServiceClient);
+  std::unique_ptr<RSCommand> command =
+      std::make_unique<RSAnimationCallback>(1, 1, FINISHED);
+  RSTransactionProxy::GetInstance()->AddCommand(
+      command, true, FollowType::FOLLOW_TO_PARENT, 1);
 }
 
 /**
@@ -639,17 +651,19 @@ HWTEST_F(RSTransactionProxyTest, AddCommand007, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSTransactionProxyTest, AddCommandFromRT001, TestSize.Level1)
-{
-    auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
-    renderServiceClient.reset();
-    ASSERT_EQ(renderServiceClient, nullptr);
-    RSTransactionProxy::GetInstance()->SetRenderServiceClient(renderServiceClient);
-    std::unique_ptr<RSCommand> command =
-        std::make_unique<RSAnimationCallback>(1, 1, FINISHED);
-    RSTransactionProxy::GetInstance()->AddCommandFromRT(command, 1, FollowType::FOLLOW_TO_PARENT);
-    command.reset();
-    RSTransactionProxy::GetInstance()->AddCommandFromRT(command, 1, FollowType::FOLLOW_TO_PARENT);
+HWTEST_F(RSTransactionProxyTest, AddCommandFromRT001, TestSize.Level1) {
+  auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
+  renderServiceClient.reset();
+  ASSERT_EQ(renderServiceClient, nullptr);
+  RSTransactionProxy::GetInstance()->SetRenderServiceClient(
+      renderServiceClient);
+  std::unique_ptr<RSCommand> command =
+      std::make_unique<RSAnimationCallback>(1, 1, FINISHED);
+  RSTransactionProxy::GetInstance()->AddCommandFromRT(
+      command, 1, FollowType::FOLLOW_TO_PARENT);
+  command.reset();
+  RSTransactionProxy::GetInstance()->AddCommandFromRT(
+      command, 1, FollowType::FOLLOW_TO_PARENT);
 }
 
 /**
@@ -658,16 +672,18 @@ HWTEST_F(RSTransactionProxyTest, AddCommandFromRT001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSTransactionProxyTest, AddCommandFromRT002, TestSize.Level1)
-{
-    auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
-    ASSERT_NE(renderServiceClient, nullptr);
-    RSTransactionProxy::GetInstance()->SetRenderServiceClient(renderServiceClient);
-    std::unique_ptr<RSCommand> command =
-        std::make_unique<RSAnimationCallback>(1, 1, FINISHED);
-    RSTransactionProxy::GetInstance()->AddCommandFromRT(command, 1, FollowType::FOLLOW_TO_PARENT);
-    command.reset();
-    RSTransactionProxy::GetInstance()->AddCommandFromRT(command, 1, FollowType::FOLLOW_TO_PARENT);
+HWTEST_F(RSTransactionProxyTest, AddCommandFromRT002, TestSize.Level1) {
+  auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
+  ASSERT_NE(renderServiceClient, nullptr);
+  RSTransactionProxy::GetInstance()->SetRenderServiceClient(
+      renderServiceClient);
+  std::unique_ptr<RSCommand> command =
+      std::make_unique<RSAnimationCallback>(1, 1, FINISHED);
+  RSTransactionProxy::GetInstance()->AddCommandFromRT(
+      command, 1, FollowType::FOLLOW_TO_PARENT);
+  command.reset();
+  RSTransactionProxy::GetInstance()->AddCommandFromRT(
+      command, 1, FollowType::FOLLOW_TO_PARENT);
 }
 
 /**
@@ -676,12 +692,11 @@ HWTEST_F(RSTransactionProxyTest, AddCommandFromRT002, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSTransactionProxyTest, ExecuteSynchronousTask001, TestSize.Level1)
-{
-    auto renderThreadClient = CreateRenderThreadClient();
-    ASSERT_NE(renderThreadClient, nullptr);
-    RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
-    RSTransactionProxy::GetInstance()->ExecuteSynchronousTask(nullptr);
+HWTEST_F(RSTransactionProxyTest, ExecuteSynchronousTask001, TestSize.Level1) {
+  auto renderThreadClient = CreateRenderThreadClient();
+  ASSERT_NE(renderThreadClient, nullptr);
+  RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
+  RSTransactionProxy::GetInstance()->ExecuteSynchronousTask(nullptr);
 }
 
 /**
@@ -690,13 +705,12 @@ HWTEST_F(RSTransactionProxyTest, ExecuteSynchronousTask001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSTransactionProxyTest, ExecuteSynchronousTask002, TestSize.Level1)
-{
-    auto renderThreadClient = CreateRenderThreadClient();
-    renderThreadClient.reset();
-    ASSERT_EQ(renderThreadClient, nullptr);
-    RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
-    RSTransactionProxy::GetInstance()->ExecuteSynchronousTask(nullptr);
+HWTEST_F(RSTransactionProxyTest, ExecuteSynchronousTask002, TestSize.Level1) {
+  auto renderThreadClient = CreateRenderThreadClient();
+  renderThreadClient.reset();
+  ASSERT_EQ(renderThreadClient, nullptr);
+  RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
+  RSTransactionProxy::GetInstance()->ExecuteSynchronousTask(nullptr);
 }
 
 /**
@@ -705,19 +719,20 @@ HWTEST_F(RSTransactionProxyTest, ExecuteSynchronousTask002, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSTransactionProxyTest, ExecuteSynchronousTask003, TestSize.Level1)
-{
-    auto renderThreadClient = CreateRenderThreadClient();
-    renderThreadClient.reset();
-    ASSERT_EQ(renderThreadClient, nullptr);
-    auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
-    renderServiceClient.reset();
-    ASSERT_EQ(renderServiceClient, nullptr);
-    auto task = std::make_shared<RSNodeGetShowingPropertyAndCancelAnimation>(0, nullptr);
-    ASSERT_NE(task, nullptr);
-    RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
-    RSTransactionProxy::GetInstance()->SetRenderServiceClient(renderServiceClient);
-    RSTransactionProxy::GetInstance()->ExecuteSynchronousTask(task);
+HWTEST_F(RSTransactionProxyTest, ExecuteSynchronousTask003, TestSize.Level1) {
+  auto renderThreadClient = CreateRenderThreadClient();
+  renderThreadClient.reset();
+  ASSERT_EQ(renderThreadClient, nullptr);
+  auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
+  renderServiceClient.reset();
+  ASSERT_EQ(renderServiceClient, nullptr);
+  auto task =
+      std::make_shared<RSNodeGetShowingPropertyAndCancelAnimation>(0, nullptr);
+  ASSERT_NE(task, nullptr);
+  RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
+  RSTransactionProxy::GetInstance()->SetRenderServiceClient(
+      renderServiceClient);
+  RSTransactionProxy::GetInstance()->ExecuteSynchronousTask(task);
 }
 
 /**
@@ -726,19 +741,20 @@ HWTEST_F(RSTransactionProxyTest, ExecuteSynchronousTask003, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSTransactionProxyTest, ExecuteSynchronousTask004, TestSize.Level1)
-{
-    auto renderThreadClient = CreateRenderThreadClient();
-    renderThreadClient.reset();
-    ASSERT_EQ(renderThreadClient, nullptr);
-    auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
-    ASSERT_NE(renderServiceClient, nullptr);
-    auto task = std::make_shared<RSNodeGetShowingPropertyAndCancelAnimation>(0, nullptr);
-    ASSERT_NE(task, nullptr);
-    RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
-    RSTransactionProxy::GetInstance()->SetRenderServiceClient(renderServiceClient);
-    RSTransactionProxy::GetInstance()->ExecuteSynchronousTask(task, false);
-    RSTransactionProxy::GetInstance()->ExecuteSynchronousTask(task, true);
+HWTEST_F(RSTransactionProxyTest, ExecuteSynchronousTask004, TestSize.Level1) {
+  auto renderThreadClient = CreateRenderThreadClient();
+  renderThreadClient.reset();
+  ASSERT_EQ(renderThreadClient, nullptr);
+  auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
+  ASSERT_NE(renderServiceClient, nullptr);
+  auto task =
+      std::make_shared<RSNodeGetShowingPropertyAndCancelAnimation>(0, nullptr);
+  ASSERT_NE(task, nullptr);
+  RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
+  RSTransactionProxy::GetInstance()->SetRenderServiceClient(
+      renderServiceClient);
+  RSTransactionProxy::GetInstance()->ExecuteSynchronousTask(task, false);
+  RSTransactionProxy::GetInstance()->ExecuteSynchronousTask(task, true);
 }
 
 /**
@@ -747,19 +763,20 @@ HWTEST_F(RSTransactionProxyTest, ExecuteSynchronousTask004, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSTransactionProxyTest, ExecuteSynchronousTask005, TestSize.Level1)
-{
-    auto renderThreadClient = CreateRenderThreadClient();
-    ASSERT_NE(renderThreadClient, nullptr);
-    auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
-    renderServiceClient.reset();
-    ASSERT_EQ(renderServiceClient, nullptr);
-    auto task = std::make_shared<RSNodeGetShowingPropertyAndCancelAnimation>(0, nullptr);
-    ASSERT_NE(task, nullptr);
-    RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
-    RSTransactionProxy::GetInstance()->SetRenderServiceClient(renderServiceClient);
-    RSTransactionProxy::GetInstance()->ExecuteSynchronousTask(task, false);
-    RSTransactionProxy::GetInstance()->ExecuteSynchronousTask(task, true);
+HWTEST_F(RSTransactionProxyTest, ExecuteSynchronousTask005, TestSize.Level1) {
+  auto renderThreadClient = CreateRenderThreadClient();
+  ASSERT_NE(renderThreadClient, nullptr);
+  auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
+  renderServiceClient.reset();
+  ASSERT_EQ(renderServiceClient, nullptr);
+  auto task =
+      std::make_shared<RSNodeGetShowingPropertyAndCancelAnimation>(0, nullptr);
+  ASSERT_NE(task, nullptr);
+  RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
+  RSTransactionProxy::GetInstance()->SetRenderServiceClient(
+      renderServiceClient);
+  RSTransactionProxy::GetInstance()->ExecuteSynchronousTask(task, false);
+  RSTransactionProxy::GetInstance()->ExecuteSynchronousTask(task, true);
 }
 
 /**
@@ -768,18 +785,19 @@ HWTEST_F(RSTransactionProxyTest, ExecuteSynchronousTask005, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSTransactionProxyTest, ExecuteSynchronousTask006, TestSize.Level1)
-{
-    auto renderThreadClient = CreateRenderThreadClient();
-    ASSERT_NE(renderThreadClient, nullptr);
-    auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
-    ASSERT_NE(renderServiceClient, nullptr);
-    auto task = std::make_shared<RSNodeGetShowingPropertyAndCancelAnimation>(0, nullptr);
-    ASSERT_NE(task, nullptr);
-    RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
-    RSTransactionProxy::GetInstance()->SetRenderServiceClient(renderServiceClient);
-    RSTransactionProxy::GetInstance()->ExecuteSynchronousTask(task, false);
-    RSTransactionProxy::GetInstance()->ExecuteSynchronousTask(task, true);
+HWTEST_F(RSTransactionProxyTest, ExecuteSynchronousTask006, TestSize.Level1) {
+  auto renderThreadClient = CreateRenderThreadClient();
+  ASSERT_NE(renderThreadClient, nullptr);
+  auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
+  ASSERT_NE(renderServiceClient, nullptr);
+  auto task =
+      std::make_shared<RSNodeGetShowingPropertyAndCancelAnimation>(0, nullptr);
+  ASSERT_NE(task, nullptr);
+  RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
+  RSTransactionProxy::GetInstance()->SetRenderServiceClient(
+      renderServiceClient);
+  RSTransactionProxy::GetInstance()->ExecuteSynchronousTask(task, false);
+  RSTransactionProxy::GetInstance()->ExecuteSynchronousTask(task, true);
 }
 
 /**
@@ -788,49 +806,52 @@ HWTEST_F(RSTransactionProxyTest, ExecuteSynchronousTask006, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSTransactionProxyTest, AddCommonCommandTest, TestSize.Level1)
-{
-    RSTransactionProxy::GetInstance()->Begin();
-    std::unique_ptr<RSCommand> command = std::make_unique<RSAnimationCallback>(1, 1, FINISHED);
-    command.reset();
-    bool isRenderServiceCommand = false;
-    auto renderThreadClient = CreateRenderThreadClient();
-    ASSERT_NE(renderThreadClient, nullptr);
-    RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
-    RSTransactionProxy::GetInstance()->AddCommand(command, isRenderServiceCommand, FollowType::FOLLOW_TO_PARENT, 1);
+HWTEST_F(RSTransactionProxyTest, AddCommonCommandTest, TestSize.Level1) {
+  RSTransactionProxy::GetInstance()->Begin();
+  std::unique_ptr<RSCommand> command =
+      std::make_unique<RSAnimationCallback>(1, 1, FINISHED);
+  command.reset();
+  bool isRenderServiceCommand = false;
+  auto renderThreadClient = CreateRenderThreadClient();
+  ASSERT_NE(renderThreadClient, nullptr);
+  RSTransactionProxy::GetInstance()->SetRenderThreadClient(renderThreadClient);
+  RSTransactionProxy::GetInstance()->AddCommand(
+      command, isRenderServiceCommand, FollowType::FOLLOW_TO_PARENT, 1);
 }
 
 /**
  * @tc.name: FlushImplicitTransactionFromRT004
- * @tc.desc: Test FlushImplicitTransactionFromRT and Begin and SetSyncTransactionNum
+ * @tc.desc: Test FlushImplicitTransactionFromRT and Begin and
+ * SetSyncTransactionNum
  * @tc.type:FUNC
  * @tc.require: issueI9QIQO
  */
-HWTEST_F(RSTransactionProxyTest, FlushImplicitTransactionFromRT004, TestSize.Level1)
-{
-    uint64_t timestamp = 1;
-    auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
-    renderServiceClient.reset();
-    ASSERT_EQ(renderServiceClient, nullptr);
-    RSTransactionProxy* instance = RSTransactionProxy::GetInstance();
-    instance->renderServiceClient_ = renderServiceClient;
-    instance->FlushImplicitTransactionFromRT(timestamp);
-    instance->SetSyncTransactionNum(0);
-    instance->StartSyncTransaction();
-    instance->Begin();
-    instance->SetSyncTransactionNum(0);
-    std::unique_ptr<RSCommand> command = std::make_unique<RSAnimationCallback>(1, 1, FINISHED);
-    instance->AddCommonCommand(command);
-    instance->AddRemoteCommand(command, 1, FollowType::NONE);
-    while (!instance->implicitCommonTransactionDataStack_.empty() ||
-           !instance->implicitRemoteTransactionDataStack_.empty()) {
-        instance->implicitCommonTransactionDataStack_.pop();
-        instance->implicitRemoteTransactionDataStack_.pop();
-    }
-    instance->AddCommonCommand(command);
-    instance->AddRemoteCommand(command, 1, FollowType::NONE);
-    ASSERT_TRUE(instance->implicitCommonTransactionDataStack_.empty());
-    ASSERT_TRUE(instance->implicitRemoteTransactionDataStack_.empty());
+HWTEST_F(RSTransactionProxyTest, FlushImplicitTransactionFromRT004,
+         TestSize.Level1) {
+  uint64_t timestamp = 1;
+  auto renderServiceClient = std::make_shared<RSRenderServiceClient>();
+  renderServiceClient.reset();
+  ASSERT_EQ(renderServiceClient, nullptr);
+  RSTransactionProxy *instance = RSTransactionProxy::GetInstance();
+  instance->renderServiceClient_ = renderServiceClient;
+  instance->FlushImplicitTransactionFromRT(timestamp);
+  instance->SetSyncTransactionNum(0);
+  instance->StartSyncTransaction();
+  instance->Begin();
+  instance->SetSyncTransactionNum(0);
+  std::unique_ptr<RSCommand> command =
+      std::make_unique<RSAnimationCallback>(1, 1, FINISHED);
+  instance->AddCommonCommand(command);
+  instance->AddRemoteCommand(command, 1, FollowType::NONE);
+  while (!instance->implicitCommonTransactionDataStack_.empty() ||
+         !instance->implicitRemoteTransactionDataStack_.empty()) {
+    instance->implicitCommonTransactionDataStack_.pop();
+    instance->implicitRemoteTransactionDataStack_.pop();
+  }
+  instance->AddCommonCommand(command);
+  instance->AddRemoteCommand(command, 1, FollowType::NONE);
+  ASSERT_TRUE(instance->implicitCommonTransactionDataStack_.empty());
+  ASSERT_TRUE(instance->implicitRemoteTransactionDataStack_.empty());
 }
 } // namespace Rosen
 } // namespace OHOS

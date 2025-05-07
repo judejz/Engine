@@ -21,153 +21,88 @@
 namespace OHOS::Ace {
 
 class RenderGridLayoutItem : public RenderNode {
-    DECLARE_ACE_TYPE(RenderGridLayoutItem, RenderNode);
+  DECLARE_ACE_TYPE(RenderGridLayoutItem, RenderNode);
 
 public:
-    using OnItemLongPressed = std::function<bool(int32_t, const WeakPtr<RenderNode>&)>;
-    using OnSelectFunc = std::function<void(bool)>;
+  using OnItemLongPressed =
+      std::function<bool(int32_t, const WeakPtr<RenderNode> &)>;
+  using OnSelectFunc = std::function<void(bool)>;
 
-    static RefPtr<RenderNode> Create();
+  static RefPtr<RenderNode> Create();
 
-    void Update(const RefPtr<Component>& component) override;
+  void Update(const RefPtr<Component> &component) override;
 
-    void PerformLayout() override;
+  void PerformLayout() override;
 
-    void HandleOnFocus();
+  void HandleOnFocus();
 
-    void SetColumnIndex(int32_t columnIndex);
-    void SetRowIndex(int32_t rowIndex);
-    void SetColumnSpan(int32_t columnSpan);
-    void SetRowSpan(int32_t rowSpan);
-    void SetForceRebuild(bool forceRebuild)
-    {
-        forceRebuild_ = forceRebuild;
-    }
+  void SetColumnIndex(int32_t columnIndex);
+  void SetRowIndex(int32_t rowIndex);
+  void SetColumnSpan(int32_t columnSpan);
+  void SetRowSpan(int32_t rowSpan);
+  void SetForceRebuild(bool forceRebuild) { forceRebuild_ = forceRebuild; }
 
-    int32_t GetColumnStart() const
-    {
-        return columnIndex_;
-    }
-    int32_t GetRowStart() const
-    {
-        return rowIndex_;
-    }
-    int32_t GetColumnEnd() const
-    {
-        return columnIndex_ + columnSpan_;
-    }
-    int32_t GetRowEnd() const
-    {
-        return rowIndex_ + rowSpan_;
-    }
-    bool GetForceRebuild() const
-    {
-        return forceRebuild_;
-    }
+  int32_t GetColumnStart() const { return columnIndex_; }
+  int32_t GetRowStart() const { return rowIndex_; }
+  int32_t GetColumnEnd() const { return columnIndex_ + columnSpan_; }
+  int32_t GetRowEnd() const { return rowIndex_ + rowSpan_; }
+  bool GetForceRebuild() const { return forceRebuild_; }
 
-    void SetBoundary()
-    {
-        TakeBoundary();
-    }
+  void SetBoundary() { TakeBoundary(); }
 
-    int32_t GetColumnIndex() const
-    {
-        return columnIndex_;
-    }
+  int32_t GetColumnIndex() const { return columnIndex_; }
 
-    int32_t GetRowIndex() const
-    {
-        return rowIndex_;
-    }
+  int32_t GetRowIndex() const { return rowIndex_; }
 
-    int32_t GetColumnSpan() const
-    {
-        return columnSpan_;
-    }
+  int32_t GetColumnSpan() const { return columnSpan_; }
 
-    int32_t GetRowSpan() const
-    {
-        return rowSpan_;
-    }
+  int32_t GetRowSpan() const { return rowSpan_; }
 
-    void SetIndex(int32_t index)
-    {
-        index_ = index;
-    }
+  void SetIndex(int32_t index) { index_ = index; }
 
-    bool ForceRebuild() const
-    {
-        return forceRebuild_;
-    }
+  bool ForceRebuild() const { return forceRebuild_; }
 
-    int32_t GetIndex() const
-    {
-        return index_;
-    }
+  int32_t GetIndex() const { return index_; }
 
-    void OnLongPressEvent();
+  void OnLongPressEvent();
 
-    void SetOnItemLongPressed(const OnItemLongPressed& func);
+  void SetOnItemLongPressed(const OnItemLongPressed &func);
 
-    RefPtr<Animator> GetAnimationController();
-    bool AnimationAddInterpolator(const RefPtr<Animation<Point>>& animation);
-    void AnimationPlay();
+  RefPtr<Animator> GetAnimationController();
+  bool AnimationAddInterpolator(const RefPtr<Animation<Point>> &animation);
+  void AnimationPlay();
 
-    bool GetSelectable() const
-    {
-        return selectable_;
-    }
+  bool GetSelectable() const { return selectable_; }
 
-    OnSelectFunc GetOnSelectId() const
-    {
-        return onSelectId_;
-    }
+  OnSelectFunc GetOnSelectId() const { return onSelectId_; }
 
-    void MarkIsSelected(bool isSelected)
-    {
-        isSelected_ = isSelected;
-    }
+  void MarkIsSelected(bool isSelected) { isSelected_ = isSelected; }
 
-    bool IsSelected() const
-    {
-        return isSelected_;
-    }
+  bool IsSelected() const { return isSelected_; }
 
-    void SetGridItemWidth(const Dimension& width)
-    {
-        itemWidth_ = width;
-    }
+  void SetGridItemWidth(const Dimension &width) { itemWidth_ = width; }
 
-    const Dimension& GetGridItemWidth() const
-    {
-        return itemWidth_;
-    }
+  const Dimension &GetGridItemWidth() const { return itemWidth_; }
 
-    void SetGridItemHeight(const Dimension& height)
-    {
-        itemHeight_ = height;
-    }
+  void SetGridItemHeight(const Dimension &height) { itemHeight_ = height; }
 
-    const Dimension& GetGridItemHeight() const
-    {
-        return itemHeight_;
-    }
+  const Dimension &GetGridItemHeight() const { return itemHeight_; }
 
 private:
-    int32_t index_ = -1;
-    int32_t columnIndex_ = -1;
-    int32_t rowIndex_ = -1;
-    int32_t columnSpan_ = 1;
-    int32_t rowSpan_ = 1;
-    bool forceRebuild_ = false;
-    OnItemLongPressed OnItemLongPressed_;
-    RefPtr<Animator> animationController_;
-    void InitAnimationController(const WeakPtr<PipelineContext>& context);
-    OnSelectFunc onSelectId_;
-    bool selectable_ = true;
-    bool isSelected_ = false;
-    Dimension itemWidth_ {-1};
-    Dimension itemHeight_ {-1};
+  int32_t index_ = -1;
+  int32_t columnIndex_ = -1;
+  int32_t rowIndex_ = -1;
+  int32_t columnSpan_ = 1;
+  int32_t rowSpan_ = 1;
+  bool forceRebuild_ = false;
+  OnItemLongPressed OnItemLongPressed_;
+  RefPtr<Animator> animationController_;
+  void InitAnimationController(const WeakPtr<PipelineContext> &context);
+  OnSelectFunc onSelectId_;
+  bool selectable_ = true;
+  bool isSelected_ = false;
+  Dimension itemWidth_{-1};
+  Dimension itemHeight_{-1};
 };
 
 } // namespace OHOS::Ace

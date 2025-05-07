@@ -24,16 +24,16 @@
 namespace OHOS::Ace {
 class ACE_FORCE_EXPORT QRCodeModel {
 public:
-    static QRCodeModel* GetInstance();
-    virtual ~QRCodeModel() = default;
-    virtual void Create(const std::string& value) = 0;
-    virtual void SetQRCodeColor(const Color& color) = 0;
-    virtual void SetQRBackgroundColor(const Color& color) = 0;
-    virtual void SetContentOpacity(const double opacity) = 0;
+  static QRCodeModel *GetInstance();
+  virtual ~QRCodeModel() = default;
+  virtual void Create(const std::string &value) = 0;
+  virtual void SetQRCodeColor(const Color &color) = 0;
+  virtual void SetQRBackgroundColor(const Color &color) = 0;
+  virtual void SetContentOpacity(const double opacity) = 0;
 
 private:
-    static std::unique_ptr<QRCodeModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<QRCodeModel> instance_;
+  static std::mutex mutex_;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_QRCODE_QRCODE_MODEL_H

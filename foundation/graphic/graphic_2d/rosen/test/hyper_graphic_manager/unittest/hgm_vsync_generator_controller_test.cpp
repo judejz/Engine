@@ -16,8 +16,8 @@
 #include <gtest/gtest.h>
 #include <test_header.h>
 
-#include "hgm_vsync_generator_controller.h"
 #include "common/rs_common_def.h"
+#include "hgm_vsync_generator_controller.h"
 #include "pipeline/rs_render_frame_rate_linker.h"
 #include "vsync_controller.h"
 #include "vsync_generator.h"
@@ -28,18 +28,19 @@ using namespace testing::ext;
 namespace OHOS {
 namespace Rosen {
 namespace {
-    sptr<VSyncGenerator> vsyncGenerator = CreateVSyncGenerator();
-    sptr<VSyncController> rsController = new VSyncController(vsyncGenerator, 0);
-    sptr<VSyncController> appController = new VSyncController(vsyncGenerator, 0);
-    std::shared_ptr<HgmVSyncGeneratorController> controller =
-        std::make_shared<HgmVSyncGeneratorController>(rsController, appController, vsyncGenerator);
-}
+sptr<VSyncGenerator> vsyncGenerator = CreateVSyncGenerator();
+sptr<VSyncController> rsController = new VSyncController(vsyncGenerator, 0);
+sptr<VSyncController> appController = new VSyncController(vsyncGenerator, 0);
+std::shared_ptr<HgmVSyncGeneratorController> controller =
+    std::make_shared<HgmVSyncGeneratorController>(rsController, appController,
+                                                  vsyncGenerator);
+} // namespace
 class HgmVSyncGeneratorControllerTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
 };
 
 void HgmVSyncGeneratorControllerTest::SetUpTestCase() {}
@@ -53,18 +54,19 @@ void HgmVSyncGeneratorControllerTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(HgmVSyncGeneratorControllerTest, ChangeGeneratorRate, TestSize.Level1)
-{
-    ASSERT_NE(controller, nullptr);
-    std::vector<std::pair<FrameRateLinkerId, uint32_t>> appChangeData = {{1, 30}, {2, 60}, {3, 120}};
-    uint32_t controllerRate1 = 30;
-    controller->ChangeGeneratorRate(controllerRate1, appChangeData);
-    uint32_t controllerRate2 = 60;
-    controller->ChangeGeneratorRate(controllerRate2, appChangeData);
-    uint32_t controllerRate3 = 90;
-    controller->ChangeGeneratorRate(controllerRate3, appChangeData);
-    uint32_t controllerRate4 = 120;
-    controller->ChangeGeneratorRate(controllerRate4, appChangeData);
+HWTEST_F(HgmVSyncGeneratorControllerTest, ChangeGeneratorRate,
+         TestSize.Level1) {
+  ASSERT_NE(controller, nullptr);
+  std::vector<std::pair<FrameRateLinkerId, uint32_t>> appChangeData = {
+      {1, 30}, {2, 60}, {3, 120}};
+  uint32_t controllerRate1 = 30;
+  controller->ChangeGeneratorRate(controllerRate1, appChangeData);
+  uint32_t controllerRate2 = 60;
+  controller->ChangeGeneratorRate(controllerRate2, appChangeData);
+  uint32_t controllerRate3 = 90;
+  controller->ChangeGeneratorRate(controllerRate3, appChangeData);
+  uint32_t controllerRate4 = 120;
+  controller->ChangeGeneratorRate(controllerRate4, appChangeData);
 }
 
 /*
@@ -73,12 +75,12 @@ HWTEST_F(HgmVSyncGeneratorControllerTest, ChangeGeneratorRate, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(HgmVSyncGeneratorControllerTest, GetCurrentOffset, TestSize.Level1)
-{
-    ASSERT_NE(controller, nullptr);
-    std::vector<std::pair<FrameRateLinkerId, uint32_t>> appChangeData = {{1, 30}, {2, 60}, {3, 120}};
-    controller->ChangeGeneratorRate(30, appChangeData);
-    EXPECT_EQ(controller->GetCurrentOffset(), 0);
+HWTEST_F(HgmVSyncGeneratorControllerTest, GetCurrentOffset, TestSize.Level1) {
+  ASSERT_NE(controller, nullptr);
+  std::vector<std::pair<FrameRateLinkerId, uint32_t>> appChangeData = {
+      {1, 30}, {2, 60}, {3, 120}};
+  controller->ChangeGeneratorRate(30, appChangeData);
+  EXPECT_EQ(controller->GetCurrentOffset(), 0);
 }
 
 /*
@@ -87,12 +89,12 @@ HWTEST_F(HgmVSyncGeneratorControllerTest, GetCurrentOffset, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(HgmVSyncGeneratorControllerTest, GetCurrentRate, TestSize.Level1)
-{
-    ASSERT_NE(controller, nullptr);
-    std::vector<std::pair<FrameRateLinkerId, uint32_t>> appChangeData = {{1, 30}, {2, 60}, {3, 120}};
-    controller->ChangeGeneratorRate(60, appChangeData);
-    EXPECT_EQ(controller->GetCurrentRate(), 60);
+HWTEST_F(HgmVSyncGeneratorControllerTest, GetCurrentRate, TestSize.Level1) {
+  ASSERT_NE(controller, nullptr);
+  std::vector<std::pair<FrameRateLinkerId, uint32_t>> appChangeData = {
+      {1, 30}, {2, 60}, {3, 120}};
+  controller->ChangeGeneratorRate(60, appChangeData);
+  EXPECT_EQ(controller->GetCurrentRate(), 60);
 }
 } // namespace Rosen
 } // namespace OHOS

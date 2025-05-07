@@ -21,57 +21,43 @@ namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
 #define DEFAULT_ITALIC 1.0f
-std::shared_ptr<RSFont> TexgineFont::GetFont() const
-{
-    return font_;
+std::shared_ptr<RSFont> TexgineFont::GetFont() const { return font_; }
+
+void TexgineFont::SetTypeface(const std::shared_ptr<TexgineTypeface> tf) {
+  if (tf) {
+    font_->SetTypeface(tf->GetTypeface());
+  } else {
+    font_->SetTypeface(nullptr);
+  }
 }
 
-void TexgineFont::SetTypeface(const std::shared_ptr<TexgineTypeface> tf)
-{
-    if (tf) {
-        font_->SetTypeface(tf->GetTypeface());
-    } else {
-        font_->SetTypeface(nullptr);
-    }
+void TexgineFont::SetSize(float textSize) { font_->SetSize(textSize); }
+
+float TexgineFont::GetMetrics(
+    std::shared_ptr<TexgineFontMetrics> metrics) const {
+  if (metrics == nullptr) {
+    return 0;
+  }
+
+  return font_->GetMetrics(metrics->GetFontMetrics().get());
+}
+void TexgineFont::SetSubpixel(const bool isSubpixel) {
+  font_->SetSubpixel(isSubpixel);
 }
 
-void TexgineFont::SetSize(float textSize)
-{
-    font_->SetSize(textSize);
+void TexgineFont::SetEdging(const FontEdging edging) {
+  font_->SetEdging(static_cast<Drawing::FontEdging>(edging));
 }
 
-float TexgineFont::GetMetrics(std::shared_ptr<TexgineFontMetrics> metrics) const
-{
-    if (metrics == nullptr) {
-        return 0;
-    }
-
-    return font_->GetMetrics(metrics->GetFontMetrics().get());
-}
-void TexgineFont::SetSubpixel(const bool isSubpixel)
-{
-    font_->SetSubpixel(isSubpixel);
+void TexgineFont::SetHinting(const TexgineFontHinting hinting) {
+  font_->SetHinting(static_cast<Drawing::FontHinting>(hinting));
 }
 
-void TexgineFont::SetEdging(const FontEdging edging)
-{
-    font_->SetEdging(static_cast<Drawing::FontEdging>(edging));
+void TexgineFont::SetSkewX() {
+  font_->SetSkewX(-DEFAULT_ITALIC / 4); // standard italic offset is 1/4
 }
 
-void TexgineFont::SetHinting(const TexgineFontHinting hinting)
-{
-    font_->SetHinting(static_cast<Drawing::FontHinting>(hinting));
-}
-
-void TexgineFont::SetSkewX()
-{
-    font_->SetSkewX(-DEFAULT_ITALIC / 4); // standard italic offset is 1/4
-}
-
-void TexgineFont::SetBold()
-{
-    font_->SetEmbolden(true);
-}
+void TexgineFont::SetBold() { font_->SetEmbolden(true); }
 } // namespace TextEngine
 } // namespace Rosen
 } // namespace OHOS

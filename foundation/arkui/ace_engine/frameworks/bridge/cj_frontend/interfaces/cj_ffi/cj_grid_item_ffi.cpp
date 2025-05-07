@@ -20,34 +20,28 @@
 using namespace OHOS::Ace;
 
 extern "C" {
-void FfiOHOSAceFrameworkGridItemCreate()
-{
-    NG::GridItemStyle style {};
-    GridItemModel::GetInstance()->Create(style);
+void FfiOHOSAceFrameworkGridItemCreate() {
+  NG::GridItemStyle style{};
+  GridItemModel::GetInstance()->Create(style);
 }
 
-void FfiOHOSAceFrameworkGridItemSetColumnStart(int32_t columnStart)
-{
-    GridItemModel::GetInstance()->SetColumnStart(columnStart);
+void FfiOHOSAceFrameworkGridItemSetColumnStart(int32_t columnStart) {
+  GridItemModel::GetInstance()->SetColumnStart(columnStart);
 }
 
-void FfiOHOSAceFrameworkGridItemSetColumnEnd(int32_t columnEnd)
-{
-    GridItemModel::GetInstance()->SetColumnEnd(columnEnd);
+void FfiOHOSAceFrameworkGridItemSetColumnEnd(int32_t columnEnd) {
+  GridItemModel::GetInstance()->SetColumnEnd(columnEnd);
 }
 
-void FfiOHOSAceFrameworkGridItemSetRowStart(int32_t rowStart)
-{
-    GridItemModel::GetInstance()->SetRowStart(rowStart);
+void FfiOHOSAceFrameworkGridItemSetRowStart(int32_t rowStart) {
+  GridItemModel::GetInstance()->SetRowStart(rowStart);
 }
 
-void FfiOHOSAceFrameworkGridItemSetRowEnd(int32_t rowEnd)
-{
-    GridItemModel::GetInstance()->SetRowEnd(rowEnd);
+void FfiOHOSAceFrameworkGridItemSetRowEnd(int32_t rowEnd) {
+  GridItemModel::GetInstance()->SetRowEnd(rowEnd);
 }
 
-void FfiOHOSAceFrameworkGridItemForceRebuild(bool forceRebuild)
-{
-    GridItemModel::GetInstance()->SetForceRebuild(forceRebuild);
+void FfiOHOSAceFrameworkGridItemForceRebuild(bool forceRebuild) {
+  GridItemModel::GetInstance()->SetForceRebuild(forceRebuild);
 }
 }

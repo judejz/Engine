@@ -22,9 +22,9 @@ namespace OHOS::Ace::NG {
 
 class TextLayoutadapter {
 public:
-    static bool IsLeftToRight(int32_t charOfShowingText);
-    static bool IsRightToLeft(int32_t charOfShowingText);
-    static bool IsRightTOLeftArabic(int32_t charOfShowingText);
+  static bool IsLeftToRight(int32_t charOfShowingText);
+  static bool IsRightToLeft(int32_t charOfShowingText);
+  static bool IsRightTOLeftArabic(int32_t charOfShowingText);
 };
 } // namespace OHOS::Ace::NG
 

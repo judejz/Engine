@@ -19,73 +19,71 @@
 
 namespace OHOS::Ace {
 
-RefPtr<RenderNode> RenderNavigationContainer::Create()
-{
-    return AceType::MakeRefPtr<RenderNavigationContainer>();
+RefPtr<RenderNode> RenderNavigationContainer::Create() {
+  return AceType::MakeRefPtr<RenderNavigationContainer>();
 }
 
-void RenderNavigationContainer::PerformLayout()
-{
-    auto layoutParam = GetLayoutParam();
-    double usedHeight = (titleMode_ == NavigationTitleMode::FREE && collapsingNavigationBar_)
-        ? collapsingNavigationBar_->GetPositionY() : 0.0;
-    double maxWidth = layoutParam.GetMaxSize().Width();
-    double maxHeight = layoutParam.GetMaxSize().Height();
-    for (const auto& child : GetChildren()) {
-        layoutParam.SetMaxSize(Size(maxWidth, maxHeight - usedHeight));
-        child->Layout(layoutParam);
-        child->SetPosition(Offset(0.0, usedHeight));
-        usedHeight += child->GetLayoutSize().Height();
-    }
-    SetLayoutSize(GetLayoutParam().GetMaxSize());
+void RenderNavigationContainer::PerformLayout() {
+  auto layoutParam = GetLayoutParam();
+  double usedHeight =
+      (titleMode_ == NavigationTitleMode::FREE && collapsingNavigationBar_)
+          ? collapsingNavigationBar_->GetPositionY()
+          : 0.0;
+  double maxWidth = layoutParam.GetMaxSize().Width();
+  double maxHeight = layoutParam.GetMaxSize().Height();
+  for (const auto &child : GetChildren()) {
+    layoutParam.SetMaxSize(Size(maxWidth, maxHeight - usedHeight));
+    child->Layout(layoutParam);
+    child->SetPosition(Offset(0.0, usedHeight));
+    usedHeight += child->GetLayoutSize().Height();
+  }
+  SetLayoutSize(GetLayoutParam().GetMaxSize());
 }
 
-void RenderNavigationContainer::OnRelatedStart()
-{
-    if (collapsingNavigationBar_) {
-        collapsingNavigationBar_->OnRelatedStart();
-    }
+void RenderNavigationContainer::OnRelatedStart() {
+  if (collapsingNavigationBar_) {
+    collapsingNavigationBar_->OnRelatedStart();
+  }
 }
 
-void RenderNavigationContainer::OnRelatedPreScroll(const Offset& delta, Offset& consumed)
-{
-    if (collapsingNavigationBar_) {
-        collapsingNavigationBar_->OnRelatedPreScroll(delta, consumed);
-    }
+void RenderNavigationContainer::OnRelatedPreScroll(const Offset &delta,
+                                                   Offset &consumed) {
+  if (collapsingNavigationBar_) {
+    collapsingNavigationBar_->OnRelatedPreScroll(delta, consumed);
+  }
 }
 
-void RenderNavigationContainer::OnRelatedScroll(const Offset& delta, Offset& consumed)
-{
-    if (collapsingNavigationBar_) {
-        collapsingNavigationBar_->OnRelatedScroll(delta, consumed);
-    }
+void RenderNavigationContainer::OnRelatedScroll(const Offset &delta,
+                                                Offset &consumed) {
+  if (collapsingNavigationBar_) {
+    collapsingNavigationBar_->OnRelatedScroll(delta, consumed);
+  }
 }
 
-void RenderNavigationContainer::OnRelatedEnd()
-{
-    if (collapsingNavigationBar_) {
-        collapsingNavigationBar_->OnRelatedEnd();
-    }
+void RenderNavigationContainer::OnRelatedEnd() {
+  if (collapsingNavigationBar_) {
+    collapsingNavigationBar_->OnRelatedEnd();
+  }
 }
 
-void RenderNavigationContainer::Update(const RefPtr<Component>& component)
-{
-    auto navigationContainerComponent = AceType::DynamicCast<NavigationContainerComponent>(component);
-    if (!navigationContainerComponent) {
-        return;
-    }
-    auto declaration = navigationContainerComponent->GetDeclaration();
-    if (!declaration) {
-        return;
-    }
-    title_ = declaration->title;
-    subTitle_ = declaration->subTitle;
-    hideBackButton_ = declaration->hideBarBackButton;
-    hideNavigationBar_ = declaration->hideBar;
-    hideNavigationToolBar_ = declaration->hideToolbar;
-    titleMode_ = declaration->titleMode;
-    toolBarItems_ = declaration->toolbarItems;
-    menuItems_ = declaration->menuItems;
+void RenderNavigationContainer::Update(const RefPtr<Component> &component) {
+  auto navigationContainerComponent =
+      AceType::DynamicCast<NavigationContainerComponent>(component);
+  if (!navigationContainerComponent) {
+    return;
+  }
+  auto declaration = navigationContainerComponent->GetDeclaration();
+  if (!declaration) {
+    return;
+  }
+  title_ = declaration->title;
+  subTitle_ = declaration->subTitle;
+  hideBackButton_ = declaration->hideBarBackButton;
+  hideNavigationBar_ = declaration->hideBar;
+  hideNavigationToolBar_ = declaration->hideToolbar;
+  titleMode_ = declaration->titleMode;
+  toolBarItems_ = declaration->toolbarItems;
+  menuItems_ = declaration->menuItems;
 }
 
 } // namespace OHOS::Ace

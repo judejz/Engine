@@ -18,52 +18,48 @@
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-TexgineFontStyleSet::TexgineFontStyleSet(RSFontStyleSet *set)
-{
-    set_ = set;
+TexgineFontStyleSet::TexgineFontStyleSet(RSFontStyleSet *set) { set_ = set; }
+
+TexgineFontStyleSet::~TexgineFontStyleSet() {
+  if (set_) {
+    delete set_;
+  }
 }
 
-TexgineFontStyleSet::~TexgineFontStyleSet()
-{
-    if (set_) {
-        delete set_;
-    }
+int TexgineFontStyleSet::Count() const {
+  if (set_ == nullptr) {
+    return 0;
+  }
+  return set_->Count();
 }
 
-int TexgineFontStyleSet::Count() const
-{
-    if (set_ == nullptr) {
-        return 0;
-    }
-    return set_->Count();
+void TexgineFontStyleSet::GetStyle(const int index,
+                                   std::shared_ptr<TexgineFontStyle> style,
+                                   std::shared_ptr<TexgineString> name) const {
+  if (set_ == nullptr || style == nullptr || name == nullptr) {
+    return;
+  }
+  set_->GetStyle(index, style->GetFontStyle().get(), name->GetString());
 }
 
-void TexgineFontStyleSet::GetStyle(const int index, std::shared_ptr<TexgineFontStyle> style,
-    std::shared_ptr<TexgineString> name) const
-{
-    if (set_ == nullptr || style == nullptr || name == nullptr) {
-        return;
-    }
-    set_->GetStyle(index, style->GetFontStyle().get(), name->GetString());
+std::shared_ptr<TexgineTypeface>
+TexgineFontStyleSet::CreateTypeface(int index) {
+  if (set_ == nullptr) {
+    return nullptr;
+  }
+  RSTypeface *typeface = set_->CreateTypeface(index);
+  return std::make_shared<TexgineTypeface>(typeface);
 }
 
-std::shared_ptr<TexgineTypeface> TexgineFontStyleSet::CreateTypeface(int index)
-{
-    if (set_ == nullptr) {
-        return nullptr;
-    }
-    RSTypeface* typeface = set_->CreateTypeface(index);
-    return std::make_shared<TexgineTypeface>(typeface);
-}
-
-std::shared_ptr<TexgineTypeface> TexgineFontStyleSet::MatchStyle(std::shared_ptr<TexgineFontStyle> pattern)
-{
-    if (set_ == nullptr || pattern == nullptr || pattern->GetFontStyle() == nullptr) {
-        return nullptr;
-    }
-    auto style = *pattern->GetFontStyle();
-    RSTypeface* typeface = set_->MatchStyle(style);
-    return std::make_shared<TexgineTypeface>(typeface);
+std::shared_ptr<TexgineTypeface>
+TexgineFontStyleSet::MatchStyle(std::shared_ptr<TexgineFontStyle> pattern) {
+  if (set_ == nullptr || pattern == nullptr ||
+      pattern->GetFontStyle() == nullptr) {
+    return nullptr;
+  }
+  auto style = *pattern->GetFontStyle();
+  RSTypeface *typeface = set_->MatchStyle(style);
+  return std::make_shared<TexgineTypeface>(typeface);
 }
 } // namespace TextEngine
 } // namespace Rosen

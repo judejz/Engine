@@ -21,25 +21,26 @@
 namespace OHOS::Ace {
 class CanvasRenderContextBase {
 public:
-    CanvasRenderContextBase() = default;
+  CanvasRenderContextBase() = default;
 
-    virtual ~CanvasRenderContextBase() {}
+  virtual ~CanvasRenderContextBase() {}
 
-    virtual void Create(void *context) = 0;
+  virtual void Create(void *context) = 0;
 
-    virtual void Init() = 0;
+  virtual void Init() = 0;
 
-    virtual void Attach(uint64_t textureId) = 0;
+  virtual void Attach(uint64_t textureId) = 0;
 
-    virtual void Update() = 0;
+  virtual void Update() = 0;
 
-    virtual void Detach() = 0;
+  virtual void Detach() = 0;
 
-    virtual void SetBitMapPtr(char *bitMapPtr, int bitMapWidth, int bitMapHeight) = 0;
+  virtual void SetBitMapPtr(char *bitMapPtr, int bitMapWidth,
+                            int bitMapHeight) = 0;
 
-    virtual uint64_t CreateTexture() = 0;
+  virtual uint64_t CreateTexture() = 0;
 
-    virtual void SetUpdateCallback(std::function<void()>) = 0;
+  virtual void SetUpdateCallback(std::function<void()>) = 0;
 };
 } // namespace OHOS::Ace
 

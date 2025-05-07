@@ -29,67 +29,65 @@
 namespace OHOS::Ace::NG {
 
 // CustomMeasureLayoutNode is the frame node of @Component struct.
-class ACE_EXPORT CustomMeasureLayoutNode : public FrameNode, public CustomNodeBase {
-    DECLARE_ACE_TYPE(CustomMeasureLayoutNode, FrameNode, CustomNodeBase);
+class ACE_EXPORT CustomMeasureLayoutNode : public FrameNode,
+                                           public CustomNodeBase {
+  DECLARE_ACE_TYPE(CustomMeasureLayoutNode, FrameNode, CustomNodeBase);
 
 public:
-    static RefPtr<CustomMeasureLayoutNode> CreateCustomMeasureLayoutNode(int32_t nodeId, const std::string& viewKey);
+  static RefPtr<CustomMeasureLayoutNode>
+  CreateCustomMeasureLayoutNode(int32_t nodeId, const std::string &viewKey);
 
-    CustomMeasureLayoutNode(int32_t nodeId, const std::string& viewKey);
-    ~CustomMeasureLayoutNode() override = default;
+  CustomMeasureLayoutNode(int32_t nodeId, const std::string &viewKey);
+  ~CustomMeasureLayoutNode() override = default;
 
-    void SetRenderFunction(const RenderFunction& renderFunction) override
-    {
-        auto pattern = DynamicCast<CustomNodePattern>(GetPattern());
-        if (pattern) {
-            pattern->SetRenderFunction(renderFunction);
-        }
+  void SetRenderFunction(const RenderFunction &renderFunction) override {
+    auto pattern = DynamicCast<CustomNodePattern>(GetPattern());
+    if (pattern) {
+      pattern->SetRenderFunction(renderFunction);
     }
+  }
 
-    bool FireOnMeasure(LayoutWrapper* layoutWrapper);
+  bool FireOnMeasure(LayoutWrapper *layoutWrapper);
 
-    bool FireOnLayout(LayoutWrapper* layoutWrapper);
+  bool FireOnLayout(LayoutWrapper *layoutWrapper);
 
-    void SetLayoutFunction(std::function<void(LayoutWrapper* layoutWrapper)>&& layoutFunc)
-    {
-        layoutFunc_ = std::move(layoutFunc);
-    }
+  void SetLayoutFunction(
+      std::function<void(LayoutWrapper *layoutWrapper)> &&layoutFunc) {
+    layoutFunc_ = std::move(layoutFunc);
+  }
 
-    void SetMeasureFunction(std::function<void(LayoutWrapper* layoutWrapper)>&& measureFunc)
-    {
-        measureFunc_ = std::move(measureFunc);
-    }
-    void SetCompleteReloadFunc(RenderFunction&& func) override {}
+  void SetMeasureFunction(
+      std::function<void(LayoutWrapper *layoutWrapper)> &&measureFunc) {
+    measureFunc_ = std::move(measureFunc);
+  }
+  void SetCompleteReloadFunc(RenderFunction &&func) override {}
 
-    RefPtr<MeasureLayoutParam> GetMeasureLayoutParam() const
-    {
-        return measureLayoutParam_;
-    }
-    void SetMeasureLayoutParam(RefPtr<MeasureLayoutParam> param)
-    {
-        measureLayoutParam_ = param;
-    }
-    void SetUpdateParamFunc(std::function<void(LayoutWrapper* layoutWrapper)>&& updateParamFunc)
-    {
-        updateParamFunc_ = updateParamFunc;
-    }
-    bool FireOnUpdateParam(NG::LayoutWrapper* layoutWrapper);
-    bool UpdateSize(int32_t index, SizeF size)
-    {
-        CHECK_NULL_RETURN(measureLayoutParam_, false);
-        CHECK_NULL_RETURN(measureLayoutParam_->ChildIndexInRange(index), false);
-        auto childParam = measureLayoutParam_->Get(index);
-        childParam.UpdateSize(size);
-        return true;
-    }
+  RefPtr<MeasureLayoutParam> GetMeasureLayoutParam() const {
+    return measureLayoutParam_;
+  }
+  void SetMeasureLayoutParam(RefPtr<MeasureLayoutParam> param) {
+    measureLayoutParam_ = param;
+  }
+  void SetUpdateParamFunc(
+      std::function<void(LayoutWrapper *layoutWrapper)> &&updateParamFunc) {
+    updateParamFunc_ = updateParamFunc;
+  }
+  bool FireOnUpdateParam(NG::LayoutWrapper *layoutWrapper);
+  bool UpdateSize(int32_t index, SizeF size) {
+    CHECK_NULL_RETURN(measureLayoutParam_, false);
+    CHECK_NULL_RETURN(measureLayoutParam_->ChildIndexInRange(index), false);
+    auto childParam = measureLayoutParam_->Get(index);
+    childParam.UpdateSize(size);
+    return true;
+  }
 
 private:
-    void BuildChildren(const RefPtr<FrameNode>& child);
-    std::function<void(LayoutWrapper* layoutWrapper)> layoutFunc_;
-    std::function<void(LayoutWrapper* layoutWrapper)> measureFunc_;
-    std::function<void(LayoutWrapper* layoutWrapper)> updateParamFunc_;
-    std::string viewKey_;
-    RefPtr<MeasureLayoutParam> measureLayoutParam_;
+  void BuildChildren(const RefPtr<FrameNode> &child);
+  std::function<void(LayoutWrapper *layoutWrapper)> layoutFunc_;
+  std::function<void(LayoutWrapper *layoutWrapper)> measureFunc_;
+  std::function<void(LayoutWrapper *layoutWrapper)> updateParamFunc_;
+  std::string viewKey_;
+  RefPtr<MeasureLayoutParam> measureLayoutParam_;
 };
 } // namespace OHOS::Ace::NG
 

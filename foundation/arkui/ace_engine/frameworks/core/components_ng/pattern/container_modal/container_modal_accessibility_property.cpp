@@ -19,24 +19,23 @@
 #include "core/components_ng/pattern/text/text_pattern.h"
 
 namespace OHOS::Ace::NG {
-std::string ContainerModalAccessibilityProperty::GetText() const
-{
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, "");
-    auto containerModalPattern = frameNode->GetPattern<ContainerModalPattern>();
-    CHECK_NULL_RETURN(containerModalPattern, "");
-    auto textLabel = containerModalPattern->GetAppLabel();
-    if (!textLabel.empty()) {
-        return textLabel;
-    }
+std::string ContainerModalAccessibilityProperty::GetText() const {
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, "");
+  auto containerModalPattern = frameNode->GetPattern<ContainerModalPattern>();
+  CHECK_NULL_RETURN(containerModalPattern, "");
+  auto textLabel = containerModalPattern->GetAppLabel();
+  if (!textLabel.empty()) {
+    return textLabel;
+  }
 
-    auto pipeline = PipelineContext::GetCurrentContext();
-    CHECK_NULL_RETURN(pipeline, "");
-    auto themeManager = pipeline->GetThemeManager();
-    CHECK_NULL_RETURN(themeManager, "");
-    auto themeConstants = themeManager->GetThemeConstants();
-    CHECK_NULL_RETURN(themeConstants, "");
-    auto appLabelId = pipeline->GetWindowManager()->GetAppLabelId();
-    return themeConstants->GetString(appLabelId);
+  auto pipeline = PipelineContext::GetCurrentContext();
+  CHECK_NULL_RETURN(pipeline, "");
+  auto themeManager = pipeline->GetThemeManager();
+  CHECK_NULL_RETURN(themeManager, "");
+  auto themeConstants = themeManager->GetThemeConstants();
+  CHECK_NULL_RETURN(themeConstants, "");
+  auto appLabelId = pipeline->GetWindowManager()->GetAppLabelId();
+  return themeConstants->GetString(appLabelId);
 }
 } // namespace OHOS::Ace::NG

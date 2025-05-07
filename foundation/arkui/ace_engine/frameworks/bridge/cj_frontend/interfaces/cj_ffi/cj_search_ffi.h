@@ -21,44 +21,57 @@
 
 extern "C" {
 struct SearchCreateParam {
-    const char* value;
-    const char* placeholder;
-    int64_t iconID;
-    uint32_t iconType;
-    const char* iconParams;
-    int64_t controllerID;
+  const char *value;
+  const char *placeholder;
+  int64_t iconID;
+  uint32_t iconType;
+  const char *iconParams;
+  int64_t controllerID;
 };
 CJ_EXPORT void FfiOHOSAceFrameworkSearchCreateByIconID(SearchCreateParam value);
-CJ_EXPORT void FfiOHOSAceFrameworkSearchSetSearchButton(const char* text);
+CJ_EXPORT void FfiOHOSAceFrameworkSearchSetSearchButton(const char *text);
 CJ_EXPORT void FfiOHOSAceFrameworkSearchSetPlaceholderColor(uint32_t color);
 CJ_EXPORT void FfiOHOSAceFrameworkSearchSetPlaceholderFont(
-    double fontSize, int32_t sizeUnit, const char* fontWeight, int32_t fontStyle, const char* fontFamily);
-CJ_EXPORT void FfiOHOSAceFrameworkSearchSetTextFont(
-    double fontSize, int32_t sizeUnit, const char* fontWeight, int32_t fontStyle, const char* fontFamily);
+    double fontSize, int32_t sizeUnit, const char *fontWeight,
+    int32_t fontStyle, const char *fontFamily);
+CJ_EXPORT void FfiOHOSAceFrameworkSearchSetTextFont(double fontSize,
+                                                    int32_t sizeUnit,
+                                                    const char *fontWeight,
+                                                    int32_t fontStyle,
+                                                    const char *fontFamily);
 
 struct SearchSetBorder {
-    double width;
-    int32_t widthUnit;
-    uint32_t color;
-    double radius;
-    int32_t radiusUnit;
-    int32_t style;
+  double width;
+  int32_t widthUnit;
+  uint32_t color;
+  double radius;
+  int32_t radiusUnit;
+  int32_t style;
 };
 CJ_EXPORT void FfiOHOSAceFrameworkSearchSetBorder(SearchSetBorder value);
-CJ_EXPORT void FfiOHOSAceFrameworkSearchSetBorderWidth(double width, int32_t widthUnit);
+CJ_EXPORT void FfiOHOSAceFrameworkSearchSetBorderWidth(double width,
+                                                       int32_t widthUnit);
 CJ_EXPORT void FfiOHOSAceFrameworkSearchSetBorderColor(uint32_t color);
 CJ_EXPORT void FfiOHOSAceFrameworkSearchSetBorderStyle(int32_t style);
-CJ_EXPORT void FfiOHOSAceFrameworkSearchSetBorderRadius(double radius, int32_t radiusUnit);
-CJ_EXPORT void FfiOHOSAceFrameworkSearchSetHeight(double height, int32_t heightUnit);
+CJ_EXPORT void FfiOHOSAceFrameworkSearchSetBorderRadius(double radius,
+                                                        int32_t radiusUnit);
+CJ_EXPORT void FfiOHOSAceFrameworkSearchSetHeight(double height,
+                                                  int32_t heightUnit);
 CJ_EXPORT void FfiOHOSAceFrameworkSearchSetCopyOption(int32_t copyOption);
-CJ_EXPORT void FfiOHOSAceFrameworkSearchOnSubmit(void (*callback)(const char* value));
-CJ_EXPORT void FfiOHOSAceFrameworkSearchOnChange(void (*callback)(const char* value));
-CJ_EXPORT void FfiOHOSAceFrameworkSearchOnCopy(void (*callback)(const char* value));
-CJ_EXPORT void FfiOHOSAceFrameworkSearchOnCut(void (*callback)(const char* value));
-CJ_EXPORT void FfiOHOSAceFrameworkSearchOnPaste(void (*callback)(const char* value));
+CJ_EXPORT void
+FfiOHOSAceFrameworkSearchOnSubmit(void (*callback)(const char *value));
+CJ_EXPORT void
+FfiOHOSAceFrameworkSearchOnChange(void (*callback)(const char *value));
+CJ_EXPORT void
+FfiOHOSAceFrameworkSearchOnCopy(void (*callback)(const char *value));
+CJ_EXPORT void
+FfiOHOSAceFrameworkSearchOnCut(void (*callback)(const char *value));
+CJ_EXPORT void
+FfiOHOSAceFrameworkSearchOnPaste(void (*callback)(const char *value));
 
 CJ_EXPORT int64_t FfiOHOSAceFrameworkSearchController();
-CJ_EXPORT void FfiOHOSAceFrameworkSearchCaretPosition(int64_t selfID, int32_t carePosition);
+CJ_EXPORT void FfiOHOSAceFrameworkSearchCaretPosition(int64_t selfID,
+                                                      int32_t carePosition);
 }
 
 #endif // OHOS_ACE_FRAMEWORK_CJ_SCROLLBAR_FFI_H

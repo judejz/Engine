@@ -22,10 +22,13 @@
 
 namespace OHOS::Ace {
 class XcollieInterfaceImpl : public XcollieInterface {
-    DECLARE_ACE_TYPE(XcollieInterfaceImpl, XcollieInterface);
+  DECLARE_ACE_TYPE(XcollieInterfaceImpl, XcollieInterface);
+
 public:
-    int32_t SetTimerCount(const std::string& name, uint32_t timeLimit, int countLimit) override;
-    void TriggerTimerCount(const std::string& name, bool bTrigger, const std::string& message) override;
+  int32_t SetTimerCount(const std::string &name, uint32_t timeLimit,
+                        int countLimit) override;
+  void TriggerTimerCount(const std::string &name, bool bTrigger,
+                         const std::string &message) override;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_ACE_ENGINE_ADAPTER_OHOS_CAPABILITY_XCOLLIEINTERFACE_IMPL_H

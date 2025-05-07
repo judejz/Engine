@@ -23,25 +23,25 @@
 
 namespace OHOS::Ace::Testing {
 enum class TestingPathDashStyle {
-    TRANSLATE,
-    ROTATE,
-    MORPH,
+  TRANSLATE,
+  ROTATE,
+  MORPH,
 };
 class TestingPathEffect {
 public:
-    TestingPathEffect() = default;
-    ~TestingPathEffect() = default;
+  TestingPathEffect() = default;
+  ~TestingPathEffect() = default;
 
-    static std::shared_ptr<TestingPathEffect> CreatePathDashEffect(
-        const TestingPath& /* path */, float /* advance */, float /* phase */, TestingPathDashStyle /* style */)
-    {
-        return std::make_shared<TestingPathEffect>();
-    }
+  static std::shared_ptr<TestingPathEffect>
+  CreatePathDashEffect(const TestingPath & /* path */, float /* advance */,
+                       float /* phase */, TestingPathDashStyle /* style */) {
+    return std::make_shared<TestingPathEffect>();
+  }
 
-    static std::shared_ptr<TestingPathEffect> CreateDashPathEffect(const float intervals[], int count, float phase)
-    {
-        return std::make_shared<TestingPathEffect>();
-    }
+  static std::shared_ptr<TestingPathEffect>
+  CreateDashPathEffect(const float intervals[], int count, float phase) {
+    return std::make_shared<TestingPathEffect>();
+  }
 };
 } // namespace OHOS::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_PATH_EFFECT_H

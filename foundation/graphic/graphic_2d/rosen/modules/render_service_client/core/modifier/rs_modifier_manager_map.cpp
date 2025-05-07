@@ -22,19 +22,18 @@ namespace Rosen {
 std::shared_ptr<RSModifierManagerMap> RSModifierManagerMap::instance_ =
     std::shared_ptr<RSModifierManagerMap>(new RSModifierManagerMap());
 
-std::shared_ptr<RSModifierManagerMap>& RSModifierManagerMap::Instance()
-{
-    return instance_;
+std::shared_ptr<RSModifierManagerMap> &RSModifierManagerMap::Instance() {
+  return instance_;
 }
 
-const std::shared_ptr<RSModifierManager>& RSModifierManagerMap::GetModifierManager(const int32_t id)
-{
-    std::unique_lock<std::mutex> lock(mutex_);
-    auto& manager = managerMap_[id];
-    if (manager == nullptr) {
-        manager = std::make_shared<RSModifierManager>();
-    }
-    return manager;
+const std::shared_ptr<RSModifierManager> &
+RSModifierManagerMap::GetModifierManager(const int32_t id) {
+  std::unique_lock<std::mutex> lock(mutex_);
+  auto &manager = managerMap_[id];
+  if (manager == nullptr) {
+    manager = std::make_shared<RSModifierManager>();
+  }
+  return manager;
 }
 } // namespace Rosen
 } // namespace OHOS

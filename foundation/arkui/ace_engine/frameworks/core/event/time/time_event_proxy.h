@@ -26,36 +26,38 @@
 namespace OHOS::Ace {
 /**
  * @class TimeEventProxy
- * @brief The TimeEventProxy class is responsible for managing time event subscriptions and notifying subscribers.
- *        It provides a singleton instance and allows subscribers to register for time events.
+ * @brief The TimeEventProxy class is responsible for managing time event
+ * subscriptions and notifying subscribers. It provides a singleton instance and
+ * allows subscribers to register for time events.
  */
 class TimeEventProxy {
 public:
-    virtual ~TimeEventProxy() = default;
+  virtual ~TimeEventProxy() = default;
 
-    /**
-     * @brief Get the singleton instance of TimeEventProxy.
-     * @return The singleton instance of TimeEventProxy.
-     */
-    static TimeEventProxy* GetInstance();
+  /**
+   * @brief Get the singleton instance of TimeEventProxy.
+   * @return The singleton instance of TimeEventProxy.
+   */
+  static TimeEventProxy *GetInstance();
 
-    /**
-     * @brief Register a time event listener.
-     * @param listener The time event listener to register.
-     */
-    virtual void Register(const WeakPtr<TimeChangeListener>& listener) = 0;
+  /**
+   * @brief Register a time event listener.
+   * @param listener The time event listener to register.
+   */
+  virtual void Register(const WeakPtr<TimeChangeListener> &listener) = 0;
 
-    virtual void OnTimeChange() = 0;
+  virtual void OnTimeChange() = 0;
 
 protected:
-    TimeEventProxy() = default;
+  TimeEventProxy() = default;
 
 private:
+  static std::unique_ptr<TimeEventProxy>
+      instance_; /**< The singleton instance of TimeEventProxy. */
+  static std::mutex
+      mutex_; /**< Mutex for thread-safe creation of the singleton instance. */
 
-    static std::unique_ptr<TimeEventProxy> instance_; /**< The singleton instance of TimeEventProxy. */
-    static std::mutex mutex_;                         /**< Mutex for thread-safe creation of the singleton instance. */
-
-    ACE_DISALLOW_COPY_AND_MOVE(TimeEventProxy);
+  ACE_DISALLOW_COPY_AND_MOVE(TimeEventProxy);
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_EVENT_TIME_EVENT_PROXY_H

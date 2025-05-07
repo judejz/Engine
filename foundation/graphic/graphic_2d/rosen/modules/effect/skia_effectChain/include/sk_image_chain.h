@@ -16,68 +16,67 @@
 #ifndef SK_IMAGE_CHAIN_H
 #define SK_IMAGE_CHAIN_H
 
-#include <memory>
-#include <vector>
-#include <unistd.h>
 #include "ec_log.h"
 #include "image_source.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkRRect.h"
-#include "include/core/SkColor.h"
+#include "include/core/SkBitmap.h"
 #include "include/core/SkCanvas.h"
-#include "include/core/SkPixmap.h"
+#include "include/core/SkColor.h"
 #include "include/core/SkImageFilter.h"
 #include "include/core/SkImageInfo.h"
-#include "include/core/SkBitmap.h"
 #include "include/core/SkPaint.h"
+#include "include/core/SkPath.h"
+#include "include/core/SkPixmap.h"
+#include "include/core/SkRRect.h"
+#include "include/core/SkRect.h"
 #include "include/core/SkSurface.h"
 #include "include/effects/SkImageFilters.h"
-
+#include <memory>
+#include <unistd.h>
+#include <vector>
 
 namespace OHOS {
 namespace Rosen {
 
 enum class DrawError {
-    ERR_OK = 0,
-    ERR_CPU_CANVAS,
-    ERR_GPU_CANVAS,
-    ERR_IMAGE_NULL,
-    ERR_READ_PIXEL
+  ERR_OK = 0,
+  ERR_CPU_CANVAS,
+  ERR_GPU_CANVAS,
+  ERR_IMAGE_NULL,
+  ERR_READ_PIXEL
 };
 
 class SKImageChain {
 public:
-    SKImageChain(SkCanvas* canvas, sk_sp<SkImage> image);
-    SKImageChain(std::shared_ptr<Media::PixelMap> srcPxielMap);
-    virtual ~SKImageChain() = default;
-    DrawError Draw();
-    void ForceCPU(bool forceCPU);
-    void SetFilters(sk_sp<SkImageFilter> filter);
-    void SetClipRect(SkRect* rect);
-    void SetClipPath(SkPath* path);
-    void SetClipRRect(SkRRect* rRect);
-    std::shared_ptr<Media::PixelMap> GetPixelMap();
+  SKImageChain(SkCanvas *canvas, sk_sp<SkImage> image);
+  SKImageChain(std::shared_ptr<Media::PixelMap> srcPxielMap);
+  virtual ~SKImageChain() = default;
+  DrawError Draw();
+  void ForceCPU(bool forceCPU);
+  void SetFilters(sk_sp<SkImageFilter> filter);
+  void SetClipRect(SkRect *rect);
+  void SetClipPath(SkPath *path);
+  void SetClipRRect(SkRRect *rRect);
+  std::shared_ptr<Media::PixelMap> GetPixelMap();
 
 private:
-    void InitWithoutCanvas();
-    bool CreateCPUCanvas();
-    bool CreateGPUCanvas();
-    void DestroyGPUCanvas();
-    SkColorType PixelFormatConvert(const Media::PixelFormat& pixelFormat);
-    SkImageInfo imageInfo_ = {};
-    bool forceCPU_ = true;
-    SkCanvas* canvas_ = nullptr;
-    sk_sp<SkImage> image_ = nullptr;
-    SkRect* rect_ = nullptr;
-    SkPath* path_ = nullptr;
-    SkRRect* rRect_ = nullptr;
-    std::shared_ptr<SkPixmap> dstPixmap_ = nullptr;
-    std::shared_ptr<Media::PixelMap> srcPixelMap_ = nullptr;
-    std::shared_ptr<Media::PixelMap> dstPixelMap_ = nullptr;
-    sk_sp<SkImageFilter> filters_ = nullptr;
-    sk_sp<SkSurface> gpuSurface_ = nullptr;
-    sk_sp<SkSurface> cpuSurface_ = nullptr;
+  void InitWithoutCanvas();
+  bool CreateCPUCanvas();
+  bool CreateGPUCanvas();
+  void DestroyGPUCanvas();
+  SkColorType PixelFormatConvert(const Media::PixelFormat &pixelFormat);
+  SkImageInfo imageInfo_ = {};
+  bool forceCPU_ = true;
+  SkCanvas *canvas_ = nullptr;
+  sk_sp<SkImage> image_ = nullptr;
+  SkRect *rect_ = nullptr;
+  SkPath *path_ = nullptr;
+  SkRRect *rRect_ = nullptr;
+  std::shared_ptr<SkPixmap> dstPixmap_ = nullptr;
+  std::shared_ptr<Media::PixelMap> srcPixelMap_ = nullptr;
+  std::shared_ptr<Media::PixelMap> dstPixelMap_ = nullptr;
+  sk_sp<SkImageFilter> filters_ = nullptr;
+  sk_sp<SkSurface> gpuSurface_ = nullptr;
+  sk_sp<SkSurface> cpuSurface_ = nullptr;
 };
 } // namespace Rosen
 } // namespace OHOS

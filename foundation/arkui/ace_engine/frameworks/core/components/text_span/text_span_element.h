@@ -21,7 +21,7 @@
 namespace OHOS::Ace {
 
 class TextSpanElement : public ComponentGroupElement {
-    DECLARE_ACE_TYPE(TextSpanElement, ComponentGroupElement);
+  DECLARE_ACE_TYPE(TextSpanElement, ComponentGroupElement);
 };
 
 } // namespace OHOS::Ace

@@ -18,8 +18,8 @@
 
 #include <cstdint>
 #include <memory>
-#include <utility>
 #include <string>
+#include <utility>
 
 #include <napi/native_api.h>
 #include <napi/native_node_api.h>
@@ -33,36 +33,40 @@ namespace OHOS {
 namespace NetManagerStandard {
 class StatisticsCallbackObserver : public NetStatsCallbackStub {
 public:
-    int32_t NetIfaceStatsChanged(const std::string &iface) override;
-    int32_t NetUidStatsChanged(const std::string &iface, uint32_t uid) override;
+  int32_t NetIfaceStatsChanged(const std::string &iface) override;
+  int32_t NetUidStatsChanged(const std::string &iface, uint32_t uid) override;
 
 private:
-    template <napi_value (*MakeJsValue)(napi_env, void *)> static void CallbackTemplate(uv_work_t *work, int status)
-    {
-        (void)status;
-        if (work == nullptr) {
-            return;
-        }
-        auto workWrapper = static_cast<UvWorkWrapper *>(work->data);
-        if (workWrapper == nullptr) {
-            delete work;
-            return;
-        }
-        napi_env env = workWrapper->env;
-        auto closeScope = [env](napi_handle_scope scope) { NapiUtils::CloseScope(env, scope); };
-        std::unique_ptr<napi_handle_scope__, decltype(closeScope)> scope(NapiUtils::OpenScope(env), closeScope);
-        napi_value obj = MakeJsValue(env, workWrapper->data);
-        std::pair<napi_value, napi_value> arg = {NapiUtils::GetUndefined(workWrapper->env), obj};
-        workWrapper->manager->Emit(workWrapper->type, arg);
-        delete workWrapper;
-        delete work;
+  template <napi_value (*MakeJsValue)(napi_env, void *)>
+  static void CallbackTemplate(uv_work_t *work, int status) {
+    (void)status;
+    if (work == nullptr) {
+      return;
     }
+    auto workWrapper = static_cast<UvWorkWrapper *>(work->data);
+    if (workWrapper == nullptr) {
+      delete work;
+      return;
+    }
+    napi_env env = workWrapper->env;
+    auto closeScope = [env](napi_handle_scope scope) {
+      NapiUtils::CloseScope(env, scope);
+    };
+    std::unique_ptr<napi_handle_scope__, decltype(closeScope)> scope(
+        NapiUtils::OpenScope(env), closeScope);
+    napi_value obj = MakeJsValue(env, workWrapper->data);
+    std::pair<napi_value, napi_value> arg = {
+        NapiUtils::GetUndefined(workWrapper->env), obj};
+    workWrapper->manager->Emit(workWrapper->type, arg);
+    delete workWrapper;
+    delete work;
+  }
 
-    static napi_value CreateNetIfaceStatsChangedParam(napi_env env, void *data);
-    static napi_value CreateNetUidStatsChangedParam(napi_env env, void *data);
+  static napi_value CreateNetIfaceStatsChangedParam(napi_env env, void *data);
+  static napi_value CreateNetUidStatsChangedParam(napi_env env, void *data);
 
-    static void NetIfaceStatsChangedCallback(uv_work_t *work, int status);
-    static void NetUidStatsChangedCallback(uv_work_t *work, int status);
+  static void NetIfaceStatsChangedCallback(uv_work_t *work, int status);
+  static void NetUidStatsChangedCallback(uv_work_t *work, int status);
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

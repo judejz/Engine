@@ -17,18 +17,19 @@
 #include "core/components_ng/pattern/time_picker/timepicker_haptic_factory.h"
 
 namespace OHOS::Ace::NG {
-std::shared_ptr<ITimepickerAudioHaptic> TimepickerAudioHapticFactory::instance_ { nullptr };
+std::shared_ptr<ITimepickerAudioHaptic> TimepickerAudioHapticFactory::instance_{
+    nullptr};
 std::mutex TimepickerAudioHapticFactory::mutex_;
 
-std::shared_ptr<ITimepickerAudioHaptic> TimepickerAudioHapticFactory::GetInstance()
-{
+std::shared_ptr<ITimepickerAudioHaptic>
+TimepickerAudioHapticFactory::GetInstance() {
+  if (instance_ == nullptr) {
+    std::lock_guard<std::mutex> lock(mutex_);
     if (instance_ == nullptr) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (instance_ == nullptr) {
-            instance_ = std::make_shared<TimepickerAudioHapticStub>();
-        }
+      instance_ = std::make_shared<TimepickerAudioHapticStub>();
     }
-    return instance_;
+  }
+  return instance_;
 }
 
 } // namespace OHOS::Ace::NG

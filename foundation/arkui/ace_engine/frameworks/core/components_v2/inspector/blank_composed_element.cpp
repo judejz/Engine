@@ -22,52 +22,52 @@ namespace OHOS::Ace::V2 {
 
 namespace {
 
-const std::unordered_map<std::string, std::function<std::string(const BlankComposedElement&)>> CREATE_JSON_MAP {
-    { "min", [](const BlankComposedElement& inspector) { return inspector.GetMin(); } },
-    { "color", [](const BlankComposedElement& inspector) { return inspector.GetColor(); } }
-};
+const std::unordered_map<
+    std::string, std::function<std::string(const BlankComposedElement &)>>
+    CREATE_JSON_MAP{{"min",
+                     [](const BlankComposedElement &inspector) {
+                       return inspector.GetMin();
+                     }},
+                    {"color", [](const BlankComposedElement &inspector) {
+                       return inspector.GetColor();
+                     }}};
 
 }
 
-void BlankComposedElement::Dump()
-{
-    DumpLog::GetInstance().AddDesc(std::string("blank_composed_element"));
-    DumpLog::GetInstance().AddDesc(std::string("min: ").append(GetMin()));
-    DumpLog::GetInstance().AddDesc(std::string("color: ").append(GetColor()));
+void BlankComposedElement::Dump() {
+  DumpLog::GetInstance().AddDesc(std::string("blank_composed_element"));
+  DumpLog::GetInstance().AddDesc(std::string("min: ").append(GetMin()));
+  DumpLog::GetInstance().AddDesc(std::string("color: ").append(GetColor()));
 }
 
-std::unique_ptr<JsonValue> BlankComposedElement::ToJsonObject() const
-{
-    auto resultJson = JsonUtil::Create(true);
-    for (const auto& value : CREATE_JSON_MAP) {
-        resultJson->Put(value.first.c_str(), value.second(*this).c_str());
-    }
-    return resultJson;
+std::unique_ptr<JsonValue> BlankComposedElement::ToJsonObject() const {
+  auto resultJson = JsonUtil::Create(true);
+  for (const auto &value : CREATE_JSON_MAP) {
+    resultJson->Put(value.first.c_str(), value.second(*this).c_str());
+  }
+  return resultJson;
 }
 
-std::string BlankComposedElement::GetMin() const
-{
-    auto renderFlexItem = GetRenderFlexItem();
-    auto min = renderFlexItem ? renderFlexItem->GetFlexBasis().ToString() : "0.0";
-    return min;
+std::string BlankComposedElement::GetMin() const {
+  auto renderFlexItem = GetRenderFlexItem();
+  auto min = renderFlexItem ? renderFlexItem->GetFlexBasis().ToString() : "0.0";
+  return min;
 }
 
-std::string BlankComposedElement::GetColor() const
-{
-    std::string color = GetBackgroundColor();
-    if (color.empty() || color == "NONE") {
-        color = "0x00000000";
-    }
-    return color;
+std::string BlankComposedElement::GetColor() const {
+  std::string color = GetBackgroundColor();
+  if (color.empty() || color == "NONE") {
+    color = "0x00000000";
+  }
+  return color;
 }
 
-RefPtr<RenderFlexItem> BlankComposedElement::GetRenderFlexItem() const
-{
-    auto node = GetInspectorNode(FlexItemElement::TypeId());
-    if (node) {
-        return AceType::DynamicCast<RenderFlexItem>(node);
-    }
-    return nullptr;
+RefPtr<RenderFlexItem> BlankComposedElement::GetRenderFlexItem() const {
+  auto node = GetInspectorNode(FlexItemElement::TypeId());
+  if (node) {
+    return AceType::DynamicCast<RenderFlexItem>(node);
+  }
+  return nullptr;
 }
 
 } // namespace OHOS::Ace::V2

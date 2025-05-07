@@ -24,25 +24,25 @@
 namespace OHOS {
 class BootAnimationFactory {
 public:
-    static std::shared_ptr<BootAnimationStrategy> GetBootStrategy(BootStrategyType type)
-    {
-        std::shared_ptr<BootAnimationStrategy> strategy;
-        switch (type) {
-            case BootStrategyType::ASSOCIATIVE:
-                strategy = std::make_shared<BootAssociativeDisplayStrategy>();
-                break;
-            case BootStrategyType::COMPATIBLE:
-                strategy = std::make_shared<BootCompatibleDisplayStrategy>();
-                break;
-            case BootStrategyType::INDEPENDENT:
-                strategy = std::make_shared<BootIndependentDisplayStrategy>();
-                break;
-            default:
-                strategy = nullptr;
-                break;
-        }
-        return strategy;
+  static std::shared_ptr<BootAnimationStrategy>
+  GetBootStrategy(BootStrategyType type) {
+    std::shared_ptr<BootAnimationStrategy> strategy;
+    switch (type) {
+    case BootStrategyType::ASSOCIATIVE:
+      strategy = std::make_shared<BootAssociativeDisplayStrategy>();
+      break;
+    case BootStrategyType::COMPATIBLE:
+      strategy = std::make_shared<BootCompatibleDisplayStrategy>();
+      break;
+    case BootStrategyType::INDEPENDENT:
+      strategy = std::make_shared<BootIndependentDisplayStrategy>();
+      break;
+    default:
+      strategy = nullptr;
+      break;
     }
+    return strategy;
+  }
 };
 } // namespace OHOS
 

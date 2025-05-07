@@ -24,90 +24,82 @@
 #include "frameworks/bridge/declarative_frontend/engine/jsi/jsi_fwd.h"
 #include "frameworks/bridge/declarative_frontend/engine/jsi/jsi_value_conversions.h"
 
-#define FAKE_PTR_FOR_FUNCTION_ACCESS(klass) \
-    const klass* operator->() const         \
-    {                                       \
-        return this;                        \
-    }
+#define FAKE_PTR_FOR_FUNCTION_ACCESS(klass)                                    \
+  const klass *operator->() const { return this; }
 
 namespace OHOS::Ace::Framework {
 
-using JsiFunctionCallback = panda::Local<panda::JSValueRef> (*)(panda::JsiRuntimeCallInfo*);
+using JsiFunctionCallback =
+    panda::Local<panda::JSValueRef> (*)(panda::JsiRuntimeCallInfo *);
 using EcmaVM = panda::ecmascript::EcmaVM;
 
-template<typename T>
-class JsiType {
+template <typename T> class JsiType {
 public:
-    JsiType() = default;
-    JsiType(const JsiType& rhs);
-    JsiType(JsiType&& rhs);
-    virtual ~JsiType() = default;
+  JsiType() = default;
+  JsiType(const JsiType &rhs);
+  JsiType(JsiType &&rhs);
+  virtual ~JsiType() = default;
 
-    explicit JsiType(panda::Local<T> val);
-    explicit JsiType(const panda::CopyableGlobal<T>& other);
-    explicit JsiType(const EcmaVM *vm, panda::Local<T> val);
+  explicit JsiType(panda::Local<T> val);
+  explicit JsiType(const panda::CopyableGlobal<T> &other);
+  explicit JsiType(const EcmaVM *vm, panda::Local<T> val);
 
-    template<typename S>
-    explicit JsiType(panda::Local<S> val);
+  template <typename S> explicit JsiType(panda::Local<S> val);
 
-    JsiType& operator=(const JsiType& rhs);
-    JsiType& operator=(JsiType&& rhs);
+  JsiType &operator=(const JsiType &rhs);
+  JsiType &operator=(JsiType &&rhs);
 
-    template<typename S>
-    static JsiType<T> Cast(const JsiType<S>& that)
-    {
-        return JsiType<T>(that.GetHandle());
-    }
+  template <typename S> static JsiType<T> Cast(const JsiType<S> &that) {
+    return JsiType<T>(that.GetHandle());
+  }
 
-    template<class... Args>
-    static JsiType<T> New(Args &&... args);
+  template <class... Args> static JsiType<T> New(Args &&...args);
 
-    void SetWeakCallback(void *ref, panda::WeakRefClearCallBack callback);
-    const panda::CopyableGlobal<T>& GetHandle() const;
-    const panda::CopyableGlobal<T>& operator->() const;
-    Local<T> GetLocalHandle() const;
-    bool IsEmpty() const;
-    bool IsWeak() const;
-    void Reset();
-    operator panda::CopyableGlobal<T>() const;
+  void SetWeakCallback(void *ref, panda::WeakRefClearCallBack callback);
+  const panda::CopyableGlobal<T> &GetHandle() const;
+  const panda::CopyableGlobal<T> &operator->() const;
+  Local<T> GetLocalHandle() const;
+  bool IsEmpty() const;
+  bool IsWeak() const;
+  void Reset();
+  operator panda::CopyableGlobal<T>() const;
 
-    const EcmaVM* GetEcmaVM() const;
+  const EcmaVM *GetEcmaVM() const;
 
 private:
-    panda::CopyableGlobal<T> handle_;
+  panda::CopyableGlobal<T> handle_;
 };
 
 class JsiValue : public JsiType<panda::JSValueRef> {
 public:
-    JsiValue() = default;
-    explicit JsiValue(const panda::CopyableGlobal<panda::JSValueRef>& val);
-    explicit JsiValue(panda::Local<panda::JSValueRef> val);
-    explicit JsiValue(const EcmaVM *vm, panda::Local<panda::JSValueRef> val);
-    ~JsiValue() override = default;
+  JsiValue() = default;
+  explicit JsiValue(const panda::CopyableGlobal<panda::JSValueRef> &val);
+  explicit JsiValue(panda::Local<panda::JSValueRef> val);
+  explicit JsiValue(const EcmaVM *vm, panda::Local<panda::JSValueRef> val);
+  ~JsiValue() override = default;
 
-    bool IsEmpty() const;
-    bool IsFunction() const;
-    bool IsNumber() const;
-    bool IsString() const;
-    bool IsBoolean() const;
-    bool IsObject() const;
-    bool IsArray() const;
-    bool IsArrayBuffer() const;
-    bool IsUint8ClampedArray() const;
-    bool IsUndefined() const;
-    bool IsNull() const;
-    std::string ToString() const;
-    bool ToBoolean() const;
+  bool IsEmpty() const;
+  bool IsFunction() const;
+  bool IsNumber() const;
+  bool IsString() const;
+  bool IsBoolean() const;
+  bool IsObject() const;
+  bool IsArray() const;
+  bool IsArrayBuffer() const;
+  bool IsUint8ClampedArray() const;
+  bool IsUndefined() const;
+  bool IsNull() const;
+  std::string ToString() const;
+  bool ToBoolean() const;
 
-    template<typename T>
-    T ToNumber() const;
+  template <typename T> T ToNumber() const;
 
-    static JsiRef<JsiValue> Undefined();
-    static JsiRef<JsiValue> Null();
-    static JsiRef<JsiValue> True();
-    static JsiRef<JsiValue> False();
+  static JsiRef<JsiValue> Undefined();
+  static JsiRef<JsiValue> Null();
+  static JsiRef<JsiValue> True();
+  static JsiRef<JsiValue> False();
 
-    FAKE_PTR_FOR_FUNCTION_ACCESS(JsiValue)
+  FAKE_PTR_FOR_FUNCTION_ACCESS(JsiValue)
 };
 
 /**
@@ -116,14 +108,14 @@ public:
  */
 class JsiString : public JsiType<panda::StringRef> {
 public:
-    JsiString() = default;
-    explicit JsiString(panda::Local<panda::StringRef> val);
-    explicit JsiString(const panda::CopyableGlobal<panda::StringRef>& val);
-    ~JsiString() override = default;
+  JsiString() = default;
+  explicit JsiString(panda::Local<panda::StringRef> val);
+  explicit JsiString(const panda::CopyableGlobal<panda::StringRef> &val);
+  ~JsiString() override = default;
 
-    static panda::Local<panda::StringRef> New(const char* str);
-    static panda::Local<panda::StringRef> New(const std::string& str);
-    FAKE_PTR_FOR_FUNCTION_ACCESS(JsiString)
+  static panda::Local<panda::StringRef> New(const char *str);
+  static panda::Local<panda::StringRef> New(const std::string &str);
+  FAKE_PTR_FOR_FUNCTION_ACCESS(JsiString)
 };
 
 /**
@@ -132,19 +124,19 @@ public:
  */
 class JsiArray : public JsiType<panda::ArrayRef> {
 public:
-    JsiArray();
-    explicit JsiArray(panda::Local<panda::ArrayRef> val);
-    explicit JsiArray(const EcmaVM *vm, panda::Local<panda::ArrayRef> val);
-    explicit JsiArray(const panda::CopyableGlobal<panda::ArrayRef>& val);
-    ~JsiArray() override = default;
-    JsiRef<JsiValue> GetValueAt(size_t index) const;
-    void SetValueAt(size_t index, JsiRef<JsiValue> value) const;
-    JsiRef<JsiValue> GetProperty(const char* prop) const;
-    JsiRef<JsiValue> GetProperty(int32_t propertyIndex) const;
-    size_t Length() const;
-    void SetLength(size_t length) const;
-    bool IsArray() const;
-    FAKE_PTR_FOR_FUNCTION_ACCESS(JsiArray)
+  JsiArray();
+  explicit JsiArray(panda::Local<panda::ArrayRef> val);
+  explicit JsiArray(const EcmaVM *vm, panda::Local<panda::ArrayRef> val);
+  explicit JsiArray(const panda::CopyableGlobal<panda::ArrayRef> &val);
+  ~JsiArray() override = default;
+  JsiRef<JsiValue> GetValueAt(size_t index) const;
+  void SetValueAt(size_t index, JsiRef<JsiValue> value) const;
+  JsiRef<JsiValue> GetProperty(const char *prop) const;
+  JsiRef<JsiValue> GetProperty(int32_t propertyIndex) const;
+  size_t Length() const;
+  void SetLength(size_t length) const;
+  bool IsArray() const;
+  FAKE_PTR_FOR_FUNCTION_ACCESS(JsiArray)
 };
 
 /**
@@ -153,15 +145,16 @@ public:
  */
 class JsiArrayBuffer : public JsiType<panda::ArrayBufferRef> {
 public:
-    JsiArrayBuffer() = default;
-    explicit JsiArrayBuffer(panda::Local<panda::ArrayBufferRef> val);
-    explicit JsiArrayBuffer(const panda::CopyableGlobal<panda::ArrayBufferRef>& val);
-    int32_t ByteLength() const;
-    void* GetBuffer() const;
-    void Detach() const;
-    bool IsDetach() const;
-    ~JsiArrayBuffer() override = default;
-    FAKE_PTR_FOR_FUNCTION_ACCESS(JsiArrayBuffer)
+  JsiArrayBuffer() = default;
+  explicit JsiArrayBuffer(panda::Local<panda::ArrayBufferRef> val);
+  explicit JsiArrayBuffer(
+      const panda::CopyableGlobal<panda::ArrayBufferRef> &val);
+  int32_t ByteLength() const;
+  void *GetBuffer() const;
+  void Detach() const;
+  bool IsDetach() const;
+  ~JsiArrayBuffer() override = default;
+  FAKE_PTR_FOR_FUNCTION_ACCESS(JsiArrayBuffer)
 };
 
 /**
@@ -170,12 +163,13 @@ public:
  */
 class JsiUint8ClampedArray : public JsiType<panda::Uint8ClampedArrayRef> {
 public:
-    JsiUint8ClampedArray() = default;
-    explicit JsiUint8ClampedArray(panda::Local<panda::Uint8ClampedArrayRef> val);
-    explicit JsiUint8ClampedArray(const panda::CopyableGlobal<panda::Uint8ClampedArrayRef>& val);
-    ~JsiUint8ClampedArray() override = default;
-    JsiRef<JsiArrayBuffer> GetArrayBuffer() const;
-    FAKE_PTR_FOR_FUNCTION_ACCESS(JsiUint8ClampedArray)
+  JsiUint8ClampedArray() = default;
+  explicit JsiUint8ClampedArray(panda::Local<panda::Uint8ClampedArrayRef> val);
+  explicit JsiUint8ClampedArray(
+      const panda::CopyableGlobal<panda::Uint8ClampedArrayRef> &val);
+  ~JsiUint8ClampedArray() override = default;
+  JsiRef<JsiArrayBuffer> GetArrayBuffer() const;
+  FAKE_PTR_FOR_FUNCTION_ACCESS(JsiUint8ClampedArray)
 };
 
 /**
@@ -184,42 +178,39 @@ public:
  */
 class JsiObject : public JsiType<panda::ObjectRef> {
 public:
-    JsiObject();
-    explicit JsiObject(panda::Local<panda::ObjectRef> val);
-    explicit JsiObject(const EcmaVM *vm, panda::Local<panda::ObjectRef> val);
-    explicit JsiObject(const panda::CopyableGlobal<panda::ObjectRef>& val);
-    bool IsUndefined() const;
-    ~JsiObject() override = default;
-    enum InternalFieldIndex { INSTANCE = 0 };
+  JsiObject();
+  explicit JsiObject(panda::Local<panda::ObjectRef> val);
+  explicit JsiObject(const EcmaVM *vm, panda::Local<panda::ObjectRef> val);
+  explicit JsiObject(const panda::CopyableGlobal<panda::ObjectRef> &val);
+  bool IsUndefined() const;
+  ~JsiObject() override = default;
+  enum InternalFieldIndex { INSTANCE = 0 };
 
-    template<typename T>
-    T* Unwrap() const;
+  template <typename T> T *Unwrap() const;
 
-    template<typename T>
-    void Wrap(T* data) const;
+  template <typename T> void Wrap(T *data) const;
 
-    JsiRef<JsiArray> GetPropertyNames() const;
-    JsiRef<JsiValue> GetProperty(const char* prop) const;
-    JsiRef<JsiValue> GetProperty(int32_t propertyIndex) const;
-    bool HasProperty(int32_t propertyIndex) const;
-    bool HasProperty(const char* prop) const;
-    JsiRef<JsiValue> ToJsonObject(const char* value) const;
+  JsiRef<JsiArray> GetPropertyNames() const;
+  JsiRef<JsiValue> GetProperty(const char *prop) const;
+  JsiRef<JsiValue> GetProperty(int32_t propertyIndex) const;
+  bool HasProperty(int32_t propertyIndex) const;
+  bool HasProperty(const char *prop) const;
+  JsiRef<JsiValue> ToJsonObject(const char *value) const;
 
-    template<typename T>
-    T GetPropertyValue(int32_t propertyIndex, T defaultValue) const;
+  template <typename T>
+  T GetPropertyValue(int32_t propertyIndex, T defaultValue) const;
 
-    template<typename T>
-    T GetPropertyValue(const char* prop, T defaultValue) const;
+  template <typename T>
+  T GetPropertyValue(const char *prop, T defaultValue) const;
 
-    template<typename T>
-    void SetProperty(int32_t propertyIndex, const T value) const;
+  template <typename T>
+  void SetProperty(int32_t propertyIndex, const T value) const;
 
-    template<typename T>
-    void SetProperty(const char* prop, const T value) const;
-    void SetPropertyJsonObject(const char* prop, const char* value) const;
-    void SetPropertyObject(const char* prop, JsiRef<JsiValue> value) const;
+  template <typename T> void SetProperty(const char *prop, const T value) const;
+  void SetPropertyJsonObject(const char *prop, const char *value) const;
+  void SetPropertyObject(const char *prop, JsiRef<JsiValue> value) const;
 
-    FAKE_PTR_FOR_FUNCTION_ACCESS(JsiObject)
+  FAKE_PTR_FOR_FUNCTION_ACCESS(JsiObject)
 };
 
 /**
@@ -228,134 +219,118 @@ public:
  */
 class JsiFunction : public JsiType<panda::FunctionRef> {
 public:
-    JsiFunction();
-    explicit JsiFunction(panda::Local<panda::FunctionRef> val);
-    explicit JsiFunction(const EcmaVM *vm, panda::Local<panda::FunctionRef> val);
-    explicit JsiFunction(const panda::CopyableGlobal<panda::FunctionRef>& val);
-    ~JsiFunction() override = default;
+  JsiFunction();
+  explicit JsiFunction(panda::Local<panda::FunctionRef> val);
+  explicit JsiFunction(const EcmaVM *vm, panda::Local<panda::FunctionRef> val);
+  explicit JsiFunction(const panda::CopyableGlobal<panda::FunctionRef> &val);
+  ~JsiFunction() override = default;
 
-    JsiRef<JsiValue> Call(JsiRef<JsiValue> thisVal, int argc = 0, JsiRef<JsiValue> argv[] = nullptr) const;
-    static panda::Local<panda::FunctionRef> New(JsiFunctionCallback func);
+  JsiRef<JsiValue> Call(JsiRef<JsiValue> thisVal, int argc = 0,
+                        JsiRef<JsiValue> argv[] = nullptr) const;
+  static panda::Local<panda::FunctionRef> New(JsiFunctionCallback func);
 
-    FAKE_PTR_FOR_FUNCTION_ACCESS(JsiFunction)
+  FAKE_PTR_FOR_FUNCTION_ACCESS(JsiFunction)
 };
 
 class JsiObjTemplate : public JsiObject {
 public:
-    JsiObjTemplate() = default;
-    explicit JsiObjTemplate(panda::Local<panda::ObjectRef> val);
-    explicit JsiObjTemplate(const panda::CopyableGlobal<panda::ObjectRef>& val);
-    ~JsiObjTemplate() override = default;
+  JsiObjTemplate() = default;
+  explicit JsiObjTemplate(panda::Local<panda::ObjectRef> val);
+  explicit JsiObjTemplate(const panda::CopyableGlobal<panda::ObjectRef> &val);
+  ~JsiObjTemplate() override = default;
 
-    void SetInternalFieldCount(int32_t count) const;
-    JsiRef<JsiObject> NewInstance() const;
-    static panda::Local<panda::JSValueRef> New();
+  void SetInternalFieldCount(int32_t count) const;
+  JsiRef<JsiObject> NewInstance() const;
+  static panda::Local<panda::JSValueRef> New();
 
-    FAKE_PTR_FOR_FUNCTION_ACCESS(JsiObjTemplate)
+  FAKE_PTR_FOR_FUNCTION_ACCESS(JsiObjTemplate)
 };
 
 struct JsiExecutionContext {
-    panda::ecmascript::EcmaVM* vm_ = nullptr;
+  panda::ecmascript::EcmaVM *vm_ = nullptr;
 };
 
 class JsiCallbackInfo {
 public:
-    JsiCallbackInfo(panda::JsiRuntimeCallInfo* info);
-    ~JsiCallbackInfo() = default;
-    JsiCallbackInfo(const JsiCallbackInfo&) = delete;
-    JsiCallbackInfo& operator=(const JsiCallbackInfo&) = delete;
+  JsiCallbackInfo(panda::JsiRuntimeCallInfo *info);
+  ~JsiCallbackInfo() = default;
+  JsiCallbackInfo(const JsiCallbackInfo &) = delete;
+  JsiCallbackInfo &operator=(const JsiCallbackInfo &) = delete;
 
-    JsiRef<JsiValue> operator[](size_t index) const;
-    JsiRef<JsiObject> This() const;
-    int Length() const;
+  JsiRef<JsiValue> operator[](size_t index) const;
+  JsiRef<JsiObject> This() const;
+  int Length() const;
 
-    template<typename T>
-    void SetReturnValue(T* instance) const;
+  template <typename T> void SetReturnValue(T *instance) const;
 
-    template<typename T>
-    void SetReturnValue(JsiRef<T> val) const;
+  template <typename T> void SetReturnValue(JsiRef<T> val) const;
 
-    void ReturnSelf() const;
+  void ReturnSelf() const;
 
-    std::variant<void*, panda::CopyableGlobal<panda::JSValueRef>> GetReturnValue()
-    {
-        return retVal_;
-    }
+  std::variant<void *, panda::CopyableGlobal<panda::JSValueRef>>
+  GetReturnValue() {
+    return retVal_;
+  }
 
-    panda::JsiRuntimeCallInfo* GetJsiRuntimeCallInfo() const
-    {
-        return info_;
-    }
+  panda::JsiRuntimeCallInfo *GetJsiRuntimeCallInfo() const { return info_; }
 
-    JsiExecutionContext GetExecutionContext() const
-    {
-        return JsiExecutionContext { info_->GetVM() };
-    }
+  JsiExecutionContext GetExecutionContext() const {
+    return JsiExecutionContext{info_->GetVM()};
+  }
 
-    panda::ecmascript::EcmaVM* GetVm() const
-    {
-        return info_->GetVM();
-    }
+  panda::ecmascript::EcmaVM *GetVm() const { return info_->GetVM(); }
 
-    void SetSize(size_t size) const
-    {
-        size_ = size;
-    }
+  void SetSize(size_t size) const { size_ = size; }
 
-    size_t GetSize() const
-    {
-        return size_;
-    }
+  size_t GetSize() const { return size_; }
 
-    template<typename T>
-    T* UnwrapArg(size_t index) const;
-    bool GetBooleanArg(size_t index, bool& value) const;
-    bool GetInt32Arg(size_t index, int32_t& value) const;
-    bool GetUint32Arg(size_t index, uint32_t& value) const;
-    bool GetDoubleArg(size_t index, double& value) const;
-    bool GetDoubleArrayArg(size_t index, std::vector<double>& valueArr) const;
-    bool GetStringArg(size_t index, std::string& value) const;
+  template <typename T> T *UnwrapArg(size_t index) const;
+  bool GetBooleanArg(size_t index, bool &value) const;
+  bool GetInt32Arg(size_t index, int32_t &value) const;
+  bool GetUint32Arg(size_t index, uint32_t &value) const;
+  bool GetDoubleArg(size_t index, double &value) const;
+  bool GetDoubleArrayArg(size_t index, std::vector<double> &valueArr) const;
+  bool GetStringArg(size_t index, std::string &value) const;
 
 private:
-    mutable size_t size_ = 0;
-    panda::JsiRuntimeCallInfo* info_ = nullptr;
-    mutable std::variant<void*, panda::CopyableGlobal<panda::JSValueRef>> retVal_;
+  mutable size_t size_ = 0;
+  panda::JsiRuntimeCallInfo *info_ = nullptr;
+  mutable std::variant<void *, panda::CopyableGlobal<panda::JSValueRef>>
+      retVal_;
 };
 
 class JsiGCMarkCallbackInfo {
 public:
-    template<typename T>
-    void Mark(const JsiRef<T>& val) const
-    {}
+  template <typename T> void Mark(const JsiRef<T> &val) const {}
 };
 
 class JsiDate : public JsiType<panda::DateRef> {
 public:
-    JsiDate() = default;
-    explicit JsiDate(panda::Local<panda::DateRef> val);
-    explicit JsiDate(const panda::CopyableGlobal<panda::DateRef>& val);
-    ~JsiDate() override = default;
+  JsiDate() = default;
+  explicit JsiDate(panda::Local<panda::DateRef> val);
+  explicit JsiDate(const panda::CopyableGlobal<panda::DateRef> &val);
+  ~JsiDate() override = default;
 
-    static JsiRef<JsiValue> New(double value);
-    FAKE_PTR_FOR_FUNCTION_ACCESS(JsiDate)
+  static JsiRef<JsiValue> New(double value);
+  FAKE_PTR_FOR_FUNCTION_ACCESS(JsiDate)
 };
 
 class JsiException {
 public:
-    template<typename... Args>
-    static void Throw(const char* format, Args... args);
-    template<typename... Args>
-    static void Throw(int32_t code, const char* format, Args... args);
-    template<typename... Args>
-    static void ThrowRangeError(const char* format, Args... args);
-    template<typename... Args>
-    static void ThrowReferenceError(const char* format, Args... args);
-    template<typename... Args>
-    static void ThrowSyntaxError(const char* format, Args... args);
-    template<typename... Args>
-    static void ThrowTypeError(const char* format, Args... args);
-    template<typename... Args>
-    static void ThrowEvalError(const char* format, Args... args);
+  template <typename... Args>
+  static void Throw(const char *format, Args... args);
+  template <typename... Args>
+  static void Throw(int32_t code, const char *format, Args... args);
+  template <typename... Args>
+  static void ThrowRangeError(const char *format, Args... args);
+  template <typename... Args>
+  static void ThrowReferenceError(const char *format, Args... args);
+  template <typename... Args>
+  static void ThrowSyntaxError(const char *format, Args... args);
+  template <typename... Args>
+  static void ThrowTypeError(const char *format, Args... args);
+  template <typename... Args>
+  static void ThrowEvalError(const char *format, Args... args);
 };
 
 } // namespace OHOS::Ace::Framework

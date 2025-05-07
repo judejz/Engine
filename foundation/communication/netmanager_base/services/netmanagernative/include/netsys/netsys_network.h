@@ -24,85 +24,79 @@ namespace OHOS {
 namespace nmd {
 class NetsysNetwork {
 public:
-    NetsysNetwork() = default;
-    virtual ~NetsysNetwork() = default;
+  NetsysNetwork() = default;
+  virtual ~NetsysNetwork() = default;
 
-    /**
-     * Get network type
-     *
-     * @return Returns network type, it could be either
-     */
-    virtual std::string GetNetworkType() const = 0;
+  /**
+   * Get network type
+   *
+   * @return Returns network type, it could be either
+   */
+  virtual std::string GetNetworkType() const = 0;
 
-    /**
-     * Add an interface to a network
-     *
-     * @param interafceName The name of the interface to add
-     *
-     * @return Returns 0, successfully add an interface to a network, otherwise it will fail
-     */
-    virtual int32_t AddInterface(std::string &) = 0;
+  /**
+   * Add an interface to a network
+   *
+   * @param interafceName The name of the interface to add
+   *
+   * @return Returns 0, successfully add an interface to a network, otherwise it
+   * will fail
+   */
+  virtual int32_t AddInterface(std::string &) = 0;
 
-    /**
-     * Remove an interface from a network
-     *
-     * @param interafceName The name of the interface
-     *
-     * @return Returns 0, successfully remove an interface from a network, otherwise it will fail
-     */
-    virtual int32_t RemoveInterface(std::string &) = 0;
+  /**
+   * Remove an interface from a network
+   *
+   * @param interafceName The name of the interface
+   *
+   * @return Returns 0, successfully remove an interface from a network,
+   * otherwise it will fail
+   */
+  virtual int32_t RemoveInterface(std::string &) = 0;
 
-    /**
-     * Clear all interfaces
-     *
-     * @return Returns 0, successfully clear all interfaces, otherwise it will fail
-     */
-    int32_t ClearInterfaces();
+  /**
+   * Clear all interfaces
+   *
+   * @return Returns 0, successfully clear all interfaces, otherwise it will
+   * fail
+   */
+  int32_t ClearInterfaces();
 
-    /**
-     * Clear all interfaces
-     *
-     * @param interafceName The name of the interface
-     *
-     * @return Returns true exist interface, false otherwise
-     */
-    bool ExistInterface(std::string &interfaceName);
+  /**
+   * Clear all interfaces
+   *
+   * @param interafceName The name of the interface
+   *
+   * @return Returns true exist interface, false otherwise
+   */
+  bool ExistInterface(std::string &interfaceName);
 
-    /**
-     * Judge network type whether or not physical
-     *
-     * @return Returns true physical, false otherwise
-     */
-    virtual bool IsPhysical()
-    {
-        return false;
-    }
+  /**
+   * Judge network type whether or not physical
+   *
+   * @return Returns true physical, false otherwise
+   */
+  virtual bool IsPhysical() { return false; }
 
-    /**
-     * Get all interfaces
-     *
-     * @return Returns interfaces_
-     */
-    const std::set<std::string> &GetAllInterface() const
-    {
-        return interfaces_;
-    }
+  /**
+   * Get all interfaces
+   *
+   * @return Returns interfaces_
+   */
+  const std::set<std::string> &GetAllInterface() const { return interfaces_; }
 
-    /**
-     * Get netId
-     *
-     * @return Returns netId_
-     */
-    uint16_t GetNetId() const
-    {
-        return netId_;
-    }
+  /**
+   * Get netId
+   *
+   * @return Returns netId_
+   */
+  uint16_t GetNetId() const { return netId_; }
 
 protected:
-    explicit NetsysNetwork(uint16_t netId);
-    uint16_t netId_;
-    std::set<std::string> interfaces_;
-    std::mutex mutex_;
+  explicit NetsysNetwork(uint16_t netId);
+  uint16_t netId_;
+  std::set<std::string> interfaces_;
+  std::mutex mutex_;
 };
 } // namespace nmd
 } // namespace OHOS

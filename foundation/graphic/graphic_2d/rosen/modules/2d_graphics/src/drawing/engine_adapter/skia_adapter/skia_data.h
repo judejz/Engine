@@ -16,54 +16,54 @@
 #ifndef SKIA_DATA_H
 #define SKIA_DATA_H
 
-#include "include/core/SkData.h"
 #include "impl_interface/data_impl.h"
+#include "include/core/SkData.h"
 
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
 class DRAWING_API SkiaData : public DataImpl {
 public:
-    static inline constexpr AdapterType TYPE = AdapterType::SKIA_ADAPTER;
+  static inline constexpr AdapterType TYPE = AdapterType::SKIA_ADAPTER;
 
-    SkiaData() noexcept;
-    ~SkiaData() override {}
+  SkiaData() noexcept;
+  ~SkiaData() override {}
 
-    AdapterType GetType() const override
-    {
-        return AdapterType::SKIA_ADAPTER;
-    }
+  AdapterType GetType() const override { return AdapterType::SKIA_ADAPTER; }
 
-    bool BuildFromMalloc(const void* data, size_t length) override;
-    bool BuildFromOHNativeBuffer(OH_NativeBuffer* nativeBuffer, size_t length) override;
-    bool BuildWithCopy(const void* data, size_t length) override;
-    bool BuildWithProc(const void* ptr, size_t length, DataReleaseProc proc, void* ctx) override;
-    bool BuildWithoutCopy(const void* data, size_t length) override;
-    bool BuildUninitialized(size_t length) override;
-    bool BuildEmpty() override;
+  bool BuildFromMalloc(const void *data, size_t length) override;
+  bool BuildFromOHNativeBuffer(OH_NativeBuffer *nativeBuffer,
+                               size_t length) override;
+  bool BuildWithCopy(const void *data, size_t length) override;
+  bool BuildWithProc(const void *ptr, size_t length, DataReleaseProc proc,
+                     void *ctx) override;
+  bool BuildWithoutCopy(const void *data, size_t length) override;
+  bool BuildUninitialized(size_t length) override;
+  bool BuildEmpty() override;
 
-    void* WritableData() override;
-    size_t GetSize() const override;
-    const void* GetData() const override;
+  void *WritableData() override;
+  size_t GetSize() const override;
+  const void *GetData() const override;
 
-    static std::shared_ptr<Data> MakeFromFileName(const char path[]);
+  static std::shared_ptr<Data> MakeFromFileName(const char path[]);
 
-    /*
-     * @brief  Export Skia member variables for use by the adaptation layer.
-     */
-    sk_sp<SkData> GetSkData() const;
+  /*
+   * @brief  Export Skia member variables for use by the adaptation layer.
+   */
+  sk_sp<SkData> GetSkData() const;
 
-    /*
-     * @brief  Update the member variable to filter, adaptation layer calls.
-     */
-    void SetSkData(const sk_sp<SkData>& data);
+  /*
+   * @brief  Update the member variable to filter, adaptation layer calls.
+   */
+  void SetSkData(const sk_sp<SkData> &data);
 
-    std::shared_ptr<Data> Serialize() const override;
+  std::shared_ptr<Data> Serialize() const override;
+
 private:
-    sk_sp<SkData> skData_;
+  sk_sp<SkData> skData_;
 };
-} // Drawing
-} // Rosen
-} // OHOS
+} // namespace Drawing
+} // namespace Rosen
+} // namespace OHOS
 
 #endif

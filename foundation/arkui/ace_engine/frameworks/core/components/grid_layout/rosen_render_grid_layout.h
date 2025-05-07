@@ -22,18 +22,18 @@
 namespace OHOS::Ace {
 
 class RosenRenderGridLayout : public RenderGridLayout {
-    DECLARE_ACE_TYPE(RosenRenderGridLayout, RenderGridLayout);
+  DECLARE_ACE_TYPE(RosenRenderGridLayout, RenderGridLayout);
 
 public:
-    RosenRenderGridLayout() = default;
-    ~RosenRenderGridLayout() override = default;
+  RosenRenderGridLayout() = default;
+  ~RosenRenderGridLayout() override = default;
 
-    void Update(const RefPtr<Component>& component) override;
-    void Paint(RenderContext& context, const Offset& offset) override;
+  void Update(const RefPtr<Component> &component) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
 
 private:
-    void PaintSelectedZone(RenderContext& context);
-    void PaintItemZone(RenderContext& context, const Rect& paintRect);
+  void PaintSelectedZone(RenderContext &context);
+  void PaintItemZone(RenderContext &context, const Rect &paintRect);
 };
 
 } // namespace OHOS::Ace

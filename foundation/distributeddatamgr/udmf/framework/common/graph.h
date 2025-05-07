@@ -16,33 +16,35 @@
 #ifndef UDMF_GRAPH_H
 #define UDMF_GRAPH_H
 
-#include <vector>
 #include <iostream>
 #include <stack>
 #include <string>
+#include <vector>
 
 namespace OHOS {
 namespace UDMF {
 struct EdgeNode {
-    uint32_t adjIndex;
-    EdgeNode* next;
+  uint32_t adjIndex;
+  EdgeNode *next;
 };
 
 struct VertexNode {
-    uint32_t value;
-    EdgeNode* firstEdge;
+  uint32_t value;
+  EdgeNode *firstEdge;
 };
 class Graph {
 public:
-    explicit Graph(uint32_t vertexNum);
-    using Action = std::function<bool(uint32_t node)>;
-    void AddEdge(uint32_t start, uint32_t end);
-    bool Dfs(uint32_t startNode, Action action, bool isInit = true);
-    bool DfsUnconnectedGraph(Action action);
+  explicit Graph(uint32_t vertexNum);
+  using Action = std::function<bool(uint32_t node)>;
+  void AddEdge(uint32_t start, uint32_t end);
+  bool Dfs(uint32_t startNode, Action action, bool isInit = true);
+  bool DfsUnconnectedGraph(Action action);
+
 private:
-    uint32_t vertexNum_;
-    std::vector<VertexNode> adjList_;  // Adjacency List
-    std::vector<uint32_t> visited_;    // Determine whether the vertex has been accessed, index=vertex value
+  uint32_t vertexNum_;
+  std::vector<VertexNode> adjList_; // Adjacency List
+  std::vector<uint32_t> visited_;   // Determine whether the vertex has been
+                                    // accessed, index=vertex value
 };
 } // namespace UDMF
 } // namespace OHOS

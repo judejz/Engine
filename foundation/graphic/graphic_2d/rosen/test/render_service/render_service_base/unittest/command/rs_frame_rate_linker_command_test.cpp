@@ -24,10 +24,10 @@ namespace OHOS {
 namespace Rosen {
 class RSFrameRateLinkerCommandTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSFrameRateLinkerCommandTest::SetUpTestCase() {}
@@ -41,20 +41,20 @@ void RSFrameRateLinkerCommandTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: issueI9P2KH
  */
-HWTEST_F(RSFrameRateLinkerCommandTest, Destroy001, TestSize.Level1)
-{
-    RSContext context;
-    FrameRateLinkerId linkerId = 0;
-    auto& linkerMap = context.GetMutableFrameRateLinkerMap();
-    RSFrameRateLinkerCommandHelper::Destroy(context, linkerId);
-    EXPECT_EQ(linkerMap.GetFrameRateLinker(linkerId), nullptr);
+HWTEST_F(RSFrameRateLinkerCommandTest, Destroy001, TestSize.Level1) {
+  RSContext context;
+  FrameRateLinkerId linkerId = 0;
+  auto &linkerMap = context.GetMutableFrameRateLinkerMap();
+  RSFrameRateLinkerCommandHelper::Destroy(context, linkerId);
+  EXPECT_EQ(linkerMap.GetFrameRateLinker(linkerId), nullptr);
 
-    FrameRateLinkerId linkerId1 = 1;
-    std::shared_ptr<RSRenderFrameRateLinker> linkerPtr = std::make_shared<RSRenderFrameRateLinker>(linkerId1);
-    linkerMap.RegisterFrameRateLinker(linkerPtr);
-    EXPECT_NE(linkerMap.GetFrameRateLinker(linkerId1), nullptr);
-    RSFrameRateLinkerCommandHelper::Destroy(context, linkerId1);
-    EXPECT_EQ(linkerMap.GetFrameRateLinker(linkerId1), nullptr);
+  FrameRateLinkerId linkerId1 = 1;
+  std::shared_ptr<RSRenderFrameRateLinker> linkerPtr =
+      std::make_shared<RSRenderFrameRateLinker>(linkerId1);
+  linkerMap.RegisterFrameRateLinker(linkerPtr);
+  EXPECT_NE(linkerMap.GetFrameRateLinker(linkerId1), nullptr);
+  RSFrameRateLinkerCommandHelper::Destroy(context, linkerId1);
+  EXPECT_EQ(linkerMap.GetFrameRateLinker(linkerId1), nullptr);
 }
 
 /**
@@ -63,16 +63,16 @@ HWTEST_F(RSFrameRateLinkerCommandTest, Destroy001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9P2KH
  */
-HWTEST_F(RSFrameRateLinkerCommandTest, UpdateRange001, TestSize.Level1)
-{
-    RSContext context;
-    FrameRateLinkerId linkerId = 1;
-    FrameRateRange range = { 0, 0, 0 };
-    RSFrameRateLinkerCommandHelper::UpdateRange(context, linkerId, range, false);
+HWTEST_F(RSFrameRateLinkerCommandTest, UpdateRange001, TestSize.Level1) {
+  RSContext context;
+  FrameRateLinkerId linkerId = 1;
+  FrameRateRange range = {0, 0, 0};
+  RSFrameRateLinkerCommandHelper::UpdateRange(context, linkerId, range, false);
 
-    std::shared_ptr<RSRenderFrameRateLinker> linkerPtr = std::make_shared<RSRenderFrameRateLinker>(linkerId);
-    context.GetMutableFrameRateLinkerMap().RegisterFrameRateLinker(linkerPtr);
-    RSFrameRateLinkerCommandHelper::UpdateRange(context, linkerId, range, false);
+  std::shared_ptr<RSRenderFrameRateLinker> linkerPtr =
+      std::make_shared<RSRenderFrameRateLinker>(linkerId);
+  context.GetMutableFrameRateLinkerMap().RegisterFrameRateLinker(linkerPtr);
+  RSFrameRateLinkerCommandHelper::UpdateRange(context, linkerId, range, false);
 }
 
 /**
@@ -81,18 +81,18 @@ HWTEST_F(RSFrameRateLinkerCommandTest, UpdateRange001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9P2KH
  */
-HWTEST_F(RSFrameRateLinkerCommandTest, UpdateRange002, TestSize.Level1)
-{
-    RSContext context;
-    FrameRateLinkerId linkerId = 1;
-    FrameRateRange range = { 0, 0, 0 };
-    auto& linkerMap = context.GetMutableFrameRateLinkerMap();
-    RSFrameRateLinkerCommandHelper::UpdateRange(context, linkerId, range, true);
+HWTEST_F(RSFrameRateLinkerCommandTest, UpdateRange002, TestSize.Level1) {
+  RSContext context;
+  FrameRateLinkerId linkerId = 1;
+  FrameRateRange range = {0, 0, 0};
+  auto &linkerMap = context.GetMutableFrameRateLinkerMap();
+  RSFrameRateLinkerCommandHelper::UpdateRange(context, linkerId, range, true);
 
-    std::shared_ptr<RSRenderFrameRateLinker> linkerPtr = std::make_shared<RSRenderFrameRateLinker>(linkerId);
-    context.GetMutableFrameRateLinkerMap().RegisterFrameRateLinker(linkerPtr);
-    RSFrameRateLinkerCommandHelper::UpdateRange(context, linkerId, range, true);
-    EXPECT_NE(linkerMap.GetFrameRateLinker(linkerId), nullptr);
+  std::shared_ptr<RSRenderFrameRateLinker> linkerPtr =
+      std::make_shared<RSRenderFrameRateLinker>(linkerId);
+  context.GetMutableFrameRateLinkerMap().RegisterFrameRateLinker(linkerPtr);
+  RSFrameRateLinkerCommandHelper::UpdateRange(context, linkerId, range, true);
+  EXPECT_NE(linkerMap.GetFrameRateLinker(linkerId), nullptr);
 }
 } // namespace Rosen
 } // namespace OHOS

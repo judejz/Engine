@@ -20,20 +20,21 @@
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT SearchComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(SearchComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(SearchComposedElement, InspectorComposedElement)
 
 public:
-    explicit SearchComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~SearchComposedElement() override = default;
+  explicit SearchComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~SearchComposedElement() override = default;
 
-    void Dump(void) override;
-    std::unique_ptr<OHOS::Ace::JsonValue> ToJsonObject() const override;
-    std::string GetIcon(void) const;
-    std::string GetSearchButton(void) const;
-    std::string GetColor(void) const;
+  void Dump(void) override;
+  std::unique_ptr<OHOS::Ace::JsonValue> ToJsonObject() const override;
+  std::string GetIcon(void) const;
+  std::string GetSearchButton(void) const;
+  std::string GetColor(void) const;
 
 private:
-    OHOS::Ace::RefPtr<OHOS::Ace::RenderSearch> GetRenderSearch() const;
+  OHOS::Ace::RefPtr<OHOS::Ace::RenderSearch> GetRenderSearch() const;
 };
 
-}
+} // namespace OHOS::Ace::V2

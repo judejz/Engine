@@ -22,16 +22,15 @@
 namespace OHOS::Ace::Framework {
 class JSLoadingProgressTheme {
 public:
-    static void ApplyTheme()
-    {
-        auto themeColors = JSThemeUtils::GetThemeColors();
-        if (!themeColors) {
-            // no need to apply custom theme colors
-            return;
-        }
-
-        LoadingProgressModel::GetInstance()->SetColor(themeColors->IconSecondary());
+  static void ApplyTheme() {
+    auto themeColors = JSThemeUtils::GetThemeColors();
+    if (!themeColors) {
+      // no need to apply custom theme colors
+      return;
     }
+
+    LoadingProgressModel::GetInstance()->SetColor(themeColors->IconSecondary());
+  }
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_THEME_JS_LOADING_PROGRESS_THEME_H

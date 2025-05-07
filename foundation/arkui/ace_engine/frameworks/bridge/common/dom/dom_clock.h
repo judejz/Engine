@@ -22,37 +22,32 @@
 namespace OHOS::Ace::Framework {
 
 class DOMClock final : public DOMNode {
-    DECLARE_ACE_TYPE(DOMClock, DOMNode);
+  DECLARE_ACE_TYPE(DOMClock, DOMNode);
 
 public:
-    DOMClock(NodeId nodeId, const std::string& nodeName);
-    ~DOMClock() override = default;
+  DOMClock(NodeId nodeId, const std::string &nodeName);
+  ~DOMClock() override = default;
 
-    RefPtr<Component> GetSpecializedComponent() override
-    {
-        return clockChild_;
-    }
-    void ResetInitializedStyle() override;
-    void InitializeStyle() override;
-    void SetClockConfig(const ClockConfig& clockConfig)
-    {
-        clockConfig_ = clockConfig;
-    }
+  RefPtr<Component> GetSpecializedComponent() override { return clockChild_; }
+  void ResetInitializedStyle() override;
+  void InitializeStyle() override;
+  void SetClockConfig(const ClockConfig &clockConfig) {
+    clockConfig_ = clockConfig;
+  }
 
 protected:
-    void PrepareSpecializedComponent() override;
+  void PrepareSpecializedComponent() override;
 
-    bool IsSubscriptEnable() const override
-    {
-        if (declaration_) {
-            declaration_->SetIsSubscriptEnable(true);
-        }
-        return true;
+  bool IsSubscriptEnable() const override {
+    if (declaration_) {
+      declaration_->SetIsSubscriptEnable(true);
     }
+    return true;
+  }
 
 private:
-    RefPtr<ClockComponent> clockChild_;
-    ClockConfig clockConfig_;
+  RefPtr<ClockComponent> clockChild_;
+  ClockConfig clockConfig_;
 };
 
 } // namespace OHOS::Ace::Framework

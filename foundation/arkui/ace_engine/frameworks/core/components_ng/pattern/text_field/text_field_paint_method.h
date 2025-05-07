@@ -32,38 +32,38 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT TextFieldPaintMethod : public NodePaintMethod {
-    DECLARE_ACE_TYPE(TextFieldPaintMethod, NodePaintMethod)
+  DECLARE_ACE_TYPE(TextFieldPaintMethod, NodePaintMethod)
 public:
-    TextFieldPaintMethod(const WeakPtr<Pattern>& pattern,
-        const RefPtr<TextFieldOverlayModifier>& textFieldOverlayModifier,
-        const RefPtr<TextFieldContentModifier>& textFieldContentModifier);
+  TextFieldPaintMethod(
+      const WeakPtr<Pattern> &pattern,
+      const RefPtr<TextFieldOverlayModifier> &textFieldOverlayModifier,
+      const RefPtr<TextFieldContentModifier> &textFieldContentModifier);
 
-    ~TextFieldPaintMethod() override = default;
+  ~TextFieldPaintMethod() override = default;
 
-    RefPtr<Modifier> GetOverlayModifier(PaintWrapper* paintWrapper) override;
-    void UpdateContentModifier(PaintWrapper* paintWrapper) override;
+  RefPtr<Modifier> GetOverlayModifier(PaintWrapper *paintWrapper) override;
+  void UpdateContentModifier(PaintWrapper *paintWrapper) override;
 
-    RefPtr<Modifier> GetContentModifier(PaintWrapper* paintWrapper) override;
-    void UpdateOverlayModifier(PaintWrapper* paintWrapper) override;
+  RefPtr<Modifier> GetContentModifier(PaintWrapper *paintWrapper) override;
+  void UpdateOverlayModifier(PaintWrapper *paintWrapper) override;
 
-    void SetScrollBar(WeakPtr<ScrollBar>&& scrollBar)
-    {
-        scrollBar_ = scrollBar;
-    }
+  void SetScrollBar(WeakPtr<ScrollBar> &&scrollBar) { scrollBar_ = scrollBar; }
 
-    void UpdateScrollBar();
-    void SetShowUnderlineWidth();
+  void UpdateScrollBar();
+  void SetShowUnderlineWidth();
 
 private:
-    void UpdateTextStyleToModifier(
-        const RefPtr<TextFieldLayoutProperty>& layoutProperty, const RefPtr<TextFieldTheme>& theme, bool isDisabled);
-private:
-    WeakPtr<Pattern> pattern_;
-    RefPtr<TextFieldOverlayModifier> textFieldOverlayModifier_;
-    RefPtr<TextFieldContentModifier> textFieldContentModifier_;
-    WeakPtr<ScrollBar> scrollBar_;
+  void UpdateTextStyleToModifier(
+      const RefPtr<TextFieldLayoutProperty> &layoutProperty,
+      const RefPtr<TextFieldTheme> &theme, bool isDisabled);
 
-    ACE_DISALLOW_COPY_AND_MOVE(TextFieldPaintMethod);
+private:
+  WeakPtr<Pattern> pattern_;
+  RefPtr<TextFieldOverlayModifier> textFieldOverlayModifier_;
+  RefPtr<TextFieldContentModifier> textFieldContentModifier_;
+  WeakPtr<ScrollBar> scrollBar_;
+
+  ACE_DISALLOW_COPY_AND_MOVE(TextFieldPaintMethod);
 };
 
 } // namespace OHOS::Ace::NG

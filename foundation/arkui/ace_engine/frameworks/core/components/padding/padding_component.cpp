@@ -20,14 +20,12 @@
 
 namespace OHOS::Ace {
 
-RefPtr<Element> PaddingComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<PaddingElement>();
+RefPtr<Element> PaddingComponent::CreateElement() {
+  return AceType::MakeRefPtr<PaddingElement>();
 }
 
-RefPtr<RenderNode> PaddingComponent::CreateRenderNode()
-{
-    return RenderPadding::Create();
+RefPtr<RenderNode> PaddingComponent::CreateRenderNode() {
+  return RenderPadding::Create();
 }
 
 } // namespace OHOS::Ace

@@ -21,77 +21,76 @@
 #include <queue>
 #include <unordered_map>
 
+#include "common/rs_common_def.h"
+#include "native_window.h"
+#include "platform/ohos/backend/native_buffer_utils.h"
+#include "platform/ohos/backend/rs_vulkan_context.h"
 #include "surface.h"
 #include "sync_fence.h"
 #include "vulkan/vulkan_core.h"
-#include "platform/ohos/backend/rs_vulkan_context.h"
-#include "native_window.h"
-#include "common/rs_common_def.h"
-#include "platform/ohos/backend/native_buffer_utils.h"
 
 namespace OHOS {
 namespace Rosen {
 
 class NativeVkImageRes {
 public:
-    NativeVkImageRes(NativeWindowBuffer* nativeWindowBuffer, Drawing::BackendTexture backendTexture,
-        NativeBufferUtils::VulkanCleanupHelper* vulkanCleanupHelper)
-        : mNativeWindowBuffer(nativeWindowBuffer),
+  NativeVkImageRes(NativeWindowBuffer *nativeWindowBuffer,
+                   Drawing::BackendTexture backendTexture,
+                   NativeBufferUtils::VulkanCleanupHelper *vulkanCleanupHelper)
+      : mNativeWindowBuffer(nativeWindowBuffer),
         mBackendTexture_(backendTexture),
-        mVulkanCleanupHelper(vulkanCleanupHelper)
-    {
-    }
+        mVulkanCleanupHelper(vulkanCleanupHelper) {}
 
-    ~NativeVkImageRes();
+  ~NativeVkImageRes();
 
-    const Drawing::BackendTexture& GetBackendTexture() const
-    {
-        return mBackendTexture_;
-    }
+  const Drawing::BackendTexture &GetBackendTexture() const {
+    return mBackendTexture_;
+  }
 
-    NativeBufferUtils::VulkanCleanupHelper* RefCleanupHelper()
-    {
-        return mVulkanCleanupHelper->Ref();
-    }
+  NativeBufferUtils::VulkanCleanupHelper *RefCleanupHelper() {
+    return mVulkanCleanupHelper->Ref();
+  }
 
-    static std::shared_ptr<NativeVkImageRes> Create(sptr<OHOS::SurfaceBuffer> buffer);
+  static std::shared_ptr<NativeVkImageRes>
+  Create(sptr<OHOS::SurfaceBuffer> buffer);
 
-    pid_t GetThreadIndex() const
-    {
-        return threadIndex_;
-    }
+  pid_t GetThreadIndex() const { return threadIndex_; }
 
-    void SetThreadIndex(const pid_t threadIndex = UNI_RENDER_THREAD_INDEX)
-    {
-        threadIndex_ = threadIndex;
-    }
+  void SetThreadIndex(const pid_t threadIndex = UNI_RENDER_THREAD_INDEX) {
+    threadIndex_ = threadIndex;
+  }
 
 private:
-    NativeWindowBuffer* mNativeWindowBuffer;
-    Drawing::BackendTexture mBackendTexture_;
-    NativeBufferUtils::VulkanCleanupHelper* mVulkanCleanupHelper;
-    pid_t threadIndex_ = UNI_RENDER_THREAD_INDEX;
+  NativeWindowBuffer *mNativeWindowBuffer;
+  Drawing::BackendTexture mBackendTexture_;
+  NativeBufferUtils::VulkanCleanupHelper *mVulkanCleanupHelper;
+  pid_t threadIndex_ = UNI_RENDER_THREAD_INDEX;
 };
 
 class RSVkImageManager {
 public:
-    RSVkImageManager() = default;
-    ~RSVkImageManager() noexcept = default;
+  RSVkImageManager() = default;
+  ~RSVkImageManager() noexcept = default;
 
-    std::shared_ptr<NativeVkImageRes> MapVkImageFromSurfaceBuffer(const sptr<OHOS::SurfaceBuffer>& buffer,
-        const sptr<SyncFence>& acquireFence, pid_t threadIndex);
-    void UnMapVkImageFromSurfaceBuffer(int32_t seqNum);
-    void ShrinkCachesIfNeeded();
-    std::shared_ptr<NativeVkImageRes> CreateImageCacheFromBuffer(sptr<OHOS::SurfaceBuffer> buffer,
-        const sptr<SyncFence>& acquireFence);
+  std::shared_ptr<NativeVkImageRes>
+  MapVkImageFromSurfaceBuffer(const sptr<OHOS::SurfaceBuffer> &buffer,
+                              const sptr<SyncFence> &acquireFence,
+                              pid_t threadIndex);
+  void UnMapVkImageFromSurfaceBuffer(int32_t seqNum);
+  void ShrinkCachesIfNeeded();
+  std::shared_ptr<NativeVkImageRes>
+  CreateImageCacheFromBuffer(sptr<OHOS::SurfaceBuffer> buffer,
+                             const sptr<SyncFence> &acquireFence);
 
 private:
-    std::shared_ptr<NativeVkImageRes> NewImageCacheFromBuffer(
-        const sptr<OHOS::SurfaceBuffer>& buffer, pid_t threadIndex);
+  std::shared_ptr<NativeVkImageRes>
+  NewImageCacheFromBuffer(const sptr<OHOS::SurfaceBuffer> &buffer,
+                          pid_t threadIndex);
 
-    mutable std::mutex opMutex_;
-    std::queue<int32_t> cacheQueue_; // fifo, size restricted by MAX_CACHE_SIZE
-    std::unordered_map<int32_t, std::shared_ptr<NativeVkImageRes>> imageCacheSeqs_; // guarded by opMutex_
+  mutable std::mutex opMutex_;
+  std::queue<int32_t> cacheQueue_; // fifo, size restricted by MAX_CACHE_SIZE
+  std::unordered_map<int32_t, std::shared_ptr<NativeVkImageRes>>
+      imageCacheSeqs_; // guarded by opMutex_
 };
 
 } // namespace Rosen

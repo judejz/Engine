@@ -26,79 +26,85 @@ namespace OHOS::Ace {
 std::unique_ptr<ScrollBarModel> ScrollBarModel::instance_ = nullptr;
 std::mutex ScrollBarModel::mutex_;
 
-ScrollBarModel* ScrollBarModel::GetInstance()
-{
+ScrollBarModel *ScrollBarModel::GetInstance() {
+  if (!instance_) {
+    std::lock_guard<std::mutex> lock(mutex_);
     if (!instance_) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (!instance_) {
 #ifdef NG_BUILD
-            instance_.reset(new NG::ScrollBarModelNG());
+      instance_.reset(new NG::ScrollBarModelNG());
 #else
-            if (Container::IsCurrentUseNewPipeline()) {
-                instance_.reset(new NG::ScrollBarModelNG());
-            } else {
-                instance_.reset(new Framework::ScrollBarModelImpl());
-            }
+      if (Container::IsCurrentUseNewPipeline()) {
+        instance_.reset(new NG::ScrollBarModelNG());
+      } else {
+        instance_.reset(new Framework::ScrollBarModelImpl());
+      }
 #endif
-        }
     }
-    return instance_.get();
+  }
+  return instance_.get();
 }
-}
+} // namespace OHOS::Ace
 
 namespace OHOS::Ace::Framework {
-void JSScrollBar::JSBind(BindingTarget globalObj)
-{
-    JSClass<JSScrollBar>::Declare("ScrollBar");
-    MethodOptions opt = MethodOptions::NONE;
-    JSClass<JSScrollBar>::StaticMethod("create", &JSScrollBar::Create, opt);
+void JSScrollBar::JSBind(BindingTarget globalObj) {
+  JSClass<JSScrollBar>::Declare("ScrollBar");
+  MethodOptions opt = MethodOptions::NONE;
+  JSClass<JSScrollBar>::StaticMethod("create", &JSScrollBar::Create, opt);
 
-    JSClass<JSScrollBar>::StaticMethod("onAttach", &JSInteractableView::JsOnAttach);
-    JSClass<JSScrollBar>::StaticMethod("onAppear", &JSInteractableView::JsOnAppear);
-    JSClass<JSScrollBar>::StaticMethod("onDetach", &JSInteractableView::JsOnDetach);
-    JSClass<JSScrollBar>::StaticMethod("onDisAppear", &JSInteractableView::JsOnDisAppear);
-    JSClass<JSScrollBar>::StaticMethod("onTouch", &JSInteractableView::JsOnTouch);
-    JSClass<JSScrollBar>::StaticMethod("onHover", &JSInteractableView::JsOnHover);
-    JSClass<JSScrollBar>::StaticMethod("onKeyEvent", &JSInteractableView::JsOnKey);
-    JSClass<JSScrollBar>::StaticMethod("onDeleteEvent", &JSInteractableView::JsOnDelete);
-    JSClass<JSScrollBar>::StaticMethod("onClick", &JSInteractableView::JsOnClick);
+  JSClass<JSScrollBar>::StaticMethod("onAttach",
+                                     &JSInteractableView::JsOnAttach);
+  JSClass<JSScrollBar>::StaticMethod("onAppear",
+                                     &JSInteractableView::JsOnAppear);
+  JSClass<JSScrollBar>::StaticMethod("onDetach",
+                                     &JSInteractableView::JsOnDetach);
+  JSClass<JSScrollBar>::StaticMethod("onDisAppear",
+                                     &JSInteractableView::JsOnDisAppear);
+  JSClass<JSScrollBar>::StaticMethod("onTouch", &JSInteractableView::JsOnTouch);
+  JSClass<JSScrollBar>::StaticMethod("onHover", &JSInteractableView::JsOnHover);
+  JSClass<JSScrollBar>::StaticMethod("onKeyEvent",
+                                     &JSInteractableView::JsOnKey);
+  JSClass<JSScrollBar>::StaticMethod("onDeleteEvent",
+                                     &JSInteractableView::JsOnDelete);
+  JSClass<JSScrollBar>::StaticMethod("onClick", &JSInteractableView::JsOnClick);
 
-    JSClass<JSScrollBar>::InheritAndBind<JSContainerBase>(globalObj);
+  JSClass<JSScrollBar>::InheritAndBind<JSContainerBase>(globalObj);
 }
 
-void JSScrollBar::Create(const JSCallbackInfo& info)
-{
-    bool proxyFlag = false;
-    RefPtr<ScrollProxy> proxy;
-    int directionNum = -1;
-    int stateNum = -1;
-    bool infoflag = false;
-    if (info.Length() > 0 && info[0]->IsObject()) {
-        infoflag = true;
-        auto obj = JSRef<JSObject>::Cast(info[0]);
-        auto scrollerValue = obj->GetProperty("scroller");
-        if (scrollerValue->IsObject() && JSRef<JSObject>::Cast(scrollerValue)->Unwrap<JSScroller>()) {
-            auto jsScroller = JSRef<JSObject>::Cast(scrollerValue)->Unwrap<JSScroller>();
-            jsScroller->SetInstanceId(Container::CurrentId());
-            auto scrollBarProxy = jsScroller->GetScrollBarProxy();
-            proxyFlag = true;
-            proxy = ScrollBarModel::GetInstance()->GetScrollBarProxy(scrollBarProxy);
-            if (!proxy) {
-                jsScroller->SetScrollBarProxy(proxy);
-            }
-        }
-
-        auto directionValue = obj->GetProperty("direction");
-        if (directionValue->IsNumber()) {
-            directionNum = directionValue->ToNumber<int32_t>();
-        }
-
-        auto stateValue = obj->GetProperty("state");
-        if (stateValue->IsNumber()) {
-            stateNum = stateValue->ToNumber<int32_t>();
-        }
+void JSScrollBar::Create(const JSCallbackInfo &info) {
+  bool proxyFlag = false;
+  RefPtr<ScrollProxy> proxy;
+  int directionNum = -1;
+  int stateNum = -1;
+  bool infoflag = false;
+  if (info.Length() > 0 && info[0]->IsObject()) {
+    infoflag = true;
+    auto obj = JSRef<JSObject>::Cast(info[0]);
+    auto scrollerValue = obj->GetProperty("scroller");
+    if (scrollerValue->IsObject() &&
+        JSRef<JSObject>::Cast(scrollerValue)->Unwrap<JSScroller>()) {
+      auto jsScroller =
+          JSRef<JSObject>::Cast(scrollerValue)->Unwrap<JSScroller>();
+      jsScroller->SetInstanceId(Container::CurrentId());
+      auto scrollBarProxy = jsScroller->GetScrollBarProxy();
+      proxyFlag = true;
+      proxy = ScrollBarModel::GetInstance()->GetScrollBarProxy(scrollBarProxy);
+      if (!proxy) {
+        jsScroller->SetScrollBarProxy(proxy);
+      }
     }
 
-    ScrollBarModel::GetInstance()->Create(proxy, infoflag, proxyFlag, directionNum, stateNum);
+    auto directionValue = obj->GetProperty("direction");
+    if (directionValue->IsNumber()) {
+      directionNum = directionValue->ToNumber<int32_t>();
+    }
+
+    auto stateValue = obj->GetProperty("state");
+    if (stateValue->IsNumber()) {
+      stateNum = stateValue->ToNumber<int32_t>();
+    }
+  }
+
+  ScrollBarModel::GetInstance()->Create(proxy, infoflag, proxyFlag,
+                                        directionNum, stateNum);
 }
 } // namespace OHOS::Ace::Framework

@@ -16,32 +16,27 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_RENDER_NODE_RENDER_NODE_PAINT_PROPERTY_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_RENDER_NODE_RENDER_NODE_PAINT_PROPERTY_H
 
-#include <cstdint>
-#include "core/components_ng/render/paint_property.h"
 #include "core/components_ng/base/frame_node.h"
+#include "core/components_ng/render/paint_property.h"
+#include <cstdint>
 
 namespace OHOS::Ace::NG {
 class RenderNodePaintProperty : public PaintProperty {
-    DECLARE_ACE_TYPE(RenderNodePaintProperty, PaintProperty)
+  DECLARE_ACE_TYPE(RenderNodePaintProperty, PaintProperty)
 private:
-    WeakPtr<FrameNode> host_;
+  WeakPtr<FrameNode> host_;
 
 public:
-    RenderNodePaintProperty() = default;
-    ~RenderNodePaintProperty() override = default;
+  RenderNodePaintProperty() = default;
+  ~RenderNodePaintProperty() override = default;
 
-    void SetHost(const WeakPtr<FrameNode>& host)
-    {
-        host_ = host;
-    }
+  void SetHost(const WeakPtr<FrameNode> &host) { host_ = host; }
 
-    RefPtr<FrameNode> GetHost() const
-    {
-        return host_.Upgrade();
-    }
+  RefPtr<FrameNode> GetHost() const { return host_.Upgrade(); }
 
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(RenderNodeFlag, int32_t, PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(RenderNodeFlag, int32_t,
+                                         PROPERTY_UPDATE_RENDER);
 };
-}
+} // namespace OHOS::Ace::NG
 
 #endif

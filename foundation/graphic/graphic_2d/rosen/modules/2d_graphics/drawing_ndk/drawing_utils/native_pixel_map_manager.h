@@ -19,27 +19,28 @@
 #include <unordered_map>
 
 enum class NativePixelMapType : uint8_t {
-    OBJECT_UNKNOWN,
-    OBJECT_FROM_JS,
-    OBJECT_FROM_C
+  OBJECT_UNKNOWN,
+  OBJECT_FROM_JS,
+  OBJECT_FROM_C
 };
 
 class NativePixelMapManager {
 public:
-    static NativePixelMapManager& GetInstance();
-    ~NativePixelMapManager() = default;
+  static NativePixelMapManager &GetInstance();
+  ~NativePixelMapManager() = default;
 
-    void Register(void* handle, NativePixelMapType type);
-    void Unregister(void* handle);
-    NativePixelMapType GetNativePixelMapType(void* handle);
+  void Register(void *handle, NativePixelMapType type);
+  void Unregister(void *handle);
+  NativePixelMapType GetNativePixelMapType(void *handle);
 
-    NativePixelMapManager(const NativePixelMapManager&) = delete;
-    NativePixelMapManager(const NativePixelMapManager&&) = delete;
-    NativePixelMapManager& operator=(const NativePixelMapManager&) = delete;
-    NativePixelMapManager& operator=(const NativePixelMapManager&&) = delete;
+  NativePixelMapManager(const NativePixelMapManager &) = delete;
+  NativePixelMapManager(const NativePixelMapManager &&) = delete;
+  NativePixelMapManager &operator=(const NativePixelMapManager &) = delete;
+  NativePixelMapManager &operator=(const NativePixelMapManager &&) = delete;
+
 private:
-    NativePixelMapManager() = default;
-    std::unordered_map<void*, NativePixelMapType> mapper_;
-    std::mutex mutex_;
+  NativePixelMapManager() = default;
+  std::unordered_map<void *, NativePixelMapType> mapper_;
+  std::mutex mutex_;
 };
 #endif // DRAWING_NATIVE_PIXEL_MAP_MANAGER_H

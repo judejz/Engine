@@ -23,76 +23,73 @@ namespace Rosen {
 static std::unique_ptr<RSRcdRenderManager> g_rcdRenderManagerInstance =
     std::make_unique<RSRcdRenderManager>();
 
-RSRcdRenderManager& RSRcdRenderManager::GetInstance()
-{
-    return *g_rcdRenderManagerInstance;
+RSRcdRenderManager &RSRcdRenderManager::GetInstance() {
+  return *g_rcdRenderManagerInstance;
 }
 
-void RSRcdRenderManager::InitInstance()
-{
-    g_rcdRenderManagerInstance->rcdRenderEnabled_ = true;
+void RSRcdRenderManager::InitInstance() {
+  g_rcdRenderManagerInstance->rcdRenderEnabled_ = true;
 }
 
-bool RSRcdRenderManager::GetRcdRenderEnabled() const
-{
-    return rcdRenderEnabled_;
+bool RSRcdRenderManager::GetRcdRenderEnabled() const {
+  return rcdRenderEnabled_;
 }
 
-void RSRcdRenderManager::DoPrepareRenderTask(const RcdPrepareInfo& info)
-{
-    if (!isBufferCacheClear_) {
-        topSurfaceNode_->ClearBufferCache();
-        bottomSurfaceNode_->ClearBufferCache();
-        isBufferCacheClear_ = true;
-    }
+void RSRcdRenderManager::DoPrepareRenderTask(const RcdPrepareInfo &info) {
+  if (!isBufferCacheClear_) {
+    topSurfaceNode_->ClearBufferCache();
+    bottomSurfaceNode_->ClearBufferCache();
+    isBufferCacheClear_ = true;
+  }
 }
 
-bool RSRcdRenderManager::IsRcdProcessInfoValid(const RcdProcessInfo& info)
-{
-    if (info.uniProcessor == nullptr) {
-        RS_LOGE("info uniProcessor is nullptr");
-        return false;
-    } else if (info.topLayer == nullptr || info.bottomLayer == nullptr) {
-        RS_LOGE("info toplayer or bottomlayer resource is nullptr");
-        return false;
-    }
-    return true;
+bool RSRcdRenderManager::IsRcdProcessInfoValid(const RcdProcessInfo &info) {
+  if (info.uniProcessor == nullptr) {
+    RS_LOGE("info uniProcessor is nullptr");
+    return false;
+  } else if (info.topLayer == nullptr || info.bottomLayer == nullptr) {
+    RS_LOGE("info toplayer or bottomlayer resource is nullptr");
+    return false;
+  }
+  return true;
 }
 
-void RSRcdRenderManager::DoProcessRenderTask(const RcdProcessInfo& info)
-{
-    RS_TRACE_BEGIN("RSUniRender:DoRCDProcessTask");
-    if (!IsRcdProcessInfoValid(info)) {
-        RS_LOGE("RCD: RcdProcessInfo is incorrect");
-        RS_TRACE_END();
-        return;
-    }
-    auto visitor = std::make_shared<RSRcdRenderVisitor>();
-    visitor->SetUniProcessor(info.uniProcessor);
-    visitor->ProcessRcdSurfaceRenderNode(*bottomSurfaceNode_, info.bottomLayer, info.resourceChanged);
-    visitor->ProcessRcdSurfaceRenderNode(*topSurfaceNode_, info.topLayer, info.resourceChanged);
+void RSRcdRenderManager::DoProcessRenderTask(const RcdProcessInfo &info) {
+  RS_TRACE_BEGIN("RSUniRender:DoRCDProcessTask");
+  if (!IsRcdProcessInfoValid(info)) {
+    RS_LOGE("RCD: RcdProcessInfo is incorrect");
     RS_TRACE_END();
+    return;
+  }
+  auto visitor = std::make_shared<RSRcdRenderVisitor>();
+  visitor->SetUniProcessor(info.uniProcessor);
+  visitor->ProcessRcdSurfaceRenderNode(*bottomSurfaceNode_, info.bottomLayer,
+                                       info.resourceChanged);
+  visitor->ProcessRcdSurfaceRenderNode(*topSurfaceNode_, info.topLayer,
+                                       info.resourceChanged);
+  RS_TRACE_END();
 }
 
-void RSRcdRenderManager::DoProcessRenderMainThreadTask(const RcdProcessInfo& info)
-{
-    RS_TRACE_BEGIN("RSUniRender:DoRCDProcessMainThreadTask");
-    if (!IsRcdProcessInfoValid(info)) {
-        RS_LOGE("RCD: RcdProcessInfo in MainThread is incorrect");
-        RS_TRACE_END();
-        return;
-    }
-    auto visitor = std::make_shared<RSRcdRenderVisitor>();
-    visitor->SetUniProcessor(info.uniProcessor);
-    visitor->ProcessRcdSurfaceRenderNodeMainThread(*bottomSurfaceNode_, info.resourceChanged);
-    visitor->ProcessRcdSurfaceRenderNodeMainThread(*topSurfaceNode_, info.resourceChanged);
+void RSRcdRenderManager::DoProcessRenderMainThreadTask(
+    const RcdProcessInfo &info) {
+  RS_TRACE_BEGIN("RSUniRender:DoRCDProcessMainThreadTask");
+  if (!IsRcdProcessInfoValid(info)) {
+    RS_LOGE("RCD: RcdProcessInfo in MainThread is incorrect");
     RS_TRACE_END();
+    return;
+  }
+  auto visitor = std::make_shared<RSRcdRenderVisitor>();
+  visitor->SetUniProcessor(info.uniProcessor);
+  visitor->ProcessRcdSurfaceRenderNodeMainThread(*bottomSurfaceNode_,
+                                                 info.resourceChanged);
+  visitor->ProcessRcdSurfaceRenderNodeMainThread(*topSurfaceNode_,
+                                                 info.resourceChanged);
+  RS_TRACE_END();
 }
 
-void RSRcdRenderManager::Reset()
-{
-    topSurfaceNode_->Reset();
-    bottomSurfaceNode_->Reset();
+void RSRcdRenderManager::Reset() {
+  topSurfaceNode_->Reset();
+  bottomSurfaceNode_->Reset();
 }
 
 } // namespace Rosen

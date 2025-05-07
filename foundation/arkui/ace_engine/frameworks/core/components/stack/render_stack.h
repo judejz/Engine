@@ -24,73 +24,56 @@
 namespace OHOS::Ace {
 
 class ACE_FORCE_EXPORT RenderStack : public RenderNode {
-    DECLARE_ACE_TYPE(RenderStack, RenderNode);
+  DECLARE_ACE_TYPE(RenderStack, RenderNode);
 
 public:
-    static RefPtr<RenderNode> Create();
+  static RefPtr<RenderNode> Create();
 
-    void Update(const RefPtr<Component>& component) override;
+  void Update(const RefPtr<Component> &component) override;
 
-    void PerformLayout() override;
+  void PerformLayout() override;
 
-    Overflow GetOverflowFlag() const
-    {
-        return overflow_;
-    }
+  Overflow GetOverflowFlag() const { return overflow_; }
 
-    bool IsChildOverflow() const
-    {
-        return isChildOverflow_;
-    }
+  bool IsChildOverflow() const { return isChildOverflow_; }
 
-    void SetStackFit(StackFit fit)
-    {
-        fit_ = fit;
-    }
+  void SetStackFit(StackFit fit) { fit_ = fit; }
 
-    void SetMainStackSize(MainStackSize mainStackSize)
-    {
-        mainStackSize_ = mainStackSize;
-    }
+  void SetMainStackSize(MainStackSize mainStackSize) {
+    mainStackSize_ = mainStackSize;
+  }
 
-    const Alignment& GetAlignment() const
-    {
-        return align_;
-    }
+  const Alignment &GetAlignment() const { return align_; }
 
-    StackFit GetStackFit() const
-    {
-        return fit_;
-    }
+  StackFit GetStackFit() const { return fit_; }
 
-    Overflow GetOverflow() const
-    {
-        return overflow_;
-    }
+  Overflow GetOverflow() const { return overflow_; }
 
-    bool IsRightToLeft() const
-    {
-        return (GetTextDirection() == TextDirection::RTL);
-    }
+  bool IsRightToLeft() const {
+    return (GetTextDirection() == TextDirection::RTL);
+  }
 
-    void OnAttachContext() override;
+  void OnAttachContext() override;
 
 protected:
-    LayoutParam MakeNonPositionedInnerLayoutParam(const RefPtr<RenderNode>& firstChild) const;
-    LayoutParam MakePositionedInnerLayoutParam(
-        const RefPtr<RenderPositioned>& item, const RefPtr<RenderNode>& firstChild) const;
+  LayoutParam
+  MakeNonPositionedInnerLayoutParam(const RefPtr<RenderNode> &firstChild) const;
+  LayoutParam
+  MakePositionedInnerLayoutParam(const RefPtr<RenderPositioned> &item,
+                                 const RefPtr<RenderNode> &firstChild) const;
 
-    Offset GetNonPositionedChildOffset(const Size& childSize);
-    Offset GetPositionedChildOffset(const RefPtr<RenderPositioned>& item);
+  Offset GetNonPositionedChildOffset(const Size &childSize);
+  Offset GetPositionedChildOffset(const RefPtr<RenderPositioned> &item);
 
-    virtual void DetermineStackSize(bool hasNonPositioned);
-    virtual void SetChildrenStatus() {}
+  virtual void DetermineStackSize(bool hasNonPositioned);
+  virtual void SetChildrenStatus() {}
+
 private:
-    Alignment align_;
-    StackFit fit_ = StackFit::KEEP;
-    Overflow overflow_ = Overflow::OBSERVABLE;
-    bool isChildOverflow_ = false;
-    MainStackSize mainStackSize_ = MainStackSize::NORMAL;
+  Alignment align_;
+  StackFit fit_ = StackFit::KEEP;
+  Overflow overflow_ = Overflow::OBSERVABLE;
+  bool isChildOverflow_ = false;
+  MainStackSize mainStackSize_ = MainStackSize::NORMAL;
 };
 
 } // namespace OHOS::Ace

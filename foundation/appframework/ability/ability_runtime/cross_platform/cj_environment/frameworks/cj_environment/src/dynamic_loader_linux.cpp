@@ -18,23 +18,15 @@
 #include <dlfcn.h>
 
 extern "C" {
-void* DynamicLoadLibrary(const char* dlPath, unsigned int mode)
-{
-    return dlopen(dlPath, mode);
+void *DynamicLoadLibrary(const char *dlPath, unsigned int mode) {
+  return dlopen(dlPath, mode);
 }
 
-void* DynamicFindSymbol(void* so, const char* symbol)
-{
-    return dlsym(so, symbol);
+void *DynamicFindSymbol(void *so, const char *symbol) {
+  return dlsym(so, symbol);
 }
 
-void DynamicFreeLibrary(void* so)
-{
-    (void)dlclose(so);
-}
+void DynamicFreeLibrary(void *so) { (void)dlclose(so); }
 
-const char* DynamicGetError()
-{
-    return dlerror();
-}
+const char *DynamicGetError() { return dlerror(); }
 }

@@ -28,50 +28,48 @@ namespace OHOS {
 namespace NetManagerStandard {
 class EventManager {
 public:
-    EventManager();
+  EventManager();
 
-    void AddListener(napi_env env, const std::string &type, napi_value callback, bool once, bool asyncCallback);
-    void DeleteListener(const std::string &type, napi_value callback);
-    void Emit(const std::string &type, const std::pair<napi_value, napi_value> &argv);
-    void SetData(void *data);
-    void EmitByUv(const std::string &type, void *data, void(handler)(uv_work_t *, int status));
-    bool HasEventListener(const std::string &type);
-    void DeleteListener(const std::string &type);
-    void DeleteAllListener();
-    [[nodiscard]] void *GetData();
+  void AddListener(napi_env env, const std::string &type, napi_value callback,
+                   bool once, bool asyncCallback);
+  void DeleteListener(const std::string &type, napi_value callback);
+  void Emit(const std::string &type,
+            const std::pair<napi_value, napi_value> &argv);
+  void SetData(void *data);
+  void EmitByUv(const std::string &type, void *data,
+                void(handler)(uv_work_t *, int status));
+  bool HasEventListener(const std::string &type);
+  void DeleteListener(const std::string &type);
+  void DeleteAllListener();
+  [[nodiscard]] void *GetData();
 
-    bool IsListenerListEmpty() const
-    {
-        return listeners_.empty();
-    }
+  bool IsListenerListEmpty() const { return listeners_.empty(); }
 
-    size_t GetListenerListNum() const
-    {
-        return listeners_.size();
-    }
-    bool IsValid() const;
-    void SetInvalid();
+  size_t GetListenerListNum() const { return listeners_.size(); }
+  bool IsValid() const;
+  void SetInvalid();
 
-    napi_ref GetRef() const;
-    void SetRef(napi_ref ref);
+  napi_ref GetRef() const;
+  void SetRef(napi_ref ref);
 
 private:
-    std::mutex mutexForListenersAndEmitByUv_;
-    std::mutex mutexForEmitAndEmitByUv_;
-    std::mutex mutex_;
-    std::list<EventListener> listeners_;
-    void *data_ = nullptr;
-    std::atomic_bool isValid_;
-    napi_ref ref_ = nullptr;
+  std::mutex mutexForListenersAndEmitByUv_;
+  std::mutex mutexForEmitAndEmitByUv_;
+  std::mutex mutex_;
+  std::list<EventListener> listeners_;
+  void *data_ = nullptr;
+  std::atomic_bool isValid_;
+  napi_ref ref_ = nullptr;
 };
 
 struct UvWorkWrapper {
-    UvWorkWrapper() = delete;
-    explicit UvWorkWrapper(void *theData, napi_env theEnv, std::string eventType, EventManager *eventManager);
-    void *data;
-    napi_env env;
-    std::string type;
-    EventManager *manager;
+  UvWorkWrapper() = delete;
+  explicit UvWorkWrapper(void *theData, napi_env theEnv, std::string eventType,
+                         EventManager *eventManager);
+  void *data;
+  napi_env env;
+  std::string type;
+  EventManager *manager;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

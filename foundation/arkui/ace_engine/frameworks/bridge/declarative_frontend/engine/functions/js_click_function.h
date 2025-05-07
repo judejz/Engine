@@ -25,29 +25,31 @@
 namespace OHOS::Ace::Framework {
 
 class JsClickFunction : public JsFunction {
-    DECLARE_ACE_TYPE(JsClickFunction, JsFunction)
+  DECLARE_ACE_TYPE(JsClickFunction, JsFunction)
 
 public:
-    explicit JsClickFunction(const JSRef<JSFunc>& jsFunction) : JsFunction(JSRef<JSObject>(), jsFunction) {}
+  explicit JsClickFunction(const JSRef<JSFunc> &jsFunction)
+      : JsFunction(JSRef<JSObject>(), jsFunction) {}
 
-    ~JsClickFunction() override {};
-    void Execute() override;
-    void Execute(const ClickInfo& info);
-    void Execute(GestureEvent& info);
-    void Execute(MouseInfo& info);
+  ~JsClickFunction() override{};
+  void Execute() override;
+  void Execute(const ClickInfo &info);
+  void Execute(GestureEvent &info);
+  void Execute(MouseInfo &info);
 };
 
 class JsWeakClickFunction : public JsWeakFunction {
-    DECLARE_ACE_TYPE(JsWeakClickFunction, JsWeakFunction)
+  DECLARE_ACE_TYPE(JsWeakClickFunction, JsWeakFunction)
 
 public:
-    explicit JsWeakClickFunction(const JSRef<JSFunc>& jsFunction) : JsWeakFunction(JSRef<JSObject>(), jsFunction) {}
+  explicit JsWeakClickFunction(const JSRef<JSFunc> &jsFunction)
+      : JsWeakFunction(JSRef<JSObject>(), jsFunction) {}
 
-    ~JsWeakClickFunction() override {};
-    void Execute() override;
-    void Execute(const ClickInfo& info);
-    void Execute(GestureEvent& info);
-    void Execute(MouseInfo& info);
+  ~JsWeakClickFunction() override{};
+  void Execute() override;
+  void Execute(const ClickInfo &info);
+  void Execute(GestureEvent &info);
+  void Execute(MouseInfo &info);
 };
 
 } // namespace OHOS::Ace::Framework

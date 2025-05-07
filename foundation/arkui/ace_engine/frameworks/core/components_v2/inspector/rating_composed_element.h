@@ -23,23 +23,24 @@
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT RatingComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(RatingComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(RatingComposedElement, InspectorComposedElement)
 
 public:
-    explicit RatingComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~RatingComposedElement() override = default;
+  explicit RatingComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~RatingComposedElement() override = default;
 
-    void Dump() override;
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
+  void Dump() override;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
 
-    std::string GetRating() const;
-    std::string GetIndicator() const;
-    std::string GetStars() const;
-    std::string GetStepSize() const;
-    std::string GetStarStyle() const;
+  std::string GetRating() const;
+  std::string GetIndicator() const;
+  std::string GetStars() const;
+  std::string GetStepSize() const;
+  std::string GetStarStyle() const;
 
 private:
-    RefPtr<RenderRating> GetRenderRating() const;
+  RefPtr<RenderRating> GetRenderRating() const;
 };
 
 } // namespace OHOS::Ace::V2

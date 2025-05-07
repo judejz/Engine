@@ -16,35 +16,39 @@
 #ifndef AVMUXER_MOCK_H
 #define AVMUXER_MOCK_H
 
-#include <string>
-#include "native_averrors.h"
 #include "avformat_mock.h"
 #include "native_avcodec_base.h"
+#include "native_averrors.h"
 #include "nocopyable.h"
+#include <string>
 
 namespace OHOS {
 namespace MediaAVCodec {
 class AVMuxerMock : public NoCopyable {
 public:
-    virtual ~AVMuxerMock() = default;
-    virtual int32_t Destroy() = 0;
-    virtual int32_t Start() = 0;
-    virtual int32_t Stop() = 0;
-    virtual int32_t AddTrack(int32_t &trackIndex, std::shared_ptr<FormatMock> &trackFormat) = 0;
-    virtual int32_t WriteSample(uint32_t trackIndex, const uint8_t *sample,
-        const OH_AVCodecBufferAttr &info)  = 0;
-    virtual int32_t WriteSampleBuffer(uint32_t trackIndex, const OH_AVBuffer *sample)  = 0;
-    virtual int32_t SetRotation(int32_t rotation) = 0;
-    virtual int32_t SetTimedMetadata() = 0;
+  virtual ~AVMuxerMock() = default;
+  virtual int32_t Destroy() = 0;
+  virtual int32_t Start() = 0;
+  virtual int32_t Stop() = 0;
+  virtual int32_t AddTrack(int32_t &trackIndex,
+                           std::shared_ptr<FormatMock> &trackFormat) = 0;
+  virtual int32_t WriteSample(uint32_t trackIndex, const uint8_t *sample,
+                              const OH_AVCodecBufferAttr &info) = 0;
+  virtual int32_t WriteSampleBuffer(uint32_t trackIndex,
+                                    const OH_AVBuffer *sample) = 0;
+  virtual int32_t SetRotation(int32_t rotation) = 0;
+  virtual int32_t SetTimedMetadata() = 0;
 };
 
 class __attribute__((visibility("default"))) AVMuxerMockFactory {
 public:
-    static std::shared_ptr<AVMuxerMock> CreateMuxer(int32_t fd, const OH_AVOutputFormat &format);
+  static std::shared_ptr<AVMuxerMock>
+  CreateMuxer(int32_t fd, const OH_AVOutputFormat &format);
+
 private:
-    AVMuxerMockFactory() = delete;
-    ~AVMuxerMockFactory() = delete;
+  AVMuxerMockFactory() = delete;
+  ~AVMuxerMockFactory() = delete;
 };
-}  // namespace MediaAVCodec
-}  // namespace OHOS
+} // namespace MediaAVCodec
+} // namespace OHOS
 #endif // AVMUXER_MOCK_H

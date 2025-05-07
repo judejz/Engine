@@ -26,42 +26,42 @@
 namespace OHOS::Ace {
 
 class ContainerModalElement : public SoleChildElement {
-    DECLARE_ACE_TYPE(ContainerModalElement, SoleChildElement);
+  DECLARE_ACE_TYPE(ContainerModalElement, SoleChildElement);
 
 public:
-    RefPtr<OverlayElement> GetOverlayElement() const;
-    RefPtr<StageElement> GetStageElement() const;
-    void ShowTitle(bool isShow, bool hasDeco = true, bool needUpdate = false);
-    void WindowFocus(bool isFocus);
-    void SetAppBgColor(const Color& color);
-    void SetTitleButtonHide(bool hideSplit, bool hideMaximize, bool hideMinimize);
-    void Update() override;
-    void PerformBuild() override;
-    void FlushReload();
-    void SetAppTitle(const std::string& title);
-    void SetAppIcon(const RefPtr<PixelMap>& icon);
+  RefPtr<OverlayElement> GetOverlayElement() const;
+  RefPtr<StageElement> GetStageElement() const;
+  void ShowTitle(bool isShow, bool hasDeco = true, bool needUpdate = false);
+  void WindowFocus(bool isFocus);
+  void SetAppBgColor(const Color &color);
+  void SetTitleButtonHide(bool hideSplit, bool hideMaximize, bool hideMinimize);
+  void Update() override;
+  void PerformBuild() override;
+  void FlushReload();
+  void SetAppTitle(const std::string &title);
+  void SetAppIcon(const RefPtr<PixelMap> &icon);
 
 private:
-    RefPtr<StackElement> GetStackElement() const;
-    bool CanShowFloatingTitle();
-    bool CanHideFloatingTitle();
-    void ChangeFloatingTitleIcon(bool isFocus = true);
-    void ChangeTitleIcon(bool isFocus = true);
-    void SetTitleAccessibilityNodeOffset();
-    RefPtr<RenderText> GetTitleRender(bool isFloatingTitle);
-    RefPtr<RenderImage> GetIconRender(bool isFloatingTitle);
-    WindowMode windowMode_;
-    RefPtr<Animator> controller_;
-    RefPtr<RenderDisplay> floatingTitleDisplay_;
-    RefPtr<BoxElement> floatingTitleBox_;
-    RefPtr<BoxElement> titleBox_;
-    RefPtr<BoxElement> contentBox_;
-    RefPtr<ContainerModalComponent> containerModalComponent_;
-    float density_ = 1.0f;
-    float moveX_ = 0.0f;
-    float moveY_ = 0.0f;
-    bool windowFocus_ = true;
-    bool hasDeco_ = true;
+  RefPtr<StackElement> GetStackElement() const;
+  bool CanShowFloatingTitle();
+  bool CanHideFloatingTitle();
+  void ChangeFloatingTitleIcon(bool isFocus = true);
+  void ChangeTitleIcon(bool isFocus = true);
+  void SetTitleAccessibilityNodeOffset();
+  RefPtr<RenderText> GetTitleRender(bool isFloatingTitle);
+  RefPtr<RenderImage> GetIconRender(bool isFloatingTitle);
+  WindowMode windowMode_;
+  RefPtr<Animator> controller_;
+  RefPtr<RenderDisplay> floatingTitleDisplay_;
+  RefPtr<BoxElement> floatingTitleBox_;
+  RefPtr<BoxElement> titleBox_;
+  RefPtr<BoxElement> contentBox_;
+  RefPtr<ContainerModalComponent> containerModalComponent_;
+  float density_ = 1.0f;
+  float moveX_ = 0.0f;
+  float moveY_ = 0.0f;
+  bool windowFocus_ = true;
+  bool hasDeco_ = true;
 };
 
 } // namespace OHOS::Ace

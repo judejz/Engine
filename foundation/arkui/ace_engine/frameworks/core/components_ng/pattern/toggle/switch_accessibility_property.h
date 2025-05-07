@@ -21,21 +21,21 @@
 
 namespace OHOS::Ace::NG {
 class SwitchAccessibilityProperty : public AccessibilityProperty {
-    DECLARE_ACE_TYPE(SwitchAccessibilityProperty, AccessibilityProperty);
+  DECLARE_ACE_TYPE(SwitchAccessibilityProperty, AccessibilityProperty);
 
 public:
-    SwitchAccessibilityProperty() = default;
+  SwitchAccessibilityProperty() = default;
 
-    ~SwitchAccessibilityProperty() override = default;
+  ~SwitchAccessibilityProperty() override = default;
 
-    bool IsCheckable() const override;
+  bool IsCheckable() const override;
 
-    bool IsChecked() const override;
+  bool IsChecked() const override;
 
-    std::string GetHintText() const override;
+  std::string GetHintText() const override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(SwitchAccessibilityProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(SwitchAccessibilityProperty);
 };
 } // namespace OHOS::Ace::NG
 

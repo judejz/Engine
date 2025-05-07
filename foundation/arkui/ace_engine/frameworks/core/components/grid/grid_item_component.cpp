@@ -20,23 +20,20 @@
 
 namespace OHOS::Ace {
 
-RefPtr<Element> GridItemComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<GridItemElement>();
+RefPtr<Element> GridItemComponent::CreateElement() {
+  return AceType::MakeRefPtr<GridItemElement>();
 }
 
-RefPtr<RenderNode> GridItemComponent::CreateRenderNode()
-{
-    return RenderGridItem::Create();
+RefPtr<RenderNode> GridItemComponent::CreateRenderNode() {
+  return RenderGridItem::Create();
 }
 
-void GridItemComponent::SetColumnSpan(int32_t columnSpan)
-{
-    if (columnSpan <= 0) {
-        LOGW("Invalid columnSpan %{public}d", columnSpan);
-        return;
-    }
-    columnSpan_ = columnSpan;
+void GridItemComponent::SetColumnSpan(int32_t columnSpan) {
+  if (columnSpan <= 0) {
+    LOGW("Invalid columnSpan %{public}d", columnSpan);
+    return;
+  }
+  columnSpan_ = columnSpan;
 }
 
 } // namespace OHOS::Ace

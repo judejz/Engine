@@ -21,31 +21,32 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-GetCellularRxBytesContext::GetCellularRxBytesContext(napi_env env, EventManager *manager) : BaseContext(env, manager)
-{
+GetCellularRxBytesContext::GetCellularRxBytesContext(napi_env env,
+                                                     EventManager *manager)
+    : BaseContext(env, manager) {}
+
+void GetCellularRxBytesContext::ParseParams(napi_value *params,
+                                            size_t paramsCount) {
+  if (!CheckParamsType(params, paramsCount)) {
+    return;
+  }
+  if (paramsCount == PARAM_JUST_CALLBACK) {
+    SetParseOK(SetCallback(params[ARG_INDEX_0]) == napi_ok);
+    return;
+  }
+  SetParseOK(true);
 }
 
-void GetCellularRxBytesContext::ParseParams(napi_value *params, size_t paramsCount)
-{
-    if (!CheckParamsType(params, paramsCount)) {
-        return;
-    }
-    if (paramsCount == PARAM_JUST_CALLBACK) {
-        SetParseOK(SetCallback(params[ARG_INDEX_0]) == napi_ok);
-        return;
-    }
-    SetParseOK(true);
-}
-
-bool GetCellularRxBytesContext::CheckParamsType(napi_value *params, size_t paramsCount)
-{
-    if (paramsCount == PARAM_NONE) {
-        return true;
-    }
-    if (paramsCount == PARAM_JUST_CALLBACK) {
-        return NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) == napi_function;
-    }
-    return false;
+bool GetCellularRxBytesContext::CheckParamsType(napi_value *params,
+                                                size_t paramsCount) {
+  if (paramsCount == PARAM_NONE) {
+    return true;
+  }
+  if (paramsCount == PARAM_JUST_CALLBACK) {
+    return NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) ==
+           napi_function;
+  }
+  return false;
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

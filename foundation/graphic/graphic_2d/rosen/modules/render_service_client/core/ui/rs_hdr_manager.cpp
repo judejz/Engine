@@ -20,80 +20,67 @@
 namespace OHOS {
 namespace Rosen {
 
-RSHDRManager::RSHDRManager()
-{}
-RSHDRManager::~RSHDRManager()
-{}
+RSHDRManager::RSHDRManager() {}
+RSHDRManager::~RSHDRManager() {}
 
-RSHDRManager& RSHDRManager::Instance()
-{
-    static RSHDRManager instance;
-    return instance;
+RSHDRManager &RSHDRManager::Instance() {
+  static RSHDRManager instance;
+  return instance;
 }
 
-int RSHDRManager::IncreaseHDRNum()
-{
-    std::lock_guard<std::mutex> lockGuard(mutex_);
+int RSHDRManager::IncreaseHDRNum() {
+  std::lock_guard<std::mutex> lockGuard(mutex_);
 
-    hdrNum_++;
-    if (hdrNum_ == 1 && setHDRPresent_ != nullptr && nodeId_ != INVALID_NODEID) {
-        ROSEN_LOGD("SetHDRPresent true");
-        setHDRPresent_(true, nodeId_);
-    }
+  hdrNum_++;
+  if (hdrNum_ == 1 && setHDRPresent_ != nullptr && nodeId_ != INVALID_NODEID) {
+    ROSEN_LOGD("SetHDRPresent true");
+    setHDRPresent_(true, nodeId_);
+  }
 
+  return hdrNum_;
+}
+
+int RSHDRManager::ReduceHDRNum() {
+  std::lock_guard<std::mutex> lockGuard(mutex_);
+
+  if (hdrNum_ == 0) {
+    ROSEN_LOGE("ReduceHDRNum error, hdrNum_ is 0, cannot ReduceHDRNum");
     return hdrNum_;
+  }
+
+  hdrNum_--;
+  if (hdrNum_ == 0 && setHDRPresent_ != nullptr && nodeId_ != INVALID_NODEID) {
+    ROSEN_LOGD("SetHDRPresent false");
+    setHDRPresent_(false, nodeId_);
+  }
+
+  return hdrNum_;
 }
 
-int RSHDRManager::ReduceHDRNum()
-{
-    std::lock_guard<std::mutex> lockGuard(mutex_);
+void RSHDRManager::ResetHDRNum() { hdrNum_ = 0; }
 
-    if (hdrNum_ == 0) {
-        ROSEN_LOGE("ReduceHDRNum error, hdrNum_ is 0, cannot ReduceHDRNum");
-        return hdrNum_;
-    }
+int RSHDRManager::getHDRNum() { return hdrNum_; }
 
-    hdrNum_--;
-    if (hdrNum_ == 0 && setHDRPresent_ != nullptr && nodeId_ != INVALID_NODEID) {
-        ROSEN_LOGD("SetHDRPresent false");
-        setHDRPresent_(false, nodeId_);
-    }
+void RSHDRManager::RegisterSetHDRPresent(HDRFunc func, NodeId id) {
+  std::lock_guard<std::mutex> lockGuard(mutex_);
 
-    return hdrNum_;
+  if (func == nullptr || setHDRPresent_ != nullptr || id == INVALID_NODEID) {
+    ROSEN_LOGE("RegisterSetHDRPresent fail");
+    return;
+  }
+  nodeId_ = id;
+  setHDRPresent_ = func;
 }
 
-void RSHDRManager::ResetHDRNum()
-{
-    hdrNum_ = 0;
-}
+void RSHDRManager::UnRegisterSetHDRPresent(NodeId id) {
+  std::lock_guard<std::mutex> lockGuard(mutex_);
 
-int RSHDRManager::getHDRNum()
-{
-    return hdrNum_;
-}
-
-void RSHDRManager::RegisterSetHDRPresent(HDRFunc func, NodeId id)
-{
-    std::lock_guard<std::mutex> lockGuard(mutex_);
-
-    if (func == nullptr || setHDRPresent_ != nullptr || id == INVALID_NODEID) {
-        ROSEN_LOGE("RegisterSetHDRPresent fail");
-        return;
-    }
-    nodeId_ = id;
-    setHDRPresent_ = func;
-}
-
-void RSHDRManager::UnRegisterSetHDRPresent(NodeId id)
-{
-    std::lock_guard<std::mutex> lockGuard(mutex_);
-
-    if (nodeId_ != id) {
-        return;
-    }
-    nodeId_ = INVALID_NODEID;
-    setHDRPresent_ = nullptr;
-    ResetHDRNum();
+  if (nodeId_ != id) {
+    return;
+  }
+  nodeId_ = INVALID_NODEID;
+  setHDRPresent_ = nullptr;
+  ResetHDRNum();
 }
 
 } // namespace Rosen

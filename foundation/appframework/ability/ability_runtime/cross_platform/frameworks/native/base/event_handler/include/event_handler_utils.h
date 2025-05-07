@@ -32,37 +32,36 @@ inline const int32_t INFINITE_TIMEOUT = -1;
 inline const uint8_t MAX_ERRORMSG_LEN = 128;
 
 // Help to convert time point into delay time from now.
-static inline int64_t TimePointToTimeOut(const InnerEvent::TimePoint& when)
-{
-    InnerEvent::TimePoint now = InnerEvent::Clock::now();
-    if (when <= now) {
-        return 0;
-    }
+static inline int64_t TimePointToTimeOut(const InnerEvent::TimePoint &when) {
+  InnerEvent::TimePoint now = InnerEvent::Clock::now();
+  if (when <= now) {
+    return 0;
+  }
 
-    auto duration = when - now;
-    return std::chrono::duration_cast<std::chrono::nanoseconds>(duration).count();
+  auto duration = when - now;
+  return std::chrono::duration_cast<std::chrono::nanoseconds>(duration).count();
 }
 
-static inline int32_t NanosecondsToTimeout(int64_t nanoseconds)
-{
-    if (nanoseconds < 0) {
-        return INFINITE_TIMEOUT;
-    }
+static inline int32_t NanosecondsToTimeout(int64_t nanoseconds) {
+  if (nanoseconds < 0) {
+    return INFINITE_TIMEOUT;
+  }
 
-    int64_t milliseconds = nanoseconds / NANOSECONDS_PER_ONE_MILLISECOND;
-    if ((nanoseconds % NANOSECONDS_PER_ONE_MILLISECOND) > 0) {
-        milliseconds += 1;
-    }
+  int64_t milliseconds = nanoseconds / NANOSECONDS_PER_ONE_MILLISECOND;
+  if ((nanoseconds % NANOSECONDS_PER_ONE_MILLISECOND) > 0) {
+    milliseconds += 1;
+  }
 
-    return (milliseconds > INT32_MAX) ? INT32_MAX : static_cast<int32_t>(milliseconds);
+  return (milliseconds > INT32_MAX) ? INT32_MAX
+                                    : static_cast<int32_t>(milliseconds);
 }
 
-static inline void GetLastErr(char* errmsg, size_t size = MAX_ERRORMSG_LEN)
-{
-    size = size > MAX_ERRORMSG_LEN ? MAX_ERRORMSG_LEN : size;
-    strerror_r(errno, errmsg, size);
+static inline void GetLastErr(char *errmsg, size_t size = MAX_ERRORMSG_LEN) {
+  size = size > MAX_ERRORMSG_LEN ? MAX_ERRORMSG_LEN : size;
+  strerror_r(errno, errmsg, size);
 }
 } // namespace AppExecFwk
 } // namespace OHOS
 
-#endif // #ifndef BASE_EVENTHANDLER_FRAMEWORKS_EVENTHANDLER_INCLUDE_EVENT_HANDLER_UTILS_H
+#endif // #ifndef
+       // BASE_EVENTHANDLER_FRAMEWORKS_EVENTHANDLER_INCLUDE_EVENT_HANDLER_UTILS_H

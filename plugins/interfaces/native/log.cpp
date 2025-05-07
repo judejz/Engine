@@ -17,37 +17,36 @@
 
 #include "base/log/log.h"
 
-LOG_EXPORT void LogPrint(LogLevel level, const char* fmt, ...)
-{
-    va_list args;
-    va_start(args, fmt);
-    LogPrint(level, fmt, args);
-    va_end(args);
+LOG_EXPORT void LogPrint(LogLevel level, const char *fmt, ...) {
+  va_list args;
+  va_start(args, fmt);
+  LogPrint(level, fmt, args);
+  va_end(args);
 }
 
-LOG_EXPORT void LogPrint(LogLevel level, const char* fmt, va_list args)
-{
-    OHOS::Ace::LogLevel aceLevel;
-    switch (level) {
-        case LogLevel::Debug:
-            aceLevel = OHOS::Ace::LogLevel::DEBUG;
-            break;
-        case LogLevel::Info:
-            aceLevel = OHOS::Ace::LogLevel::INFO;
-            break;
-        case LogLevel::Warn:
-            aceLevel = OHOS::Ace::LogLevel::WARN;
-            break;
-        case LogLevel::Error:
-            aceLevel = OHOS::Ace::LogLevel::ERROR;
-            break;
-        case LogLevel::Fatal:
-            aceLevel = OHOS::Ace::LogLevel::FATAL;
-            break;
-        default:
-            aceLevel = OHOS::Ace::LogLevel::DEBUG;
-            break;
-    }
-    OHOS::Ace::LogWrapper::PrintLog(OHOS::Ace::LogDomain::JS_APP,
-        aceLevel, OHOS::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, fmt, args);
+LOG_EXPORT void LogPrint(LogLevel level, const char *fmt, va_list args) {
+  OHOS::Ace::LogLevel aceLevel;
+  switch (level) {
+  case LogLevel::Debug:
+    aceLevel = OHOS::Ace::LogLevel::DEBUG;
+    break;
+  case LogLevel::Info:
+    aceLevel = OHOS::Ace::LogLevel::INFO;
+    break;
+  case LogLevel::Warn:
+    aceLevel = OHOS::Ace::LogLevel::WARN;
+    break;
+  case LogLevel::Error:
+    aceLevel = OHOS::Ace::LogLevel::ERROR;
+    break;
+  case LogLevel::Fatal:
+    aceLevel = OHOS::Ace::LogLevel::FATAL;
+    break;
+  default:
+    aceLevel = OHOS::Ace::LogLevel::DEBUG;
+    break;
+  }
+  OHOS::Ace::LogWrapper::PrintLog(OHOS::Ace::LogDomain::JS_APP, aceLevel,
+                                  OHOS::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, fmt,
+                                  args);
 }

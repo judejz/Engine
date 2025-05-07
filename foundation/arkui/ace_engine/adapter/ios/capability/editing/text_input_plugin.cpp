@@ -21,13 +21,16 @@
 
 namespace OHOS::Ace::Platform {
 
-RefPtr<TextInputConnection> TextInputPlugin::Attach(const WeakPtr<TextInputClient>& client,
-    const TextInputConfiguration& config, const RefPtr<TaskExecutor>& taskExecutor, int32_t instanceId)
-{
-    LOGE("vail->iOSTxtInput::Attach");
-    auto connection = AceType::MakeRefPtr<TextInputConnectionImpl>(client, taskExecutor, config);
-    TextInputClientHandler::GetInstance().SetCurrentConnection(connection);
-    return connection;
+RefPtr<TextInputConnection>
+TextInputPlugin::Attach(const WeakPtr<TextInputClient> &client,
+                        const TextInputConfiguration &config,
+                        const RefPtr<TaskExecutor> &taskExecutor,
+                        int32_t instanceId) {
+  LOGE("vail->iOSTxtInput::Attach");
+  auto connection = AceType::MakeRefPtr<TextInputConnectionImpl>(
+      client, taskExecutor, config);
+  TextInputClientHandler::GetInstance().SetCurrentConnection(connection);
+  return connection;
 }
 
 } // namespace OHOS::Ace::Platform

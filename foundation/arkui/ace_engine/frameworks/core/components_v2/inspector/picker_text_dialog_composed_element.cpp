@@ -21,77 +21,79 @@
 
 namespace OHOS::Ace::V2 {
 namespace {
-const std::unordered_map<std::string,
-    std::function<std::string(const PickerTextDialogComposedElement&)>> CREATE_JSON_MAP {
-    { "show", [](const PickerTextDialogComposedElement& inspector) { return inspector.GetShow(); } },
-};
+const std::unordered_map<
+    std::string,
+    std::function<std::string(const PickerTextDialogComposedElement &)>>
+    CREATE_JSON_MAP{
+        {"show",
+         [](const PickerTextDialogComposedElement &inspector) {
+           return inspector.GetShow();
+         }},
+    };
 }
 
-void PickerTextDialogComposedElement::Dump()
-{
-    InspectorComposedElement::Dump();
-    DumpLog::GetInstance().AddDesc(std::string("show: ").append(GetShow()));
+void PickerTextDialogComposedElement::Dump() {
+  InspectorComposedElement::Dump();
+  DumpLog::GetInstance().AddDesc(std::string("show: ").append(GetShow()));
 }
 
-std::unique_ptr<JsonValue> PickerTextDialogComposedElement::ToJsonObject() const
-{
-    auto resultJson = InspectorComposedElement::ToJsonObject();
-    for (const auto& value : CREATE_JSON_MAP) {
-        resultJson->Put(value.first.c_str(), value.second(*this).c_str());
-    }
-    return resultJson;
+std::unique_ptr<JsonValue>
+PickerTextDialogComposedElement::ToJsonObject() const {
+  auto resultJson = InspectorComposedElement::ToJsonObject();
+  for (const auto &value : CREATE_JSON_MAP) {
+    resultJson->Put(value.first.c_str(), value.second(*this).c_str());
+  }
+  return resultJson;
 }
 
-std::string PickerTextDialogComposedElement::GetShow() const
-{
-    auto jsonValue = JsonUtil::Create(true);
-    auto jsonShow = JsonUtil::Create(true);
-    jsonValue->Put("range", GetRange());
-    jsonValue->Put("selected", GetSelected().c_str());
-    jsonValue->Put("defaultPickerItemHeight", GetDefaultPickerItemHeight().c_str());
-    jsonShow->Put("show", jsonValue);
-    return jsonShow->ToString();
+std::string PickerTextDialogComposedElement::GetShow() const {
+  auto jsonValue = JsonUtil::Create(true);
+  auto jsonShow = JsonUtil::Create(true);
+  jsonValue->Put("range", GetRange());
+  jsonValue->Put("selected", GetSelected().c_str());
+  jsonValue->Put("defaultPickerItemHeight",
+                 GetDefaultPickerItemHeight().c_str());
+  jsonShow->Put("show", jsonValue);
+  return jsonShow->ToString();
 }
 
-std::string PickerTextDialogComposedElement::GetDefaultPickerItemHeight() const
-{
-    auto render = GetRenderPickerBase();
-    if (render) {
-        return render->GetColumnHeight().ToString();
-    }
-    return "";
+std::string
+PickerTextDialogComposedElement::GetDefaultPickerItemHeight() const {
+  auto render = GetRenderPickerBase();
+  if (render) {
+    return render->GetColumnHeight().ToString();
+  }
+  return "";
 }
 
-std::string PickerTextDialogComposedElement::GetSelected() const
-{
-    auto render = GetRenderPickerBase();
-    if (render) {
-        return std::to_string(render->GetSelected());
-    }
-    return "0";
+std::string PickerTextDialogComposedElement::GetSelected() const {
+  auto render = GetRenderPickerBase();
+  if (render) {
+    return std::to_string(render->GetSelected());
+  }
+  return "0";
 }
 
-std::unique_ptr<JsonValue> PickerTextDialogComposedElement::GetRange() const
-{
-    auto render = GetRenderPickerBase();
-    auto jsonRange = JsonUtil::CreateArray(true);
-    if (render) {
-        auto range = render->GetRange();
-        for (size_t i = 0; i < range.size(); i++) {
-            auto index = std::to_string(i);
-            jsonRange->Put(index.c_str(), range[i].c_str());
-        }
-        return jsonRange;
+std::unique_ptr<JsonValue> PickerTextDialogComposedElement::GetRange() const {
+  auto render = GetRenderPickerBase();
+  auto jsonRange = JsonUtil::CreateArray(true);
+  if (render) {
+    auto range = render->GetRange();
+    for (size_t i = 0; i < range.size(); i++) {
+      auto index = std::to_string(i);
+      jsonRange->Put(index.c_str(), range[i].c_str());
     }
     return jsonRange;
+  }
+  return jsonRange;
 }
 
-RefPtr<RenderPickerBase> PickerTextDialogComposedElement::GetRenderPickerBase() const
-{
-    auto node = GetInspectorNode(PickerBaseElement::TypeId());
-    if (node) {
-        return AceType::DynamicCast<RenderPickerBase>(node);
-    }
-    return nullptr;
+RefPtr<RenderPickerBase>
+PickerTextDialogComposedElement::GetRenderPickerBase() const {
+  auto node = GetInspectorNode(PickerBaseElement::TypeId());
+  if (node) {
+    return AceType::DynamicCast<RenderPickerBase>(node);
+  }
+  return nullptr;
 }
 } // namespace OHOS::Ace::V2

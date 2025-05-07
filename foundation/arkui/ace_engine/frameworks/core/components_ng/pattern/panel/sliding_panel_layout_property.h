@@ -27,61 +27,70 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT SlidingPanelLayoutProperty : public LayoutProperty {
-    DECLARE_ACE_TYPE(SlidingPanelLayoutProperty, LayoutProperty);
+  DECLARE_ACE_TYPE(SlidingPanelLayoutProperty, LayoutProperty);
 
 public:
-    SlidingPanelLayoutProperty() = default;
+  SlidingPanelLayoutProperty() = default;
 
-    ~SlidingPanelLayoutProperty() override = default;
+  ~SlidingPanelLayoutProperty() override = default;
 
-    RefPtr<LayoutProperty> Clone() const override
-    {
-        auto value = MakeRefPtr<SlidingPanelLayoutProperty>();
-        value->LayoutProperty::UpdateLayoutProperty(DynamicCast<LayoutProperty>(this));
-        value->propPanelType_ = ClonePanelType();
-        value->propPanelMode_ = ClonePanelMode();
-        value->propHasDragBar_ = CloneHasDragBar();
-        value->propCustomHeight_ = CloneCustomHeight();
-        value->propMiniHeight_ = CloneMiniHeight();
-        value->propHalfHeight_ = CloneHalfHeight();
-        value->propFullHeight_ = CloneFullHeight();
-        value->propIsShow_ = CloneIsShow();
-        value->propShowCloseIcon_ = CloneShowCloseIcon();
-        value->propBackgroundColor_ = CloneBackgroundColor();
-        value->propBackgroundMask_ = CloneBackgroundMask();
-        return value;
-    }
+  RefPtr<LayoutProperty> Clone() const override {
+    auto value = MakeRefPtr<SlidingPanelLayoutProperty>();
+    value->LayoutProperty::UpdateLayoutProperty(
+        DynamicCast<LayoutProperty>(this));
+    value->propPanelType_ = ClonePanelType();
+    value->propPanelMode_ = ClonePanelMode();
+    value->propHasDragBar_ = CloneHasDragBar();
+    value->propCustomHeight_ = CloneCustomHeight();
+    value->propMiniHeight_ = CloneMiniHeight();
+    value->propHalfHeight_ = CloneHalfHeight();
+    value->propFullHeight_ = CloneFullHeight();
+    value->propIsShow_ = CloneIsShow();
+    value->propShowCloseIcon_ = CloneShowCloseIcon();
+    value->propBackgroundColor_ = CloneBackgroundColor();
+    value->propBackgroundMask_ = CloneBackgroundMask();
+    return value;
+  }
 
-    void Reset() override
-    {
-        LayoutProperty::Reset();
-        ResetPanelType();
-        ResetPanelMode();
-        ResetHasDragBar();
-        ResetCustomHeight();
-        ResetMiniHeight();
-        ResetHalfHeight();
-        ResetFullHeight();
-        ResetIsShow();
-        ResetShowCloseIcon();
-        ResetBackgroundColor();
-        ResetBackgroundMask();
-    }
+  void Reset() override {
+    LayoutProperty::Reset();
+    ResetPanelType();
+    ResetPanelMode();
+    ResetHasDragBar();
+    ResetCustomHeight();
+    ResetMiniHeight();
+    ResetHalfHeight();
+    ResetFullHeight();
+    ResetIsShow();
+    ResetShowCloseIcon();
+    ResetBackgroundColor();
+    ResetBackgroundMask();
+  }
 
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(PanelType, PanelType, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(PanelMode, PanelMode, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(HasDragBar, bool, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(CustomHeight, CalcDimension, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(MiniHeight, Dimension, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(HalfHeight, Dimension, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(FullHeight, Dimension, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(IsShow, bool, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ShowCloseIcon, bool, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(BackgroundColor, Color, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(BackgroundMask, Color, PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(PanelType, PanelType,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(PanelMode, PanelMode,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(HasDragBar, bool,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(CustomHeight, CalcDimension,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(MiniHeight, Dimension,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(HalfHeight, Dimension,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(FullHeight, Dimension,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(IsShow, bool, PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ShowCloseIcon, bool,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(BackgroundColor, Color,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(BackgroundMask, Color,
+                                         PROPERTY_UPDATE_RENDER);
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(SlidingPanelLayoutProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(SlidingPanelLayoutProperty);
 };
 } // namespace OHOS::Ace::NG
 

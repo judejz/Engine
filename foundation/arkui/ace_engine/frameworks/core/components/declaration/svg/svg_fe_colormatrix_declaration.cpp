@@ -23,35 +23,41 @@ namespace OHOS::Ace {
 
 using namespace Framework;
 
-void SvgFeColorMatrixDeclaration::InitSpecialized()
-{
-    AddSpecializedAttribute(DeclarationConstants::DEFAULT_SVG_FE_COLORMATRIX_ATTR);
+void SvgFeColorMatrixDeclaration::InitSpecialized() {
+  AddSpecializedAttribute(
+      DeclarationConstants::DEFAULT_SVG_FE_COLORMATRIX_ATTR);
 }
 
-void SvgFeColorMatrixDeclaration::InitializeStyle()
-{
-    // self attribute must be initialized first. Otherwise, may be initialized as a base attribute.
-    MaybeResetAttribute<SvgFeColorMatrixAttribute>(AttributeTag::SPECIALIZED_ATTR);
+void SvgFeColorMatrixDeclaration::InitializeStyle() {
+  // self attribute must be initialized first. Otherwise, may be initialized as
+  // a base attribute.
+  MaybeResetAttribute<SvgFeColorMatrixAttribute>(
+      AttributeTag::SPECIALIZED_ATTR);
 }
 
-bool SvgFeColorMatrixDeclaration::SetSpecializedValue(const std::pair<std::string, std::string>& attr)
-{
-    static const LinearMapNode<void (*)(const std::string&, SvgFeColorMatrixDeclaration&)> attrs[] = {
-        { DOM_SVG_FE_TYPE,
-            [](const std::string& val, SvgFeColorMatrixDeclaration& declaration) {
-                declaration.SetType(val);
-            } },
-        { DOM_SVG_FE_VALUES,
-            [](const std::string& val, SvgFeColorMatrixDeclaration& declaration) {
-                declaration.SetValues(val);
-            } },
-    };
-    auto attrIter = BinarySearchFindIndex(attrs, ArraySize(attrs), attr.first.c_str());
-    if (attrIter != -1) {
-        attrs[attrIter].value(attr.second, *this);
-        return true;
-    }
-    return SvgFeDeclaration::SetSpecializedValue(attr);
+bool SvgFeColorMatrixDeclaration::SetSpecializedValue(
+    const std::pair<std::string, std::string> &attr) {
+  static const LinearMapNode<void (*)(const std::string &,
+                                      SvgFeColorMatrixDeclaration &)>
+      attrs[] = {
+          {DOM_SVG_FE_TYPE,
+           [](const std::string &val,
+              SvgFeColorMatrixDeclaration &declaration) {
+             declaration.SetType(val);
+           }},
+          {DOM_SVG_FE_VALUES,
+           [](const std::string &val,
+              SvgFeColorMatrixDeclaration &declaration) {
+             declaration.SetValues(val);
+           }},
+      };
+  auto attrIter =
+      BinarySearchFindIndex(attrs, ArraySize(attrs), attr.first.c_str());
+  if (attrIter != -1) {
+    attrs[attrIter].value(attr.second, *this);
+    return true;
+  }
+  return SvgFeDeclaration::SetSpecializedValue(attr);
 }
 
 } // namespace OHOS::Ace

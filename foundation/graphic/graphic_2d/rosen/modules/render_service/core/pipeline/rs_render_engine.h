@@ -22,31 +22,40 @@ namespace OHOS {
 namespace Rosen {
 class RSRenderEngine : public RSBaseRenderEngine {
 public:
-    RSRenderEngine() = default;
-    ~RSRenderEngine() noexcept = default;
-    RSRenderEngine(const RSRenderEngine&) = delete;
-    void operator=(const RSRenderEngine&) = delete;
+  RSRenderEngine() = default;
+  ~RSRenderEngine() noexcept = default;
+  RSRenderEngine(const RSRenderEngine &) = delete;
+  void operator=(const RSRenderEngine &) = delete;
 
-    void DrawSurfaceNodeWithParams(RSPaintFilterCanvas& canvas, RSSurfaceRenderNode& node, BufferDrawParam& params,
-        PreProcessFunc preProcess, PostProcessFunc postProcess) override;
-    void DrawLayers(RSPaintFilterCanvas& canvas, const std::vector<LayerInfoPtr>& layers, bool forceCPU,
-        const ScreenInfo& screenInfo = {}) override;
-    void DrawUIFirstCacheWithParams(RSPaintFilterCanvas& canvas, BufferDrawParam& params) override {}
+  void DrawSurfaceNodeWithParams(RSPaintFilterCanvas &canvas,
+                                 RSSurfaceRenderNode &node,
+                                 BufferDrawParam &params,
+                                 PreProcessFunc preProcess,
+                                 PostProcessFunc postProcess) override;
+  void DrawLayers(RSPaintFilterCanvas &canvas,
+                  const std::vector<LayerInfoPtr> &layers, bool forceCPU,
+                  const ScreenInfo &screenInfo = {}) override;
+  void DrawUIFirstCacheWithParams(RSPaintFilterCanvas &canvas,
+                                  BufferDrawParam &params) override {}
 
 private:
-    void DrawWithParams(RSPaintFilterCanvas& canvas, BufferDrawParam& params,
-        PreProcessFunc preProcess = nullptr, PostProcessFunc postProcess = nullptr);
+  void DrawWithParams(RSPaintFilterCanvas &canvas, BufferDrawParam &params,
+                      PreProcessFunc preProcess = nullptr,
+                      PostProcessFunc postProcess = nullptr);
 
-    static void RSSurfaceNodeCommonPreProcess(RSSurfaceRenderNode& node, RSPaintFilterCanvas& canvas,
-        BufferDrawParam& params);
-    static void RSSurfaceNodeCommonPostProcess(RSSurfaceRenderNode& node, RSPaintFilterCanvas& canvas,
-        BufferDrawParam& params);
+  static void RSSurfaceNodeCommonPreProcess(RSSurfaceRenderNode &node,
+                                            RSPaintFilterCanvas &canvas,
+                                            BufferDrawParam &params);
+  static void RSSurfaceNodeCommonPostProcess(RSSurfaceRenderNode &node,
+                                             RSPaintFilterCanvas &canvas,
+                                             BufferDrawParam &params);
 
-    // These 2 functions can only be called in DrawLayers().
-    void ClipHoleForLayer(RSPaintFilterCanvas& canvas, RSSurfaceRenderNode& node);
-    void DrawSurfaceNode(RSPaintFilterCanvas& canvas, RSSurfaceRenderNode& node, bool forceCPU = false);
+  // These 2 functions can only be called in DrawLayers().
+  void ClipHoleForLayer(RSPaintFilterCanvas &canvas, RSSurfaceRenderNode &node);
+  void DrawSurfaceNode(RSPaintFilterCanvas &canvas, RSSurfaceRenderNode &node,
+                       bool forceCPU = false);
 
-    void SetColorFilterModeToPaint(Drawing::Brush& paint);
+  void SetColorFilterModeToPaint(Drawing::Brush &paint);
 };
 } // namespace Rosen
 } // namespace OHOS

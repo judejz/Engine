@@ -28,95 +28,95 @@
 namespace OHOS::Ace::Framework {
 
 class DOMDiv : public DOMNode {
-    DECLARE_ACE_TYPE(DOMDiv, DOMNode);
+  DECLARE_ACE_TYPE(DOMDiv, DOMNode);
 
 public:
-    DOMDiv(NodeId nodeId, const std::string& nodeName);
-    ~DOMDiv() override = default;
+  DOMDiv(NodeId nodeId, const std::string &nodeName);
+  ~DOMDiv() override = default;
 
-    FlexDirection GetFlexDirection() const
-    {
-        return flexDirection_;
-    };
+  FlexDirection GetFlexDirection() const { return flexDirection_; };
 
-    const RefPtr<ScrollComponent>& GetScrollComponent() const override
-    {
-        return scroll_;
-    }
+  const RefPtr<ScrollComponent> &GetScrollComponent() const override {
+    return scroll_;
+  }
 
-    RefPtr<Component> GetSpecializedComponent() override;
-    void AdjustSpecialParamInLiteMode() override;
+  RefPtr<Component> GetSpecializedComponent() override;
+  void AdjustSpecialParamInLiteMode() override;
 
 protected:
-    void OnMounted(const RefPtr<DOMNode>& parentNode) override;
-    void OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot) override;
-    void OnChildNodeRemoved(const RefPtr<DOMNode>& child) override;
-    bool SetSpecializedStyle(const std::pair<std::string, std::string>& style) override;
-    void PrepareSpecializedComponent() override;
-    void CompositeComponents() override;
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    bool AddSpecializedEvent(int32_t pageId, const std::string& event) override;
+  void OnMounted(const RefPtr<DOMNode> &parentNode) override;
+  void OnChildNodeAdded(const RefPtr<DOMNode> &child, int32_t slot) override;
+  void OnChildNodeRemoved(const RefPtr<DOMNode> &child) override;
+  bool SetSpecializedStyle(
+      const std::pair<std::string, std::string> &style) override;
+  void PrepareSpecializedComponent() override;
+  void CompositeComponents() override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  bool AddSpecializedEvent(int32_t pageId, const std::string &event) override;
 
-    RefPtr<FlexComponent> flexChild_;
-    RefPtr<WrapComponent> wrapChild_;
-    std::string direction_ { DOM_FLEX_ROW };
+  RefPtr<FlexComponent> flexChild_;
+  RefPtr<WrapComponent> wrapChild_;
+  std::string direction_{DOM_FLEX_ROW};
 
 private:
-    enum class AxisAlign {
-        START = 0,
-        CENTER = 1,
-        END = 2,
-    };
+  enum class AxisAlign {
+    START = 0,
+    CENTER = 1,
+    END = 2,
+  };
 
-    static Alignment ComputeFlexAlign(FlexAlign flexMainAlign, FlexAlign flexCrossAlign, bool isColumn, bool isRtl);
-    void CreateOrUpdateGrid();
-    void CreateOrUpdateGridItem();
-    void CreateOrUpdateFlex();
-    void CreateOrUpdateWrap();
-    void SetBoxWidthFlex(bool isHorizontal) const;
-    void SetRootBoxHeight() const;
-    void SetFlexHeight(FlexAlign flexMainAlign);
-    void SetCardThemeAttrs();
-    void InitScrollBar();
-    void SetSpecializedOverflow();
+  static Alignment ComputeFlexAlign(FlexAlign flexMainAlign,
+                                    FlexAlign flexCrossAlign, bool isColumn,
+                                    bool isRtl);
+  void CreateOrUpdateGrid();
+  void CreateOrUpdateGridItem();
+  void CreateOrUpdateFlex();
+  void CreateOrUpdateWrap();
+  void SetBoxWidthFlex(bool isHorizontal) const;
+  void SetRootBoxHeight() const;
+  void SetFlexHeight(FlexAlign flexMainAlign);
+  void SetCardThemeAttrs();
+  void InitScrollBar();
+  void SetSpecializedOverflow();
 
-    bool isFlexWrap_ = false;
-    std::string justifyContent_ { DOM_JUSTIFY_CONTENT_START };
-    std::string alignItems_ { DOM_ALIGN_ITEMS_STRETCH };
-    std::string alignContent_ { DOM_ALIGN_CONTENT_START };
+  bool isFlexWrap_ = false;
+  std::string justifyContent_{DOM_JUSTIFY_CONTENT_START};
+  std::string alignItems_{DOM_ALIGN_ITEMS_STRETCH};
+  std::string alignContent_{DOM_ALIGN_CONTENT_START};
 
-    // Wrap's variables
-    double spacing_ = 0.0;
-    double contentSpacing_ = 0.0;
+  // Wrap's variables
+  double spacing_ = 0.0;
+  double contentSpacing_ = 0.0;
 
-    // flex properties.
-    FlexDirection flexDirection_ = FlexDirection::ROW;
-    TextDirection textDirection_ = TextDirection::LTR;
+  // flex properties.
+  FlexDirection flexDirection_ = FlexDirection::ROW;
+  TextDirection textDirection_ = TextDirection::LTR;
 
-    // for grid layout
-    std::string columnsArgs_;
-    std::string rowsArgs_;
-    Dimension columnGap_ = 0.0_px;
-    Dimension rowGap_ = 0.0_px;
+  // for grid layout
+  std::string columnsArgs_;
+  std::string rowsArgs_;
+  Dimension columnGap_ = 0.0_px;
+  Dimension rowGap_ = 0.0_px;
 
-    // for grid layout item
-    int32_t columnStart_ = -1;
-    int32_t columnEnd_ = -1;
-    int32_t rowStart_ = -1;
-    int32_t rowEnd_ = -1;
+  // for grid layout item
+  int32_t columnStart_ = -1;
+  int32_t columnEnd_ = -1;
+  int32_t rowStart_ = -1;
+  int32_t rowEnd_ = -1;
 
-    // for scroll reaching the edge event
-    EventMarker onReachStart_;
-    EventMarker onReachEnd_;
-    EventMarker onReachTop_;
-    EventMarker onReachBottom_;
+  // for scroll reaching the edge event
+  EventMarker onReachStart_;
+  EventMarker onReachEnd_;
+  EventMarker onReachTop_;
+  EventMarker onReachBottom_;
 
-    RefPtr<ScrollComponent> scroll_;
-    RefPtr<GridLayoutComponent> grid_;
-    RefPtr<GridLayoutItemComponent> gridItem_;
-    RefPtr<CardTheme> cardTheme_;
-    bool isCardBlur_ = false;
-    bool isCard_ = false;
+  RefPtr<ScrollComponent> scroll_;
+  RefPtr<GridLayoutComponent> grid_;
+  RefPtr<GridLayoutItemComponent> gridItem_;
+  RefPtr<CardTheme> cardTheme_;
+  bool isCardBlur_ = false;
+  bool isCard_ = false;
 };
 
 } // namespace OHOS::Ace::Framework

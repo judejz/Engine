@@ -21,44 +21,48 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-DeleteCustomDNSRuleContext::DeleteCustomDNSRuleContext(napi_env env, EventManager *manager)
+DeleteCustomDNSRuleContext::DeleteCustomDNSRuleContext(napi_env env,
+                                                       EventManager *manager)
     : BaseContext(env, manager) {}
 
-bool DeleteCustomDNSRuleContext::CheckParamsType(napi_value *params, size_t paramsCount)
-{
-    if (paramsCount == PARAM_JUST_OPTIONS) {
-        return NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) == napi_string;
-    }
+bool DeleteCustomDNSRuleContext::CheckParamsType(napi_value *params,
+                                                 size_t paramsCount) {
+  if (paramsCount == PARAM_JUST_OPTIONS) {
+    return NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) ==
+           napi_string;
+  }
 
-    if (paramsCount == PARAM_OPTIONS_AND_CALLBACK) {
-        if (NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) == napi_string &&
-            NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) == napi_function) {
-            return true;
-        }
-        if (NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) == napi_function) {
-            SetCallback(params[paramsCount - 1]);
-        }
+  if (paramsCount == PARAM_OPTIONS_AND_CALLBACK) {
+    if (NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) == napi_string &&
+        NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) ==
+            napi_function) {
+      return true;
     }
-    return false;
+    if (NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) ==
+        napi_function) {
+      SetCallback(params[paramsCount - 1]);
+    }
+  }
+  return false;
 }
 
-void DeleteCustomDNSRuleContext::ParseParams(napi_value *params, size_t paramsCount)
-{
-    if (!CheckParamsType(params, paramsCount)) {
-        NETMANAGER_BASE_LOGE("check params type failed");
-        SetNeedThrowException(true);
-        SetErrorCode(NETMANAGER_ERR_PARAMETER_ERROR);
-        return;
-    }
+void DeleteCustomDNSRuleContext::ParseParams(napi_value *params,
+                                             size_t paramsCount) {
+  if (!CheckParamsType(params, paramsCount)) {
+    NETMANAGER_BASE_LOGE("check params type failed");
+    SetNeedThrowException(true);
+    SetErrorCode(NETMANAGER_ERR_PARAMETER_ERROR);
+    return;
+  }
 
-    host_ = NapiUtils::GetStringFromValueUtf8(GetEnv(), params[ARG_INDEX_0]);
+  host_ = NapiUtils::GetStringFromValueUtf8(GetEnv(), params[ARG_INDEX_0]);
 
-    if (paramsCount == PARAM_OPTIONS_AND_CALLBACK) {
-        SetParseOK(SetCallback(params[ARG_INDEX_1]) == napi_ok);
-        return;
-    }
+  if (paramsCount == PARAM_OPTIONS_AND_CALLBACK) {
+    SetParseOK(SetCallback(params[ARG_INDEX_1]) == napi_ok);
+    return;
+  }
 
-    SetParseOK(true);
+  SetParseOK(true);
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

@@ -21,12 +21,15 @@
 namespace OHOS::Ace::NG {
 class ACE_EXPORT AlertDialogModelNG : public OHOS::Ace::AlertDialogModel {
 public:
-    void SetParseButtonObj(std::function<void()>&& eventFuncImpl, ButtonInfo& buttonInfo, DialogProperties& arg,
-        const std::string& property) override;
-    void SetOnCancel(std::function<void()>&& eventFunc, DialogProperties& arg) override;
-    void SetShowDialog(const DialogProperties& arg) override;
-    void SetOnWillDismiss(std::function<void(const int32_t& info)>&& onWillDismissFunc,
-        DialogProperties& arg) override;
+  void SetParseButtonObj(std::function<void()> &&eventFuncImpl,
+                         ButtonInfo &buttonInfo, DialogProperties &arg,
+                         const std::string &property) override;
+  void SetOnCancel(std::function<void()> &&eventFunc,
+                   DialogProperties &arg) override;
+  void SetShowDialog(const DialogProperties &arg) override;
+  void
+  SetOnWillDismiss(std::function<void(const int32_t &info)> &&onWillDismissFunc,
+                   DialogProperties &arg) override;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_DIALOG_FORM_FORM_MODEL_NG_H

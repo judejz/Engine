@@ -30,63 +30,54 @@ namespace OHOS::Ace::NG {
 class LayoutWrapper;
 
 class LayoutWrapperBuilder : public AceType {
-    DECLARE_ACE_TYPE(LayoutWrapperBuilder, AceType)
+  DECLARE_ACE_TYPE(LayoutWrapperBuilder, AceType)
 public:
-    LayoutWrapperBuilder() = default;
-    ~LayoutWrapperBuilder() override = default;
+  LayoutWrapperBuilder() = default;
+  ~LayoutWrapperBuilder() override = default;
 
-    RefPtr<LayoutWrapper> GetOrCreateWrapperByIndex(int32_t index);
+  RefPtr<LayoutWrapper> GetOrCreateWrapperByIndex(int32_t index);
 
-    virtual const std::list<RefPtr<LayoutWrapper>>& GetCachedChildLayoutWrapper() = 0;
+  virtual const std::list<RefPtr<LayoutWrapper>> &
+  GetCachedChildLayoutWrapper() = 0;
 
-    const std::list<RefPtr<LayoutWrapper>>& ExpandAllChildWrappers();
+  const std::list<RefPtr<LayoutWrapper>> &ExpandAllChildWrappers();
 
-    void RemoveAllChildInRenderTree();
+  void RemoveAllChildInRenderTree();
 
-    int32_t GetTotalCount()
-    {
-        return OnGetTotalCount();
-    }
+  int32_t GetTotalCount() { return OnGetTotalCount(); }
 
-    void SetStartIndex(int32_t startIndex)
-    {
-        startIndex_ = startIndex;
-    }
+  void SetStartIndex(int32_t startIndex) { startIndex_ = startIndex; }
 
-    int32_t GetStartIndex() const
-    {
-        return startIndex_;
-    }
+  int32_t GetStartIndex() const { return startIndex_; }
 
-    void SetCacheCount(int32_t cacheCount, const std::optional<LayoutConstraintF>& itemConstraint = std::nullopt)
-    {
-        cacheCount_ = cacheCount < 0 ? 1 : cacheCount;
-        itemConstraint_ = itemConstraint;
-    }
+  void SetCacheCount(
+      int32_t cacheCount,
+      const std::optional<LayoutConstraintF> &itemConstraint = std::nullopt) {
+    cacheCount_ = cacheCount < 0 ? 1 : cacheCount;
+    itemConstraint_ = itemConstraint;
+  }
 
-    void SetLongPredictTask()
-    {
-        useLongPredictTask_ = true;
-    }
+  void SetLongPredictTask() { useLongPredictTask_ = true; }
 
-    virtual void SwapDirtyAndUpdateBuildCache() {}
+  virtual void SwapDirtyAndUpdateBuildCache() {}
 
-    virtual void AdjustGridOffset() {}
+  virtual void AdjustGridOffset() {}
 
 protected:
-    virtual int32_t OnGetTotalCount() = 0;
-    virtual RefPtr<LayoutWrapper> OnGetOrCreateWrapperByIndex(int32_t index) = 0;
-    virtual const std::list<RefPtr<LayoutWrapper>>& OnExpandChildLayoutWrapper() = 0;
+  virtual int32_t OnGetTotalCount() = 0;
+  virtual RefPtr<LayoutWrapper> OnGetOrCreateWrapperByIndex(int32_t index) = 0;
+  virtual const std::list<RefPtr<LayoutWrapper>> &
+  OnExpandChildLayoutWrapper() = 0;
 
-    std::unordered_map<int32_t, RefPtr<LayoutWrapper>> wrapperMap_;
+  std::unordered_map<int32_t, RefPtr<LayoutWrapper>> wrapperMap_;
 
-    std::optional<LayoutConstraintF> itemConstraint_;
-    bool useLongPredictTask_ = false;
+  std::optional<LayoutConstraintF> itemConstraint_;
+  bool useLongPredictTask_ = false;
 
-    int32_t startIndex_ = 0;
-    int32_t cacheCount_ = 0;
+  int32_t startIndex_ = 0;
+  int32_t cacheCount_ = 0;
 
-    ACE_DISALLOW_COPY_AND_MOVE(LayoutWrapperBuilder);
+  ACE_DISALLOW_COPY_AND_MOVE(LayoutWrapperBuilder);
 };
 
 } // namespace OHOS::Ace::NG

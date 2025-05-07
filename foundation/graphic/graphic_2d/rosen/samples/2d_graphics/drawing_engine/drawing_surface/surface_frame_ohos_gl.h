@@ -19,24 +19,26 @@
 #include "EGL/egl.h"
 #include "EGL/eglext.h"
 
-#include <surface.h>
-#include "surface_type.h"
 #include "surface_frame.h"
 #include "surface_frame_ohos.h"
+#include "surface_type.h"
+#include <surface.h>
 
 namespace OHOS {
 namespace Rosen {
 class SurfaceFrameOhosGl : public SurfaceFrameOhos {
 public:
-    SurfaceFrameOhosGl(int32_t width, int32_t height);
-    ~SurfaceFrameOhosGl() override;
-    void SetDamageRegion(int32_t left, int32_t top, int32_t width, int32_t height) override {};
-    void SetSurface(EGLSurface surface);
-    void SetColorSpace(GraphicColorGamut colorSpace) override;
-    GraphicColorGamut GetColorSpace() const override;
+  SurfaceFrameOhosGl(int32_t width, int32_t height);
+  ~SurfaceFrameOhosGl() override;
+  void SetDamageRegion(int32_t left, int32_t top, int32_t width,
+                       int32_t height) override{};
+  void SetSurface(EGLSurface surface);
+  void SetColorSpace(GraphicColorGamut colorSpace) override;
+  GraphicColorGamut GetColorSpace() const override;
+
 private:
-    EGLSurface eglSurface_;
-    GraphicColorGamut colorSpace_;
+  EGLSurface eglSurface_;
+  GraphicColorGamut colorSpace_;
 };
 } // namespace Rosen
 } // namespace OHOS

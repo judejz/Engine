@@ -18,20 +18,20 @@
 #include "frameworks/bridge/common/utils/utils.h"
 
 namespace OHOS::Ace::Framework {
-InspectListItem::InspectListItem(NodeId nodeId, const std::string& nodeName) : InspectNode(nodeId, nodeName) {}
+InspectListItem::InspectListItem(NodeId nodeId, const std::string &nodeName)
+    : InspectNode(nodeId, nodeName) {}
 
-void InspectListItem::PackAttrAndStyle()
-{
-    // add for the attrs
-    attrs_.insert(std::make_pair("type", "default"));
-    attrs_.insert(std::make_pair("primary", "false"));
-    attrs_.insert(std::make_pair("sticky", "none"));
-    attrs_.insert(std::make_pair("stickyradius", "1000px"));
-    attrs_.insert(std::make_pair("clickeffect", "true"));
-    attrs_.insert(std::make_pair("disabled", "false"));
-    attrs_.insert(std::make_pair("focusable", "true"));
+void InspectListItem::PackAttrAndStyle() {
+  // add for the attrs
+  attrs_.insert(std::make_pair("type", "default"));
+  attrs_.insert(std::make_pair("primary", "false"));
+  attrs_.insert(std::make_pair("sticky", "none"));
+  attrs_.insert(std::make_pair("stickyradius", "1000px"));
+  attrs_.insert(std::make_pair("clickeffect", "true"));
+  attrs_.insert(std::make_pair("disabled", "false"));
+  attrs_.insert(std::make_pair("focusable", "true"));
 
-    // add for the styles
-    styles_.insert(std::make_pair("column-span", "1"));
+  // add for the styles
+  styles_.insert(std::make_pair("column-span", "1"));
 }
 } // namespace OHOS::Ace::Framework

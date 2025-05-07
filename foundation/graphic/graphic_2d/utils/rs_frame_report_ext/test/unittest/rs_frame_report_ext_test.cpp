@@ -24,10 +24,10 @@ using namespace testing::ext;
 
 class RsFrameReportExtTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RsFrameReportExtTest::SetUpTestCase() {}
@@ -41,10 +41,9 @@ void RsFrameReportExtTest::TearDown() {}
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RsFrameReportExtTest, Init001, Function | MediumTest | Level2)
-{
-    OHOS::Rosen::RsFrameReportExt rsFrameReportExt_;
-    rsFrameReportExt_.Init();
+HWTEST_F(RsFrameReportExtTest, Init001, Function | MediumTest | Level2) {
+  OHOS::Rosen::RsFrameReportExt rsFrameReportExt_;
+  rsFrameReportExt_.Init();
 }
 
 /**
@@ -53,10 +52,9 @@ HWTEST_F(RsFrameReportExtTest, Init001, Function | MediumTest | Level2)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RsFrameReportExtTest, GetEnable001, Function | MediumTest | Level2)
-{
-    OHOS::Rosen::RsFrameReportExt rsFrameReportExt_;
-    rsFrameReportExt_.GetEnable();
+HWTEST_F(RsFrameReportExtTest, GetEnable001, Function | MediumTest | Level2) {
+  OHOS::Rosen::RsFrameReportExt rsFrameReportExt_;
+  rsFrameReportExt_.GetEnable();
 }
 
 /**
@@ -65,10 +63,10 @@ HWTEST_F(RsFrameReportExtTest, GetEnable001, Function | MediumTest | Level2)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RsFrameReportExtTest, HandleSwapBuffer001, Function | MediumTest | Level2)
-{
-    OHOS::Rosen::RsFrameReportExt rsFrameReportExt_;
-    rsFrameReportExt_.HandleSwapBuffer();
+HWTEST_F(RsFrameReportExtTest, HandleSwapBuffer001,
+         Function | MediumTest | Level2) {
+  OHOS::Rosen::RsFrameReportExt rsFrameReportExt_;
+  rsFrameReportExt_.HandleSwapBuffer();
 }
 
 /**
@@ -77,10 +75,10 @@ HWTEST_F(RsFrameReportExtTest, HandleSwapBuffer001, Function | MediumTest | Leve
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RsFrameReportExtTest, RequestNextVSync001, Function | MediumTest | Level2)
-{
-    OHOS::Rosen::RsFrameReportExt rsFrameReportExt_;
-    rsFrameReportExt_.RequestNextVSync();
+HWTEST_F(RsFrameReportExtTest, RequestNextVSync001,
+         Function | MediumTest | Level2) {
+  OHOS::Rosen::RsFrameReportExt rsFrameReportExt_;
+  rsFrameReportExt_.RequestNextVSync();
 }
 
 /**
@@ -89,10 +87,10 @@ HWTEST_F(RsFrameReportExtTest, RequestNextVSync001, Function | MediumTest | Leve
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RsFrameReportExtTest, ReceiveVSync001, Function | MediumTest | Level2)
-{
-    OHOS::Rosen::RsFrameReportExt rsFrameReportExt_;
-    rsFrameReportExt_.ReceiveVSync();
+HWTEST_F(RsFrameReportExtTest, ReceiveVSync001,
+         Function | MediumTest | Level2) {
+  OHOS::Rosen::RsFrameReportExt rsFrameReportExt_;
+  rsFrameReportExt_.ReceiveVSync();
 }
 } // namespace Rosen
 } // namespace OHOS

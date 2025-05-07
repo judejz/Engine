@@ -25,59 +25,54 @@ class ScopedTrace;
 
 class Trace {
 public:
-    /*
-     * @brief This method will be called when the scope trace starts.
-     * @param proc The process name for scope tracking.
-     */
-    static void Start(const std::string &proc);
+  /*
+   * @brief This method will be called when the scope trace starts.
+   * @param proc The process name for scope tracking.
+   */
+  static void Start(const std::string &proc);
 
-    /*
-     * @brief End the scope tracking
-     */
-    static void Finish();
+  /*
+   * @brief End the scope tracking
+   */
+  static void Finish();
 
-    /*
-     * @brief Append the count of key to trace content.
-     * @param key The proc what you what appned that counts to trace content
-     * @param val The count of the key
-     */
-    static void Count(const std::string &key, int val);
+  /*
+   * @brief Append the count of key to trace content.
+   * @param key The proc what you what appned that counts to trace content
+   * @param val The count of the key
+   */
+  static void Count(const std::string &key, int val);
 
-    /*
-     * @brief Disable the trace
-     */
-    static void Disable();
+  /*
+   * @brief Disable the trace
+   */
+  static void Disable();
 };
 
 class ScopedTrace {
 public:
-    ScopedTrace(const std::string &proc)
-    {
+  ScopedTrace(const std::string &proc) {
 #ifdef LOGGER_ENABLE_SCOPE
-        Trace::Start(proc);
+    Trace::Start(proc);
+#endif
+  }
+
+  ~ScopedTrace() { Finish(); }
+
+  /*
+   * @brief End the scope tracking
+   */
+  void Finish() {
+    if (isFinished == false) {
+      isFinished = true;
+#ifdef LOGGER_ENABLE_SCOPE
+      Trace::Finish();
 #endif
     }
-
-    ~ScopedTrace()
-    {
-        Finish();
-    }
-
-    /*
-     * @brief End the scope tracking
-     */
-    void Finish()
-    {
-        if (isFinished == false) {
-            isFinished = true;
-#ifdef LOGGER_ENABLE_SCOPE
-            Trace::Finish();
-#endif
-        }
-    }
+  }
 
 private:
-    bool isFinished = false;
+  bool isFinished = false;
 };
 } // namespace TextEngine
 } // namespace Rosen

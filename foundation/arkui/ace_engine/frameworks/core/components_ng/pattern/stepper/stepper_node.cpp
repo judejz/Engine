@@ -18,42 +18,42 @@
 namespace OHOS::Ace::NG {
 
 RefPtr<StepperNode> StepperNode::GetOrCreateStepperNode(
-    const std::string& tag, int32_t nodeId, const std::function<RefPtr<Pattern>(void)>& patternCreator)
-{
-    auto stepperNode = ElementRegister::GetInstance()->GetSpecificItemById<StepperNode>(nodeId);
-    if (stepperNode) {
-        if (stepperNode->GetTag() == tag) {
-            return stepperNode;
-        }
-        ElementRegister::GetInstance()->RemoveItemSilently(nodeId);
-        auto parent = stepperNode->GetParent();
-        if (parent) {
-            parent->RemoveChild(stepperNode);
-        }
+    const std::string &tag, int32_t nodeId,
+    const std::function<RefPtr<Pattern>(void)> &patternCreator) {
+  auto stepperNode =
+      ElementRegister::GetInstance()->GetSpecificItemById<StepperNode>(nodeId);
+  if (stepperNode) {
+    if (stepperNode->GetTag() == tag) {
+      return stepperNode;
     }
+    ElementRegister::GetInstance()->RemoveItemSilently(nodeId);
+    auto parent = stepperNode->GetParent();
+    if (parent) {
+      parent->RemoveChild(stepperNode);
+    }
+  }
 
-    auto pattern = patternCreator ? patternCreator() : AceType::MakeRefPtr<Pattern>();
-    stepperNode = AceType::MakeRefPtr<StepperNode>(tag, nodeId, pattern, false);
-    stepperNode->InitializePatternAndContext();
-    ElementRegister::GetInstance()->AddUINode(stepperNode);
-    return stepperNode;
+  auto pattern =
+      patternCreator ? patternCreator() : AceType::MakeRefPtr<Pattern>();
+  stepperNode = AceType::MakeRefPtr<StepperNode>(tag, nodeId, pattern, false);
+  stepperNode->InitializePatternAndContext();
+  ElementRegister::GetInstance()->AddUINode(stepperNode);
+  return stepperNode;
 }
 
-void StepperNode::AddChildToGroup(const RefPtr<UINode>& child, int32_t slot)
-{
-    int32_t swiperId = GetSwiperId();
-    auto swiperNode = GetChildAtIndex(GetChildIndexById(swiperId));
-    if (swiperNode) {
-        child->MountToParent(swiperNode, slot);
-    }
+void StepperNode::AddChildToGroup(const RefPtr<UINode> &child, int32_t slot) {
+  int32_t swiperId = GetSwiperId();
+  auto swiperNode = GetChildAtIndex(GetChildIndexById(swiperId));
+  if (swiperNode) {
+    child->MountToParent(swiperNode, slot);
+  }
 }
 
-void StepperNode::DeleteChildFromGroup(int32_t slot)
-{
-    int32_t swiperId = GetSwiperId();
-    auto swiper = GetChildAtIndex(GetChildIndexById(swiperId));
-    CHECK_NULL_VOID(swiper);
-    swiper->RemoveChildAtIndex(slot);
+void StepperNode::DeleteChildFromGroup(int32_t slot) {
+  int32_t swiperId = GetSwiperId();
+  auto swiper = GetChildAtIndex(GetChildIndexById(swiperId));
+  CHECK_NULL_VOID(swiper);
+  swiper->RemoveChildAtIndex(slot);
 }
 
 } // namespace OHOS::Ace::NG

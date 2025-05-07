@@ -25,101 +25,109 @@ const char TEXTURE_SET_DEFAULT_SIZE[] = "setDefaultSize";
 const char TEXTURE_REGISTER_SURFACE[] = "registerSurface";
 const char TEXTURE_SET_DEFAULT_SIZE_TRUE[] = "true";
 
-NativeTexture::~NativeTexture()
-{
-    auto context = context_.Upgrade();
-    if (!context) {
-        LOGE("fail to create texture due to context is null");
-        return;
-    }
+NativeTexture::~NativeTexture() {
+  auto context = context_.Upgrade();
+  if (!context) {
+    LOGE("fail to create texture due to context is null");
+    return;
+  }
 
-    auto resRegister = context->GetPlatformResRegister();
-    if (resRegister == nullptr) {
-        return;
-    }
-    auto platformTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
-    if (platformTaskExecutor.IsRunOnCurrentThread()) {
-        resRegister->UnregisterEvent(MakeEventHash(TEXTURE_METHOD_REFRESH));
-    } else {
-        auto weak = AceType::WeakClaim(AceType::RawPtr(resRegister));
-        platformTaskExecutor.PostTask([eventHash = MakeEventHash(TEXTURE_METHOD_REFRESH), weak] {
-            auto resRegister = weak.Upgrade();
-            if (resRegister == nullptr) {
-                LOGE("resRegister is nullptr");
-                return;
-            }
-            resRegister->UnregisterEvent(eventHash);
-        }, "ArkUIXComponentUnregisterEvent");
-    }
+  auto resRegister = context->GetPlatformResRegister();
+  if (resRegister == nullptr) {
+    return;
+  }
+  auto platformTaskExecutor = SingleTaskExecutor::Make(
+      context->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
+  if (platformTaskExecutor.IsRunOnCurrentThread()) {
+    resRegister->UnregisterEvent(MakeEventHash(TEXTURE_METHOD_REFRESH));
+  } else {
+    auto weak = AceType::WeakClaim(AceType::RawPtr(resRegister));
+    platformTaskExecutor.PostTask(
+        [eventHash = MakeEventHash(TEXTURE_METHOD_REFRESH), weak] {
+          auto resRegister = weak.Upgrade();
+          if (resRegister == nullptr) {
+            LOGE("resRegister is nullptr");
+            return;
+          }
+          resRegister->UnregisterEvent(eventHash);
+        },
+        "ArkUIXComponentUnregisterEvent");
+  }
 }
 
-void NativeTexture::Create(const std::function<void(int64_t)>& onCreate, const std::string& idStr)
-{
-    auto context = context_.Upgrade();
-    if (!context) {
-        LOGE("fail to create texture due to context is null");
-        return;
-    }
+void NativeTexture::Create(const std::function<void(int64_t)> &onCreate,
+                           const std::string &idStr) {
+  auto context = context_.Upgrade();
+  if (!context) {
+    LOGE("fail to create texture due to context is null");
+    return;
+  }
 
-    auto platformTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
+  auto platformTaskExecutor = SingleTaskExecutor::Make(
+      context->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
 
-    platformTaskExecutor.PostTask([weak = WeakClaim(this), onCreate, idStr] {
+  platformTaskExecutor.PostTask(
+      [weak = WeakClaim(this), onCreate, idStr] {
         auto texture = weak.Upgrade();
         if (texture) {
-            texture->CreateTexture(onCreate, idStr);
+          texture->CreateTexture(onCreate, idStr);
         }
-    }, "ArkUIXComponentNativeTextureCreate");
+      },
+      "ArkUIXComponentNativeTextureCreate");
 }
 
-void NativeTexture::CreateTexture(const std::function<void(int64_t)>& onCreate, const std::string& idStr)
-{
-    auto context = context_.Upgrade();
-    auto resRegister = context->GetPlatformResRegister();
-    if (resRegister == nullptr) {
-        LOGE("NativeTexture::CreateTexture resRegister = null");
-        return;
-    }
-    std::stringstream paramStream;
-    paramStream << XCOMPONENT_PARAM_INIT << XCOMPONENT_PARAM_EQUALS << TEXTURE_REGISTER_SURFACE <<
-    XCOMPONENT_PARAM_AND  << "id" << XCOMPONENT_PARAM_EQUALS << idStr;
-    std::string param = paramStream.str();
+void NativeTexture::CreateTexture(const std::function<void(int64_t)> &onCreate,
+                                  const std::string &idStr) {
+  auto context = context_.Upgrade();
+  auto resRegister = context->GetPlatformResRegister();
+  if (resRegister == nullptr) {
+    LOGE("NativeTexture::CreateTexture resRegister = null");
+    return;
+  }
+  std::stringstream paramStream;
+  paramStream << XCOMPONENT_PARAM_INIT << XCOMPONENT_PARAM_EQUALS
+              << TEXTURE_REGISTER_SURFACE << XCOMPONENT_PARAM_AND << "id"
+              << XCOMPONENT_PARAM_EQUALS << idStr;
+  std::string param = paramStream.str();
 
-    id_ = resRegister->CreateResource(type_, param);
-    if (id_ == -1) {
-        LOGE("NativeTexture::CreateTexture id_ invalid");
-        return;
-    }
-    hash_ = MakeResourceHash();
+  id_ = resRegister->CreateResource(type_, param);
+  if (id_ == -1) {
+    LOGE("NativeTexture::CreateTexture id_ invalid");
+    return;
+  }
+  hash_ = MakeResourceHash();
 
-    resRegister->RegisterEvent(
-        MakeEventHash(TEXTURE_METHOD_REFRESH), [weak = WeakClaim(this)](const std::string& param) {
-            auto texture = weak.Upgrade();
-            if (texture) {
-                texture->OnRefresh(param);
-            }
-        });
+  resRegister->RegisterEvent(
+      MakeEventHash(TEXTURE_METHOD_REFRESH),
+      [weak = WeakClaim(this)](const std::string &param) {
+        auto texture = weak.Upgrade();
+        if (texture) {
+          texture->OnRefresh(param);
+        }
+      });
 
-    if (onCreate) {
-        onCreate(id_);
-    }
+  if (onCreate) {
+    onCreate(id_);
+  }
 }
 
-void NativeTexture::OnRefresh(const std::string& param)
-{
-    if (onRefreshListener_) {
-        onRefreshListener_();
-    }
+void NativeTexture::OnRefresh(const std::string &param) {
+  if (onRefreshListener_) {
+    onRefreshListener_();
+  }
 }
 
-void NativeTexture::SetSize(int64_t textureId, int32_t textureWidth, int32_t textureHeight,
-                            const std::function<void(std::string&)>& callback)
-{
-    std::stringstream paramStream;
-    paramStream << TEXTURE_ID << XCOMPONENT_PARAM_EQUALS << textureId << XCOMPONENT_PARAM_AND
-        << TEXTURE_WIDTH << XCOMPONENT_PARAM_EQUALS << textureWidth << XCOMPONENT_PARAM_AND
-        << TEXTURE_HEIGHT << XCOMPONENT_PARAM_EQUALS << textureHeight << XCOMPONENT_PARAM_AND
-        << TEXTURE_SET_DEFAULT_SIZE << XCOMPONENT_PARAM_EQUALS << TEXTURE_SET_DEFAULT_SIZE_TRUE;
-    std::string param = paramStream.str();
-    CallResRegisterMethod(MakeMethodHash(SET_TEXTURE_SIZE), param, callback);
+void NativeTexture::SetSize(
+    int64_t textureId, int32_t textureWidth, int32_t textureHeight,
+    const std::function<void(std::string &)> &callback) {
+  std::stringstream paramStream;
+  paramStream << TEXTURE_ID << XCOMPONENT_PARAM_EQUALS << textureId
+              << XCOMPONENT_PARAM_AND << TEXTURE_WIDTH
+              << XCOMPONENT_PARAM_EQUALS << textureWidth << XCOMPONENT_PARAM_AND
+              << TEXTURE_HEIGHT << XCOMPONENT_PARAM_EQUALS << textureHeight
+              << XCOMPONENT_PARAM_AND << TEXTURE_SET_DEFAULT_SIZE
+              << XCOMPONENT_PARAM_EQUALS << TEXTURE_SET_DEFAULT_SIZE_TRUE;
+  std::string param = paramStream.str();
+  CallResRegisterMethod(MakeMethodHash(SET_TEXTURE_SIZE), param, callback);
 }
 } // namespace OHOS::Ace

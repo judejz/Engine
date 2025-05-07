@@ -18,61 +18,59 @@
 #include "bridge/declarative_frontend/jsview/js_view_abstract.h"
 
 namespace OHOS::Ace::Framework {
-void JSLinearGradient::JSBind(BindingTarget globalObj)
-{
-    JSClass<JSLinearGradient>::Declare("LinearGradient");
-    JSClass<JSLinearGradient>::Bind(globalObj, JSLinearGradient::Constructor, JSLinearGradient::Destructor);
+void JSLinearGradient::JSBind(BindingTarget globalObj) {
+  JSClass<JSLinearGradient>::Declare("LinearGradient");
+  JSClass<JSLinearGradient>::Bind(globalObj, JSLinearGradient::Constructor,
+                                  JSLinearGradient::Destructor);
 }
 
-void JSLinearGradient::Constructor(const JSCallbackInfo& args)
-{
-    auto jsLinearGradientPtr = Referenced::MakeRefPtr<JSLinearGradient>();
-    jsLinearGradientPtr->IncRefCount();
-    args.SetReturnValue(Referenced::RawPtr(jsLinearGradientPtr));
+void JSLinearGradient::Constructor(const JSCallbackInfo &args) {
+  auto jsLinearGradientPtr = Referenced::MakeRefPtr<JSLinearGradient>();
+  jsLinearGradientPtr->IncRefCount();
+  args.SetReturnValue(Referenced::RawPtr(jsLinearGradientPtr));
 
-    if (args.Length() < 1) {
-        LOGE("The arg is wrong, it is supposed to have at least 1 arguments");
-        return;
+  if (args.Length() < 1) {
+    LOGE("The arg is wrong, it is supposed to have at least 1 arguments");
+    return;
+  }
+
+  if (!args[0]->IsArray()) {
+    return;
+  }
+
+  auto paramArray = JSRef<JSArray>::Cast(args[0]);
+  size_t length = paramArray->Length();
+  for (size_t i = 0; i < length; i++) {
+    auto item = paramArray->GetValueAt(i);
+    if (!item->IsObject()) {
+      return;
+    }
+    auto itemObject = JSRef<JSObject>::Cast(item);
+    JSRef<JSVal> jsColor = itemObject->GetProperty("color");
+    Color color;
+    if (!JSViewAbstract::ParseJsColor(jsColor, color)) {
+      return;
+    }
+    JSRef<JSVal> jsOffset = itemObject->GetProperty("offset");
+    CalcDimension offset;
+    if (!JSViewAbstract::ParseJsDimensionVp(jsOffset, offset)) {
+      return;
     }
 
-    if (!args[0]->IsArray()) {
-        return;
+    if (Negative(offset.ConvertToVp())) {
+      offset = Dimension(0.0, DimensionUnit::VP);
     }
 
-    auto paramArray = JSRef<JSArray>::Cast(args[0]);
-    size_t length = paramArray->Length();
-    for (size_t i = 0; i < length; i++) {
-        auto item = paramArray->GetValueAt(i);
-        if (!item->IsObject()) {
-            return;
-        }
-        auto itemObject = JSRef<JSObject>::Cast(item);
-        JSRef<JSVal> jsColor = itemObject->GetProperty("color");
-        Color color;
-        if (!JSViewAbstract::ParseJsColor(jsColor, color)) {
-            return;
-        }
-        JSRef<JSVal> jsOffset = itemObject->GetProperty("offset");
-        CalcDimension offset;
-        if (!JSViewAbstract::ParseJsDimensionVp(jsOffset, offset)) {
-            return;
-        }
-
-        if (Negative(offset.ConvertToVp())) {
-            offset = Dimension(0.0, DimensionUnit::VP);
-        }
-
-        if (GreatNotEqual(offset.ConvertToVp(), 1.0)) {
-            offset = Dimension(1.0, DimensionUnit::VP);
-        }
-        jsLinearGradientPtr->gradient_.push_back(std::make_pair(color, offset));
+    if (GreatNotEqual(offset.ConvertToVp(), 1.0)) {
+      offset = Dimension(1.0, DimensionUnit::VP);
     }
+    jsLinearGradientPtr->gradient_.push_back(std::make_pair(color, offset));
+  }
 }
 
-void JSLinearGradient::Destructor(JSLinearGradient* jsLinearGradientPtr)
-{
-    if (jsLinearGradientPtr != nullptr) {
-        jsLinearGradientPtr->DecRefCount();
-    }
+void JSLinearGradient::Destructor(JSLinearGradient *jsLinearGradientPtr) {
+  if (jsLinearGradientPtr != nullptr) {
+    jsLinearGradientPtr->DecRefCount();
+  }
 }
 } // namespace OHOS::Ace::Framework

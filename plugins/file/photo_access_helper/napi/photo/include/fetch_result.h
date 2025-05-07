@@ -18,74 +18,80 @@
 
 #include <variant>
 
-#include "result_set.h"
 #include "file_asset.h"
+#include "foundation/distributeddatamgr/relational_store/interfaces/inner_api/rdb/include/result_set.h"
 #include "medialibrary_type_const.h"
 #include "photo_album.h"
-#include "foundation/distributeddatamgr/relational_store/interfaces/inner_api/rdb/include/result_set.h"
+#include "result_set.h"
 
 namespace OHOS {
 namespace Media {
 
-#define EXPORT __attribute__ ((visibility ("default")))
+#define EXPORT __attribute__((visibility("default")))
 /**
  * @brief Class for returning the data cursor to application.
  *
  * @since 1.0
  * @version 1.0
  */
-template <class T>
-class FetchResult {
+template <class T> class FetchResult {
 public:
-    EXPORT explicit FetchResult(const std::shared_ptr<ResultSet> &resultset);
-    EXPORT FetchResult();
-    EXPORT virtual ~FetchResult();
+  EXPORT explicit FetchResult(const std::shared_ptr<ResultSet> &resultset);
+  EXPORT FetchResult();
+  EXPORT virtual ~FetchResult();
 
-    EXPORT void Close();
-    EXPORT int32_t GetCount();
-    EXPORT bool IsAtLastRow();
-    EXPORT void SetInfo(std::unique_ptr<FetchResult<T>> &fetch);
-    EXPORT void SetNetworkId(const std::string &networkId);
-    EXPORT void SetResultNapiType(const ResultNapiType napiType);
-    EXPORT void SetFetchResType(const FetchResType resType);
-    EXPORT void SetHiddenOnly(const bool hiddenOnly);
-    EXPORT void SetLocationOnly(const bool locationOnly);
+  EXPORT void Close();
+  EXPORT int32_t GetCount();
+  EXPORT bool IsAtLastRow();
+  EXPORT void SetInfo(std::unique_ptr<FetchResult<T>> &fetch);
+  EXPORT void SetNetworkId(const std::string &networkId);
+  EXPORT void SetResultNapiType(const ResultNapiType napiType);
+  EXPORT void SetFetchResType(const FetchResType resType);
+  EXPORT void SetHiddenOnly(const bool hiddenOnly);
+  EXPORT void SetLocationOnly(const bool locationOnly);
 
-    EXPORT std::string GetNetworkId();
-    EXPORT std::shared_ptr<ResultSet> &GetDataShareResultSet();
-    EXPORT FetchResType GetFetchResType();
-    EXPORT ResultNapiType GetResultNapiType();
-    EXPORT bool GetHiddenOnly();
-    EXPORT bool GetLocationOnly();
+  EXPORT std::string GetNetworkId();
+  EXPORT std::shared_ptr<ResultSet> &GetDataShareResultSet();
+  EXPORT FetchResType GetFetchResType();
+  EXPORT ResultNapiType GetResultNapiType();
+  EXPORT bool GetHiddenOnly();
+  EXPORT bool GetLocationOnly();
 
-    EXPORT std::unique_ptr<T> GetObjectAtPosition(int32_t index);
-    EXPORT std::unique_ptr<T> GetFirstObject();
-    EXPORT std::unique_ptr<T> GetNextObject();
-    EXPORT std::unique_ptr<T> GetLastObject();
-    EXPORT std::unique_ptr<T> GetObject();
+  EXPORT std::unique_ptr<T> GetObjectAtPosition(int32_t index);
+  EXPORT std::unique_ptr<T> GetFirstObject();
+  EXPORT std::unique_ptr<T> GetNextObject();
+  EXPORT std::unique_ptr<T> GetLastObject();
+  EXPORT std::unique_ptr<T> GetObject();
 
 private:
-    EXPORT std::unique_ptr<T> GetObject(std::shared_ptr<NativeRdb::ResultSet> &resultSet);
-    EXPORT std::variant<int32_t, int64_t, std::string, double> GetRowValFromColumn(std::string columnName,
-        ResultSetDataType dataType, std::shared_ptr<NativeRdb::ResultSet> &resultSet);
-    std::variant<int32_t, int64_t, std::string, double> GetValByIndex(int32_t index, ResultSetDataType dataType,
-        std::shared_ptr<NativeRdb::ResultSet> &resultSet);
+  EXPORT std::unique_ptr<T>
+  GetObject(std::shared_ptr<NativeRdb::ResultSet> &resultSet);
+  EXPORT std::variant<int32_t, int64_t, std::string, double>
+  GetRowValFromColumn(std::string columnName, ResultSetDataType dataType,
+                      std::shared_ptr<NativeRdb::ResultSet> &resultSet);
+  std::variant<int32_t, int64_t, std::string, double>
+  GetValByIndex(int32_t index, ResultSetDataType dataType,
+                std::shared_ptr<NativeRdb::ResultSet> &resultSet);
 
-    void SetFileAsset(FileAsset *fileAsset, std::shared_ptr<NativeRdb::ResultSet> &resultSet);
-    void SetPhotoAlbum(PhotoAlbum* photoAlbumData, std::shared_ptr<NativeRdb::ResultSet> &resultSet);
-    void SetAssetUri(FileAsset *fileAsset);
+  void SetFileAsset(FileAsset *fileAsset,
+                    std::shared_ptr<NativeRdb::ResultSet> &resultSet);
+  void SetPhotoAlbum(PhotoAlbum *photoAlbumData,
+                     std::shared_ptr<NativeRdb::ResultSet> &resultSet);
+  void SetAssetUri(FileAsset *fileAsset);
 
-    void GetObjectFromResultSet(FileAsset *asset, std::shared_ptr<NativeRdb::ResultSet> &resultSet);
-    void GetObjectFromResultSet(PhotoAlbum *asset, std::shared_ptr<NativeRdb::ResultSet> &resultSet);
+  void GetObjectFromResultSet(FileAsset *asset,
+                              std::shared_ptr<NativeRdb::ResultSet> &resultSet);
+  void GetObjectFromResultSet(PhotoAlbum *asset,
+                              std::shared_ptr<NativeRdb::ResultSet> &resultSet);
 
-    std::string networkId_;
-    ResultNapiType resultNapiType_;
-    std::shared_ptr<ResultSet> resultset_ = nullptr;
-    FetchResType fetchResType_;
-    bool hiddenOnly_ = false;
-    bool locationOnly_ = false;
+  std::string networkId_;
+  ResultNapiType resultNapiType_;
+  std::shared_ptr<ResultSet> resultset_ = nullptr;
+  FetchResType fetchResType_;
+  bool hiddenOnly_ = false;
+  bool locationOnly_ = false;
 };
 } // namespace Media
 } // namespace OHOS
 
-#endif  // INTERFACES_INNERKITS_NATIVE_INCLUDE_FETCH_RESULT_H_
+#endif // INTERFACES_INNERKITS_NATIVE_INCLUDE_FETCH_RESULT_H_

@@ -13,33 +13,33 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
 #include <gmock/gmock.h>
+#include <gtest/gtest.h>
 
-#include "dns_quality_event_handler.h"
 #include "dns_quality_diag.h"
+#include "dns_quality_event_handler.h"
 
 namespace OHOS::nmd {
 namespace {
 using namespace testing::ext;
 const char *DNS_DIAG_WORK_THREAD = "DNS_DIAG_WORK_THREAD";
-}  // namespace
+} // namespace
 
 class DnsQualityEventHandlerMock : public DnsQualityEventHandler {
 public:
-    explicit DnsQualityEventHandlerMock(const std::shared_ptr<AppExecFwk::EventRunner> &runner)
-        : DnsQualityEventHandler(runner)
-    {
-    }
-    MOCK_METHOD1(ProcessEvent, void(const AppExecFwk::InnerEvent::Pointer &event));
+  explicit DnsQualityEventHandlerMock(
+      const std::shared_ptr<AppExecFwk::EventRunner> &runner)
+      : DnsQualityEventHandler(runner) {}
+  MOCK_METHOD1(ProcessEvent,
+               void(const AppExecFwk::InnerEvent::Pointer &event));
 };
 
 class DnsQualityEventHandlerTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
 };
 
 void DnsQualityEventHandlerTest::SetUpTestCase() {}
@@ -50,14 +50,17 @@ void DnsQualityEventHandlerTest::SetUp() {}
 
 void DnsQualityEventHandlerTest::TearDown() {}
 
-HWTEST_F(DnsQualityEventHandlerTest, ProcessEvent_ShouldCallHandleEvent_WhenEventIsNotNullptr, TestSize.Level0)
-{
-    std::shared_ptr<AppExecFwk::EventRunner> runner = AppExecFwk::EventRunner::Create(DNS_DIAG_WORK_THREAD);
-    if (runner) {
-        std::shared_ptr<DnsQualityEventHandlerMock> pMockHandler = std::make_shared<DnsQualityEventHandlerMock>(runner);
-        AppExecFwk::InnerEvent::Pointer event = AppExecFwk::InnerEvent::Get();
-        EXPECT_CALL(*pMockHandler, ProcessEvent(testing::_)).Times(1);
-        pMockHandler->ProcessEvent(event);
-    }
+HWTEST_F(DnsQualityEventHandlerTest,
+         ProcessEvent_ShouldCallHandleEvent_WhenEventIsNotNullptr,
+         TestSize.Level0) {
+  std::shared_ptr<AppExecFwk::EventRunner> runner =
+      AppExecFwk::EventRunner::Create(DNS_DIAG_WORK_THREAD);
+  if (runner) {
+    std::shared_ptr<DnsQualityEventHandlerMock> pMockHandler =
+        std::make_shared<DnsQualityEventHandlerMock>(runner);
+    AppExecFwk::InnerEvent::Pointer event = AppExecFwk::InnerEvent::Get();
+    EXPECT_CALL(*pMockHandler, ProcessEvent(testing::_)).Times(1);
+    pMockHandler->ProcessEvent(event);
+  }
 }
-}  // namespace OHOS::nmd
+} // namespace OHOS::nmd

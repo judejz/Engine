@@ -31,23 +31,24 @@ namespace Rosen {
 namespace SPText {
 class ParagraphBuilder {
 public:
-    static std::unique_ptr<ParagraphBuilder> Create(const ParagraphStyle& style,
-      std::shared_ptr<txt::FontCollection> fontCollection);
+  static std::unique_ptr<ParagraphBuilder>
+  Create(const ParagraphStyle &style,
+         std::shared_ptr<txt::FontCollection> fontCollection);
 
-    virtual ~ParagraphBuilder() = default;
+  virtual ~ParagraphBuilder() = default;
 
-    virtual void PushStyle(const TextStyle& style) = 0;
-    virtual void Pop() = 0;
-    virtual void AddText(const std::u16string& text) = 0;
-    virtual void AddPlaceholder(PlaceholderRun& span) = 0;
+  virtual void PushStyle(const TextStyle &style) = 0;
+  virtual void Pop() = 0;
+  virtual void AddText(const std::u16string &text) = 0;
+  virtual void AddPlaceholder(PlaceholderRun &span) = 0;
 
-    virtual std::unique_ptr<Paragraph> Build() = 0;
+  virtual std::unique_ptr<Paragraph> Build() = 0;
 
 protected:
-    ParagraphBuilder() = default;
+  ParagraphBuilder() = default;
 
 private:
-    DISALLOW_COPY_AND_ASSIGN(ParagraphBuilder);
+  DISALLOW_COPY_AND_ASSIGN(ParagraphBuilder);
 };
 } // namespace SPText
 } // namespace Rosen

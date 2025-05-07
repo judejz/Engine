@@ -20,42 +20,35 @@
 
 namespace OHOS::Ace {
 
-SvgFeGaussianBlurComponent::SvgFeGaussianBlurComponent()
-{
-    InitDeclaration();
+SvgFeGaussianBlurComponent::SvgFeGaussianBlurComponent() { InitDeclaration(); }
+
+SvgFeGaussianBlurComponent::SvgFeGaussianBlurComponent(
+    const std::list<RefPtr<Component>> &children)
+    : ComponentGroup(children) {
+  InitDeclaration();
 }
 
-SvgFeGaussianBlurComponent::SvgFeGaussianBlurComponent(const std::list<RefPtr<Component>>& children)
-    : ComponentGroup(children)
-{
-    InitDeclaration();
+void SvgFeGaussianBlurComponent::InitDeclaration() {
+  if (!declaration_) {
+    declaration_ = AceType::MakeRefPtr<SvgFeGaussianBlurDeclaration>();
+    declaration_->Init();
+    declaration_->InitializeStyle();
+  }
 }
 
-void SvgFeGaussianBlurComponent::InitDeclaration()
-{
-    if (!declaration_) {
-        declaration_ = AceType::MakeRefPtr<SvgFeGaussianBlurDeclaration>();
-        declaration_->Init();
-        declaration_->InitializeStyle();
-    }
+RefPtr<Element> SvgFeGaussianBlurComponent::CreateElement() {
+  return AceType::MakeRefPtr<SvgFeGaussianBlurElement>();
 }
 
-RefPtr<Element> SvgFeGaussianBlurComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<SvgFeGaussianBlurElement>();
+RefPtr<RenderNode> SvgFeGaussianBlurComponent::CreateRenderNode() {
+  return RenderSvgFeGaussianBlur::Create();
 }
 
-
-RefPtr<RenderNode> SvgFeGaussianBlurComponent::CreateRenderNode()
-{
-    return RenderSvgFeGaussianBlur::Create();
-}
-
-void SvgFeGaussianBlurComponent::SetDeclaration(const RefPtr<SvgFeGaussianBlurDeclaration>& declaration)
-{
-    if (declaration) {
-        declaration_ = declaration;
-    }
+void SvgFeGaussianBlurComponent::SetDeclaration(
+    const RefPtr<SvgFeGaussianBlurDeclaration> &declaration) {
+  if (declaration) {
+    declaration_ = declaration;
+  }
 }
 
 } // namespace OHOS::Ace

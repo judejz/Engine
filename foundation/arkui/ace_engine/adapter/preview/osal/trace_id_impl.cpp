@@ -19,9 +19,6 @@ namespace OHOS::Ace {
 
 class TraceIdImpl : public TraceId {};
 
-TraceId* TraceId::CreateTraceId()
-{
-    return new TraceIdImpl();
-}
+TraceId *TraceId::CreateTraceId() { return new TraceIdImpl(); }
 
 } // namespace OHOS::Ace

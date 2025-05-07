@@ -25,10 +25,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSCommonDefTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSCommonDefTest::SetUpTestCase() {}
@@ -42,15 +42,13 @@ void RSCommonDefTest::TearDown() {}
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSCommonDefTest, New001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. MemObject::operator new
-     */
-    MemObject* memObject = new (std::nothrow) MemObject(1);
-    delete memObject;
+HWTEST_F(RSCommonDefTest, New001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. MemObject::operator new
+   */
+  MemObject *memObject = new (std::nothrow) MemObject(1);
+  delete memObject;
 }
-
 
 /**
  * @tc.name: operatorTest
@@ -58,10 +56,9 @@ HWTEST_F(RSCommonDefTest, New001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issuesI9OX7J
  */
-HWTEST_F(RSCommonDefTest, operatorTest, TestSize.Level1)
-{
-    auto* memObject = new MemObject(1);
-    ASSERT_NE(memObject, nullptr);
-    delete memObject;
+HWTEST_F(RSCommonDefTest, operatorTest, TestSize.Level1) {
+  auto *memObject = new MemObject(1);
+  ASSERT_NE(memObject, nullptr);
+  delete memObject;
 }
 } // namespace OHOS::Rosen

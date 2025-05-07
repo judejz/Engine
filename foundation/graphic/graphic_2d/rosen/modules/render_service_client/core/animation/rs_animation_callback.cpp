@@ -18,42 +18,40 @@
 
 namespace OHOS {
 namespace Rosen {
-AnimationCallback::AnimationCallback(const std::function<void()>&& callback) : callback_(std::move(callback))
-{
-    RS_TRACE_NAME_FMT("AnimationCallback %p", this);
+AnimationCallback::AnimationCallback(const std::function<void()> &&callback)
+    : callback_(std::move(callback)) {
+  RS_TRACE_NAME_FMT("AnimationCallback %p", this);
 }
 
-AnimationCallback::~AnimationCallback()
-{
-    RS_TRACE_NAME_FMT("~AnimationCallback %p", this);
-    if (callback_ != nullptr) {
-        callback_();
-    }
+AnimationCallback::~AnimationCallback() {
+  RS_TRACE_NAME_FMT("~AnimationCallback %p", this);
+  if (callback_ != nullptr) {
+    callback_();
+  }
 }
 
 AnimationFinishCallback::AnimationFinishCallback(
-    std::function<void()> callback, Rosen::FinishCallbackType finishCallbackType)
-    : AnimationCallback(std::move(callback)), finishCallbackType_(finishCallbackType)
-{}
+    std::function<void()> callback,
+    Rosen::FinishCallbackType finishCallbackType)
+    : AnimationCallback(std::move(callback)),
+      finishCallbackType_(finishCallbackType) {}
 
-void AnimationFinishCallback::Execute()
-{
-    if (callback_ != nullptr) {
-        callback_();
-        // avoid callback_ being called repeatedly.
-        callback_ = nullptr;
-    }
+void AnimationFinishCallback::Execute() {
+  if (callback_ != nullptr) {
+    callback_();
+    // avoid callback_ being called repeatedly.
+    callback_ = nullptr;
+  }
 }
 
-void AnimationRepeatCallback::Execute()
-{
-    if (callback_ != nullptr) {
-        callback_();
-    }
+void AnimationRepeatCallback::Execute() {
+  if (callback_ != nullptr) {
+    callback_();
+  }
 }
 
 InteractiveAnimatorFinishCallback::InteractiveAnimatorFinishCallback(
-    std::function<void()> callback) : AnimationCallback(std::move(callback))
-{}
+    std::function<void()> callback)
+    : AnimationCallback(std::move(callback)) {}
 } // namespace Rosen
 } // namespace OHOS

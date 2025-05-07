@@ -16,13 +16,7 @@
 #include "interfaces/inner_api/ace/ace_forward_compatibility.h"
 
 namespace OHOS::Ace {
-bool AceForwardCompatibility::IsUseNG()
-{
-    return false;
-}
+bool AceForwardCompatibility::IsUseNG() { return false; }
 
-const char* AceForwardCompatibility::GetAceLibName()
-{
-    return "";
-}
+const char *AceForwardCompatibility::GetAceLibName() { return ""; }
 } // namespace OHOS::Ace

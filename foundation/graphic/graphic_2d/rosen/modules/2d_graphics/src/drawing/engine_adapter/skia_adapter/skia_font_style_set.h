@@ -20,34 +20,32 @@
 
 #include "include/core/SkFontMgr.h"
 
-#include "text/font_style_set.h"
 #include "impl_interface/font_style_set_impl.h"
+#include "text/font_style_set.h"
 
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
 class SkiaFontStyleSet : public FontStyleSetImpl {
 public:
-    static inline constexpr AdapterType TYPE = AdapterType::SKIA_ADAPTER;
+  static inline constexpr AdapterType TYPE = AdapterType::SKIA_ADAPTER;
 
-    explicit SkiaFontStyleSet(sk_sp<SkFontStyleSet> skFontStyleSet);
-    virtual ~SkiaFontStyleSet() = default;
+  explicit SkiaFontStyleSet(sk_sp<SkFontStyleSet> skFontStyleSet);
+  virtual ~SkiaFontStyleSet() = default;
 
-    AdapterType GetType() const override
-    {
-        return AdapterType::SKIA_ADAPTER;
-    }
+  AdapterType GetType() const override { return AdapterType::SKIA_ADAPTER; }
 
-    Typeface* CreateTypeface(int index) override;
+  Typeface *CreateTypeface(int index) override;
 
-    void GetStyle(int32_t index, FontStyle* fontStyle, std::string* styleName) override;
+  void GetStyle(int32_t index, FontStyle *fontStyle,
+                std::string *styleName) override;
 
-    Typeface* MatchStyle(const FontStyle& pattern) override;
+  Typeface *MatchStyle(const FontStyle &pattern) override;
 
-    int Count() override;
+  int Count() override;
 
 private:
-    sk_sp<SkFontStyleSet> skFontStyleSet_;
+  sk_sp<SkFontStyleSet> skFontStyleSet_;
 };
 } // namespace Drawing
 } // namespace Rosen

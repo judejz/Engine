@@ -17,10 +17,10 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_CHECKBOX_CHECKBOX_EVENT_HUB_H
 
 #include "base/memory/ace_type.h"
-#include "core/components_ng/event/event_hub.h"
 #include "core/common/recorder/event_recorder.h"
 #include "core/common/recorder/node_data_cache.h"
 #include "core/components_ng/base/frame_node.h"
+#include "core/components_ng/event/event_hub.h"
 #include "core/components_ng/event/gesture_event_hub.h"
 
 namespace OHOS::Ace::NG {
@@ -28,73 +28,60 @@ namespace OHOS::Ace::NG {
 using ChangeEvent = std::function<void(const bool)>;
 
 class CheckBoxEventHub : public EventHub {
-    DECLARE_ACE_TYPE(CheckBoxEventHub, EventHub)
+  DECLARE_ACE_TYPE(CheckBoxEventHub, EventHub)
 
 public:
-    CheckBoxEventHub() = default;
+  CheckBoxEventHub() = default;
 
-    ~CheckBoxEventHub() override = default;
+  ~CheckBoxEventHub() override = default;
 
-    void SetOnChange(ChangeEvent&& changeEvent)
-    {
-        changeEvent_ = std::move(changeEvent);
+  void SetOnChange(ChangeEvent &&changeEvent) {
+    changeEvent_ = std::move(changeEvent);
+  }
+
+  void UpdateChangeEvent(bool select) const {
+    if (selectChangeEvent_) {
+      selectChangeEvent_(select);
     }
-
-    void UpdateChangeEvent(bool select) const
-    {
-        if (selectChangeEvent_) {
-            selectChangeEvent_(select);
+    if (changeEvent_) {
+      changeEvent_(select);
+    }
+    if (Recorder::EventRecorder::Get().IsComponentRecordEnable()) {
+      Recorder::EventParamsBuilder builder;
+      auto host = GetFrameNode();
+      if (host) {
+        auto id = host->GetInspectorIdValue("");
+        builder.SetId(id)
+            .SetType(host->GetHostTag())
+            .SetDescription(host->GetAutoEventParamValue(""));
+        if (!id.empty()) {
+          Recorder::NodeDataCache::Get().PutMultiple(host, id, name_, select);
         }
-        if (changeEvent_) {
-            changeEvent_(select);
-        }
-        if (Recorder::EventRecorder::Get().IsComponentRecordEnable()) {
-            Recorder::EventParamsBuilder builder;
-            auto host = GetFrameNode();
-            if (host) {
-                auto id = host->GetInspectorIdValue("");
-                builder.SetId(id).SetType(host->GetHostTag()).SetDescription(host->GetAutoEventParamValue(""));
-                if (!id.empty()) {
-                    Recorder::NodeDataCache::Get().PutMultiple(host, id, name_, select);
-                }
-            }
-            builder.SetChecked(select).SetText(name_);
-            Recorder::EventRecorder::Get().OnChange(std::move(builder));
-        }
+      }
+      builder.SetChecked(select).SetText(name_);
+      Recorder::EventRecorder::Get().OnChange(std::move(builder));
     }
+  }
 
-    const std::string& GetName()
-    {
-        return name_;
-    }
+  const std::string &GetName() { return name_; }
 
-    const std::string& GetGroupName()
-    {
-        return groupname_;
-    }
+  const std::string &GetGroupName() { return groupname_; }
 
-    void SetName(const std::string& name)
-    {
-        name_ = name;
-    }
+  void SetName(const std::string &name) { name_ = name; }
 
-    void SetGroupName(const std::string& groupname)
-    {
-        groupname_ = groupname;
-    }
+  void SetGroupName(const std::string &groupname) { groupname_ = groupname; }
 
-    void SetChangeEvent(ChangeEvent&& changeEvent)
-    {
-        selectChangeEvent_ = std::move(changeEvent);
-    }
+  void SetChangeEvent(ChangeEvent &&changeEvent) {
+    selectChangeEvent_ = std::move(changeEvent);
+  }
 
 private:
-    ChangeEvent changeEvent_;
-    std::string name_;
-    std::string groupname_;
-    ChangeEvent selectChangeEvent_;
+  ChangeEvent changeEvent_;
+  std::string name_;
+  std::string groupname_;
+  ChangeEvent selectChangeEvent_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(CheckBoxEventHub);
+  ACE_DISALLOW_COPY_AND_MOVE(CheckBoxEventHub);
 };
 
 } // namespace OHOS::Ace::NG

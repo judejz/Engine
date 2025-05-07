@@ -18,37 +18,37 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 
 namespace OHOS::Ace::NG {
-bool MenuAccessibilityProperty::IsScrollable() const
-{
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, false);
-    auto firstChild = DynamicCast<FrameNode>(frameNode->GetChildAtIndex(0));
-    if (firstChild && firstChild->GetTag() == V2::SCROLL_ETS_TAG) {
-        auto scrollPattern = firstChild->GetPattern<ScrollPattern>();
-        CHECK_NULL_RETURN(scrollPattern, false);
-        if (scrollPattern->IsScrollable() && !NearZero(scrollPattern->GetScrollableDistance())) {
-            return true;
-        }
+bool MenuAccessibilityProperty::IsScrollable() const {
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, false);
+  auto firstChild = DynamicCast<FrameNode>(frameNode->GetChildAtIndex(0));
+  if (firstChild && firstChild->GetTag() == V2::SCROLL_ETS_TAG) {
+    auto scrollPattern = firstChild->GetPattern<ScrollPattern>();
+    CHECK_NULL_RETURN(scrollPattern, false);
+    if (scrollPattern->IsScrollable() &&
+        !NearZero(scrollPattern->GetScrollableDistance())) {
+      return true;
     }
-    return false;
+  }
+  return false;
 }
 
-void MenuAccessibilityProperty::SetSpecificSupportAction()
-{
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_VOID(frameNode);
-    auto firstChild = DynamicCast<FrameNode>(frameNode->GetChildAtIndex(0));
-    if (firstChild && firstChild->GetTag() == V2::SCROLL_ETS_TAG) {
-        auto scrollPattern = firstChild->GetPattern<ScrollPattern>();
-        CHECK_NULL_VOID(scrollPattern);
-        if (scrollPattern->IsScrollable() && !NearZero(scrollPattern->GetScrollableDistance())) {
-            if (!scrollPattern->IsAtTop()) {
-                AddSupportAction(AceAction::ACTION_SCROLL_BACKWARD);
-            }
-            if (!scrollPattern->IsAtBottom()) {
-                AddSupportAction(AceAction::ACTION_SCROLL_FORWARD);
-            }
-        }
+void MenuAccessibilityProperty::SetSpecificSupportAction() {
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_VOID(frameNode);
+  auto firstChild = DynamicCast<FrameNode>(frameNode->GetChildAtIndex(0));
+  if (firstChild && firstChild->GetTag() == V2::SCROLL_ETS_TAG) {
+    auto scrollPattern = firstChild->GetPattern<ScrollPattern>();
+    CHECK_NULL_VOID(scrollPattern);
+    if (scrollPattern->IsScrollable() &&
+        !NearZero(scrollPattern->GetScrollableDistance())) {
+      if (!scrollPattern->IsAtTop()) {
+        AddSupportAction(AceAction::ACTION_SCROLL_BACKWARD);
+      }
+      if (!scrollPattern->IsAtBottom()) {
+        AddSupportAction(AceAction::ACTION_SCROLL_FORWARD);
+      }
     }
+  }
 }
 } // namespace OHOS::Ace::NG

@@ -18,30 +18,29 @@
 #include "core/components_ng/pattern/window_scene/screen/screen_model.h"
 
 namespace OHOS::Ace::Framework {
-void JSScreen::JSBind(BindingTarget globalObj)
-{
-    JSClass<JSScreen>::Declare("Screen");
-    JSClass<JSScreen>::StaticMethod("create", &JSScreen::Create, MethodOptions::NONE);
+void JSScreen::JSBind(BindingTarget globalObj) {
+  JSClass<JSScreen>::Declare("Screen");
+  JSClass<JSScreen>::StaticMethod("create", &JSScreen::Create,
+                                  MethodOptions::NONE);
 
-    JSClass<JSScreen>::Inherit<JSInteractableView>();
-    JSClass<JSScreen>::InheritAndBind<JSViewAbstract>(globalObj);
+  JSClass<JSScreen>::Inherit<JSInteractableView>();
+  JSClass<JSScreen>::InheritAndBind<JSViewAbstract>(globalObj);
 }
 
-void JSScreen::Create(const JSCallbackInfo& info)
-{
-    if (!Container::IsCurrentUseNewPipeline()) {
-        return;
-    }
+void JSScreen::Create(const JSCallbackInfo &info) {
+  if (!Container::IsCurrentUseNewPipeline()) {
+    return;
+  }
 
-    if (info.Length() != 1) {
-        return;
-    }
+  if (info.Length() != 1) {
+    return;
+  }
 
-    if (!info[0]->IsNumber()) {
-        return;
-    }
+  if (!info[0]->IsNumber()) {
+    return;
+  }
 
-    auto screenId = static_cast<uint64_t>(info[0]->ToNumber<double>());
-    NG::ScreenModel::Create(screenId);
+  auto screenId = static_cast<uint64_t>(info[0]->ToNumber<double>());
+  NG::ScreenModel::Create(screenId);
 }
 } // namespace OHOS::Ace::Framework

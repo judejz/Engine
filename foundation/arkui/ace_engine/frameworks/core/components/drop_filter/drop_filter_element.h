@@ -21,7 +21,7 @@
 namespace OHOS::Ace {
 
 class DropFilterElement : public SoleChildElement {
-    DECLARE_ACE_TYPE(DropFilterElement, SoleChildElement);
+  DECLARE_ACE_TYPE(DropFilterElement, SoleChildElement);
 };
 
 } // namespace OHOS::Ace

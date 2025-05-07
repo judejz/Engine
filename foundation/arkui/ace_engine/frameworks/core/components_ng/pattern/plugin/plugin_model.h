@@ -24,20 +24,23 @@
 namespace OHOS::Ace {
 class PluginModel {
 public:
-    static PluginModel* GetInstance();
-    virtual ~PluginModel() = default;
+  static PluginModel *GetInstance();
+  virtual ~PluginModel() = default;
 
-    virtual void Create(const RequestPluginInfo& pluginInfo) = 0;
-    virtual void SetOnComplete(std::function<void(const std::string&)>&& OnComplete) = 0;
-    virtual void SetOnError(std::function<void(const std::string&)>&& OnError) = 0;
-    virtual void SetPluginSize(const Dimension& width, const Dimension& height) = 0;
-    virtual void SetWidth(const Dimension& width) = 0;
-    virtual void SetHeight(const Dimension& height) = 0;
-    virtual void SetData(const std::string& data) = 0;
+  virtual void Create(const RequestPluginInfo &pluginInfo) = 0;
+  virtual void
+  SetOnComplete(std::function<void(const std::string &)> &&OnComplete) = 0;
+  virtual void
+  SetOnError(std::function<void(const std::string &)> &&OnError) = 0;
+  virtual void SetPluginSize(const Dimension &width,
+                             const Dimension &height) = 0;
+  virtual void SetWidth(const Dimension &width) = 0;
+  virtual void SetHeight(const Dimension &height) = 0;
+  virtual void SetData(const std::string &data) = 0;
 
 private:
-    static std::unique_ptr<PluginModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<PluginModel> instance_;
+  static std::mutex mutex_;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_PLUGIN_PLUGIN_MODEL_H

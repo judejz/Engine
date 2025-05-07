@@ -20,71 +20,73 @@ namespace OHOS::Ace::NG {
 // update: start, 0, newSection
 // splice: start, deleteCount, newSections
 void WaterFlowSections::ChangeData(
-    size_t start, size_t deleteCount, const std::vector<WaterFlowSections::Section>& newSections)
-{
-    start = std::min(start, sections_.size());
-    deleteCount = std::min(deleteCount, sections_.size() - start);
-    prevSections_ = sections_;
+    size_t start, size_t deleteCount,
+    const std::vector<WaterFlowSections::Section> &newSections) {
+  start = std::min(start, sections_.size());
+  deleteCount = std::min(deleteCount, sections_.size() - start);
+  prevSections_ = sections_;
 
-    TAG_LOGI(AceLogTag::ACE_WATERFLOW,
-        "section changed, start:%{public}zu, deleteCount:%{public}zu, newSections:%{public}zu", start, deleteCount,
-        newSections.size());
-    NotifySectionChange(start, deleteCount, newSections);
+  TAG_LOGI(AceLogTag::ACE_WATERFLOW,
+           "section changed, start:%{public}zu, deleteCount:%{public}zu, "
+           "newSections:%{public}zu",
+           start, deleteCount, newSections.size());
+  NotifySectionChange(start, deleteCount, newSections);
 
-    if (start < sections_.size()) {
-        auto it = sections_.begin() + static_cast<int32_t>(start);
-        sections_.erase(it, it + static_cast<int32_t>(deleteCount));
-        sections_.insert(it, newSections.begin(), newSections.end());
-    } else {
-        sections_.insert(sections_.end(), newSections.begin(), newSections.end());
+  if (start < sections_.size()) {
+    auto it = sections_.begin() + static_cast<int32_t>(start);
+    sections_.erase(it, it + static_cast<int32_t>(deleteCount));
+    sections_.insert(it, newSections.begin(), newSections.end());
+  } else {
+    sections_.insert(sections_.end(), newSections.begin(), newSections.end());
+  }
+
+  // perform diff to get actual [start]
+  for (; start < sections_.size(); ++start) {
+    if (start >= prevSections_.size()) {
+      break;
     }
-
-    // perform diff to get actual [start]
-    for (; start < sections_.size(); ++start) {
-        if (start >= prevSections_.size()) {
-            break;
-        }
-        if (sections_[start] != prevSections_[start]) {
-            // can skip re-init the first modified section with only an itemCount diff
-            // to optimize the common scenario when developers add/remove items at the end
-            if (sections_[start].OnlyCountDiff(prevSections_[start])) {
-                ++start;
-            }
-            break;
-        }
+    if (sections_[start] != prevSections_[start]) {
+      // can skip re-init the first modified section with only an itemCount diff
+      // to optimize the common scenario when developers add/remove items at the
+      // end
+      if (sections_[start].OnlyCountDiff(prevSections_[start])) {
+        ++start;
+      }
+      break;
     }
+  }
 
-    if (onSectionDataChange_) {
-        onSectionDataChange_(static_cast<int32_t>(start));
-    }
+  if (onSectionDataChange_) {
+    onSectionDataChange_(static_cast<int32_t>(start));
+  }
 }
 
-void WaterFlowSections::ReplaceFrom(size_t start, const std::vector<WaterFlowSections::Section>& newSections)
-{
-    ChangeData(start, sections_.size(), newSections);
+void WaterFlowSections::ReplaceFrom(
+    size_t start, const std::vector<WaterFlowSections::Section> &newSections) {
+  ChangeData(start, sections_.size(), newSections);
 }
 
 void WaterFlowSections::NotifySectionChange(
-    int32_t start, int32_t deleteCount, const std::vector<WaterFlowSections::Section>& newSections)
-{
-    if (deleteCount == 1 && newSections.size() == 1) {
-        return;
-    }
-    int32_t addItemCount = 0;
-    int32_t n = static_cast<int32_t>(sections_.size());
-    for (int32_t i = 0; i < static_cast<int32_t>(newSections.size()) - 1; i++) {
-        addItemCount += newSections[i].itemsCount;
-    }
-    int32_t deleteItemCount = 0;
-    for (int32_t i = start; i < std::min(start + deleteCount - 1, n); i++) {
-        deleteItemCount += sections_[i].itemsCount;
-    }
-    int32_t itemCount = 0;
-    for (int32_t i = 0; i < std::min(start, n); i++) {
-        itemCount += sections_[i].itemsCount;
-    }
-    if (notifyDataChange_) {
-        notifyDataChange_(itemCount + std::max(addItemCount, deleteItemCount), 0);
-    }
+    int32_t start, int32_t deleteCount,
+    const std::vector<WaterFlowSections::Section> &newSections) {
+  if (deleteCount == 1 && newSections.size() == 1) {
+    return;
+  }
+  int32_t addItemCount = 0;
+  int32_t n = static_cast<int32_t>(sections_.size());
+  for (int32_t i = 0; i < static_cast<int32_t>(newSections.size()) - 1; i++) {
+    addItemCount += newSections[i].itemsCount;
+  }
+  int32_t deleteItemCount = 0;
+  for (int32_t i = start; i < std::min(start + deleteCount - 1, n); i++) {
+    deleteItemCount += sections_[i].itemsCount;
+  }
+  int32_t itemCount = 0;
+  for (int32_t i = 0; i < std::min(start, n); i++) {
+    itemCount += sections_[i].itemsCount;
+  }
+  if (notifyDataChange_) {
+    notifyDataChange_(itemCount + std::max(addItemCount, deleteItemCount), 0);
+  }
 }
 } // namespace OHOS::Ace::NG

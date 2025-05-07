@@ -33,25 +33,29 @@ namespace Rosen {
 namespace AdapterTxt {
 class FontCollection : public ::OHOS::Rosen::FontCollection {
 public:
-    explicit FontCollection(std::shared_ptr<txt::FontCollection> fontCollection = nullptr);
-    ~FontCollection();
-    std::shared_ptr<txt::FontCollection> Get();
+  explicit FontCollection(
+      std::shared_ptr<txt::FontCollection> fontCollection = nullptr);
+  ~FontCollection();
+  std::shared_ptr<txt::FontCollection> Get();
 
-    void DisableFallback() override;
-    void DisableSystemFont() override;
-    std::shared_ptr<Drawing::Typeface> LoadFont(
-        const std::string &familyName, const uint8_t *data, size_t datalen) override;
-    std::shared_ptr<Drawing::Typeface> LoadThemeFont(
-        const std::string &familyName, const uint8_t *data, size_t datalen) override;
-    std::shared_ptr<Drawing::FontMgr> GetFontMgr() override;
-    bool RegisterTypeface(std::shared_ptr<Drawing::Typeface> typeface) override;
+  void DisableFallback() override;
+  void DisableSystemFont() override;
+  std::shared_ptr<Drawing::Typeface> LoadFont(const std::string &familyName,
+                                              const uint8_t *data,
+                                              size_t datalen) override;
+  std::shared_ptr<Drawing::Typeface>
+  LoadThemeFont(const std::string &familyName, const uint8_t *data,
+                size_t datalen) override;
+  std::shared_ptr<Drawing::FontMgr> GetFontMgr() override;
+  bool RegisterTypeface(std::shared_ptr<Drawing::Typeface> typeface) override;
 
-    void ClearCaches() override;
+  void ClearCaches() override;
+
 private:
-    std::shared_ptr<txt::FontCollection> fontCollection_ = nullptr;
-    std::shared_ptr<Drawing::FontMgr> dfmanager_ = nullptr;
-    std::unordered_map<uint32_t, std::shared_ptr<Drawing::Typeface>> typefaces_;
-    std::mutex mutex_;
+  std::shared_ptr<txt::FontCollection> fontCollection_ = nullptr;
+  std::shared_ptr<Drawing::FontMgr> dfmanager_ = nullptr;
+  std::unordered_map<uint32_t, std::shared_ptr<Drawing::Typeface>> typefaces_;
+  std::mutex mutex_;
 };
 } // namespace AdapterTxt
 } // namespace Rosen

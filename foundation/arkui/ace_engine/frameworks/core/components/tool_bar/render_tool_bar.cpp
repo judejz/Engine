@@ -21,87 +21,90 @@ namespace OHOS::Ace {
 
 RenderToolBar::RenderToolBar() : RenderNode(true) {}
 
-void RenderToolBar::Update(const RefPtr<Component>& component)
-{
-    RefPtr<ToolBarComponent> toolBar = AceType::DynamicCast<ToolBarComponent>(component);
-    if (!toolBar) {
-        LOGE("ToolBarComponent is nullptr");
-        return;
-    }
+void RenderToolBar::Update(const RefPtr<Component> &component) {
+  RefPtr<ToolBarComponent> toolBar =
+      AceType::DynamicCast<ToolBarComponent>(component);
+  if (!toolBar) {
+    LOGE("ToolBarComponent is nullptr");
+    return;
+  }
 
-    toolBarsSize_ = static_cast<int32_t>(toolBar->GetChildren().size());
+  toolBarsSize_ = static_cast<int32_t>(toolBar->GetChildren().size());
 }
 
-void RenderToolBar::PerformLayout()
-{
-    toolBarWidth_ = GetLayoutParam().GetMaxSize().Width();
-    toolBarHeight_ = 0.0;
-    actualWidth_ = 0.0;
+void RenderToolBar::PerformLayout() {
+  toolBarWidth_ = GetLayoutParam().GetMaxSize().Width();
+  toolBarHeight_ = 0.0;
+  actualWidth_ = 0.0;
 
-    LayoutChildren();
-    Size layoutSize = GetLayoutParam().Constrain(Size(toolBarWidth_, toolBarHeight_));
-    SetLayoutSize(layoutSize);
+  LayoutChildren();
+  Size layoutSize =
+      GetLayoutParam().Constrain(Size(toolBarWidth_, toolBarHeight_));
+  SetLayoutSize(layoutSize);
 }
 
-void RenderToolBar::LayoutChildren()
-{
-    if (toolBarsSize_ < 1) {
-        return;
-    }
-    const std::list<RefPtr<RenderNode>>& children = GetChildren();
-    LayoutParam innerLayoutParam = MakeInnerLayoutParam();
+void RenderToolBar::LayoutChildren() {
+  if (toolBarsSize_ < 1) {
+    return;
+  }
+  const std::list<RefPtr<RenderNode>> &children = GetChildren();
+  LayoutParam innerLayoutParam = MakeInnerLayoutParam();
 
-    auto item = children.begin();
-    for (; item != children.end(); ++item) {
-        (*item)->Layout(innerLayoutParam);
-        toolBarHeight_ = std::max((*item)->GetLayoutSize().Height(), toolBarHeight_);
-        (*item)->SetPosition(Offset(actualWidth_, (*item)->GetPosition().GetY()));
-        actualWidth_ += (*item)->GetLayoutSize().Width();
-    }
+  auto item = children.begin();
+  for (; item != children.end(); ++item) {
+    (*item)->Layout(innerLayoutParam);
+    toolBarHeight_ =
+        std::max((*item)->GetLayoutSize().Height(), toolBarHeight_);
+    (*item)->SetPosition(Offset(actualWidth_, (*item)->GetPosition().GetY()));
+    actualWidth_ += (*item)->GetLayoutSize().Width();
+  }
 }
 
-LayoutParam RenderToolBar::MakeInnerLayoutParam() const
-{
-    LayoutParam innerLayout = GetLayoutParam();
-    auto gridSizeType = GridSystemManager::GetInstance().GetCurrentSize();
-    auto columnInfo = GridSystemManager::GetInstance().GetInfoByType(GridColumnType::TOOL_BAR);
-    columnInfo->GetParent()->BuildColumnWidth(innerLayout.GetMaxSize().Width());
-    double toolBarMaxWidth = GetMaxWidthBasedOnGridType(columnInfo, gridSizeType);
-    double toolBarMinWidth = std::max(0.0, innerLayout.GetMinSize().Width());
-    if (toolBarsSize_ > 1) {
-        toolBarMinWidth = toolBarMinWidth / toolBarsSize_;
-        toolBarMaxWidth = toolBarMaxWidth / toolBarsSize_;
-    }
-    innerLayout.SetMinSize(Size(std::max(toolBarMinWidth, 0.0), std::max(0.0, 0.0)));
-    innerLayout.SetMaxSize(Size(std::max(toolBarMaxWidth, 0.0), std::max(GetLayoutParam().GetMaxSize().Height(), 0.0)));
+LayoutParam RenderToolBar::MakeInnerLayoutParam() const {
+  LayoutParam innerLayout = GetLayoutParam();
+  auto gridSizeType = GridSystemManager::GetInstance().GetCurrentSize();
+  auto columnInfo =
+      GridSystemManager::GetInstance().GetInfoByType(GridColumnType::TOOL_BAR);
+  columnInfo->GetParent()->BuildColumnWidth(innerLayout.GetMaxSize().Width());
+  double toolBarMaxWidth = GetMaxWidthBasedOnGridType(columnInfo, gridSizeType);
+  double toolBarMinWidth = std::max(0.0, innerLayout.GetMinSize().Width());
+  if (toolBarsSize_ > 1) {
+    toolBarMinWidth = toolBarMinWidth / toolBarsSize_;
+    toolBarMaxWidth = toolBarMaxWidth / toolBarsSize_;
+  }
+  innerLayout.SetMinSize(
+      Size(std::max(toolBarMinWidth, 0.0), std::max(0.0, 0.0)));
+  innerLayout.SetMaxSize(
+      Size(std::max(toolBarMaxWidth, 0.0),
+           std::max(GetLayoutParam().GetMaxSize().Height(), 0.0)));
 
-    return innerLayout;
+  return innerLayout;
 }
 
-double RenderToolBar::GetMaxWidthBasedOnGridType(
-    const RefPtr<GridColumnInfo>& info, GridSizeType type) const
-{
-    double margin = NormalizeToPx(info->GetParent()->GetMarginLeft());
-    if (type == GridSizeType::SM || type == GridSizeType::XS) {
-        double width = info->GetWidth(4);
-        if (toolBarsSize_ > 3) {
-            width += margin * 2;
-        } else {
-            actualWidth_ += margin;
-        }
-        return width;
+double
+RenderToolBar::GetMaxWidthBasedOnGridType(const RefPtr<GridColumnInfo> &info,
+                                          GridSizeType type) const {
+  double margin = NormalizeToPx(info->GetParent()->GetMarginLeft());
+  if (type == GridSizeType::SM || type == GridSizeType::XS) {
+    double width = info->GetWidth(4);
+    if (toolBarsSize_ > 3) {
+      width += margin * 2;
+    } else {
+      actualWidth_ += margin;
     }
-    if (type == GridSizeType::MD) {
-        actualWidth_ += margin;
-        if (toolBarsSize_ <= 3) {
-            double dipScale = NormalizeToPx(info->GetParent()->GetGutterWidth());
-            actualWidth_ += info->GetWidth(1) + dipScale;
-            return info->GetWidth(6);
-        }
-        return info->GetWidth(8);
+    return width;
+  }
+  if (type == GridSizeType::MD) {
+    actualWidth_ += margin;
+    if (toolBarsSize_ <= 3) {
+      double dipScale = NormalizeToPx(info->GetParent()->GetGutterWidth());
+      actualWidth_ += info->GetWidth(1) + dipScale;
+      return info->GetWidth(6);
     }
-    LOGI("GetMaxWidthBasedOnGridType is undefined");
-    return info->GetMaxWidth();
+    return info->GetWidth(8);
+  }
+  LOGI("GetMaxWidthBasedOnGridType is undefined");
+  return info->GetMaxWidth();
 }
 
 } // namespace OHOS::Ace

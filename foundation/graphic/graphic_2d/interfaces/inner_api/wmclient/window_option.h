@@ -24,30 +24,30 @@
 namespace OHOS {
 class WindowOption : public RefBase {
 public:
-    static sptr<WindowOption> Get();
+  static sptr<WindowOption> Get();
 
-    virtual GSError SetWindowType(WindowType type) = 0;
-    virtual GSError SetWindowMode(WindowMode mode) = 0;
-    virtual GSError SetDisplay(int32_t did) = 0;
-    virtual GSError SetConsumerSurface(const sptr<Surface> &surf) = 0;
-    virtual GSError SetX(int32_t x) = 0;
-    virtual GSError SetY(int32_t y) = 0;
-    virtual GSError SetWidth(uint32_t width) = 0;
-    virtual GSError SetHeight(uint32_t height) = 0;
+  virtual GSError SetWindowType(WindowType type) = 0;
+  virtual GSError SetWindowMode(WindowMode mode) = 0;
+  virtual GSError SetDisplay(int32_t did) = 0;
+  virtual GSError SetConsumerSurface(const sptr<Surface> &surf) = 0;
+  virtual GSError SetX(int32_t x) = 0;
+  virtual GSError SetY(int32_t y) = 0;
+  virtual GSError SetWidth(uint32_t width) = 0;
+  virtual GSError SetHeight(uint32_t height) = 0;
 
-    virtual WindowType GetWindowType() const = 0;
-    virtual WindowMode GetWindowMode() const = 0;
-    virtual int32_t GetDisplay() const = 0;
-    virtual sptr<Surface> GetConsumerSurface() const = 0;
-    virtual int32_t GetX() const = 0;
-    virtual int32_t GetY() const = 0;
-    virtual uint32_t GetWidth() const = 0;
-    virtual uint32_t GetHeight() const = 0;
+  virtual WindowType GetWindowType() const = 0;
+  virtual WindowMode GetWindowMode() const = 0;
+  virtual int32_t GetDisplay() const = 0;
+  virtual sptr<Surface> GetConsumerSurface() const = 0;
+  virtual int32_t GetX() const = 0;
+  virtual int32_t GetY() const = 0;
+  virtual uint32_t GetWidth() const = 0;
+  virtual uint32_t GetHeight() const = 0;
 
-    virtual bool IsSettingX() const = 0;
-    virtual bool IsSettingY() const = 0;
-    virtual bool IsSettingWidth() const = 0;
-    virtual bool IsSettingHeight() const = 0;
+  virtual bool IsSettingX() const = 0;
+  virtual bool IsSettingY() const = 0;
+  virtual bool IsSettingWidth() const = 0;
+  virtual bool IsSettingHeight() const = 0;
 };
 } // namespace OHOS
 

@@ -30,37 +30,39 @@ namespace AbilityRuntime {
 namespace Platform {
 class Application {
 public:
-    Application();
-    ~Application();
+  Application();
+  ~Application();
 
-    void SetRuntime(std::unique_ptr<AbilityRuntime::Runtime>&& runtime);
-    const std::unique_ptr<AbilityRuntime::Runtime>& GetRuntime();
-    void SetApplicationContext(const std::shared_ptr<ApplicationContext>& applicationContext);
+  void SetRuntime(std::unique_ptr<AbilityRuntime::Runtime> &&runtime);
+  const std::unique_ptr<AbilityRuntime::Runtime> &GetRuntime();
+  void SetApplicationContext(
+      const std::shared_ptr<ApplicationContext> &applicationContext);
 
-    void SetBundleContainer(const std::shared_ptr<AppExecFwk::BundleContainer>& bundleContainer)
-    {
-        bundleContainer_ = bundleContainer;
-    }
+  void SetBundleContainer(
+      const std::shared_ptr<AppExecFwk::BundleContainer> &bundleContainer) {
+    bundleContainer_ = bundleContainer;
+  }
 
-    void HandleAbilityStage(const AAFwk::Want& want);
-    void DispatchOnNewWant(const AAFwk::Want& want);
-    void DispatchOnForeground(const AAFwk::Want& want);
-    void DispatchOnBackground(const AAFwk::Want& want);
-    void DispatchOnDestroy(const AAFwk::Want& want);
-    void OnConfigurationUpdate(const Configuration& configuration);
-    void InitConfiguration(const Configuration& configuration);
-    void DispatchOnAbilityResult(
-        const AAFwk::Want& want, int32_t requestCode, int32_t resultCode, const AAFwk::Want& resultWant);
+  void HandleAbilityStage(const AAFwk::Want &want);
+  void DispatchOnNewWant(const AAFwk::Want &want);
+  void DispatchOnForeground(const AAFwk::Want &want);
+  void DispatchOnBackground(const AAFwk::Want &want);
+  void DispatchOnDestroy(const AAFwk::Want &want);
+  void OnConfigurationUpdate(const Configuration &configuration);
+  void InitConfiguration(const Configuration &configuration);
+  void DispatchOnAbilityResult(const AAFwk::Want &want, int32_t requestCode,
+                               int32_t resultCode,
+                               const AAFwk::Want &resultWant);
 
 private:
-    std::shared_ptr<AbilityStage> FindAbilityStage(const std::string& moduleName);
+  std::shared_ptr<AbilityStage> FindAbilityStage(const std::string &moduleName);
 
 private:
-    std::unique_ptr<AbilityRuntime::Runtime> runtime_;
-    std::shared_ptr<ApplicationContext> applicationContext_ = nullptr;
-    std::unordered_map<std::string, std::shared_ptr<AbilityStage>> abilityStages_;
-    std::shared_ptr<AppExecFwk::BundleContainer> bundleContainer_ = nullptr;
-    std::shared_ptr<Configuration> configuration_ = nullptr;
+  std::unique_ptr<AbilityRuntime::Runtime> runtime_;
+  std::shared_ptr<ApplicationContext> applicationContext_ = nullptr;
+  std::unordered_map<std::string, std::shared_ptr<AbilityStage>> abilityStages_;
+  std::shared_ptr<AppExecFwk::BundleContainer> bundleContainer_ = nullptr;
+  std::shared_ptr<Configuration> configuration_ = nullptr;
 };
 } // namespace Platform
 } // namespace AbilityRuntime

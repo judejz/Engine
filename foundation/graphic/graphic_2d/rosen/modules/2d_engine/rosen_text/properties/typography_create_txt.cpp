@@ -22,46 +22,38 @@
 #include "txt/text_style.h"
 
 namespace rosen {
-TypographyCreateTxt::TypographyCreateTxt(const TypographyStyle& style,
-    std::shared_ptr<FontCollection> font_collection)
-{
-    txt::ParagraphStyle txtParagraphStyle;
-    RosenConvertTypographyStyle(style, txtParagraphStyle);
-    const FontCollectionTxt* fontCollectionTxt = static_cast<const FontCollectionTxt*>(
-        font_collection->GetFontCollection().get());
-    paragraphBuilderTxt_ = std::make_shared<txt::ParagraphBuilderTxt>(
-        txtParagraphStyle, fontCollectionTxt->GetFontCollection());
+TypographyCreateTxt::TypographyCreateTxt(
+    const TypographyStyle &style,
+    std::shared_ptr<FontCollection> font_collection) {
+  txt::ParagraphStyle txtParagraphStyle;
+  RosenConvertTypographyStyle(style, txtParagraphStyle);
+  const FontCollectionTxt *fontCollectionTxt =
+      static_cast<const FontCollectionTxt *>(
+          font_collection->GetFontCollection().get());
+  paragraphBuilderTxt_ = std::make_shared<txt::ParagraphBuilderTxt>(
+      txtParagraphStyle, fontCollectionTxt->GetFontCollection());
 }
 
-TypographyCreateTxt::~TypographyCreateTxt()
-{
+TypographyCreateTxt::~TypographyCreateTxt() {}
+
+void TypographyCreateTxt::PushStyle(const TextStyle &style) {
+  txt::TextStyle textStyle;
+  RosenConvertTxtStyle(style, textStyle);
+  paragraphBuilderTxt_->PushStyle(textStyle);
 }
 
-void TypographyCreateTxt::PushStyle(const TextStyle& style)
-{
-    txt::TextStyle textStyle;
-    RosenConvertTxtStyle(style, textStyle);
-    paragraphBuilderTxt_->PushStyle(textStyle);
+void TypographyCreateTxt::Pop() { paragraphBuilderTxt_->Pop(); }
+
+void TypographyCreateTxt::AddText(const std::u16string &text) {
+  paragraphBuilderTxt_->AddText(text);
 }
 
-void TypographyCreateTxt::Pop()
-{
-    paragraphBuilderTxt_->Pop();
+void TypographyCreateTxt::AddPlaceholder(PlaceholderRun &span) {
+  txt::PlaceholderRun txtPlaceholderRun = RosenConvertPlaceholderRun(span);
+  paragraphBuilderTxt_->AddPlaceholder(txtPlaceholderRun);
 }
 
-void TypographyCreateTxt::AddText(const std::u16string& text)
-{
-    paragraphBuilderTxt_->AddText(text);
-}
-
-void TypographyCreateTxt::AddPlaceholder(PlaceholderRun& span)
-{
-    txt::PlaceholderRun txtPlaceholderRun = RosenConvertPlaceholderRun(span);
-    paragraphBuilderTxt_->AddPlaceholder(txtPlaceholderRun);
-}
-
-std::unique_ptr<Typography> TypographyCreateTxt::Build()
-{
-    return std::make_unique<Typography>();
+std::unique_ptr<Typography> TypographyCreateTxt::Build() {
+  return std::make_unique<Typography>();
 }
 } // namespace rosen

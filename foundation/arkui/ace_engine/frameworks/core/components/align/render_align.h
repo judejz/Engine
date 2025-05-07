@@ -22,17 +22,17 @@
 namespace OHOS::Ace {
 
 class RenderAlign final : public RenderNode {
-    DECLARE_ACE_TYPE(RenderAlign, RenderNode);
+  DECLARE_ACE_TYPE(RenderAlign, RenderNode);
 
 public:
-    static RefPtr<RenderNode> Create();
+  static RefPtr<RenderNode> Create();
 
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
 
 private:
-    Alignment alignment_ = Alignment::CENTER;
-    bool hasUpdated_ = false;
+  Alignment alignment_ = Alignment::CENTER;
+  bool hasUpdated_ = false;
 };
 
 } // namespace OHOS::Ace

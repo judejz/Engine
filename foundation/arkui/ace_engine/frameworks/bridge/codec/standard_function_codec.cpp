@@ -19,47 +19,47 @@
 
 namespace OHOS::Ace::Framework {
 
-bool StandardFunctionCodec::EncodeFunctionCall(const FunctionCall& functionCall, std::vector<uint8_t>& resultBuffer)
-{
-    if (functionCall.GetArgs().size() > MAX_PARAMETERS_COUNT) {
-        LOGW("Too many args for a function call");
-        return false;
-    }
+bool StandardFunctionCodec::EncodeFunctionCall(
+    const FunctionCall &functionCall, std::vector<uint8_t> &resultBuffer) {
+  if (functionCall.GetArgs().size() > MAX_PARAMETERS_COUNT) {
+    LOGW("Too many args for a function call");
+    return false;
+  }
 
-    StandardCodecBufferWriter bufferWriter(resultBuffer);
-    bufferWriter.WriteData(CodecData(functionCall.GetFuncName()));
-    bufferWriter.WriteDataList(functionCall.GetArgs());
-    return true;
+  StandardCodecBufferWriter bufferWriter(resultBuffer);
+  bufferWriter.WriteData(CodecData(functionCall.GetFuncName()));
+  bufferWriter.WriteDataList(functionCall.GetArgs());
+  return true;
 }
 
-bool StandardFunctionCodec::DecodeFunctionCall(const std::vector<uint8_t>& buffer, FunctionCall& functionCall)
-{
-    StandardCodecBufferReader bufferReader(buffer);
-    CodecData funcName;
-    if (!bufferReader.ReadData(funcName)) {
-        LOGW("Decode funcName failed");
-        return false;
-    }
+bool StandardFunctionCodec::DecodeFunctionCall(
+    const std::vector<uint8_t> &buffer, FunctionCall &functionCall) {
+  StandardCodecBufferReader bufferReader(buffer);
+  CodecData funcName;
+  if (!bufferReader.ReadData(funcName)) {
+    LOGW("Decode funcName failed");
+    return false;
+  }
 
-    std::vector<CodecData> args;
-    if (!bufferReader.ReadDataList(args)) {
-        LOGW("Decode args failed");
-        return false;
-    }
+  std::vector<CodecData> args;
+  if (!bufferReader.ReadDataList(args)) {
+    LOGW("Decode args failed");
+    return false;
+  }
 
-    functionCall.SetFuncName(funcName.GetStringValue());
-    functionCall.SetArgs(std::move(args));
-    return true;
+  functionCall.SetFuncName(funcName.GetStringValue());
+  functionCall.SetArgs(std::move(args));
+  return true;
 }
 
-bool StandardFunctionCodec::DecodePlatformMessage(const std::vector<uint8_t>& buffer, CodecData& platformMessage)
-{
-    StandardCodecBufferReader bufferReader(buffer);
-    if (!bufferReader.ReadData(platformMessage)) {
-        LOGW("Decode platform message failed");
-        return false;
-    }
-    return true;
+bool StandardFunctionCodec::DecodePlatformMessage(
+    const std::vector<uint8_t> &buffer, CodecData &platformMessage) {
+  StandardCodecBufferReader bufferReader(buffer);
+  if (!bufferReader.ReadData(platformMessage)) {
+    LOGW("Decode platform message failed");
+    return false;
+  }
+  return true;
 }
 
 } // namespace OHOS::Ace::Framework

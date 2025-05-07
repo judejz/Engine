@@ -16,29 +16,23 @@
 #include "adapter/preview/external/ability/fa/fa_hap_module_info.h"
 
 namespace OHOS::Ace {
-void FaHapModuleInfo::Parse(const std::unique_ptr<JsonValue>& root)
-{
-    if (!root) {
-        LOGW("The information of fa model application is empty.");
-        return;
-    }
-    mainAbility_ = root->GetString("mainAbility");
-    moduleName_ = root->GetString("name");
-    package_ = root->GetString("package");
+void FaHapModuleInfo::Parse(const std::unique_ptr<JsonValue> &root) {
+  if (!root) {
+    LOGW("The information of fa model application is empty.");
+    return;
+  }
+  mainAbility_ = root->GetString("mainAbility");
+  moduleName_ = root->GetString("name");
+  package_ = root->GetString("package");
 }
 
-const std::string& FaHapModuleInfo::GetMainAbility() const
-{
-    return mainAbility_;
+const std::string &FaHapModuleInfo::GetMainAbility() const {
+  return mainAbility_;
 }
 
-const std::string& FaHapModuleInfo::GetModuleName() const
-{
-    return moduleName_;
+const std::string &FaHapModuleInfo::GetModuleName() const {
+  return moduleName_;
 }
 
-const std::string& FaHapModuleInfo::GetPackage() const
-{
-    return package_;
-}
+const std::string &FaHapModuleInfo::GetPackage() const { return package_; }
 } // namespace OHOS::Ace

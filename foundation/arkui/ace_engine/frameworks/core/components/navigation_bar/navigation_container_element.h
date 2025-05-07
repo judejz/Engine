@@ -21,20 +21,22 @@
 
 namespace OHOS::Ace {
 
-class NavigationContainerElement : public ComponentGroupElement, public FocusGroup {
-    DECLARE_ACE_TYPE(NavigationContainerElement, ComponentGroupElement, FocusGroup);
+class NavigationContainerElement : public ComponentGroupElement,
+                                   public FocusGroup {
+  DECLARE_ACE_TYPE(NavigationContainerElement, ComponentGroupElement,
+                   FocusGroup);
 
 public:
-    void PerformBuild() override;
-    bool RequestNextFocus(bool vertical, bool reverse, const Rect& rect) override
-    {
-        return GoToNextFocus(reverse, rect);
-    }
+  void PerformBuild() override;
+  bool RequestNextFocus(bool vertical, bool reverse,
+                        const Rect &rect) override {
+    return GoToNextFocus(reverse, rect);
+  }
 
 private:
-    void ConnectNavigator(const RefPtr<StageElement>& targetContainer);
+  void ConnectNavigator(const RefPtr<StageElement> &targetContainer);
 
-    TabBarChangeListener tabBarChangeListener_;
+  TabBarChangeListener tabBarChangeListener_;
 };
 
 } // namespace OHOS::Ace

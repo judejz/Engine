@@ -28,56 +28,57 @@ namespace OHOS::Ace::NG {
 using ChangeEvent = std::function<void(const bool)>;
 
 class SwitchEventHub : public EventHub {
-    DECLARE_ACE_TYPE(SwitchEventHub, EventHub)
+  DECLARE_ACE_TYPE(SwitchEventHub, EventHub)
 
 public:
-    SwitchEventHub() = default;
-    ~SwitchEventHub() override = default;
+  SwitchEventHub() = default;
+  ~SwitchEventHub() override = default;
 
-    void SetOnChange(ChangeEvent&& changeEvent)
-    {
-        changeEvent_ = std::move(changeEvent);
-    }
+  void SetOnChange(ChangeEvent &&changeEvent) {
+    changeEvent_ = std::move(changeEvent);
+  }
 
-    void UpdateChangeEvent(bool isOn) const
-    {
-        auto task = [changeEvent = changeEvent_, onChangeEvent = onChangeEvent_, isOn]() {
-            if (onChangeEvent) {
-                onChangeEvent(isOn);
-            }
-            if (changeEvent) {
-                changeEvent(isOn);
-            }
-        };
-        auto context = PipelineBase::GetCurrentContext();
-        CHECK_NULL_VOID(context);
-        context->PostAsyncEvent(task, "ArkUIToggleUpdateChangeEvent", TaskExecutor::TaskType::UI);
+  void UpdateChangeEvent(bool isOn) const {
+    auto task = [changeEvent = changeEvent_, onChangeEvent = onChangeEvent_,
+                 isOn]() {
+      if (onChangeEvent) {
+        onChangeEvent(isOn);
+      }
+      if (changeEvent) {
+        changeEvent(isOn);
+      }
+    };
+    auto context = PipelineBase::GetCurrentContext();
+    CHECK_NULL_VOID(context);
+    context->PostAsyncEvent(task, "ArkUIToggleUpdateChangeEvent",
+                            TaskExecutor::TaskType::UI);
 
-        if (Recorder::EventRecorder::Get().IsComponentRecordEnable()) {
-            Recorder::EventParamsBuilder builder;
-            auto host = GetFrameNode();
-            if (host) {
-                auto id = host->GetInspectorIdValue("");
-                builder.SetId(id).SetType(host->GetHostTag()).SetDescription(host->GetAutoEventParamValue(""));
-                if (!id.empty()) {
-                    Recorder::NodeDataCache::Get().PutBool(host, id, isOn);
-                }
-            }
-            builder.SetChecked(isOn);
-            Recorder::EventRecorder::Get().OnChange(std::move(builder));
+    if (Recorder::EventRecorder::Get().IsComponentRecordEnable()) {
+      Recorder::EventParamsBuilder builder;
+      auto host = GetFrameNode();
+      if (host) {
+        auto id = host->GetInspectorIdValue("");
+        builder.SetId(id)
+            .SetType(host->GetHostTag())
+            .SetDescription(host->GetAutoEventParamValue(""));
+        if (!id.empty()) {
+          Recorder::NodeDataCache::Get().PutBool(host, id, isOn);
         }
+      }
+      builder.SetChecked(isOn);
+      Recorder::EventRecorder::Get().OnChange(std::move(builder));
     }
+  }
 
-    void SetOnChangeEvent(ChangeEvent&& onChangeEvent)
-    {
-        onChangeEvent_ = std::move(onChangeEvent);
-    }
+  void SetOnChangeEvent(ChangeEvent &&onChangeEvent) {
+    onChangeEvent_ = std::move(onChangeEvent);
+  }
 
 private:
-    ChangeEvent changeEvent_;
-    ChangeEvent onChangeEvent_;
+  ChangeEvent changeEvent_;
+  ChangeEvent onChangeEvent_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(SwitchEventHub);
+  ACE_DISALLOW_COPY_AND_MOVE(SwitchEventHub);
 };
 } // namespace OHOS::Ace::NG
 

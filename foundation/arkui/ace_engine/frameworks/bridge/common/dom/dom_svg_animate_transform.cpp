@@ -19,13 +19,12 @@
 
 namespace OHOS::Ace::Framework {
 
-void DOMSvgAnimateTransform::PrepareSpecializedComponent()
-{
-    if (!animateComponent_) {
-        animateComponent_ = AceType::MakeRefPtr<SvgAnimateComponent>(std::to_string(GetNodeId()),
-            GetTag(), SvgAnimateType::TRANSFORM);
-    }
-    DOMSvgAnimate::SetAnimateAttrs();
+void DOMSvgAnimateTransform::PrepareSpecializedComponent() {
+  if (!animateComponent_) {
+    animateComponent_ = AceType::MakeRefPtr<SvgAnimateComponent>(
+        std::to_string(GetNodeId()), GetTag(), SvgAnimateType::TRANSFORM);
+  }
+  DOMSvgAnimate::SetAnimateAttrs();
 }
 
 } // namespace OHOS::Ace::Framework

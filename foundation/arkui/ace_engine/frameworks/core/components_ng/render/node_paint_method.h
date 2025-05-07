@@ -22,47 +22,44 @@
 namespace OHOS::Ace::NG {
 class Modifier;
 class NodePaintMethod : public virtual AceType {
-    DECLARE_ACE_TYPE(NodePaintMethod, AceType)
+  DECLARE_ACE_TYPE(NodePaintMethod, AceType)
 
 public:
-    NodePaintMethod() = default;
-    ~NodePaintMethod() override = default;
+  NodePaintMethod() = default;
+  ~NodePaintMethod() override = default;
 
-    virtual CanvasDrawFunction GetContentDrawFunction(PaintWrapper* paintWrapper)
-    {
-        return nullptr;
-    }
+  virtual CanvasDrawFunction
+  GetContentDrawFunction(PaintWrapper *paintWrapper) {
+    return nullptr;
+  }
 
-    virtual CanvasDrawFunction GetForegroundDrawFunction(PaintWrapper* paintWrapper)
-    {
-        return nullptr;
-    }
+  virtual CanvasDrawFunction
+  GetForegroundDrawFunction(PaintWrapper *paintWrapper) {
+    return nullptr;
+  }
 
-    virtual CanvasDrawFunction GetOverlayDrawFunction(PaintWrapper* paintWrapper)
-    {
-        return nullptr;
-    }
+  virtual CanvasDrawFunction
+  GetOverlayDrawFunction(PaintWrapper *paintWrapper) {
+    return nullptr;
+  }
 
-    virtual RefPtr<Modifier> GetContentModifier(PaintWrapper* paintWrapper)
-    {
-        return nullptr;
-    }
+  virtual RefPtr<Modifier> GetContentModifier(PaintWrapper *paintWrapper) {
+    return nullptr;
+  }
 
-    virtual RefPtr<Modifier> GetOverlayModifier(PaintWrapper* paintWrapper)
-    {
-        return nullptr;
-    }
+  virtual RefPtr<Modifier> GetOverlayModifier(PaintWrapper *paintWrapper) {
+    return nullptr;
+  }
 
-    virtual RefPtr<Modifier> GetForegroundModifier(PaintWrapper* paintWrapper)
-    {
-        return nullptr;
-    }
+  virtual RefPtr<Modifier> GetForegroundModifier(PaintWrapper *paintWrapper) {
+    return nullptr;
+  }
 
-    virtual void UpdateContentModifier(PaintWrapper* paintWrapper) {}
+  virtual void UpdateContentModifier(PaintWrapper *paintWrapper) {}
 
-    virtual void UpdateForegroundModifier(PaintWrapper* paintWrapper) {}
+  virtual void UpdateForegroundModifier(PaintWrapper *paintWrapper) {}
 
-    virtual void UpdateOverlayModifier(PaintWrapper* paintWrapper) {}
+  virtual void UpdateOverlayModifier(PaintWrapper *paintWrapper) {}
 };
 } // namespace OHOS::Ace::NG
 

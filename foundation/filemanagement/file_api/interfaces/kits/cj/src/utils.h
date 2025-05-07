@@ -16,8 +16,8 @@
 #ifndef OHOS_FILE_FS_UTILS_H
 #define OHOS_FILE_FS_UTILS_H
 
-#include "uv.h"
 #include "fd_guard.h"
+#include "uv.h"
 #include <string>
 #if !defined(WIN_PLATFORM) && !defined(IOS_PLATFORM)
 #include "iremote_broker.h"
@@ -54,48 +54,49 @@ const double MS = 1e3;
 #if !defined(WIN_PLATFORM) && !defined(IOS_PLATFORM)
 class FileIoToken : public IRemoteBroker {
 public:
-    DECLARE_INTERFACE_DESCRIPTOR(u"ohos.fileio.open");
+  DECLARE_INTERFACE_DESCRIPTOR(u"ohos.fileio.open");
 
-    FileIoToken() = default;
-    virtual ~FileIoToken() noexcept = default;
+  FileIoToken() = default;
+  virtual ~FileIoToken() noexcept = default;
 };
 #endif
 
 struct FileInfo {
-    bool isPath = false;
-    std::unique_ptr<char[]> path = { nullptr };
-    std::unique_ptr<DistributedFS::FDGuard> fdg = { nullptr };
+  bool isPath = false;
+  std::unique_ptr<char[]> path = {nullptr};
+  std::unique_ptr<DistributedFS::FDGuard> fdg = {nullptr};
 };
 
 struct CommonFunc {
-    static unsigned int ConvertCjFlags(unsigned int &flags);
-    static void FsReqCleanup(uv_fs_t* req);
-    static std::string GetModeFromFlags(unsigned int flags);
+  static unsigned int ConvertCjFlags(unsigned int &flags);
+  static void FsReqCleanup(uv_fs_t *req);
+  static std::string GetModeFromFlags(unsigned int flags);
 };
 
 struct ConflictFiles {
-    std::string srcFiles;
-    std::string destFiles;
-    ConflictFiles(const std::string& src, const std::string& dest) : srcFiles(src), destFiles(dest) {}
-    ~ConflictFiles() = default;
+  std::string srcFiles;
+  std::string destFiles;
+  ConflictFiles(const std::string &src, const std::string &dest)
+      : srcFiles(src), destFiles(dest) {}
+  ~ConflictFiles() = default;
 };
 
 struct CConflictFiles {
-    char* srcFiles;
-    char* destFiles;
-    CConflictFiles() : srcFiles(nullptr), destFiles(nullptr) {}
+  char *srcFiles;
+  char *destFiles;
+  CConflictFiles() : srcFiles(nullptr), destFiles(nullptr) {}
 };
 
 struct CArrConflictFiles {
-    CConflictFiles* head;
-    int64_t size;
+  CConflictFiles *head;
+  int64_t size;
 };
 
 struct RetDataCArrConflictFiles {
-    int code;
-    CArrConflictFiles data;
+  int code;
+  CArrConflictFiles data;
 };
-}
-}
+} // namespace CJSystemapi
+} // namespace OHOS
 
 #endif // OHOS_FILE_FS_UTILS_H

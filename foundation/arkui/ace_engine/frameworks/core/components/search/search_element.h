@@ -24,15 +24,15 @@
 namespace OHOS::Ace {
 
 class SearchElement : public RenderElement, public FocusGroup {
-    DECLARE_ACE_TYPE(SearchElement, RenderElement, FocusGroup);
+  DECLARE_ACE_TYPE(SearchElement, RenderElement, FocusGroup);
 
 public:
-    void PerformBuild() override;
-    void LocalizedUpdate() override;
+  void PerformBuild() override;
+  void LocalizedUpdate() override;
 
 protected:
-    bool OnKeyEvent(const KeyEvent& keyEvent) override;
-    bool RequestNextFocus(bool vertical, bool reverse, const Rect& rect) override;
+  bool OnKeyEvent(const KeyEvent &keyEvent) override;
+  bool RequestNextFocus(bool vertical, bool reverse, const Rect &rect) override;
 };
 
 } // namespace OHOS::Ace

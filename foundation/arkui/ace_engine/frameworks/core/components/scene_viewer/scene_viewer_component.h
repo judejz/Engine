@@ -37,217 +37,144 @@ constexpr double INVALID_DOUBLE = std::numeric_limits<double>::max();
 
 // A component can show glTF model.
 class SceneViewerComponent : public RenderComponent, public Measurable {
-    DECLARE_ACE_TYPE(SceneViewerComponent, RenderComponent, Measurable);
+  DECLARE_ACE_TYPE(SceneViewerComponent, RenderComponent, Measurable);
 
 public:
-    SceneViewerComponent() = default;
-    ~SceneViewerComponent() override = default;
-    RefPtr<Element> CreateElement() override;
-    RefPtr<RenderNode> CreateRenderNode() override;
+  SceneViewerComponent() = default;
+  ~SceneViewerComponent() override = default;
+  RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
 
-    SceneViewerComponent(const std::string& src)
-    {
-        gltfSrc_ = src;
-    }
+  SceneViewerComponent(const std::string &src) { gltfSrc_ = src; }
 
-    const std::string& GetGltfSrc() const
-    {
-        return gltfSrc_;
-    }
+  const std::string &GetGltfSrc() const { return gltfSrc_; }
 
-    void SetGltfSrc(const std::string& src)
-    {
-        gltfSrc_ = src;
-    }
+  void SetGltfSrc(const std::string &src) { gltfSrc_ = src; }
 
-    const EventMarker& GetClickedEventId() const
-    {
-        return clickEventId_;
-    }
+  const EventMarker &GetClickedEventId() const { return clickEventId_; }
 
-    void SetClickedEventId(const EventMarker& onClickId)
-    {
-        clickEventId_ = onClickId;
-    }
+  void SetClickedEventId(const EventMarker &onClickId) {
+    clickEventId_ = onClickId;
+  }
 
-    void SetHandleCameraMove(bool enabled)
-    {
-        isHandleCameraMove_ = enabled;
-    }
+  void SetHandleCameraMove(bool enabled) { isHandleCameraMove_ = enabled; }
 
-    bool IsHandleCameraMove() const
-    {
-        return isHandleCameraMove_;
-    }
+  bool IsHandleCameraMove() const { return isHandleCameraMove_; }
 
-    void SetCameraRotation(Quaternion quat)
-    {
-        cameraRotation_ = quat;
-    }
+  void SetCameraRotation(Quaternion quat) { cameraRotation_ = quat; }
 
-    const Quaternion GetCameraRotation() const
-    {
-        return cameraRotation_;
-    }
+  const Quaternion GetCameraRotation() const { return cameraRotation_; }
 
-    void SetCameraPosition(AnimatableFloat x, AnimatableFloat y, AnimatableFloat z,
-        AnimatableFloat distance, bool isAngular)
-    {
-        cameraPosition_.Set(x, y, z, distance, isAngular);
-    }
+  void SetCameraPosition(AnimatableFloat x, AnimatableFloat y,
+                         AnimatableFloat z, AnimatableFloat distance,
+                         bool isAngular) {
+    cameraPosition_.Set(x, y, z, distance, isAngular);
+  }
 
-    const OHOS::Render3D::Position& GetCameraPosition()
-    {
-        return cameraPosition_;
-    }
+  const OHOS::Render3D::Position &GetCameraPosition() {
+    return cameraPosition_;
+  }
 
-    const Vec3 GetCameraPositionVec()
-    {
-        return cameraPosition_.GetVec();
-    }
+  const Vec3 GetCameraPositionVec() { return cameraPosition_.GetVec(); }
 
-    const AnimatableFloat GetCameraPosDistance() const
-    {
-        return cameraPosition_.GetDistance();
-    }
+  const AnimatableFloat GetCameraPosDistance() const {
+    return cameraPosition_.GetDistance();
+  }
 
-    bool GetIsCameraPosInAngles()
-    {
-        return cameraPosition_.GetIsAngular();
-    }
+  bool GetIsCameraPosInAngles() { return cameraPosition_.GetIsAngular(); }
 
-    void SetCameraLookAt(Vec3 lookAtVec)
-    {
-        cameraLookAtVec_ = lookAtVec;
-    }
+  void SetCameraLookAt(Vec3 lookAtVec) { cameraLookAtVec_ = lookAtVec; }
 
-    const Vec3 GetCameraLookAtVec() const
-    {
-        return cameraLookAtVec_;
-    }
+  const Vec3 GetCameraLookAtVec() const { return cameraLookAtVec_; }
 
-    void SetCameraUp(Vec3 upVec)
-    {
-        cameraUpVec_ = upVec;
-    }
+  void SetCameraUp(Vec3 upVec) { cameraUpVec_ = upVec; }
 
-    const Vec3 GetCameraUpVec() const
-    {
-        return cameraUpVec_;
-    }
+  const Vec3 GetCameraUpVec() const { return cameraUpVec_; }
 
-    void SetCameraFrustum(float zNear, float zFar, float fovDegrees)
-    {
-        zNear_ = zNear;
-        zFar_ = zFar;
-        fovDegrees_ = fovDegrees;
-    }
+  void SetCameraFrustum(float zNear, float zFar, float fovDegrees) {
+    zNear_ = zNear;
+    zFar_ = zFar;
+    fovDegrees_ = fovDegrees;
+  }
 
-    float GetZNear() const
-    {
-        return zNear_;
-    }
+  float GetZNear() const { return zNear_; }
 
-    float GetZFar() const
-    {
-        return zFar_;
-    }
+  float GetZFar() const { return zFar_; }
 
-    float GetFovDegrees() const
-    {
-        return fovDegrees_;
-    }
+  float GetFovDegrees() const { return fovDegrees_; }
 
-    bool IsTransparent() const
-    {
-        return isTransparent_;
-    }
+  bool IsTransparent() const { return isTransparent_; }
 
-    void SetTransparent(bool enabled)
-    {
-        isTransparent_ = enabled;
-    }
+  void SetTransparent(bool enabled) { isTransparent_ = enabled; }
 
-    const std::string& GetBackgroundSrc() const
-    {
-        return backgroundSrc_;
-    }
+  const std::string &GetBackgroundSrc() const { return backgroundSrc_; }
 
-    void SetBackgroundSrc(const std::string& src)
-    {
-        backgroundSrc_ = src;
-    }
+  void SetBackgroundSrc(const std::string &src) { backgroundSrc_ = src; }
 
-    void AddGeometry(const RefPtr<OHOS::Render3D::SVGeometry>& shape)
-    {
-        shapes_.push_back(shape);
-    }
+  void AddGeometry(const RefPtr<OHOS::Render3D::SVGeometry> &shape) {
+    shapes_.push_back(shape);
+  }
 
-    std::vector<RefPtr<OHOS::Render3D::SVGeometry>>& GetGeometries()
-    {
-        return shapes_;
-    }
+  std::vector<RefPtr<OHOS::Render3D::SVGeometry>> &GetGeometries() {
+    return shapes_;
+  }
 
-    void AddGLTFAnimation(const RefPtr<OHOS::Render3D::GLTFAnimation>& animation)
-    {
-        gltfAnimations_.push_back(animation);
-    }
+  void
+  AddGLTFAnimation(const RefPtr<OHOS::Render3D::GLTFAnimation> &animation) {
+    gltfAnimations_.push_back(animation);
+  }
 
-    std::vector<RefPtr<OHOS::Render3D::GLTFAnimation>>& GetGLTFAnimations()
-    {
-        return gltfAnimations_;
-    }
+  std::vector<RefPtr<OHOS::Render3D::GLTFAnimation>> &GetGLTFAnimations() {
+    return gltfAnimations_;
+  }
 
-    void AddLight(const RefPtr<OHOS::Render3D::SVLight>& light)
-    {
-        lights_.push_back(light);
-    }
+  void AddLight(const RefPtr<OHOS::Render3D::SVLight> &light) {
+    lights_.push_back(light);
+  }
 
-    std::vector<RefPtr<OHOS::Render3D::SVLight>>& GetLights()
-    {
-        return lights_;
-    }
+  std::vector<RefPtr<OHOS::Render3D::SVLight>> &GetLights() { return lights_; }
 
-    void AddCustomRender(const RefPtr<OHOS::Render3D::SVCustomRenderDescriptor>& customRender)
-    {
-        customRenders_.push_back(customRender);
-    }
+  void AddCustomRender(
+      const RefPtr<OHOS::Render3D::SVCustomRenderDescriptor> &customRender) {
+    customRenders_.push_back(customRender);
+  }
 
-    std::vector<RefPtr<OHOS::Render3D::SVCustomRenderDescriptor>>& GetCustomRenders()
-    {
-        return customRenders_;
-    }
+  std::vector<RefPtr<OHOS::Render3D::SVCustomRenderDescriptor>> &
+  GetCustomRenders() {
+    return customRenders_;
+  }
 
 private:
-    std::string gltfSrc_;
-    std::string backgroundSrc_;
-    EventMarker clickEventId_;
-    // Handle camera move by default.
-    bool isHandleCameraMove_ = true;
-    bool isTransparent_ = false;
+  std::string gltfSrc_;
+  std::string backgroundSrc_;
+  EventMarker clickEventId_;
+  // Handle camera move by default.
+  bool isHandleCameraMove_ = true;
+  bool isTransparent_ = false;
 
-    // Camera properties.
-    float zNear_ = 0.5f;
-    float zFar_ = 50.0f;
-    float fovDegrees_ = 60.0f;
-    OHOS::Render3D::Position cameraPosition_;
-    Vec3 cameraLookAtVec_ { 0.0f, 0.0f, 0.0f };
-    Vec3 cameraUpVec_ { 0.0f, 1.0f, 0.0f };
+  // Camera properties.
+  float zNear_ = 0.5f;
+  float zFar_ = 50.0f;
+  float fovDegrees_ = 60.0f;
+  OHOS::Render3D::Position cameraPosition_;
+  Vec3 cameraLookAtVec_{0.0f, 0.0f, 0.0f};
+  Vec3 cameraUpVec_{0.0f, 1.0f, 0.0f};
 
-    // Invalid by default. Either camera of rotation or lookat is used at the end.
-    Quaternion cameraRotation_ { INVALID_DOUBLE, INVALID_DOUBLE, INVALID_DOUBLE, INVALID_DOUBLE };
+  // Invalid by default. Either camera of rotation or lookat is used at the end.
+  Quaternion cameraRotation_{INVALID_DOUBLE, INVALID_DOUBLE, INVALID_DOUBLE,
+                             INVALID_DOUBLE};
 
-    // Light objects.
-    std::vector<RefPtr<OHOS::Render3D::SVLight>> lights_;
+  // Light objects.
+  std::vector<RefPtr<OHOS::Render3D::SVLight>> lights_;
 
-    // Geometry
-    std::vector<RefPtr<OHOS::Render3D::SVGeometry>> shapes_;
+  // Geometry
+  std::vector<RefPtr<OHOS::Render3D::SVGeometry>> shapes_;
 
-    // GLTF Animations.
-    std::vector<RefPtr<OHOS::Render3D::GLTFAnimation>> gltfAnimations_;
+  // GLTF Animations.
+  std::vector<RefPtr<OHOS::Render3D::GLTFAnimation>> gltfAnimations_;
 
-    // Shader
-    std::vector<RefPtr<OHOS::Render3D::SVCustomRenderDescriptor>> customRenders_;
+  // Shader
+  std::vector<RefPtr<OHOS::Render3D::SVCustomRenderDescriptor>> customRenders_;
 };
 
 } // namespace OHOS::Ace

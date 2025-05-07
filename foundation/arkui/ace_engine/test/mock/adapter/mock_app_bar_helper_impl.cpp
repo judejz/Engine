@@ -17,9 +17,6 @@
 
 namespace OHOS::Ace {
 
-std::string AppBarHelper::QueryAppGalleryBundleName()
-{
-    return "";
-}
+std::string AppBarHelper::QueryAppGalleryBundleName() { return ""; }
 
-} // namespace OHOS::Ac
+} // namespace OHOS::Ace

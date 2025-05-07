@@ -27,11 +27,11 @@ NS_ASSUME_NONNULL_BEGIN
  * - BridgeArrayTypeString: NSString list `NSString`
  */
 typedef enum {
-    BridgeArrayTypeBooL = 1,
-    BridgeArrayTypeInt32,
-    BridgeArrayTypeInt64,
-    BridgeArrayTypeDouble,
-    BridgeArrayTypeString,
+  BridgeArrayTypeBooL = 1,
+  BridgeArrayTypeInt32,
+  BridgeArrayTypeInt64,
+  BridgeArrayTypeDouble,
+  BridgeArrayTypeString,
 } BridgeArrayType;
 
 @interface BridgeArray : NSObject
@@ -47,19 +47,19 @@ typedef enum {
  * @param type BridgeArrayType.
  * @since 11
  */
-+ (instancetype)bridgeArray:(NSArray*)array type:(BridgeArrayType)type;
++ (instancetype)bridgeArray:(NSArray *)array type:(BridgeArrayType)type;
 
 /**
  * The type of the encoded array.
  * @since 11
  */
-@property (readonly, nonatomic, assign) BridgeArrayType arrayType;
+@property(readonly, nonatomic, assign) BridgeArrayType arrayType;
 
 /**
  * Get array
  * @since 11
  */
-@property (readonly, nonatomic) NSArray* array;
+@property(readonly, nonatomic) NSArray *array;
 
 @end
 

@@ -18,85 +18,65 @@
 #include <iostream>
 
 #include "drawing_utils.h"
-#include "software_render_backend.h"
 #include "gles_render_backend.h"
+#include "software_render_backend.h"
 #include "vulkan_render_backend.h"
 
 namespace OHOS {
 namespace Rosen {
-CanvasContext* CanvasContext::Create()
-{
-    auto type = Setting::GetRenderBackendType();
-    switch (type) {
-        case RenderBackendType::VULKAN:
+CanvasContext *CanvasContext::Create() {
+  auto type = Setting::GetRenderBackendType();
+  switch (type) {
+  case RenderBackendType::VULKAN:
 #ifdef RS_ENABLE_VK
-            if (RSSystemProperties::GetGpuApiType() == GpuApiType::VULKAN ||
-                RSSystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-                std::cout << "CanvasContext::Create with vulkan backend" << std::endl;
-                return new CanvasContext(std::make_unique<VulkanRenderBackend>());
-            }
-#endif
-            break;
-        case RenderBackendType::GLES:
-#ifdef RS_ENABLE_GL
-            if (RSSystemProperties::GetGpuApiType() == GpuApiType::OPENGL) {
-                std::cout << "CanvasContext::Create with gles backend" << std::endl;
-                return new CanvasContext(std::make_unique<GLESRenderBackend>());
-            }
-#endif
-            break;
-        case RenderBackendType::SOFTWARE:
-            std::cout << "CanvasContext::Create with software backend" << std::endl;
-            return new CanvasContext(std::make_unique<SoftwareRenderBackend>());
-        default:
-            return nullptr;
+    if (RSSystemProperties::GetGpuApiType() == GpuApiType::VULKAN ||
+        RSSystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+      std::cout << "CanvasContext::Create with vulkan backend" << std::endl;
+      return new CanvasContext(std::make_unique<VulkanRenderBackend>());
     }
+#endif
+    break;
+  case RenderBackendType::GLES:
+#ifdef RS_ENABLE_GL
+    if (RSSystemProperties::GetGpuApiType() == GpuApiType::OPENGL) {
+      std::cout << "CanvasContext::Create with gles backend" << std::endl;
+      return new CanvasContext(std::make_unique<GLESRenderBackend>());
+    }
+#endif
+    break;
+  case RenderBackendType::SOFTWARE:
+    std::cout << "CanvasContext::Create with software backend" << std::endl;
+    return new CanvasContext(std::make_unique<SoftwareRenderBackend>());
+  default:
     return nullptr;
+  }
+  return nullptr;
 }
 
 CanvasContext::CanvasContext(std::unique_ptr<IRenderBackend> renderBackend)
-    : renderBackend_(std::move(renderBackend))
-{
+    : renderBackend_(std::move(renderBackend)) {}
+
+CanvasContext::~CanvasContext() { renderBackend_->Destroy(); }
+
+void *CanvasContext::CreateSurface(void *window) {
+  return renderBackend_->CreateSurface(window);
 }
 
-CanvasContext::~CanvasContext()
-{
-    renderBackend_->Destroy();
+void CanvasContext::RenderFrame() { renderBackend_->RenderFrame(); }
+
+SkCanvas *CanvasContext::AcquireSkCanvas(std::unique_ptr<SurfaceFrame> &frame) {
+  return renderBackend_->AcquireSkCanvas(frame);
 }
 
-void* CanvasContext::CreateSurface(void* window)
-{
-    return renderBackend_->CreateSurface(window);
+Drawing::Canvas *
+CanvasContext::AcquireDrCanvas(std::unique_ptr<SurfaceFrame> &frame) {
+  return renderBackend_->AcquireDrCanvas(frame);
 }
 
-void CanvasContext::RenderFrame()
-{
-    renderBackend_->RenderFrame();
-}
+void CanvasContext::InitDrawContext() { renderBackend_->InitDrawContext(); }
 
-SkCanvas* CanvasContext::AcquireSkCanvas(std::unique_ptr<SurfaceFrame>& frame)
-{
-    return renderBackend_->AcquireSkCanvas(frame);
-}
+void CanvasContext::MakeCurrent() { renderBackend_->MakeCurrent(); }
 
-Drawing::Canvas* CanvasContext::AcquireDrCanvas(std::unique_ptr<SurfaceFrame>& frame)
-{
-    return renderBackend_->AcquireDrCanvas(frame);
-}
-
-void CanvasContext::InitDrawContext()
-{
-    renderBackend_->InitDrawContext();
-}
-
-void CanvasContext::MakeCurrent()
-{
-    renderBackend_->MakeCurrent();
-}
-
-void CanvasContext::SwapBuffers()
-{
-    renderBackend_->SwapBuffers();
-}
-}
-}
+void CanvasContext::SwapBuffers() { renderBackend_->SwapBuffers(); }
+} // namespace Rosen
+} // namespace OHOS

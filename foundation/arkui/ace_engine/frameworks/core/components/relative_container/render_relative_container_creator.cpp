@@ -16,8 +16,7 @@
 #include "render_relative_container.h"
 
 namespace OHOS::Ace {
-RefPtr<RenderNode> RenderRelativeContainer::Create()
-{
-    return AceType::MakeRefPtr<RenderRelativeContainer>();
+RefPtr<RenderNode> RenderRelativeContainer::Create() {
+  return AceType::MakeRefPtr<RenderRelativeContainer>();
 }
 } // namespace OHOS::Ace

@@ -15,24 +15,29 @@
 #ifndef SCREEN_CAPTURE_MONITOR_IMPL_H
 #define SCREEN_CAPTURE_MONITOR_IMPL_H
 
-#include <media_dfx.h>
-#include "screen_capture_monitor.h"
-#include "nocopyable.h"
 #include "i_screen_capture_monitor_service.h"
+#include "nocopyable.h"
+#include "screen_capture_monitor.h"
+#include <media_dfx.h>
 
 namespace OHOS {
 namespace Media {
-class ScreenCaptureMonitorImpl : public ScreenCaptureMonitor, public NoCopyable {
+class ScreenCaptureMonitorImpl : public ScreenCaptureMonitor,
+                                 public NoCopyable {
 public:
-    ScreenCaptureMonitorImpl();
-    ~ScreenCaptureMonitorImpl();
+  ScreenCaptureMonitorImpl();
+  ~ScreenCaptureMonitorImpl();
 
-    int32_t IsScreenCaptureWorking();
-    void RegisterScreenCaptureMonitorListener(sptr<ScreenCaptureMonitor::ScreenCaptureMonitorListener> listener);
-    void UnregisterScreenCaptureMonitorListener(sptr<ScreenCaptureMonitor::ScreenCaptureMonitorListener> listener);
-    int32_t Init();
+  int32_t IsScreenCaptureWorking();
+  void RegisterScreenCaptureMonitorListener(
+      sptr<ScreenCaptureMonitor::ScreenCaptureMonitorListener> listener);
+  void UnregisterScreenCaptureMonitorListener(
+      sptr<ScreenCaptureMonitor::ScreenCaptureMonitorListener> listener);
+  int32_t Init();
+
 private:
-    std::shared_ptr<IScreenCaptureMonitorService> screenCaptureMonitorService_ = nullptr;
+  std::shared_ptr<IScreenCaptureMonitorService> screenCaptureMonitorService_ =
+      nullptr;
 };
 } // namespace Media
 } // namespace OHOS

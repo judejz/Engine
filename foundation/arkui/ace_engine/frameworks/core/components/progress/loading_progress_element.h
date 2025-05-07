@@ -21,7 +21,7 @@
 namespace OHOS::Ace {
 
 class LoadingProgressElement : public RenderElement {
-    DECLARE_ACE_TYPE(LoadingProgressElement, RenderElement);
+  DECLARE_ACE_TYPE(LoadingProgressElement, RenderElement);
 };
 
 } // namespace OHOS::Ace

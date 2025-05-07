@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
-#include "params/rs_canvas_drawing_render_params.h"
 #include "limit_number.h"
+#include "params/rs_canvas_drawing_render_params.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -23,21 +23,18 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSCanvasDrawingRenderParamsTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
-    static void DisplayTestInfo();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
+  static void DisplayTestInfo();
 };
 
 void RSCanvasDrawingRenderParamsTest::SetUpTestCase() {}
 void RSCanvasDrawingRenderParamsTest::TearDownTestCase() {}
 void RSCanvasDrawingRenderParamsTest::SetUp() {}
 void RSCanvasDrawingRenderParamsTest::TearDown() {}
-void RSCanvasDrawingRenderParamsTest::DisplayTestInfo()
-{
-    return;
-}
+void RSCanvasDrawingRenderParamsTest::DisplayTestInfo() { return; }
 
 /**
  * @tc.name: OnSync001
@@ -45,13 +42,12 @@ void RSCanvasDrawingRenderParamsTest::DisplayTestInfo()
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSCanvasDrawingRenderParamsTest, OnSync001, TestSize.Level1)
-{
-    constexpr NodeId id = TestSrc::limitNumber::Uint64[2];
-    std::unique_ptr<RSRenderParams> target = nullptr;
-    RSCanvasDrawingRenderParams params(id);
-    params.OnSync(target);
-    EXPECT_FALSE(params.isNeedProcess_);
+HWTEST_F(RSCanvasDrawingRenderParamsTest, OnSync001, TestSize.Level1) {
+  constexpr NodeId id = TestSrc::limitNumber::Uint64[2];
+  std::unique_ptr<RSRenderParams> target = nullptr;
+  RSCanvasDrawingRenderParams params(id);
+  params.OnSync(target);
+  EXPECT_FALSE(params.isNeedProcess_);
 }
 
 /**
@@ -60,15 +56,16 @@ HWTEST_F(RSCanvasDrawingRenderParamsTest, OnSync001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSCanvasDrawingRenderParamsTest, OnSync002, TestSize.Level1)
-{
-    constexpr NodeId id = TestSrc::limitNumber::Uint64[2];
-    std::unique_ptr<RSRenderParams> target = std::make_unique<RSCanvasDrawingRenderParams>(id);
-    auto targetDrawingRenderParam = static_cast<RSCanvasDrawingRenderParams*>(target.get());
-    RSCanvasDrawingRenderParams params(id);
-    params.isNeedProcess_ = true;
-    params.OnSync(target);
-    EXPECT_EQ(params.isNeedProcess_, targetDrawingRenderParam->isNeedProcess_);
+HWTEST_F(RSCanvasDrawingRenderParamsTest, OnSync002, TestSize.Level1) {
+  constexpr NodeId id = TestSrc::limitNumber::Uint64[2];
+  std::unique_ptr<RSRenderParams> target =
+      std::make_unique<RSCanvasDrawingRenderParams>(id);
+  auto targetDrawingRenderParam =
+      static_cast<RSCanvasDrawingRenderParams *>(target.get());
+  RSCanvasDrawingRenderParams params(id);
+  params.isNeedProcess_ = true;
+  params.OnSync(target);
+  EXPECT_EQ(params.isNeedProcess_, targetDrawingRenderParam->isNeedProcess_);
 }
 
 } // namespace OHOS::Rosen

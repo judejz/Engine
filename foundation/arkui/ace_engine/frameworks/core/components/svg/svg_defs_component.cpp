@@ -20,40 +20,34 @@
 
 namespace OHOS::Ace {
 
-SvgDefsComponent::SvgDefsComponent()
-{
-    InitDeclaration();
+SvgDefsComponent::SvgDefsComponent() { InitDeclaration(); }
+
+SvgDefsComponent::SvgDefsComponent(const std::list<RefPtr<Component>> &children)
+    : ComponentGroup(children) {
+  InitDeclaration();
 }
 
-SvgDefsComponent::SvgDefsComponent(const std::list<RefPtr<Component>>& children) : ComponentGroup(children)
-{
-    InitDeclaration();
+void SvgDefsComponent::InitDeclaration() {
+  if (!declaration_) {
+    declaration_ = AceType::MakeRefPtr<SvgBaseDeclaration>();
+    declaration_->Init();
+    declaration_->InitializeStyle();
+  }
 }
 
-void SvgDefsComponent::InitDeclaration()
-{
-    if (!declaration_) {
-        declaration_ = AceType::MakeRefPtr<SvgBaseDeclaration>();
-        declaration_->Init();
-        declaration_->InitializeStyle();
-    }
+RefPtr<Element> SvgDefsComponent::CreateElement() {
+  return AceType::MakeRefPtr<SvgDefsElement>();
 }
 
-RefPtr<Element> SvgDefsComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<SvgDefsElement>();
+RefPtr<RenderNode> SvgDefsComponent::CreateRenderNode() {
+  return RenderSvgDefs::Create();
 }
 
-RefPtr<RenderNode> SvgDefsComponent::CreateRenderNode()
-{
-    return RenderSvgDefs::Create();
-}
-
-void SvgDefsComponent::SetDeclaration(const RefPtr<SvgBaseDeclaration>& declaration)
-{
-    if (declaration) {
-        declaration_ = declaration;
-    }
+void SvgDefsComponent::SetDeclaration(
+    const RefPtr<SvgBaseDeclaration> &declaration) {
+  if (declaration) {
+    declaration_ = declaration;
+  }
 }
 
 } // namespace OHOS::Ace

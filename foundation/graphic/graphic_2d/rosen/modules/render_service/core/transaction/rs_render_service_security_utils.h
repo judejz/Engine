@@ -16,22 +16,22 @@
 #ifndef ROSEN_RENDER_SERVICE_BASE_TRANSACTION_RS_RENDER_SERVICE_SECURITY_UTILS_H
 #define ROSEN_RENDER_SERVICE_BASE_TRANSACTION_RS_RENDER_SERVICE_SECURITY_UTILS_H
 
-#include <unordered_map>
-#include <mutex>
 #include "ipc_security/rs_ipc_interface_code_underlying_type.h"
+#include <mutex>
+#include <unordered_map>
 namespace OHOS {
 namespace Rosen {
 class RSRenderServiceSecurityUtils {
 public:
-    RSRenderServiceSecurityUtils() = default;
-    ~RSRenderServiceSecurityUtils() noexcept = default;
+  RSRenderServiceSecurityUtils() = default;
+  ~RSRenderServiceSecurityUtils() noexcept = default;
 
-    uint32_t GetCodeAccessCounter(uint32_t code) const;
-    void IncreaseAccessCounter(uint32_t code);
+  uint32_t GetCodeAccessCounter(uint32_t code) const;
+  void IncreaseAccessCounter(uint32_t code);
 
 private:
-    std::unordered_map<uint32_t, uint32_t> accessCounter_;
-    mutable std::mutex accessCounterMutex_;
+  std::unordered_map<uint32_t, uint32_t> accessCounter_;
+  mutable std::mutex accessCounterMutex_;
 };
 } // namespace Rosen
 } // namespace OHOS

@@ -26,70 +26,73 @@ NS_ASSUME_NONNULL_BEGIN
 
 + (void)innerUnbridgePluginManager:(int32_t)instanceId;
 
-- (BOOL)innerRegisterBridgePlugin:(NSString*)bridgeName
-                    bridgePlugin:(id)bridgePlugin;
+- (BOOL)innerRegisterBridgePlugin:(NSString *)bridgeName
+                     bridgePlugin:(id)bridgePlugin;
 
-- (BOOL)innerUnRegisterBridgePlugin:(NSString*)bridgeName;
+- (BOOL)innerUnRegisterBridgePlugin:(NSString *)bridgeName;
 
 - (void)unRegisterBridgePlugin;
 
-- (void)jsCallMethod:(NSString*)bridgeName
-                    methodName:(NSString*)methodName
-                    param:(NSString*)param;
+- (void)jsCallMethod:(NSString *)bridgeName
+          methodName:(NSString *)methodName
+               param:(NSString *)param;
 
-- (void)jsSendMethodResult:(NSString*)bridgeName
-                    methodName:(NSString*)methodName
+- (void)jsSendMethodResult:(NSString *)bridgeName
+                methodName:(NSString *)methodName
                     result:(id)result;
 
-- (void)jsSendMessage:(NSString*)bridgeName
-                    data:(id)data;
+- (void)jsSendMessage:(NSString *)bridgeName data:(id)data;
 
-- (void)jsSendMessageResponse:(NSString*)bridgeName
-                    data:(NSString*)data;
+- (void)jsSendMessageResponse:(NSString *)bridgeName data:(NSString *)data;
 
-- (void)jsCancelMethod:(NSString*)bridgeName
-                    methodName:(NSString*)methodName;
+- (void)jsCancelMethod:(NSString *)bridgeName methodName:(NSString *)methodName;
 
-- (void)platformCallMethod:(NSString*)bridgeName
-                    methodName:(NSString*)methodName
-                    param:(NSArray* _Nullable)params
-                    reultValueCallback:(void (^)(ResultValue* _Nullable reultValue))callback;
+- (void)platformCallMethod:(NSString *)bridgeName
+                methodName:(NSString *)methodName
+                     param:(NSArray *_Nullable)params
+        reultValueCallback:
+            (void (^)(ResultValue *_Nullable reultValue))callback;
 
-- (void)platformSendMessage:(NSString*)bridgeName data:(id)data;
+- (void)platformSendMessage:(NSString *)bridgeName data:(id)data;
 
-- (void)platformSendMessageResponse:(NSString*)bridgeName data:(id)data;
+- (void)platformSendMessageResponse:(NSString *)bridgeName data:(id)data;
 
-- (void)platformSendMethodResult:(NSString*)bridgeName methodName:(NSString*)methodName
-                    errorCode:(int)errorCode
-                    errorMessage:(NSString*)errorMessage
-                    result:(id)result;
+- (void)platformSendMethodResult:(NSString *)bridgeName
+                      methodName:(NSString *)methodName
+                       errorCode:(int)errorCode
+                    errorMessage:(NSString *)errorMessage
+                          result:(id)result;
 
-- (void)platformSendMessageResponseErrorInfo:(NSString*)bridgeName errorCode:(ErrorCode)errorCode;
+- (void)platformSendMessageResponseErrorInfo:(NSString *)bridgeName
+                                   errorCode:(ErrorCode)errorCode;
 
 - (void)platformWillTerminate;
 
-- (void)jsSendMessageBinary:(NSString*)bridgeName data:(id)data;
+- (void)jsSendMessageBinary:(NSString *)bridgeName data:(id)data;
 
-- (void)jsCallMethodBinary:(NSString*)bridgeName methodName:(NSString*)methodName param:(NSData*)data;
+- (void)jsCallMethodBinary:(NSString *)bridgeName
+                methodName:(NSString *)methodName
+                     param:(NSData *)data;
 
-- (void)platformSendMethodResultBinary:(NSString*)bridgeName
-                    methodName:(NSString*)methodName
-                    errorCode:(int)errorCode
-                    errorMessage:(NSString*)errorMessage
-                    result:(id)result;
+- (void)platformSendMethodResultBinary:(NSString *)bridgeName
+                            methodName:(NSString *)methodName
+                             errorCode:(int)errorCode
+                          errorMessage:(NSString *)errorMessage
+                                result:(id)result;
 
-- (void)platformSendMessageBinary:(NSString*)bridgeName data:(id)data;
+- (void)platformSendMessageBinary:(NSString *)bridgeName data:(id)data;
 
-- (void)platformCallMethodBinary:(NSString*)bridgeName
-                    methodName:(NSString*)methodName
-                    param:(NSArray* _Nullable)params
-                    reultValueCallback:(void (^)(ResultValue* _Nullable reultValue))callback;
+- (void)platformCallMethodBinary:(NSString *)bridgeName
+                      methodName:(NSString *)methodName
+                           param:(NSArray *_Nullable)params
+              reultValueCallback:
+                  (void (^)(ResultValue *_Nullable reultValue))callback;
 
-- (void)jsSendMethodResultBinary:(NSString*)bridgeName
-                    methodName:(NSString*)methodName
-                    errorCode:(int)errorCode
-                    errorMessage:(NSString*)errorMessage
-                    result:(id)result;
+- (void)jsSendMethodResultBinary:(NSString *)bridgeName
+                      methodName:(NSString *)methodName
+                       errorCode:(int)errorCode
+                    errorMessage:(NSString *)errorMessage
+                          result:(id)result;
 
 - (void)updateCurrentInstanceId:(int)instanceId;
 @end

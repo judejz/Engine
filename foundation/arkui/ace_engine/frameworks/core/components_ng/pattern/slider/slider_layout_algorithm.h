@@ -25,47 +25,45 @@ namespace OHOS::Ace::NG {
 
 // SliderLayoutAlgorithm acts as the underlying slider layout.
 class ACE_EXPORT SliderLayoutAlgorithm : public BoxLayoutAlgorithm {
-    DECLARE_ACE_TYPE(SliderLayoutAlgorithm, BoxLayoutAlgorithm);
+  DECLARE_ACE_TYPE(SliderLayoutAlgorithm, BoxLayoutAlgorithm);
 
 public:
-    explicit SliderLayoutAlgorithm() = default;
-    ~SliderLayoutAlgorithm() override = default;
+  explicit SliderLayoutAlgorithm() = default;
+  ~SliderLayoutAlgorithm() override = default;
 
-    std::optional<SizeF> MeasureContent(
-        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper) override;
-    void Measure(LayoutWrapper* layoutWrapper) override;
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  std::optional<SizeF>
+  MeasureContent(const LayoutConstraintF &contentConstraint,
+                 LayoutWrapper *layoutWrapper) override;
+  void Measure(LayoutWrapper *layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
-    float GetTrackThickness() const
-    {
-        return trackThickness_;
-    }
+  float GetTrackThickness() const { return trackThickness_; }
 
-    SizeF GetBlockSize() const
-    {
-        return blockSize_;
-    }
+  SizeF GetBlockSize() const { return blockSize_; }
 
-    SizeF GetBlockHotSize() const
-    {
-        return blockHotSize_;
-    }
+  SizeF GetBlockHotSize() const { return blockHotSize_; }
 
 private:
-    void CalculateBlockOffset(
-        LayoutWrapper* layoutWrapper, const RectF& contentRect, float selectOffset, Axis axis, bool reverse);
-    SizeF CalculateHotSize(LayoutWrapper* layoutWrapper, const SizeF& blockSize, float themeBlockHotSize);
-    void GetStyleThemeValue(LayoutWrapper* layoutWrapper, Dimension& themeTrackThickness, Dimension& themeBlockSize,
-        Dimension& hotBlockShadowWidth, Dimension& themeBlockHotSize);
-    float CalculateSliderWidth(
-        float width, float height, Axis direction, const Dimension& hotBlockShadowWidth, SliderModel::SliderMode mode);
+  void CalculateBlockOffset(LayoutWrapper *layoutWrapper,
+                            const RectF &contentRect, float selectOffset,
+                            Axis axis, bool reverse);
+  SizeF CalculateHotSize(LayoutWrapper *layoutWrapper, const SizeF &blockSize,
+                         float themeBlockHotSize);
+  void GetStyleThemeValue(LayoutWrapper *layoutWrapper,
+                          Dimension &themeTrackThickness,
+                          Dimension &themeBlockSize,
+                          Dimension &hotBlockShadowWidth,
+                          Dimension &themeBlockHotSize);
+  float CalculateSliderWidth(float width, float height, Axis direction,
+                             const Dimension &hotBlockShadowWidth,
+                             SliderModel::SliderMode mode);
 
 private:
-    float trackThickness_ = 0.0f;
-    SizeF blockSize_;
-    SizeF blockHotSize_;
+  float trackThickness_ = 0.0f;
+  SizeF blockSize_;
+  SizeF blockHotSize_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(SliderLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(SliderLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SLIDER_SLIDER_LAYOUT_ALGORITHM_H

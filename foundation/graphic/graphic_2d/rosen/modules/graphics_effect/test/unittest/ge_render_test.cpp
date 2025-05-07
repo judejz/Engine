@@ -27,34 +27,31 @@ using namespace Rosen;
 
 class GERenderTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 
-    std::shared_ptr<Drawing::Image> MakeImage(Drawing::Canvas& canvas);
+  std::shared_ptr<Drawing::Image> MakeImage(Drawing::Canvas &canvas);
 
-    static inline Drawing::Canvas canvas_;
+  static inline Drawing::Canvas canvas_;
 
 private:
-    std::shared_ptr<Drawing::RuntimeEffect> MakeGreyAdjustmentEffect();
+  std::shared_ptr<Drawing::RuntimeEffect> MakeGreyAdjustmentEffect();
 
-    std::shared_ptr<Drawing::RuntimeEffect> greyAdjustEffect_;
+  std::shared_ptr<Drawing::RuntimeEffect> greyAdjustEffect_;
 };
 
 void GERenderTest::SetUpTestCase(void) {}
 void GERenderTest::TearDownTestCase(void) {}
 
-void GERenderTest::SetUp()
-{
-    canvas_.Restore();
-}
+void GERenderTest::SetUp() { canvas_.Restore(); }
 
 void GERenderTest::TearDown() {}
 
-std::shared_ptr<Drawing::RuntimeEffect> GERenderTest::MakeGreyAdjustmentEffect()
-{
-    static const std::string GreyGradationString(R"(
+std::shared_ptr<Drawing::RuntimeEffect>
+GERenderTest::MakeGreyAdjustmentEffect() {
+  static const std::string GreyGradationString(R"(
         uniform shader imageShader;
         uniform float coefficient1;
         uniform float coefficient2;
@@ -96,41 +93,44 @@ std::shared_ptr<Drawing::RuntimeEffect> GERenderTest::MakeGreyAdjustmentEffect()
             return vec4(color, 1.0);
         }
     )");
-    if (!greyAdjustEffect_) {
-        std::shared_ptr<Drawing::RuntimeEffect> greyAdjustEffect =
-            Drawing::RuntimeEffect::CreateForShader(GreyGradationString);
-        if (!greyAdjustEffect) {
-            return nullptr;
-        }
-        greyAdjustEffect_ = std::move(greyAdjustEffect);
+  if (!greyAdjustEffect_) {
+    std::shared_ptr<Drawing::RuntimeEffect> greyAdjustEffect =
+        Drawing::RuntimeEffect::CreateForShader(GreyGradationString);
+    if (!greyAdjustEffect) {
+      return nullptr;
     }
+    greyAdjustEffect_ = std::move(greyAdjustEffect);
+  }
 
-    return greyAdjustEffect_;
+  return greyAdjustEffect_;
 }
 
-std::shared_ptr<Drawing::Image> GERenderTest::MakeImage(Drawing::Canvas& canvas)
-{
-    auto image = std::make_shared<Drawing::Image>();
-    if (image == nullptr) {
-        GTEST_LOG_(ERROR) << "GERenderTest::MakeImage image is null";
-        return nullptr;
-    }
-    float greyX = 0.0f;
-    float greyY = 1.0f;
+std::shared_ptr<Drawing::Image>
+GERenderTest::MakeImage(Drawing::Canvas &canvas) {
+  auto image = std::make_shared<Drawing::Image>();
+  if (image == nullptr) {
+    GTEST_LOG_(ERROR) << "GERenderTest::MakeImage image is null";
+    return nullptr;
+  }
+  float greyX = 0.0f;
+  float greyY = 1.0f;
 
-    auto greyAdjustEffect = MakeGreyAdjustmentEffect();
-    if (!greyAdjustEffect) {
-        GTEST_LOG_(ERROR) << "GERenderTest::MakeImage greyAdjustEffect is null";
-        return nullptr;
-    }
-    auto builder = std::make_shared<Drawing::RuntimeShaderBuilder>(greyAdjustEffect);
-    Drawing::Matrix matrix;
-    auto imageShader = Drawing::ShaderEffect::CreateImageShader(*image, Drawing::TileMode::CLAMP,
-        Drawing::TileMode::CLAMP, Drawing::SamplingOptions(Drawing::FilterMode::LINEAR), matrix);
-    builder->SetChild("imageShader", imageShader);
-    builder->SetUniform("coefficient1", greyX);
-    builder->SetUniform("coefficient2", greyY);
-    return builder->MakeImage(canvas.GetGPUContext().get(), nullptr, image->GetImageInfo(), false);
+  auto greyAdjustEffect = MakeGreyAdjustmentEffect();
+  if (!greyAdjustEffect) {
+    GTEST_LOG_(ERROR) << "GERenderTest::MakeImage greyAdjustEffect is null";
+    return nullptr;
+  }
+  auto builder =
+      std::make_shared<Drawing::RuntimeShaderBuilder>(greyAdjustEffect);
+  Drawing::Matrix matrix;
+  auto imageShader = Drawing::ShaderEffect::CreateImageShader(
+      *image, Drawing::TileMode::CLAMP, Drawing::TileMode::CLAMP,
+      Drawing::SamplingOptions(Drawing::FilterMode::LINEAR), matrix);
+  builder->SetChild("imageShader", imageShader);
+  builder->SetUniform("coefficient1", greyX);
+  builder->SetUniform("coefficient2", greyY);
+  return builder->MakeImage(canvas.GetGPUContext().get(), nullptr,
+                            image->GetImageInfo(), false);
 }
 
 /**
@@ -138,28 +138,28 @@ std::shared_ptr<Drawing::Image> GERenderTest::MakeImage(Drawing::Canvas& canvas)
  * @tc.desc: Verify the DrawImageEffect
  * @tc.type: FUNC
  */
-HWTEST_F(GERenderTest, DrawImageEffect001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "GERenderTest DrawImageEffect001 start";
+HWTEST_F(GERenderTest, DrawImageEffect001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "GERenderTest DrawImageEffect001 start";
 
-    auto visualEffect = std::make_shared<Drawing::GEVisualEffect>(Drawing::GE_FILTER_KAWASE_BLUR);
-    visualEffect->SetParam(Drawing::GE_FILTER_KAWASE_BLUR_RADIUS, 1);
+  auto visualEffect =
+      std::make_shared<Drawing::GEVisualEffect>(Drawing::GE_FILTER_KAWASE_BLUR);
+  visualEffect->SetParam(Drawing::GE_FILTER_KAWASE_BLUR_RADIUS, 1);
 
-    auto veContainer = std::make_shared<Drawing::GEVisualEffectContainer>();
-    veContainer->AddToChainedFilter(visualEffect);
+  auto veContainer = std::make_shared<Drawing::GEVisualEffectContainer>();
+  veContainer->AddToChainedFilter(visualEffect);
 
-    const std::shared_ptr<Drawing::Image> image = nullptr;
-    const Drawing::Rect src(1.0f, 1.0f, 1.0f, 1.0f);
-    const Drawing::Rect dst(1.0f, 1.0f, 1.0f, 1.0f);
-    const Drawing::SamplingOptions sampling;
-    auto geRender = std::make_shared<GERender>();
-    if (!geRender) {
-        GTEST_LOG_(INFO) << "GERenderTest geRender is null";
-        return;
-    }
-    geRender->DrawImageEffect(canvas_, *veContainer, image, src, dst, sampling);
+  const std::shared_ptr<Drawing::Image> image = nullptr;
+  const Drawing::Rect src(1.0f, 1.0f, 1.0f, 1.0f);
+  const Drawing::Rect dst(1.0f, 1.0f, 1.0f, 1.0f);
+  const Drawing::SamplingOptions sampling;
+  auto geRender = std::make_shared<GERender>();
+  if (!geRender) {
+    GTEST_LOG_(INFO) << "GERenderTest geRender is null";
+    return;
+  }
+  geRender->DrawImageEffect(canvas_, *veContainer, image, src, dst, sampling);
 
-    GTEST_LOG_(INFO) << "GERenderTest DrawImageEffect001 end";
+  GTEST_LOG_(INFO) << "GERenderTest DrawImageEffect001 end";
 }
 
 /**
@@ -167,32 +167,32 @@ HWTEST_F(GERenderTest, DrawImageEffect001, TestSize.Level1)
  * @tc.desc: Verify the DrawImageEffect
  * @tc.type: FUNC
  */
-HWTEST_F(GERenderTest, DrawImageEffect002, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "GERenderTest DrawImageEffect002 start";
+HWTEST_F(GERenderTest, DrawImageEffect002, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "GERenderTest DrawImageEffect002 start";
 
-    auto visualEffect = std::make_shared<Drawing::GEVisualEffect>(Drawing::GE_FILTER_KAWASE_BLUR);
-    visualEffect->SetParam(Drawing::GE_FILTER_KAWASE_BLUR_RADIUS, 0);
+  auto visualEffect =
+      std::make_shared<Drawing::GEVisualEffect>(Drawing::GE_FILTER_KAWASE_BLUR);
+  visualEffect->SetParam(Drawing::GE_FILTER_KAWASE_BLUR_RADIUS, 0);
 
-    auto veContainer = std::make_shared<Drawing::GEVisualEffectContainer>();
-    veContainer->AddToChainedFilter(visualEffect);
+  auto veContainer = std::make_shared<Drawing::GEVisualEffectContainer>();
+  veContainer->AddToChainedFilter(visualEffect);
 
-    auto image = std::make_shared<Drawing::Image>();
-    if (!image) {
-        GTEST_LOG_(INFO) << "GERenderTest image is null";
-        return;
-    }
-    const Drawing::Rect src(1.0f, 1.0f, 1.0f, 1.0f);
-    const Drawing::Rect dst(1.0f, 1.0f, 1.0f, 1.0f);
-    const Drawing::SamplingOptions sampling;
-    auto geRender = std::make_shared<GERender>();
-    if (!geRender) {
-        GTEST_LOG_(INFO) << "GERenderTest geRender is null";
-        return;
-    }
-    geRender->DrawImageEffect(canvas_, *veContainer, image, src, dst, sampling);
+  auto image = std::make_shared<Drawing::Image>();
+  if (!image) {
+    GTEST_LOG_(INFO) << "GERenderTest image is null";
+    return;
+  }
+  const Drawing::Rect src(1.0f, 1.0f, 1.0f, 1.0f);
+  const Drawing::Rect dst(1.0f, 1.0f, 1.0f, 1.0f);
+  const Drawing::SamplingOptions sampling;
+  auto geRender = std::make_shared<GERender>();
+  if (!geRender) {
+    GTEST_LOG_(INFO) << "GERenderTest geRender is null";
+    return;
+  }
+  geRender->DrawImageEffect(canvas_, *veContainer, image, src, dst, sampling);
 
-    GTEST_LOG_(INFO) << "GERenderTest DrawImageEffect002 end";
+  GTEST_LOG_(INFO) << "GERenderTest DrawImageEffect002 end";
 }
 
 /**
@@ -200,32 +200,32 @@ HWTEST_F(GERenderTest, DrawImageEffect002, TestSize.Level1)
  * @tc.desc: Verify the DrawImageEffect
  * @tc.type: FUNC
  */
-HWTEST_F(GERenderTest, DrawImageEffect003, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "GERenderTest DrawImageEffect003 start";
+HWTEST_F(GERenderTest, DrawImageEffect003, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "GERenderTest DrawImageEffect003 start";
 
-    auto visualEffect = std::make_shared<Drawing::GEVisualEffect>(Drawing::GE_FILTER_KAWASE_BLUR);
-    visualEffect->SetParam(Drawing::GE_FILTER_KAWASE_BLUR_RADIUS, 1);
+  auto visualEffect =
+      std::make_shared<Drawing::GEVisualEffect>(Drawing::GE_FILTER_KAWASE_BLUR);
+  visualEffect->SetParam(Drawing::GE_FILTER_KAWASE_BLUR_RADIUS, 1);
 
-    auto veContainer = std::make_shared<Drawing::GEVisualEffectContainer>();
-    veContainer->AddToChainedFilter(visualEffect);
+  auto veContainer = std::make_shared<Drawing::GEVisualEffectContainer>();
+  veContainer->AddToChainedFilter(visualEffect);
 
-    auto image = MakeImage(canvas_);
-    if (!image) {
-        GTEST_LOG_(INFO) << "GERenderTest image is null";
-        return;
-    }
-    const Drawing::Rect src(1.0f, 1.0f, 1.0f, 1.0f);
-    const Drawing::Rect dst(1.0f, 1.0f, 1.0f, 1.0f);
-    const Drawing::SamplingOptions sampling;
-    auto geRender = std::make_shared<GERender>();
-    if (!geRender) {
-        GTEST_LOG_(INFO) << "GERenderTest geRender is null";
-        return;
-    }
-    geRender->DrawImageEffect(canvas_, *veContainer, image, src, dst, sampling);
+  auto image = MakeImage(canvas_);
+  if (!image) {
+    GTEST_LOG_(INFO) << "GERenderTest image is null";
+    return;
+  }
+  const Drawing::Rect src(1.0f, 1.0f, 1.0f, 1.0f);
+  const Drawing::Rect dst(1.0f, 1.0f, 1.0f, 1.0f);
+  const Drawing::SamplingOptions sampling;
+  auto geRender = std::make_shared<GERender>();
+  if (!geRender) {
+    GTEST_LOG_(INFO) << "GERenderTest geRender is null";
+    return;
+  }
+  geRender->DrawImageEffect(canvas_, *veContainer, image, src, dst, sampling);
 
-    GTEST_LOG_(INFO) << "GERenderTest DrawImageEffect003 end";
+  GTEST_LOG_(INFO) << "GERenderTest DrawImageEffect003 end";
 }
 
 /**
@@ -233,29 +233,30 @@ HWTEST_F(GERenderTest, DrawImageEffect003, TestSize.Level1)
  * @tc.desc: Verify the ApplyImageEffect
  * @tc.type: FUNC
  */
-HWTEST_F(GERenderTest, ApplyImageEffect001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "GERenderTest ApplyImageEffect001 start";
+HWTEST_F(GERenderTest, ApplyImageEffect001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "GERenderTest ApplyImageEffect001 start";
 
-    auto visualEffect = std::make_shared<Drawing::GEVisualEffect>(Drawing::GE_FILTER_KAWASE_BLUR);
-    visualEffect->SetParam(Drawing::GE_FILTER_KAWASE_BLUR_RADIUS, 1);
+  auto visualEffect =
+      std::make_shared<Drawing::GEVisualEffect>(Drawing::GE_FILTER_KAWASE_BLUR);
+  visualEffect->SetParam(Drawing::GE_FILTER_KAWASE_BLUR_RADIUS, 1);
 
-    auto veContainer = std::make_shared<Drawing::GEVisualEffectContainer>();
-    veContainer->AddToChainedFilter(visualEffect);
+  auto veContainer = std::make_shared<Drawing::GEVisualEffectContainer>();
+  veContainer->AddToChainedFilter(visualEffect);
 
-    const std::shared_ptr<Drawing::Image> image = nullptr;
-    const Drawing::Rect src(1.0f, 1.0f, 1.0f, 1.0f);
-    const Drawing::Rect dst(1.0f, 1.0f, 1.0f, 1.0f);
-    const Drawing::SamplingOptions sampling;
-    auto geRender = std::make_shared<GERender>();
-    if (!geRender) {
-        GTEST_LOG_(INFO) << "GERenderTest geRender is null";
-        return;
-    }
-    auto outImage = geRender->ApplyImageEffect(canvas_, *veContainer, image, src, dst, sampling);
-    EXPECT_TRUE(outImage == image);
+  const std::shared_ptr<Drawing::Image> image = nullptr;
+  const Drawing::Rect src(1.0f, 1.0f, 1.0f, 1.0f);
+  const Drawing::Rect dst(1.0f, 1.0f, 1.0f, 1.0f);
+  const Drawing::SamplingOptions sampling;
+  auto geRender = std::make_shared<GERender>();
+  if (!geRender) {
+    GTEST_LOG_(INFO) << "GERenderTest geRender is null";
+    return;
+  }
+  auto outImage = geRender->ApplyImageEffect(canvas_, *veContainer, image, src,
+                                             dst, sampling);
+  EXPECT_TRUE(outImage == image);
 
-    GTEST_LOG_(INFO) << "GERenderTest ApplyImageEffect001 end";
+  GTEST_LOG_(INFO) << "GERenderTest ApplyImageEffect001 end";
 }
 
 /**
@@ -263,23 +264,28 @@ HWTEST_F(GERenderTest, ApplyImageEffect001, TestSize.Level1)
  * @tc.desc: Verify the GenerateShaderFilter
  * @tc.type: FUNC
  */
-HWTEST_F(GERenderTest, GenerateShaderFilter001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "GERenderTest GenerateShaderFilter001 start";
+HWTEST_F(GERenderTest, GenerateShaderFilter001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "GERenderTest GenerateShaderFilter001 start";
 
-    auto visualEffect = std::make_shared<Drawing::GEVisualEffect>(Drawing::GE_FILTER_AI_BAR);
-    visualEffect->SetParam(Drawing::GE_FILTER_AI_BAR_LOW, 1.0f); // 1.0 AI bar blur low
-    visualEffect->SetParam(Drawing::GE_FILTER_AI_BAR_HIGH, 1.0f); // 1.0 AI bar blur high
-    visualEffect->SetParam(Drawing::GE_FILTER_AI_BAR_THRESHOLD, 1.0f); // 1.0 AI bar blur threshold
-    visualEffect->SetParam(Drawing::GE_FILTER_AI_BAR_OPACITY, 1.0f); // 1.0 AI bar blur opacity
-    visualEffect->SetParam(Drawing::GE_FILTER_AI_BAR_SATURATION, 1.0f); // 1.0 AI bar blur saturation
-    Drawing::GEVisualEffectContainer veContainer;
-    veContainer.AddToChainedFilter(visualEffect);
-    auto geRender = std::make_shared<GERender>();
-    auto shaderFilters = geRender->GenerateShaderFilter(veContainer);
-    EXPECT_NE(shaderFilters[0], nullptr);
+  auto visualEffect =
+      std::make_shared<Drawing::GEVisualEffect>(Drawing::GE_FILTER_AI_BAR);
+  visualEffect->SetParam(Drawing::GE_FILTER_AI_BAR_LOW,
+                         1.0f); // 1.0 AI bar blur low
+  visualEffect->SetParam(Drawing::GE_FILTER_AI_BAR_HIGH,
+                         1.0f); // 1.0 AI bar blur high
+  visualEffect->SetParam(Drawing::GE_FILTER_AI_BAR_THRESHOLD,
+                         1.0f); // 1.0 AI bar blur threshold
+  visualEffect->SetParam(Drawing::GE_FILTER_AI_BAR_OPACITY,
+                         1.0f); // 1.0 AI bar blur opacity
+  visualEffect->SetParam(Drawing::GE_FILTER_AI_BAR_SATURATION,
+                         1.0f); // 1.0 AI bar blur saturation
+  Drawing::GEVisualEffectContainer veContainer;
+  veContainer.AddToChainedFilter(visualEffect);
+  auto geRender = std::make_shared<GERender>();
+  auto shaderFilters = geRender->GenerateShaderFilter(veContainer);
+  EXPECT_NE(shaderFilters[0], nullptr);
 
-    GTEST_LOG_(INFO) << "GERenderTest GenerateShaderFilter001 end";
+  GTEST_LOG_(INFO) << "GERenderTest GenerateShaderFilter001 end";
 }
 
 /**
@@ -287,20 +293,22 @@ HWTEST_F(GERenderTest, GenerateShaderFilter001, TestSize.Level1)
  * @tc.desc: Verify the GenerateShaderFilter
  * @tc.type: FUNC
  */
-HWTEST_F(GERenderTest, GenerateShaderFilter002, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "GERenderTest GenerateShaderFilter002 start";
+HWTEST_F(GERenderTest, GenerateShaderFilter002, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "GERenderTest GenerateShaderFilter002 start";
 
-    auto visualEffect = std::make_shared<Drawing::GEVisualEffect>(Drawing::GE_FILTER_GREY);
-    visualEffect->SetParam(Drawing::GE_FILTER_GREY_COEF_1, 1.0f); // 1.0 grey blur coff
-    visualEffect->SetParam(Drawing::GE_FILTER_GREY_COEF_2, 1.0f); // 1.0 grey blur coff
-    Drawing::GEVisualEffectContainer veContainer;
-    veContainer.AddToChainedFilter(visualEffect);
-    auto geRender = std::make_shared<GERender>();
-    auto shaderFilters = geRender->GenerateShaderFilter(veContainer);
-    EXPECT_NE(shaderFilters[0], nullptr);
+  auto visualEffect =
+      std::make_shared<Drawing::GEVisualEffect>(Drawing::GE_FILTER_GREY);
+  visualEffect->SetParam(Drawing::GE_FILTER_GREY_COEF_1,
+                         1.0f); // 1.0 grey blur coff
+  visualEffect->SetParam(Drawing::GE_FILTER_GREY_COEF_2,
+                         1.0f); // 1.0 grey blur coff
+  Drawing::GEVisualEffectContainer veContainer;
+  veContainer.AddToChainedFilter(visualEffect);
+  auto geRender = std::make_shared<GERender>();
+  auto shaderFilters = geRender->GenerateShaderFilter(veContainer);
+  EXPECT_NE(shaderFilters[0], nullptr);
 
-    GTEST_LOG_(INFO) << "GERenderTest GenerateShaderFilter002 end";
+  GTEST_LOG_(INFO) << "GERenderTest GenerateShaderFilter002 end";
 }
 
 /**
@@ -308,19 +316,20 @@ HWTEST_F(GERenderTest, GenerateShaderFilter002, TestSize.Level1)
  * @tc.desc: Verify the GenerateShaderFilter
  * @tc.type: FUNC
  */
-HWTEST_F(GERenderTest, GenerateShaderFilter003, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "GERenderTest GenerateShaderFilter003 start";
+HWTEST_F(GERenderTest, GenerateShaderFilter003, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "GERenderTest GenerateShaderFilter003 start";
 
-    auto visualEffect = std::make_shared<Drawing::GEVisualEffect>(Drawing::GE_FILTER_LINEAR_GRADIENT_BLUR);
-    visualEffect->SetParam(Drawing::GE_FILTER_LINEAR_GRADIENT_BLUR_DIRECTION, 1); // 1 blur directon
-    Drawing::GEVisualEffectContainer veContainer;
-    veContainer.AddToChainedFilter(visualEffect);
-    auto geRender = std::make_shared<GERender>();
-    auto shaderFilters = geRender->GenerateShaderFilter(veContainer);
-    EXPECT_NE(shaderFilters[0], nullptr);
+  auto visualEffect = std::make_shared<Drawing::GEVisualEffect>(
+      Drawing::GE_FILTER_LINEAR_GRADIENT_BLUR);
+  visualEffect->SetParam(Drawing::GE_FILTER_LINEAR_GRADIENT_BLUR_DIRECTION,
+                         1); // 1 blur directon
+  Drawing::GEVisualEffectContainer veContainer;
+  veContainer.AddToChainedFilter(visualEffect);
+  auto geRender = std::make_shared<GERender>();
+  auto shaderFilters = geRender->GenerateShaderFilter(veContainer);
+  EXPECT_NE(shaderFilters[0], nullptr);
 
-    GTEST_LOG_(INFO) << "GERenderTest GenerateShaderFilter003 end";
+  GTEST_LOG_(INFO) << "GERenderTest GenerateShaderFilter003 end";
 }
 
 /**
@@ -328,19 +337,19 @@ HWTEST_F(GERenderTest, GenerateShaderFilter003, TestSize.Level1)
  * @tc.desc: Verify the GenerateShaderFilter
  * @tc.type: FUNC
  */
-HWTEST_F(GERenderTest, GenerateShaderFilter004, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "GERenderTest GenerateShaderFilter004 start";
+HWTEST_F(GERenderTest, GenerateShaderFilter004, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "GERenderTest GenerateShaderFilter004 start";
 
-    auto visualEffect = std::make_shared<Drawing::GEVisualEffect>("");
-    visualEffect->SetParam(Drawing::GE_FILTER_LINEAR_GRADIENT_BLUR_DIRECTION, 1); // 1 blur directon
-    Drawing::GEVisualEffectContainer veContainer;
-    veContainer.AddToChainedFilter(visualEffect);
-    auto geRender = std::make_shared<GERender>();
-    auto shaderFilters = geRender->GenerateShaderFilter(veContainer);
-    EXPECT_EQ(shaderFilters[0], nullptr);
+  auto visualEffect = std::make_shared<Drawing::GEVisualEffect>("");
+  visualEffect->SetParam(Drawing::GE_FILTER_LINEAR_GRADIENT_BLUR_DIRECTION,
+                         1); // 1 blur directon
+  Drawing::GEVisualEffectContainer veContainer;
+  veContainer.AddToChainedFilter(visualEffect);
+  auto geRender = std::make_shared<GERender>();
+  auto shaderFilters = geRender->GenerateShaderFilter(veContainer);
+  EXPECT_EQ(shaderFilters[0], nullptr);
 
-    GTEST_LOG_(INFO) << "GERenderTest GenerateShaderFilter003 end";
+  GTEST_LOG_(INFO) << "GERenderTest GenerateShaderFilter003 end";
 }
 
 /**
@@ -348,22 +357,22 @@ HWTEST_F(GERenderTest, GenerateShaderFilter004, TestSize.Level1)
  * @tc.desc: Verify the GenerateShaderFilter
  * @tc.type: FUNC
  */
-HWTEST_F(GERenderTest, GenerateShaderFilter005, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "GERenderTest GenerateShaderFilter005 start";
- 
-    auto visualEffect = std::make_shared<Drawing::GEVisualEffect>(Drawing::GE_FILTER_WATER_RIPPLE);
-    visualEffect->SetParam("PROGRESS", 0.5f);
-    visualEffect->SetParam("WAVE_NUM", 1.0f);
-    visualEffect->SetParam("RIPPLE_CENTER_X", 0.5f);
-    visualEffect->SetParam("RIPPLE_CENTER_Y", 0.5f);
-    Drawing::GEVisualEffectContainer veContainer;
-    veContainer.AddToChainedFilter(visualEffect);
-    auto geRender = std::make_shared<GERender>();
-    auto shaderFilters = geRender->GenerateShaderFilter(veContainer);
-    EXPECT_NE(shaderFilters[0], nullptr);
- 
-    GTEST_LOG_(INFO) << "GERenderTest GenerateShaderFilter005 end";
+HWTEST_F(GERenderTest, GenerateShaderFilter005, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "GERenderTest GenerateShaderFilter005 start";
+
+  auto visualEffect = std::make_shared<Drawing::GEVisualEffect>(
+      Drawing::GE_FILTER_WATER_RIPPLE);
+  visualEffect->SetParam("PROGRESS", 0.5f);
+  visualEffect->SetParam("WAVE_NUM", 1.0f);
+  visualEffect->SetParam("RIPPLE_CENTER_X", 0.5f);
+  visualEffect->SetParam("RIPPLE_CENTER_Y", 0.5f);
+  Drawing::GEVisualEffectContainer veContainer;
+  veContainer.AddToChainedFilter(visualEffect);
+  auto geRender = std::make_shared<GERender>();
+  auto shaderFilters = geRender->GenerateShaderFilter(veContainer);
+  EXPECT_NE(shaderFilters[0], nullptr);
+
+  GTEST_LOG_(INFO) << "GERenderTest GenerateShaderFilter005 end";
 }
 
 /**
@@ -371,18 +380,18 @@ HWTEST_F(GERenderTest, GenerateShaderFilter005, TestSize.Level1)
  * @tc.desc: Verify the GenerateShaderFilter
  * @tc.type: FUNC
  */
-HWTEST_F(GERenderTest, GenerateShaderFilter006, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "GERenderTest GenerateShaderFilter006 start";
- 
-    auto visualEffect = std::make_shared<Drawing::GEVisualEffect>(Drawing::GE_FILTER_MAGNIFIER);
-    Drawing::GEVisualEffectContainer veContainer;
-    veContainer.AddToChainedFilter(visualEffect);
-    auto geRender = std::make_shared<GERender>();
-    auto shaderFilters = geRender->GenerateShaderFilter(veContainer);
-    EXPECT_NE(shaderFilters[0], nullptr);
- 
-    GTEST_LOG_(INFO) << "GERenderTest GenerateShaderFilter006 end";
+HWTEST_F(GERenderTest, GenerateShaderFilter006, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "GERenderTest GenerateShaderFilter006 start";
+
+  auto visualEffect =
+      std::make_shared<Drawing::GEVisualEffect>(Drawing::GE_FILTER_MAGNIFIER);
+  Drawing::GEVisualEffectContainer veContainer;
+  veContainer.AddToChainedFilter(visualEffect);
+  auto geRender = std::make_shared<GERender>();
+  auto shaderFilters = geRender->GenerateShaderFilter(veContainer);
+  EXPECT_NE(shaderFilters[0], nullptr);
+
+  GTEST_LOG_(INFO) << "GERenderTest GenerateShaderFilter006 end";
 }
 
 } // namespace GraphicsEffectEngine

@@ -23,53 +23,49 @@
 
 namespace OHOS::Ace::NG {
 
-class ACE_EXPORT TimePickerColumnLayoutAlgorithm : public LinearLayoutAlgorithm {
-    DECLARE_ACE_TYPE(TimePickerColumnLayoutAlgorithm, LinearLayoutAlgorithm);
+class ACE_EXPORT TimePickerColumnLayoutAlgorithm
+    : public LinearLayoutAlgorithm {
+  DECLARE_ACE_TYPE(TimePickerColumnLayoutAlgorithm, LinearLayoutAlgorithm);
 
 public:
-    TimePickerColumnLayoutAlgorithm() = default;
-    ~TimePickerColumnLayoutAlgorithm() override = default;
+  TimePickerColumnLayoutAlgorithm() = default;
+  ~TimePickerColumnLayoutAlgorithm() override = default;
 
-    void OnReset() override {}
+  void OnReset() override {}
 
-    void Measure(LayoutWrapper* layoutWrapper) override;
-    void Layout(LayoutWrapper* layoutWrapper) override;
-    void MeasureText(LayoutWrapper* layoutWrapper, const SizeF& size);
-    void ChangeAmPmTextStyle(uint32_t index, uint32_t showOptionCount, const SizeF& size,
-        const RefPtr<LayoutWrapper>& childLayoutWrapper, LayoutWrapper* layoutWrapper);
+  void Measure(LayoutWrapper *layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
+  void MeasureText(LayoutWrapper *layoutWrapper, const SizeF &size);
+  void ChangeAmPmTextStyle(uint32_t index, uint32_t showOptionCount,
+                           const SizeF &size,
+                           const RefPtr<LayoutWrapper> &childLayoutWrapper,
+                           LayoutWrapper *layoutWrapper);
 
-    void SetHour24(bool value)
-    {
-        hour24_ = value;
-    }
+  void SetHour24(bool value) { hour24_ = value; }
 
-    bool GetHour24() const
-    {
-        return hour24_;
-    }
-    std::vector<int32_t> GetCurrentOffset() const
-    {
-        return currentOffset_;
-    }
+  bool GetHour24() const { return hour24_; }
+  std::vector<int32_t> GetCurrentOffset() const { return currentOffset_; }
 
-    void SetCurrentOffset(const std::vector<int32_t>& currentOffset)
-    {
-        currentOffset_ = currentOffset;
-    }
+  void SetCurrentOffset(const std::vector<int32_t> &currentOffset) {
+    currentOffset_ = currentOffset;
+  }
 
 private:
-    float pickerItemHeight_ = 0.0f;
-    std::vector<int32_t> currentOffset_;
-    float dividerSpacingFontScale_ = 1.0f;
-    float gradientFontScale_ = 1.0f;
-    const Dimension AdjustFontSizeScale(const Dimension& fontSizeValue, double fontScale);
-    bool NeedAdaptForAging();
-    float ReCalcItemHeightScale(const Dimension& userSetHeight, bool isDividerSpacing = true);
-    bool hour24_ = !Localization::GetInstance()->IsAmPmHour();
-    void InitGradient(const float& gradientPercent, const RefPtr<FrameNode> blendNode,
-        const RefPtr<FrameNode> columnNode);
+  float pickerItemHeight_ = 0.0f;
+  std::vector<int32_t> currentOffset_;
+  float dividerSpacingFontScale_ = 1.0f;
+  float gradientFontScale_ = 1.0f;
+  const Dimension AdjustFontSizeScale(const Dimension &fontSizeValue,
+                                      double fontScale);
+  bool NeedAdaptForAging();
+  float ReCalcItemHeightScale(const Dimension &userSetHeight,
+                              bool isDividerSpacing = true);
+  bool hour24_ = !Localization::GetInstance()->IsAmPmHour();
+  void InitGradient(const float &gradientPercent,
+                    const RefPtr<FrameNode> blendNode,
+                    const RefPtr<FrameNode> columnNode);
 
-    ACE_DISALLOW_COPY_AND_MOVE(TimePickerColumnLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(TimePickerColumnLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 

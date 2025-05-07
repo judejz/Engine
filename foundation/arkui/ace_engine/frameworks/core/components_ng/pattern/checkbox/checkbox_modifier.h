@@ -33,219 +33,222 @@
 namespace OHOS::Ace::NG {
 
 class CheckBoxModifier : public ContentModifier {
-    DECLARE_ACE_TYPE(CheckBoxModifier, ContentModifier);
+  DECLARE_ACE_TYPE(CheckBoxModifier, ContentModifier);
 
 public:
-    CheckBoxModifier(bool isSelect, const Color& boardColor, const Color& checkColor, const Color& borderColor,
-        const Color& shadowColor, const SizeF& size, const OffsetF& offset, float checkStroke, float strokeSize);
-    ~CheckBoxModifier() override = default;
+  CheckBoxModifier(bool isSelect, const Color &boardColor,
+                   const Color &checkColor, const Color &borderColor,
+                   const Color &shadowColor, const SizeF &size,
+                   const OffsetF &offset, float checkStroke, float strokeSize);
+  ~CheckBoxModifier() override = default;
 
-    void onDraw(DrawingContext& context) override
-    {
-        if (useContentModifier_->Get()) {
-            return;
-        }
-        RSCanvas& canvas = context.canvas;
-        PaintCheckBox(canvas, offset_->Get(), size_->Get());
+  void onDraw(DrawingContext &context) override {
+    if (useContentModifier_->Get()) {
+      return;
     }
+    RSCanvas &canvas = context.canvas;
+    PaintCheckBox(canvas, offset_->Get(), size_->Get());
+  }
 
-    void UpdateAnimatableProperty()
-    {
-        switch (touchHoverType_) {
-            case TouchHoverAnimationType::HOVER:
-                SetBoardColor(LinearColor(hoverColor_), hoverDuration_, Curves::FRICTION);
-                break;
-            case TouchHoverAnimationType::PRESS_TO_HOVER:
-                SetBoardColor(LinearColor(hoverColor_), hoverToTouchDuration_, Curves::SHARP);
-                break;
-            case TouchHoverAnimationType::NONE:
-                SetBoardColor(LinearColor(hoverColor_.BlendOpacity(0)), hoverDuration_, Curves::FRICTION);
-                break;
-            case TouchHoverAnimationType::HOVER_TO_PRESS:
-                SetBoardColor(LinearColor(clickEffectColor_), hoverToTouchDuration_, Curves::SHARP);
-                break;
-            case TouchHoverAnimationType::PRESS:
-                SetBoardColor(LinearColor(clickEffectColor_), hoverDuration_, Curves::FRICTION);
-                break;
-            default:
-                break;
-        }
-        AnimationOption option = AnimationOption();
-        option.SetDuration(colorAnimationDuration_);
-        option.SetCurve(Curves::FAST_OUT_SLOW_IN);
-        AnimationUtils::Animate(option, [&]() {
-            animatableBoardColor_->Set(
-                isSelect_->Get() ? LinearColor(userActiveColor_) : LinearColor(inactivePointColor_));
-            animatableCheckColor_->Set(
-                isSelect_->Get() ? LinearColor(pointColor_) : LinearColor(pointColor_.BlendOpacity(0)));
-            animatableBorderColor_->Set(
-                isSelect_->Get() ? LinearColor(Color::TRANSPARENT) : LinearColor(inactiveColor_));
-            animatableShadowColor_->Set(
-                isSelect_->Get() ? LinearColor(shadowColor_) : LinearColor(shadowColor_.BlendOpacity(0)));
-        });
+  void UpdateAnimatableProperty() {
+    switch (touchHoverType_) {
+    case TouchHoverAnimationType::HOVER:
+      SetBoardColor(LinearColor(hoverColor_), hoverDuration_, Curves::FRICTION);
+      break;
+    case TouchHoverAnimationType::PRESS_TO_HOVER:
+      SetBoardColor(LinearColor(hoverColor_), hoverToTouchDuration_,
+                    Curves::SHARP);
+      break;
+    case TouchHoverAnimationType::NONE:
+      SetBoardColor(LinearColor(hoverColor_.BlendOpacity(0)), hoverDuration_,
+                    Curves::FRICTION);
+      break;
+    case TouchHoverAnimationType::HOVER_TO_PRESS:
+      SetBoardColor(LinearColor(clickEffectColor_), hoverToTouchDuration_,
+                    Curves::SHARP);
+      break;
+    case TouchHoverAnimationType::PRESS:
+      SetBoardColor(LinearColor(clickEffectColor_), hoverDuration_,
+                    Curves::FRICTION);
+      break;
+    default:
+      break;
     }
+    AnimationOption option = AnimationOption();
+    option.SetDuration(colorAnimationDuration_);
+    option.SetCurve(Curves::FAST_OUT_SLOW_IN);
+    AnimationUtils::Animate(option, [&]() {
+      animatableBoardColor_->Set(isSelect_->Get()
+                                     ? LinearColor(userActiveColor_)
+                                     : LinearColor(inactivePointColor_));
+      animatableCheckColor_->Set(
+          isSelect_->Get() ? LinearColor(pointColor_)
+                           : LinearColor(pointColor_.BlendOpacity(0)));
+      animatableBorderColor_->Set(isSelect_->Get()
+                                      ? LinearColor(Color::TRANSPARENT)
+                                      : LinearColor(inactiveColor_));
+      animatableShadowColor_->Set(
+          isSelect_->Get() ? LinearColor(shadowColor_)
+                           : LinearColor(shadowColor_.BlendOpacity(0)));
+    });
+  }
 
-    void SetBoardColor(LinearColor color, int32_t duratuion, const RefPtr<CubicCurve>& curve)
-    {
-        if (animateTouchHoverColor_) {
-            AnimationOption option = AnimationOption();
-            option.SetDuration(duratuion);
-            option.SetCurve(curve);
-            AnimationUtils::Animate(option, [&]() { animateTouchHoverColor_->Set(color); });
-        }
+  void SetBoardColor(LinearColor color, int32_t duratuion,
+                     const RefPtr<CubicCurve> &curve) {
+    if (animateTouchHoverColor_) {
+      AnimationOption option = AnimationOption();
+      option.SetDuration(duratuion);
+      option.SetCurve(curve);
+      AnimationUtils::Animate(option,
+                              [&]() { animateTouchHoverColor_->Set(color); });
     }
+  }
 
-    void InitializeParam();
-    void PaintCheckBox(RSCanvas& canvas, const OffsetF& paintOffset, const SizeF& paintSize) const;
-    void DrawTouchAndHoverBoard(RSCanvas& canvas, const SizeF& contentSize, const OffsetF& offset) const;
+  void InitializeParam();
+  void PaintCheckBox(RSCanvas &canvas, const OffsetF &paintOffset,
+                     const SizeF &paintSize) const;
+  void DrawTouchAndHoverBoard(RSCanvas &canvas, const SizeF &contentSize,
+                              const OffsetF &offset) const;
 
-    void DrawBorder(RSCanvas& canvas, const OffsetF& origin, RSPen& pen, const SizeF& paintSize) const;
-    void DrawBackboard(RSCanvas& canvas, const OffsetF& origin, RSBrush& brush, const SizeF& paintSize) const;
-    void DrawCheck(RSCanvas& canvas, const OffsetF& origin, RSPen& pen, RSPen& shadowPen, const SizeF& paintSize) const;
+  void DrawBorder(RSCanvas &canvas, const OffsetF &origin, RSPen &pen,
+                  const SizeF &paintSize) const;
+  void DrawBackboard(RSCanvas &canvas, const OffsetF &origin, RSBrush &brush,
+                     const SizeF &paintSize) const;
+  void DrawCheck(RSCanvas &canvas, const OffsetF &origin, RSPen &pen,
+                 RSPen &shadowPen, const SizeF &paintSize) const;
 
-    void SetUserActiveColor(const Color& color)
-    {
-        userActiveColor_ = color;
-        animatableBoardColor_->Set(isSelect_->Get() ? LinearColor(userActiveColor_) : LinearColor(inactivePointColor_));
+  void SetUserActiveColor(const Color &color) {
+    userActiveColor_ = color;
+    animatableBoardColor_->Set(isSelect_->Get()
+                                   ? LinearColor(userActiveColor_)
+                                   : LinearColor(inactivePointColor_));
+  }
+
+  void SetInActiveColor(const Color &color) {
+    inactiveColor_ = color;
+    animatableBorderColor_->Set(isSelect_->Get()
+                                    ? LinearColor(Color::TRANSPARENT)
+                                    : LinearColor(inactiveColor_));
+  }
+
+  void SetPointColor(const Color &color) {
+    pointColor_ = color;
+    animatableCheckColor_->Set(isSelect_->Get()
+                                   ? LinearColor(pointColor_)
+                                   : LinearColor(Color::TRANSPARENT));
+  }
+
+  void SetEnabled(bool enabled) {
+    if (enabled_) {
+      enabled_->Set(enabled);
     }
+  }
 
-    void SetInActiveColor(const Color& color)
-    {
-        inactiveColor_ = color;
-        animatableBorderColor_->Set(isSelect_->Get() ? LinearColor(Color::TRANSPARENT) : LinearColor(inactiveColor_));
+  void SetIsSelect(bool isSelect) {
+    if (isSelect_) {
+      isSelect_->Set(isSelect);
     }
+  }
 
-    void SetPointColor(const Color& color)
-    {
-        pointColor_ = color;
-        animatableCheckColor_->Set(isSelect_->Get() ? LinearColor(pointColor_) : LinearColor(Color::TRANSPARENT));
-    }
+  void SetHotZoneOffset(OffsetF &hotZoneOffset) {
+    hotZoneOffset_ = hotZoneOffset;
+  }
 
-    void SetEnabled(bool enabled)
-    {
-        if (enabled_) {
-            enabled_->Set(enabled);
-        }
-    }
+  void SetHotZoneSize(SizeF &hotZoneSize) { hotZoneSize_ = hotZoneSize; }
 
-    void SetIsSelect(bool isSelect)
-    {
-        if (isSelect_) {
-            isSelect_->Set(isSelect);
-        }
+  void SetOffset(OffsetF &offset) {
+    if (offset_) {
+      offset_->Set(offset);
     }
+  }
 
-    void SetHotZoneOffset(OffsetF& hotZoneOffset)
-    {
-        hotZoneOffset_ = hotZoneOffset;
+  void SetUseContentModifier(bool useContentModifier) {
+    if (useContentModifier_) {
+      useContentModifier_->Set(useContentModifier);
     }
+  }
 
-    void SetHotZoneSize(SizeF& hotZoneSize)
-    {
-        hotZoneSize_ = hotZoneSize;
+  void SetSize(SizeF &size) {
+    if (size_) {
+      size_->Set(size);
     }
+  }
 
-    void SetOffset(OffsetF& offset)
-    {
-        if (offset_) {
-            offset_->Set(offset);
-        }
+  void SetStrokeWidth(float value) {
+    if (checkStroke_) {
+      checkStroke_->Set(value);
     }
+  }
 
-    void SetUseContentModifier(bool useContentModifier)
-    {
-        if (useContentModifier_) {
-            useContentModifier_->Set(useContentModifier);
-        }
+  void SetStrokeSize(float value) {
+    if (strokeSize_) {
+      strokeSize_->Set(value);
     }
+  }
 
-    void SetSize(SizeF& size)
-    {
-        if (size_) {
-            size_->Set(size);
-        }
-    }
+  void
+  SetTouchHoverAnimationType(const TouchHoverAnimationType touchHoverType) {
+    touchHoverType_ = touchHoverType;
+  }
 
-    void SetStrokeWidth(float value)
-    {
-        if (checkStroke_) {
-            checkStroke_->Set(value);
-        }
-    }
+  void SetCheckboxStyle(CheckBoxStyle checkBoxStyle) {
+    checkBoxStyle_ = checkBoxStyle;
+    CHECK_NULL_VOID(checkBoxShape_);
+    checkBoxShape_->Set(static_cast<int32_t>(checkBoxStyle));
+  }
 
-    void SetStrokeSize(float value)
-    {
-        if (strokeSize_) {
-            strokeSize_->Set(value);
-        }
-    }
+  void SetHoverEffectType(HoverEffectType hoverEffectType) {
+    hoverEffectType_ = hoverEffectType;
+  }
 
-    void SetTouchHoverAnimationType(const TouchHoverAnimationType touchHoverType)
-    {
-        touchHoverType_ = touchHoverType;
+  void SetHasBuilder(bool hasBuilder) {
+    if (hasBuilder_) {
+      hasBuilder_->Set(hasBuilder);
     }
-
-    void SetCheckboxStyle(CheckBoxStyle checkBoxStyle)
-    {
-        checkBoxStyle_ = checkBoxStyle;
-        CHECK_NULL_VOID(checkBoxShape_);
-        checkBoxShape_->Set(static_cast<int32_t>(checkBoxStyle));
-    }
-
-    void SetHoverEffectType(HoverEffectType hoverEffectType)
-    {
-        hoverEffectType_ = hoverEffectType;
-    }
-
-    void SetHasBuilder(bool hasBuilder)
-    {
-        if (hasBuilder_) {
-            hasBuilder_->Set(hasBuilder);
-        }
-    }
+  }
 
 private:
-    float borderWidth_ = 0.0f;
-    float borderRadius_ = 0.0f;
-    Color pointColor_;
-    Color activeColor_;
-    Color inactiveColor_;
-    Color shadowColor_;
-    Color clickEffectColor_;
-    Color hoverColor_;
-    Color inactivePointColor_;
-    Color userActiveColor_;
-    Dimension hoverRadius_;
-    Dimension hotZoneHorizontalPadding_;
-    Dimension hotZoneVerticalPadding_;
-    Dimension defaultPaddingSize_;
-    Dimension shadowWidth_;
-    float hoverDuration_ = 0.0f;
-    float hoverToTouchDuration_ = 0.0f;
-    float touchDuration_ = 0.0f;
-    float colorAnimationDuration_ = 0.0f;
-    OffsetF hotZoneOffset_;
-    SizeF hotZoneSize_;
-    TouchHoverAnimationType touchHoverType_ = TouchHoverAnimationType::NONE;
-    CheckBoxStyle checkBoxStyle_ = CheckBoxStyle::CIRCULAR_STYLE;
-    HoverEffectType hoverEffectType_ = HoverEffectType::AUTO;
-    RefPtr<PropertyInt> checkBoxShape_;
+  float borderWidth_ = 0.0f;
+  float borderRadius_ = 0.0f;
+  Color pointColor_;
+  Color activeColor_;
+  Color inactiveColor_;
+  Color shadowColor_;
+  Color clickEffectColor_;
+  Color hoverColor_;
+  Color inactivePointColor_;
+  Color userActiveColor_;
+  Dimension hoverRadius_;
+  Dimension hotZoneHorizontalPadding_;
+  Dimension hotZoneVerticalPadding_;
+  Dimension defaultPaddingSize_;
+  Dimension shadowWidth_;
+  float hoverDuration_ = 0.0f;
+  float hoverToTouchDuration_ = 0.0f;
+  float touchDuration_ = 0.0f;
+  float colorAnimationDuration_ = 0.0f;
+  OffsetF hotZoneOffset_;
+  SizeF hotZoneSize_;
+  TouchHoverAnimationType touchHoverType_ = TouchHoverAnimationType::NONE;
+  CheckBoxStyle checkBoxStyle_ = CheckBoxStyle::CIRCULAR_STYLE;
+  HoverEffectType hoverEffectType_ = HoverEffectType::AUTO;
+  RefPtr<PropertyInt> checkBoxShape_;
 
-    RefPtr<PropertyBool> enabled_;
-    RefPtr<PropertyBool> useContentModifier_;
-    RefPtr<PropertyBool> hasBuilder_;
-    RefPtr<AnimatablePropertyColor> animatableBoardColor_;
-    RefPtr<AnimatablePropertyColor> animatableCheckColor_;
-    RefPtr<AnimatablePropertyColor> animatableBorderColor_;
-    RefPtr<AnimatablePropertyColor> animatableShadowColor_;
-    RefPtr<AnimatablePropertyColor> animateTouchHoverColor_;
-    RefPtr<AnimatablePropertyFloat> checkStroke_;
-    RefPtr<AnimatablePropertyFloat> strokeSize_;
-    RefPtr<PropertyBool> isSelect_;
-    RefPtr<AnimatablePropertyOffsetF> offset_;
-    RefPtr<AnimatablePropertySizeF> size_;
+  RefPtr<PropertyBool> enabled_;
+  RefPtr<PropertyBool> useContentModifier_;
+  RefPtr<PropertyBool> hasBuilder_;
+  RefPtr<AnimatablePropertyColor> animatableBoardColor_;
+  RefPtr<AnimatablePropertyColor> animatableCheckColor_;
+  RefPtr<AnimatablePropertyColor> animatableBorderColor_;
+  RefPtr<AnimatablePropertyColor> animatableShadowColor_;
+  RefPtr<AnimatablePropertyColor> animateTouchHoverColor_;
+  RefPtr<AnimatablePropertyFloat> checkStroke_;
+  RefPtr<AnimatablePropertyFloat> strokeSize_;
+  RefPtr<PropertyBool> isSelect_;
+  RefPtr<AnimatablePropertyOffsetF> offset_;
+  RefPtr<AnimatablePropertySizeF> size_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(CheckBoxModifier);
+  ACE_DISALLOW_COPY_AND_MOVE(CheckBoxModifier);
 };
 } // namespace OHOS::Ace::NG
 

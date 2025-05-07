@@ -27,420 +27,391 @@ namespace Rosen {
 namespace Drawing {
 using EngineImplFactory = SkiaImplFactory;
 
-std::unique_ptr<CoreCanvasImpl> ImplFactory::CreateCoreCanvasImpl()
-{
+std::unique_ptr<CoreCanvasImpl> ImplFactory::CreateCoreCanvasImpl() {
 #ifdef ENABLE_DDGR_OPTIMIZE
-    if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        return DDGRImplFactory::CreateCoreCanvas();
-    }
+  if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+    return DDGRImplFactory::CreateCoreCanvas();
+  }
 #endif
-    return EngineImplFactory::CreateCoreCanvas();
+  return EngineImplFactory::CreateCoreCanvas();
 }
 
-std::unique_ptr<CoreCanvasImpl> ImplFactory::CreateCoreCanvasImpl(void* rawCanvas)
-{
+std::unique_ptr<CoreCanvasImpl>
+ImplFactory::CreateCoreCanvasImpl(void *rawCanvas) {
 #ifdef ENABLE_DDGR_OPTIMIZE
-    if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        return DDGRImplFactory::CreateCoreCanvas(rawCanvas);
-    }
+  if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+    return DDGRImplFactory::CreateCoreCanvas(rawCanvas);
+  }
 #endif
-    return EngineImplFactory::CreateCoreCanvas(rawCanvas);
+  return EngineImplFactory::CreateCoreCanvas(rawCanvas);
 }
 
-std::unique_ptr<CoreCanvasImpl> ImplFactory::CreateCoreCanvasImpl(int32_t width, int32_t height)
-{
+std::unique_ptr<CoreCanvasImpl>
+ImplFactory::CreateCoreCanvasImpl(int32_t width, int32_t height) {
 #ifdef ENABLE_DDGR_OPTIMIZE
-    if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        return DDGRImplFactory::CreateCoreCanvas(width, height);
-    }
+  if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+    return DDGRImplFactory::CreateCoreCanvas(width, height);
+  }
 #endif
-    return EngineImplFactory::CreateCoreCanvas(width, height);
+  return EngineImplFactory::CreateCoreCanvas(width, height);
 }
 
-std::unique_ptr<DataImpl> ImplFactory::CreateDataImpl()
-{
+std::unique_ptr<DataImpl> ImplFactory::CreateDataImpl() {
 #ifdef ENABLE_DDGR_OPTIMIZE
-    if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        return DDGRImplFactory::CreateData();
-    }
+  if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+    return DDGRImplFactory::CreateData();
+  }
 #endif
-    return EngineImplFactory::CreateData();
+  return EngineImplFactory::CreateData();
 }
 
 #ifdef ACE_ENABLE_GPU
-std::unique_ptr<GPUContextImpl> ImplFactory::CreateGPUContextImpl()
-{
+std::unique_ptr<GPUContextImpl> ImplFactory::CreateGPUContextImpl() {
 #ifdef ENABLE_DDGR_OPTIMIZE
-    if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        return DDGRImplFactory::CreateGPUContext();
-    }
+  if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+    return DDGRImplFactory::CreateGPUContext();
+  }
 #endif
-    return EngineImplFactory::CreateGPUContext();
+  return EngineImplFactory::CreateGPUContext();
 }
 #endif
 
-std::unique_ptr<TraceMemoryDumpImpl> ImplFactory::CreateTraceMemoryDumpImpl(const char* categoryKey, bool itemizeType)
-{
+std::unique_ptr<TraceMemoryDumpImpl>
+ImplFactory::CreateTraceMemoryDumpImpl(const char *categoryKey,
+                                       bool itemizeType) {
 #ifdef ENABLE_DDGR_OPTIMIZE
-    if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        return DDGRImplFactory::CreateTraceMemoryDump(categoryKey, itemizeType);
-    }
+  if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+    return DDGRImplFactory::CreateTraceMemoryDump(categoryKey, itemizeType);
+  }
 #endif
-    return EngineImplFactory::CreateTraceMemoryDump(categoryKey, itemizeType);
+  return EngineImplFactory::CreateTraceMemoryDump(categoryKey, itemizeType);
 }
 
-std::unique_ptr<BitmapImpl> ImplFactory::CreateBitmapImpl()
-{
+std::unique_ptr<BitmapImpl> ImplFactory::CreateBitmapImpl() {
 #ifdef ENABLE_DDGR_OPTIMIZE
-    if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        return DDGRImplFactory::CreateBitmap();
-    }
+  if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+    return DDGRImplFactory::CreateBitmap();
+  }
 #endif
-    return EngineImplFactory::CreateBitmap();
+  return EngineImplFactory::CreateBitmap();
 }
 
-std::unique_ptr<PixmapImpl> ImplFactory::CreatePixmapImpl()
-{
+std::unique_ptr<PixmapImpl> ImplFactory::CreatePixmapImpl() {
 #ifdef ENABLE_DDGR_OPTIMIZE
-    if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        return DDGRImplFactory::CreatePixmap();
-    }
+  if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+    return DDGRImplFactory::CreatePixmap();
+  }
 #endif
-    return EngineImplFactory::CreatePixmap();
+  return EngineImplFactory::CreatePixmap();
 }
 
-std::unique_ptr<PixmapImpl> ImplFactory::CreatePixmapImpl(const ImageInfo& imageInfo, const void* addr, size_t rowBytes)
-{
+std::unique_ptr<PixmapImpl>
+ImplFactory::CreatePixmapImpl(const ImageInfo &imageInfo, const void *addr,
+                              size_t rowBytes) {
 #ifdef ENABLE_DDGR_OPTIMIZE
-    if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        return DDGRImplFactory::CreatePixmap(imageInfo, addr, rowBytes);
-    }
+  if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+    return DDGRImplFactory::CreatePixmap(imageInfo, addr, rowBytes);
+  }
 #endif
-    return EngineImplFactory::CreatePixmap(imageInfo, addr, rowBytes);
+  return EngineImplFactory::CreatePixmap(imageInfo, addr, rowBytes);
 }
 
-std::unique_ptr<ImageImpl> ImplFactory::CreateImageImpl()
-{
+std::unique_ptr<ImageImpl> ImplFactory::CreateImageImpl() {
 #ifdef ENABLE_DDGR_OPTIMIZE
-    if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        return DDGRImplFactory::CreateImage();
-    }
+  if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+    return DDGRImplFactory::CreateImage();
+  }
 #endif
-    return EngineImplFactory::CreateImage();
+  return EngineImplFactory::CreateImage();
 }
 
-std::unique_ptr<ImageImpl> ImplFactory::CreateImageImpl(void* rawImage)
-{
+std::unique_ptr<ImageImpl> ImplFactory::CreateImageImpl(void *rawImage) {
 #ifdef ENABLE_DDGR_OPTIMIZE
-    if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        return DDGRImplFactory::CreateImage(rawImage);
-    }
+  if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+    return DDGRImplFactory::CreateImage(rawImage);
+  }
 #endif
-    return EngineImplFactory::CreateImage(rawImage);
+  return EngineImplFactory::CreateImage(rawImage);
 }
 
-std::unique_ptr<PictureImpl> ImplFactory::CreatePictureImpl()
-{
+std::unique_ptr<PictureImpl> ImplFactory::CreatePictureImpl() {
 #ifdef ENABLE_DDGR_OPTIMIZE
-    if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        return DDGRImplFactory::CreatePicture();
-    }
+  if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+    return DDGRImplFactory::CreatePicture();
+  }
 #endif
-    return EngineImplFactory::CreatePicture();
+  return EngineImplFactory::CreatePicture();
 }
 
-std::unique_ptr<PathImpl> ImplFactory::CreatePathImpl()
-{
+std::unique_ptr<PathImpl> ImplFactory::CreatePathImpl() {
 #ifdef ENABLE_DDGR_OPTIMIZE
-    if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        return DDGRImplFactory::CreatePath();
-    }
+  if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+    return DDGRImplFactory::CreatePath();
+  }
 #endif
-    return EngineImplFactory::CreatePath();
+  return EngineImplFactory::CreatePath();
 }
 
-std::unique_ptr<ColorFilterImpl> ImplFactory::CreateColorFilterImpl()
-{
+std::unique_ptr<ColorFilterImpl> ImplFactory::CreateColorFilterImpl() {
 #ifdef ENABLE_DDGR_OPTIMIZE
-    if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        return DDGRImplFactory::CreateColorFilter();
-    }
+  if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+    return DDGRImplFactory::CreateColorFilter();
+  }
 #endif
-    return EngineImplFactory::CreateColorFilter();
+  return EngineImplFactory::CreateColorFilter();
 }
-std::unique_ptr<MaskFilterImpl> ImplFactory::CreateMaskFilterImpl()
-{
+std::unique_ptr<MaskFilterImpl> ImplFactory::CreateMaskFilterImpl() {
 #ifdef ENABLE_DDGR_OPTIMIZE
-    if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        return DDGRImplFactory::CreateMaskFilter();
-    }
+  if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+    return DDGRImplFactory::CreateMaskFilter();
+  }
 #endif
-    return EngineImplFactory::CreateMaskFilter();
+  return EngineImplFactory::CreateMaskFilter();
 }
 
-std::unique_ptr<ImageFilterImpl> ImplFactory::CreateImageFilterImpl()
-{
+std::unique_ptr<ImageFilterImpl> ImplFactory::CreateImageFilterImpl() {
 #ifdef ENABLE_DDGR_OPTIMIZE
-    if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        return DDGRImplFactory::CreateImageFilter();
-    }
+  if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+    return DDGRImplFactory::CreateImageFilter();
+  }
 #endif
-    return EngineImplFactory::CreateImageFilter();
+  return EngineImplFactory::CreateImageFilter();
 }
 
-std::unique_ptr<ShaderEffectImpl> ImplFactory::CreateShaderEffectImpl()
-{
+std::unique_ptr<ShaderEffectImpl> ImplFactory::CreateShaderEffectImpl() {
 #ifdef ENABLE_DDGR_OPTIMIZE
-    if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        return DDGRImplFactory::CreateShaderEffect();
-    }
+  if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+    return DDGRImplFactory::CreateShaderEffect();
+  }
 #endif
-    return EngineImplFactory::CreateShaderEffect();
+  return EngineImplFactory::CreateShaderEffect();
 }
 
-std::unique_ptr<BlenderImpl> ImplFactory::CreateBlenderImpl()
-{
+std::unique_ptr<BlenderImpl> ImplFactory::CreateBlenderImpl() {
 #ifdef ENABLE_DDGR_OPTIMIZE
-    if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        return DDGRImplFactory::CreateBlender();
-    }
+  if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+    return DDGRImplFactory::CreateBlender();
+  }
 #endif
-    return EngineImplFactory::CreateBlender();
+  return EngineImplFactory::CreateBlender();
 }
 
-std::unique_ptr<RuntimeEffectImpl> ImplFactory::CreateRuntimeEffectImpl()
-{
+std::unique_ptr<RuntimeEffectImpl> ImplFactory::CreateRuntimeEffectImpl() {
 #ifdef ENABLE_DDGR_OPTIMIZE
-    if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        return DDGRImplFactory::CreateRuntimeEffect();
-    }
+  if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+    return DDGRImplFactory::CreateRuntimeEffect();
+  }
 #endif
-    return EngineImplFactory::CreateRuntimeEffect();
+  return EngineImplFactory::CreateRuntimeEffect();
 }
 
-std::unique_ptr<RuntimeShaderBuilderImpl> ImplFactory::CreateRuntimeShaderBuilderImpl(
-    std::shared_ptr<RuntimeEffect> runtimeEffect)
-{
+std::unique_ptr<RuntimeShaderBuilderImpl>
+ImplFactory::CreateRuntimeShaderBuilderImpl(
+    std::shared_ptr<RuntimeEffect> runtimeEffect) {
 #ifdef ENABLE_DDGR_OPTIMIZE
-    if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        return DDGRImplFactory::CreateRuntimeShaderBuilder(runtimeEffect);
-    }
+  if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+    return DDGRImplFactory::CreateRuntimeShaderBuilder(runtimeEffect);
+  }
 #endif
-    return EngineImplFactory::CreateRuntimeShaderBuilder(runtimeEffect);
+  return EngineImplFactory::CreateRuntimeShaderBuilder(runtimeEffect);
 }
 
-std::unique_ptr<RuntimeBlenderBuilderImpl> ImplFactory::CreateRuntimeBlenderBuilderImpl(
-    std::shared_ptr<RuntimeEffect> runtimeEffect)
-{
+std::unique_ptr<RuntimeBlenderBuilderImpl>
+ImplFactory::CreateRuntimeBlenderBuilderImpl(
+    std::shared_ptr<RuntimeEffect> runtimeEffect) {
 #ifdef ENABLE_DDGR_OPTIMIZE
-    if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        return DDGRImplFactory::CreateRuntimeBlenderBuilder(runtimeEffect);
-    }
+  if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+    return DDGRImplFactory::CreateRuntimeBlenderBuilder(runtimeEffect);
+  }
 #endif
-    return EngineImplFactory::CreateRuntimeBlenderBuilder(runtimeEffect);
+  return EngineImplFactory::CreateRuntimeBlenderBuilder(runtimeEffect);
 }
 
-std::unique_ptr<SurfaceImpl> ImplFactory::CreateSurfaceImpl()
-{
+std::unique_ptr<SurfaceImpl> ImplFactory::CreateSurfaceImpl() {
 #ifdef ENABLE_DDGR_OPTIMIZE
-    if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        return DDGRImplFactory::CreateSurface();
-    }
+  if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+    return DDGRImplFactory::CreateSurface();
+  }
 #endif
-    return EngineImplFactory::CreateSurface();
+  return EngineImplFactory::CreateSurface();
 }
 
-std::unique_ptr<OpListHandleImpl> ImplFactory::CreateOplistHandleImpl()
-{
+std::unique_ptr<OpListHandleImpl> ImplFactory::CreateOplistHandleImpl() {
 #ifdef ENABLE_DDGR_OPTIMIZE
-    if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        return DDGRImplFactory::CreateOplistHandle();
-    }
+  if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+    return DDGRImplFactory::CreateOplistHandle();
+  }
 #endif
-    return EngineImplFactory::CreateOplistHandle();
+  return EngineImplFactory::CreateOplistHandle();
 }
 
-std::unique_ptr<PathEffectImpl> ImplFactory::CreatePathEffectImpl()
-{
+std::unique_ptr<PathEffectImpl> ImplFactory::CreatePathEffectImpl() {
 #ifdef ENABLE_DDGR_OPTIMIZE
-    if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        return DDGRImplFactory::CreatePathEffect();
-    }
+  if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+    return DDGRImplFactory::CreatePathEffect();
+  }
 #endif
-    return EngineImplFactory::CreatePathEffect();
+  return EngineImplFactory::CreatePathEffect();
 }
 
-std::unique_ptr<ColorSpaceImpl> ImplFactory::CreateColorSpaceImpl()
-{
+std::unique_ptr<ColorSpaceImpl> ImplFactory::CreateColorSpaceImpl() {
 #ifdef ENABLE_DDGR_OPTIMIZE
-    if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        return DDGRImplFactory::CreateColorSpace();
-    }
+  if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+    return DDGRImplFactory::CreateColorSpace();
+  }
 #endif
-    return EngineImplFactory::CreateColorSpace();
+  return EngineImplFactory::CreateColorSpace();
 }
 
-std::unique_ptr<MatrixImpl> ImplFactory::CreateMatrixImpl()
-{
+std::unique_ptr<MatrixImpl> ImplFactory::CreateMatrixImpl() {
 #ifdef ENABLE_DDGR_OPTIMIZE
-    if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        return DDGRImplFactory::CreateMatrix();
-    }
+  if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+    return DDGRImplFactory::CreateMatrix();
+  }
 #endif
-    return EngineImplFactory::CreateMatrix();
+  return EngineImplFactory::CreateMatrix();
 }
 
-std::unique_ptr<MatrixImpl> ImplFactory::CreateMatrixImpl(const Matrix& other)
-{
+std::unique_ptr<MatrixImpl> ImplFactory::CreateMatrixImpl(const Matrix &other) {
 #ifdef ENABLE_DDGR_OPTIMIZE
-    if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        return DDGRImplFactory::CreateMatrix(other);
-    }
+  if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+    return DDGRImplFactory::CreateMatrix(other);
+  }
 #endif
-    return EngineImplFactory::CreateMatrix(other);
+  return EngineImplFactory::CreateMatrix(other);
 }
 
-std::unique_ptr<Matrix44Impl> ImplFactory::CreateMatrix44Impl()
-{
+std::unique_ptr<Matrix44Impl> ImplFactory::CreateMatrix44Impl() {
 #ifdef ENABLE_DDGR_OPTIMIZE
-    if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        return DDGRImplFactory::CreateMatrix44();
-    }
+  if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+    return DDGRImplFactory::CreateMatrix44();
+  }
 #endif
-    return EngineImplFactory::CreateMatrix44();
+  return EngineImplFactory::CreateMatrix44();
 }
 
-std::unique_ptr<CameraImpl> ImplFactory::CreateCameraImpl()
-{
+std::unique_ptr<CameraImpl> ImplFactory::CreateCameraImpl() {
 #ifdef ENABLE_DDGR_OPTIMIZE
-    if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        return DDGRImplFactory::CreateCamera();
-    }
+  if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+    return DDGRImplFactory::CreateCamera();
+  }
 #endif
-    return EngineImplFactory::CreateCamera();
+  return EngineImplFactory::CreateCamera();
 }
 
-std::unique_ptr<RegionImpl> ImplFactory::CreateRegionImpl()
-{
+std::unique_ptr<RegionImpl> ImplFactory::CreateRegionImpl() {
 #ifdef ENABLE_DDGR_OPTIMIZE
-    if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        return DDGRImplFactory::CreateRegion();
-    }
+  if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+    return DDGRImplFactory::CreateRegion();
+  }
 #endif
-    return EngineImplFactory::CreateRegion();
+  return EngineImplFactory::CreateRegion();
 }
 
-std::unique_ptr<FontImpl> ImplFactory::CreateFontImpl()
-{
+std::unique_ptr<FontImpl> ImplFactory::CreateFontImpl() {
 #ifdef ENABLE_DDGR_OPTIMIZE
-    if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        return DDGRImplFactory::CreateFont();
-    }
+  if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+    return DDGRImplFactory::CreateFont();
+  }
 #endif
-    return EngineImplFactory::CreateFont();
+  return EngineImplFactory::CreateFont();
 }
 
-std::unique_ptr<FontImpl> ImplFactory::CreateFontImpl(std::shared_ptr<Typeface> typeface,
-    scalar size, scalar scaleX, scalar skewX)
-{
+std::unique_ptr<FontImpl>
+ImplFactory::CreateFontImpl(std::shared_ptr<Typeface> typeface, scalar size,
+                            scalar scaleX, scalar skewX) {
 #ifdef ENABLE_DDGR_OPTIMIZE
-    if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        return DDGRImplFactory::CreateFont(typeface, size, scaleX, skewX);
-    }
+  if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+    return DDGRImplFactory::CreateFont(typeface, size, scaleX, skewX);
+  }
 #endif
-    return EngineImplFactory::CreateFont(typeface, size, scaleX, skewX);
+  return EngineImplFactory::CreateFont(typeface, size, scaleX, skewX);
 }
 
-std::unique_ptr<FontImpl> ImplFactory::CreateFontImpl(const Font& font)
-{
+std::unique_ptr<FontImpl> ImplFactory::CreateFontImpl(const Font &font) {
 #ifdef ENABLE_DDGR_OPTIMIZE
-    if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        return DDGRImplFactory::CreateFont(font);
-    }
+  if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+    return DDGRImplFactory::CreateFont(font);
+  }
 #endif
-    return EngineImplFactory::CreateFont(font);
+  return EngineImplFactory::CreateFont(font);
 }
 
-std::unique_ptr<TextBlobBuilderImpl> ImplFactory::CreateTextBlobBuilderImpl()
-{
+std::unique_ptr<TextBlobBuilderImpl> ImplFactory::CreateTextBlobBuilderImpl() {
 #ifdef ENABLE_DDGR_OPTIMIZE
-    if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        return DDGRImplFactory::CreateTextBlobBuilder();
-    }
+  if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+    return DDGRImplFactory::CreateTextBlobBuilder();
+  }
 #endif
-    return EngineImplFactory::CreateTextBlobBuilder();
+  return EngineImplFactory::CreateTextBlobBuilder();
 }
 
-std::shared_ptr<FontMgrImpl> ImplFactory::CreateDefaultFontMgrImpl()
-{
+std::shared_ptr<FontMgrImpl> ImplFactory::CreateDefaultFontMgrImpl() {
 #ifdef ENABLE_DDGR_OPTIMIZE
-    if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        return DDGRImplFactory::CreateDefaultFontMgr();
-    }
+  if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+    return DDGRImplFactory::CreateDefaultFontMgr();
+  }
 #endif
-    return EngineImplFactory::CreateDefaultFontMgr();
+  return EngineImplFactory::CreateDefaultFontMgr();
 }
 
 #ifndef USE_TEXGINE
-std::shared_ptr<FontMgrImpl> ImplFactory::CreateDynamicFontMgrImpl()
-{
+std::shared_ptr<FontMgrImpl> ImplFactory::CreateDynamicFontMgrImpl() {
 #ifdef ENABLE_DDGR_OPTIMIZE
-    if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        return DDGRImplFactory::CreateDynamicFontMgr();
-    }
+  if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+    return DDGRImplFactory::CreateDynamicFontMgr();
+  }
 #endif
-    return EngineImplFactory::CreateDynamicFontMgr();
+  return EngineImplFactory::CreateDynamicFontMgr();
 }
 #endif
 
-std::unique_ptr<VerticesImpl> ImplFactory::CreateVerticesImpl()
-{
+std::unique_ptr<VerticesImpl> ImplFactory::CreateVerticesImpl() {
 #ifdef ENABLE_DDGR_OPTIMIZE
-    if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        return DDGRImplFactory::CreateVertices();
-    }
+  if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+    return DDGRImplFactory::CreateVertices();
+  }
 #endif
-    return EngineImplFactory::CreateVertices();
+  return EngineImplFactory::CreateVertices();
 }
 
-std::unique_ptr<VerticesImpl::BuilderImpl> ImplFactory::CreateVerticesBuilderImpl()
-{
+std::unique_ptr<VerticesImpl::BuilderImpl>
+ImplFactory::CreateVerticesBuilderImpl() {
 #ifdef ENABLE_DDGR_OPTIMIZE
-    if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        return DDGRImplFactory::CreateVerticesBuilder();
-    }
+  if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+    return DDGRImplFactory::CreateVerticesBuilder();
+  }
 #endif
-    return EngineImplFactory::CreateVerticesBuilder();
+  return EngineImplFactory::CreateVerticesBuilder();
 }
 
-std::shared_ptr<MemoryStreamImpl> ImplFactory::CreateMemoryStreamImpl()
-{
+std::shared_ptr<MemoryStreamImpl> ImplFactory::CreateMemoryStreamImpl() {
 #ifdef ENABLE_DDGR_OPTIMIZE
-    if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        return DDGRImplFactory::CreateMemoryStream();
-    }
+  if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+    return DDGRImplFactory::CreateMemoryStream();
+  }
 #endif
-    return EngineImplFactory::CreateMemoryStream();
+  return EngineImplFactory::CreateMemoryStream();
 }
 
-std::shared_ptr<MemoryStreamImpl> ImplFactory::CreateMemoryStreamImpl(const void* data, size_t length, bool copyData)
-{
+std::shared_ptr<MemoryStreamImpl>
+ImplFactory::CreateMemoryStreamImpl(const void *data, size_t length,
+                                    bool copyData) {
 #ifdef ENABLE_DDGR_OPTIMIZE
-    if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        return DDGRImplFactory::CreateMemoryStream(data, length, copyData);
-    }
+  if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+    return DDGRImplFactory::CreateMemoryStream(data, length, copyData);
+  }
 #endif
-    return EngineImplFactory::CreateMemoryStream(data, length, copyData);
+  return EngineImplFactory::CreateMemoryStream(data, length, copyData);
 }
 
-std::shared_ptr<ResourceHolderImpl> ImplFactory::CreateResourceHolderImpl()
-{
+std::shared_ptr<ResourceHolderImpl> ImplFactory::CreateResourceHolderImpl() {
 #ifdef ENABLE_DDGR_OPTIMIZE
-    if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        return DDGRImplFactory::CreateResourceHolder();
-    }
+  if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+    return DDGRImplFactory::CreateResourceHolder();
+  }
 #endif
-    return EngineImplFactory::CreateResourceHolder();
+  return EngineImplFactory::CreateResourceHolder();
 }
 } // namespace Drawing
 } // namespace Rosen

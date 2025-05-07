@@ -27,16 +27,16 @@ namespace OHOS {
 namespace NetManagerStandard {
 class RestoreAllPoliciesContext final : public BaseContext {
 public:
-    RestoreAllPoliciesContext() = delete;
-    explicit RestoreAllPoliciesContext(napi_env env, EventManager *manager);
+  RestoreAllPoliciesContext() = delete;
+  explicit RestoreAllPoliciesContext(napi_env env, EventManager *manager);
 
-    void ParseParams(napi_value *params, size_t paramsCount);
+  void ParseParams(napi_value *params, size_t paramsCount);
 
 public:
-    std::string iccid_;
+  std::string iccid_;
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+  bool CheckParamsType(napi_value *params, size_t paramsCount);
 };
 
 using ResetPoliciesContext = RestoreAllPoliciesContext;

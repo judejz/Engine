@@ -21,11 +21,11 @@
 namespace OHOS::Ace {
 
 class ClockElement : public RenderElement {
-    DECLARE_ACE_TYPE(ClockElement, RenderElement);
+  DECLARE_ACE_TYPE(ClockElement, RenderElement);
 
 public:
-    ClockElement() = default;
-    ~ClockElement() override = default;
+  ClockElement() = default;
+  ~ClockElement() override = default;
 };
 } // namespace OHOS::Ace
 

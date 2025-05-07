@@ -21,44 +21,28 @@
 namespace OHOS::Ace::NG {
 class GeometryProperty {
 public:
-    GeometryProperty() = default;
-    ~GeometryProperty() = default;
+  GeometryProperty() = default;
+  ~GeometryProperty() = default;
 
-    bool operator==(const GeometryProperty& value)
-    {
-        return rect_ == value.rect_;
-    }
+  bool operator==(const GeometryProperty &value) {
+    return rect_ == value.rect_;
+  }
 
-    void Reset()
-    {
-        rect_.Reset();
-    }
+  void Reset() { rect_.Reset(); }
 
-    const RectF& GetRect() const
-    {
-        return rect_;
-    }
+  const RectF &GetRect() const { return rect_; }
 
-    void SetSize(const SizeF& size)
-    {
-        rect_.SetSize(size);
-    }
+  void SetSize(const SizeF &size) { rect_.SetSize(size); }
 
-    void SetOffset(const OffsetF& offset)
-    {
-        rect_.SetOffset(offset);
-    }
+  void SetOffset(const OffsetF &offset) { rect_.SetOffset(offset); }
 
-    std::string ToString() const
-    {
-        return rect_.ToString();
-    }
+  std::string ToString() const { return rect_.ToString(); }
 
 private:
-    RectF rect_;
-    friend class GeometryNode;
-    friend class FrameProperty;
-    friend class LayoutBox;
+  RectF rect_;
+  friend class GeometryNode;
+  friend class FrameProperty;
+  friend class LayoutBox;
 };
 } // namespace OHOS::Ace::NG
 

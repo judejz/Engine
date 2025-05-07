@@ -20,193 +20,131 @@
 namespace OHOS::Ace {
 
 class ACE_EXPORT BaseGestureEvent : public BaseEventInfo {
-    DECLARE_RELATIONSHIP_OF_CLASSES(BaseGestureEvent, BaseEventInfo);
+  DECLARE_RELATIONSHIP_OF_CLASSES(BaseGestureEvent, BaseEventInfo);
 
 public:
-    BaseGestureEvent() : BaseEventInfo("baseGesture") {}
-    ~BaseGestureEvent() override = default;
+  BaseGestureEvent() : BaseEventInfo("baseGesture") {}
+  ~BaseGestureEvent() override = default;
 
-    const std::list<FingerInfo>& GetFingerList() const
-    {
-        return fingerList_;
-    }
+  const std::list<FingerInfo> &GetFingerList() const { return fingerList_; }
 
-    void SetFingerList(const std::list<FingerInfo>& fingerList)
-    {
-        fingerList_ = fingerList;
-    }
+  void SetFingerList(const std::list<FingerInfo> &fingerList) {
+    fingerList_ = fingerList;
+  }
 
 protected:
-    std::list<FingerInfo> fingerList_;
+  std::list<FingerInfo> fingerList_;
 };
 
 class ACE_EXPORT TapGestureEvent : public BaseGestureEvent {
-    DECLARE_RELATIONSHIP_OF_CLASSES(TapGestureEvent, BaseGestureEvent);
+  DECLARE_RELATIONSHIP_OF_CLASSES(TapGestureEvent, BaseGestureEvent);
 
 public:
-    TapGestureEvent() = default;
-    ~TapGestureEvent() override = default;
+  TapGestureEvent() = default;
+  ~TapGestureEvent() override = default;
 };
 
 class ACE_EXPORT LongPressGestureEvent : public BaseGestureEvent {
-    DECLARE_RELATIONSHIP_OF_CLASSES(LongPressGestureEvent, BaseGestureEvent);
+  DECLARE_RELATIONSHIP_OF_CLASSES(LongPressGestureEvent, BaseGestureEvent);
 
 public:
-    LongPressGestureEvent() = default;
-    ~LongPressGestureEvent() override = default;
+  LongPressGestureEvent() = default;
+  ~LongPressGestureEvent() override = default;
 
-    void SetRepeat(bool repeat)
-    {
-        repeat_ = repeat;
-    }
+  void SetRepeat(bool repeat) { repeat_ = repeat; }
 
-    bool GetRepeat() const
-    {
-        return repeat_;
-    }
+  bool GetRepeat() const { return repeat_; }
 
 private:
-    bool repeat_ = false;
+  bool repeat_ = false;
 };
 
 class ACE_EXPORT PanGestureEvent : public BaseGestureEvent {
-    DECLARE_RELATIONSHIP_OF_CLASSES(PanGestureEvent, BaseGestureEvent);
+  DECLARE_RELATIONSHIP_OF_CLASSES(PanGestureEvent, BaseGestureEvent);
 
 public:
-    PanGestureEvent() = default;
-    ~PanGestureEvent() override = default;
+  PanGestureEvent() = default;
+  ~PanGestureEvent() override = default;
 
-    void SetOffsetX(double offsetX)
-    {
-        offsetX_ = offsetX;
-    }
+  void SetOffsetX(double offsetX) { offsetX_ = offsetX; }
 
-    double GetOffsetX() const
-    {
-        return offsetX_;
-    }
+  double GetOffsetX() const { return offsetX_; }
 
-    void SetOffsetY(double offsetY)
-    {
-        offsetY_ = offsetY;
-    }
+  void SetOffsetY(double offsetY) { offsetY_ = offsetY; }
 
-    double GetOffsetY() const
-    {
-        return offsetY_;
-    }
+  double GetOffsetY() const { return offsetY_; }
 
-    void SetVelocity(const Velocity& velocity)
-    {
-        velocity_ = velocity;
-    }
+  void SetVelocity(const Velocity &velocity) { velocity_ = velocity; }
 
-    const Velocity& GetVelocity() const
-    {
-        return velocity_;
-    }
+  const Velocity &GetVelocity() const { return velocity_; }
 
-    void SetMainVelocity(double mainVelocity)
-    {
-        mainVelocity_ = mainVelocity;
-    }
+  void SetMainVelocity(double mainVelocity) { mainVelocity_ = mainVelocity; }
 
-    double GetMainVelocity() const
-    {
-        return mainVelocity_;
-    }
+  double GetMainVelocity() const { return mainVelocity_; }
 
 private:
-    double offsetX_ = 0.0;
-    double offsetY_ = 0.0;
-    Velocity velocity_;
-    double mainVelocity_ = 0.0;
+  double offsetX_ = 0.0;
+  double offsetY_ = 0.0;
+  Velocity velocity_;
+  double mainVelocity_ = 0.0;
 };
 
 class ACE_EXPORT PinchGestureEvent : public BaseGestureEvent {
-    DECLARE_RELATIONSHIP_OF_CLASSES(PinchGestureEvent, BaseGestureEvent);
+  DECLARE_RELATIONSHIP_OF_CLASSES(PinchGestureEvent, BaseGestureEvent);
 
 public:
-    PinchGestureEvent() = default;
-    ~PinchGestureEvent() override = default;
+  PinchGestureEvent() = default;
+  ~PinchGestureEvent() override = default;
 
-    void SetScale(double scale)
-    {
-        scale_ = scale;
-    }
+  void SetScale(double scale) { scale_ = scale; }
 
-    double GetScale() const
-    {
-        return scale_;
-    }
+  double GetScale() const { return scale_; }
 
-    const Offset& GetPinchCenter() const
-    {
-        return pinchCenter_;
-    }
+  const Offset &GetPinchCenter() const { return pinchCenter_; }
 
-    PinchGestureEvent& SetPinchCenter(const Offset& pinchCenter)
-    {
-        pinchCenter_ = pinchCenter;
-        return *this;
-    }
+  PinchGestureEvent &SetPinchCenter(const Offset &pinchCenter) {
+    pinchCenter_ = pinchCenter;
+    return *this;
+  }
 
 private:
-    double scale_ = 1.0;
-    Offset pinchCenter_;
+  double scale_ = 1.0;
+  Offset pinchCenter_;
 };
 
 class ACE_EXPORT RotationGestureEvent : public BaseGestureEvent {
-    DECLARE_RELATIONSHIP_OF_CLASSES(RotationGestureEvent, BaseGestureEvent);
+  DECLARE_RELATIONSHIP_OF_CLASSES(RotationGestureEvent, BaseGestureEvent);
 
 public:
-    RotationGestureEvent() = default;
-    ~RotationGestureEvent() override = default;
+  RotationGestureEvent() = default;
+  ~RotationGestureEvent() override = default;
 
-    void SetAngle(double angle)
-    {
-        angle_ = angle;
-    }
+  void SetAngle(double angle) { angle_ = angle; }
 
-    double GetAngle() const
-    {
-        return angle_;
-    }
+  double GetAngle() const { return angle_; }
 
 private:
-    double angle_ = 0.0;
+  double angle_ = 0.0;
 };
 
 class ACE_EXPORT SwipeGestureEvent : public BaseGestureEvent {
-    DECLARE_RELATIONSHIP_OF_CLASSES(SwipeGestureEvent, BaseGestureEvent);
+  DECLARE_RELATIONSHIP_OF_CLASSES(SwipeGestureEvent, BaseGestureEvent);
 
 public:
-    SwipeGestureEvent() = default;
-    ~SwipeGestureEvent() override = default;
+  SwipeGestureEvent() = default;
+  ~SwipeGestureEvent() override = default;
 
-    void SetAngle(double angle)
-    {
-        angle_ = angle;
-    }
+  void SetAngle(double angle) { angle_ = angle; }
 
-    double GetAngle() const
-    {
-        return angle_;
-    }
+  double GetAngle() const { return angle_; }
 
-    void SetSpeed(double speed)
-    {
-        speed_ = speed;
-    }
+  void SetSpeed(double speed) { speed_ = speed; }
 
-    double GetSpeed() const
-    {
-        return speed_;
-    }
+  double GetSpeed() const { return speed_; }
 
 private:
-    double angle_ = 0.0;
-    double speed_ = 0.0;
+  double angle_ = 0.0;
+  double speed_ = 0.0;
 };
 } // namespace OHOS::Ace
 

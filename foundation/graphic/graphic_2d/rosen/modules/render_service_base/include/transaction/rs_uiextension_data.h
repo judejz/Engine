@@ -29,44 +29,42 @@ namespace OHOS {
 namespace Rosen {
 
 struct SecRectInfo {
-    RectI relativeCoords = RectI();
-    Vector2f scale = {1.f, 1.f};
-    Vector2f anchor = {0.f, 0.f};
+  RectI relativeCoords = RectI();
+  Vector2f scale = {1.f, 1.f};
+  Vector2f anchor = {0.f, 0.f};
 };
 
 struct SecSurfaceInfo {
-    SecRectInfo uiExtensionRectInfo;
-    pid_t hostPid = 0;
-    pid_t uiExtensionPid = 0;
-    uint64_t hostNodeId = INVALID_NODEID;
-    uint64_t uiExtensionNodeId = INVALID_NODEID;
-    std::vector<SecRectInfo> upperNodes = {};
+  SecRectInfo uiExtensionRectInfo;
+  pid_t hostPid = 0;
+  pid_t uiExtensionPid = 0;
+  uint64_t hostNodeId = INVALID_NODEID;
+  uint64_t uiExtensionNodeId = INVALID_NODEID;
+  std::vector<SecRectInfo> upperNodes = {};
 };
 
 using UIExtensionCallbackData = std::map<NodeId, std::vector<SecSurfaceInfo>>;
 class RSB_EXPORT RSUIExtensionData : public Parcelable {
 public:
-    RSUIExtensionData() = default;
-    RSUIExtensionData(UIExtensionCallbackData& data)
-    {
-        for (UIExtensionCallbackData::iterator iter = data.begin(); iter != data.end(); ++iter) {
-            secData_.insert(std::make_pair(iter->first, iter->second));
-        }
+  RSUIExtensionData() = default;
+  RSUIExtensionData(UIExtensionCallbackData &data) {
+    for (UIExtensionCallbackData::iterator iter = data.begin();
+         iter != data.end(); ++iter) {
+      secData_.insert(std::make_pair(iter->first, iter->second));
     }
-    RSUIExtensionData(RSUIExtensionData&& other) : secData_(std::move(other.secData_)) {}
-    virtual ~RSUIExtensionData() noexcept = default;
+  }
+  RSUIExtensionData(RSUIExtensionData &&other)
+      : secData_(std::move(other.secData_)) {}
+  virtual ~RSUIExtensionData() noexcept = default;
 
-    const UIExtensionCallbackData& GetSecData() const
-    {
-        return secData_;
-    }
-    [[nodiscard]] static RSUIExtensionData* Unmarshalling(Parcel& parcel);
-    bool Marshalling(Parcel& parcel) const override;
+  const UIExtensionCallbackData &GetSecData() const { return secData_; }
+  [[nodiscard]] static RSUIExtensionData *Unmarshalling(Parcel &parcel);
+  bool Marshalling(Parcel &parcel) const override;
 
 private:
-    static bool MarshallingRectInfo(const SecRectInfo& rectInfo, Parcel& parcel);
-    static void UnmarshallingRectInfo(SecRectInfo& rectInfo, Parcel& parcel);
-    UIExtensionCallbackData secData_;
+  static bool MarshallingRectInfo(const SecRectInfo &rectInfo, Parcel &parcel);
+  static void UnmarshallingRectInfo(SecRectInfo &rectInfo, Parcel &parcel);
+  UIExtensionCallbackData secData_;
 };
 } // namespace Rosen
 } // namespace OHOS

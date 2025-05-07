@@ -20,12 +20,12 @@
 
 namespace OHOS::Ace::Framework {
 class InspectMarquee : public InspectNode {
-    DECLARE_ACE_TYPE(InspectMarquee, InspectNode);
+  DECLARE_ACE_TYPE(InspectMarquee, InspectNode);
 
 public:
-    InspectMarquee(NodeId nodeId, const std::string& nodeName);
-    ~InspectMarquee() override = default;
-    void PackAttrAndStyle() override;
+  InspectMarquee(NodeId nodeId, const std::string &nodeName);
+  ~InspectMarquee() override = default;
+  void PackAttrAndStyle() override;
 };
 } // namespace OHOS::Ace::Framework
 

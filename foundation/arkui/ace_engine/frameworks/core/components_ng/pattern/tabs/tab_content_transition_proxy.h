@@ -16,86 +16,62 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TABS_TAB_CONTENT_TRANSITION_PROXY_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TABS_TAB_CONTENT_TRANSITION_PROXY_H
 
-#include <functional>
 #include "base/memory/ace_type.h"
 #include "base/memory/referenced.h"
 #include "base/memory/type_info_base.h"
+#include <functional>
 
 namespace OHOS::Ace {
 
 class TabContentTransitionProxy : public AceType {
-    DECLARE_ACE_TYPE(TabContentTransitionProxy, AceType);
+  DECLARE_ACE_TYPE(TabContentTransitionProxy, AceType);
 
 public:
-    int32_t GetFromIndex() const
-    {
-        return fromIndex_;
-    }
-    void SetFromIndex(int32_t fromIndex)
-    {
-        fromIndex_ = fromIndex;
-    }
+  int32_t GetFromIndex() const { return fromIndex_; }
+  void SetFromIndex(int32_t fromIndex) { fromIndex_ = fromIndex; }
 
-    int32_t GetToIndex() const
-    {
-        return toIndex_;
-    }
+  int32_t GetToIndex() const { return toIndex_; }
 
-    void SetToIndex(int32_t toIndex)
-    {
-        toIndex_ = toIndex;
-    }
+  void SetToIndex(int32_t toIndex) { toIndex_ = toIndex; }
 
-    bool GetHasFinished() const
-    {
-        return hasFinished_;
-    }
+  bool GetHasFinished() const { return hasFinished_; }
 
-    void SetHasFinished(bool hasFinished)
-    {
-        hasFinished_ = hasFinished;
-    }
+  void SetHasFinished(bool hasFinished) { hasFinished_ = hasFinished; }
 
-    bool GetHasOnChanged() const
-    {
-        return hasOnChanged_;
-    }
+  bool GetHasOnChanged() const { return hasOnChanged_; }
 
-    void SetHasOnChanged(bool hasOnChanged)
-    {
-        hasOnChanged_ = hasOnChanged;
-    }
+  void SetHasOnChanged(bool hasOnChanged) { hasOnChanged_ = hasOnChanged; }
 
-    void FinishTransition()
-    {
-        if (finishTransitionEvent_ && !hasFinished_) {
-            hasFinished_ = true;
-            auto event = *finishTransitionEvent_;
-            event(hasOnChanged_);
-        }
+  void FinishTransition() {
+    if (finishTransitionEvent_ && !hasFinished_) {
+      hasFinished_ = true;
+      auto event = *finishTransitionEvent_;
+      event(hasOnChanged_);
     }
+  }
 
-    void SetFinishTransitionEvent(std::function<void(bool)>&& event)
-    {
-        if (!finishTransitionEvent_) {
-            finishTransitionEvent_ = std::make_shared<std::function<void(bool)>>(event);
-        } else {
-            (*finishTransitionEvent_).swap(event);
-        }
+  void SetFinishTransitionEvent(std::function<void(bool)> &&event) {
+    if (!finishTransitionEvent_) {
+      finishTransitionEvent_ =
+          std::make_shared<std::function<void(bool)>>(event);
+    } else {
+      (*finishTransitionEvent_).swap(event);
     }
+  }
 
 private:
-    int32_t fromIndex_;
-    int32_t toIndex_;
-    bool hasFinished_ = false;
-    bool hasOnChanged_ = false;
-    std::shared_ptr<std::function<void(bool)>> finishTransitionEvent_;
+  int32_t fromIndex_;
+  int32_t toIndex_;
+  bool hasFinished_ = false;
+  bool hasOnChanged_ = false;
+  std::shared_ptr<std::function<void(bool)>> finishTransitionEvent_;
 };
 
-using TransitionFunc = std::function<void(const RefPtr<TabContentTransitionProxy>&)>;
+using TransitionFunc =
+    std::function<void(const RefPtr<TabContentTransitionProxy> &)>;
 struct TabContentAnimatedTransition {
-    int32_t timeout = 0;
-    TransitionFunc transition;
+  int32_t timeout = 0;
+  TransitionFunc transition;
 };
 
 } // namespace OHOS::Ace

@@ -21,90 +21,90 @@ namespace Rosen {
 namespace SPText {
 // FontStyle is font italic style.
 enum class FontStyle {
-    NORMAL,
-    ITALIC,
-    OBLIQUE,
+  NORMAL,
+  ITALIC,
+  OBLIQUE,
 };
 
 // FontWeight is font weight style.
 enum class FontWeight {
-    W100 = 0, // weight value 100 thin.
-    W200 = 1, // weight value 200.
-    W300 = 2, // weight value 300.
-    W400 = 3, // weight value 400 normal.
-    W500 = 4, // weight value 500.
-    W600 = 5, // weight value 600.
-    W700 = 6, // weight value 700 bold.
-    W800 = 7, // weight value 800.
-    W900 = 8, // weight value 900.
+  W100 = 0, // weight value 100 thin.
+  W200 = 1, // weight value 200.
+  W300 = 2, // weight value 300.
+  W400 = 3, // weight value 400 normal.
+  W500 = 4, // weight value 500.
+  W600 = 5, // weight value 600.
+  W700 = 6, // weight value 700 bold.
+  W800 = 7, // weight value 800.
+  W900 = 8, // weight value 900.
 };
 
 // FontWidth is font width style.
 enum class FontWidth {
-    ULTRA_CONDENSED = 1,
-    EXTRA_CONDENSED = 2,
-    CONDENSED = 3,
-    SEMI_CONDENSED = 4,
-    NORMAL = 5,
-    SEMI_EXPANDED = 6,
-    EXPANDED = 7,
-    EXTRA_EXPANDED = 8,
-    ULTRA_EXPANDED = 9,
+  ULTRA_CONDENSED = 1,
+  EXTRA_CONDENSED = 2,
+  CONDENSED = 3,
+  SEMI_CONDENSED = 4,
+  NORMAL = 5,
+  SEMI_EXPANDED = 6,
+  EXPANDED = 7,
+  EXTRA_EXPANDED = 8,
+  ULTRA_EXPANDED = 9,
 };
 
 // TextAlign is text alignment style.
 enum class TextAlign {
-    LEFT,
-    RIGHT,
-    CENTER,
-    JUSTIFY,
-    START,
-    END,
+  LEFT,
+  RIGHT,
+  CENTER,
+  JUSTIFY,
+  START,
+  END,
 };
 
 // TextBaseline is text baseline style.
 enum class TextBaseline {
-    ALPHABETIC,
-    IDEOGRAPHIC,
+  ALPHABETIC,
+  IDEOGRAPHIC,
 };
 
 // TextDecoration is text decoration style.
 // Use bit fields for storage.
 enum class TextDecoration {
-    NONE = 0X0,
-    UNDERLINE = 0X1,
-    OVERLINE = 0X2,
-    LINETHROUGH = 0X4,
+  NONE = 0X0,
+  UNDERLINE = 0X1,
+  OVERLINE = 0X2,
+  LINETHROUGH = 0X4,
 };
 
 // TextDecorationStyle is decoration line style.
 enum class TextDecorationStyle {
-    SOLID,
-    DOUBLE,
-    DOTTED,
-    DASHED,
-    WAVY,
+  SOLID,
+  DOUBLE,
+  DOTTED,
+  DASHED,
+  WAVY,
 };
 
 // TextDirection is text direction style.
 enum class TextDirection {
-    RTL,
-    LTR,
+  RTL,
+  LTR,
 };
 
 // Adjusts the leading over and under text.
 enum TextHeightBehavior {
-    ALL = 0X0,
-    DISABLE_FIRST_ASCENT = 0X1,
-    DISABLE_LAST_DESCENT = 0X2,
-    DISABLE_ALL = 0X1 | 0X2,
+  ALL = 0X0,
+  DISABLE_FIRST_ASCENT = 0X1,
+  DISABLE_LAST_DESCENT = 0X2,
+  DISABLE_ALL = 0X1 | 0X2,
 };
 
-//Add different mode ellipses in the appropriate position of the text
+// Add different mode ellipses in the appropriate position of the text
 enum class EllipsisModal {
-    HEAD = 0,
-    MIDDLE = 1,
-    TAIL = 2,
+  HEAD = 0,
+  MIDDLE = 1,
+  TAIL = 2,
 };
 } // namespace SPText
 } // namespace Rosen

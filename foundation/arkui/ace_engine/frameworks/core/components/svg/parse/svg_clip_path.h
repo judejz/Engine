@@ -21,19 +21,19 @@
 namespace OHOS::Ace {
 
 class SvgClipPath : public SvgNode {
-    DECLARE_ACE_TYPE(SvgClipPath, SvgNode);
+  DECLARE_ACE_TYPE(SvgClipPath, SvgNode);
 
 public:
-    SvgClipPath() = default;
-    ~SvgClipPath() override = default;
-    static RefPtr<SvgNode> Create();
+  SvgClipPath() = default;
+  ~SvgClipPath() override = default;
+  static RefPtr<SvgNode> Create();
 
-    void AppendChild(const RefPtr<SvgNode>& child) override;
+  void AppendChild(const RefPtr<SvgNode> &child) override;
 
 #ifndef USE_ROSEN_DRAWING
-    SkPath AsPath(const Size& viewPort) const override;
+  SkPath AsPath(const Size &viewPort) const override;
 #else
-    RSPath AsPath(const Size& viewPort) const override;
+  RSPath AsPath(const Size &viewPort) const override;
 #endif
 };
 

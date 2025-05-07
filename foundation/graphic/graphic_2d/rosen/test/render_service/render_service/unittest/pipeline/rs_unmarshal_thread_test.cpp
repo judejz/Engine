@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "pipeline/rs_unmarshal_thread.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -22,10 +22,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSUnmarshalThreadTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSUnmarshalThreadTest::SetUpTestCase() {}
@@ -39,14 +39,13 @@ void RSUnmarshalThreadTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: issueI6QM6E
  */
-HWTEST_F(RSUnmarshalThreadTest, PostTask001, TestSize.Level1)
-{
-    std::function<void()> func = []() -> void {};
-    RSUnmarshalThread::Instance().PostTask(func);
-    RSUnmarshalThread::Instance().Start();
-    ASSERT_NE(RSUnmarshalThread::Instance().runner_, nullptr);
-    ASSERT_NE(RSUnmarshalThread::Instance().handler_, nullptr);
-    RSUnmarshalThread::Instance().PostTask(func);
+HWTEST_F(RSUnmarshalThreadTest, PostTask001, TestSize.Level1) {
+  std::function<void()> func = []() -> void {};
+  RSUnmarshalThread::Instance().PostTask(func);
+  RSUnmarshalThread::Instance().Start();
+  ASSERT_NE(RSUnmarshalThread::Instance().runner_, nullptr);
+  ASSERT_NE(RSUnmarshalThread::Instance().handler_, nullptr);
+  RSUnmarshalThread::Instance().PostTask(func);
 }
 
 /*
@@ -55,20 +54,20 @@ HWTEST_F(RSUnmarshalThreadTest, PostTask001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI6QM6E
  */
-HWTEST_F(RSUnmarshalThreadTest, RecvParcel001, TestSize.Level1)
-{
-    RSUnmarshalThread::Instance().Start();
-    ASSERT_NE(RSUnmarshalThread::Instance().runner_, nullptr);
-    ASSERT_NE(RSUnmarshalThread::Instance().handler_, nullptr);
-    
-    std::shared_ptr<RSTransactionData> transactionData = std::make_shared<RSTransactionData>();
-    std::shared_ptr<MessageParcel> data = std::make_shared<MessageParcel>();
+HWTEST_F(RSUnmarshalThreadTest, RecvParcel001, TestSize.Level1) {
+  RSUnmarshalThread::Instance().Start();
+  ASSERT_NE(RSUnmarshalThread::Instance().runner_, nullptr);
+  ASSERT_NE(RSUnmarshalThread::Instance().handler_, nullptr);
 
-    RSUnmarshalThread::Instance().RecvParcel(data);
+  std::shared_ptr<RSTransactionData> transactionData =
+      std::make_shared<RSTransactionData>();
+  std::shared_ptr<MessageParcel> data = std::make_shared<MessageParcel>();
 
-    bool success = data->WriteParcelable(transactionData.get());
-    ASSERT_EQ(success, true);
-    RSUnmarshalThread::Instance().RecvParcel(data);
+  RSUnmarshalThread::Instance().RecvParcel(data);
+
+  bool success = data->WriteParcelable(transactionData.get());
+  ASSERT_EQ(success, true);
+  RSUnmarshalThread::Instance().RecvParcel(data);
 }
 
 /*
@@ -77,21 +76,22 @@ HWTEST_F(RSUnmarshalThreadTest, RecvParcel001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueIAI1VN
  */
-HWTEST_F(RSUnmarshalThreadTest, RecvParcel002, TestSize.Level1)
-{
-    RSUnmarshalThread::Instance().Start();
-    ASSERT_NE(RSUnmarshalThread::Instance().runner_, nullptr);
-    ASSERT_NE(RSUnmarshalThread::Instance().handler_, nullptr);
+HWTEST_F(RSUnmarshalThreadTest, RecvParcel002, TestSize.Level1) {
+  RSUnmarshalThread::Instance().Start();
+  ASSERT_NE(RSUnmarshalThread::Instance().runner_, nullptr);
+  ASSERT_NE(RSUnmarshalThread::Instance().handler_, nullptr);
 
-    std::shared_ptr<RSTransactionData> transactionData = std::make_shared<RSTransactionData>();
-    std::shared_ptr<MessageParcel> data = std::make_shared<MessageParcel>();
+  std::shared_ptr<RSTransactionData> transactionData =
+      std::make_shared<RSTransactionData>();
+  std::shared_ptr<MessageParcel> data = std::make_shared<MessageParcel>();
 
-    RSUnmarshalThread::Instance().RecvParcel(data);
+  RSUnmarshalThread::Instance().RecvParcel(data);
 
-    bool success = data->WriteParcelable(transactionData.get());
-    ASSERT_EQ(success, true);
-    bool isNonSystemAppCalling = true;
-    pid_t callingPid = 1111;
-    RSUnmarshalThread::Instance().RecvParcel(data, isNonSystemAppCalling, callingPid);
+  bool success = data->WriteParcelable(transactionData.get());
+  ASSERT_EQ(success, true);
+  bool isNonSystemAppCalling = true;
+  pid_t callingPid = 1111;
+  RSUnmarshalThread::Instance().RecvParcel(data, isNonSystemAppCalling,
+                                           callingPid);
 }
-}
+} // namespace OHOS::Rosen

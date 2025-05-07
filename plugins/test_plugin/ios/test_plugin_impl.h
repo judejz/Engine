@@ -24,11 +24,11 @@ namespace OHOS::Plugin {
 
 class TestPluginImpl final : public TestPlugin {
 public:
-    TestPluginImpl() = default;
-    ~TestPluginImpl() override = default;
+  TestPluginImpl() = default;
+  ~TestPluginImpl() override = default;
 
-    void Hello() override;
-    std::string GetFilesDir() override;
+  void Hello() override;
+  std::string GetFilesDir() override;
 };
 
 } // namespace OHOS::Plugin

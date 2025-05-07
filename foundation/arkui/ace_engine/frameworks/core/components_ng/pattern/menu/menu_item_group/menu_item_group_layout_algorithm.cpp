@@ -33,273 +33,291 @@ namespace OHOS::Ace::NG {
 namespace {
 constexpr float MULTIPLE_FACTOR = 2.0f;
 } // namespace
-void MenuItemGroupLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
-{
-    auto host = layoutWrapper->GetHostNode();
-    CHECK_NULL_VOID(host);
+void MenuItemGroupLayoutAlgorithm::Measure(LayoutWrapper *layoutWrapper) {
+  auto host = layoutWrapper->GetHostNode();
+  CHECK_NULL_VOID(host);
 
-    auto pipeline = PipelineBase::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    auto theme = pipeline->GetTheme<SelectTheme>();
-    CHECK_NULL_VOID(theme);
+  auto pipeline = PipelineBase::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+  auto theme = pipeline->GetTheme<SelectTheme>();
+  CHECK_NULL_VOID(theme);
 
-    const auto& props = layoutWrapper->GetLayoutProperty();
-    CHECK_NULL_VOID(props);
-    auto layoutConstraint = props->GetLayoutConstraint();
-    CHECK_NULL_VOID(layoutConstraint);
+  const auto &props = layoutWrapper->GetLayoutProperty();
+  CHECK_NULL_VOID(props);
+  auto layoutConstraint = props->GetLayoutConstraint();
+  CHECK_NULL_VOID(layoutConstraint);
 
-    auto childConstraint = props->CreateChildConstraint();
-    childConstraint.minSize = layoutConstraint->minSize;
+  auto childConstraint = props->CreateChildConstraint();
+  childConstraint.minSize = layoutConstraint->minSize;
 
-    if (layoutConstraint->selfIdealSize.Width().has_value()) {
-        childConstraint.selfIdealSize.SetWidth(layoutConstraint->selfIdealSize.Width().value());
-    }
-    UpdateHeaderAndFooterMargin(layoutWrapper);
+  if (layoutConstraint->selfIdealSize.Width().has_value()) {
+    childConstraint.selfIdealSize.SetWidth(
+        layoutConstraint->selfIdealSize.Width().value());
+  }
+  UpdateHeaderAndFooterMargin(layoutWrapper);
 
-    // measure children (header, footer, menuItem)
-    float maxChildrenWidth = GetChildrenMaxWidth(layoutWrapper->GetAllChildrenWithBuild(), childConstraint);
-    SizeF menuItemGroupSize;
-    menuItemGroupSize.SetWidth(maxChildrenWidth);
-    float totalHeight = 0.0f;
-    auto minItemHeight = static_cast<float>(theme->GetOptionMinHeight().ConvertToPx());
+  // measure children (header, footer, menuItem)
+  float maxChildrenWidth = GetChildrenMaxWidth(
+      layoutWrapper->GetAllChildrenWithBuild(), childConstraint);
+  SizeF menuItemGroupSize;
+  menuItemGroupSize.SetWidth(maxChildrenWidth);
+  float totalHeight = 0.0f;
+  auto minItemHeight =
+      static_cast<float>(theme->GetOptionMinHeight().ConvertToPx());
 
-    // measure header
-    needHeaderPadding_ = NeedHeaderPadding(host);
-    auto paintProperty = host->GetPaintProperty<MenuItemGroupPaintProperty>();
-    CHECK_NULL_VOID(paintProperty);
-    paintProperty->UpdateNeedHeaderPadding(needHeaderPadding_);
-    float headerPadding = needHeaderPadding_ ? groupDividerPadding_ : 0.0f;
-    totalHeight += headerPadding;
-    if (headerIndex_ >= 0) {
-        auto headerWrapper = layoutWrapper->GetOrCreateChildByIndex(headerIndex_);
-        auto headerHeight = headerWrapper->GetGeometryNode()->GetMarginFrameSize().Height();
-        totalHeight += (minItemHeight > headerHeight) ? minItemHeight : headerHeight;
-    }
-    // measure menu item
-    auto totalItemCount = layoutWrapper->GetTotalChildCount();
-    int32_t currentIndex = itemStartIndex_;
-    while (currentIndex < totalItemCount) {
-        auto item = layoutWrapper->GetOrCreateChildByIndex(currentIndex);
-        auto childSize = item->GetGeometryNode()->GetMarginFrameSize();
-        // set minimum size
-        childSize.SetWidth(maxChildrenWidth);
-        auto margin = item->GetLayoutProperty()->CreateMargin();
-        MinusPaddingToSize(margin, childSize);
-        if (item->GetLayoutProperty()->GetLayoutConstraint().has_value() &&
-            !item->GetLayoutProperty()->GetLayoutConstraint()->selfIdealSize.Width().has_value()) {
-            item->GetGeometryNode()->SetFrameSize(childSize);
-        }
-
-        float itemHeight;
-        if (Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE)) {
-            itemHeight = childSize.Height() + margin.Height();
-        } else {
-            itemHeight = childSize.Height();
-        }
-        float endPos = totalHeight + itemHeight;
-        itemPosition_[currentIndex] = { totalHeight, endPos };
-        totalHeight = endPos;
-        ++currentIndex;
+  // measure header
+  needHeaderPadding_ = NeedHeaderPadding(host);
+  auto paintProperty = host->GetPaintProperty<MenuItemGroupPaintProperty>();
+  CHECK_NULL_VOID(paintProperty);
+  paintProperty->UpdateNeedHeaderPadding(needHeaderPadding_);
+  float headerPadding = needHeaderPadding_ ? groupDividerPadding_ : 0.0f;
+  totalHeight += headerPadding;
+  if (headerIndex_ >= 0) {
+    auto headerWrapper = layoutWrapper->GetOrCreateChildByIndex(headerIndex_);
+    auto headerHeight =
+        headerWrapper->GetGeometryNode()->GetMarginFrameSize().Height();
+    totalHeight +=
+        (minItemHeight > headerHeight) ? minItemHeight : headerHeight;
+  }
+  // measure menu item
+  auto totalItemCount = layoutWrapper->GetTotalChildCount();
+  int32_t currentIndex = itemStartIndex_;
+  while (currentIndex < totalItemCount) {
+    auto item = layoutWrapper->GetOrCreateChildByIndex(currentIndex);
+    auto childSize = item->GetGeometryNode()->GetMarginFrameSize();
+    // set minimum size
+    childSize.SetWidth(maxChildrenWidth);
+    auto margin = item->GetLayoutProperty()->CreateMargin();
+    MinusPaddingToSize(margin, childSize);
+    if (item->GetLayoutProperty()->GetLayoutConstraint().has_value() &&
+        !item->GetLayoutProperty()
+             ->GetLayoutConstraint()
+             ->selfIdealSize.Width()
+             .has_value()) {
+      item->GetGeometryNode()->SetFrameSize(childSize);
     }
 
-    if (footerIndex_ >= 0) {
-        auto footerWrapper = layoutWrapper->GetOrCreateChildByIndex(footerIndex_);
-        auto footerHeight = footerWrapper->GetGeometryNode()->GetMarginFrameSize().Height();
-        totalHeight += (minItemHeight > footerHeight) ? minItemHeight : footerHeight;
+    float itemHeight;
+    if (Container::GreatOrEqualAPITargetVersion(
+            PlatformVersion::VERSION_TWELVE)) {
+      itemHeight = childSize.Height() + margin.Height();
+    } else {
+      itemHeight = childSize.Height();
     }
-    // set menu size
-    needFooterPadding_ = NeedFooterPadding(host);
-    paintProperty->UpdateNeedFooterPadding(needFooterPadding_);
-    float footerPadding = needFooterPadding_ ? groupDividerPadding_ : 0.0f;
-    totalHeight += footerPadding;
-    menuItemGroupSize.SetHeight(totalHeight);
-    if (menuItemGroupSize != layoutWrapper->GetGeometryNode()->GetFrameSize()) {
-        layoutWrapper->GetGeometryNode()->SetFrameSize(menuItemGroupSize);
-        host->MarkDirtyNode(PROPERTY_UPDATE_RENDER);
-    }
+    float endPos = totalHeight + itemHeight;
+    itemPosition_[currentIndex] = {totalHeight, endPos};
+    totalHeight = endPos;
+    ++currentIndex;
+  }
+
+  if (footerIndex_ >= 0) {
+    auto footerWrapper = layoutWrapper->GetOrCreateChildByIndex(footerIndex_);
+    auto footerHeight =
+        footerWrapper->GetGeometryNode()->GetMarginFrameSize().Height();
+    totalHeight +=
+        (minItemHeight > footerHeight) ? minItemHeight : footerHeight;
+  }
+  // set menu size
+  needFooterPadding_ = NeedFooterPadding(host);
+  paintProperty->UpdateNeedFooterPadding(needFooterPadding_);
+  float footerPadding = needFooterPadding_ ? groupDividerPadding_ : 0.0f;
+  totalHeight += footerPadding;
+  menuItemGroupSize.SetHeight(totalHeight);
+  if (menuItemGroupSize != layoutWrapper->GetGeometryNode()->GetFrameSize()) {
+    layoutWrapper->GetGeometryNode()->SetFrameSize(menuItemGroupSize);
+    host->MarkDirtyNode(PROPERTY_UPDATE_RENDER);
+  }
 }
 
-void MenuItemGroupLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
-{
-    const auto& layoutProperty = layoutWrapper->GetLayoutProperty();
-    CHECK_NULL_VOID(layoutProperty);
-    if (headerIndex_ >= 0) {
-        LayoutHeader(layoutWrapper);
+void MenuItemGroupLayoutAlgorithm::Layout(LayoutWrapper *layoutWrapper) {
+  const auto &layoutProperty = layoutWrapper->GetLayoutProperty();
+  CHECK_NULL_VOID(layoutProperty);
+  if (headerIndex_ >= 0) {
+    LayoutHeader(layoutWrapper);
+  }
+  if (footerIndex_ >= 0) {
+    LayoutFooter(layoutWrapper);
+  }
+  LayoutMenuItem(layoutWrapper);
+}
+
+void MenuItemGroupLayoutAlgorithm::LayoutMenuItem(
+    LayoutWrapper *layoutWrapper) {
+  // layout items.
+  for (auto &pos : itemPosition_) {
+    auto wrapper = layoutWrapper->GetOrCreateChildByIndex(pos.first);
+    if (!wrapper) {
+      TAG_LOGW(AceLogTag::ACE_MENU, "wrapper is out of boundary");
+      continue;
     }
-    if (footerIndex_ >= 0) {
-        LayoutFooter(layoutWrapper);
-    }
-    LayoutMenuItem(layoutWrapper);
+    LayoutIndex(wrapper, OffsetF(0.0, pos.second.first));
+  }
 }
 
-void MenuItemGroupLayoutAlgorithm::LayoutMenuItem(LayoutWrapper* layoutWrapper)
-{
-    // layout items.
-    for (auto& pos : itemPosition_) {
-        auto wrapper = layoutWrapper->GetOrCreateChildByIndex(pos.first);
-        if (!wrapper) {
-            TAG_LOGW(AceLogTag::ACE_MENU, "wrapper is out of boundary");
-            continue;
-        }
-        LayoutIndex(wrapper, OffsetF(0.0, pos.second.first));
-    }
+void MenuItemGroupLayoutAlgorithm::LayoutHeader(LayoutWrapper *layoutWrapper) {
+  auto wrapper = layoutWrapper->GetOrCreateChildByIndex(headerIndex_);
+  CHECK_NULL_VOID(wrapper);
+
+  auto pipeline = PipelineBase::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+  auto theme = pipeline->GetTheme<SelectTheme>();
+  CHECK_NULL_VOID(theme);
+  auto headerHeight = wrapper->GetGeometryNode()->GetFrameSize().Height();
+  auto minItemHeight =
+      static_cast<float>(theme->GetOptionMinHeight().ConvertToPx());
+  float headerPadding =
+      (needHeaderPadding_ ? groupDividerPadding_ : 0.0f) +
+      (headerHeight < minItemHeight ? (minItemHeight - headerHeight) / 2
+                                    : 0.0f);
+  LayoutIndex(wrapper, OffsetF(0.0f, headerPadding));
 }
 
-void MenuItemGroupLayoutAlgorithm::LayoutHeader(LayoutWrapper* layoutWrapper)
-{
-    auto wrapper = layoutWrapper->GetOrCreateChildByIndex(headerIndex_);
-    CHECK_NULL_VOID(wrapper);
+void MenuItemGroupLayoutAlgorithm::LayoutFooter(LayoutWrapper *layoutWrapper) {
+  auto wrapper = layoutWrapper->GetOrCreateChildByIndex(footerIndex_);
+  CHECK_NULL_VOID(wrapper);
+  auto footerMainSize = wrapper->GetGeometryNode()->GetFrameSize();
+  auto footerHeight = footerMainSize.Height();
 
-    auto pipeline = PipelineBase::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    auto theme = pipeline->GetTheme<SelectTheme>();
-    CHECK_NULL_VOID(theme);
-    auto headerHeight = wrapper->GetGeometryNode()->GetFrameSize().Height();
-    auto minItemHeight = static_cast<float>(theme->GetOptionMinHeight().ConvertToPx());
-    float headerPadding = (needHeaderPadding_ ? groupDividerPadding_ : 0.0f) +
-                          (headerHeight < minItemHeight ? (minItemHeight - headerHeight) / 2 : 0.0f);
-    LayoutIndex(wrapper, OffsetF(0.0f, headerPadding));
+  auto size = layoutWrapper->GetGeometryNode()->GetFrameSize();
+  auto groupHeight = size.Height();
+
+  auto pipeline = PipelineBase::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+  auto theme = pipeline->GetTheme<SelectTheme>();
+  CHECK_NULL_VOID(theme);
+
+  auto minItemHeight =
+      static_cast<float>(theme->GetOptionMinHeight().ConvertToPx());
+  float footerPadding =
+      (needFooterPadding_ ? groupDividerPadding_ : 0.0f) +
+      (footerHeight < minItemHeight ? (minItemHeight - footerHeight) / 2
+                                    : 0.0f);
+  LayoutIndex(wrapper,
+              OffsetF(0.0f, (groupHeight - footerHeight - footerPadding)));
 }
 
-void MenuItemGroupLayoutAlgorithm::LayoutFooter(LayoutWrapper* layoutWrapper)
-{
-    auto wrapper = layoutWrapper->GetOrCreateChildByIndex(footerIndex_);
-    CHECK_NULL_VOID(wrapper);
-    auto footerMainSize = wrapper->GetGeometryNode()->GetFrameSize();
-    auto footerHeight = footerMainSize.Height();
-
-    auto size = layoutWrapper->GetGeometryNode()->GetFrameSize();
-    auto groupHeight = size.Height();
-
-    auto pipeline = PipelineBase::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    auto theme = pipeline->GetTheme<SelectTheme>();
-    CHECK_NULL_VOID(theme);
-
-    auto minItemHeight = static_cast<float>(theme->GetOptionMinHeight().ConvertToPx());
-    float footerPadding = (needFooterPadding_ ? groupDividerPadding_ : 0.0f) +
-                          (footerHeight < minItemHeight ? (minItemHeight - footerHeight) / 2 : 0.0f);
-    LayoutIndex(wrapper, OffsetF(0.0f, (groupHeight - footerHeight - footerPadding)));
-}
-
-void MenuItemGroupLayoutAlgorithm::LayoutIndex(const RefPtr<LayoutWrapper>& wrapper, const OffsetF& offset)
-{
-    CHECK_NULL_VOID(wrapper);
-    wrapper->GetGeometryNode()->SetMarginFrameOffset(offset);
-    wrapper->Layout();
+void MenuItemGroupLayoutAlgorithm::LayoutIndex(
+    const RefPtr<LayoutWrapper> &wrapper, const OffsetF &offset) {
+  CHECK_NULL_VOID(wrapper);
+  wrapper->GetGeometryNode()->SetMarginFrameOffset(offset);
+  wrapper->Layout();
 }
 
 // Need head padding if left brother is menu item group
-bool MenuItemGroupLayoutAlgorithm::NeedHeaderPadding(const RefPtr<FrameNode>& host)
-{
-    auto brotherNode = GetBrotherNode(host);
-    CHECK_NULL_RETURN(brotherNode, false);
-    return brotherNode->GetTag() != V2::MENU_ITEM_GROUP_ETS_TAG;
+bool MenuItemGroupLayoutAlgorithm::NeedHeaderPadding(
+    const RefPtr<FrameNode> &host) {
+  auto brotherNode = GetBrotherNode(host);
+  CHECK_NULL_RETURN(brotherNode, false);
+  return brotherNode->GetTag() != V2::MENU_ITEM_GROUP_ETS_TAG;
 }
 
-bool MenuItemGroupLayoutAlgorithm::NeedFooterPadding(const RefPtr<FrameNode>& host)
-{
-    return !IsLastNode(host);
+bool MenuItemGroupLayoutAlgorithm::NeedFooterPadding(
+    const RefPtr<FrameNode> &host) {
+  return !IsLastNode(host);
 }
 
 float MenuItemGroupLayoutAlgorithm::GetChildrenMaxWidth(
-    const std::list<RefPtr<LayoutWrapper>>& children, const LayoutConstraintF& layoutConstraint)
-{
-    float width = layoutConstraint.minSize.Width();
+    const std::list<RefPtr<LayoutWrapper>> &children,
+    const LayoutConstraintF &layoutConstraint) {
+  float width = layoutConstraint.minSize.Width();
 
-    for (const auto& child : children) {
-        child->Measure(MultiMenuLayoutAlgorithm::ResetLayoutConstraintMinWidth(child, layoutConstraint));
-        auto childSize = child->GetGeometryNode()->GetMarginFrameSize();
-        width = std::max(width, childSize.Width());
-    }
-    return width;
+  for (const auto &child : children) {
+    child->Measure(MultiMenuLayoutAlgorithm::ResetLayoutConstraintMinWidth(
+        child, layoutConstraint));
+    auto childSize = child->GetGeometryNode()->GetMarginFrameSize();
+    width = std::max(width, childSize.Width());
+  }
+  return width;
 }
 
-std::list<WeakPtr<UINode>> MenuItemGroupLayoutAlgorithm::GetItemsAndGroups(const RefPtr<FrameNode>& host) const
-{
-    std::list<WeakPtr<UINode>> itemsAndGroups;
-    auto pattern = host->GetPattern<MenuItemGroupPattern>();
-    CHECK_NULL_RETURN(pattern, itemsAndGroups);
-    auto menu = pattern->GetMenu();
-    CHECK_NULL_RETURN(menu, itemsAndGroups);
-    auto menuPattern = menu->GetPattern<InnerMenuPattern>();
-    CHECK_NULL_RETURN(menuPattern, itemsAndGroups);
-    return menuPattern->GetItemsAndGroups();
+std::list<WeakPtr<UINode>> MenuItemGroupLayoutAlgorithm::GetItemsAndGroups(
+    const RefPtr<FrameNode> &host) const {
+  std::list<WeakPtr<UINode>> itemsAndGroups;
+  auto pattern = host->GetPattern<MenuItemGroupPattern>();
+  CHECK_NULL_RETURN(pattern, itemsAndGroups);
+  auto menu = pattern->GetMenu();
+  CHECK_NULL_RETURN(menu, itemsAndGroups);
+  auto menuPattern = menu->GetPattern<InnerMenuPattern>();
+  CHECK_NULL_RETURN(menuPattern, itemsAndGroups);
+  return menuPattern->GetItemsAndGroups();
 }
 
 // get the left brother node
-RefPtr<FrameNode> MenuItemGroupLayoutAlgorithm::GetBrotherNode(const RefPtr<FrameNode>& host)
-{
-    auto itemsAndGroups = GetItemsAndGroups(host);
-    if (itemsAndGroups.empty()) {
-        return nullptr;
-    }
-    auto iter = std::find(itemsAndGroups.begin(), itemsAndGroups.end(), host);
-    if (iter == itemsAndGroups.begin() || iter == itemsAndGroups.end()) {
-        return nullptr;
-    }
-    return DynamicCast<FrameNode>((--iter)->Upgrade());
+RefPtr<FrameNode>
+MenuItemGroupLayoutAlgorithm::GetBrotherNode(const RefPtr<FrameNode> &host) {
+  auto itemsAndGroups = GetItemsAndGroups(host);
+  if (itemsAndGroups.empty()) {
+    return nullptr;
+  }
+  auto iter = std::find(itemsAndGroups.begin(), itemsAndGroups.end(), host);
+  if (iter == itemsAndGroups.begin() || iter == itemsAndGroups.end()) {
+    return nullptr;
+  }
+  return DynamicCast<FrameNode>((--iter)->Upgrade());
 }
 
-bool MenuItemGroupLayoutAlgorithm::IsLastNode(const RefPtr<FrameNode>& host) const
-{
-    auto itemsAndGroups = GetItemsAndGroups(host);
-    if (itemsAndGroups.empty()) {
-        return true;
-    }
-    return host == itemsAndGroups.back().Upgrade();
+bool MenuItemGroupLayoutAlgorithm::IsLastNode(
+    const RefPtr<FrameNode> &host) const {
+  auto itemsAndGroups = GetItemsAndGroups(host);
+  if (itemsAndGroups.empty()) {
+    return true;
+  }
+  return host == itemsAndGroups.back().Upgrade();
 }
 
-void MenuItemGroupLayoutAlgorithm::UpdateHeaderAndFooterMargin(LayoutWrapper* layoutWrapper) const
-{
-    if (headerIndex_ < 0 && footerIndex_ < 0) {
-        // no header and footer, no need to update.
-        return;
-    }
-    auto host = layoutWrapper->GetHostNode();
-    auto pattern = host->GetPattern<MenuItemGroupPattern>();
-    pattern->UpdateMenuItemIconInfo();
+void MenuItemGroupLayoutAlgorithm::UpdateHeaderAndFooterMargin(
+    LayoutWrapper *layoutWrapper) const {
+  if (headerIndex_ < 0 && footerIndex_ < 0) {
+    // no header and footer, no need to update.
+    return;
+  }
+  auto host = layoutWrapper->GetHostNode();
+  auto pattern = host->GetPattern<MenuItemGroupPattern>();
+  pattern->UpdateMenuItemIconInfo();
 
-    auto pipeline = PipelineBase::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    auto selectTheme = pipeline->GetTheme<SelectTheme>();
-    CHECK_NULL_VOID(selectTheme);
-    auto iconWidth = selectTheme->GetIconSideLength();
-    auto iconContentPadding = selectTheme->GetIconContentPadding();
-    auto margin = MarginProperty();
-    if (Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE)) {
-        if (pattern->HasSelectIcon()) {
-            margin.left = CalcLength(iconWidth + iconContentPadding);
-        } else {
-            // no need to update zero margin.
-            return;
-        }
+  auto pipeline = PipelineBase::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+  auto selectTheme = pipeline->GetTheme<SelectTheme>();
+  CHECK_NULL_VOID(selectTheme);
+  auto iconWidth = selectTheme->GetIconSideLength();
+  auto iconContentPadding = selectTheme->GetIconContentPadding();
+  auto margin = MarginProperty();
+  if (Container::GreatOrEqualAPITargetVersion(
+          PlatformVersion::VERSION_TWELVE)) {
+    if (pattern->HasSelectIcon()) {
+      margin.left = CalcLength(iconWidth + iconContentPadding);
     } else {
-        if (pattern->HasSelectIcon() && pattern->HasStartIcon()) {
-            margin.left = CalcLength(iconWidth * MULTIPLE_FACTOR + iconContentPadding * MULTIPLE_FACTOR);
-        } else if (pattern->HasSelectIcon() || pattern->HasStartIcon()) {
-            margin.left = CalcLength(iconWidth + iconContentPadding);
-        } else {
-            // no need to update zero margin.
-            return;
-        }
+      // no need to update zero margin.
+      return;
     }
-    auto layoutDirection = layoutWrapper->GetLayoutProperty()->GetNonAutoLayoutDirection();
-    if (layoutDirection == TextDirection::RTL) {
-        auto temp = margin.right;
-        margin.right = margin.left;
-        margin.left = margin.right;
+  } else {
+    if (pattern->HasSelectIcon() && pattern->HasStartIcon()) {
+      margin.left = CalcLength(iconWidth * MULTIPLE_FACTOR +
+                               iconContentPadding * MULTIPLE_FACTOR);
+    } else if (pattern->HasSelectIcon() || pattern->HasStartIcon()) {
+      margin.left = CalcLength(iconWidth + iconContentPadding);
+    } else {
+      // no need to update zero margin.
+      return;
     }
+  }
+  auto layoutDirection =
+      layoutWrapper->GetLayoutProperty()->GetNonAutoLayoutDirection();
+  if (layoutDirection == TextDirection::RTL) {
+    auto temp = margin.right;
+    margin.right = margin.left;
+    margin.left = margin.right;
+  }
 
-    if (headerIndex_ >= 0) {
-        auto headerWrapper = layoutWrapper->GetOrCreateChildByIndex(headerIndex_);
-        auto headLayoutProps = headerWrapper->GetLayoutProperty();
-        headLayoutProps->UpdateMargin(margin);
-    }
-    if (footerIndex_ >= 0) {
-        auto footerWrapper = layoutWrapper->GetOrCreateChildByIndex(footerIndex_);
-        auto footerLayoutProps = footerWrapper->GetLayoutProperty();
-        footerLayoutProps->UpdateMargin(margin);
-    }
+  if (headerIndex_ >= 0) {
+    auto headerWrapper = layoutWrapper->GetOrCreateChildByIndex(headerIndex_);
+    auto headLayoutProps = headerWrapper->GetLayoutProperty();
+    headLayoutProps->UpdateMargin(margin);
+  }
+  if (footerIndex_ >= 0) {
+    auto footerWrapper = layoutWrapper->GetOrCreateChildByIndex(footerIndex_);
+    auto footerLayoutProps = footerWrapper->GetLayoutProperty();
+    footerLayoutProps->UpdateMargin(margin);
+  }
 }
 } // namespace OHOS::Ace::NG

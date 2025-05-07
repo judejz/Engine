@@ -28,16 +28,17 @@ namespace OHOS::Ace {
 
 class ACE_FORCE_EXPORT DeclarativeModulePreloader {
 public:
-    static void Preload(NativeEngine& runtime);
+  static void Preload(NativeEngine &runtime);
 
-    // ArkTsCard start
-    static void PreloadCard(NativeEngine& runtime, const std::string &bundleName,
-        const std::map<std::string, std::string>& hapPathMap);
-    static void ReloadCard(NativeEngine& runtime, const std::string &bundleName,
-        const std::map<std::string, std::string>& hapPathMap); // For card upgrade condition
-    // ArkTsCard end
+  // ArkTsCard start
+  static void PreloadCard(NativeEngine &runtime, const std::string &bundleName,
+                          const std::map<std::string, std::string> &hapPathMap);
+  static void ReloadCard(NativeEngine &runtime, const std::string &bundleName,
+                         const std::map<std::string, std::string>
+                             &hapPathMap); // For card upgrade condition
+  // ArkTsCard end
 
-    static void PreloadWorker(NativeEngine& runtime);
+  static void PreloadWorker(NativeEngine &runtime);
 };
 
 } // namespace OHOS::Ace

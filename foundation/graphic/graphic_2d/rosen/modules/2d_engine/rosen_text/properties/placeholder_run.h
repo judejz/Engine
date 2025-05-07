@@ -19,26 +19,24 @@
 
 namespace rosen {
 enum class PlaceholderAlignment {
-    BASELINE,
-    ABOVEBASELINE,
-    BELOWBASELINE,
-    TOP,
-    BOTTOM,
-    MIDDLE,
+  BASELINE,
+  ABOVEBASELINE,
+  BELOWBASELINE,
+  TOP,
+  BOTTOM,
+  MIDDLE,
 };
 
 class PlaceholderRun {
 public:
-    PlaceholderRun() {}
-    PlaceholderRun(double width, double height,
-        PlaceholderAlignment alignment,
-        TextBaseline baseline,
-        double baselineOffset);
-    double width_ = 0;
-    double height_ = 0;
-    PlaceholderAlignment placeholderalignment_;
-    TextBaseline textbaseline_;
-    double baselineOffset_ = 0;
+  PlaceholderRun() {}
+  PlaceholderRun(double width, double height, PlaceholderAlignment alignment,
+                 TextBaseline baseline, double baselineOffset);
+  double width_ = 0;
+  double height_ = 0;
+  PlaceholderAlignment placeholderalignment_;
+  TextBaseline textbaseline_;
+  double baselineOffset_ = 0;
 };
 } // namespace rosen
 #endif // ROSEN_TEXT_PROPERTIES_PLACEHOLDERALIGNMENT_H_

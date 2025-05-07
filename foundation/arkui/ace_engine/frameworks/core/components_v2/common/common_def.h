@@ -21,56 +21,53 @@
 
 #include "base/memory/referenced.h"
 
-#define ACE_DEFINE_COMPONENT_EVENT(name, func)                                                  \
-    private:                                                                                    \
-        std::unique_ptr<std::function<func>> event##name##_;                                    \
-    public:                                                                                     \
-        const std::unique_ptr<std::function<func>>& Get##name() const                           \
-        {                                                                                       \
-            return event##name##_;                                                              \
-        }                                                                                       \
-        void Set##name(std::function<func>&& event##name)                                       \
-        {                                                                                       \
-            if (event##name) {                                                                  \
-                event##name##_ = std::make_unique<std::function<func>>(std::move(event##name)); \
-            } else {                                                                            \
-                event##name##_.reset();                                                         \
-            }                                                                                   \
-        }
+#define ACE_DEFINE_COMPONENT_EVENT(name, func)                                 \
+private:                                                                       \
+  std::unique_ptr<std::function<func>> event##name##_;                         \
+                                                                               \
+public:                                                                        \
+  const std::unique_ptr<std::function<func>> &Get##name() const {              \
+    return event##name##_;                                                     \
+  }                                                                            \
+  void Set##name(std::function<func> &&event##name) {                          \
+    if (event##name) {                                                         \
+      event##name##_ =                                                         \
+          std::make_unique<std::function<func>>(std::move(event##name));       \
+    } else {                                                                   \
+      event##name##_.reset();                                                  \
+    }                                                                          \
+  }
 
-#define ACE_DEFINE_COMPONENT_PROP(name, type, ...) \
-    private:                                       \
-        type prop##name##_ { __VA_ARGS__ };        \
-    public:                                        \
-        type Get##name() const                     \
-        {                                          \
-            return prop##name##_;                  \
-        }                                          \
-        void Set##name(const type& prop##name)     \
-        {                                          \
-            prop##name##_ = prop##name;            \
-        }
+#define ACE_DEFINE_COMPONENT_PROP(name, type, ...)                             \
+private:                                                                       \
+  type prop##name##_{__VA_ARGS__};                                             \
+                                                                               \
+public:                                                                        \
+  type Get##name() const { return prop##name##_; }                             \
+  void Set##name(const type &prop##name) { prop##name##_ = prop##name; }
 
 namespace OHOS::Ace {
 namespace V1 = ::OHOS::Ace;
 namespace V2 {
 
-template<class C, class R, class... Args>
-R ResumeEventCallback(const RefPtr<C>& component,
-    const std::unique_ptr<std::function<R(Args...)>>& (C::*getMethod)() const, R defValue, const Args&... args)
-{
-    const auto& funcPtr = ((*component).*getMethod)();
-    return (funcPtr && (*funcPtr)) ? (*funcPtr)(args...) : defValue;
+template <class C, class R, class... Args>
+R ResumeEventCallback(
+    const RefPtr<C> &component,
+    const std::unique_ptr<std::function<R(Args...)>> &(C::*getMethod)() const,
+    R defValue, const Args &...args) {
+  const auto &funcPtr = ((*component).*getMethod)();
+  return (funcPtr && (*funcPtr)) ? (*funcPtr)(args...) : defValue;
 }
 
-template<class C, class... Args>
-void ResumeEventCallback(const RefPtr<C>& component,
-    const std::unique_ptr<std::function<void(Args...)>>& (C::*getMethod)() const, const Args&... args)
-{
-    const auto& funcPtr = ((*component).*getMethod)();
-    if (funcPtr && (*funcPtr)) {
-        (*funcPtr)(args...);
-    }
+template <class C, class... Args>
+void ResumeEventCallback(const RefPtr<C> &component,
+                         const std::unique_ptr<std::function<void(Args...)>> &(
+                             C::*getMethod)() const,
+                         const Args &...args) {
+  const auto &funcPtr = ((*component).*getMethod)();
+  if (funcPtr && (*funcPtr)) {
+    (*funcPtr)(args...);
+  }
 }
 
 } // namespace V2

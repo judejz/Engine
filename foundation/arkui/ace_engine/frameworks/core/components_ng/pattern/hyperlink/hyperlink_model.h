@@ -25,18 +25,19 @@
 namespace OHOS::Ace {
 class ACE_FORCE_EXPORT HyperlinkModel {
 public:
-    static HyperlinkModel* GetInstance();
-    virtual ~HyperlinkModel() = default;
+  static HyperlinkModel *GetInstance();
+  virtual ~HyperlinkModel() = default;
 
-    virtual void Create(const std::string& address, const std::string& summary) = 0;
-    virtual void Pop() = 0;
-    virtual void SetColor(const Color& value) = 0;
-    virtual void SetDraggable(bool draggable) = 0;
-    virtual void SetResponseRegion(bool isUserSetResponseRegion) {};
+  virtual void Create(const std::string &address,
+                      const std::string &summary) = 0;
+  virtual void Pop() = 0;
+  virtual void SetColor(const Color &value) = 0;
+  virtual void SetDraggable(bool draggable) = 0;
+  virtual void SetResponseRegion(bool isUserSetResponseRegion){};
 
 private:
-    static std::unique_ptr<HyperlinkModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<HyperlinkModel> instance_;
+  static std::mutex mutex_;
 };
 } // namespace OHOS::Ace
 

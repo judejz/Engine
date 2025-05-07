@@ -19,27 +19,27 @@
 namespace OHOS {
 namespace Media {
 enum class ImageFormat : int32_t {
-    UNKNOWN = 0,
-    NV21 = 1,
-    YUV420_888 = 2,
-    RAW10 = 4,
-    RAW16 = 5,
-    H264 = 6,
-    H265 = 7,
-    YCBCR_422_SP = 1000,
-    JPEG = 2000
+  UNKNOWN = 0,
+  NV21 = 1,
+  YUV420_888 = 2,
+  RAW10 = 4,
+  RAW16 = 5,
+  H264 = 6,
+  H265 = 7,
+  YCBCR_422_SP = 1000,
+  JPEG = 2000
 };
 
 enum class ComponentType {
-    UNKNOWN = 0,
-    YUV_Y = 1,
-    YUV_U = 2,
-    YUV_V = 3,
-    JPEG = 4,
-    RAW10 = 5,
-    RAW16 = 6,
-    H264 = 7,
-    H265 = 8
+  UNKNOWN = 0,
+  YUV_Y = 1,
+  YUV_U = 2,
+  YUV_V = 3,
+  JPEG = 4,
+  RAW10 = 5,
+  RAW16 = 6,
+  H264 = 7,
+  H265 = 8
 };
 } // namespace Media
 } // namespace OHOS

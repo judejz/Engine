@@ -19,24 +19,22 @@
 
 namespace OHOS::Ace {
 
-void ImageElement::Update()
-{
-    RenderElement::Update();
+void ImageElement::Update() {
+  RenderElement::Update();
 
-    auto imageComponent = AceType::DynamicCast<ImageComponent>(component_);
-    if (imageComponent) {
-        SetFocusable(imageComponent->GetFocusable());
-    }
+  auto imageComponent = AceType::DynamicCast<ImageComponent>(component_);
+  if (imageComponent) {
+    SetFocusable(imageComponent->GetFocusable());
+  }
 }
 
-bool ImageElement::OnKeyEvent(const KeyEvent& keyEvent)
-{
-    if (FocusNode::OnKeyEvent(keyEvent)) {
-        return true;
-    }
+bool ImageElement::OnKeyEvent(const KeyEvent &keyEvent) {
+  if (FocusNode::OnKeyEvent(keyEvent)) {
+    return true;
+  }
 
-    auto renderImage = DynamicCast<RenderImage>(renderNode_);
-    return (renderImage && renderImage->HandleKeyEvent(keyEvent));
+  auto renderImage = DynamicCast<RenderImage>(renderNode_);
+  return (renderImage && renderImage->HandleKeyEvent(keyEvent));
 }
 
 } // namespace OHOS::Ace

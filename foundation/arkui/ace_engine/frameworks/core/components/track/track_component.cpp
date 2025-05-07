@@ -19,34 +19,28 @@
 
 namespace OHOS::Ace {
 
-RefPtr<RenderNode> LinearTrack::CreateRenderNode()
-{
-    return RenderTrack::Create();
+RefPtr<RenderNode> LinearTrack::CreateRenderNode() {
+  return RenderTrack::Create();
 }
 
-RefPtr<RenderNode> CircularTrack::CreateRenderNode()
-{
-    return RenderCircleTrack::Create();
+RefPtr<RenderNode> CircularTrack::CreateRenderNode() {
+  return RenderCircleTrack::Create();
 }
 
-RefPtr<RenderNode> ScaleRingTrack::CreateRenderNode()
-{
-    return RenderScaleRingTrack::Create();
+RefPtr<RenderNode> ScaleRingTrack::CreateRenderNode() {
+  return RenderScaleRingTrack::Create();
 }
 
-RefPtr<RenderNode> ArcTrack::CreateRenderNode()
-{
-    return RenderArcTrack::Create();
+RefPtr<RenderNode> ArcTrack::CreateRenderNode() {
+  return RenderArcTrack::Create();
 }
 
-RefPtr<RenderNode> MoonTrack::CreateRenderNode()
-{
-    return RenderMoonTrack::Create();
+RefPtr<RenderNode> MoonTrack::CreateRenderNode() {
+  return RenderMoonTrack::Create();
 }
 
-RefPtr<RenderNode> CapsuleTrack::CreateRenderNode()
-{
-    return RenderCapsuleTrack::Create();
+RefPtr<RenderNode> CapsuleTrack::CreateRenderNode() {
+  return RenderCapsuleTrack::Create();
 }
 
 } // namespace OHOS::Ace

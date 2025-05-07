@@ -22,92 +22,88 @@
 
 namespace OHOS::Ace::NG {
 /**
- * SideBarTheme defines color and styles of SideBarPattern. SideBarTheme should be built
- * using SideBarTheme::Builder.
+ * SideBarTheme defines color and styles of SideBarPattern. SideBarTheme should
+ * be built using SideBarTheme::Builder.
  */
 class SideBarTheme : public virtual Theme {
-    DECLARE_ACE_TYPE(SideBarTheme, Theme);
+  DECLARE_ACE_TYPE(SideBarTheme, Theme);
 
 public:
-    class Builder {
-    public:
-        Builder() = default;
-        ~Builder() = default;
+  class Builder {
+  public:
+    Builder() = default;
+    ~Builder() = default;
 
-        RefPtr<SideBarTheme> Build(const RefPtr<ThemeConstants>& themeConstants) const
-        {
-            RefPtr<SideBarTheme> theme = AceType::Claim(new SideBarTheme());
-            if (!themeConstants) {
-                return theme;
-            }
+    RefPtr<SideBarTheme>
+    Build(const RefPtr<ThemeConstants> &themeConstants) const {
+      RefPtr<SideBarTheme> theme = AceType::Claim(new SideBarTheme());
+      if (!themeConstants) {
+        return theme;
+      }
 
-            ParsePattern(themeConstants, theme);
-            return theme;
-        }
-
-    private:
-        void ParsePattern(const RefPtr<ThemeConstants>& themeConstants, const RefPtr<SideBarTheme>& theme) const
-        {
-            RefPtr<ThemeStyle> sideBarPattern = themeConstants->GetPatternByName(THEME_PATTERN_SIDE_BAR);
-            if (!sideBarPattern) {
-                return;
-            }
-
-            theme->controlImageColor_ = sideBarPattern->GetAttr<Color>("control_image_color", Color::BLACK);
-            theme->sideBarBackgroundColor_ = sideBarPattern->GetAttr<Color>("side_bar_background_color", Color::WHITE);
-            theme->controlButtonRadius_ = sideBarPattern->GetAttr<Dimension>("control_button_radius", 0.0_vp);
-            auto dividerShadowEnable = sideBarPattern->GetAttr<std::string>("divider_shadow_enable", "0");
-            theme->dividerShadowEnable_ = StringUtils::StringToInt(dividerShadowEnable);
-
-            auto sideBarUnfocusEffectEnable
-                = sideBarPattern->GetAttr<std::string>("section_unfocus_effect_enable", "0");
-            theme->sideBarUnfocusEffectEnable_ = StringUtils::StringToInt(sideBarUnfocusEffectEnable);
-            theme->sideBarUnfocusColor_ = sideBarPattern->GetAttr<Color>("color_panel_bg", Color::TRANSPARENT);
-        }
-    };
-
-    ~SideBarTheme() override = default;
-
-    const Color& GetControlImageColor() const
-    {
-        return controlImageColor_;
+      ParsePattern(themeConstants, theme);
+      return theme;
     }
 
-    const Color& GetSideBarBackgroundColor() const
-    {
-        return sideBarBackgroundColor_;
-    }
+  private:
+    void ParsePattern(const RefPtr<ThemeConstants> &themeConstants,
+                      const RefPtr<SideBarTheme> &theme) const {
+      RefPtr<ThemeStyle> sideBarPattern =
+          themeConstants->GetPatternByName(THEME_PATTERN_SIDE_BAR);
+      if (!sideBarPattern) {
+        return;
+      }
 
-    const Dimension& GetControlButtonRadius() const
-    {
-        return controlButtonRadius_;
-    }
+      theme->controlImageColor_ =
+          sideBarPattern->GetAttr<Color>("control_image_color", Color::BLACK);
+      theme->sideBarBackgroundColor_ = sideBarPattern->GetAttr<Color>(
+          "side_bar_background_color", Color::WHITE);
+      theme->controlButtonRadius_ =
+          sideBarPattern->GetAttr<Dimension>("control_button_radius", 0.0_vp);
+      auto dividerShadowEnable =
+          sideBarPattern->GetAttr<std::string>("divider_shadow_enable", "0");
+      theme->dividerShadowEnable_ =
+          StringUtils::StringToInt(dividerShadowEnable);
 
-    int32_t GetDividerShadowEnable() const
-    {
-        return dividerShadowEnable_;
+      auto sideBarUnfocusEffectEnable = sideBarPattern->GetAttr<std::string>(
+          "section_unfocus_effect_enable", "0");
+      theme->sideBarUnfocusEffectEnable_ =
+          StringUtils::StringToInt(sideBarUnfocusEffectEnable);
+      theme->sideBarUnfocusColor_ =
+          sideBarPattern->GetAttr<Color>("color_panel_bg", Color::TRANSPARENT);
     }
+  };
 
-    const int32_t& GetSideBarUnfocusEffectEnable() const
-    {
-        return sideBarUnfocusEffectEnable_;
-    }
+  ~SideBarTheme() override = default;
 
-    const Color& GetSideBarUnfocusColor() const
-    {
-        return sideBarUnfocusColor_;
-    }
+  const Color &GetControlImageColor() const { return controlImageColor_; }
+
+  const Color &GetSideBarBackgroundColor() const {
+    return sideBarBackgroundColor_;
+  }
+
+  const Dimension &GetControlButtonRadius() const {
+    return controlButtonRadius_;
+  }
+
+  int32_t GetDividerShadowEnable() const { return dividerShadowEnable_; }
+
+  const int32_t &GetSideBarUnfocusEffectEnable() const {
+    return sideBarUnfocusEffectEnable_;
+  }
+
+  const Color &GetSideBarUnfocusColor() const { return sideBarUnfocusColor_; }
 
 protected:
-    SideBarTheme() = default;
+  SideBarTheme() = default;
 
 private:
-    Color controlImageColor_ = Color::BLACK;
-    Color sideBarBackgroundColor_ = Color::WHITE;
-    Dimension controlButtonRadius_;
-    int32_t dividerShadowEnable_ = 0;
-    int32_t sideBarUnfocusEffectEnable_ = 0;
-    Color sideBarUnfocusColor_ = Color::TRANSPARENT;
+  Color controlImageColor_ = Color::BLACK;
+  Color sideBarBackgroundColor_ = Color::WHITE;
+  Dimension controlButtonRadius_;
+  int32_t dividerShadowEnable_ = 0;
+  int32_t sideBarUnfocusEffectEnable_ = 0;
+  Color sideBarUnfocusColor_ = Color::TRANSPARENT;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SIDE_BAR_SIDE_BAR_THEME_H

@@ -21,162 +21,157 @@
 
 namespace OHOS {
 namespace Rosen {
-void RSAnimationGroup::AddAnimation(const std::shared_ptr<RSAnimation>& animation)
-{
-    if (animation == nullptr) {
-        ROSEN_LOGE("Failed to add animation, adding animation is null!");
-        return;
-    }
+void RSAnimationGroup::AddAnimation(
+    const std::shared_ptr<RSAnimation> &animation) {
+  if (animation == nullptr) {
+    ROSEN_LOGE("Failed to add animation, adding animation is null!");
+    return;
+  }
 
-    if (IsStarted()) {
-        ROSEN_LOGE("Failed to add animation, group animation has started!");
-        return;
-    }
+  if (IsStarted()) {
+    ROSEN_LOGE("Failed to add animation, group animation has started!");
+    return;
+  }
 
-    if (animation->IsStarted()) {
-        ROSEN_LOGE("Failed to add animation, adding animation has started!");
-        return;
-    }
+  if (animation->IsStarted()) {
+    ROSEN_LOGE("Failed to add animation, adding animation has started!");
+    return;
+  }
 
-    auto iter = find(animations_.begin(), animations_.end(), animation);
-    if (iter != animations_.end()) {
-        ROSEN_LOGE("Failed to add animation, animation already exists!");
-        return;
-    }
+  auto iter = find(animations_.begin(), animations_.end(), animation);
+  if (iter != animations_.end()) {
+    ROSEN_LOGE("Failed to add animation, animation already exists!");
+    return;
+  }
 
-    animations_.emplace_back(animation);
+  animations_.emplace_back(animation);
 }
 
-void RSAnimationGroup::RemoveAnimation(const std::shared_ptr<RSAnimation>& animation)
-{
-    if (animation == nullptr) {
-        ROSEN_LOGE("Failed to remove animation, animation is null!");
-        return;
-    }
+void RSAnimationGroup::RemoveAnimation(
+    const std::shared_ptr<RSAnimation> &animation) {
+  if (animation == nullptr) {
+    ROSEN_LOGE("Failed to remove animation, animation is null!");
+    return;
+  }
 
-    if (IsStarted()) {
-        ROSEN_LOGE("Failed to remove animation, group animation has started!");
-        return;
-    }
+  if (IsStarted()) {
+    ROSEN_LOGE("Failed to remove animation, group animation has started!");
+    return;
+  }
 
-    if (animation->IsStarted()) {
-        ROSEN_LOGE("Failed to remove animation, removing animation has started!");
-        return;
-    }
+  if (animation->IsStarted()) {
+    ROSEN_LOGE("Failed to remove animation, removing animation has started!");
+    return;
+  }
 
-    auto iter = find(animations_.begin(), animations_.end(), animation);
-    if (iter == animations_.end()) {
-        ROSEN_LOGE("Failed to remove animation, animation not exists!");
-        return;
-    }
+  auto iter = find(animations_.begin(), animations_.end(), animation);
+  if (iter == animations_.end()) {
+    ROSEN_LOGE("Failed to remove animation, animation not exists!");
+    return;
+  }
 
-    animations_.erase(iter);
+  animations_.erase(iter);
 }
 
-void RSAnimationGroup::OnStart()
-{
-    if (animations_.empty()) {
-        ROSEN_LOGD("Failed to start animations, animations is empty!");
-        return;
-    }
+void RSAnimationGroup::OnStart() {
+  if (animations_.empty()) {
+    ROSEN_LOGD("Failed to start animations, animations is empty!");
+    return;
+  }
 
-    auto target = target_.lock();
-    if (target == nullptr) {
-        ROSEN_LOGE("Failed to start group animation, target is null!");
-        return;
-    }
+  auto target = target_.lock();
+  if (target == nullptr) {
+    ROSEN_LOGE("Failed to start group animation, target is null!");
+    return;
+  }
 
-    std::shared_ptr<AnimationFinishCallback> finishCallback =
-        std::make_shared<AnimationFinishCallback>([weakTarget = target_, weakAnimation = weak_from_this()]() {
+  std::shared_ptr<AnimationFinishCallback> finishCallback =
+      std::make_shared<AnimationFinishCallback>(
+          [weakTarget = target_, weakAnimation = weak_from_this()]() {
             auto target = weakTarget.lock();
             if (target == nullptr) {
-                ROSEN_LOGE("Failed to finish group animation, target is null!");
-                return;
+              ROSEN_LOGE("Failed to finish group animation, target is null!");
+              return;
             }
 
             auto animation = weakAnimation.lock();
             if (animation == nullptr) {
-                ROSEN_LOGE("Failed to finish group animation, group animation is null!");
-                return;
+              ROSEN_LOGE(
+                  "Failed to finish group animation, group animation is null!");
+              return;
             }
 
             target->RemoveAnimation(animation);
-        });
+          });
 
-    for (auto& animation : animations_) {
-        int duration = duration_ < animation->GetDuration() ? duration_ : animation->GetDuration();
-        int startDelay = startDelay_ + animation->GetStartDelay();
+  for (auto &animation : animations_) {
+    int duration = duration_ < animation->GetDuration()
+                       ? duration_
+                       : animation->GetDuration();
+    int startDelay = startDelay_ + animation->GetStartDelay();
 
-        animation->SetDuration(duration);
-        animation->SetStartDelay(startDelay);
-        animation->SetFinishCallback(finishCallback);
-        animation->Start(target);
-    }
+    animation->SetDuration(duration);
+    animation->SetStartDelay(startDelay);
+    animation->SetFinishCallback(finishCallback);
+    animation->Start(target);
+  }
 }
 
-void RSAnimationGroup::OnPause()
-{
-    if (animations_.empty()) {
-        ROSEN_LOGE("Failed to pause animation, group animation is empty!");
-        return;
-    }
+void RSAnimationGroup::OnPause() {
+  if (animations_.empty()) {
+    ROSEN_LOGE("Failed to pause animation, group animation is empty!");
+    return;
+  }
 
-    for (auto& animation : animations_) {
-        animation->Pause();
-    }
+  for (auto &animation : animations_) {
+    animation->Pause();
+  }
 }
 
-void RSAnimationGroup::OnResume()
-{
-    if (animations_.empty()) {
-        ROSEN_LOGE("Failed to resume animation, group animation is empty!");
-        return;
-    }
+void RSAnimationGroup::OnResume() {
+  if (animations_.empty()) {
+    ROSEN_LOGE("Failed to resume animation, group animation is empty!");
+    return;
+  }
 
-    for (auto& animation : animations_) {
-        animation->Resume();
-    }
+  for (auto &animation : animations_) {
+    animation->Resume();
+  }
 }
 
-void RSAnimationGroup::OnFinish()
-{
-    if (animations_.empty()) {
-        ROSEN_LOGE("Failed to finish animation, group animation is empty!");
-        return;
-    }
+void RSAnimationGroup::OnFinish() {
+  if (animations_.empty()) {
+    ROSEN_LOGE("Failed to finish animation, group animation is empty!");
+    return;
+  }
 
-    for (auto& animation : animations_) {
-        animation->Finish();
-    }
+  for (auto &animation : animations_) {
+    animation->Finish();
+  }
 }
 
-void RSAnimationGroup::OnReverse()
-{
-    if (animations_.empty()) {
-        ROSEN_LOGE("Failed to reverse animation, group animation is empty!");
-        return;
-    }
+void RSAnimationGroup::OnReverse() {
+  if (animations_.empty()) {
+    ROSEN_LOGE("Failed to reverse animation, group animation is empty!");
+    return;
+  }
 
-    for (auto& animation : animations_) {
-        animation->Reverse();
-    }
+  for (auto &animation : animations_) {
+    animation->Reverse();
+  }
 }
 
-void RSAnimationGroup::OnSetFraction(float fraction)
-{
-    if (animations_.empty()) {
-        ROSEN_LOGE("Failed to set fraction, group animation is empty!");
-        return;
-    }
+void RSAnimationGroup::OnSetFraction(float fraction) {
+  if (animations_.empty()) {
+    ROSEN_LOGE("Failed to set fraction, group animation is empty!");
+    return;
+  }
 
-    for (auto& animation : animations_) {
-        animation->SetFraction(fraction);
-    }
+  for (auto &animation : animations_) {
+    animation->SetFraction(fraction);
+  }
 }
 
-PropertyId RSAnimationGroup::GetPropertyId() const
-{
-    return 0;
-}
+PropertyId RSAnimationGroup::GetPropertyId() const { return 0; }
 } // namespace Rosen
 } // namespace OHOS

@@ -29,68 +29,72 @@ namespace {
 bool g_waitPingSync = false;
 } // namespace
 
-class NetDiagCallbackStubTest : public IRemoteStub<NetsysNative::INetDiagCallback> {
+class NetDiagCallbackStubTest
+    : public IRemoteStub<NetsysNative::INetDiagCallback> {
 public:
-    NetDiagCallbackStubTest()
-    {
-        memberFuncMap_[static_cast<uint32_t>(NetsysNative::NetDiagInterfaceCode::ON_NOTIFY_PING_RESULT)] =
-            &NetDiagCallbackStubTest::CmdNotifyPingResult;
-    }
-    virtual ~NetDiagCallbackStubTest() = default;
+  NetDiagCallbackStubTest() {
+    memberFuncMap_[static_cast<uint32_t>(
+        NetsysNative::NetDiagInterfaceCode::ON_NOTIFY_PING_RESULT)] =
+        &NetDiagCallbackStubTest::CmdNotifyPingResult;
+  }
+  virtual ~NetDiagCallbackStubTest() = default;
 
-    int32_t OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override
-    {
-        NETNATIVE_LOGI("Stub call start, code:[%{public}d]", code);
-        std::u16string myDescriptor = NetsysNative::NetDiagCallbackStub::GetDescriptor();
-        std::u16string remoteDescriptor = data.ReadInterfaceToken();
-        if (myDescriptor != remoteDescriptor) {
-            NETNATIVE_LOGE("Descriptor checked failed");
-            return NetManagerStandard::NETMANAGER_ERR_DESCRIPTOR_MISMATCH;
-        }
-
-        auto itFunc = memberFuncMap_.find(code);
-        if (itFunc != memberFuncMap_.end()) {
-            auto requestFunc = itFunc->second;
-            if (requestFunc != nullptr) {
-                return (this->*requestFunc)(data, reply);
-            }
-        }
-
-        NETNATIVE_LOGI("Stub default case, need check");
-        return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
+  int32_t OnRemoteRequest(uint32_t code, MessageParcel &data,
+                          MessageParcel &reply,
+                          MessageOption &option) override {
+    NETNATIVE_LOGI("Stub call start, code:[%{public}d]", code);
+    std::u16string myDescriptor =
+        NetsysNative::NetDiagCallbackStub::GetDescriptor();
+    std::u16string remoteDescriptor = data.ReadInterfaceToken();
+    if (myDescriptor != remoteDescriptor) {
+      NETNATIVE_LOGE("Descriptor checked failed");
+      return NetManagerStandard::NETMANAGER_ERR_DESCRIPTOR_MISMATCH;
     }
-    int32_t OnNotifyPingResult(const NetsysNative::NetDiagPingResult &pingResult) override
-    {
-        g_waitPingSync = false;
-        NETNATIVE_LOGI(
-            "OnNotifyPingResult received dateSize_:%{public}d payloadSize_:%{public}d transCount_:%{public}d "
-            "recvCount_:%{public}d",
-            pingResult.dateSize_, pingResult.payloadSize_, pingResult.transCount_, pingResult.recvCount_);
-        return NetManagerStandard::NETMANAGER_SUCCESS;
+
+    auto itFunc = memberFuncMap_.find(code);
+    if (itFunc != memberFuncMap_.end()) {
+      auto requestFunc = itFunc->second;
+      if (requestFunc != nullptr) {
+        return (this->*requestFunc)(data, reply);
+      }
     }
+
+    NETNATIVE_LOGI("Stub default case, need check");
+    return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
+  }
+  int32_t OnNotifyPingResult(
+      const NetsysNative::NetDiagPingResult &pingResult) override {
+    g_waitPingSync = false;
+    NETNATIVE_LOGI("OnNotifyPingResult received dateSize_:%{public}d "
+                   "payloadSize_:%{public}d transCount_:%{public}d "
+                   "recvCount_:%{public}d",
+                   pingResult.dateSize_, pingResult.payloadSize_,
+                   pingResult.transCount_, pingResult.recvCount_);
+    return NetManagerStandard::NETMANAGER_SUCCESS;
+  }
 
 private:
-    using NetDiagCallbackFunc = int32_t (NetDiagCallbackStubTest::*)(MessageParcel &, MessageParcel &);
+  using NetDiagCallbackFunc =
+      int32_t (NetDiagCallbackStubTest::*)(MessageParcel &, MessageParcel &);
 
 private:
-    int32_t CmdNotifyPingResult(MessageParcel &data, MessageParcel &reply)
-    {
-        NETNATIVE_LOGI("CmdNotifyPingResult received CmdNotifyPingResult");
+  int32_t CmdNotifyPingResult(MessageParcel &data, MessageParcel &reply) {
+    NETNATIVE_LOGI("CmdNotifyPingResult received CmdNotifyPingResult");
 
-        NetsysNative::NetDiagPingResult pingResult;
-        if (!NetsysNative::NetDiagPingResult::Unmarshalling(data, pingResult)) {
-            return NetManagerStandard::NETMANAGER_ERR_READ_DATA_FAIL;
-        }
-
-        int32_t result = OnNotifyPingResult(pingResult);
-        if (!reply.WriteInt32(result)) {
-            return NetManagerStandard::NETMANAGER_ERR_WRITE_REPLY_FAIL;
-        }
-        return NetManagerStandard::NETMANAGER_SUCCESS;
+    NetsysNative::NetDiagPingResult pingResult;
+    if (!NetsysNative::NetDiagPingResult::Unmarshalling(data, pingResult)) {
+      return NetManagerStandard::NETMANAGER_ERR_READ_DATA_FAIL;
     }
 
+    int32_t result = OnNotifyPingResult(pingResult);
+    if (!reply.WriteInt32(result)) {
+      return NetManagerStandard::NETMANAGER_ERR_WRITE_REPLY_FAIL;
+    }
+    return NetManagerStandard::NETMANAGER_SUCCESS;
+  }
+
 private:
-    std::map<uint32_t, NetDiagCallbackFunc> memberFuncMap_;
+  std::map<uint32_t, NetDiagCallbackFunc> memberFuncMap_;
 };
 } // namespace NetsysNative
 } // namespace OHOS

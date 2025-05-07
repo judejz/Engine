@@ -19,10 +19,9 @@
 #include "frameworks/core/components_v2/water_flow/water_flow_item_component.h"
 
 namespace OHOS::Ace::Framework {
-void WaterFlowItemModelImpl::Create()
-{
-    auto itemComponent = AceType::MakeRefPtr<V2::WaterFlowItemComponent>();
-    ViewStackProcessor::GetInstance()->ClaimElementId(itemComponent);
-    ViewStackProcessor::GetInstance()->Push(itemComponent);
+void WaterFlowItemModelImpl::Create() {
+  auto itemComponent = AceType::MakeRefPtr<V2::WaterFlowItemComponent>();
+  ViewStackProcessor::GetInstance()->ClaimElementId(itemComponent);
+  ViewStackProcessor::GetInstance()->Push(itemComponent);
 }
 } // namespace OHOS::Ace::Framework

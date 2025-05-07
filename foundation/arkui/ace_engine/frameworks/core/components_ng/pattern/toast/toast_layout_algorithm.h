@@ -23,17 +23,18 @@
 namespace OHOS::Ace::NG {
 // ToastLayoutAlgorithm uses for Toast Node.
 class ACE_EXPORT ToastLayoutAlgorithm : public BoxLayoutAlgorithm {
-    DECLARE_ACE_TYPE(ToastLayoutAlgorithm, BoxLayoutAlgorithm);
+  DECLARE_ACE_TYPE(ToastLayoutAlgorithm, BoxLayoutAlgorithm);
 
 public:
-    ToastLayoutAlgorithm() = default;
-    ~ToastLayoutAlgorithm() override = default;
+  ToastLayoutAlgorithm() = default;
+  ~ToastLayoutAlgorithm() override = default;
 
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
-    void Measure(LayoutWrapper* layoutWrapper) override;
+  void Measure(LayoutWrapper *layoutWrapper) override;
+
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(ToastLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(ToastLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TOAST_TOAST_LAYOUT_ALGORITHM_H

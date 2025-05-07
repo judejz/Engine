@@ -25,80 +25,85 @@
 
 namespace OHOS::Ace::NG {
 
-RefPtr<AceType> ViewPartialUpdateModelNG::CreateNode(NodeInfoPU&& info)
-{
-    // create component, return new something, need to set proper ID
-    auto viewId = NG::ViewStackProcessor::GetInstance()->ClaimNodeId();
-    ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", info.jsViewName.c_str(), viewId);
-    auto viewIdStr = std::to_string(viewId);
-    if (info.updateViewIdFunc) {
-        info.updateViewIdFunc(viewIdStr);
+RefPtr<AceType> ViewPartialUpdateModelNG::CreateNode(NodeInfoPU &&info) {
+  // create component, return new something, need to set proper ID
+  auto viewId = NG::ViewStackProcessor::GetInstance()->ClaimNodeId();
+  ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", info.jsViewName.c_str(),
+                          viewId);
+  auto viewIdStr = std::to_string(viewId);
+  if (info.updateViewIdFunc) {
+    info.updateViewIdFunc(viewIdStr);
+  }
+  auto key = NG::ViewStackProcessor::GetInstance()->ProcessViewId(viewIdStr);
+  RefPtr<NG::CustomNodeBase> customNode;
+  if (info.isCustomTitle) {
+    customNode = NG::CustomTitleNode::CreateCustomTitleNode(viewId, key);
+  } else if (info.hasMeasureOrLayout) {
+    customNode =
+        NG::CustomMeasureLayoutNode::CreateCustomMeasureLayoutNode(viewId, key);
+    auto customMeasureLayoutNode =
+        AceType::DynamicCast<NG::CustomMeasureLayoutNode>(customNode);
+    if (info.measureSizeFunc && customMeasureLayoutNode) {
+      customMeasureLayoutNode->SetMeasureFunction(
+          std::move(info.measureSizeFunc));
+    } else if (info.measureFunc && customMeasureLayoutNode) {
+      customMeasureLayoutNode->SetMeasureFunction(std::move(info.measureFunc));
     }
-    auto key = NG::ViewStackProcessor::GetInstance()->ProcessViewId(viewIdStr);
-    RefPtr<NG::CustomNodeBase> customNode;
-    if (info.isCustomTitle) {
-        customNode = NG::CustomTitleNode::CreateCustomTitleNode(viewId, key);
-    } else if (info.hasMeasureOrLayout) {
-        customNode = NG::CustomMeasureLayoutNode::CreateCustomMeasureLayoutNode(viewId, key);
-        auto customMeasureLayoutNode = AceType::DynamicCast<NG::CustomMeasureLayoutNode>(customNode);
-        if (info.measureSizeFunc && customMeasureLayoutNode) {
-            customMeasureLayoutNode->SetMeasureFunction(std::move(info.measureSizeFunc));
-        } else if (info.measureFunc && customMeasureLayoutNode) {
-            customMeasureLayoutNode->SetMeasureFunction(std::move(info.measureFunc));
-        }
-        if (info.placeChildrenFunc && customMeasureLayoutNode) {
-            customMeasureLayoutNode->SetLayoutFunction(std::move(info.placeChildrenFunc));
-        } else if (info.layoutFunc && customMeasureLayoutNode) {
-            customMeasureLayoutNode->SetLayoutFunction(std::move(info.layoutFunc));
-        }
-    } else {
-        customNode = NG::CustomNode::CreateCustomNode(viewId, key);
-        customNode->SetExtraInfo(std::move(info.extraInfo));
+    if (info.placeChildrenFunc && customMeasureLayoutNode) {
+      customMeasureLayoutNode->SetLayoutFunction(
+          std::move(info.placeChildrenFunc));
+    } else if (info.layoutFunc && customMeasureLayoutNode) {
+      customMeasureLayoutNode->SetLayoutFunction(std::move(info.layoutFunc));
     }
+  } else {
+    customNode = NG::CustomNode::CreateCustomNode(viewId, key);
+    customNode->SetExtraInfo(std::move(info.extraInfo));
+  }
 
-    if (info.updateNodeFunc) {
-        info.updateNodeFunc(customNode);
-    }
-    customNode->SetAppearFunction(std::move(info.appearFunc));
-    customNode->SetDidBuildFunction(std::move(info.didBuildFunc));
-    auto renderFunc = [renderFunction = std::move(info.renderFunc)]() -> RefPtr<UINode> {
-        auto node = renderFunction();
-        return AceType::DynamicCast<UINode>(node);
-    };
-    customNode->SetRenderFunction(std::move(renderFunc));
-    customNode->SetUpdateFunction(std::move(info.updateFunc));
-    customNode->SetDestroyFunction(std::move(info.removeFunc));
-    customNode->SetPageTransitionFunction(std::move(info.pageTransitionFunc));
-    customNode->SetForceUpdateNodeFunc(std::move(info.nodeUpdateFunc));
-    customNode->SetHasNodeUpdateFunc(std::move(info.hasNodeUpdateFunc));
-    customNode->SetReloadFunction(std::move(info.reloadFunc));
-    customNode->SetThisFunc(std::move(info.getThisFunc));
-    auto completeReloadFunc = [reloadFunc = std::move(info.completeReloadFunc)]() -> RefPtr<UINode> {
-        return AceType::DynamicCast<UINode>(reloadFunc());
-    };
-    customNode->SetCompleteReloadFunc(std::move(completeReloadFunc));
-    customNode->SetJSViewName(std::move(info.jsViewName));
-    customNode->SetIsV2(std::move(info.isV2));
-    customNode->SetRecycleFunction(std::move(info.recycleCustomNodeFunc));
-    customNode->SetSetActiveFunc(std::move(info.setActiveFunc));
-    customNode->SetOnDumpInfoFunc(std::move(info.onDumpInfoFunc));
-    customNode->SetOnDumpInspectorFunc(std::move(info.onDumpInspectorFunc));
-    return customNode;
+  if (info.updateNodeFunc) {
+    info.updateNodeFunc(customNode);
+  }
+  customNode->SetAppearFunction(std::move(info.appearFunc));
+  customNode->SetDidBuildFunction(std::move(info.didBuildFunc));
+  auto renderFunc = [renderFunction =
+                         std::move(info.renderFunc)]() -> RefPtr<UINode> {
+    auto node = renderFunction();
+    return AceType::DynamicCast<UINode>(node);
+  };
+  customNode->SetRenderFunction(std::move(renderFunc));
+  customNode->SetUpdateFunction(std::move(info.updateFunc));
+  customNode->SetDestroyFunction(std::move(info.removeFunc));
+  customNode->SetPageTransitionFunction(std::move(info.pageTransitionFunc));
+  customNode->SetForceUpdateNodeFunc(std::move(info.nodeUpdateFunc));
+  customNode->SetHasNodeUpdateFunc(std::move(info.hasNodeUpdateFunc));
+  customNode->SetReloadFunction(std::move(info.reloadFunc));
+  customNode->SetThisFunc(std::move(info.getThisFunc));
+  auto completeReloadFunc =
+      [reloadFunc = std::move(info.completeReloadFunc)]() -> RefPtr<UINode> {
+    return AceType::DynamicCast<UINode>(reloadFunc());
+  };
+  customNode->SetCompleteReloadFunc(std::move(completeReloadFunc));
+  customNode->SetJSViewName(std::move(info.jsViewName));
+  customNode->SetIsV2(std::move(info.isV2));
+  customNode->SetRecycleFunction(std::move(info.recycleCustomNodeFunc));
+  customNode->SetSetActiveFunc(std::move(info.setActiveFunc));
+  customNode->SetOnDumpInfoFunc(std::move(info.onDumpInfoFunc));
+  customNode->SetOnDumpInspectorFunc(std::move(info.onDumpInspectorFunc));
+  return customNode;
 }
 
-bool ViewPartialUpdateModelNG::MarkNeedUpdate(const WeakPtr<AceType>& node)
-{
-    auto weakNode = AceType::DynamicCast<NG::CustomNodeBase>(node);
-    auto customNode = weakNode.Upgrade();
-    CHECK_NULL_RETURN(customNode, false);
-    customNode->MarkNeedUpdate();
-    return true;
+bool ViewPartialUpdateModelNG::MarkNeedUpdate(const WeakPtr<AceType> &node) {
+  auto weakNode = AceType::DynamicCast<NG::CustomNodeBase>(node);
+  auto customNode = weakNode.Upgrade();
+  CHECK_NULL_RETURN(customNode, false);
+  customNode->MarkNeedUpdate();
+  return true;
 }
 
 void ViewPartialUpdateModelNG::FinishUpdate(
-    const WeakPtr<AceType>& viewNode, int32_t id, std::function<void(const UpdateTask&)>&& emplaceTaskFunc)
-{
-    NG::ViewStackProcessor::GetInstance()->FlushRerenderTask();
+    const WeakPtr<AceType> &viewNode, int32_t id,
+    std::function<void(const UpdateTask &)> &&emplaceTaskFunc) {
+  NG::ViewStackProcessor::GetInstance()->FlushRerenderTask();
 }
 
 } // namespace OHOS::Ace::NG

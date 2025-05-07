@@ -16,29 +16,22 @@
 #include "frame_trace_adapter_impl.h"
 
 namespace OHOS::Ace {
-void FrameTraceAdapterFakeImpl::QuickExecute(std::function<void()> && func)
-{
-    return;
+void FrameTraceAdapterFakeImpl::QuickExecute(std::function<void()> &&func) {
+  return;
 }
 
-void FrameTraceAdapterFakeImpl::SlowExecute(std::function<void()> && func)
-{
-    return;
+void FrameTraceAdapterFakeImpl::SlowExecute(std::function<void()> &&func) {
+  return;
 }
 
-bool FrameTraceAdapterFakeImpl::EnableFrameTrace(const std::string &traceTag)
-{
-    return false;
+bool FrameTraceAdapterFakeImpl::EnableFrameTrace(const std::string &traceTag) {
+  return false;
 }
 
-FrameTraceAdapter* FrameTraceAdapter::GetInstance()
-{
-    static FrameTraceAdapterFakeImpl instance;
-    return &instance;
+FrameTraceAdapter *FrameTraceAdapter::GetInstance() {
+  static FrameTraceAdapterFakeImpl instance;
+  return &instance;
 }
 
-bool FrameTraceAdapterFakeImpl::IsEnabled()
-{
-    return false;
-}
-}
+bool FrameTraceAdapterFakeImpl::IsEnabled() { return false; }
+} // namespace OHOS::Ace

@@ -25,29 +25,33 @@ enum class CheckBoxStyle { CIRCULAR_STYLE = 0, SQUARE_STYLE };
 enum class OriginalCheckBoxStyle { CIRCULAR_STYLE = 0, SQUARE_STYLE, NONE };
 class ACE_FORCE_EXPORT CheckBoxModel {
 public:
-    static CheckBoxModel* GetInstance();
-    virtual ~CheckBoxModel() = default;
+  static CheckBoxModel *GetInstance();
+  virtual ~CheckBoxModel() = default;
 
-    virtual void Create(const std::optional<std::string>& name, const std::optional<std::string>& groupName,
-        const std::string& tagName);
-    virtual void SetSelect(bool isSelected);
-    virtual void SetSelectedColor(const Color& color);
-    virtual void SetUnSelectedColor(const Color& color) {}
-    virtual void SetBuilder(std::optional<std::function<void(void)>>& buildFunc) {};
-    virtual void SetCheckMarkColor(const Color& color) {}
-    virtual void SetCheckMarkSize(const Dimension& size) {}
-    virtual void SetCheckMarkWidth(const Dimension& width) {}
-    virtual void SetOnChange(NG::ChangeEvent&& onChange);
-    virtual void SetWidth(const Dimension& width);
-    virtual void SetHeight(const Dimension& height);
-    virtual void SetPadding(const NG::PaddingPropertyF& args, const NG::PaddingProperty& newArgs, bool flag);
-    virtual void SetChangeEvent(std::function<void(bool)>&& changeEvent) = 0;
-    virtual void SetResponseRegion(const std::vector<DimensionRect>& responseRegion) {};
-    virtual void SetCheckboxStyle(CheckBoxStyle checkboxStyle) {};
+  virtual void Create(const std::optional<std::string> &name,
+                      const std::optional<std::string> &groupName,
+                      const std::string &tagName);
+  virtual void SetSelect(bool isSelected);
+  virtual void SetSelectedColor(const Color &color);
+  virtual void SetUnSelectedColor(const Color &color) {}
+  virtual void
+  SetBuilder(std::optional<std::function<void(void)>> &buildFunc){};
+  virtual void SetCheckMarkColor(const Color &color) {}
+  virtual void SetCheckMarkSize(const Dimension &size) {}
+  virtual void SetCheckMarkWidth(const Dimension &width) {}
+  virtual void SetOnChange(NG::ChangeEvent &&onChange);
+  virtual void SetWidth(const Dimension &width);
+  virtual void SetHeight(const Dimension &height);
+  virtual void SetPadding(const NG::PaddingPropertyF &args,
+                          const NG::PaddingProperty &newArgs, bool flag);
+  virtual void SetChangeEvent(std::function<void(bool)> &&changeEvent) = 0;
+  virtual void
+  SetResponseRegion(const std::vector<DimensionRect> &responseRegion){};
+  virtual void SetCheckboxStyle(CheckBoxStyle checkboxStyle){};
 
 private:
-    static std::unique_ptr<CheckBoxModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<CheckBoxModel> instance_;
+  static std::mutex mutex_;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_CHECKBOX_CHECKBOX_MODEL_H

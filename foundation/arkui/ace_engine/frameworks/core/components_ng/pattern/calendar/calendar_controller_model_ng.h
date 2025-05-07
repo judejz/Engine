@@ -19,12 +19,13 @@
 #include "core/components_ng/pattern/calendar/calendar_controller_model.h"
 
 namespace OHOS::Ace::NG {
-class ACE_EXPORT CalendarControllerModelNG: public OHOS::Ace::CalendarControllerModel {
+class ACE_EXPORT CalendarControllerModelNG
+    : public OHOS::Ace::CalendarControllerModel {
 public:
-    RefPtr<AceType> GetController() override;
-    void BackToToday(RefPtr<AceType>& controller) override;
-    void GoTo(const int32_t& year, const int32_t& month,
-        const int32_t& day, RefPtr<AceType>& controller) override;
+  RefPtr<AceType> GetController() override;
+  void BackToToday(RefPtr<AceType> &controller) override;
+  void GoTo(const int32_t &year, const int32_t &month, const int32_t &day,
+            RefPtr<AceType> &controller) override;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_CALENDAR_CALENDAR_CONTROLLER_MODEL_NG_H

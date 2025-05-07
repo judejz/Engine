@@ -23,20 +23,20 @@ namespace OHOS {
 namespace Rosen {
 class VSyncIConnectionToken : public IRemoteBroker {
 public:
-    DECLARE_INTERFACE_DESCRIPTOR(u"ohos.rosen.VSyncIConnectionToken");
+  DECLARE_INTERFACE_DESCRIPTOR(u"ohos.rosen.VSyncIConnectionToken");
 
-    VSyncIConnectionToken() = default;
-    virtual ~VSyncIConnectionToken() noexcept = default;
+  VSyncIConnectionToken() = default;
+  virtual ~VSyncIConnectionToken() noexcept = default;
 };
 
 class VSyncIConnectionTokenProxy : public IRemoteProxy<VSyncIConnectionToken> {
 public:
-    explicit VSyncIConnectionTokenProxy(const sptr<IRemoteObject>& impl)
-        : IRemoteProxy<VSyncIConnectionToken>(impl) {}
-    virtual ~VSyncIConnectionTokenProxy() noexcept = default;
+  explicit VSyncIConnectionTokenProxy(const sptr<IRemoteObject> &impl)
+      : IRemoteProxy<VSyncIConnectionToken>(impl) {}
+  virtual ~VSyncIConnectionTokenProxy() noexcept = default;
 
 private:
-    static inline BrokerDelegator<VSyncIConnectionTokenProxy> delegator_;
+  static inline BrokerDelegator<VSyncIConnectionTokenProxy> delegator_;
 };
 } // namespace Rosen
 } // namespace OHOS

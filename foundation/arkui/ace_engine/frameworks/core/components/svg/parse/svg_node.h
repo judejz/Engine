@@ -32,77 +32,65 @@
 namespace OHOS::Ace {
 
 enum class SvgLengthType {
-    HORIZONTAL,
-    VERTICAL,
-    OTHER,
+  HORIZONTAL,
+  VERTICAL,
+  OTHER,
 };
 
 class SvgContext;
 
 class SvgNode : public AceType {
-    DECLARE_ACE_TYPE(SvgNode, AceType);
+  DECLARE_ACE_TYPE(SvgNode, AceType);
 
 public:
-    SvgNode() = default;
-    ~SvgNode() override = default;
+  SvgNode() = default;
+  ~SvgNode() override = default;
 
-    virtual void AppendChild(const RefPtr<SvgNode>& svgNode) {}
-    virtual void SetAttr(const std::string& name, const std::string& value) {}
-    virtual void Update(RefPtr<RenderNode>& node) {}
-    virtual void Inherit(const RefPtr<SvgBaseDeclaration>& parent) {}
+  virtual void AppendChild(const RefPtr<SvgNode> &svgNode) {}
+  virtual void SetAttr(const std::string &name, const std::string &value) {}
+  virtual void Update(RefPtr<RenderNode> &node) {}
+  virtual void Inherit(const RefPtr<SvgBaseDeclaration> &parent) {}
 
-    virtual RefPtr<RenderNode> CreateRender(
-        const LayoutParam& layoutParam, const RefPtr<SvgBaseDeclaration>& parent, bool useBox = true)
-    {
-        return nullptr;
-    }
+  virtual RefPtr<RenderNode>
+  CreateRender(const LayoutParam &layoutParam,
+               const RefPtr<SvgBaseDeclaration> &parent, bool useBox = true) {
+    return nullptr;
+  }
 
 #ifndef USE_ROSEN_DRAWING
-    virtual SkPath AsPath(const Size& viewPort) const
-    {
-        return SkPath();
-    }
+  virtual SkPath AsPath(const Size &viewPort) const { return SkPath(); }
 #else
-    virtual RSPath AsPath(const Size& viewPort) const
-    {
-        return RSPath();
-    }
+  virtual RSPath AsPath(const Size &viewPort) const { return RSPath(); }
 #endif
 
-    virtual RefPtr<Component> GetComponent() const
-    {
-        return nullptr;
-    }
+  virtual RefPtr<Component> GetComponent() const { return nullptr; }
 
-    void SetNodeId(const std::string& value)
-    {
-        nodeId_ = value;
-    }
+  void SetNodeId(const std::string &value) { nodeId_ = value; }
 
-    void SetContext(const WeakPtr<PipelineContext>& context, const WeakPtr<SvgContext>& svgContext)
-    {
-        context_ = context;
-        svgContext_ = svgContext;
-    }
+  void SetContext(const WeakPtr<PipelineContext> &context,
+                  const WeakPtr<SvgContext> &svgContext) {
+    context_ = context;
+    svgContext_ = svgContext;
+  }
 
-    void SetText(const std::string& text)
-    {
-        text_ = text;
-    }
+  void SetText(const std::string &text) { text_ = text; }
 
 protected:
-    double ConvertDimensionToPx(const Dimension& value, const Size& viewPort, SvgLengthType type) const;
-    std::optional<Gradient> GetGradient(const std::string& href);
-    RefPtr<BoxComponent> CreateBoxComponent(const LayoutParam& layoutParam, const std::string& clipPathHref);
+  double ConvertDimensionToPx(const Dimension &value, const Size &viewPort,
+                              SvgLengthType type) const;
+  std::optional<Gradient> GetGradient(const std::string &href);
+  RefPtr<BoxComponent> CreateBoxComponent(const LayoutParam &layoutParam,
+                                          const std::string &clipPathHref);
 
-    WeakPtr<PipelineContext> context_;
-    WeakPtr<SvgContext> svgContext_;
-    std::vector<RefPtr<SvgNode>> children_;
-    std::string nodeId_;
-    std::string text_;
+  WeakPtr<PipelineContext> context_;
+  WeakPtr<SvgContext> svgContext_;
+  std::vector<RefPtr<SvgNode>> children_;
+  std::string nodeId_;
+  std::string text_;
 
 private:
-    std::string AsClipPathCommands(const Size& viewPort, const std::string& href) const;
+  std::string AsClipPathCommands(const Size &viewPort,
+                                 const std::string &href) const;
 };
 
 } // namespace OHOS::Ace

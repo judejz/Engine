@@ -32,29 +32,33 @@ namespace OHOS {
 namespace Rosen {
 class RenderContextOhosGl : public RenderContextBase {
 public:
-    explicit RenderContextOhosGl() noexcept;
-    ~RenderContextOhosGl();
-    void Init() override;
-    bool IsContextReady() override;
-    void MakeCurrent(void* curSurface = nullptr, void* curContext = nullptr) override;
-    void* CreateContext(bool share = false) override;
-    bool CreateSurface(const std::shared_ptr<RSRenderSurfaceFrame>& frame) override;
-    void DestroySurface(const std::shared_ptr<RSRenderSurfaceFrame>& frame) override;
-    void DamageFrame(const std::shared_ptr<RSRenderSurfaceFrame>& frame) override;
-    int32_t GetBufferAge() override;
-    void SwapBuffers(const std::shared_ptr<RSRenderSurfaceFrame>& frame) override;
-private:
-    void CreatePbufferSurface();
-    void SetEGLState();
+  explicit RenderContextOhosGl() noexcept;
+  ~RenderContextOhosGl();
+  void Init() override;
+  bool IsContextReady() override;
+  void MakeCurrent(void *curSurface = nullptr,
+                   void *curContext = nullptr) override;
+  void *CreateContext(bool share = false) override;
+  bool
+  CreateSurface(const std::shared_ptr<RSRenderSurfaceFrame> &frame) override;
+  void
+  DestroySurface(const std::shared_ptr<RSRenderSurfaceFrame> &frame) override;
+  void DamageFrame(const std::shared_ptr<RSRenderSurfaceFrame> &frame) override;
+  int32_t GetBufferAge() override;
+  void SwapBuffers(const std::shared_ptr<RSRenderSurfaceFrame> &frame) override;
 
-    EGLNativeWindowType nativeWindow_;
-    EGLDisplay eglDisplay_ = EGL_NO_DISPLAY;
-    EGLContext eglContext_ = EGL_NO_CONTEXT;
-    EGLSurface eglSurface_ = EGL_NO_SURFACE;
-    EGLSurface pbufferSurface_ = EGL_NO_SURFACE;
-    EGLConfig config_;
-    std::mutex shareContextMutex_;
+private:
+  void CreatePbufferSurface();
+  void SetEGLState();
+
+  EGLNativeWindowType nativeWindow_;
+  EGLDisplay eglDisplay_ = EGL_NO_DISPLAY;
+  EGLContext eglContext_ = EGL_NO_CONTEXT;
+  EGLSurface eglSurface_ = EGL_NO_SURFACE;
+  EGLSurface pbufferSurface_ = EGL_NO_SURFACE;
+  EGLConfig config_;
+  std::mutex shareContextMutex_;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif

@@ -27,27 +27,25 @@
 
 namespace OHOS::Ace::Framework {
 class JsPasteButtonClickFunction : public JsFunction {
-    DECLARE_ACE_TYPE(JsPasteButtonClickFunction, JsFunction)
+  DECLARE_ACE_TYPE(JsPasteButtonClickFunction, JsFunction)
 public:
-    explicit JsPasteButtonClickFunction(const JSRef<JSFunc>& jsFunction) :
-        JsFunction(JSRef<JSObject>(), jsFunction) {}
+  explicit JsPasteButtonClickFunction(const JSRef<JSFunc> &jsFunction)
+      : JsFunction(JSRef<JSObject>(), jsFunction) {}
 
-    ~JsPasteButtonClickFunction() override {};
-    void Execute() override
-    {
-        JsFunction::ExecuteJS();
-    };
+  ~JsPasteButtonClickFunction() override{};
+  void Execute() override { JsFunction::ExecuteJS(); };
 
-    void Execute(GestureEvent& info);
+  void Execute(GestureEvent &info);
 };
 
 class JSPasteButton : public JSViewAbstract, public JSInteractableView {
 public:
-    static void JSBind(BindingTarget globalObj);
-    static bool ParseComponentStyle(const JSCallbackInfo& info, PasteButtonPasteDescription& text,
-        PasteButtonIconStyle& icon, int32_t& bg);
-    static void Create(const JSCallbackInfo& info);
-    static void JsOnClick(const JSCallbackInfo& info);
+  static void JSBind(BindingTarget globalObj);
+  static bool ParseComponentStyle(const JSCallbackInfo &info,
+                                  PasteButtonPasteDescription &text,
+                                  PasteButtonIconStyle &icon, int32_t &bg);
+  static void Create(const JSCallbackInfo &info);
+  static void JsOnClick(const JSCallbackInfo &info);
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_PASTE_BUTTON_H

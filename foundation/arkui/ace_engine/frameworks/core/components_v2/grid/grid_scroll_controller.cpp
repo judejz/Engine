@@ -18,49 +18,47 @@
 #include "core/components_v2/grid/render_grid_scroll.h"
 
 namespace OHOS::Ace::V2 {
-void GridScrollController::MarkScrollRender()
-{
-    auto grid = AceType::DynamicCast<RenderGridScroll>(scroll_.Upgrade());
-    if (grid) {
-        grid->MarkNeedLayout();
-    }
+void GridScrollController::MarkScrollRender() {
+  auto grid = AceType::DynamicCast<RenderGridScroll>(scroll_.Upgrade());
+  if (grid) {
+    grid->MarkNeedLayout();
+  }
 }
 
-bool GridScrollController::CheckScroll()
-{
-    auto grid = AceType::DynamicCast<RenderGridScroll>(scroll_.Upgrade());
-    return grid != nullptr;
+bool GridScrollController::CheckScroll() {
+  auto grid = AceType::DynamicCast<RenderGridScroll>(scroll_.Upgrade());
+  return grid != nullptr;
 }
 
-bool GridScrollController::UpdateScrollPosition(const double offset, int32_t source)
-{
-    bool ret = true;
-    if (!callback_) {
-        return true;
-    }
-    auto grid = AceType::DynamicCast<RenderGridScroll>(scroll_.Upgrade());
-    if (!grid || NearZero(grid->GetEstimatedHeight())) {
-        return true;
-    }
-    double height = grid->GetLayoutSize().Height();
-    double estimateHeight = grid->GetEstimatedHeight();
-    double activeHeight = height * height / estimateHeight;
-    if (!NearEqual(height, activeHeight)) {
-        double value = offset * estimateHeight / height;
-        ret = source == SCROLL_FROM_AXIS ? callback_(offset, source) : callback_(value, source);
-    }
-    return ret;
+bool GridScrollController::UpdateScrollPosition(const double offset,
+                                                int32_t source) {
+  bool ret = true;
+  if (!callback_) {
+    return true;
+  }
+  auto grid = AceType::DynamicCast<RenderGridScroll>(scroll_.Upgrade());
+  if (!grid || NearZero(grid->GetEstimatedHeight())) {
+    return true;
+  }
+  double height = grid->GetLayoutSize().Height();
+  double estimateHeight = grid->GetEstimatedHeight();
+  double activeHeight = height * height / estimateHeight;
+  if (!NearEqual(height, activeHeight)) {
+    double value = offset * estimateHeight / height;
+    ret = source == SCROLL_FROM_AXIS ? callback_(offset, source)
+                                     : callback_(value, source);
+  }
+  return ret;
 }
 
-void GridScrollController::ProcessScrollMotion(double position)
-{
-    if (!NearEqual(currentPos_, position)) {
-        UpdateScrollPosition(0.0, SCROLL_FROM_ANIMATION);
-    } else {
-        if (!UpdateScrollPosition(currentPos_ - position, SCROLL_FROM_BAR)) {
-            dragEndAnimator_->Stop();
-        }
+void GridScrollController::ProcessScrollMotion(double position) {
+  if (!NearEqual(currentPos_, position)) {
+    UpdateScrollPosition(0.0, SCROLL_FROM_ANIMATION);
+  } else {
+    if (!UpdateScrollPosition(currentPos_ - position, SCROLL_FROM_BAR)) {
+      dragEndAnimator_->Stop();
     }
-    currentPos_ = position;
+  }
+  currentPos_ = position;
 }
 } // namespace OHOS::Ace::V2

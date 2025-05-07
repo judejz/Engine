@@ -32,68 +32,65 @@ const int DRAWING_FLUSH_NUM = 4;
 bool PerformanceCaculate::performanceCaculateSwitch_ = false;
 
 #ifdef ROSEN_OHOS
-PerformanceCaculate::TestFlag PerformanceCaculate::drawingTestFlag_ = static_cast<PerformanceCaculate::TestFlag> (
-    std::atoi(OHOS::system::GetParameter("persist.sys.graphic.drawing.test", "0").c_str()));
+PerformanceCaculate::TestFlag PerformanceCaculate::drawingTestFlag_ =
+    static_cast<PerformanceCaculate::TestFlag>(std::atoi(
+        OHOS::system::GetParameter("persist.sys.graphic.drawing.test", "0")
+            .c_str()));
 #else
-PerformanceCaculate::TestFlag PerformanceCaculate::drawingTestFlag_ = PerformanceCaculate::TestFlag::TSET_ALL;
+PerformanceCaculate::TestFlag PerformanceCaculate::drawingTestFlag_ =
+    PerformanceCaculate::TestFlag::TSET_ALL;
 #endif
 
 int PerformanceCaculate::caculateTimeCount_ = 0;
 
-bool PerformanceCaculate::GetDrawingTestJsEnabled()
-{
-    return performanceCaculateSwitch_ && drawingTestFlag_ == PerformanceCaculate::TestFlag::TEST_JS;
+bool PerformanceCaculate::GetDrawingTestJsEnabled() {
+  return performanceCaculateSwitch_ &&
+         drawingTestFlag_ == PerformanceCaculate::TestFlag::TEST_JS;
 }
 
-bool PerformanceCaculate::GetDrawingTestNapiEnabled()
-{
-    return performanceCaculateSwitch_ && drawingTestFlag_ == PerformanceCaculate::TestFlag::TEST_NAPI;
+bool PerformanceCaculate::GetDrawingTestNapiEnabled() {
+  return performanceCaculateSwitch_ &&
+         drawingTestFlag_ == PerformanceCaculate::TestFlag::TEST_NAPI;
 }
 
-bool PerformanceCaculate::GetDrawingTestSkiaEnabled()
-{
-    return performanceCaculateSwitch_ && drawingTestFlag_ == PerformanceCaculate::TestFlag::TEST_SKIA;
+bool PerformanceCaculate::GetDrawingTestSkiaEnabled() {
+  return performanceCaculateSwitch_ &&
+         drawingTestFlag_ == PerformanceCaculate::TestFlag::TEST_SKIA;
 }
 
-bool PerformanceCaculate::GetDrawingTestRecordingEnabled()
-{
-    return (drawingTestFlag_ == PerformanceCaculate::TestFlag::TEST_RECORDING ||
-        drawingTestFlag_ == PerformanceCaculate::TestFlag::TEST_SKIA);
+bool PerformanceCaculate::GetDrawingTestRecordingEnabled() {
+  return (drawingTestFlag_ == PerformanceCaculate::TestFlag::TEST_RECORDING ||
+          drawingTestFlag_ == PerformanceCaculate::TestFlag::TEST_SKIA);
 }
 
-long long PerformanceCaculate::GetUpTime(bool addCount)
-{
-    long long time = 0;
+long long PerformanceCaculate::GetUpTime(bool addCount) {
+  long long time = 0;
 #ifdef ROSEN_OHOS
-    struct timespec tv {};
-    if (clock_gettime(CLOCK_BOOTTIME, &tv) >= 0) {
-        time = tv.tv_sec * SECOND_TO_NANO + tv.tv_nsec;
-    }
-    if (addCount) {
-        caculateTimeCount_++;
-    }
+  struct timespec tv {};
+  if (clock_gettime(CLOCK_BOOTTIME, &tv) >= 0) {
+    time = tv.tv_sec * SECOND_TO_NANO + tv.tv_nsec;
+  }
+  if (addCount) {
+    caculateTimeCount_++;
+  }
 #endif
-    return time;
+  return time;
 }
 
-bool PerformanceCaculate::GetDrawingFlushPrint()
-{
-    return caculateTimeCount_ == DRAWING_FLUSH_NUM;
+bool PerformanceCaculate::GetDrawingFlushPrint() {
+  return caculateTimeCount_ == DRAWING_FLUSH_NUM;
 }
 
-void PerformanceCaculate::ResetCaculateTimeCount()
-{
-    caculateTimeCount_ = 0;
-}
+void PerformanceCaculate::ResetCaculateTimeCount() { caculateTimeCount_ = 0; }
 
-void PerformanceCaculate::SetCaculateSwitch(bool start)
-{
-    performanceCaculateSwitch_ = start;
+void PerformanceCaculate::SetCaculateSwitch(bool start) {
+  performanceCaculateSwitch_ = start;
 #ifdef ROSEN_OHOS
-    if (performanceCaculateSwitch_) {
-        drawingTestFlag_ = static_cast<PerformanceCaculate::TestFlag> (
-            std::atoi(OHOS::system::GetParameter("persist.sys.graphic.drawing.test", "0").c_str()));
-    }
+  if (performanceCaculateSwitch_) {
+    drawingTestFlag_ = static_cast<PerformanceCaculate::TestFlag>(std::atoi(
+        OHOS::system::GetParameter("persist.sys.graphic.drawing.test", "0")
+            .c_str()));
+  }
 #endif
 }
 

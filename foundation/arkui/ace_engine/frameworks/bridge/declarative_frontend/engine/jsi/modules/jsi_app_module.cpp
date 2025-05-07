@@ -22,171 +22,180 @@
 
 namespace OHOS::Ace::Framework {
 
-shared_ptr<JsValue> AppGetInfo(const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& thisObj,
-    const std::vector<shared_ptr<JsValue>>& argv, int32_t argc)
-{
-    auto instance = static_cast<JsiDeclarativeEngineInstance*>(runtime->GetEmbedderData());
-    if (instance == nullptr) {
-        return runtime->NewNull();
-    }
-    auto delegate = instance->GetDelegate();
-    if (!delegate) {
-        return runtime->NewNull();
-    }
+shared_ptr<JsValue> AppGetInfo(const shared_ptr<JsRuntime> &runtime,
+                               const shared_ptr<JsValue> &thisObj,
+                               const std::vector<shared_ptr<JsValue>> &argv,
+                               int32_t argc) {
+  auto instance =
+      static_cast<JsiDeclarativeEngineInstance *>(runtime->GetEmbedderData());
+  if (instance == nullptr) {
+    return runtime->NewNull();
+  }
+  auto delegate = instance->GetDelegate();
+  if (!delegate) {
+    return runtime->NewNull();
+  }
 
-    shared_ptr<JsValue> appInfo = runtime->NewObject();
-    auto appId = delegate->GetAppID();
-    auto appName = delegate->GetAppName();
-    auto versionName = delegate->GetVersionName();
-    auto versionCode = delegate->GetVersionCode();
-    appInfo->SetProperty(runtime, "appID", runtime->NewString(appId));
-    appInfo->SetProperty(runtime, "appName", runtime->NewString(appName));
-    appInfo->SetProperty(runtime, "versionName", runtime->NewString(versionName));
-    appInfo->SetProperty(runtime, "versionCode", runtime->NewNumber(versionCode));
-    return appInfo;
+  shared_ptr<JsValue> appInfo = runtime->NewObject();
+  auto appId = delegate->GetAppID();
+  auto appName = delegate->GetAppName();
+  auto versionName = delegate->GetVersionName();
+  auto versionCode = delegate->GetVersionCode();
+  appInfo->SetProperty(runtime, "appID", runtime->NewString(appId));
+  appInfo->SetProperty(runtime, "appName", runtime->NewString(appName));
+  appInfo->SetProperty(runtime, "versionName", runtime->NewString(versionName));
+  appInfo->SetProperty(runtime, "versionCode", runtime->NewNumber(versionCode));
+  return appInfo;
 }
 
-shared_ptr<JsValue> AppTerminate(const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& thisObj,
-    const std::vector<shared_ptr<JsValue>>& argv, int32_t argc)
-{
-    auto instance = static_cast<JsiDeclarativeEngineInstance*>(runtime->GetEmbedderData());
-    if (instance == nullptr) {
-        return runtime->NewNull();
-    }
-    auto delegate = instance->GetDelegate();
-    if (!delegate) {
-        return runtime->NewNull();
-    }
-    auto pipelineContext = delegate->GetPipelineContext();
-    if (!pipelineContext) {
-        return runtime->NewNull();
-    }
-    auto uiTaskExecutor = delegate->GetUiTask();
-    WeakPtr<PipelineBase> pipelineContextWeak(pipelineContext);
-    uiTaskExecutor.PostTask(
-        [pipelineContextWeak]() mutable {
-            auto pipelineContext = pipelineContextWeak.Upgrade();
-            if (pipelineContext) {
-                pipelineContext->Finish();
-            }
-        },
-        "ArkUIAppTerminate");
+shared_ptr<JsValue> AppTerminate(const shared_ptr<JsRuntime> &runtime,
+                                 const shared_ptr<JsValue> &thisObj,
+                                 const std::vector<shared_ptr<JsValue>> &argv,
+                                 int32_t argc) {
+  auto instance =
+      static_cast<JsiDeclarativeEngineInstance *>(runtime->GetEmbedderData());
+  if (instance == nullptr) {
     return runtime->NewNull();
+  }
+  auto delegate = instance->GetDelegate();
+  if (!delegate) {
+    return runtime->NewNull();
+  }
+  auto pipelineContext = delegate->GetPipelineContext();
+  if (!pipelineContext) {
+    return runtime->NewNull();
+  }
+  auto uiTaskExecutor = delegate->GetUiTask();
+  WeakPtr<PipelineBase> pipelineContextWeak(pipelineContext);
+  uiTaskExecutor.PostTask(
+      [pipelineContextWeak]() mutable {
+        auto pipelineContext = pipelineContextWeak.Upgrade();
+        if (pipelineContext) {
+          pipelineContext->Finish();
+        }
+      },
+      "ArkUIAppTerminate");
+  return runtime->NewNull();
 }
 
-shared_ptr<JsValue> AppSetImageCacheCount(const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& thisObj,
-    const std::vector<shared_ptr<JsValue>>& argv, int32_t argc)
-{
-    auto container = Container::Current();
-    if (!container) {
-        return runtime->NewNull();
-    }
-    auto pipelineContext = container->GetPipelineContext();
-    if (!pipelineContext) {
-        return runtime->NewNull();
-    }
-    if (argc != 1 || !argv[0]->IsNumber(runtime)) {
-        return runtime->NewNull();
-    }
-    int32_t size = argv[0]->ToInt32(runtime);
-    if (size < 0) {
-        return runtime->NewNull();
-    }
-    auto taskExecutor = pipelineContext->GetTaskExecutor();
-    if (!taskExecutor) {
-        return runtime->NewNull();
-    }
-    WeakPtr<PipelineBase> pipelineContextWeak(pipelineContext);
-    taskExecutor->PostTask(
-        [pipelineContextWeak, size]() mutable {
-            auto pipelineContext = pipelineContextWeak.Upgrade();
-            if (pipelineContext) {
-                auto imageCache = pipelineContext->GetImageCache();
-                if (imageCache) {
-                    imageCache->SetCapacity(size);
-                }
-            }
-        },
-        TaskExecutor::TaskType::UI, "ArkUISetImageCacheCount");
+shared_ptr<JsValue> AppSetImageCacheCount(
+    const shared_ptr<JsRuntime> &runtime, const shared_ptr<JsValue> &thisObj,
+    const std::vector<shared_ptr<JsValue>> &argv, int32_t argc) {
+  auto container = Container::Current();
+  if (!container) {
     return runtime->NewNull();
+  }
+  auto pipelineContext = container->GetPipelineContext();
+  if (!pipelineContext) {
+    return runtime->NewNull();
+  }
+  if (argc != 1 || !argv[0]->IsNumber(runtime)) {
+    return runtime->NewNull();
+  }
+  int32_t size = argv[0]->ToInt32(runtime);
+  if (size < 0) {
+    return runtime->NewNull();
+  }
+  auto taskExecutor = pipelineContext->GetTaskExecutor();
+  if (!taskExecutor) {
+    return runtime->NewNull();
+  }
+  WeakPtr<PipelineBase> pipelineContextWeak(pipelineContext);
+  taskExecutor->PostTask(
+      [pipelineContextWeak, size]() mutable {
+        auto pipelineContext = pipelineContextWeak.Upgrade();
+        if (pipelineContext) {
+          auto imageCache = pipelineContext->GetImageCache();
+          if (imageCache) {
+            imageCache->SetCapacity(size);
+          }
+        }
+      },
+      TaskExecutor::TaskType::UI, "ArkUISetImageCacheCount");
+  return runtime->NewNull();
 }
 
 shared_ptr<JsValue> AppSetImageRawDataCacheSize(
-    const shared_ptr<JsRuntime>& runtime,
-    const shared_ptr<JsValue>& thisObj,
-    const std::vector<shared_ptr<JsValue>>& argv, int32_t argc)
-{
-    auto container = Container::Current();
-    if (!container) {
-        return runtime->NewNull();
-    }
-    auto pipelineContext = container->GetPipelineContext();
-    if (!pipelineContext) {
-        return runtime->NewNull();
-    }
-    if (argc != 1 || !argv[0]->IsNumber(runtime)) {
-        return runtime->NewNull();
-    }
-    int32_t size = argv[0]->ToInt32(runtime);
-    if (size < 0) {
-        return runtime->NewNull();
-    }
-    auto taskExecutor = pipelineContext->GetTaskExecutor();
-    if (!taskExecutor) {
-        return runtime->NewNull();
-    }
-    WeakPtr<PipelineBase> pipelineContextWeak(pipelineContext);
-    taskExecutor->PostTask(
-        [pipelineContextWeak, size]() mutable {
-            auto pipelineContext = pipelineContextWeak.Upgrade();
-            if (pipelineContext) {
-                auto imageCache = pipelineContext->GetImageCache();
-                if (imageCache) {
-                    imageCache->SetDataCacheLimit(size);
-                }
-            }
-        },
-        TaskExecutor::TaskType::UI, "ArkUISetImageDataCacheSize");
+    const shared_ptr<JsRuntime> &runtime, const shared_ptr<JsValue> &thisObj,
+    const std::vector<shared_ptr<JsValue>> &argv, int32_t argc) {
+  auto container = Container::Current();
+  if (!container) {
     return runtime->NewNull();
+  }
+  auto pipelineContext = container->GetPipelineContext();
+  if (!pipelineContext) {
+    return runtime->NewNull();
+  }
+  if (argc != 1 || !argv[0]->IsNumber(runtime)) {
+    return runtime->NewNull();
+  }
+  int32_t size = argv[0]->ToInt32(runtime);
+  if (size < 0) {
+    return runtime->NewNull();
+  }
+  auto taskExecutor = pipelineContext->GetTaskExecutor();
+  if (!taskExecutor) {
+    return runtime->NewNull();
+  }
+  WeakPtr<PipelineBase> pipelineContextWeak(pipelineContext);
+  taskExecutor->PostTask(
+      [pipelineContextWeak, size]() mutable {
+        auto pipelineContext = pipelineContextWeak.Upgrade();
+        if (pipelineContext) {
+          auto imageCache = pipelineContext->GetImageCache();
+          if (imageCache) {
+            imageCache->SetDataCacheLimit(size);
+          }
+        }
+      },
+      TaskExecutor::TaskType::UI, "ArkUISetImageDataCacheSize");
+  return runtime->NewNull();
 }
 
-shared_ptr<JsValue> AppSetImageFileCacheSize(const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& thisObj,
-    const std::vector<shared_ptr<JsValue>>& argv, int32_t argc)
-{
-    if (argc != 1 || !argv[0]->IsNumber(runtime)) {
-        return runtime->NewNull();
-    }
-    int32_t size = argv[0]->ToInt32(runtime);
-    if (size < 0) {
-        return runtime->NewNull();
-    }
-    ImageFileCache::GetInstance().SetCacheFileLimit(size);
+shared_ptr<JsValue> AppSetImageFileCacheSize(
+    const shared_ptr<JsRuntime> &runtime, const shared_ptr<JsValue> &thisObj,
+    const std::vector<shared_ptr<JsValue>> &argv, int32_t argc) {
+  if (argc != 1 || !argv[0]->IsNumber(runtime)) {
     return runtime->NewNull();
+  }
+  int32_t size = argv[0]->ToInt32(runtime);
+  if (size < 0) {
+    return runtime->NewNull();
+  }
+  ImageFileCache::GetInstance().SetCacheFileLimit(size);
+  return runtime->NewNull();
 }
 
-shared_ptr<JsValue> AppRequestFullWindow(const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& thisObj,
-    const std::vector<shared_ptr<JsValue>>& argv, int32_t argc)
-{
-    return runtime->NewNull();
+shared_ptr<JsValue> AppRequestFullWindow(
+    const shared_ptr<JsRuntime> &runtime, const shared_ptr<JsValue> &thisObj,
+    const std::vector<shared_ptr<JsValue>> &argv, int32_t argc) {
+  return runtime->NewNull();
 }
 
-shared_ptr<JsValue> AppScreenOnVisible(const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& thisObj,
-    const std::vector<shared_ptr<JsValue>>& argv, int32_t argc)
-{
-    return runtime->NewNull();
+shared_ptr<JsValue>
+AppScreenOnVisible(const shared_ptr<JsRuntime> &runtime,
+                   const shared_ptr<JsValue> &thisObj,
+                   const std::vector<shared_ptr<JsValue>> &argv, int32_t argc) {
+  return runtime->NewNull();
 }
 
-void InitAppModule(const shared_ptr<JsRuntime>& runtime, shared_ptr<JsValue>& moduleObj)
-{
-    moduleObj->SetProperty(runtime, APP_GET_INFO, runtime->NewFunction(AppGetInfo));
-    moduleObj->SetProperty(runtime, APP_TERMINATE, runtime->NewFunction(AppTerminate));
-    moduleObj->SetProperty(runtime, APP_SET_IMAGE_CACHE_COUNT, runtime->NewFunction(AppSetImageCacheCount));
-    moduleObj->SetProperty(
-        runtime, APP_SET_IMAGE_RAWDATA_CACHE_SIZE, runtime->NewFunction(AppSetImageRawDataCacheSize));
-    moduleObj->SetProperty(runtime, APP_SET_IMAGE_FILE_CACHE_SIZE, runtime->NewFunction(AppSetImageFileCacheSize));
+void InitAppModule(const shared_ptr<JsRuntime> &runtime,
+                   shared_ptr<JsValue> &moduleObj) {
+  moduleObj->SetProperty(runtime, APP_GET_INFO,
+                         runtime->NewFunction(AppGetInfo));
+  moduleObj->SetProperty(runtime, APP_TERMINATE,
+                         runtime->NewFunction(AppTerminate));
+  moduleObj->SetProperty(runtime, APP_SET_IMAGE_CACHE_COUNT,
+                         runtime->NewFunction(AppSetImageCacheCount));
+  moduleObj->SetProperty(runtime, APP_SET_IMAGE_RAWDATA_CACHE_SIZE,
+                         runtime->NewFunction(AppSetImageRawDataCacheSize));
+  moduleObj->SetProperty(runtime, APP_SET_IMAGE_FILE_CACHE_SIZE,
+                         runtime->NewFunction(AppSetImageFileCacheSize));
 
-    moduleObj->SetProperty(runtime, APP_REQUEST_FULL_WINDOW, runtime->NewFunction(AppRequestFullWindow));
-    moduleObj->SetProperty(runtime, APP_SCREEN_ON_VISIBLE, runtime->NewFunction(AppScreenOnVisible));
+  moduleObj->SetProperty(runtime, APP_REQUEST_FULL_WINDOW,
+                         runtime->NewFunction(AppRequestFullWindow));
+  moduleObj->SetProperty(runtime, APP_SCREEN_ON_VISIBLE,
+                         runtime->NewFunction(AppScreenOnVisible));
 }
 
 } // namespace OHOS::Ace::Framework

@@ -25,32 +25,39 @@
 namespace OHOS::Ace {
 
 class RosenScrollBarPainter : public virtual AceType {
-    DECLARE_ACE_TYPE(RosenScrollBarPainter, AceType);
+  DECLARE_ACE_TYPE(RosenScrollBarPainter, AceType);
 
 public:
-    RosenScrollBarPainter() = default;
-    ~RosenScrollBarPainter() = default;
+  RosenScrollBarPainter() = default;
+  ~RosenScrollBarPainter() = default;
 
 #ifndef USE_ROSEN_DRAWING
-    void PaintBar(SkCanvas* canvas, const Offset& offset, const Rect& paintRect, const RefPtr<ScrollBar>& scrollBar,
-        const Offset& globalOffset, int32_t alpha);
+  void PaintBar(SkCanvas *canvas, const Offset &offset, const Rect &paintRect,
+                const RefPtr<ScrollBar> &scrollBar, const Offset &globalOffset,
+                int32_t alpha);
 #else
-    void PaintBar(RSCanvas* canvas, const Offset& offset,
-    const Rect& paintRect, const RefPtr<ScrollBar>& scrollBar, const Offset& globalOffset, int32_t alpha);
+  void PaintBar(RSCanvas *canvas, const Offset &offset, const Rect &paintRect,
+                const RefPtr<ScrollBar> &scrollBar, const Offset &globalOffset,
+                int32_t alpha);
 #endif
 
 private:
 #ifndef USE_ROSEN_DRAWING
-    void RenderScrollBarBoundary(SkCanvas* canvas, const Offset& offset, double width, double height);
-    void PaintCircleBar(
-        SkCanvas* canvas, const Offset& offset, const Rect& paintRect, const RefPtr<ScrollBar>& scrollBar);
-    void PaintRectBar(SkCanvas* canvas, const Offset& offset, const RefPtr<ScrollBar>& scrollBar, int32_t alpha);
+  void RenderScrollBarBoundary(SkCanvas *canvas, const Offset &offset,
+                               double width, double height);
+  void PaintCircleBar(SkCanvas *canvas, const Offset &offset,
+                      const Rect &paintRect,
+                      const RefPtr<ScrollBar> &scrollBar);
+  void PaintRectBar(SkCanvas *canvas, const Offset &offset,
+                    const RefPtr<ScrollBar> &scrollBar, int32_t alpha);
 #else
-    void RenderScrollBarBoundary(RSCanvas* canvas, const Offset& offset, double width, double height);
-    void PaintCircleBar(RSCanvas* canvas, const Offset& offset,
-        const Rect& paintRect, const RefPtr<ScrollBar>& scrollBar);
-    void PaintRectBar(RSCanvas* canvas, const Offset& offset,
-        const RefPtr<ScrollBar>& scrollBar, int32_t alpha);
+  void RenderScrollBarBoundary(RSCanvas *canvas, const Offset &offset,
+                               double width, double height);
+  void PaintCircleBar(RSCanvas *canvas, const Offset &offset,
+                      const Rect &paintRect,
+                      const RefPtr<ScrollBar> &scrollBar);
+  void PaintRectBar(RSCanvas *canvas, const Offset &offset,
+                    const RefPtr<ScrollBar> &scrollBar, int32_t alpha);
 #endif
 };
 

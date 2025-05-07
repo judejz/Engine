@@ -23,12 +23,11 @@
 namespace OHOS {
 namespace MMI {
 namespace UtilNapi {
-bool TypeOf(napi_env env, napi_value value, napi_valuetype type)
-{
-    napi_valuetype valueType = napi_undefined;
-    CHKRF(napi_typeof(env, value, &valueType), "napi_typeof");
-    return (valueType == type);
+bool TypeOf(napi_env env, napi_value value, napi_valuetype type) {
+  napi_valuetype valueType = napi_undefined;
+  CHKRF(napi_typeof(env, value, &valueType), "napi_typeof");
+  return (valueType == type);
 }
 } // namespace UtilNapi
 } // namespace MMI
-} // namespace OHO
+} // namespace OHOS

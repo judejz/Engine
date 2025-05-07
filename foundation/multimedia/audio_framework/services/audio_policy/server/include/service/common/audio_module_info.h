@@ -53,68 +53,65 @@ static const std::string ROLE_SINK = "sink";
 static const std::string PORT_NONE = "none";
 
 const std::vector<std::string> SourceNames = {
-    std::string(PRIMARY_MIC),
-    std::string(USB_MIC),
-    std::string(PRIMARY_WAKEUP),
-    std::string(FILE_SOURCE)
-};
+    std::string(PRIMARY_MIC), std::string(USB_MIC), std::string(PRIMARY_WAKEUP),
+    std::string(FILE_SOURCE)};
 
 enum NodeName {
-    DEVICE_CLASS,
-    MODULES,
-    MODULE,
-    PORTS,
-    PORT,
-    AUDIO_INTERRUPT_ENABLE,
-    UPDATE_ROUTE_SUPPORT,
-    AUDIO_LATENCY,
-    SINK_LATENCY,
-    VOLUME_GROUP_CONFIG,
-    INTERRUPT_GROUP_CONFIG,
-    UNKNOWN
+  DEVICE_CLASS,
+  MODULES,
+  MODULE,
+  PORTS,
+  PORT,
+  AUDIO_INTERRUPT_ENABLE,
+  UPDATE_ROUTE_SUPPORT,
+  AUDIO_LATENCY,
+  SINK_LATENCY,
+  VOLUME_GROUP_CONFIG,
+  INTERRUPT_GROUP_CONFIG,
+  UNKNOWN
 };
 
 enum ClassType {
-    TYPE_PRIMARY,
-    TYPE_A2DP,
-    TYPE_USB,
-    TYPE_FILE_IO,
-    TYPE_REMOTE_AUDIO,
-    TYPE_DP,
-    TYPE_INVALID
+  TYPE_PRIMARY,
+  TYPE_A2DP,
+  TYPE_USB,
+  TYPE_FILE_IO,
+  TYPE_REMOTE_AUDIO,
+  TYPE_DP,
+  TYPE_INVALID
 };
 
 struct AudioModuleInfo {
 public:
-    AudioModuleInfo() = default;
-    virtual ~AudioModuleInfo() = default;
+  AudioModuleInfo() = default;
+  virtual ~AudioModuleInfo() = default;
 
-    std::string className;
-    std::string name;
-    std::string adapterName;
-    std::string id;
-    std::string lib;
-    std::string role;
+  std::string className;
+  std::string name;
+  std::string adapterName;
+  std::string id;
+  std::string lib;
+  std::string role;
 
-    std::string rate;
+  std::string rate;
 
-    std::set<uint32_t> supportedRate_;
-    std::set<uint32_t> supportedChannels_;
+  std::set<uint32_t> supportedRate_;
+  std::set<uint32_t> supportedChannels_;
 
-    std::string format;
-    std::string channels;
-    std::string bufferSize;
-    std::string fixedLatency;
-    std::string sinkLatency;
-    std::string renderInIdleState;
-    std::string OpenMicSpeaker;
-    std::string fileName;
-    std::string networkId;
-    std::string deviceType;
-    std::string sceneName;
-    std::string sourceType;
-    std::string offloadEnable;
-    std::list<AudioModuleInfo> ports;
+  std::string format;
+  std::string channels;
+  std::string bufferSize;
+  std::string fixedLatency;
+  std::string sinkLatency;
+  std::string renderInIdleState;
+  std::string OpenMicSpeaker;
+  std::string fileName;
+  std::string networkId;
+  std::string deviceType;
+  std::string sceneName;
+  std::string sourceType;
+  std::string offloadEnable;
+  std::list<AudioModuleInfo> ports;
 };
 
 } // namespace AudioStandard

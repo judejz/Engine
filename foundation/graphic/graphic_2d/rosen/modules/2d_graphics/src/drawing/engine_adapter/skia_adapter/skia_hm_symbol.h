@@ -28,10 +28,11 @@ namespace Rosen {
 namespace Drawing {
 class SkiaHMSymbol {
 public:
-    static void PathOutlineDecompose(const Path& path, std::vector<Path>& paths);
+  static void PathOutlineDecompose(const Path &path, std::vector<Path> &paths);
 
-    static void MultilayerPath(const std::vector<std::vector<size_t>>& multMap,
-        const std::vector<Path>& paths, std::vector<Path>& multPaths);
+  static void MultilayerPath(const std::vector<std::vector<size_t>> &multMap,
+                             const std::vector<Path> &paths,
+                             std::vector<Path> &multPaths);
 };
 } // namespace Drawing
 } // namespace Rosen

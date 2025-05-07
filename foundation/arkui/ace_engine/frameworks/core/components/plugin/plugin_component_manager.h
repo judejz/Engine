@@ -34,62 +34,75 @@
 namespace OHOS::Ace {
 class ACE_FORCE_EXPORT PluginComponentManager final {
 public:
-    PluginComponentManager()
-    {
-        if (!listener_) {
-            listener_ = new (std::nothrow) UIServiceListener();
-        }
+  PluginComponentManager() {
+    if (!listener_) {
+      listener_ = new (std::nothrow) UIServiceListener();
     }
-    ~PluginComponentManager() = default;
+  }
+  ~PluginComponentManager() = default;
 
-    ACE_EXPORT static std::shared_ptr<PluginComponentManager> GetInstance();
+  ACE_EXPORT static std::shared_ptr<PluginComponentManager> GetInstance();
 
-    int Push(const AAFwk::Want& want, const std::string& name, const std::string& jsonPath, const std::string& data,
-        const std::string& extraData);
-    int Request(const AAFwk::Want& want, const std::string& name, const std::string& jsonPath, const std::string& data);
-    int ReturnRequest(
-        const AAFwk::Want& want, const std::string& pluginName, const std::string& data, const std::string& extraData);
-    void RegisterCallBack(
-        const AAFwk::Want& want, const std::shared_ptr<PluginComponentCallBack>& callback, CallBackType callBackType);
-    void UnregisterCallBack(const std::shared_ptr<PluginComponentCallBack>& callback);
-    void UnregisterCallBack(const AAFwk::Want& want);
+  int Push(const AAFwk::Want &want, const std::string &name,
+           const std::string &jsonPath, const std::string &data,
+           const std::string &extraData);
+  int Request(const AAFwk::Want &want, const std::string &name,
+              const std::string &jsonPath, const std::string &data);
+  int ReturnRequest(const AAFwk::Want &want, const std::string &pluginName,
+                    const std::string &data, const std::string &extraData);
+  void
+  RegisterCallBack(const AAFwk::Want &want,
+                   const std::shared_ptr<PluginComponentCallBack> &callback,
+                   CallBackType callBackType);
+  void
+  UnregisterCallBack(const std::shared_ptr<PluginComponentCallBack> &callback);
+  void UnregisterCallBack(const AAFwk::Want &want);
 
-    bool GetTemplatePathFromJsonFile(const std::string& packagePathStr, const std::string& srcPath,
-        const std::string& jsonPath, std::string& jsonStr);
-    std::string GetPackagePath(const AAFwk::Want& want) const;
+  bool GetTemplatePathFromJsonFile(const std::string &packagePathStr,
+                                   const std::string &srcPath,
+                                   const std::string &jsonPath,
+                                   std::string &jsonStr);
+  std::string GetPackagePath(const AAFwk::Want &want) const;
 
-    sptr<AppExecFwk::IBundleMgr> GetBundleManager();
+  sptr<AppExecFwk::IBundleMgr> GetBundleManager();
 
-    class UIServiceListener final : public Ace::UIServiceStub {
-    public:
-        UIServiceListener() = default;
-        ~UIServiceListener()
-        {
-            std::lock_guard<std::recursive_mutex> lock(mutex_);
-            callbackVec_.clear();
-        };
-
-        void ResgisterListener(const std::shared_ptr<PluginComponentCallBack>& callback, CallBackType callBackType);
-        void UnresgisterListener(const std::shared_ptr<PluginComponentCallBack>& callback);
-        void OnPushCallBack(const AAFwk::Want& want, const std::string& name, const std::string& jsonPath,
-            const std::string& data, const std::string& extraData) override;
-        void OnRequestCallBack(const AAFwk::Want& want, const std::string& name, const std::string& data) override;
-        void OnReturnRequest(const AAFwk::Want& want, const std::string& source, const std::string& data,
-            const std::string& extraData) override;
-        void RequestByJsonPath(const PluginComponentTemplate& pluginTemplate, const std::string& data);
-
-    private:
-        std::recursive_mutex mutex_;
-        std::map<std::shared_ptr<PluginComponentCallBack>, CallBackType> callbackVec_;
-        std::unordered_set<std::shared_ptr<PluginComponentCallBack>> callbacks_;
+  class UIServiceListener final : public Ace::UIServiceStub {
+  public:
+    UIServiceListener() = default;
+    ~UIServiceListener() {
+      std::lock_guard<std::recursive_mutex> lock(mutex_);
+      callbackVec_.clear();
     };
 
-private:
-    static std::mutex mutex_;
-    static std::shared_ptr<PluginComponentManager> instance_;
-    sptr<UIServiceListener> listener_ = nullptr;
+    void
+    ResgisterListener(const std::shared_ptr<PluginComponentCallBack> &callback,
+                      CallBackType callBackType);
+    void UnresgisterListener(
+        const std::shared_ptr<PluginComponentCallBack> &callback);
+    void OnPushCallBack(const AAFwk::Want &want, const std::string &name,
+                        const std::string &jsonPath, const std::string &data,
+                        const std::string &extraData) override;
+    void OnRequestCallBack(const AAFwk::Want &want, const std::string &name,
+                           const std::string &data) override;
+    void OnReturnRequest(const AAFwk::Want &want, const std::string &source,
+                         const std::string &data,
+                         const std::string &extraData) override;
+    void RequestByJsonPath(const PluginComponentTemplate &pluginTemplate,
+                           const std::string &data);
 
-    ACE_DISALLOW_COPY_AND_MOVE(PluginComponentManager);
+  private:
+    std::recursive_mutex mutex_;
+    std::map<std::shared_ptr<PluginComponentCallBack>, CallBackType>
+        callbackVec_;
+    std::unordered_set<std::shared_ptr<PluginComponentCallBack>> callbacks_;
+  };
+
+private:
+  static std::mutex mutex_;
+  static std::shared_ptr<PluginComponentManager> instance_;
+  sptr<UIServiceListener> listener_ = nullptr;
+
+  ACE_DISALLOW_COPY_AND_MOVE(PluginComponentManager);
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_PLUGIN_COMPONENT_MANAGER_H

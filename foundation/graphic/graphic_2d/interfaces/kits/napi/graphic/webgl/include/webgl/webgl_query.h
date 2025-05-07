@@ -23,43 +23,32 @@ namespace OHOS {
 namespace Rosen {
 class WebGLQuery final : public NExporter, public WebGLObject {
 public:
-    inline static const std::string className = "WebGLQuery";
-    inline static const int objectType = WEBGL_OBJECT_QUERY;
+  inline static const std::string className = "WebGLQuery";
+  inline static const int objectType = WEBGL_OBJECT_QUERY;
 
-    bool Export(napi_env env, napi_value exports) override;
-    std::string GetClassName() override;
-    static napi_value Constructor(napi_env env, napi_callback_info info);
-    explicit WebGLQuery() : query_(0) {};
-    WebGLQuery(napi_env env, napi_value exports) : NExporter(env, exports), query_(0) {};
-    ~WebGLQuery() {};
+  bool Export(napi_env env, napi_value exports) override;
+  std::string GetClassName() override;
+  static napi_value Constructor(napi_env env, napi_callback_info info);
+  explicit WebGLQuery() : query_(0){};
+  WebGLQuery(napi_env env, napi_value exports)
+      : NExporter(env, exports), query_(0){};
+  ~WebGLQuery(){};
 
-    static NVal CreateObjectInstance(napi_env env, WebGLQuery** instance)
-    {
-        return WebGLObject::CreateObjectInstance<WebGLQuery>(env, instance);
-    }
+  static NVal CreateObjectInstance(napi_env env, WebGLQuery **instance) {
+    return WebGLObject::CreateObjectInstance<WebGLQuery>(env, instance);
+  }
 
-    void SetQuery(unsigned int query)
-    {
-        query_ = query;
-    }
+  void SetQuery(unsigned int query) { query_ = query; }
 
-    unsigned int GetQuery() const
-    {
-        return query_;
-    }
+  unsigned int GetQuery() const { return query_; }
 
-    void SetTarget(GLenum target)
-    {
-        target_ = target;
-    }
+  void SetTarget(GLenum target) { target_ = target; }
 
-    GLenum GetTarget() const
-    {
-        return target_;
-    }
+  GLenum GetTarget() const { return target_; }
+
 private:
-    unsigned int query_;
-    GLenum target_ { 0 };
+  unsigned int query_;
+  GLenum target_{0};
 };
 } // namespace Rosen
 } // namespace OHOS

@@ -33,79 +33,76 @@ namespace NetManagerStandard {
 static constexpr const int TIMER_MAX_INTERVAL_MS = 200;
 class FfrtTimer {
 public:
-    FfrtTimer() : stopStatus_(true), tryStopFlag_(false) {}
+  FfrtTimer() : stopStatus_(true), tryStopFlag_(false) {}
 
-    FfrtTimer(const FfrtTimer &timer)
-    {
-        stopStatus_ = timer.stopStatus_.load();
-        tryStopFlag_ = timer.tryStopFlag_.load();
+  FfrtTimer(const FfrtTimer &timer) {
+    stopStatus_ = timer.stopStatus_.load();
+    tryStopFlag_ = timer.tryStopFlag_.load();
+  }
+
+  ~FfrtTimer() { Stop(); }
+
+  void Start(int interval, std::function<void()> taskFun) {
+    if (stopStatus_ == false) {
+      return;
     }
-
-    ~FfrtTimer()
-    {
-        Stop();
-    }
-
-    void Start(int interval, std::function<void()> taskFun)
-    {
-        if (stopStatus_ == false) {
-            return;
+    NETMGR_LOG_D("start thread...");
+    stopStatus_ = false;
+    std::function<void()> startTask = [this, interval, taskFun]() {
+      while (!tryStopFlag_) {
+        OneTiming(interval);
+        if (!tryStopFlag_) {
+          taskFun();
         }
-        NETMGR_LOG_D("start thread...");
-        stopStatus_ = false;
-        std::function<void()> startTask = [this, interval, taskFun]() {
-            while (!tryStopFlag_) {
-                OneTiming(interval);
-                if (!tryStopFlag_) {
-                    taskFun();
-                }
-            }
+      }
 
-            std::lock_guard<ffrt::mutex> locker(mutex_);
-            stopStatus_ = true;
-            timerCond_.notify_one();
-        };
-        ffrt::submit(std::move(startTask), {}, {}, ffrt::task_attr().name("timeStartTask"));
+      std::lock_guard<ffrt::mutex> locker(mutex_);
+      stopStatus_ = true;
+      timerCond_.notify_one();
+    };
+    ffrt::submit(std::move(startTask), {}, {},
+                 ffrt::task_attr().name("timeStartTask"));
+  }
+
+  void Stop() {
+    if (stopStatus_ || tryStopFlag_) {
+      return;
     }
+    NETMGR_LOG_D("stop thread...");
+    tryStopFlag_ = true;
+    std::unique_lock<ffrt::mutex> locker(mutex_);
+    timerCond_.wait(locker, [this] { return stopStatus_ == true; });
 
-    void Stop()
-    {
-        if (stopStatus_ || tryStopFlag_) {
-            return;
-        }
-        NETMGR_LOG_D("stop thread...");
-        tryStopFlag_ = true;
-        std::unique_lock<ffrt::mutex> locker(mutex_);
-        timerCond_.wait(locker, [this] { return stopStatus_ == true; });
-
-        if (stopStatus_ == true) {
-            tryStopFlag_ = false;
-        }
+    if (stopStatus_ == true) {
+      tryStopFlag_ = false;
     }
+  }
 
 private:
-    void OneTiming(int time)
-    {
-        int repeatCount = (time > TIMER_MAX_INTERVAL_MS) ? (time / TIMER_MAX_INTERVAL_MS) : 0;
-        int remainTime = (time > TIMER_MAX_INTERVAL_MS) ? (time % TIMER_MAX_INTERVAL_MS) : time;
-        while (!tryStopFlag_) {
-            if (repeatCount > 0) {
-                ffrt::this_task::sleep_for(std::chrono::milliseconds(TIMER_MAX_INTERVAL_MS));
-            } else {
-                if (remainTime) {
-                    ffrt::this_task::sleep_for(std::chrono::milliseconds(remainTime));
-                }
-                break;
-            }
-            repeatCount--;
+  void OneTiming(int time) {
+    int repeatCount =
+        (time > TIMER_MAX_INTERVAL_MS) ? (time / TIMER_MAX_INTERVAL_MS) : 0;
+    int remainTime =
+        (time > TIMER_MAX_INTERVAL_MS) ? (time % TIMER_MAX_INTERVAL_MS) : time;
+    while (!tryStopFlag_) {
+      if (repeatCount > 0) {
+        ffrt::this_task::sleep_for(
+            std::chrono::milliseconds(TIMER_MAX_INTERVAL_MS));
+      } else {
+        if (remainTime) {
+          ffrt::this_task::sleep_for(std::chrono::milliseconds(remainTime));
         }
+        break;
+      }
+      repeatCount--;
     }
+  }
 
 private:
-    std::atomic<bool> stopStatus_;
-    std::atomic<bool> tryStopFlag_;
-    ffrt::mutex mutex_;
-    ffrt::condition_variable timerCond_;
+  std::atomic<bool> stopStatus_;
+  std::atomic<bool> tryStopFlag_;
+  ffrt::mutex mutex_;
+  ffrt::condition_variable timerCond_;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

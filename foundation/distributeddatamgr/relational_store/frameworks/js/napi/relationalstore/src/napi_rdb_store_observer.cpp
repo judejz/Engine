@@ -25,116 +25,117 @@ using namespace OHOS::Rdb;
 using namespace OHOS::AppDataMgrJsKit;
 
 namespace OHOS::RelationalStoreJsKit {
-NapiRdbStoreObserver::NapiRdbStoreObserver(napi_value callback, std::shared_ptr<UvQueue> uvQueue, int32_t mode)
-    : mode_(mode), uvQueue_(uvQueue)
-{
-    napi_create_reference(uvQueue_->GetEnv(), callback, 1, &callback_);
+NapiRdbStoreObserver::NapiRdbStoreObserver(napi_value callback,
+                                           std::shared_ptr<UvQueue> uvQueue,
+                                           int32_t mode)
+    : mode_(mode), uvQueue_(uvQueue) {
+  napi_create_reference(uvQueue_->GetEnv(), callback, 1, &callback_);
 }
 
-NapiRdbStoreObserver::~NapiRdbStoreObserver() noexcept
-{
-}
+NapiRdbStoreObserver::~NapiRdbStoreObserver() noexcept {}
 
-void NapiRdbStoreObserver::OnChange(const std::vector<std::string> &devices)
-{
-    LOG_INFO("NapiRdbStoreObserver::OnChange begin");
-    auto uvQueue = uvQueue_;
-    if (uvQueue == nullptr) {
-        return;
-    }
-    uvQueue->AsyncCall({ [observer = shared_from_this()](napi_env env) -> napi_value {
+void NapiRdbStoreObserver::OnChange(const std::vector<std::string> &devices) {
+  LOG_INFO("NapiRdbStoreObserver::OnChange begin");
+  auto uvQueue = uvQueue_;
+  if (uvQueue == nullptr) {
+    return;
+  }
+  uvQueue->AsyncCall(
+      {[observer = shared_from_this()](napi_env env) -> napi_value {
         if (observer->callback_ == nullptr) {
-            return nullptr;
+          return nullptr;
         }
         napi_value callback = nullptr;
         napi_get_reference_value(env, observer->callback_, &callback);
         return callback;
-    } },
-        [devices](napi_env env, int &argc, napi_value *argv) {
-            argc = 1;
-            argv[0] = JSUtils::Convert2JSValue(env, devices);
-        });
+      }},
+      [devices](napi_env env, int &argc, napi_value *argv) {
+        argc = 1;
+        argv[0] = JSUtils::Convert2JSValue(env, devices);
+      });
 }
 
-void NapiRdbStoreObserver::OnChange(const Origin &origin, const PrimaryFields &fields, ChangeInfo &&changeInfo)
-{
-    if (mode_ != DistributedRdb::CLOUD_DETAIL && mode_ != DistributedRdb::LOCAL_DETAIL) {
-        RdbStoreObserver::OnChange(origin, fields, std::move(changeInfo));
-        return;
-    }
-    std::vector<JSChangeInfo> infos;
-    for (auto it = changeInfo.begin(); it != changeInfo.end(); ++it) {
-        infos.push_back(JSChangeInfo(origin, it));
-    }
+void NapiRdbStoreObserver::OnChange(const Origin &origin,
+                                    const PrimaryFields &fields,
+                                    ChangeInfo &&changeInfo) {
+  if (mode_ != DistributedRdb::CLOUD_DETAIL &&
+      mode_ != DistributedRdb::LOCAL_DETAIL) {
+    RdbStoreObserver::OnChange(origin, fields, std::move(changeInfo));
+    return;
+  }
+  std::vector<JSChangeInfo> infos;
+  for (auto it = changeInfo.begin(); it != changeInfo.end(); ++it) {
+    infos.push_back(JSChangeInfo(origin, it));
+  }
 
-    auto uvQueue = uvQueue_;
-    if (uvQueue == nullptr) {
-        return;
-    }
+  auto uvQueue = uvQueue_;
+  if (uvQueue == nullptr) {
+    return;
+  }
 
-    uvQueue->AsyncCall({ [observer = shared_from_this()](napi_env env) -> napi_value {
+  uvQueue->AsyncCall(
+      {[observer = shared_from_this()](napi_env env) -> napi_value {
         if (observer->callback_ == nullptr) {
-            return nullptr;
+          return nullptr;
         }
         napi_value callback = nullptr;
         napi_get_reference_value(env, observer->callback_, &callback);
         return callback;
-    } },
-        [infos = std::move(infos)](napi_env env, int &argc, napi_value *argv) {
-            argc = 1;
-            argv[0] = JSUtils::Convert2JSValue(env, infos);
-        });
+      }},
+      [infos = std::move(infos)](napi_env env, int &argc, napi_value *argv) {
+        argc = 1;
+        argv[0] = JSUtils::Convert2JSValue(env, infos);
+      });
 }
 
-void NapiRdbStoreObserver::OnChange()
-{
-    auto uvQueue = uvQueue_;
-    if (uvQueue == nullptr) {
-        return;
-    }
-    uvQueue->AsyncCall({ [observer = shared_from_this()](napi_env env) -> napi_value {
+void NapiRdbStoreObserver::OnChange() {
+  auto uvQueue = uvQueue_;
+  if (uvQueue == nullptr) {
+    return;
+  }
+  uvQueue->AsyncCall(
+      {[observer = shared_from_this()](napi_env env) -> napi_value {
         if (observer->callback_ == nullptr) {
-            return nullptr;
+          return nullptr;
         }
         napi_value callback = nullptr;
         napi_get_reference_value(env, observer->callback_, &callback);
         return callback;
-    } },
-        [](napi_env env, int &argc, napi_value *argv) {});
+      }},
+      [](napi_env env, int &argc, napi_value *argv) {});
 }
 
-
-NapiRdbStoreObserver::JSChangeInfo::JSChangeInfo(const Origin &origin, ChangeInfo::iterator info)
-{
-    table = info->first;
-    type = origin.dataType;
-    inserted = std::move(info->second[CHG_TYPE_INSERT]);
-    updated = std::move(info->second[CHG_TYPE_UPDATE]);
-    deleted = std::move(info->second[CHG_TYPE_DELETE]);
+NapiRdbStoreObserver::JSChangeInfo::JSChangeInfo(const Origin &origin,
+                                                 ChangeInfo::iterator info) {
+  table = info->first;
+  type = origin.dataType;
+  inserted = std::move(info->second[CHG_TYPE_INSERT]);
+  updated = std::move(info->second[CHG_TYPE_UPDATE]);
+  deleted = std::move(info->second[CHG_TYPE_DELETE]);
 }
 
-bool NapiRdbStoreObserver::operator==(napi_value value)
-{
-    napi_value callback = nullptr;
-    napi_status status = napi_get_reference_value(uvQueue_->GetEnv(), callback_, &callback);
-    if (status != napi_ok) {
-        LOG_ERROR("call napi_get_reference_value failed status[%{public}d].", status);
-    }
+bool NapiRdbStoreObserver::operator==(napi_value value) {
+  napi_value callback = nullptr;
+  napi_status status =
+      napi_get_reference_value(uvQueue_->GetEnv(), callback_, &callback);
+  if (status != napi_ok) {
+    LOG_ERROR("call napi_get_reference_value failed status[%{public}d].",
+              status);
+  }
 
-    bool isEquals = false;
-    status = napi_strict_equals(uvQueue_->GetEnv(), value, callback, &isEquals);
-    if (status != napi_ok) {
-        LOG_ERROR("call napi_strict_equals failed status[%{public}d].", status);
-    }
-    return isEquals;
+  bool isEquals = false;
+  status = napi_strict_equals(uvQueue_->GetEnv(), value, callback, &isEquals);
+  if (status != napi_ok) {
+    LOG_ERROR("call napi_strict_equals failed status[%{public}d].", status);
+  }
+  return isEquals;
 }
 
-void NapiRdbStoreObserver::Clear()
-{
-    if (callback_ == nullptr) {
-        return;
-    }
-    napi_delete_reference(uvQueue_->GetEnv(), callback_);
-    callback_ = nullptr;
+void NapiRdbStoreObserver::Clear() {
+  if (callback_ == nullptr) {
+    return;
+  }
+  napi_delete_reference(uvQueue_->GetEnv(), callback_);
+  callback_ = nullptr;
 }
 } // namespace OHOS::RelationalStoreJsKit

@@ -21,7 +21,7 @@
 namespace OHOS::Ace::V2 {
 
 class Extension : public AceType {
-    DECLARE_ACE_TYPE(Extension, AceType);
+  DECLARE_ACE_TYPE(Extension, AceType);
 };
 
 } // namespace OHOS::Ace::V2

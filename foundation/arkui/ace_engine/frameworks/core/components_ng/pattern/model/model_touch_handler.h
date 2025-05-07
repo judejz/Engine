@@ -26,47 +26,43 @@
 
 namespace OHOS::Ace::NG {
 
-using ModelEventCallback = std::function<void(const Render3D::PointerEvent&)>;
+using ModelEventCallback = std::function<void(const Render3D::PointerEvent &)>;
 
 class ModelTouchHandler : public Referenced {
 public:
-    explicit ModelTouchHandler() {}
-    ~ModelTouchHandler() override = default;
+  explicit ModelTouchHandler() {}
+  ~ModelTouchHandler() override = default;
 
-    bool HandleTouchEvent(const TouchEventInfo& info, uint32_t viewWidth, uint32_t viewHeight);
+  bool HandleTouchEvent(const TouchEventInfo &info, uint32_t viewWidth,
+                        uint32_t viewHeight);
 
-    void SetCameraEventCallback(const ModelEventCallback& eventCallback)
-    {
-        cameraEventCallback_ = std::move(eventCallback);
-    }
+  void SetCameraEventCallback(const ModelEventCallback &eventCallback) {
+    cameraEventCallback_ = std::move(eventCallback);
+  }
 
-    void SetClickEventCallback(const ModelEventCallback& eventCallback)
-    {
-        clickEventCallback_ = std::move(eventCallback);
-    }
+  void SetClickEventCallback(const ModelEventCallback &eventCallback) {
+    clickEventCallback_ = std::move(eventCallback);
+  }
 
-    void SetCoordinateOffset(const Offset& coordinateOffset)
-    {
-        coordinateOffset_ = coordinateOffset;
-    }
+  void SetCoordinateOffset(const Offset &coordinateOffset) {
+    coordinateOffset_ = coordinateOffset;
+  }
 
-    void HandleCameraEvents(bool handle)
-    {
-        isHandleCameraMove_ = handle;
-    }
+  void HandleCameraEvents(bool handle) { isHandleCameraMove_ = handle; }
 
 private:
-    Render3D::PointerEvent CreateSceneTouchEvent(const TouchEvent& event, uint32_t viewWidth,
-        uint32_t viewHeight) const;
-    TouchEvent CreateTouchEvent(const TouchEventInfo& info) const;
-    ModelEventCallback cameraEventCallback_;
-    ModelEventCallback clickEventCallback_;
-    std::unordered_map<int32_t, TouchEvent> touches_;
-    Offset coordinateOffset_;
+  Render3D::PointerEvent CreateSceneTouchEvent(const TouchEvent &event,
+                                               uint32_t viewWidth,
+                                               uint32_t viewHeight) const;
+  TouchEvent CreateTouchEvent(const TouchEventInfo &info) const;
+  ModelEventCallback cameraEventCallback_;
+  ModelEventCallback clickEventCallback_;
+  std::unordered_map<int32_t, TouchEvent> touches_;
+  Offset coordinateOffset_;
 
-    bool isClicked_ = false;
-    int32_t touchCount_ = 0;
-    bool isHandleCameraMove_ = true;
+  bool isClicked_ = false;
+  int32_t touchCount_ = 0;
+  bool isHandleCameraMove_ = true;
 };
 
 } // namespace OHOS::Ace::NG

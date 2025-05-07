@@ -29,180 +29,164 @@ class EventHub;
 
 // The gesture event hub is mainly used to handle common gesture events.
 class ACE_EXPORT InputEventHub : public virtual AceType {
-    DECLARE_ACE_TYPE(InputEventHub, AceType)
+  DECLARE_ACE_TYPE(InputEventHub, AceType)
 public:
-    explicit InputEventHub(const WeakPtr<EventHub>& eventHub);
-    ~InputEventHub() override = default;
+  explicit InputEventHub(const WeakPtr<EventHub> &eventHub);
+  ~InputEventHub() override = default;
 
-    // Set by user define, which will replace old one.
-    void SetMouseEvent(OnMouseEventFunc&& onMouseEventFunc)
-    {
-        if (!mouseEventActuator_) {
-            mouseEventActuator_ = MakeRefPtr<InputEventActuator>(WeakClaim(this));
-        }
-        mouseEventActuator_->ReplaceInputEvent(std::move(onMouseEventFunc));
+  // Set by user define, which will replace old one.
+  void SetMouseEvent(OnMouseEventFunc &&onMouseEventFunc) {
+    if (!mouseEventActuator_) {
+      mouseEventActuator_ = MakeRefPtr<InputEventActuator>(WeakClaim(this));
     }
-    void SetJSFrameNodeOnMouseEvent(OnMouseEventFunc&& onMouseEventFunc)
-    {
-        if (!mouseEventActuator_) {
-            mouseEventActuator_ = MakeRefPtr<InputEventActuator>(WeakClaim(this));
-        }
-        mouseEventActuator_->ReplaceJSFrameNodeInputEvent(std::move(onMouseEventFunc));
+    mouseEventActuator_->ReplaceInputEvent(std::move(onMouseEventFunc));
+  }
+  void SetJSFrameNodeOnMouseEvent(OnMouseEventFunc &&onMouseEventFunc) {
+    if (!mouseEventActuator_) {
+      mouseEventActuator_ = MakeRefPtr<InputEventActuator>(WeakClaim(this));
     }
+    mouseEventActuator_->ReplaceJSFrameNodeInputEvent(
+        std::move(onMouseEventFunc));
+  }
 
-    void AddOnMouseEvent(const RefPtr<InputEvent>& onMouseEvent)
-    {
-        if (!mouseEventActuator_) {
-            mouseEventActuator_ = MakeRefPtr<InputEventActuator>(WeakClaim(this));
-        }
-        mouseEventActuator_->AddInputEvent(onMouseEvent);
+  void AddOnMouseEvent(const RefPtr<InputEvent> &onMouseEvent) {
+    if (!mouseEventActuator_) {
+      mouseEventActuator_ = MakeRefPtr<InputEventActuator>(WeakClaim(this));
     }
+    mouseEventActuator_->AddInputEvent(onMouseEvent);
+  }
 
-    void RemoveOnMouseEvent(const RefPtr<InputEvent>& onMouseEvent)
-    {
-        if (!mouseEventActuator_) {
-            return;
-        }
-        mouseEventActuator_->RemoveInputEvent(onMouseEvent);
+  void RemoveOnMouseEvent(const RefPtr<InputEvent> &onMouseEvent) {
+    if (!mouseEventActuator_) {
+      return;
     }
+    mouseEventActuator_->RemoveInputEvent(onMouseEvent);
+  }
 
-    void SetHoverEffect(HoverEffectType type);
+  void SetHoverEffect(HoverEffectType type);
 
-    HoverEffectType GetHoverEffect()
-    {
-        return hoverEffectType_;
+  HoverEffectType GetHoverEffect() { return hoverEffectType_; }
+  std::string GetHoverEffectStr() const;
+
+  void SetHoverEffectAuto(HoverEffectType type) {
+    if (!hoverEffectActuator_) {
+      hoverEffectActuator_ = MakeRefPtr<InputEventActuator>(WeakClaim(this));
     }
-    std::string GetHoverEffectStr() const;
+    hoverEffectAuto_ = type;
+  }
 
-    void SetHoverEffectAuto(HoverEffectType type)
-    {
-        if (!hoverEffectActuator_) {
-            hoverEffectActuator_ = MakeRefPtr<InputEventActuator>(WeakClaim(this));
-        }
-        hoverEffectAuto_ = type;
+  HoverEffectType GetHoverEffectAuto() { return hoverEffectAuto_; }
+
+  // Set by user define, which will replace old one.
+  void SetHoverEvent(OnHoverFunc &&onHoverEventFunc) {
+    if (!hoverEventActuator_) {
+      hoverEventActuator_ = MakeRefPtr<InputEventActuator>(WeakClaim(this));
     }
+    hoverEventActuator_->ReplaceInputEvent(std::move(onHoverEventFunc));
+  }
 
-    HoverEffectType GetHoverEffectAuto()
-    {
-        return hoverEffectAuto_;
+  void SetAccessibilityHoverEvent(
+      OnAccessibilityHoverFunc &&onAccessibilityHoverEventFunc) {
+    if (!accessibilityHoverEventActuator_) {
+      accessibilityHoverEventActuator_ =
+          MakeRefPtr<InputEventActuator>(WeakClaim(this));
     }
+    accessibilityHoverEventActuator_->ReplaceInputEvent(
+        std::move(onAccessibilityHoverEventFunc));
+  }
 
-    // Set by user define, which will replace old one.
-    void SetHoverEvent(OnHoverFunc&& onHoverEventFunc)
-    {
-        if (!hoverEventActuator_) {
-            hoverEventActuator_ = MakeRefPtr<InputEventActuator>(WeakClaim(this));
-        }
-        hoverEventActuator_->ReplaceInputEvent(std::move(onHoverEventFunc));
+  void SetJSFrameNodeOnHoverEvent(OnHoverFunc &&onHoverEventFunc) {
+    if (!hoverEventActuator_) {
+      hoverEventActuator_ = MakeRefPtr<InputEventActuator>(WeakClaim(this));
     }
+    hoverEventActuator_->ReplaceJSFrameNodeInputEvent(
+        std::move(onHoverEventFunc));
+  }
 
-    void SetAccessibilityHoverEvent(OnAccessibilityHoverFunc&& onAccessibilityHoverEventFunc)
-    {
-        if (!accessibilityHoverEventActuator_) {
-            accessibilityHoverEventActuator_ = MakeRefPtr<InputEventActuator>(WeakClaim(this));
-        }
-        accessibilityHoverEventActuator_->ReplaceInputEvent(std::move(onAccessibilityHoverEventFunc));
+  void AddOnHoverEvent(const RefPtr<InputEvent> &onHoverEvent) {
+    if (!hoverEventActuator_) {
+      hoverEventActuator_ = MakeRefPtr<InputEventActuator>(WeakClaim(this));
     }
+    hoverEventActuator_->AddInputEvent(onHoverEvent);
+  }
 
-    void SetJSFrameNodeOnHoverEvent(OnHoverFunc&& onHoverEventFunc)
-    {
-        if (!hoverEventActuator_) {
-            hoverEventActuator_ = MakeRefPtr<InputEventActuator>(WeakClaim(this));
-        }
-        hoverEventActuator_->ReplaceJSFrameNodeInputEvent(std::move(onHoverEventFunc));
+  void RemoveOnHoverEvent(const RefPtr<InputEvent> &onHoverEvent) {
+    if (!hoverEventActuator_) {
+      return;
     }
-    
-    void AddOnHoverEvent(const RefPtr<InputEvent>& onHoverEvent)
-    {
-        if (!hoverEventActuator_) {
-            hoverEventActuator_ = MakeRefPtr<InputEventActuator>(WeakClaim(this));
-        }
-        hoverEventActuator_->AddInputEvent(onHoverEvent);
+    hoverEventActuator_->RemoveInputEvent(onHoverEvent);
+  }
+
+  void AddOnAxisEvent(const RefPtr<InputEvent> &onAxisEvent) {
+    if (!axisEventActuator_) {
+      axisEventActuator_ = MakeRefPtr<InputEventActuator>(WeakClaim(this));
     }
+    axisEventActuator_->AddInputEvent(onAxisEvent);
+  }
 
-    void RemoveOnHoverEvent(const RefPtr<InputEvent>& onHoverEvent)
-    {
-        if (!hoverEventActuator_) {
-            return;
-        }
-        hoverEventActuator_->RemoveInputEvent(onHoverEvent);
+  void RemoveOnAxisEvent(const RefPtr<InputEvent> &onAxisEvent) {
+    if (!axisEventActuator_) {
+      return;
     }
+    axisEventActuator_->RemoveInputEvent(onAxisEvent);
+  }
 
-    void AddOnAxisEvent(const RefPtr<InputEvent>& onAxisEvent)
-    {
-        if (!axisEventActuator_) {
-            axisEventActuator_ = MakeRefPtr<InputEventActuator>(WeakClaim(this));
-        }
-        axisEventActuator_->AddInputEvent(onAxisEvent);
+  // the return value means prevents event bubbling.
+  bool ProcessMouseTestHit(const OffsetF &coordinateOffset,
+                           TouchTestResult &result);
+
+  bool ProcessAxisTestHit(const OffsetF &coordinateOffset,
+                          AxisTestResult &onAxisResult);
+
+  RefPtr<FrameNode> GetFrameNode() const;
+
+  void OnContextAttached() {}
+
+  // register showMenu callback (always replace)
+  void BindContextMenu(OnMouseEventFunc &&showMenu);
+
+  void ClearUserOnHover() {
+    if (hoverEventActuator_) {
+      hoverEventActuator_->ClearUserCallback();
     }
+  }
 
-    void RemoveOnAxisEvent(const RefPtr<InputEvent>& onAxisEvent)
-    {
-        if (!axisEventActuator_) {
-            return;
-        }
-        axisEventActuator_->RemoveInputEvent(onAxisEvent);
+  void ClearUserOnAccessibilityHover() {
+    if (accessibilityHoverEventActuator_) {
+      accessibilityHoverEventActuator_->ClearUserCallback();
     }
+  }
 
-    // the return value means prevents event bubbling.
-    bool ProcessMouseTestHit(const OffsetF& coordinateOffset, TouchTestResult& result);
-
-    bool ProcessAxisTestHit(const OffsetF& coordinateOffset, AxisTestResult& onAxisResult);
-
-    RefPtr<FrameNode> GetFrameNode() const;
-
-    void OnContextAttached() {}
-
-    // register showMenu callback (always replace)
-    void BindContextMenu(OnMouseEventFunc&& showMenu);
-
-    void ClearUserOnHover()
-    {
-        if (hoverEventActuator_) {
-            hoverEventActuator_->ClearUserCallback();
-        }
+  void ClearJSFrameNodeOnHover() {
+    if (hoverEventActuator_) {
+      hoverEventActuator_->ClearJSFrameNodeCallback();
     }
+  }
 
-    void ClearUserOnAccessibilityHover()
-    {
-        if (accessibilityHoverEventActuator_) {
-            accessibilityHoverEventActuator_->ClearUserCallback();
-        }
+  void ClearUserOnMouse() {
+    if (mouseEventActuator_) {
+      mouseEventActuator_->ClearUserCallback();
     }
+  }
 
-    void ClearJSFrameNodeOnHover()
-    {
-        if (hoverEventActuator_) {
-            hoverEventActuator_->ClearJSFrameNodeCallback();
-        }
+  void ClearJSFrameNodeOnMouse() {
+    if (mouseEventActuator_) {
+      mouseEventActuator_->ClearJSFrameNodeCallback();
     }
-
-    void ClearUserOnMouse()
-    {
-        if (mouseEventActuator_) {
-            mouseEventActuator_->ClearUserCallback();
-        }
-    }
-
-    void ClearJSFrameNodeOnMouse()
-    {
-        if (mouseEventActuator_) {
-            mouseEventActuator_->ClearJSFrameNodeCallback();
-        }
-    }
+  }
 
 private:
-    WeakPtr<EventHub> eventHub_;
-    RefPtr<InputEventActuator> mouseEventActuator_;
-    RefPtr<InputEventActuator> hoverEventActuator_;
-    RefPtr<InputEventActuator> hoverEffectActuator_;
-    RefPtr<InputEventActuator> axisEventActuator_;
-    RefPtr<InputEventActuator> accessibilityHoverEventActuator_;
+  WeakPtr<EventHub> eventHub_;
+  RefPtr<InputEventActuator> mouseEventActuator_;
+  RefPtr<InputEventActuator> hoverEventActuator_;
+  RefPtr<InputEventActuator> hoverEffectActuator_;
+  RefPtr<InputEventActuator> axisEventActuator_;
+  RefPtr<InputEventActuator> accessibilityHoverEventActuator_;
 
-    RefPtr<InputEvent> showMenu_;
+  RefPtr<InputEvent> showMenu_;
 
-    HoverEffectType hoverEffectType_ = HoverEffectType::UNKNOWN;
-    HoverEffectType hoverEffectAuto_ = HoverEffectType::UNKNOWN;
+  HoverEffectType hoverEffectType_ = HoverEffectType::UNKNOWN;
+  HoverEffectType hoverEffectAuto_ = HoverEffectType::UNKNOWN;
 };
 
 } // namespace OHOS::Ace::NG

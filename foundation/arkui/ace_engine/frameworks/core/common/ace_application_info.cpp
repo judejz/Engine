@@ -24,61 +24,49 @@
 
 namespace OHOS::Ace {
 
-void AceApplicationInfo::SetPackageName(const std::string& packageName)
-{
-    packageName_ = packageName;
+void AceApplicationInfo::SetPackageName(const std::string &packageName) {
+  packageName_ = packageName;
 }
 
-const std::string& AceApplicationInfo::GetPackageName() const
-{
-    return packageName_;
+const std::string &AceApplicationInfo::GetPackageName() const {
+  return packageName_;
 }
 
-const std::string& AceApplicationInfo::GetAbilityName() const
-{
-    return abilityName_;
+const std::string &AceApplicationInfo::GetAbilityName() const {
+  return abilityName_;
 }
 
-void AceApplicationInfo::SetAbilityName(const std::string& abilityName)
-{
-    abilityName_ = abilityName;
+void AceApplicationInfo::SetAbilityName(const std::string &abilityName) {
+  abilityName_ = abilityName;
 }
-void AceApplicationInfo::SetUid(int32_t uid)
-{
-    uid_ = uid;
+void AceApplicationInfo::SetUid(int32_t uid) { uid_ = uid; }
+
+int32_t AceApplicationInfo::GetUid() const { return uid_; }
+
+void AceApplicationInfo::SetProcessName(const std::string &processName) {
+  processName_ = processName;
 }
 
-int32_t AceApplicationInfo::GetUid() const
-{
-    return uid_;
+const std::string &AceApplicationInfo::GetProcessName() const {
+  return processName_;
 }
 
-void AceApplicationInfo::SetProcessName(const std::string& processName)
-{
-    processName_ = processName;
-}
-
-const std::string& AceApplicationInfo::GetProcessName() const
-{
-    return processName_;
-}
-
-std::string AceApplicationInfo::GetUnicodeSetting() const
-{
-    std::vector<std::string> keyValuePairs;
-    StringUtils::StringSplitter(keywordsAndValues_, ';', keyValuePairs);
-    auto keyValuePairsJson = JsonUtil::Create(true);
-    for (const auto& pair : keyValuePairs) {
-        // [pair] is like "nu=arab" or "nu=" for most occasions, but may be "=" under extreme scenarios
-        std::vector<std::string> res;
-        StringUtils::StringSplitter(pair, '=', res);
-        if (res.size() == 0) {
-            continue;
-        }
-        auto value = (res.size() == 2) ? res[1] : "";
-        keyValuePairsJson->Put(res[0].c_str(), value.c_str());
+std::string AceApplicationInfo::GetUnicodeSetting() const {
+  std::vector<std::string> keyValuePairs;
+  StringUtils::StringSplitter(keywordsAndValues_, ';', keyValuePairs);
+  auto keyValuePairsJson = JsonUtil::Create(true);
+  for (const auto &pair : keyValuePairs) {
+    // [pair] is like "nu=arab" or "nu=" for most occasions, but may be "="
+    // under extreme scenarios
+    std::vector<std::string> res;
+    StringUtils::StringSplitter(pair, '=', res);
+    if (res.size() == 0) {
+      continue;
     }
-    return keyValuePairsJson->ToString(); // Return a string in json format
+    auto value = (res.size() == 2) ? res[1] : "";
+    keyValuePairsJson->Put(res[0].c_str(), value.c_str());
+  }
+  return keyValuePairsJson->ToString(); // Return a string in json format
 }
 
 } // namespace OHOS::Ace

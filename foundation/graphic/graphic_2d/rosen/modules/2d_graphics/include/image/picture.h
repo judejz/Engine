@@ -23,17 +23,16 @@ namespace Rosen {
 namespace Drawing {
 class Picture {
 public:
-    Picture() noexcept;
-    virtual ~Picture() {};
-    template<typename T>
-    T* GetImpl() const
-    {
-        return pictureImplPtr->DowncastingTo<T>();
-    }
-    std::shared_ptr<Data> Serialize() const;
-    bool Deserialize(std::shared_ptr<Data> data);
+  Picture() noexcept;
+  virtual ~Picture(){};
+  template <typename T> T *GetImpl() const {
+    return pictureImplPtr->DowncastingTo<T>();
+  }
+  std::shared_ptr<Data> Serialize() const;
+  bool Deserialize(std::shared_ptr<Data> data);
+
 private:
-    std::shared_ptr<PictureImpl> pictureImplPtr;
+  std::shared_ptr<PictureImpl> pictureImplPtr;
 };
 } // namespace Drawing
 } // namespace Rosen

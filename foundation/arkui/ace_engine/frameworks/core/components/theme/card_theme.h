@@ -25,62 +25,57 @@
 namespace OHOS::Ace {
 
 class CardTheme : public virtual Theme {
-    DECLARE_ACE_TYPE(CardTheme, Theme);
+  DECLARE_ACE_TYPE(CardTheme, Theme);
 
 public:
-    class Builder {
-    public:
-        Builder() = default;
-        ~Builder() = default;
+  class Builder {
+  public:
+    Builder() = default;
+    ~Builder() = default;
 
-        RefPtr<CardTheme> Build(const RefPtr<ThemeConstants>& themeConstants) const
-        {
-            RefPtr<CardTheme> theme = AceType::Claim(new CardTheme());
-            if (!themeConstants) {
-                return theme;
-            }
-            theme = AceType::Claim(new CardTheme());
-            ParsePattern(themeConstants, theme);
-            return theme;
-        }
-
-        void ParsePattern(const RefPtr<ThemeConstants>& themeConstants, const RefPtr<CardTheme>& theme) const
-        {
-            RefPtr<ThemeStyle> pattern = themeConstants->GetPatternByName(THEME_PATTERN_CARD);
-            if (!pattern) {
-                LOGW("find pattern of card fail");
-                return;
-            }
-            theme->borderRadius_ = pattern->GetAttr<Dimension>("card_border_radius", 16.0_vp);
-            theme->backgroundColor_ = pattern->GetAttr<Color>("card_bg_color", Color(0xff202224));
-            theme->blurRadius_ = pattern->GetAttr<Dimension>("card_blur_radius", 10.0_px);
-        }
-    };
-
-    ~CardTheme() override = default;
-
-    const Color& GetBackgroundColor() const
-    {
-        return backgroundColor_;
+    RefPtr<CardTheme>
+    Build(const RefPtr<ThemeConstants> &themeConstants) const {
+      RefPtr<CardTheme> theme = AceType::Claim(new CardTheme());
+      if (!themeConstants) {
+        return theme;
+      }
+      theme = AceType::Claim(new CardTheme());
+      ParsePattern(themeConstants, theme);
+      return theme;
     }
 
-    const Dimension& GetBorderRadius() const
-    {
-        return borderRadius_;
+    void ParsePattern(const RefPtr<ThemeConstants> &themeConstants,
+                      const RefPtr<CardTheme> &theme) const {
+      RefPtr<ThemeStyle> pattern =
+          themeConstants->GetPatternByName(THEME_PATTERN_CARD);
+      if (!pattern) {
+        LOGW("find pattern of card fail");
+        return;
+      }
+      theme->borderRadius_ =
+          pattern->GetAttr<Dimension>("card_border_radius", 16.0_vp);
+      theme->backgroundColor_ =
+          pattern->GetAttr<Color>("card_bg_color", Color(0xff202224));
+      theme->blurRadius_ =
+          pattern->GetAttr<Dimension>("card_blur_radius", 10.0_px);
     }
+  };
 
-    const Dimension& GetBlurRadius() const
-    {
-        return blurRadius_;
-    }
+  ~CardTheme() override = default;
+
+  const Color &GetBackgroundColor() const { return backgroundColor_; }
+
+  const Dimension &GetBorderRadius() const { return borderRadius_; }
+
+  const Dimension &GetBlurRadius() const { return blurRadius_; }
 
 protected:
-    CardTheme() = default;
+  CardTheme() = default;
 
 private:
-    Dimension borderRadius_;
-    Color backgroundColor_;
-    Dimension blurRadius_;
+  Dimension borderRadius_;
+  Color backgroundColor_;
+  Dimension blurRadius_;
 };
 
 } // namespace OHOS::Ace

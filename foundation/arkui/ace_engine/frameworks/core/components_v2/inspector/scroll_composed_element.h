@@ -24,31 +24,31 @@
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT ScrollComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(ScrollComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(ScrollComposedElement, InspectorComposedElement)
 
 public:
-    explicit ScrollComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~ScrollComposedElement() override = default;
+  explicit ScrollComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~ScrollComposedElement() override = default;
 
-    void Dump() override;
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
+  void Dump() override;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
 
-    std::string GetAxisDirection() const;
-    std::string GetDisplayMode() const;
-    std::string GetForegroundColor() const;
-    std::string GetBarWidth() const;
+  std::string GetAxisDirection() const;
+  std::string GetDisplayMode() const;
+  std::string GetForegroundColor() const;
+  std::string GetBarWidth() const;
 
-    AceType::IdType GetTargetTypeId() const override
-    {
-        return ScrollElement::TypeId();
-    }
+  AceType::IdType GetTargetTypeId() const override {
+    return ScrollElement::TypeId();
+  }
 
-    RefPtr<Element> GetRenderElement() const override
-    {
-        return GetContentElement<ScrollElement>(ScrollElement::TypeId());
-    }
+  RefPtr<Element> GetRenderElement() const override {
+    return GetContentElement<ScrollElement>(ScrollElement::TypeId());
+  }
+
 private:
-    RefPtr<RenderSingleChildScroll> GetRenderSingleChildScroll() const;
+  RefPtr<RenderSingleChildScroll> GetRenderSingleChildScroll() const;
 };
 
 } // namespace OHOS::Ace::V2

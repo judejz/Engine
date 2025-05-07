@@ -27,40 +27,45 @@ namespace OHOS::Ace {
 namespace ResDefine {
 constexpr int32_t LOAD_PAGE_START_EVENT = 0;
 constexpr int32_t LOAD_PAGE_COMPLETE_EVENT = 1;
-}
+} // namespace ResDefine
 
-using ReportDataFunc = void (*)(uint32_t resType, int64_t value,
-    const std::unordered_map<std::string, std::string>& payload);
+using ReportDataFunc =
+    void (*)(uint32_t resType, int64_t value,
+             const std::unordered_map<std::string, std::string> &payload);
 
 ReportDataFunc ACE_EXPORT LoadReportDataFunc();
 
 class ACE_EXPORT ResSchedReport final {
 public:
-    static ResSchedReport& GetInstance();
-    void ResSchedDataReport(const char* name, const std::unordered_map<std::string, std::string>& param = {});
-    void ResSchedDataReport(uint32_t resType, int32_t value = 0,
-        const std::unordered_map<std::string, std::string>& payload = {});
-    void OnTouchEvent(const TouchType& touchType);
-    void LoadPageEvent(int32_t value);
+  static ResSchedReport &GetInstance();
+  void ResSchedDataReport(
+      const char *name,
+      const std::unordered_map<std::string, std::string> &param = {});
+  void ResSchedDataReport(
+      uint32_t resType, int32_t value = 0,
+      const std::unordered_map<std::string, std::string> &payload = {});
+  void OnTouchEvent(const TouchType &touchType);
+  void LoadPageEvent(int32_t value);
 
 private:
-    ResSchedReport() {}
-    ~ResSchedReport() {}
-    ReportDataFunc reportDataFunc_ = nullptr;
-    bool loadPageOn_ = false;
+  ResSchedReport() {}
+  ~ResSchedReport() {}
+  ReportDataFunc reportDataFunc_ = nullptr;
+  bool loadPageOn_ = false;
 };
 
 class ACE_EXPORT ResSchedReportScope final {
 public:
-    ACE_DISALLOW_COPY_AND_MOVE(ResSchedReportScope);
+  ACE_DISALLOW_COPY_AND_MOVE(ResSchedReportScope);
 
-    explicit ResSchedReportScope(const std::string& name,
-        const std::unordered_map<std::string, std::string>& param = {});
-    ~ResSchedReportScope();
+  explicit ResSchedReportScope(
+      const std::string &name,
+      const std::unordered_map<std::string, std::string> &param = {});
+  ~ResSchedReportScope();
 
 private:
-    std::string name_;
-    std::unordered_map<std::string, std::string> payload_;
+  std::string name_;
+  std::unordered_map<std::string, std::string> payload_;
 };
 } // namespace OHOS::Ace
 

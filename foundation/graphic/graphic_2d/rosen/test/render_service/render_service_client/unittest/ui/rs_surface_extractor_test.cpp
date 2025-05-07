@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "ui/rs_surface_extractor.h"
 #include "ui/rs_surface_node.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -23,10 +23,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSSurfaceExtractorTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSSurfaceExtractorTest::SetUpTestCase() {}
@@ -39,18 +39,17 @@ void RSSurfaceExtractorTest::TearDown() {}
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSSurfaceExtractorTest, ExtractRSSurface001, TestSize.Level1)
-{
-    // RSSurfaceExtractor cannot be created,
-    //      which constructor is privated.
-    //      Only use its static function.
-    RSSurfaceNodeConfig c;
+HWTEST_F(RSSurfaceExtractorTest, ExtractRSSurface001, TestSize.Level1) {
+  // RSSurfaceExtractor cannot be created,
+  //      which constructor is privated.
+  //      Only use its static function.
+  RSSurfaceNodeConfig c;
 
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    ASSERT_TRUE(surfaceNode != nullptr);
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  ASSERT_TRUE(surfaceNode != nullptr);
 
-    RSSurfaceExtractor::ExtractRSSurface(surfaceNode);
-    auto node = RSSurfaceExtractor::ExtractRSSurface(nullptr);
-    ASSERT_TRUE(node == nullptr);
+  RSSurfaceExtractor::ExtractRSSurface(surfaceNode);
+  auto node = RSSurfaceExtractor::ExtractRSSurface(nullptr);
+  ASSERT_TRUE(node == nullptr);
 }
 } // namespace OHOS::Rosen

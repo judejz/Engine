@@ -17,22 +17,22 @@
 
 namespace OHOS::Ace::Framework {
 
-JsiObjectTemplate::JsiObjectTemplate()
-{
-    auto runtime = std::static_pointer_cast<ArkJSRuntime>(JsiDeclarativeEngineInstance::GetCurrentRuntime());
-    auto vm = runtime->GetEcmaVm();
-    proto_ = panda::CopyableGlobal<panda::ObjectRef>(runtime->GetEcmaVm(), panda::ObjectRef::New(vm));
+JsiObjectTemplate::JsiObjectTemplate() {
+  auto runtime = std::static_pointer_cast<ArkJSRuntime>(
+      JsiDeclarativeEngineInstance::GetCurrentRuntime());
+  auto vm = runtime->GetEcmaVm();
+  proto_ = panda::CopyableGlobal<panda::ObjectRef>(runtime->GetEcmaVm(),
+                                                   panda::ObjectRef::New(vm));
 }
 
-panda::Local<panda::ObjectRef> JsiObjectTemplate::operator*() const
-{
-    return proto_.ToLocal();
+panda::Local<panda::ObjectRef> JsiObjectTemplate::operator*() const {
+  return proto_.ToLocal();
 }
 
-panda::Local<panda::ObjectRef> JsiObjectTemplate::NewInstance() const
-{
-    auto runtime = std::static_pointer_cast<ArkJSRuntime>(JsiDeclarativeEngineInstance::GetCurrentRuntime());
-    return panda::ObjectRef::New(runtime->GetEcmaVm());
+panda::Local<panda::ObjectRef> JsiObjectTemplate::NewInstance() const {
+  auto runtime = std::static_pointer_cast<ArkJSRuntime>(
+      JsiDeclarativeEngineInstance::GetCurrentRuntime());
+  return panda::ObjectRef::New(runtime->GetEcmaVm());
 }
 
 } // namespace OHOS::Ace::Framework

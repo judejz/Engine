@@ -18,29 +18,29 @@
 #include "frameworks/bridge/common/utils/utils.h"
 
 namespace OHOS::Ace::Framework {
-InspectTextArea::InspectTextArea(NodeId nodeId, const std::string& nodeName) : InspectNode(nodeId, nodeName) {}
+InspectTextArea::InspectTextArea(NodeId nodeId, const std::string &nodeName)
+    : InspectNode(nodeId, nodeName) {}
 
-void InspectTextArea::PackAttrAndStyle()
-{
-    // add for the attrs
-    attrs_.insert(std::make_pair("extend", "false"));
-    attrs_.insert(std::make_pair("showcounter", "false"));
-    attrs_.insert(std::make_pair("disabled", "false"));
-    attrs_.insert(std::make_pair("focusable", "true"));
+void InspectTextArea::PackAttrAndStyle() {
+  // add for the attrs
+  attrs_.insert(std::make_pair("extend", "false"));
+  attrs_.insert(std::make_pair("showcounter", "false"));
+  attrs_.insert(std::make_pair("disabled", "false"));
+  attrs_.insert(std::make_pair("focusable", "true"));
 
-    // add for the styles
-    DeviceType deviceType = SystemProperties::GetDeviceType();
-    if (deviceType == DeviceType::PHONE) {
-        styles_.insert(std::make_pair("color", "#e6000000"));
-        styles_.insert(std::make_pair("font-size", "16px"));
-        styles_.insert(std::make_pair("placeholder-color", "#99000000"));
-    } else if (deviceType == DeviceType::TV) {
-        styles_.insert(std::make_pair("color", "#e6ffffff"));
-        styles_.insert(std::make_pair("font-size", "18px"));
-        styles_.insert(std::make_pair("placeholder-color", "#99ffffff"));
-    }
-    styles_.insert(std::make_pair("allow-scale", "true"));
-    styles_.insert(std::make_pair("font-weight", "normal"));
-    styles_.insert(std::make_pair("font-family", "sans-serif"));
+  // add for the styles
+  DeviceType deviceType = SystemProperties::GetDeviceType();
+  if (deviceType == DeviceType::PHONE) {
+    styles_.insert(std::make_pair("color", "#e6000000"));
+    styles_.insert(std::make_pair("font-size", "16px"));
+    styles_.insert(std::make_pair("placeholder-color", "#99000000"));
+  } else if (deviceType == DeviceType::TV) {
+    styles_.insert(std::make_pair("color", "#e6ffffff"));
+    styles_.insert(std::make_pair("font-size", "18px"));
+    styles_.insert(std::make_pair("placeholder-color", "#99ffffff"));
+  }
+  styles_.insert(std::make_pair("allow-scale", "true"));
+  styles_.insert(std::make_pair("font-weight", "normal"));
+  styles_.insert(std::make_pair("font-family", "sans-serif"));
 }
 } // namespace OHOS::Ace::Framework

@@ -19,33 +19,32 @@
 
 namespace OHOS::Ace::Framework {
 
-DOMSvgFeColorMatrix::DOMSvgFeColorMatrix(NodeId nodeId, const std::string& nodeName) : DOMSvgBase(nodeId, nodeName) {}
+DOMSvgFeColorMatrix::DOMSvgFeColorMatrix(NodeId nodeId,
+                                         const std::string &nodeName)
+    : DOMSvgBase(nodeId, nodeName) {}
 
-RefPtr<Component> DOMSvgFeColorMatrix::GetSpecializedComponent()
-{
-    return feColorMatrixComponent_;
+RefPtr<Component> DOMSvgFeColorMatrix::GetSpecializedComponent() {
+  return feColorMatrixComponent_;
 }
 
-void DOMSvgFeColorMatrix::OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot)
-{
-    feColorMatrixComponent_->InsertChild(slot, child->GetSpecializedComponent());
+void DOMSvgFeColorMatrix::OnChildNodeAdded(const RefPtr<DOMNode> &child,
+                                           int32_t slot) {
+  feColorMatrixComponent_->InsertChild(slot, child->GetSpecializedComponent());
 }
 
-void DOMSvgFeColorMatrix::OnMounted(const RefPtr<DOMNode>& parentNode)
-{
-    DOMSvgBase::InheritAttrs(parentNode);
+void DOMSvgFeColorMatrix::OnMounted(const RefPtr<DOMNode> &parentNode) {
+  DOMSvgBase::InheritAttrs(parentNode);
 }
 
-void DOMSvgFeColorMatrix::PrepareSpecializedComponent()
-{
-    if (!feColorMatrixComponent_) {
-        feColorMatrixComponent_ = AceType::MakeRefPtr<SvgFeColorMatrixComponent>();
-    }
-    auto declaration = AceType::DynamicCast<SvgFeColorMatrixDeclaration>(declaration_);
-    if (declaration) {
-        feColorMatrixComponent_->SetDeclaration(declaration);
-    }
+void DOMSvgFeColorMatrix::PrepareSpecializedComponent() {
+  if (!feColorMatrixComponent_) {
+    feColorMatrixComponent_ = AceType::MakeRefPtr<SvgFeColorMatrixComponent>();
+  }
+  auto declaration =
+      AceType::DynamicCast<SvgFeColorMatrixDeclaration>(declaration_);
+  if (declaration) {
+    feColorMatrixComponent_->SetDeclaration(declaration);
+  }
 }
-
 
 } // namespace OHOS::Ace::Framework

@@ -20,35 +20,41 @@
 
 namespace OHOS::Ace::V2 {
 
-RefPtr<RenderNode> ListItemGroupComponent::CreateRenderNode()
-{
-    return RenderListItemGroup::Create();
+RefPtr<RenderNode> ListItemGroupComponent::CreateRenderNode() {
+  return RenderListItemGroup::Create();
 }
 
-RefPtr<Element> ListItemGroupComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<ListItemGroupElement>();
+RefPtr<Element> ListItemGroupComponent::CreateElement() {
+  return AceType::MakeRefPtr<ListItemGroupElement>();
 }
 
-uint32_t ListItemGroupComponent::Compare(const RefPtr<Component> &component) const
-{
-    auto listItemGroup = AceType::DynamicCast<ListItemGroupComponent>(component);
-    if (!listItemGroup) {
-        return static_cast<uint32_t>(UpdateRenderType::LAYOUT);
-    }
-    uint32_t updateType = static_cast<uint32_t>(UpdateRenderType::NONE);
-    updateType |= static_cast<uint32_t>(listItemGroup->GetItemDivider()->strokeWidth == itemDivider_->strokeWidth ?
-        UpdateRenderType::NONE : UpdateRenderType::LAYOUT);
-    updateType |= static_cast<uint32_t>(listItemGroup->GetItemDivider()->startMargin == itemDivider_->startMargin ?
-        UpdateRenderType::NONE : UpdateRenderType::LAYOUT);
-    updateType |= static_cast<uint32_t>(listItemGroup->GetItemDivider()->endMargin == itemDivider_->endMargin ?
-        UpdateRenderType::NONE : UpdateRenderType::LAYOUT);
-    if (updateType == static_cast<uint32_t>(UpdateRenderType::LAYOUT)) {
-        return updateType;
-    }
-    updateType |= static_cast<uint32_t>(listItemGroup->GetItemDivider()->color == itemDivider_->color ?
-        UpdateRenderType::NONE : UpdateRenderType::PAINT);
+uint32_t
+ListItemGroupComponent::Compare(const RefPtr<Component> &component) const {
+  auto listItemGroup = AceType::DynamicCast<ListItemGroupComponent>(component);
+  if (!listItemGroup) {
+    return static_cast<uint32_t>(UpdateRenderType::LAYOUT);
+  }
+  uint32_t updateType = static_cast<uint32_t>(UpdateRenderType::NONE);
+  updateType |= static_cast<uint32_t>(
+      listItemGroup->GetItemDivider()->strokeWidth == itemDivider_->strokeWidth
+          ? UpdateRenderType::NONE
+          : UpdateRenderType::LAYOUT);
+  updateType |= static_cast<uint32_t>(
+      listItemGroup->GetItemDivider()->startMargin == itemDivider_->startMargin
+          ? UpdateRenderType::NONE
+          : UpdateRenderType::LAYOUT);
+  updateType |= static_cast<uint32_t>(
+      listItemGroup->GetItemDivider()->endMargin == itemDivider_->endMargin
+          ? UpdateRenderType::NONE
+          : UpdateRenderType::LAYOUT);
+  if (updateType == static_cast<uint32_t>(UpdateRenderType::LAYOUT)) {
     return updateType;
+  }
+  updateType |= static_cast<uint32_t>(listItemGroup->GetItemDivider()->color ==
+                                              itemDivider_->color
+                                          ? UpdateRenderType::NONE
+                                          : UpdateRenderType::PAINT);
+  return updateType;
 }
 
 } // namespace OHOS::Ace::V2

@@ -24,8 +24,8 @@ namespace OHOS::Ace::Platform {
 
 class ACE_EXPORT JniRegistry {
 public:
-    static bool Register();
-    static bool ReleaseInstance(int32_t instanceId);
+  static bool Register();
+  static bool ReleaseInstance(int32_t instanceId);
 };
 
 } // namespace OHOS::Ace::Platform

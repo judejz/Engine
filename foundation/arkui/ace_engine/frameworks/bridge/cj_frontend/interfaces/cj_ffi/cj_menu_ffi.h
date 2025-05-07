@@ -20,23 +20,26 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 
 struct CBorderRadiuses {
-    double topLeftRadiuses;
-    int32_t topLeftUnit;
-    double topRightRadiuses;
-    int32_t topRightUnit;
-    double bottomLeftRadiuses;
-    int32_t bottomLeftUnit;
-    double bottomRightRadiuses;
-    int32_t bottomRightUnit;
+  double topLeftRadiuses;
+  int32_t topLeftUnit;
+  double topRightRadiuses;
+  int32_t topRightUnit;
+  double bottomLeftRadiuses;
+  int32_t bottomLeftUnit;
+  double bottomRightRadiuses;
+  int32_t bottomRightUnit;
 };
 
 extern "C" {
 CJ_EXPORT void FfiOHOSAceFrameworkMenuCreate();
-CJ_EXPORT void FfiOHOSAceFrameworkMenuFont(
-    double size, int32_t unit, const char* weight, const char* family, int32_t style);
+CJ_EXPORT void FfiOHOSAceFrameworkMenuFont(double size, int32_t unit,
+                                           const char *weight,
+                                           const char *family, int32_t style);
 CJ_EXPORT void FfiOHOSAceFrameworkMenuSetFontColor(uint32_t color);
 CJ_EXPORT void FfiOHOSAceFrameworkMenuSetWidth(double width, int32_t unit);
-CJ_EXPORT void FfiOHOSAceFrameworkMenuSetRadiusByLength(double size, int32_t unit);
-CJ_EXPORT void FfiOHOSAceFrameworkMenuSetRadiusByBorderRadiuses(CBorderRadiuses radius);
+CJ_EXPORT void FfiOHOSAceFrameworkMenuSetRadiusByLength(double size,
+                                                        int32_t unit);
+CJ_EXPORT void
+FfiOHOSAceFrameworkMenuSetRadiusByBorderRadiuses(CBorderRadiuses radius);
 }
 #endif // OHOS_ACE_FRAMEWORK_CJ_MENU_FFI_H

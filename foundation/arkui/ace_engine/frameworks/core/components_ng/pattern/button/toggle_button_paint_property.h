@@ -24,44 +24,47 @@
 namespace OHOS::Ace::NG {
 
 class ToggleButtonPaintProperty : public PaintProperty {
-    DECLARE_ACE_TYPE(ToggleButtonPaintProperty, PaintProperty)
+  DECLARE_ACE_TYPE(ToggleButtonPaintProperty, PaintProperty)
 
 public:
-    ToggleButtonPaintProperty() = default;
-    ~ToggleButtonPaintProperty() override = default;
-    RefPtr<PaintProperty> Clone() const override
-    {
-        auto value = MakeRefPtr<ToggleButtonPaintProperty>();
-        value->PaintProperty::UpdatePaintProperty(DynamicCast<PaintProperty>(this));
-        value->propIsOn_ = CloneIsOn();
-        value->propSelectedColor_ = CloneSelectedColor();
-        value->propBackgroundColor_ = CloneBackgroundColor();
-        return value;
-    }
+  ToggleButtonPaintProperty() = default;
+  ~ToggleButtonPaintProperty() override = default;
+  RefPtr<PaintProperty> Clone() const override {
+    auto value = MakeRefPtr<ToggleButtonPaintProperty>();
+    value->PaintProperty::UpdatePaintProperty(DynamicCast<PaintProperty>(this));
+    value->propIsOn_ = CloneIsOn();
+    value->propSelectedColor_ = CloneSelectedColor();
+    value->propBackgroundColor_ = CloneBackgroundColor();
+    return value;
+  }
 
-    void Reset() override
-    {
-        PaintProperty::Reset();
-        ResetIsOn();
-        ResetSelectedColor();
-        ResetBackgroundColor();
-    }
+  void Reset() override {
+    PaintProperty::Reset();
+    ResetIsOn();
+    ResetSelectedColor();
+    ResetBackgroundColor();
+  }
 
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override
-    {
-        /* no fixed attr below, just return */
-        if (filter.IsFastFilter()) {
-            return;
-        }
-        json->PutExtAttr("type", "ToggleType.Button", filter);
-        json->PutExtAttr("isOn", propIsOn_.value_or(false) ? "true" : "false", filter);
-        json->PutExtAttr("selectedColor", propSelectedColor_.value_or(Color()).ColorToString().c_str(), filter);
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override {
+    /* no fixed attr below, just return */
+    if (filter.IsFastFilter()) {
+      return;
     }
+    json->PutExtAttr("type", "ToggleType.Button", filter);
+    json->PutExtAttr("isOn", propIsOn_.value_or(false) ? "true" : "false",
+                     filter);
+    json->PutExtAttr(
+        "selectedColor",
+        propSelectedColor_.value_or(Color()).ColorToString().c_str(), filter);
+  }
 
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(IsOn, bool, PROPERTY_UPDATE_RENDER);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(SelectedColor, Color, PROPERTY_UPDATE_RENDER);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(BackgroundColor, Color, PROPERTY_UPDATE_RENDER);
-    ACE_DISALLOW_COPY_AND_MOVE(ToggleButtonPaintProperty);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(IsOn, bool, PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(SelectedColor, Color,
+                                         PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(BackgroundColor, Color,
+                                         PROPERTY_UPDATE_RENDER);
+  ACE_DISALLOW_COPY_AND_MOVE(ToggleButtonPaintProperty);
 };
 } // namespace OHOS::Ace::NG
 

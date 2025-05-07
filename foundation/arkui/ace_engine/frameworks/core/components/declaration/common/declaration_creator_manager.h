@@ -23,10 +23,10 @@
 namespace OHOS::Ace {
 
 class DeclarationCreatorManager : public Singleton<DeclarationCreatorManager> {
-    DECLARE_SINGLETON(DeclarationCreatorManager);
+  DECLARE_SINGLETON(DeclarationCreatorManager);
 
 public:
-    const RefPtr<Declaration> CreateDeclaration(const std::string& tag);
+  const RefPtr<Declaration> CreateDeclaration(const std::string &tag);
 };
 
 }; // namespace OHOS::Ace

@@ -21,14 +21,14 @@
 namespace OHOS::Ace::Framework {
 
 class ACE_EXPORT DOMSvgTspan final : public DOMSvgText {
-    DECLARE_ACE_TYPE(DOMSvgTspan, DOMSvgText);
+  DECLARE_ACE_TYPE(DOMSvgTspan, DOMSvgText);
 
 public:
-    DOMSvgTspan(NodeId nodeId, const std::string& nodeName);
-    ~DOMSvgTspan() override = default;
+  DOMSvgTspan(NodeId nodeId, const std::string &nodeName);
+  ~DOMSvgTspan() override = default;
 
 protected:
-    void PrepareSpecializedComponent() override;
+  void PrepareSpecializedComponent() override;
 };
 
 } // namespace OHOS::Ace::Framework

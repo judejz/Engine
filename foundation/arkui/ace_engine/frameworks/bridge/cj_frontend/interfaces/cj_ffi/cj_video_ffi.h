@@ -26,55 +26,66 @@
 
 namespace OHOS::Ace::Framework {
 class ACE_EXPORT NativeVideoController : public OHOS::FFI::FFIData {
-    DECL_TYPE(NativePatternLockController, OHOS::FFI::FFIData)
+  DECL_TYPE(NativePatternLockController, OHOS::FFI::FFIData)
 public:
-    NativeVideoController();
+  NativeVideoController();
 
-    void Start();
-    void Pause();
-    void Stop();
-    void SetCurrentTime(int32_t time, int32_t seekMode);
-    void RequestFullscreen(bool fullScreen);
-    void ExitFullscreen();
+  void Start();
+  void Pause();
+  void Stop();
+  void SetCurrentTime(int32_t time, int32_t seekMode);
+  void RequestFullscreen(bool fullScreen);
+  void ExitFullscreen();
 
-    RefPtr<VideoControllerV2> GetController() const
-    {
-        return videoController_;
-    }
-    void SetController(const RefPtr<VideoControllerV2>& controller)
-    {
-        videoController_ = controller;
-    }
+  RefPtr<VideoControllerV2> GetController() const { return videoController_; }
+  void SetController(const RefPtr<VideoControllerV2> &controller) {
+    videoController_ = controller;
+  }
 
 private:
-    RefPtr<VideoControllerV2> videoController_;
+  RefPtr<VideoControllerV2> videoController_;
 };
 } // namespace OHOS::Ace::Framework
 
 extern "C" {
-CJ_EXPORT void FfiOHOSAceFrameworkVideoCreate(
-    const char* src, double progressRate, const char* preview, int64_t controller);
+CJ_EXPORT void FfiOHOSAceFrameworkVideoCreate(const char *src,
+                                              double progressRate,
+                                              const char *preview,
+                                              int64_t controller);
 CJ_EXPORT void FfiOHOSAceFrameworkVideoMuted(bool muted);
 CJ_EXPORT void FfiOHOSAceFrameworkVideoAutoPlay(bool autoPlay);
 CJ_EXPORT void FfiOHOSAceFrameworkVideoControls(bool controls);
 CJ_EXPORT void FfiOHOSAceFrameworkVideoObjectFit(int32_t objectFit);
 CJ_EXPORT void FfiOHOSAceFrameworkVideoLoop(bool loop);
-CJ_EXPORT void FfiOHOSAceFrameworkVideoOnStart(void (*callback)(const char* value));
-CJ_EXPORT void FfiOHOSAceFrameworkVideoOnPause(void (*callback)(const char* value));
-CJ_EXPORT void FfiOHOSAceFrameworkVideoOnFinish(void (*callback)(const char* value));
-CJ_EXPORT void FfiOHOSAceFrameworkVideoOnError(void (*callback)(const char* value));
-CJ_EXPORT void FfiOHOSAceFrameworkVideoOnPrepared(void (*callback)(int32_t value));
-CJ_EXPORT void FfiOHOSAceFrameworkVideoOnSeeking(void (*callback)(int32_t value));
-CJ_EXPORT void FfiOHOSAceFrameworkVideoOnSeeked(void (*callback)(int32_t value));
-CJ_EXPORT void FfiOHOSAceFrameworkVideoOnUpdate(void (*callback)(int32_t value));
-CJ_EXPORT void FfiOHOSAceFrameworkVideoOnFullscreenChange(void (*callback)(bool value));
+CJ_EXPORT void
+FfiOHOSAceFrameworkVideoOnStart(void (*callback)(const char *value));
+CJ_EXPORT void
+FfiOHOSAceFrameworkVideoOnPause(void (*callback)(const char *value));
+CJ_EXPORT void
+FfiOHOSAceFrameworkVideoOnFinish(void (*callback)(const char *value));
+CJ_EXPORT void
+FfiOHOSAceFrameworkVideoOnError(void (*callback)(const char *value));
+CJ_EXPORT void
+FfiOHOSAceFrameworkVideoOnPrepared(void (*callback)(int32_t value));
+CJ_EXPORT void
+FfiOHOSAceFrameworkVideoOnSeeking(void (*callback)(int32_t value));
+CJ_EXPORT void
+FfiOHOSAceFrameworkVideoOnSeeked(void (*callback)(int32_t value));
+CJ_EXPORT void
+FfiOHOSAceFrameworkVideoOnUpdate(void (*callback)(int32_t value));
+CJ_EXPORT void
+FfiOHOSAceFrameworkVideoOnFullscreenChange(void (*callback)(bool value));
 
 CJ_EXPORT int64_t FfiOHOSAceFrameworkVideoControllerCreate();
 CJ_EXPORT void FfiOHOSAceFrameworkVideoControllerStart(int64_t selfID);
 CJ_EXPORT void FfiOHOSAceFrameworkVideoControllerPause(int64_t selfID);
 CJ_EXPORT void FfiOHOSAceFrameworkVideoControllerStop(int64_t selfID);
-CJ_EXPORT void FfiOHOSAceFrameworkVideoControllerSetCurrentTime(int32_t time, int32_t seekMode, int64_t selfID);
-CJ_EXPORT void FfiOHOSAceFrameworkVideoControllerRequestFullscreen(bool fullScreen, int64_t selfID);
+CJ_EXPORT void
+FfiOHOSAceFrameworkVideoControllerSetCurrentTime(int32_t time, int32_t seekMode,
+                                                 int64_t selfID);
+CJ_EXPORT void
+FfiOHOSAceFrameworkVideoControllerRequestFullscreen(bool fullScreen,
+                                                    int64_t selfID);
 CJ_EXPORT void FfiOHOSAceFrameworkVideoControllerExitFullscreen(int64_t selfID);
 };
 

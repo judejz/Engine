@@ -24,190 +24,199 @@ namespace OHOS::Ace::V2 {
 
 namespace {
 
-const std::unordered_map<std::string, std::function<std::string(const NavigationComposedElement&)>>
-    CREATE_JSON_STRING_MAP {
-        { "title",
-            [](const NavigationComposedElement& inspector) { return inspector.GetNavigationTitle(); } },
-        { "subTitle",
-            [](const NavigationComposedElement& inspector) { return inspector.GetNavigationSubTitle(); } },
-        { "titleMode",
-            [](const NavigationComposedElement& inspector) { return inspector.GetNavigationSubTitleMode(); } },
-        { "toolBar",
-            [](const NavigationComposedElement& inspector) { return inspector.GetNavigationToolBar(); } },
+const std::unordered_map<
+    std::string, std::function<std::string(const NavigationComposedElement &)>>
+    CREATE_JSON_STRING_MAP{
+        {"title",
+         [](const NavigationComposedElement &inspector) {
+           return inspector.GetNavigationTitle();
+         }},
+        {"subTitle",
+         [](const NavigationComposedElement &inspector) {
+           return inspector.GetNavigationSubTitle();
+         }},
+        {"titleMode",
+         [](const NavigationComposedElement &inspector) {
+           return inspector.GetNavigationSubTitleMode();
+         }},
+        {"toolBar",
+         [](const NavigationComposedElement &inspector) {
+           return inspector.GetNavigationToolBar();
+         }},
     };
 
-const std::unordered_map<std::string, std::function<bool(const NavigationComposedElement&)>>
-    CREATE_JSON_BOOL_MAP {
-        { "hideBackButton",
-            [](const NavigationComposedElement& inspector) { return inspector.GetHideNavigationBackButton(); } },
-        { "hideTitleBar",
-            [](const NavigationComposedElement& inspector) { return inspector.GetHideNavigationBar(); } },
-        { "hideToolBar",
-            [](const NavigationComposedElement& inspector) { return inspector.GetNavigationHideToolBar(); } }
-    };
+const std::unordered_map<std::string,
+                         std::function<bool(const NavigationComposedElement &)>>
+    CREATE_JSON_BOOL_MAP{
+        {"hideBackButton",
+         [](const NavigationComposedElement &inspector) {
+           return inspector.GetHideNavigationBackButton();
+         }},
+        {"hideTitleBar",
+         [](const NavigationComposedElement &inspector) {
+           return inspector.GetHideNavigationBar();
+         }},
+        {"hideToolBar", [](const NavigationComposedElement &inspector) {
+           return inspector.GetNavigationHideToolBar();
+         }}};
 
-using JsonFuncType = std::function<std::unique_ptr<JsonValue>(const NavigationComposedElement&)>;
-const std::unordered_map<std::string, JsonFuncType> CREATE_JSON_VALUE_MAP {
-    { "menus", [](const NavigationComposedElement& inspector) { return inspector.GetMenus(); } }
-};
+using JsonFuncType = std::function<std::unique_ptr<JsonValue>(
+    const NavigationComposedElement &)>;
+const std::unordered_map<std::string, JsonFuncType> CREATE_JSON_VALUE_MAP{
+    {"menus", [](const NavigationComposedElement &inspector) {
+       return inspector.GetMenus();
+     }}};
 
+} // namespace
+
+void NavigationComposedElement::Dump() {
+  InspectorComposedElement::Dump();
+  DumpLog::GetInstance().AddDesc(
+      std::string("navigationTitle: ").append(GetNavigationTitle()));
+  DumpLog::GetInstance().AddDesc(
+      std::string("navigationSubTitle: ").append(GetNavigationSubTitle()));
+  DumpLog::GetInstance().AddDesc(std::string("navigationSubTitleMode: ")
+                                     .append(GetNavigationSubTitleMode()));
+  DumpLog::GetInstance().AddDesc(
+      std::string("navigationToolBar: ").append(GetNavigationToolBar()));
+  DumpLog::GetInstance().AddDesc(
+      std::string("hideNavigationBackButton: ")
+          .append(GetHideNavigationBackButton() ? "true" : "false"));
+  DumpLog::GetInstance().AddDesc(
+      std::string("hideNavigationBar: ")
+          .append(GetHideNavigationBar() ? "true" : "false"));
+  DumpLog::GetInstance().AddDesc(
+      std::string("hideNavigationToolBar: ")
+          .append(GetNavigationHideToolBar() ? "true" : "false"));
 }
 
-void NavigationComposedElement::Dump()
-{
-    InspectorComposedElement::Dump();
-    DumpLog::GetInstance().AddDesc(
-        std::string("navigationTitle: ").append(GetNavigationTitle()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("navigationSubTitle: ").append(GetNavigationSubTitle()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("navigationSubTitleMode: ").append(GetNavigationSubTitleMode()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("navigationToolBar: ").append(GetNavigationToolBar()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("hideNavigationBackButton: ").append(GetHideNavigationBackButton() ? "true" : "false"));
-    DumpLog::GetInstance().AddDesc(
-        std::string("hideNavigationBar: ").append(GetHideNavigationBar() ? "true" : "false"));
-    DumpLog::GetInstance().AddDesc(
-        std::string("hideNavigationToolBar: ").append(GetNavigationHideToolBar() ? "true" : "false"));
+std::unique_ptr<JsonValue> NavigationComposedElement::ToJsonObject() const {
+  auto resultJson = InspectorComposedElement::ToJsonObject();
+  for (const auto &value : CREATE_JSON_STRING_MAP) {
+    resultJson->Put(value.first.c_str(), value.second(*this).c_str());
+  }
+  for (const auto &value : CREATE_JSON_BOOL_MAP) {
+    resultJson->Put(value.first.c_str(), value.second(*this));
+  }
+  for (const auto &value : CREATE_JSON_VALUE_MAP) {
+    resultJson->Put(value.first.c_str(), value.second(*this));
+  }
+  return resultJson;
 }
 
-std::unique_ptr<JsonValue> NavigationComposedElement::ToJsonObject() const
-{
-    auto resultJson = InspectorComposedElement::ToJsonObject();
-    for (const auto& value : CREATE_JSON_STRING_MAP) {
-        resultJson->Put(value.first.c_str(), value.second(*this).c_str());
-    }
-    for (const auto& value : CREATE_JSON_BOOL_MAP) {
-        resultJson->Put(value.first.c_str(), value.second(*this));
-    }
-    for (const auto& value : CREATE_JSON_VALUE_MAP) {
-        resultJson->Put(value.first.c_str(), value.second(*this));
-    }
-    return resultJson;
-}
-
-std::string NavigationComposedElement::GetNavigationTitle() const
-{
-    auto render = GetRenderNavigation();
-    if (!render) {
-        return "";
-    }
-    return render->GetTitle();
-}
-
-std::string NavigationComposedElement::GetNavigationSubTitle() const
-{
-    auto render = GetRenderNavigation();
-    if (!render) {
-        return "";
-    }
-    return render->GetSubTitle();
-}
-
-std::string NavigationComposedElement::GetNavigationToolBar() const
-{
-    auto render = GetRenderNavigation();
-    auto jsonValue = JsonUtil::Create(true);
-    if (!render) {
-        return "";
-    }
-    auto toolBarItem = render->GetToolBarItems();
-    if (!toolBarItem.empty()) {
-        auto jsonOptions = JsonUtil::CreateArray(true);
-        std::list<RefPtr<ToolBarItem>>::iterator iter;
-        int32_t i = 0;
-        for (iter = toolBarItem.begin(); iter != toolBarItem.end(); ++iter, i++) {
-            auto jsonToolBarItem = JsonUtil::CreateArray(true);
-            auto toolBarItem_ = *iter;
-            jsonToolBarItem->Put("value", toolBarItem_->value.c_str());
-            jsonToolBarItem->Put("icon", toolBarItem_->icon.c_str());
-            auto index_ = std::to_string(i);
-            jsonOptions->Put(index_.c_str(), jsonToolBarItem);
-        }
-        jsonValue->Put("items", jsonOptions);
-        return jsonValue->ToString();
-    }
+std::string NavigationComposedElement::GetNavigationTitle() const {
+  auto render = GetRenderNavigation();
+  if (!render) {
     return "";
+  }
+  return render->GetTitle();
 }
 
-std::string NavigationComposedElement::GetNavigationSubTitleMode() const
-{
-    auto node = GetInspectorNode(NavigationContainerElement::TypeId());
-    if (!node) {
-        return "NavigationTitleMode.Free";
+std::string NavigationComposedElement::GetNavigationSubTitle() const {
+  auto render = GetRenderNavigation();
+  if (!render) {
+    return "";
+  }
+  return render->GetSubTitle();
+}
+
+std::string NavigationComposedElement::GetNavigationToolBar() const {
+  auto render = GetRenderNavigation();
+  auto jsonValue = JsonUtil::Create(true);
+  if (!render) {
+    return "";
+  }
+  auto toolBarItem = render->GetToolBarItems();
+  if (!toolBarItem.empty()) {
+    auto jsonOptions = JsonUtil::CreateArray(true);
+    std::list<RefPtr<ToolBarItem>>::iterator iter;
+    int32_t i = 0;
+    for (iter = toolBarItem.begin(); iter != toolBarItem.end(); ++iter, i++) {
+      auto jsonToolBarItem = JsonUtil::CreateArray(true);
+      auto toolBarItem_ = *iter;
+      jsonToolBarItem->Put("value", toolBarItem_->value.c_str());
+      jsonToolBarItem->Put("icon", toolBarItem_->icon.c_str());
+      auto index_ = std::to_string(i);
+      jsonOptions->Put(index_.c_str(), jsonToolBarItem);
     }
-    auto renderNavigation = AceType::DynamicCast<RenderNavigationContainer>(node);
-    if (renderNavigation) {
-        if (renderNavigation->GetTitleMode() == NavigationTitleMode::MINI) {
-            return "NavigationTitleMode.Mini";
-        } else if (renderNavigation->GetTitleMode() == NavigationTitleMode::FREE) {
-            return "NavigationTitleMode.Free";
-        } else {
-            return "NavigationTitleMode.Full";
-        }
-    }
+    jsonValue->Put("items", jsonOptions);
+    return jsonValue->ToString();
+  }
+  return "";
+}
+
+std::string NavigationComposedElement::GetNavigationSubTitleMode() const {
+  auto node = GetInspectorNode(NavigationContainerElement::TypeId());
+  if (!node) {
     return "NavigationTitleMode.Free";
+  }
+  auto renderNavigation = AceType::DynamicCast<RenderNavigationContainer>(node);
+  if (renderNavigation) {
+    if (renderNavigation->GetTitleMode() == NavigationTitleMode::MINI) {
+      return "NavigationTitleMode.Mini";
+    } else if (renderNavigation->GetTitleMode() == NavigationTitleMode::FREE) {
+      return "NavigationTitleMode.Free";
+    } else {
+      return "NavigationTitleMode.Full";
+    }
+  }
+  return "NavigationTitleMode.Free";
 }
 
-bool NavigationComposedElement::GetHideNavigationBackButton() const
-{
-    auto render = GetRenderNavigation();
-    if (!render) {
-        return false;
-    }
-    return render->GetHideBackButton();
+bool NavigationComposedElement::GetHideNavigationBackButton() const {
+  auto render = GetRenderNavigation();
+  if (!render) {
+    return false;
+  }
+  return render->GetHideBackButton();
 }
 
-bool NavigationComposedElement::GetHideNavigationBar() const
-{
-    auto render = GetRenderNavigation();
-    if (!render) {
-        return false;
-    }
-    return render->GetHideNavigationBar();
+bool NavigationComposedElement::GetHideNavigationBar() const {
+  auto render = GetRenderNavigation();
+  if (!render) {
+    return false;
+  }
+  return render->GetHideNavigationBar();
 }
 
-bool NavigationComposedElement::GetNavigationHideToolBar() const
-{
-    auto render = GetRenderNavigation();
-    if (!render) {
-        return false;
-    }
-    return render->GetHideNavigationToolBar();
+bool NavigationComposedElement::GetNavigationHideToolBar() const {
+  auto render = GetRenderNavigation();
+  if (!render) {
+    return false;
+  }
+  return render->GetHideNavigationToolBar();
 }
 
-std::unique_ptr<JsonValue> NavigationComposedElement::GetMenus() const
-{
-    auto render = GetRenderNavigation();
-    auto menusArray = JsonUtil::CreateArray(true);
-    if (!render) {
-        return menusArray;
-    }
-    auto menuItems = render->GetMenuItems();
-    if (!menuItems.empty()) {
-        std::list<RefPtr<ToolBarItem>>::iterator iter;
-        int32_t i = 0;
-        for (iter = menuItems.begin(); iter != menuItems.end(); ++iter, i++) {
-            auto jsonMenusItem = JsonUtil::CreateArray(true);
-            auto menus = *iter;
-            jsonMenusItem->Put("value", menus->value.c_str());
-            jsonMenusItem->Put("icon", menus->icon.c_str());
-            auto index = std::to_string(i);
-            menusArray->Put(index.c_str(), jsonMenusItem);
-        }
-        return menusArray;
+std::unique_ptr<JsonValue> NavigationComposedElement::GetMenus() const {
+  auto render = GetRenderNavigation();
+  auto menusArray = JsonUtil::CreateArray(true);
+  if (!render) {
+    return menusArray;
+  }
+  auto menuItems = render->GetMenuItems();
+  if (!menuItems.empty()) {
+    std::list<RefPtr<ToolBarItem>>::iterator iter;
+    int32_t i = 0;
+    for (iter = menuItems.begin(); iter != menuItems.end(); ++iter, i++) {
+      auto jsonMenusItem = JsonUtil::CreateArray(true);
+      auto menus = *iter;
+      jsonMenusItem->Put("value", menus->value.c_str());
+      jsonMenusItem->Put("icon", menus->icon.c_str());
+      auto index = std::to_string(i);
+      menusArray->Put(index.c_str(), jsonMenusItem);
     }
     return menusArray;
+  }
+  return menusArray;
 }
 
-RefPtr<RenderNavigationContainer> NavigationComposedElement::GetRenderNavigation() const
-{
-    auto node = GetInspectorNode(NavigationContainerElement::TypeId());
-    if (!node) {
-        return nullptr;
-    }
-    return AceType::DynamicCast<RenderNavigationContainer>(node);
+RefPtr<RenderNavigationContainer>
+NavigationComposedElement::GetRenderNavigation() const {
+  auto node = GetInspectorNode(NavigationContainerElement::TypeId());
+  if (!node) {
+    return nullptr;
+  }
+  return AceType::DynamicCast<RenderNavigationContainer>(node);
 }
 
 } // namespace OHOS::Ace::V2

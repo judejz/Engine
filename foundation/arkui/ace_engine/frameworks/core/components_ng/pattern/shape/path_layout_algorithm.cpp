@@ -29,48 +29,49 @@ namespace {
 const Dimension DEFAULT_STROKE_WIDTH(1, DimensionUnit::PX);
 } // namespace
 
-std::optional<SizeF> PathLayoutAlgorithm::MeasureContent(
-    const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper)
-{
-    if (contentConstraint.selfIdealSize.IsValid()) {
-        return contentConstraint.selfIdealSize.ConvertToSizeT();
-    }
+std::optional<SizeF>
+PathLayoutAlgorithm::MeasureContent(const LayoutConstraintF &contentConstraint,
+                                    LayoutWrapper *layoutWrapper) {
+  if (contentConstraint.selfIdealSize.IsValid()) {
+    return contentConstraint.selfIdealSize.ConvertToSizeT();
+  }
 
-    auto host = layoutWrapper->GetHostNode();
-    CHECK_NULL_RETURN(host, std::nullopt);
-    auto paintProperty = host->GetPaintProperty<PathPaintProperty>();
-    CHECK_NULL_RETURN(paintProperty, std::nullopt);
-    if (propertiesFromAncestor_) {
-        paintProperty->UpdateShapeProperty(propertiesFromAncestor_);
-    }
+  auto host = layoutWrapper->GetHostNode();
+  CHECK_NULL_RETURN(host, std::nullopt);
+  auto paintProperty = host->GetPaintProperty<PathPaintProperty>();
+  CHECK_NULL_RETURN(paintProperty, std::nullopt);
+  if (propertiesFromAncestor_) {
+    paintProperty->UpdateShapeProperty(propertiesFromAncestor_);
+  }
 
-    auto pathCommands = paintProperty->GetCommandsValue("");
-    CHECK_NULL_RETURN(!pathCommands.empty(), SizeF());
+  auto pathCommands = paintProperty->GetCommandsValue("");
+  CHECK_NULL_RETURN(!pathCommands.empty(), SizeF());
 #ifndef USE_ROSEN_DRAWING
-    SkPath skPath;
-    bool ret = SkParsePath::FromSVGString(pathCommands.c_str(), &skPath);
-    CHECK_NULL_RETURN(ret, SizeF());
-    auto skRect = skPath.getBounds();
-    auto right = skRect.right();
-    auto bottom = skRect.bottom();
+  SkPath skPath;
+  bool ret = SkParsePath::FromSVGString(pathCommands.c_str(), &skPath);
+  CHECK_NULL_RETURN(ret, SizeF());
+  auto skRect = skPath.getBounds();
+  auto right = skRect.right();
+  auto bottom = skRect.bottom();
 #else
-    RSPath path;
-    bool ret = path.BuildFromSVGString(pathCommands.c_str());
-    CHECK_NULL_RETURN(ret, SizeF());
-    auto rect = path.GetBounds();
-    auto right = rect.GetRight();
-    auto bottom = rect.GetBottom();
+  RSPath path;
+  bool ret = path.BuildFromSVGString(pathCommands.c_str());
+  CHECK_NULL_RETURN(ret, SizeF());
+  auto rect = path.GetBounds();
+  auto right = rect.GetRight();
+  auto bottom = rect.GetBottom();
 #endif
-    if (NearZero(right) && NearZero(bottom)) {
-        return SizeF();
-    }
-    auto lineWidth = static_cast<float>(paintProperty->GetStrokeWidthValue(DEFAULT_STROKE_WIDTH).ConvertToPx());
-    if (NearZero(right)) {
-        right += lineWidth;
-    }
-    if (NearZero(bottom)) {
-        bottom += lineWidth;
-    }
-    return SizeF(right, bottom);
+  if (NearZero(right) && NearZero(bottom)) {
+    return SizeF();
+  }
+  auto lineWidth = static_cast<float>(
+      paintProperty->GetStrokeWidthValue(DEFAULT_STROKE_WIDTH).ConvertToPx());
+  if (NearZero(right)) {
+    right += lineWidth;
+  }
+  if (NearZero(bottom)) {
+    bottom += lineWidth;
+  }
+  return SizeF(right, bottom);
 }
 } // namespace OHOS::Ace::NG

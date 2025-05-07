@@ -16,15 +16,16 @@
 #ifndef PLUGINS_COMMON_EVENT_MANAGER_IOS_COMMON_EVENT_RECEIVER_H
 #define PLUGINS_COMMON_EVENT_MANAGER_IOS_COMMON_EVENT_RECEIVER_H
 
-#include <string>
 #include "inner_api/plugin_utils_napi.h"
 #include "plugin_utils.h"
+#include <string>
 
 namespace OHOS {
 namespace Plugin {
 class CommonEventReceiver {
 public:
-    static void ReceiveCommonEvent(std::string key, std::string action, std::string json);
+  static void ReceiveCommonEvent(std::string key, std::string action,
+                                 std::string json);
 };
 } // namespace Plugin
 } // namespace OHOS

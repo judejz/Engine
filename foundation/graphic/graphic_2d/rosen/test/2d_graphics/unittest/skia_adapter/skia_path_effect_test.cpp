@@ -13,10 +13,10 @@
  * limitations under the License.
  */
 
-#include <cstddef>
-#include "gtest/gtest.h"
-#include "skia_adapter/skia_path_effect.h"
 #include "effect/path_effect.h"
+#include "skia_adapter/skia_path_effect.h"
+#include "gtest/gtest.h"
+#include <cstddef>
 
 using namespace testing;
 using namespace testing::ext;
@@ -26,10 +26,10 @@ namespace Rosen {
 namespace Drawing {
 class SkiaPathEffectTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void SkiaPathEffectTest::SetUpTestCase() {}
@@ -43,13 +43,13 @@ void SkiaPathEffectTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaPathEffectTest, InitWithPathDash001, TestSize.Level1)
-{
-    Path path;
-    scalar advance = 12.0f;
-    scalar phase = 10.0f;
-    SkiaPathEffect skiaPathEffect;
-    skiaPathEffect.InitWithPathDash(path, advance, phase, PathDashStyle::TRANSLATE);
+HWTEST_F(SkiaPathEffectTest, InitWithPathDash001, TestSize.Level1) {
+  Path path;
+  scalar advance = 12.0f;
+  scalar phase = 10.0f;
+  SkiaPathEffect skiaPathEffect;
+  skiaPathEffect.InitWithPathDash(path, advance, phase,
+                                  PathDashStyle::TRANSLATE);
 }
 
 /**
@@ -58,14 +58,14 @@ HWTEST_F(SkiaPathEffectTest, InitWithPathDash001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaPathEffectTest, InitWithDiscrete001, TestSize.Level1)
-{
-    SkiaPathEffect skiaPathEffect;
-    skiaPathEffect.InitWithDiscrete(200, 3, 1); //200: egLength, 3: dev, 1: seedAssist
-    skiaPathEffect.SetSkPathEffect(nullptr);
-    skiaPathEffect.Serialize();
-    skiaPathEffect.Deserialize(nullptr);
-    EXPECT_TRUE(skiaPathEffect.GetPathEffect() == nullptr);
+HWTEST_F(SkiaPathEffectTest, InitWithDiscrete001, TestSize.Level1) {
+  SkiaPathEffect skiaPathEffect;
+  skiaPathEffect.InitWithDiscrete(200, 3,
+                                  1); // 200: egLength, 3: dev, 1: seedAssist
+  skiaPathEffect.SetSkPathEffect(nullptr);
+  skiaPathEffect.Serialize();
+  skiaPathEffect.Deserialize(nullptr);
+  EXPECT_TRUE(skiaPathEffect.GetPathEffect() == nullptr);
 }
 
 /**
@@ -74,10 +74,10 @@ HWTEST_F(SkiaPathEffectTest, InitWithDiscrete001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaPathEffectTest, InitWithDiscrete002, TestSize.Level1)
-{
-    SkiaPathEffect skiaPathEffect;
-    skiaPathEffect.InitWithDiscrete(200, 3, 1); //200: egLength, 3: dev, 1: seedAssist
+HWTEST_F(SkiaPathEffectTest, InitWithDiscrete002, TestSize.Level1) {
+  SkiaPathEffect skiaPathEffect;
+  skiaPathEffect.InitWithDiscrete(200, 3,
+                                  1); // 200: egLength, 3: dev, 1: seedAssist
 }
 
 /**
@@ -86,12 +86,11 @@ HWTEST_F(SkiaPathEffectTest, InitWithDiscrete002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaPathEffectTest, InitWithSum001, TestSize.Level1)
-{
-    auto pathEffect1 = PathEffect::CreateCornerPathEffect(10); // 10: radius
-    auto pathEffect2 = PathEffect::CreateCornerPathEffect(10); // 10: radius
-    SkiaPathEffect skiaPathEffect3;
-    skiaPathEffect3.InitWithSum(*pathEffect1, *pathEffect2);
+HWTEST_F(SkiaPathEffectTest, InitWithSum001, TestSize.Level1) {
+  auto pathEffect1 = PathEffect::CreateCornerPathEffect(10); // 10: radius
+  auto pathEffect2 = PathEffect::CreateCornerPathEffect(10); // 10: radius
+  SkiaPathEffect skiaPathEffect3;
+  skiaPathEffect3.InitWithSum(*pathEffect1, *pathEffect2);
 }
 
 /**
@@ -100,12 +99,11 @@ HWTEST_F(SkiaPathEffectTest, InitWithSum001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaPathEffectTest, InitWithCompose001, TestSize.Level1)
-{
-    auto pathEffect1 = PathEffect::CreateCornerPathEffect(10); // 10: radius
-    auto pathEffect2 = PathEffect::CreateCornerPathEffect(10); // 10: radius
-    SkiaPathEffect skiaPathEffect3;
-    skiaPathEffect3.InitWithCompose(*pathEffect1, *pathEffect2);
+HWTEST_F(SkiaPathEffectTest, InitWithCompose001, TestSize.Level1) {
+  auto pathEffect1 = PathEffect::CreateCornerPathEffect(10); // 10: radius
+  auto pathEffect2 = PathEffect::CreateCornerPathEffect(10); // 10: radius
+  SkiaPathEffect skiaPathEffect3;
+  skiaPathEffect3.InitWithCompose(*pathEffect1, *pathEffect2);
 }
 } // namespace Drawing
 } // namespace Rosen

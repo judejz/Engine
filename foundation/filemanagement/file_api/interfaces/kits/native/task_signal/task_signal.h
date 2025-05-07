@@ -16,9 +16,9 @@
 #ifndef FILEMANAGEMENT_FILE_API_TASK_SIGNAL_H
 #define FILEMANAGEMENT_FILE_API_TASK_SIGNAL_H
 
-#include <unistd.h>
 #include <memory>
 #include <string>
+#include <unistd.h>
 
 #include "task_signal_listener.h"
 
@@ -27,21 +27,23 @@ namespace DistributedFS {
 namespace ModuleTaskSignal {
 class TaskSignal {
 public:
-    TaskSignal() = default;
-    ~TaskSignal() = default;
-    int32_t Cancel();
-    bool IsCanceled();
-    bool CheckCancelIfNeed(const std::string &path);
-    void OnCancel();
-    void SetTaskSignalListener(TaskSignalListener *signalListener);
-    void MarkRemoteTask();
-    void SetFileInfoOfRemoteTask(const std::string &sessionName, const std::string &filePath);
-    std::atomic_bool needCancel_{ false };
-    std::atomic_bool remoteTask_{ false };
-    std::string sessionName_ = std::string("");
-    std::string filePath_ = std::string("");
+  TaskSignal() = default;
+  ~TaskSignal() = default;
+  int32_t Cancel();
+  bool IsCanceled();
+  bool CheckCancelIfNeed(const std::string &path);
+  void OnCancel();
+  void SetTaskSignalListener(TaskSignalListener *signalListener);
+  void MarkRemoteTask();
+  void SetFileInfoOfRemoteTask(const std::string &sessionName,
+                               const std::string &filePath);
+  std::atomic_bool needCancel_{false};
+  std::atomic_bool remoteTask_{false};
+  std::string sessionName_ = std::string("");
+  std::string filePath_ = std::string("");
+
 private:
-    TaskSignalListener *signalListener_;
+  TaskSignalListener *signalListener_;
 };
 } // namespace ModuleTaskSignal
 } // namespace DistributedFS

@@ -25,38 +25,34 @@
 #include "core/components_ng/layout/layout_wrapper.h"
 namespace OHOS::Ace::NG {
 class ACE_EXPORT DotIndicatorLayoutAlgorithm : public LayoutAlgorithm {
-    DECLARE_ACE_TYPE(DotIndicatorLayoutAlgorithm, LayoutAlgorithm);
+  DECLARE_ACE_TYPE(DotIndicatorLayoutAlgorithm, LayoutAlgorithm);
 
 public:
-    DotIndicatorLayoutAlgorithm() = default;
-    ~DotIndicatorLayoutAlgorithm() override = default;
+  DotIndicatorLayoutAlgorithm() = default;
+  ~DotIndicatorLayoutAlgorithm() override = default;
 
-    void OnReset() override {}
-    void Measure(LayoutWrapper* layoutWrapper) override;
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  void OnReset() override {}
+  void Measure(LayoutWrapper *layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
-    void SetIsHoverOrPress(bool isHoverOrPress)
-    {
-        isHoverOrPress_ = isHoverOrPress;
-    }
+  void SetIsHoverOrPress(bool isHoverOrPress) {
+    isHoverOrPress_ = isHoverOrPress;
+  }
 
-    void SetHoverPoint(const PointF& hoverPoint)
-    {
-        hoverPoint_ = hoverPoint;
-    }
+  void SetHoverPoint(const PointF &hoverPoint) { hoverPoint_ = hoverPoint; }
 
-    void SetIndicatorDisplayCount(int32_t indicatorDisplayCount)
-    {
-        indicatorDisplayCount_ = indicatorDisplayCount;
-    }
+  void SetIndicatorDisplayCount(int32_t indicatorDisplayCount) {
+    indicatorDisplayCount_ = indicatorDisplayCount;
+  }
 
 private:
-    static double GetValidEdgeLength(float swiperLength, float indicatorLength, const Dimension& edge);
-    float indicatorWidth_ = 0.0f;
-    float indicatorHeight_ = 0.0f;
-    bool isHoverOrPress_ = false;
-    PointF hoverPoint_;
-    int32_t indicatorDisplayCount_ = 0;
+  static double GetValidEdgeLength(float swiperLength, float indicatorLength,
+                                   const Dimension &edge);
+  float indicatorWidth_ = 0.0f;
+  float indicatorHeight_ = 0.0f;
+  bool isHoverOrPress_ = false;
+  PointF hoverPoint_;
+  int32_t indicatorDisplayCount_ = 0;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SWIPER_INDICATOR_DOT_INDICATOR_LAYOUT_ALGORITHM_H

@@ -19,38 +19,38 @@
 
 namespace OHOS {
 namespace Rosen {
-bool RenderBackendUtils::RenderBackendUtils::IsValidFrame(const std::shared_ptr<RSRenderSurfaceFrame>& frame)
-{
-    if (frame == nullptr) {
-        LOGE("Frame is nullptr");
-        return false;
-    }
-    std::shared_ptr<FrameConfig> frameConfig = frame->frameConfig;
-    if (frameConfig == nullptr) {
-        LOGE("FrameConfig is nullptr");
-        return false;
-    }
-    std::shared_ptr<SurfaceConfig> surfaceConfig = frame->surfaceConfig;
-    if (surfaceConfig == nullptr) {
-        LOGE("SurfaceConfig is nullptr");
-        return false;
-    }
-    std::shared_ptr<EGLState> eglState = frame->eglState;
-    if (eglState == nullptr) {
-        LOGE("EGLState is nullptr");
-        return false;
-    }
+bool RenderBackendUtils::RenderBackendUtils::IsValidFrame(
+    const std::shared_ptr<RSRenderSurfaceFrame> &frame) {
+  if (frame == nullptr) {
+    LOGE("Frame is nullptr");
+    return false;
+  }
+  std::shared_ptr<FrameConfig> frameConfig = frame->frameConfig;
+  if (frameConfig == nullptr) {
+    LOGE("FrameConfig is nullptr");
+    return false;
+  }
+  std::shared_ptr<SurfaceConfig> surfaceConfig = frame->surfaceConfig;
+  if (surfaceConfig == nullptr) {
+    LOGE("SurfaceConfig is nullptr");
+    return false;
+  }
+  std::shared_ptr<EGLState> eglState = frame->eglState;
+  if (eglState == nullptr) {
+    LOGE("EGLState is nullptr");
+    return false;
+  }
 #ifdef RS_ENABLE_VK
-    if (RSSystemProperties::GetGpuApiType() == GpuApiType::VULKAN ||
-        RSSystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        VulkanState* vulkanState = frame->vulkanState;
-        if (vulkanState == nullptr) {
-            LOGE("VulkanState is nullptr");
-            return false;
-        }
+  if (RSSystemProperties::GetGpuApiType() == GpuApiType::VULKAN ||
+      RSSystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+    VulkanState *vulkanState = frame->vulkanState;
+    if (vulkanState == nullptr) {
+      LOGE("VulkanState is nullptr");
+      return false;
     }
+  }
 #endif
-    return true;
+  return true;
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

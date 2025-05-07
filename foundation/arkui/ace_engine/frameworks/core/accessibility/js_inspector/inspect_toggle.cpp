@@ -18,43 +18,43 @@
 #include "frameworks/bridge/common/utils/utils.h"
 
 namespace OHOS::Ace::Framework {
-InspectToggle::InspectToggle(NodeId nodeId, const std::string& nodeName) : InspectNode(nodeId, nodeName) {}
+InspectToggle::InspectToggle(NodeId nodeId, const std::string &nodeName)
+    : InspectNode(nodeId, nodeName) {}
 
-void InspectToggle::PackAttrAndStyle()
-{
-    // add for the attrs
-    attrs_.insert(std::make_pair("checked", "false"));
-    attrs_.insert(std::make_pair("disabled", "false"));
-    attrs_.insert(std::make_pair("focusable", "false"));
+void InspectToggle::PackAttrAndStyle() {
+  // add for the attrs
+  attrs_.insert(std::make_pair("checked", "false"));
+  attrs_.insert(std::make_pair("disabled", "false"));
+  attrs_.insert(std::make_pair("focusable", "false"));
 
-    // add for the styles
-    DeviceType deviceType = SystemProperties::GetDeviceType();
-    if (deviceType == DeviceType::PHONE) {
-        styles_.insert(std::make_pair("color", "#ff007dff"));
-        styles_.insert(std::make_pair("font-size", "16px"));
-    } else if (deviceType == DeviceType::TV) {
-        styles_.insert(std::make_pair("color", "#e5ffffff"));
-        styles_.insert(std::make_pair("font-size", "18px"));
-    } else if (deviceType == DeviceType::WATCH) {
-        styles_.insert(std::make_pair("color", "#ff45a5ff"));
-        styles_.insert(std::make_pair("font-size", "16px"));
-    }
-    styles_.insert(std::make_pair("allow-scale", "true"));
-    styles_.insert(std::make_pair("font-style", "normal"));
-    styles_.insert(std::make_pair("font-weight", "normal"));
-    styles_.insert(std::make_pair("font-family", "sans-serif"));
-    styles_.erase("border");
-    styles_.erase("border-left-style");
-    styles_.erase("border-top-style");
-    styles_.erase("border-right-style");
-    styles_.erase("border-bottom-style");
-    styles_.erase("border-left-width");
-    styles_.erase("border-top-width");
-    styles_.erase("border-right-width");
-    styles_.erase("border-bottom-width");
-    styles_.erase("border-left-color");
-    styles_.erase("border-top-color");
-    styles_.erase("border-right-color");
-    styles_.erase("border-bottom-color");
+  // add for the styles
+  DeviceType deviceType = SystemProperties::GetDeviceType();
+  if (deviceType == DeviceType::PHONE) {
+    styles_.insert(std::make_pair("color", "#ff007dff"));
+    styles_.insert(std::make_pair("font-size", "16px"));
+  } else if (deviceType == DeviceType::TV) {
+    styles_.insert(std::make_pair("color", "#e5ffffff"));
+    styles_.insert(std::make_pair("font-size", "18px"));
+  } else if (deviceType == DeviceType::WATCH) {
+    styles_.insert(std::make_pair("color", "#ff45a5ff"));
+    styles_.insert(std::make_pair("font-size", "16px"));
+  }
+  styles_.insert(std::make_pair("allow-scale", "true"));
+  styles_.insert(std::make_pair("font-style", "normal"));
+  styles_.insert(std::make_pair("font-weight", "normal"));
+  styles_.insert(std::make_pair("font-family", "sans-serif"));
+  styles_.erase("border");
+  styles_.erase("border-left-style");
+  styles_.erase("border-top-style");
+  styles_.erase("border-right-style");
+  styles_.erase("border-bottom-style");
+  styles_.erase("border-left-width");
+  styles_.erase("border-top-width");
+  styles_.erase("border-right-width");
+  styles_.erase("border-bottom-width");
+  styles_.erase("border-left-color");
+  styles_.erase("border-top-color");
+  styles_.erase("border-right-color");
+  styles_.erase("border-bottom-color");
 }
 } // namespace OHOS::Ace::Framework

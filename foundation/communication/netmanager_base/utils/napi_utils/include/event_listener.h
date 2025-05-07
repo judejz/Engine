@@ -16,8 +16,8 @@
 #ifndef COMMUNICATIONNETMANAGER_BASE_EVENT_LISTENER_H
 #define COMMUNICATIONNETMANAGER_BASE_EVENT_LISTENER_H
 
-#include <iosfwd>
 #include <cstddef>
+#include <iosfwd>
 #include <string>
 
 #include <napi/native_api.h>
@@ -27,28 +27,30 @@ namespace OHOS {
 namespace NetManagerStandard {
 class EventListener {
 public:
-    EventListener() = delete;
-    EventListener(const EventListener &listener);
-    EventListener(napi_env env, std::string type, napi_value callback, bool once, bool asyncCallback);
-    ~EventListener();
+  EventListener() = delete;
+  EventListener(const EventListener &listener);
+  EventListener(napi_env env, std::string type, napi_value callback, bool once,
+                bool asyncCallback);
+  ~EventListener();
 
-    void Emit(const std::string &eventType, size_t argc, napi_value *argv) const;
-    void EmitByUv(const std::string &type, void *data, void(handler)(uv_work_t *, int status)) const;
-    [[nodiscard]] bool Match(const std::string &type, napi_value callback) const;
-    [[nodiscard]] bool MatchOnce(const std::string &type) const;
-    [[nodiscard]] bool MatchType(const std::string &type) const;
-    [[nodiscard]] bool IsAsyncCallback() const;
-    [[nodiscard]] napi_env GetEnv() const;
-    [[nodiscard]] napi_ref GetCallbackRef() const;
+  void Emit(const std::string &eventType, size_t argc, napi_value *argv) const;
+  void EmitByUv(const std::string &type, void *data,
+                void(handler)(uv_work_t *, int status)) const;
+  [[nodiscard]] bool Match(const std::string &type, napi_value callback) const;
+  [[nodiscard]] bool MatchOnce(const std::string &type) const;
+  [[nodiscard]] bool MatchType(const std::string &type) const;
+  [[nodiscard]] bool IsAsyncCallback() const;
+  [[nodiscard]] napi_env GetEnv() const;
+  [[nodiscard]] napi_ref GetCallbackRef() const;
 
-    EventListener &operator=(const EventListener &listener);
+  EventListener &operator=(const EventListener &listener);
 
 private:
-    napi_env env_;
-    std::string type_;
-    napi_ref callbackRef_;
-    bool once_;
-    bool asyncCallback_;
+  napi_env env_;
+  std::string type_;
+  napi_ref callbackRef_;
+  bool once_;
+  bool asyncCallback_;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

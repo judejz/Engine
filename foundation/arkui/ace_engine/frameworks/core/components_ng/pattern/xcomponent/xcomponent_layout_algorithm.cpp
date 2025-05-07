@@ -20,43 +20,47 @@
 
 namespace OHOS::Ace::NG {
 std::optional<SizeF> XComponentLayoutAlgorithm::MeasureContent(
-    const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper)
-{
-    auto layoutProperty = DynamicCast<XComponentLayoutProperty>(layoutWrapper->GetLayoutProperty());
-    auto xcomponentType = layoutProperty->GetXComponentType().value_or(XComponentType::SURFACE);
-    if (xcomponentType == XComponentType::COMPONENT) {
-        return LayoutAlgorithm::MeasureContent(contentConstraint, layoutWrapper);
-    }
-    if (contentConstraint.selfIdealSize.IsValid()) {
-        return contentConstraint.selfIdealSize.ConvertToSizeT();
-    }
-    return contentConstraint.maxSize;
+    const LayoutConstraintF &contentConstraint, LayoutWrapper *layoutWrapper) {
+  auto layoutProperty =
+      DynamicCast<XComponentLayoutProperty>(layoutWrapper->GetLayoutProperty());
+  auto xcomponentType =
+      layoutProperty->GetXComponentType().value_or(XComponentType::SURFACE);
+  if (xcomponentType == XComponentType::COMPONENT) {
+    return LayoutAlgorithm::MeasureContent(contentConstraint, layoutWrapper);
+  }
+  if (contentConstraint.selfIdealSize.IsValid()) {
+    return contentConstraint.selfIdealSize.ConvertToSizeT();
+  }
+  return contentConstraint.maxSize;
 }
 
-void XComponentLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
-{
-    auto layoutProperty = DynamicCast<XComponentLayoutProperty>(layoutWrapper->GetLayoutProperty());
-    auto xcomponentType = layoutProperty->GetXComponentType().value_or(XComponentType::SURFACE);
-    if (xcomponentType == XComponentType::COMPONENT) {
-        LinearLayoutUtils::Measure(layoutWrapper, true);
-    } else {
-        BoxLayoutAlgorithm::Measure(layoutWrapper);
-    }
+void XComponentLayoutAlgorithm::Measure(LayoutWrapper *layoutWrapper) {
+  auto layoutProperty =
+      DynamicCast<XComponentLayoutProperty>(layoutWrapper->GetLayoutProperty());
+  auto xcomponentType =
+      layoutProperty->GetXComponentType().value_or(XComponentType::SURFACE);
+  if (xcomponentType == XComponentType::COMPONENT) {
+    LinearLayoutUtils::Measure(layoutWrapper, true);
+  } else {
+    BoxLayoutAlgorithm::Measure(layoutWrapper);
+  }
 }
 
-void XComponentLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
-{
-    auto layoutProperty = DynamicCast<XComponentLayoutProperty>(layoutWrapper->GetLayoutProperty());
-    auto xcomponentType = layoutProperty->GetXComponentType().value_or(XComponentType::SURFACE);
-    if (xcomponentType == XComponentType::COMPONENT) {
-        LinearLayoutUtils::Layout(layoutWrapper, true, FlexAlign::CENTER, FlexAlign::FLEX_START);
-        auto children = layoutWrapper->GetAllChildrenWithBuild();
-        for (auto&& child : children) {
-            child->Layout();
-        }
-    } else {
-        BoxLayoutAlgorithm::Layout(layoutWrapper);
+void XComponentLayoutAlgorithm::Layout(LayoutWrapper *layoutWrapper) {
+  auto layoutProperty =
+      DynamicCast<XComponentLayoutProperty>(layoutWrapper->GetLayoutProperty());
+  auto xcomponentType =
+      layoutProperty->GetXComponentType().value_or(XComponentType::SURFACE);
+  if (xcomponentType == XComponentType::COMPONENT) {
+    LinearLayoutUtils::Layout(layoutWrapper, true, FlexAlign::CENTER,
+                              FlexAlign::FLEX_START);
+    auto children = layoutWrapper->GetAllChildrenWithBuild();
+    for (auto &&child : children) {
+      child->Layout();
     }
+  } else {
+    BoxLayoutAlgorithm::Layout(layoutWrapper);
+  }
 }
 
 } // namespace OHOS::Ace::NG

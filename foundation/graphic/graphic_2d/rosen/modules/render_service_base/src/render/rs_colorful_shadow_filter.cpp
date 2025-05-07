@@ -21,40 +21,41 @@
 
 namespace OHOS {
 namespace Rosen {
-RSColorfulShadowFilter::RSColorfulShadowFilter(float blurRadius, float offsetX, float offsetY)
-    : RSForegroundEffectFilter(blurRadius), blurRadius_(blurRadius), offsetX_(offsetX), offsetY_(offsetY)
-{
-    type_ = FilterType::COLORFUL_SHADOW;
-    hash_ = SkOpts::hash(&type_, sizeof(type_), 0);
+RSColorfulShadowFilter::RSColorfulShadowFilter(float blurRadius, float offsetX,
+                                               float offsetY)
+    : RSForegroundEffectFilter(blurRadius), blurRadius_(blurRadius),
+      offsetX_(offsetX), offsetY_(offsetY) {
+  type_ = FilterType::COLORFUL_SHADOW;
+  hash_ = SkOpts::hash(&type_, sizeof(type_), 0);
 }
 
-std::string RSColorfulShadowFilter::GetDescription()
-{
-    return "RSColorfulShadowFilter " + std::to_string(blurRadius_);
+std::string RSColorfulShadowFilter::GetDescription() {
+  return "RSColorfulShadowFilter " + std::to_string(blurRadius_);
 }
 
-bool RSColorfulShadowFilter::IsValid() const
-{
-    constexpr float epsilon = 0.999f;  // if blur radius less than 1, do not need to draw
-    return blurRadius_ > epsilon;
+bool RSColorfulShadowFilter::IsValid() const {
+  constexpr float epsilon =
+      0.999f; // if blur radius less than 1, do not need to draw
+  return blurRadius_ > epsilon;
 }
 
-void RSColorfulShadowFilter::DrawImageRect(Drawing::Canvas &canvas, const std::shared_ptr<Drawing::Image> &image,
-    const Drawing::Rect &src, const Drawing::Rect &dst) const
-{
-    if (image == nullptr) {
-        ROSEN_LOGE("RSColorfulShadowFilter::DrawImageRect error");
-        return;
-    }
+void RSColorfulShadowFilter::DrawImageRect(
+    Drawing::Canvas &canvas, const std::shared_ptr<Drawing::Image> &image,
+    const Drawing::Rect &src, const Drawing::Rect &dst) const {
+  if (image == nullptr) {
+    ROSEN_LOGE("RSColorfulShadowFilter::DrawImageRect error");
+    return;
+  }
 
-    // draw blur image
-    canvas.Translate(offsetX_, offsetY_);
-    RSForegroundEffectFilter::DrawImageRect(canvas, image, src, dst);
-    canvas.Translate(-offsetX_, -offsetY_);
+  // draw blur image
+  canvas.Translate(offsetX_, offsetY_);
+  RSForegroundEffectFilter::DrawImageRect(canvas, image, src, dst);
+  canvas.Translate(-offsetX_, -offsetY_);
 
-    // draw clear image
-    auto samplingOptions = Drawing::SamplingOptions(Drawing::FilterMode::LINEAR, Drawing::MipmapMode::LINEAR);
-    canvas.DrawImage(*image, 0.f, 0.f, samplingOptions);
+  // draw clear image
+  auto samplingOptions = Drawing::SamplingOptions(Drawing::FilterMode::LINEAR,
+                                                  Drawing::MipmapMode::LINEAR);
+  canvas.DrawImage(*image, 0.f, 0.f, samplingOptions);
 }
-}  // namespace Rosen
-}  // namespace OHOS
+} // namespace Rosen
+} // namespace OHOS

@@ -19,9 +19,8 @@
 
 namespace OHOS::Ace {
 
-RefPtr<RenderNode> ChartComponent::CreateRenderNode()
-{
-    return RenderChart::Create();
+RefPtr<RenderNode> ChartComponent::CreateRenderNode() {
+  return RenderChart::Create();
 }
 
 } // namespace OHOS::Ace

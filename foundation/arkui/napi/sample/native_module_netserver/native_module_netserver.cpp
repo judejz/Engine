@@ -26,13 +26,12 @@ static napi_module netServerModule = {
     .nm_filename = nullptr,
     .nm_register_func = NetServer::Export,
     .nm_modname = "netserver",
-    .nm_priv = ((void*)0),
-    .reserved = { 0 },
+    .nm_priv = ((void *)0),
+    .reserved = {0},
 };
 /*
  * module register
  */
-extern "C" __attribute__((constructor)) void Register()
-{
-    napi_module_register(&netServerModule);
+extern "C" __attribute__((constructor)) void Register() {
+  napi_module_register(&netServerModule);
 }

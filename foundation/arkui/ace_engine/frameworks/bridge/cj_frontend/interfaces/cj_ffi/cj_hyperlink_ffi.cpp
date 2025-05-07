@@ -20,16 +20,12 @@
 using namespace OHOS::Ace;
 
 extern "C" {
-void FfiOHOSAceFrameworkHyperlinkCreate(const char* address, const char* content)
-{
-    HyperlinkModel::GetInstance()->Create(address, content);
+void FfiOHOSAceFrameworkHyperlinkCreate(const char *address,
+                                        const char *content) {
+  HyperlinkModel::GetInstance()->Create(address, content);
 }
-void FfiOHOSAceFrameworkHyperlinkColor(uint32_t color)
-{
-    HyperlinkModel::GetInstance()->SetColor(Color(color));
+void FfiOHOSAceFrameworkHyperlinkColor(uint32_t color) {
+  HyperlinkModel::GetInstance()->SetColor(Color(color));
 }
-void FfiOHOSAceFrameworkHyperlinkPop()
-{
-    HyperlinkModel::GetInstance()->Pop();
-}
+void FfiOHOSAceFrameworkHyperlinkPop() { HyperlinkModel::GetInstance()->Pop(); }
 }

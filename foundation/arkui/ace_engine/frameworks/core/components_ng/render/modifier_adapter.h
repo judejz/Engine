@@ -16,21 +16,21 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_MODIFIER_ADAPTER_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_MODIFIER_ADAPTER_H
 
-#include <cstdint>
 #include "base/memory/referenced.h"
 #include "base/utils/macros.h"
 #include "base/utils/noncopyable.h"
+#include <cstdint>
 
 namespace OHOS::Ace::NG {
 
 class ACE_FORCE_EXPORT ModifierAdapter final {
 public:
-    ModifierAdapter() = delete;
-    ~ModifierAdapter() = delete;
-    static void RemoveModifier(int32_t modifierId);
+  ModifierAdapter() = delete;
+  ~ModifierAdapter() = delete;
+  static void RemoveModifier(int32_t modifierId);
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(ModifierAdapter);
+  ACE_DISALLOW_COPY_AND_MOVE(ModifierAdapter);
 };
 
 } // namespace OHOS::Ace::NG

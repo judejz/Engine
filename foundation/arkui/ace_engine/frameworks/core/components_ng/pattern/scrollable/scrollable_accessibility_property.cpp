@@ -20,12 +20,11 @@
 #include "core/components_ng/pattern/scrollable/scrollable_pattern.h"
 
 namespace OHOS::Ace::NG {
-float ScrollableAccessibilityProperty::GetScrollOffSet() const
-{
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, 0.0f);
-    auto pattern = frameNode->GetPattern<ScrollablePattern>();
-    CHECK_NULL_RETURN(pattern, 0.0f);
-    return pattern->GetTotalOffset();
+float ScrollableAccessibilityProperty::GetScrollOffSet() const {
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, 0.0f);
+  auto pattern = frameNode->GetPattern<ScrollablePattern>();
+  CHECK_NULL_RETURN(pattern, 0.0f);
+  return pattern->GetTotalOffset();
 }
 } // namespace OHOS::Ace::NG

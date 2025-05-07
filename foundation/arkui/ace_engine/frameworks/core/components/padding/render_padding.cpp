@@ -19,46 +19,46 @@
 
 namespace OHOS::Ace {
 
-RefPtr<RenderNode> RenderPadding::Create()
-{
-    return AceType::MakeRefPtr<RenderPadding>();
+RefPtr<RenderNode> RenderPadding::Create() {
+  return AceType::MakeRefPtr<RenderPadding>();
 }
 
-void RenderPadding::Update(const RefPtr<Component>& component)
-{
-    const RefPtr<PaddingComponent> padding = AceType::DynamicCast<PaddingComponent>(component);
-    if (!padding) {
-        return;
-    }
-    padding_ = padding->GetPadding();
-    MarkNeedLayout();
+void RenderPadding::Update(const RefPtr<Component> &component) {
+  const RefPtr<PaddingComponent> padding =
+      AceType::DynamicCast<PaddingComponent>(component);
+  if (!padding) {
+    return;
+  }
+  padding_ = padding->GetPadding();
+  MarkNeedLayout();
 }
 
-void RenderPadding::PerformLayout()
-{
-    auto width = NormalizePercentToPx(padding_.Left(), false) + NormalizePercentToPx(padding_.Right(), false);
-    auto height = NormalizePercentToPx(padding_.Top(), true) + NormalizePercentToPx(padding_.Bottom(), true);
-    auto left = NormalizePercentToPx(padding_.Left(), false);
-    auto top = NormalizePercentToPx(padding_.Top(), true);
-    auto layoutSize = Size(width, height);
-    if (!GetChildren().empty()) {
-        auto child = GetChildren().front();
-        LayoutParam innerLayout;
-        Size maxLayoutSize = GetLayoutParam().GetMaxSize() - layoutSize;
-        Size minLayoutSize = GetLayoutParam().GetMinSize() - layoutSize;
-        if (maxLayoutSize.IsValid()) {
-            // set child's constraints and layout child.
-            innerLayout.SetMaxSize(maxLayoutSize);
-            innerLayout.SetMinSize(minLayoutSize);
-            child->Layout(innerLayout);
+void RenderPadding::PerformLayout() {
+  auto width = NormalizePercentToPx(padding_.Left(), false) +
+               NormalizePercentToPx(padding_.Right(), false);
+  auto height = NormalizePercentToPx(padding_.Top(), true) +
+                NormalizePercentToPx(padding_.Bottom(), true);
+  auto left = NormalizePercentToPx(padding_.Left(), false);
+  auto top = NormalizePercentToPx(padding_.Top(), true);
+  auto layoutSize = Size(width, height);
+  if (!GetChildren().empty()) {
+    auto child = GetChildren().front();
+    LayoutParam innerLayout;
+    Size maxLayoutSize = GetLayoutParam().GetMaxSize() - layoutSize;
+    Size minLayoutSize = GetLayoutParam().GetMinSize() - layoutSize;
+    if (maxLayoutSize.IsValid()) {
+      // set child's constraints and layout child.
+      innerLayout.SetMaxSize(maxLayoutSize);
+      innerLayout.SetMinSize(minLayoutSize);
+      child->Layout(innerLayout);
 
-            // set position of child.
-            child->SetPosition(Offset(left, top));
+      // set position of child.
+      child->SetPosition(Offset(left, top));
 
-            layoutSize += child->GetLayoutSize();
-        }
+      layoutSize += child->GetLayoutSize();
     }
-    SetLayoutSize(layoutSize);
+  }
+  SetLayoutSize(layoutSize);
 }
 
 } // namespace OHOS::Ace

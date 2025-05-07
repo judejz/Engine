@@ -21,27 +21,19 @@
 
 namespace {
 constexpr auto ERROR_BUF_SIZE = 255;
-static char g_dlError[ERROR_BUF_SIZE] {0};
-}
+static char g_dlError[ERROR_BUF_SIZE]{0};
+} // namespace
 
 extern "C" {
-void* DynamicLoadLibrary(const char* dlPath, unsigned int mode)
-{
-    return LoadLibraryA(dlPath);
+void *DynamicLoadLibrary(const char *dlPath, unsigned int mode) {
+  return LoadLibraryA(dlPath);
 }
 
-void* DynamicFindSymbol(void* so, const char* symbol)
-{
-    return (void*)GetProcAddress((HMODULE)so, symbol);
+void *DynamicFindSymbol(void *so, const char *symbol) {
+  return (void *)GetProcAddress((HMODULE)so, symbol);
 }
 
-void DynamicFreeLibrary(void* so)
-{
-    (void)FreeLibrary((HMODULE)so);
-}
+void DynamicFreeLibrary(void *so) { (void)FreeLibrary((HMODULE)so); }
 
-const char* DynamicGetError()
-{
-    return g_dlError;
-}
+const char *DynamicGetError() { return g_dlError; }
 }

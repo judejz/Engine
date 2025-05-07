@@ -22,87 +22,90 @@
 
 namespace OHOS::Ace {
 
-void DialogTweenElement::PerformBuild()
-{
-    RefPtr<DialogTweenComponent> dialogTween = AceType::DynamicCast<DialogTweenComponent>(component_);
-    if (!dialogTween) {
-        return;
-    }
-    const auto& child = children_.empty() ? nullptr : children_.front();
-    UpdateChild(child, dialogTween->GetChild());
-    auto animator = dialogTween->GetAnimator();
-    if (!animator) {
-        return;
-    }
-    auto transitionElement = AceType::DynamicCast<TransitionElement>(GetChildren().front());
-    if (!transitionElement) {
-        return;
-    }
-    auto renderDialogTween = AceType::DynamicCast<RenderDialogTween>(renderNode_);
-    animator->AddStartListener([weakDialog = AceType::WeakClaim(AceType::RawPtr(renderDialogTween))] {
+void DialogTweenElement::PerformBuild() {
+  RefPtr<DialogTweenComponent> dialogTween =
+      AceType::DynamicCast<DialogTweenComponent>(component_);
+  if (!dialogTween) {
+    return;
+  }
+  const auto &child = children_.empty() ? nullptr : children_.front();
+  UpdateChild(child, dialogTween->GetChild());
+  auto animator = dialogTween->GetAnimator();
+  if (!animator) {
+    return;
+  }
+  auto transitionElement =
+      AceType::DynamicCast<TransitionElement>(GetChildren().front());
+  if (!transitionElement) {
+    return;
+  }
+  auto renderDialogTween = AceType::DynamicCast<RenderDialogTween>(renderNode_);
+  animator->AddStartListener(
+      [weakDialog = AceType::WeakClaim(AceType::RawPtr(renderDialogTween))] {
         auto renderDialogTween = weakDialog.Upgrade();
         if (renderDialogTween) {
-            renderDialogTween->SetDisableTouchEvent(true);
+          renderDialogTween->SetDisableTouchEvent(true);
         }
-    });
-    animator->AddStopListener([weakDialog = AceType::WeakClaim(AceType::RawPtr(renderDialogTween)),
-                                  weakTransition = AceType::WeakClaim(AceType::RawPtr(transitionElement)),
-                                  weakController = WeakClaim(RawPtr(animator))] {
+      });
+  animator->AddStopListener(
+      [weakDialog = AceType::WeakClaim(AceType::RawPtr(renderDialogTween)),
+       weakTransition = AceType::WeakClaim(AceType::RawPtr(transitionElement)),
+       weakController = WeakClaim(RawPtr(animator))] {
         auto renderDialogTween = weakDialog.Upgrade();
         if (renderDialogTween) {
-            renderDialogTween->SetDisableTouchEvent(false);
+          renderDialogTween->SetDisableTouchEvent(false);
         }
         auto transitionElement = weakTransition.Upgrade();
         if (transitionElement) {
-            auto animator = weakController.Upgrade();
-            if (animator) {
-                animator->ClearInterpolators();
-            }
-            transitionElement->SwitchTransitionOption(TransitionOptionType::TRANSITION_OUT, true);
+          auto animator = weakController.Upgrade();
+          if (animator) {
+            animator->ClearInterpolators();
+          }
+          transitionElement->SwitchTransitionOption(
+              TransitionOptionType::TRANSITION_OUT, true);
         }
-    });
+      });
 
-    transitionElement->SetController(animator);
-    transitionElement->SwitchTransitionOption(TransitionOptionType::TRANSITION_IN, true);
-    RequestFocusImmediately();
+  transitionElement->SetController(animator);
+  transitionElement->SwitchTransitionOption(TransitionOptionType::TRANSITION_IN,
+                                            true);
+  RequestFocusImmediately();
 }
 
-void DialogTweenElement::OnFocus()
-{
-    LOGI("DialogTweenElement On Focus");
-    auto renderDialog = DynamicCast<RenderDialogTween>(renderNode_);
-    if (renderDialog) {
-        renderDialog->SetShadow(ShadowConfig::DefaultShadowL);
+void DialogTweenElement::OnFocus() {
+  LOGI("DialogTweenElement On Focus");
+  auto renderDialog = DynamicCast<RenderDialogTween>(renderNode_);
+  if (renderDialog) {
+    renderDialog->SetShadow(ShadowConfig::DefaultShadowL);
+  }
+  FocusGroup::OnFocus();
+}
+
+void DialogTweenElement::OnBlur() {
+  LOGI("DialogTweenElement On Blur");
+  auto renderDialog = DynamicCast<RenderDialogTween>(renderNode_);
+  if (renderDialog) {
+    renderDialog->SetShadow(ShadowConfig::DefaultShadowM);
+  }
+  FocusGroup::OnBlur();
+}
+
+bool DialogTweenElement::OnKeyEvent(const KeyEvent &keyEvent) {
+  if ((keyEvent.code == KeyCode::KEY_BACK ||
+       keyEvent.code == KeyCode::KEY_ESCAPE) &&
+      keyEvent.action == KeyAction::UP) {
+    const auto &dialog = AceType::DynamicCast<RenderDialogTween>(renderNode_);
+    if (dialog) {
+      return dialog->PopDialog();
     }
-    FocusGroup::OnFocus();
-}
-
-void DialogTweenElement::OnBlur()
-{
-    LOGI("DialogTweenElement On Blur");
-    auto renderDialog = DynamicCast<RenderDialogTween>(renderNode_);
-    if (renderDialog) {
-        renderDialog->SetShadow(ShadowConfig::DefaultShadowM);
-    }
-    FocusGroup::OnBlur();
-}
-
-bool DialogTweenElement::OnKeyEvent(const KeyEvent& keyEvent)
-{
-    if ((keyEvent.code == KeyCode::KEY_BACK || keyEvent.code == KeyCode::KEY_ESCAPE) &&
-        keyEvent.action == KeyAction::UP) {
-        const auto& dialog = AceType::DynamicCast<RenderDialogTween>(renderNode_);
-        if (dialog) {
-            return dialog->PopDialog();
-        }
-        return false;
-    }
-    return FocusGroup::OnKeyEvent(keyEvent);
-}
-
-bool DialogTweenElement::RequestNextFocus(bool vertical, bool reverse, const Rect& rect)
-{
     return false;
+  }
+  return FocusGroup::OnKeyEvent(keyEvent);
+}
+
+bool DialogTweenElement::RequestNextFocus(bool vertical, bool reverse,
+                                          const Rect &rect) {
+  return false;
 }
 
 } // namespace OHOS::Ace

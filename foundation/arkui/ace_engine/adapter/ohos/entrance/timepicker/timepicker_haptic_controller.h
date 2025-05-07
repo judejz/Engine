@@ -16,62 +16,62 @@
 #ifndef FOUNDATION_ACE_ENGINE_ADAPTER_OHOS_TIMEPICKER_AUDIO_HAPTIC_CONTROLLER_H
 #define FOUNDATION_ACE_ENGINE_ADAPTER_OHOS_TIMEPICKER_AUDIO_HAPTIC_CONTROLLER_H
 
-#include <condition_variable>
 #include <cmath>
+#include <condition_variable>
 #include <mutex>
 #include <thread>
 
-#include "core/components_ng/pattern/time_picker/timepicker_haptic_interface.h"
-#include "core/components/common/layout/screen_system_manager.h"
-#include "core/gestures/velocity_tracker.h"
-#include "frameworks/base/memory/ace_type.h"
+#include "audio_group_manager.h"
 #include "audio_haptic_manager.h"
 #include "audio_haptic_player.h"
-#include "audio_group_manager.h"
 #include "audio_system_manager.h"
+#include "core/components/common/layout/screen_system_manager.h"
+#include "core/components_ng/pattern/time_picker/timepicker_haptic_interface.h"
+#include "core/gestures/velocity_tracker.h"
+#include "frameworks/base/memory/ace_type.h"
 
 namespace OHOS::Ace::NG {
 
 class TimePickerHapticController : public ITimepickerAudioHaptic {
 public:
-    enum class ThreadStatus {
-        NONE,
-        START,
-        READY,
-        PLAYING,
-        PLAY_ONCE,
-    };
+  enum class ThreadStatus {
+    NONE,
+    START,
+    READY,
+    PLAYING,
+    PLAY_ONCE,
+  };
 
-    TimePickerHapticController() noexcept;
-    ~TimePickerHapticController() noexcept;
-    void Play(size_t speed) override;
-    void PlayOnce() override;
-    void Stop() override;
-    void HandleDelta(double dy) override;
+  TimePickerHapticController() noexcept;
+  ~TimePickerHapticController() noexcept;
+  void Play(size_t speed) override;
+  void PlayOnce() override;
+  void Stop() override;
+  void HandleDelta(double dy) override;
 
 private:
-    void ThreadLoop();
-    void ThreadRelease();
-    void InitPlayThread();
-    bool IsThreadReady();
-    bool IsThreadPlaying();
-    bool IsThreadPlayOnce();
-    bool IsThreadNone();
-    double ConvertPxToMillimeters(double px) const;
-    size_t GetCurrentSpeedInMm();
+  void ThreadLoop();
+  void ThreadRelease();
+  void InitPlayThread();
+  bool IsThreadReady();
+  bool IsThreadPlaying();
+  bool IsThreadPlayOnce();
+  bool IsThreadNone();
+  double ConvertPxToMillimeters(double px) const;
+  size_t GetCurrentSpeedInMm();
 
-    ThreadStatus playThreadStatus_ = ThreadStatus::NONE;
-    std::recursive_mutex threadMutex_;
-    std::condition_variable_any threadCv_;
-    VelocityTracker velocityTracker_;
-    double scrollValue_ = 0.0;
-    int32_t effectSourceId_ = -1;
-    size_t absSpeedInMm_ = 0;
-    std::shared_ptr<Media::AudioHapticPlayer> effectAudioHapticPlayer_ = nullptr;
-    std::shared_ptr<Media::AudioHapticManager> audioHapticManager_ = nullptr;
-    std::unique_ptr<std::thread> playThread_ = nullptr;
-    std::shared_ptr<AudioStandard::AudioGroupManager> audioGroupMngr_ = nullptr;
-    ACE_DISALLOW_COPY_AND_MOVE(TimePickerHapticController);
+  ThreadStatus playThreadStatus_ = ThreadStatus::NONE;
+  std::recursive_mutex threadMutex_;
+  std::condition_variable_any threadCv_;
+  VelocityTracker velocityTracker_;
+  double scrollValue_ = 0.0;
+  int32_t effectSourceId_ = -1;
+  size_t absSpeedInMm_ = 0;
+  std::shared_ptr<Media::AudioHapticPlayer> effectAudioHapticPlayer_ = nullptr;
+  std::shared_ptr<Media::AudioHapticManager> audioHapticManager_ = nullptr;
+  std::unique_ptr<std::thread> playThread_ = nullptr;
+  std::shared_ptr<AudioStandard::AudioGroupManager> audioGroupMngr_ = nullptr;
+  ACE_DISALLOW_COPY_AND_MOVE(TimePickerHapticController);
 };
 } // namespace OHOS::Ace::NG
 

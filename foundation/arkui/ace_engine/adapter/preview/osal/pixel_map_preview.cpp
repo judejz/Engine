@@ -20,110 +20,68 @@
 #include "base/utils/utils.h"
 
 namespace OHOS::Ace {
-RefPtr<PixelMap> PixelMap::CreatePixelMap(void* rawPtr)
-{
-    return nullptr;
+RefPtr<PixelMap> PixelMap::CreatePixelMap(void *rawPtr) { return nullptr; }
+
+RefPtr<PixelMap> PixelMap::GetFromDrawable(void *ptr) { return nullptr; }
+
+bool PixelMap::GetPxielMapListFromAnimatedDrawable(
+    void *ptr, std::vector<RefPtr<PixelMap>> &pixelMaps, int32_t &duration,
+    int32_t &iterations) {
+  return false;
 }
 
-RefPtr<PixelMap> PixelMap::GetFromDrawable(void* ptr)
-{
-    return nullptr;
+RefPtr<PixelMap> PixelMap::CreatePixelMapFromDataAbility(void *uniquePtr) {
+  return nullptr;
 }
 
-bool PixelMap::GetPxielMapListFromAnimatedDrawable(void* ptr, std::vector<RefPtr<PixelMap>>& pixelMaps,
-    int32_t& duration, int32_t& iterations)
-{
-    return false;
+RefPtr<PixelMap> PixelMap::ConvertSkImageToPixmap(const uint32_t *colors,
+                                                  uint32_t colorLength,
+                                                  int32_t width,
+                                                  int32_t height) {
+  return nullptr;
 }
 
-RefPtr<PixelMap> PixelMap::CreatePixelMapFromDataAbility(void* uniquePtr)
-{
-    return nullptr;
+RefPtr<PixelMap> PixelMap::DecodeTlv(std::vector<uint8_t> &buff) {
+  return nullptr;
 }
 
-RefPtr<PixelMap> PixelMap::ConvertSkImageToPixmap(
-    const uint32_t* colors, uint32_t colorLength, int32_t width, int32_t height)
-{
-    return nullptr;
+int32_t PixelMapPreview::GetWidth() const { return -1; }
+
+int32_t PixelMapPreview::GetHeight() const { return -1; }
+
+const uint8_t *PixelMapPreview::GetPixels() const { return nullptr; }
+
+bool PixelMapPreview::GetPixelsVec(std::vector<uint8_t> &data) const {
+  return false;
 }
 
-RefPtr<PixelMap> PixelMap::DecodeTlv(std::vector<uint8_t>& buff)
-{
-    return nullptr;
+PixelFormat PixelMapPreview::GetPixelFormat() const {
+  return PixelFormat::UNKNOWN;
 }
 
-int32_t PixelMapPreview::GetWidth() const
-{
-    return -1;
+AlphaType PixelMapPreview::GetAlphaType() const {
+  return AlphaType::IMAGE_ALPHA_TYPE_UNKNOWN;
 }
 
-int32_t PixelMapPreview::GetHeight() const
-{
-    return -1;
-}
+int32_t PixelMapPreview::GetRowStride() const { return 0; }
 
-const uint8_t* PixelMapPreview::GetPixels() const
-{
-    return nullptr;
-}
+int32_t PixelMapPreview::GetRowBytes() const { return 0; }
 
-bool PixelMapPreview::GetPixelsVec(std::vector<uint8_t>& data) const
-{
-    return false;
-}
+int32_t PixelMapPreview::GetByteCount() const { return 0; }
 
-PixelFormat PixelMapPreview::GetPixelFormat() const
-{
-    return PixelFormat::UNKNOWN;
-}
+void *PixelMapPreview::GetPixelManager() const { return nullptr; }
 
-AlphaType PixelMapPreview::GetAlphaType() const
-{
-    return AlphaType::IMAGE_ALPHA_TYPE_UNKNOWN;
-}
+void *PixelMapPreview::GetRawPixelMapPtr() const { return nullptr; }
 
-int32_t PixelMapPreview::GetRowStride() const
-{
-    return 0;
-}
+std::string PixelMapPreview::GetId() { return ""; }
 
-int32_t PixelMapPreview::GetRowBytes() const
-{
-    return 0;
-}
+std::string PixelMapPreview::GetModifyId() { return ""; }
 
-int32_t PixelMapPreview::GetByteCount() const
-{
-    return 0;
-}
-
-void* PixelMapPreview::GetPixelManager() const
-{
-    return nullptr;
-}
-
-void* PixelMapPreview::GetRawPixelMapPtr() const
-{
-    return nullptr;
-}
-
-std::string PixelMapPreview::GetId()
-{
-    return "";
-}
-
-std::string PixelMapPreview::GetModifyId()
-{
-    return "";
-}
-
-bool PixelMapPreview::EncodeTlv(std::vector<uint8_t>& buff)
-{
-    return false;
-}
+bool PixelMapPreview::EncodeTlv(std::vector<uint8_t> &buff) { return false; }
 
 void PixelMapPreview::Scale(float xAxis, float yAxis) {}
 
-void PixelMapPreview::Scale(float xAxis, float yAxis, const AceAntiAliasingOption &option) {}
+void PixelMapPreview::Scale(float xAxis, float yAxis,
+                            const AceAntiAliasingOption &option) {}
 
 } // namespace OHOS::Ace

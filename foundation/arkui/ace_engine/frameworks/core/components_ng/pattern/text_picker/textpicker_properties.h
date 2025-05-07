@@ -24,28 +24,28 @@
 
 namespace OHOS::Ace::NG {
 struct ItemDivider final {
-    Dimension strokeWidth = 0.0_vp;
-    Dimension startMargin = 0.0_vp;
-    Dimension endMargin = 0.0_vp;
-    Color color = Color::TRANSPARENT;
-    bool isRtl = false;
-    bool operator==(const ItemDivider& itemDivider) const
-    {
-        return (strokeWidth == itemDivider.strokeWidth) && (startMargin == itemDivider.startMargin) &&
-               (endMargin == itemDivider.endMargin) && (color == itemDivider.color) &&
-               (isRtl == itemDivider.isRtl);
-    }
+  Dimension strokeWidth = 0.0_vp;
+  Dimension startMargin = 0.0_vp;
+  Dimension endMargin = 0.0_vp;
+  Color color = Color::TRANSPARENT;
+  bool isRtl = false;
+  bool operator==(const ItemDivider &itemDivider) const {
+    return (strokeWidth == itemDivider.strokeWidth) &&
+           (startMargin == itemDivider.startMargin) &&
+           (endMargin == itemDivider.endMargin) &&
+           (color == itemDivider.color) && (isRtl == itemDivider.isRtl);
+  }
 };
 
 struct DividerInfo {
-    float startMargin = 0.0f;
-    float endMargin = 0.0f;
-    float dividerWidth = 0.0f;
-    float dividerLength = 0.0f;
-    float dividerMargin = 0.0f;
-    double dividerHeight = 0.0f;
-    Color dividerColor = Color::TRANSPARENT;
+  float startMargin = 0.0f;
+  float endMargin = 0.0f;
+  float dividerWidth = 0.0f;
+  float dividerLength = 0.0f;
+  float dividerMargin = 0.0f;
+  double dividerHeight = 0.0f;
+  Color dividerColor = Color::TRANSPARENT;
 };
-} // namespace OHOS::Ace
+} // namespace OHOS::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TEXT_PICKER_TEXTPICKER_PROPERTIES_H

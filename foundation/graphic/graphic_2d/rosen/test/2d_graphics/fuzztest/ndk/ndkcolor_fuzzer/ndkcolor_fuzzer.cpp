@@ -22,9 +22,9 @@
 #include "rosen_text/typography.h"
 #include "rosen_text/typography_create.h"
 
+#include "draw/brush.h"
 #include "drawing_brush.h"
 #include "drawing_color.h"
-#include "draw/brush.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -34,38 +34,36 @@ constexpr size_t DATA_MIN_SIZE = 2;
 
 namespace Drawing {
 
-void NativeDrawingColorTest(const uint8_t* data, size_t size)
-{
-    if (data == nullptr || size < DATA_MIN_SIZE) {
-        return;
-    }
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+void NativeDrawingColorTest(const uint8_t *data, size_t size) {
+  if (data == nullptr || size < DATA_MIN_SIZE) {
+    return;
+  }
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    uint32_t alpha = GetObject<uint32_t>();
-    uint32_t red = GetObject<uint32_t>();
-    uint32_t blue = GetObject<uint32_t>();
-    uint32_t green = GetObject<uint32_t>();
+  uint32_t alpha = GetObject<uint32_t>();
+  uint32_t red = GetObject<uint32_t>();
+  uint32_t blue = GetObject<uint32_t>();
+  uint32_t green = GetObject<uint32_t>();
 
-    OH_Drawing_Brush* brush = OH_Drawing_BrushCreate();
-    OH_Drawing_BrushSetAntiAlias(brush, false);
-    OH_Drawing_BrushIsAntiAlias(brush);
-    OH_Drawing_BrushSetColor(brush, OH_Drawing_ColorSetArgb(alpha, red, green, blue));
-    OH_Drawing_BrushGetColor(brush);
-    OH_Drawing_BrushDestroy(brush);
+  OH_Drawing_Brush *brush = OH_Drawing_BrushCreate();
+  OH_Drawing_BrushSetAntiAlias(brush, false);
+  OH_Drawing_BrushIsAntiAlias(brush);
+  OH_Drawing_BrushSetColor(brush,
+                           OH_Drawing_ColorSetArgb(alpha, red, green, blue));
+  OH_Drawing_BrushGetColor(brush);
+  OH_Drawing_BrushDestroy(brush);
 }
-
 
 } // namespace Drawing
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::Drawing::NativeDrawingColorTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::Drawing::NativeDrawingColorTest(data, size);
+  return 0;
 }

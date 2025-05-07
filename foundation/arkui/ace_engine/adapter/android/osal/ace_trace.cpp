@@ -21,37 +21,32 @@
 
 namespace OHOS::Ace {
 
-void AceCountTrace(const char *key, int32_t count)
-{
+void AceCountTrace(const char *key, int32_t count) {}
+
+bool AceTraceEnabled() { return ATrace_isEnabled(); }
+
+void AceTraceBegin(const char *name) {
+  if (name != nullptr) {
+    ATrace_beginSection(name);
+  } else {
+    ATrace_beginSection("");
+  }
 }
 
-bool AceTraceEnabled()
-{
-    return ATrace_isEnabled();
+void AceTraceEnd() { ATrace_endSection(); }
+
+void AceAsyncTraceBegin(int32_t taskId, const char *name,
+                        bool isAnimationTrace) {}
+
+void AceAsyncTraceEnd(int32_t taskId, const char *name, bool isAnimationTrace) {
 }
 
-void AceTraceBegin(const char* name)
-{
-    if (name != nullptr) {
-        ATrace_beginSection(name);
-    } else {
-        ATrace_beginSection("");
-    }
-}
+void AceAsyncTraceBeginCommercial(int32_t taskId, const char *name,
+                                  bool isAnimationTrace) {}
+void AceAsyncTraceEndCommercial(int32_t taskId, const char *name,
+                                bool isAnimationTrace) {}
 
-void AceTraceEnd()
-{
-    ATrace_endSection();
-}
-
-void AceAsyncTraceBegin(int32_t taskId, const char* name, bool isAnimationTrace) {}
-
-void AceAsyncTraceEnd(int32_t taskId, const char* name, bool isAnimationTrace) {}
-
-void AceAsyncTraceBeginCommercial(int32_t taskId, const char* name, bool isAnimationTrace) {}
-void AceAsyncTraceEndCommercial(int32_t taskId, const char* name, bool isAnimationTrace) {}
-
-void AceTraceBeginCommercial(const char* name) {}
+void AceTraceBeginCommercial(const char *name) {}
 void AceTraceEndCommercial() {}
 
 } // namespace OHOS::Ace

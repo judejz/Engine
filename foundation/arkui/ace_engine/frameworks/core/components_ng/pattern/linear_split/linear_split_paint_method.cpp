@@ -33,42 +33,45 @@ constexpr uint32_t LINEAR_SPLIT_COLOR = 0xFF707B7C;
 
 } // namespace
 
-CanvasDrawFunction LinearSplitPaintMethod::GetContentDrawFunction(PaintWrapper* paintWrapper)
-{
-    auto paintFunc = [weak = WeakClaim(this)](RSCanvas& canvas) {
-        auto linearSplit_ = weak.Upgrade();
-        CHECK_NULL_VOID(linearSplit_);
-        linearSplit_->PaintContent(canvas);
-    };
+CanvasDrawFunction
+LinearSplitPaintMethod::GetContentDrawFunction(PaintWrapper *paintWrapper) {
+  auto paintFunc = [weak = WeakClaim(this)](RSCanvas &canvas) {
+    auto linearSplit_ = weak.Upgrade();
+    CHECK_NULL_VOID(linearSplit_);
+    linearSplit_->PaintContent(canvas);
+  };
 
-    return paintFunc;
+  return paintFunc;
 }
 
-void LinearSplitPaintMethod::PaintContent(RSCanvas& canvas)
-{
-    RSPen pen;
-    pen.SetColor(ToRSColor(Color(LINEAR_SPLIT_COLOR)));
-    pen.SetAntiAlias(true);
-    pen.SetWidth(static_cast<float>(DEFAULT_SPLIT_HEIGHT));
-    canvas.AttachPen(pen);
-    if (splitType_ == SplitType::ROW_SPLIT) {
-        for (auto childOffset : childrenOffset_) {
-            float startPointX = childOffset.GetX() + static_cast<float>(DEFAULT_SPLIT_HEIGHT) / 2;
-            float startPointY = childOffset.GetY();
-            float endPointX = startPointX;
-            float endPointY = startPointY + splitLength_;
-            canvas.DrawLine(ToRSPoint(PointF(startPointX, startPointY)), ToRSPoint(PointF(endPointX, endPointY)));
-        }
-    } else if (splitType_ == SplitType::COLUMN_SPLIT) {
-        for (auto childOffset : childrenOffset_) {
-            float startPointY = childOffset.GetY() + static_cast<float>(DEFAULT_SPLIT_HEIGHT) / 2;
-            float startPointX = childOffset.GetX();
-            float endPointX = startPointX + splitLength_;
-            float endPointY = startPointY;
-            canvas.DrawLine(ToRSPoint(PointF(startPointX, startPointY)), ToRSPoint(PointF(endPointX, endPointY)));
-        }
+void LinearSplitPaintMethod::PaintContent(RSCanvas &canvas) {
+  RSPen pen;
+  pen.SetColor(ToRSColor(Color(LINEAR_SPLIT_COLOR)));
+  pen.SetAntiAlias(true);
+  pen.SetWidth(static_cast<float>(DEFAULT_SPLIT_HEIGHT));
+  canvas.AttachPen(pen);
+  if (splitType_ == SplitType::ROW_SPLIT) {
+    for (auto childOffset : childrenOffset_) {
+      float startPointX =
+          childOffset.GetX() + static_cast<float>(DEFAULT_SPLIT_HEIGHT) / 2;
+      float startPointY = childOffset.GetY();
+      float endPointX = startPointX;
+      float endPointY = startPointY + splitLength_;
+      canvas.DrawLine(ToRSPoint(PointF(startPointX, startPointY)),
+                      ToRSPoint(PointF(endPointX, endPointY)));
     }
-    canvas.DetachPen();
+  } else if (splitType_ == SplitType::COLUMN_SPLIT) {
+    for (auto childOffset : childrenOffset_) {
+      float startPointY =
+          childOffset.GetY() + static_cast<float>(DEFAULT_SPLIT_HEIGHT) / 2;
+      float startPointX = childOffset.GetX();
+      float endPointX = startPointX + splitLength_;
+      float endPointY = startPointY;
+      canvas.DrawLine(ToRSPoint(PointF(startPointX, startPointY)),
+                      ToRSPoint(PointF(endPointX, endPointY)));
+    }
+  }
+  canvas.DetachPen();
 }
 
 } // namespace OHOS::Ace::NG

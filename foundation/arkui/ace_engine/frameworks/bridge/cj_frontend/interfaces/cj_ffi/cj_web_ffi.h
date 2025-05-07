@@ -30,58 +30,74 @@ struct FfiWebEvent;
 
 extern "C" {
 struct CPermissionRequestResult {
-    CArrString permissions;
-    CArrI32 authResults;
+  CArrString permissions;
+  CArrI32 authResults;
 };
 
 struct RetDataCPermissionRequestResult {
-    int32_t code;
-    CPermissionRequestResult data;
+  int32_t code;
+  CPermissionRequestResult data;
 };
 
 struct MapToCFFIArray {
-    size_t size;
-    const char** key;
-    const char** value;
+  size_t size;
+  const char **key;
+  const char **value;
 };
 
 struct FfiWebResourceRequest {
-    const char* url;
-    bool isMainFrame;
-    bool isRedirect;
-    bool hasGesture;
-    const char* method;
-    MapToCFFIArray* mapToCFFIArray;
+  const char *url;
+  bool isMainFrame;
+  bool isRedirect;
+  bool hasGesture;
+  const char *method;
+  MapToCFFIArray *mapToCFFIArray;
 };
 
-typedef void (*RequestResultCallback)(void*, CArrString, void*);
+typedef void (*RequestResultCallback)(void *, CArrString, void *);
 
-CJ_EXPORT void FfiOHOSAceFrameworkWebHandleCancel(void* result);
-CJ_EXPORT void FfiOHOSAceFrameworkWebHandleConfirm(void* result);
-CJ_EXPORT void FfiOHOSAceFrameworkWebHandlePromptConfirm(void* result, const char* message);
-CJ_EXPORT void FfiOHOSAceFrameworkWebReleaseResult(void* result);
+CJ_EXPORT void FfiOHOSAceFrameworkWebHandleCancel(void *result);
+CJ_EXPORT void FfiOHOSAceFrameworkWebHandleConfirm(void *result);
+CJ_EXPORT void FfiOHOSAceFrameworkWebHandlePromptConfirm(void *result,
+                                                         const char *message);
+CJ_EXPORT void FfiOHOSAceFrameworkWebReleaseResult(void *result);
 
-CJ_EXPORT void FfiOHOSAceFrameworkWebCreate(const char* src, int64_t controllerId, int32_t type, bool mode);
-CJ_EXPORT void FfiOHOSAceFrameworkWebFileAccessEnabled(bool isFileAccessEnabled);
-CJ_EXPORT void FfiOHOSAceFrameworkWebDomStorageAccessEnabled(bool isDomStorageAccessEnabled);
-CJ_EXPORT void FfiOHOSAceFrameworkWebImageAccessEnabled(bool isImageAccessEnabled);
-CJ_EXPORT void FfiOHOSAceFrameworkWebOnlineImageAccessEnabled(bool isImageAccessEnabled);
+CJ_EXPORT void FfiOHOSAceFrameworkWebCreate(const char *src,
+                                            int64_t controllerId, int32_t type,
+                                            bool mode);
+CJ_EXPORT void
+FfiOHOSAceFrameworkWebFileAccessEnabled(bool isFileAccessEnabled);
+CJ_EXPORT void
+FfiOHOSAceFrameworkWebDomStorageAccessEnabled(bool isDomStorageAccessEnabled);
+CJ_EXPORT void
+FfiOHOSAceFrameworkWebImageAccessEnabled(bool isImageAccessEnabled);
+CJ_EXPORT void
+FfiOHOSAceFrameworkWebOnlineImageAccessEnabled(bool isImageAccessEnabled);
 CJ_EXPORT void FfiOHOSAceFrameworkWebMixedMode(int32_t mixedModeNum);
-CJ_EXPORT void FfiOHOSAceFrameworkWebZoomAccessEnabled(bool isZoomAccessEnabled);
-CJ_EXPORT void FfiOHOSAceFrameworkWebGeolocationAccessEnabled(bool isGeolocationAccessEnabled);
-CJ_EXPORT void FfiOHOSAceFrameworkWebVerticalScrollBarAccessEnabled(bool isVerticalScrollBarAccess);
-CJ_EXPORT void FfiOHOSAceFrameworkNestedScroll(int32_t nestedScrollNum, int32_t scrollBackwardNum);
-CJ_EXPORT void FfiOHOSAceFrameworkWebUserAgent(const std::string& userAgent);
+CJ_EXPORT void
+FfiOHOSAceFrameworkWebZoomAccessEnabled(bool isZoomAccessEnabled);
+CJ_EXPORT void
+FfiOHOSAceFrameworkWebGeolocationAccessEnabled(bool isGeolocationAccessEnabled);
+CJ_EXPORT void FfiOHOSAceFrameworkWebVerticalScrollBarAccessEnabled(
+    bool isVerticalScrollBarAccess);
+CJ_EXPORT void FfiOHOSAceFrameworkNestedScroll(int32_t nestedScrollNum,
+                                               int32_t scrollBackwardNum);
+CJ_EXPORT void FfiOHOSAceFrameworkWebUserAgent(const std::string &userAgent);
 CJ_EXPORT void FfiOHOSAceFrameworkWebBackgroundColor(uint32_t color);
 CJ_EXPORT void FfiOHOSAceFrameworkWebDarkMode(int32_t darkMode);
 CJ_EXPORT void FfiOHOSAceFrameworkWebForceDarkAccess(bool access);
 
-CJ_EXPORT void FfiOHOSAceFrameworkWebOnAlert(bool (*callback)(FfiWebEvent event));
-CJ_EXPORT void FfiOHOSAceFrameworkWebOnPageStart(void (*callback)(const char* url));
-CJ_EXPORT void FfiOHOSAceFrameworkWebOnPageFinish(void (*callback)(const char* url));
-CJ_EXPORT void FfiOHOSAceFrameworkWebOnLoadIntercept(bool (*callback)(FfiWebResourceRequest event));
+CJ_EXPORT void
+FfiOHOSAceFrameworkWebOnAlert(bool (*callback)(FfiWebEvent event));
+CJ_EXPORT void
+FfiOHOSAceFrameworkWebOnPageStart(void (*callback)(const char *url));
+CJ_EXPORT void
+FfiOHOSAceFrameworkWebOnPageFinish(void (*callback)(const char *url));
+CJ_EXPORT void FfiOHOSAceFrameworkWebOnLoadIntercept(
+    bool (*callback)(FfiWebResourceRequest event));
 CJ_EXPORT void FfiOHOSAceFrameworkWebJavaScriptProxy(
-    VectorInt64Handle funcList, const char* name, VectorStringHandle methodList, int64_t controllerId);
+    VectorInt64Handle funcList, const char *name, VectorStringHandle methodList,
+    int64_t controllerId);
 CJ_EXPORT void FfiOHOSAceFrameworkWebSetCallback(RequestResultCallback cb);
 };
 #endif // OHOS_ACE_FRAMEWORK_CJ_WEB_H

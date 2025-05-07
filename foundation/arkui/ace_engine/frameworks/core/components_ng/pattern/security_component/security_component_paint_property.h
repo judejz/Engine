@@ -23,39 +23,42 @@
 
 namespace OHOS::Ace::NG {
 class SecurityComponentPaintProperty : public PaintProperty {
-    DECLARE_ACE_TYPE(SecurityComponentPaintProperty, PaintProperty)
+  DECLARE_ACE_TYPE(SecurityComponentPaintProperty, PaintProperty)
 
 public:
-    SecurityComponentPaintProperty() = default;
-    ~SecurityComponentPaintProperty() override = default;
-    RefPtr<PaintProperty> Clone() const override
-    {
-        auto value = MakeRefPtr<SecurityComponentPaintProperty>();
-        value->PaintProperty::UpdatePaintProperty(DynamicCast<PaintProperty>(this));
-        value->propIconColor_ = CloneIconColor();
-        value->propFontColor_ = CloneFontColor();
-        value->propBackgroundColor_ = CloneBackgroundColor();
-        value->propBackgroundBorderColor_ = CloneBackgroundBorderColor();
-        value->propBackgroundBorderStyle_ = CloneBackgroundBorderStyle();
-        return value;
-    }
+  SecurityComponentPaintProperty() = default;
+  ~SecurityComponentPaintProperty() override = default;
+  RefPtr<PaintProperty> Clone() const override {
+    auto value = MakeRefPtr<SecurityComponentPaintProperty>();
+    value->PaintProperty::UpdatePaintProperty(DynamicCast<PaintProperty>(this));
+    value->propIconColor_ = CloneIconColor();
+    value->propFontColor_ = CloneFontColor();
+    value->propBackgroundColor_ = CloneBackgroundColor();
+    value->propBackgroundBorderColor_ = CloneBackgroundBorderColor();
+    value->propBackgroundBorderStyle_ = CloneBackgroundBorderStyle();
+    return value;
+  }
 
-    void Reset() override
-    {
-        PaintProperty::Reset();
-        ResetIconColor();
-        ResetFontColor();
-        ResetBackgroundColor();
-        ResetBackgroundBorderColor();
-        ResetBackgroundBorderStyle();
-    }
+  void Reset() override {
+    PaintProperty::Reset();
+    ResetIconColor();
+    ResetFontColor();
+    ResetBackgroundColor();
+    ResetBackgroundBorderColor();
+    ResetBackgroundBorderStyle();
+  }
 
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(IconColor, Color, PROPERTY_UPDATE_RENDER);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(FontColor, Color, PROPERTY_UPDATE_RENDER);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(BackgroundColor, Color, PROPERTY_UPDATE_RENDER);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(BackgroundBorderColor, Color, PROPERTY_UPDATE_RENDER);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(BackgroundBorderStyle, BorderStyle, PROPERTY_UPDATE_RENDER);
-    ACE_DISALLOW_COPY_AND_MOVE(SecurityComponentPaintProperty);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(IconColor, Color,
+                                         PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(FontColor, Color,
+                                         PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(BackgroundColor, Color,
+                                         PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(BackgroundBorderColor, Color,
+                                         PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(BackgroundBorderStyle, BorderStyle,
+                                         PROPERTY_UPDATE_RENDER);
+  ACE_DISALLOW_COPY_AND_MOVE(SecurityComponentPaintProperty);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SECURITY_COMPONENT_PAINT_PROPERTY_H

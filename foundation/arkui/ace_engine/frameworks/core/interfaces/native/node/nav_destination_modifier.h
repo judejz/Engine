@@ -18,8 +18,8 @@
 #include "core/interfaces/native/node/node_api.h"
 
 namespace OHOS::Ace::NG::NodeModifier {
-const ArkUINavDestinationModifier* GetNavDestinationModifier();
-const CJUINavDestinationModifier* GetCJUINavDestinationModifier();
-}
+const ArkUINavDestinationModifier *GetNavDestinationModifier();
+const CJUINavDestinationModifier *GetCJUINavDestinationModifier();
+} // namespace OHOS::Ace::NG::NodeModifier
 
 #endif // FRAMEWORKS_INTERFACE_INNER_API_NATIVE_NODE_NAV_DESTINATION_MODIFIER_H

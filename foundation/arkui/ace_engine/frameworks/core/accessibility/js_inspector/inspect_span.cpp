@@ -18,20 +18,19 @@
 #include "frameworks/bridge/common/utils/utils.h"
 
 namespace OHOS::Ace::Framework {
-InspectSpan::InspectSpan(NodeId nodeId, const std::string& nodeName) : InspectNode(nodeId, nodeName) {
-}
+InspectSpan::InspectSpan(NodeId nodeId, const std::string &nodeName)
+    : InspectNode(nodeId, nodeName) {}
 
-void InspectSpan::PackAttrAndStyle()
-{
-    // no default attrs for span
-    // add for the styles
-    std::unordered_map<std::string, std::string>().swap(styles_);
-    styles_.clear();
-    styles_.insert(std::make_pair("font-size", "30px"));
-    styles_.insert(std::make_pair("allow-scale", "true"));
-    styles_.insert(std::make_pair("font-style", "normal"));
-    styles_.insert(std::make_pair("font-weight", "normal"));
-    styles_.insert(std::make_pair("text-decoration", "none"));
-    styles_.insert(std::make_pair("font-family", "sans-serif"));
+void InspectSpan::PackAttrAndStyle() {
+  // no default attrs for span
+  // add for the styles
+  std::unordered_map<std::string, std::string>().swap(styles_);
+  styles_.clear();
+  styles_.insert(std::make_pair("font-size", "30px"));
+  styles_.insert(std::make_pair("allow-scale", "true"));
+  styles_.insert(std::make_pair("font-style", "normal"));
+  styles_.insert(std::make_pair("font-weight", "normal"));
+  styles_.insert(std::make_pair("text-decoration", "none"));
+  styles_.insert(std::make_pair("font-family", "sans-serif"));
 }
 } // namespace OHOS::Ace::Framework

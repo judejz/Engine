@@ -22,20 +22,20 @@
 namespace OHOS::Ace {
 
 class DialogTweenElement : public RenderElement, public FocusGroup {
-    DECLARE_ACE_TYPE(DialogTweenElement, RenderElement, FocusGroup);
+  DECLARE_ACE_TYPE(DialogTweenElement, RenderElement, FocusGroup);
 
 public:
-    DialogTweenElement() = default;
-    ~DialogTweenElement() override = default;
+  DialogTweenElement() = default;
+  ~DialogTweenElement() override = default;
 
-    void PerformBuild() override;
+  void PerformBuild() override;
 
-    void OnFocus() override;
-    void OnBlur() override;
+  void OnFocus() override;
+  void OnBlur() override;
 
 protected:
-    bool OnKeyEvent(const KeyEvent& keyEvent) override;
-    bool RequestNextFocus(bool vertical, bool reverse, const Rect& rect) override;
+  bool OnKeyEvent(const KeyEvent &keyEvent) override;
+  bool RequestNextFocus(bool vertical, bool reverse, const Rect &rect) override;
 };
 
 } // namespace OHOS::Ace

@@ -23,11 +23,11 @@
 namespace OHOS {
 namespace AbilityRuntime {
 namespace Platform {
-napi_status IsStageContext(napi_env env, napi_value object, bool& stageMode);
+napi_status IsStageContext(napi_env env, napi_value object, bool &stageMode);
 
 class Context;
 std::shared_ptr<Context> GetStageModeContext(napi_env env, napi_value object);
-}  // namespace Platform
-}  // namespace AbilityRuntime
-}  // namespace OHOS
-#endif  // OHOS_ABILITY_RUNTIME_NAPI_BASE_CONTEXT_H
+} // namespace Platform
+} // namespace AbilityRuntime
+} // namespace OHOS
+#endif // OHOS_ABILITY_RUNTIME_NAPI_BASE_CONTEXT_H

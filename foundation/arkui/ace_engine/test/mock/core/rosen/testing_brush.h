@@ -19,35 +19,32 @@
 #include <memory>
 
 #include "testing_color.h"
+#include "testing_enums.h"
 #include "testing_filter.h"
 #include "testing_shader_effect.h"
-#include "testing_enums.h"
 
 namespace OHOS::Ace::Testing {
 class TestingBrush {
 public:
-    TestingBrush() = default;
-    ~TestingBrush() = default;
-    explicit TestingBrush(int rgba) noexcept {};
-    explicit TestingBrush(TestingColor color) {}
+  TestingBrush() = default;
+  ~TestingBrush() = default;
+  explicit TestingBrush(int rgba) noexcept {};
+  explicit TestingBrush(TestingColor color) {}
 
-    virtual void SetAntiAlias(bool alias) {}
-    virtual void SetWidth(float width) {}
-    virtual void SetColor(const TestingColor& color) {}
-    virtual void SetColor(int color) {}
-    virtual void SetShaderEffect(std::shared_ptr<TestingShaderEffect> effect) {}
-    virtual void SetFilter(const TestingFilter filter) {}
-    virtual void SetBlendMode(BlendMode mode) {}
-    virtual void SetAlpha(uint32_t alpha) {}
-    virtual void SetAlphaF(float a) {}
-    virtual void SetARGB(int r, int g, int b, int a) {}
-    virtual void Reset() {}
-    const TestingFilter& GetFilter() const
-    {
-        return filer_;
-    }
+  virtual void SetAntiAlias(bool alias) {}
+  virtual void SetWidth(float width) {}
+  virtual void SetColor(const TestingColor &color) {}
+  virtual void SetColor(int color) {}
+  virtual void SetShaderEffect(std::shared_ptr<TestingShaderEffect> effect) {}
+  virtual void SetFilter(const TestingFilter filter) {}
+  virtual void SetBlendMode(BlendMode mode) {}
+  virtual void SetAlpha(uint32_t alpha) {}
+  virtual void SetAlphaF(float a) {}
+  virtual void SetARGB(int r, int g, int b, int a) {}
+  virtual void Reset() {}
+  const TestingFilter &GetFilter() const { return filer_; }
 
-    TestingFilter filer_;
+  TestingFilter filer_;
 };
 } // namespace OHOS::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_BRUSH_H

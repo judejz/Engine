@@ -24,58 +24,55 @@
 
 class ImageBuildFromBitmap : public TestBase {
 public:
-    explicit ImageBuildFromBitmap(int type) : TestBase(type)
-    {
-        fileName_ = "ImageBuildFromBitmap";
-    };
-    ~ImageBuildFromBitmap() override {};
+  explicit ImageBuildFromBitmap(int type) : TestBase(type) {
+    fileName_ = "ImageBuildFromBitmap";
+  };
+  ~ImageBuildFromBitmap() override{};
 
 protected:
-    int rectWidth_ = 0;
-    int rectHeight_ = 0;
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+  int rectWidth_ = 0;
+  int rectHeight_ = 0;
+  void OnTestPerformance(OH_Drawing_Canvas *canvas) override;
 };
 
 class BitmapReadPixels : public TestBase {
 public:
-    explicit BitmapReadPixels(int type, OH_Drawing_ColorFormat ct, OH_Drawing_AlphaFormat at)
-        : TestBase(type), fCT(ct), fAT(at)
-    {
-        fileName_ = "BitmapReadPixels";
-    };
-    ~BitmapReadPixels() override = default;
+  explicit BitmapReadPixels(int type, OH_Drawing_ColorFormat ct,
+                            OH_Drawing_AlphaFormat at)
+      : TestBase(type), fCT(ct), fAT(at) {
+    fileName_ = "BitmapReadPixels";
+  };
+  ~BitmapReadPixels() override = default;
 
 protected:
-    OH_Drawing_ColorFormat fCT;
-    OH_Drawing_AlphaFormat fAT;
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+  OH_Drawing_ColorFormat fCT;
+  OH_Drawing_AlphaFormat fAT;
+  void OnTestPerformance(OH_Drawing_Canvas *canvas) override;
 };
 
 class BitmapBuild : public TestBase {
 public:
-    explicit BitmapBuild(int type) : TestBase(type)
-    {
-        fileName_ = "BitmapBuild";
-    };
-    ~BitmapBuild() override {};
+  explicit BitmapBuild(int type) : TestBase(type) {
+    fileName_ = "BitmapBuild";
+  };
+  ~BitmapBuild() override{};
 
 protected:
-    int rectWidth_ = 0;
-    int rectHeight_ = 0;
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+  int rectWidth_ = 0;
+  int rectHeight_ = 0;
+  void OnTestPerformance(OH_Drawing_Canvas *canvas) override;
 };
 
 class BitmapCreateFromPixels : public TestBase {
 public:
-    explicit BitmapCreateFromPixels(int type) : TestBase(type)
-    {
-        fileName_ = "BitmapCreateFromPixels";
-    };
-    ~BitmapCreateFromPixels() override {};
+  explicit BitmapCreateFromPixels(int type) : TestBase(type) {
+    fileName_ = "BitmapCreateFromPixels";
+  };
+  ~BitmapCreateFromPixels() override{};
 
 protected:
-    int rectWidth_ = 0;
-    int rectHeight_ = 0;
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+  int rectWidth_ = 0;
+  int rectHeight_ = 0;
+  void OnTestPerformance(OH_Drawing_Canvas *canvas) override;
 };
 #endif // INTERFACE_BITMAP_TEST_H

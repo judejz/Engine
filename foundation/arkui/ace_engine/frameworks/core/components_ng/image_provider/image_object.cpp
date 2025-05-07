@@ -18,43 +18,23 @@
 #include "core/pipeline_ng/pipeline_context.h"
 
 namespace OHOS::Ace::NG {
-const SizeF& ImageObject::GetImageSize() const
-{
-    return imageSize_;
+const SizeF &ImageObject::GetImageSize() const { return imageSize_; }
+
+void ImageObject::SetImageSize(const SizeF &imageSize) {
+  imageSize_ = imageSize;
 }
 
-void ImageObject::SetImageSize(const SizeF& imageSize)
-{
-    imageSize_ = imageSize;
-}
+const ImageSourceInfo &ImageObject::GetSourceInfo() const { return src_; }
 
-const ImageSourceInfo& ImageObject::GetSourceInfo() const
-{
-    return src_;
-}
+const RefPtr<ImageData> &ImageObject::GetData() const { return data_; }
 
-const RefPtr<ImageData>& ImageObject::GetData() const
-{
-    return data_;
-}
+void ImageObject::SetData(const RefPtr<ImageData> &data) { data_ = data; }
 
-void ImageObject::SetData(const RefPtr<ImageData>& data)
-{
-    data_ = data;
-}
+void ImageObject::ClearData() { data_ = nullptr; }
 
-void ImageObject::ClearData()
-{
-    data_ = nullptr;
-}
+int32_t ImageObject::GetFrameCount() const { return frameCount_; }
 
-int32_t ImageObject::GetFrameCount() const
-{
-    return frameCount_;
-}
-
-void ImageObject::SetFrameCount(int32_t frameCount)
-{
-    frameCount_ = frameCount;
+void ImageObject::SetFrameCount(int32_t frameCount) {
+  frameCount_ = frameCount;
 }
 } // namespace OHOS::Ace::NG

@@ -21,10 +21,9 @@ namespace Mock {
 MatrixMock::MatrixMock() = default;
 MatrixMock::~MatrixMock() = default;
 
-MatrixMock* MatrixMock::GetInstance()
-{
-    static MatrixMock instance;
-    return &instance;
+MatrixMock *MatrixMock::GetInstance() {
+  static MatrixMock instance;
+  return &instance;
 }
 } // namespace Mock
 } // namespace Rosen

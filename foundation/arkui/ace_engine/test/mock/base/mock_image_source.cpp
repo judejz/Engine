@@ -16,29 +16,22 @@
 namespace OHOS::Ace {
 RefPtr<MockImageSource> MockImageSource::mockImageSource_ = nullptr;
 
-RefPtr<ImageSource> ImageSource::Create(int32_t fd)
-{
-    return MockImageSource::mockImageSource_;
+RefPtr<ImageSource> ImageSource::Create(int32_t fd) {
+  return MockImageSource::mockImageSource_;
 }
 
-RefPtr<ImageSource> ImageSource::Create(const uint8_t* data, uint32_t size)
-{
-    return MockImageSource::mockImageSource_;
+RefPtr<ImageSource> ImageSource::Create(const uint8_t *data, uint32_t size) {
+  return MockImageSource::mockImageSource_;
 }
 
-RefPtr<ImageSource> ImageSource::Create(const std::string& filePath)
-{
-    return MockImageSource::mockImageSource_;
+RefPtr<ImageSource> ImageSource::Create(const std::string &filePath) {
+  return MockImageSource::mockImageSource_;
 }
 
-bool ImageSource::IsAstc(const uint8_t* data, size_t size)
-{
-    return true;
-}
+bool ImageSource::IsAstc(const uint8_t *data, size_t size) { return true; }
 
-ImageSource::Size ImageSource::GetASTCInfo(const uint8_t* data, size_t size)
-{
-    return {0, 0};
+ImageSource::Size ImageSource::GetASTCInfo(const uint8_t *data, size_t size) {
+  return {0, 0};
 }
 
 } // namespace OHOS::Ace

@@ -22,17 +22,17 @@ namespace OHOS {
 namespace Rosen {
 class WebGLContextAttributes {
 public:
-    bool alpha_ = true;
-    bool antialias_ = true;
-    bool depth_ = true;
-    bool failIfMajorPerformanceCaveat_ = false;
-    bool desynchronized_ = false;
-    bool premultipliedAlpha_ = true;
-    bool preserveDrawingBuffer_ = false;
-    std::string powerPreference_ = "default";
-    bool stencil_ = false;
-    WebGLContextAttributes() = default;
-    virtual ~WebGLContextAttributes() {}
+  bool alpha_ = true;
+  bool antialias_ = true;
+  bool depth_ = true;
+  bool failIfMajorPerformanceCaveat_ = false;
+  bool desynchronized_ = false;
+  bool premultipliedAlpha_ = true;
+  bool preserveDrawingBuffer_ = false;
+  std::string powerPreference_ = "default";
+  bool stencil_ = false;
+  WebGLContextAttributes() = default;
+  virtual ~WebGLContextAttributes() {}
 };
 } // namespace Rosen
 } // namespace OHOS

@@ -21,12 +21,12 @@
 namespace OHOS::Ace::NG {
 class TimepickerAudioHapticStub : public ITimepickerAudioHaptic {
 public:
-    TimepickerAudioHapticStub() = default;
-    ~TimepickerAudioHapticStub() = default;
-    void Play(size_t speed) {}
-    void PlayOnce() {}
-    void Stop() {}
-    void HandleDelta(double dy) {}
+  TimepickerAudioHapticStub() = default;
+  ~TimepickerAudioHapticStub() = default;
+  void Play(size_t speed) {}
+  void PlayOnce() {}
+  void Stop() {}
+  void HandleDelta(double dy) {}
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_ENGINE_ADAPTER_OHOS_TIMEPICKER_AUDIO_HAPTIC_STUB_H

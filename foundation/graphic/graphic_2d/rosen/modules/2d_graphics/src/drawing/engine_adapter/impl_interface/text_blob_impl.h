@@ -26,15 +26,16 @@ namespace Rosen {
 namespace Drawing {
 class TextBlobImpl : public BaseImpl {
 public:
-    ~TextBlobImpl() override = default;
+  ~TextBlobImpl() override = default;
 
-    virtual std::shared_ptr<Data> Serialize(void* ctx) const = 0;
-    virtual std::shared_ptr<Rect> Bounds() const = 0;
-    virtual uint32_t UniqueID() const = 0;
-    virtual int GetIntercepts(const float bounds[], float intervals[], const Paint* paint) const = 0;
+  virtual std::shared_ptr<Data> Serialize(void *ctx) const = 0;
+  virtual std::shared_ptr<Rect> Bounds() const = 0;
+  virtual uint32_t UniqueID() const = 0;
+  virtual int GetIntercepts(const float bounds[], float intervals[],
+                            const Paint *paint) const = 0;
 
 protected:
-    TextBlobImpl() noexcept = default;
+  TextBlobImpl() noexcept = default;
 };
 } // namespace Drawing
 } // namespace Rosen

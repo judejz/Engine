@@ -24,46 +24,38 @@
 namespace OHOS::Ace {
 
 class SimpleSpringAdapter : public SpringAdapter {
-    DECLARE_ACE_TYPE(SimpleSpringAdapter, SpringAdapter);
+  DECLARE_ACE_TYPE(SimpleSpringAdapter, SpringAdapter);
 
 public:
-    void AddNode(RefPtr<SpringNode> node);
+  void AddNode(RefPtr<SpringNode> node);
 
-    RefPtr<SpringNode> GetNext(const RefPtr<SpringNode>& node) override;
+  RefPtr<SpringNode> GetNext(const RefPtr<SpringNode> &node) override;
 
-    int32_t GetSize() const override
-    {
-        return nodes_.size();
+  int32_t GetSize() const override { return nodes_.size(); }
+
+  RefPtr<SpringNode> GetControlNode() const override {
+    return GetNode(GetControlIndex());
+  }
+
+  RefPtr<SpringNode> GetNode(int32_t index) const override;
+
+  int32_t GetControlIndex() const override { return 0; }
+
+  std::string DumpNodes();
+
+  void FlushAnimation() override;
+
+  virtual void SetDeltaValue(double delta) {
+    for (int32_t index = 0; index < GetSize(); index++) {
+      auto node = GetNode(index);
+      if (node) {
+        node->SetDeltaValue(delta);
+      }
     }
-
-    RefPtr<SpringNode> GetControlNode() const override
-    {
-        return GetNode(GetControlIndex());
-    }
-
-    RefPtr<SpringNode> GetNode(int32_t index) const override;
-
-    int32_t GetControlIndex() const override
-    {
-        return 0;
-    }
-
-    std::string DumpNodes();
-
-    void FlushAnimation() override;
-
-    virtual void SetDeltaValue(double delta)
-    {
-        for (int32_t index = 0; index < GetSize(); index++) {
-            auto node = GetNode(index);
-            if (node) {
-                node->SetDeltaValue(delta);
-            }
-        }
-    }
+  }
 
 protected:
-    std::unordered_map<int32_t, RefPtr<SpringNode>> nodes_;
+  std::unordered_map<int32_t, RefPtr<SpringNode>> nodes_;
 };
 
 } // namespace OHOS::Ace

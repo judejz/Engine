@@ -23,28 +23,23 @@
 namespace OHOS::Ace::NG {
 
 class NavigatorPattern : public Pattern {
-    DECLARE_ACE_TYPE(NavigatorPattern, Pattern);
+  DECLARE_ACE_TYPE(NavigatorPattern, Pattern);
 
 public:
-    bool IsAtomicNode() const override
-    {
-        return false;
-    }
+  bool IsAtomicNode() const override { return false; }
 
-    RefPtr<EventHub> CreateEventHub() override
-    {
-        return MakeRefPtr<NavigatorEventHub>();
-    }
+  RefPtr<EventHub> CreateEventHub() override {
+    return MakeRefPtr<NavigatorEventHub>();
+  }
 
-    void OnModifyDone() override;
+  void OnModifyDone() override;
 
-    FocusPattern GetFocusPattern() const override
-    {
-        return { FocusType::SCOPE, true };
-    }
+  FocusPattern GetFocusPattern() const override {
+    return {FocusType::SCOPE, true};
+  }
 
 private:
-    RefPtr<ClickEvent> clickListener_;
+  RefPtr<ClickEvent> clickListener_;
 };
 } // namespace OHOS::Ace::NG
 

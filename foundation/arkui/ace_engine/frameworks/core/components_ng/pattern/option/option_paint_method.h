@@ -29,17 +29,18 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT OptionPaintMethod : public NodePaintMethod {
-    DECLARE_ACE_TYPE(OptionPaintMethod, NodePaintMethod)
+  DECLARE_ACE_TYPE(OptionPaintMethod, NodePaintMethod)
 public:
-    OptionPaintMethod() = default;
-    ~OptionPaintMethod() override = default;
+  OptionPaintMethod() = default;
+  ~OptionPaintMethod() override = default;
 
-    CanvasDrawFunction GetOverlayDrawFunction(PaintWrapper* paintWrapper) override;
+  CanvasDrawFunction
+  GetOverlayDrawFunction(PaintWrapper *paintWrapper) override;
 
 private:
-    void PaintDivider(RSCanvas& canvas, PaintWrapper* paintWrapper);
+  void PaintDivider(RSCanvas &canvas, PaintWrapper *paintWrapper);
 
-    ACE_DISALLOW_COPY_AND_MOVE(OptionPaintMethod);
+  ACE_DISALLOW_COPY_AND_MOVE(OptionPaintMethod);
 };
 } // namespace OHOS::Ace::NG
 

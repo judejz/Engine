@@ -36,281 +36,289 @@ constexpr int32_t MAX_FRICTION = 100;
 std::unique_ptr<RefreshModel> RefreshModel::instance_ = nullptr;
 std::mutex RefreshModel::mutex_;
 
-RefreshModel* RefreshModel::GetInstance()
-{
+RefreshModel *RefreshModel::GetInstance() {
+  if (!instance_) {
+    std::lock_guard<std::mutex> lock(mutex_);
     if (!instance_) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (!instance_) {
 #ifdef NG_BUILD
-            instance_.reset(new NG::RefreshModelNG());
+      instance_.reset(new NG::RefreshModelNG());
 #else
-            if (Container::IsCurrentUseNewPipeline()) {
-                instance_.reset(new NG::RefreshModelNG());
-            } else {
-                instance_.reset(new Framework::RefreshModelImpl());
-            }
+      if (Container::IsCurrentUseNewPipeline()) {
+        instance_.reset(new NG::RefreshModelNG());
+      } else {
+        instance_.reset(new Framework::RefreshModelImpl());
+      }
 #endif
-        }
     }
-    return instance_.get();
+  }
+  return instance_.get();
 }
 
 } // namespace OHOS::Ace
 
 namespace OHOS::Ace::Framework {
 
-void ParseRefreshingObject(const JSCallbackInfo& info, const JSRef<JSObject>& refreshing)
-{
-    JSRef<JSVal> changeEventVal = refreshing->GetProperty("changeEvent");
-    CHECK_NULL_VOID(changeEventVal->IsFunction());
+void ParseRefreshingObject(const JSCallbackInfo &info,
+                           const JSRef<JSObject> &refreshing) {
+  JSRef<JSVal> changeEventVal = refreshing->GetProperty("changeEvent");
+  CHECK_NULL_VOID(changeEventVal->IsFunction());
 
-    auto jsFunc = AceType::MakeRefPtr<JsFunction>(JSRef<JSObject>(), JSRef<JSFunc>::Cast(changeEventVal));
-    WeakPtr<NG::FrameNode> targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
-    auto changeEvent = [execCtx = info.GetExecutionContext(), func = std::move(jsFunc), node = targetNode](
-                           const std::string& param) {
-        JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
-        if (param != "true" && param != "false") {
-            return;
-        }
-        bool newValue = StringToBool(param);
-        ACE_SCORING_EVENT("Refresh.ChangeEvent");
-        PipelineContext::SetCallBackNode(node);
-        auto newJSVal = JSRef<JSVal>::Make(ToJSValue(newValue));
-        func->ExecuteJS(1, &newJSVal);
-    };
-    RefreshModel::GetInstance()->SetChangeEvent(std::move(changeEvent));
+  auto jsFunc = AceType::MakeRefPtr<JsFunction>(
+      JSRef<JSObject>(), JSRef<JSFunc>::Cast(changeEventVal));
+  WeakPtr<NG::FrameNode> targetNode = AceType::WeakClaim(
+      NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
+  auto changeEvent = [execCtx = info.GetExecutionContext(),
+                      func = std::move(jsFunc),
+                      node = targetNode](const std::string &param) {
+    JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
+    if (param != "true" && param != "false") {
+      return;
+    }
+    bool newValue = StringToBool(param);
+    ACE_SCORING_EVENT("Refresh.ChangeEvent");
+    PipelineContext::SetCallBackNode(node);
+    auto newJSVal = JSRef<JSVal>::Make(ToJSValue(newValue));
+    func->ExecuteJS(1, &newJSVal);
+  };
+  RefreshModel::GetInstance()->SetChangeEvent(std::move(changeEvent));
 }
 
-void JSRefresh::SetPullToRefresh(const JSCallbackInfo& info)
-{
-    bool pullToRefresh = true;
-    if (info[0]->IsBoolean()) {
-        pullToRefresh = info[0]->ToBoolean();
-    }
-    RefreshModel::GetInstance()->SetPullToRefresh(pullToRefresh);
+void JSRefresh::SetPullToRefresh(const JSCallbackInfo &info) {
+  bool pullToRefresh = true;
+  if (info[0]->IsBoolean()) {
+    pullToRefresh = info[0]->ToBoolean();
+  }
+  RefreshModel::GetInstance()->SetPullToRefresh(pullToRefresh);
 }
 
-void JSRefresh::JSBind(BindingTarget globalObj)
-{
-    JSClass<JSRefresh>::Declare("Refresh");
-    MethodOptions opt = MethodOptions::NONE;
-    JSClass<JSRefresh>::StaticMethod("create", &JSRefresh::Create, opt);
-    JSClass<JSRefresh>::StaticMethod("refreshOffset", &JSRefresh::JsRefreshOffset);
-    JSClass<JSRefresh>::StaticMethod("pullToRefresh", &JSRefresh::SetPullToRefresh, opt);
-    JSClass<JSRefresh>::StaticMethod("onStateChange", &JSRefresh::OnStateChange);
-    JSClass<JSRefresh>::StaticMethod("onRefreshing", &JSRefresh::OnRefreshing);
-    JSClass<JSRefresh>::StaticMethod("onOffsetChange", &JSRefresh::OnOffsetChange);
-    JSClass<JSRefresh>::StaticMethod("pullDownRatio", &JSRefresh::SetPullDownRatio);
-    JSClass<JSRefresh>::StaticMethod("onAttach", &JSInteractableView::JsOnAttach);
-    JSClass<JSRefresh>::StaticMethod("onAppear", &JSInteractableView::JsOnAppear);
-    JSClass<JSRefresh>::StaticMethod("onDetach", &JSInteractableView::JsOnDetach);
-    JSClass<JSRefresh>::StaticMethod("onDisAppear", &JSInteractableView::JsOnDisAppear);
-    JSClass<JSRefresh>::StaticMethod("onTouch", &JSInteractableView::JsOnTouch);
-    JSClass<JSRefresh>::InheritAndBind<JSContainerBase>(globalObj);
+void JSRefresh::JSBind(BindingTarget globalObj) {
+  JSClass<JSRefresh>::Declare("Refresh");
+  MethodOptions opt = MethodOptions::NONE;
+  JSClass<JSRefresh>::StaticMethod("create", &JSRefresh::Create, opt);
+  JSClass<JSRefresh>::StaticMethod("refreshOffset",
+                                   &JSRefresh::JsRefreshOffset);
+  JSClass<JSRefresh>::StaticMethod("pullToRefresh",
+                                   &JSRefresh::SetPullToRefresh, opt);
+  JSClass<JSRefresh>::StaticMethod("onStateChange", &JSRefresh::OnStateChange);
+  JSClass<JSRefresh>::StaticMethod("onRefreshing", &JSRefresh::OnRefreshing);
+  JSClass<JSRefresh>::StaticMethod("onOffsetChange",
+                                   &JSRefresh::OnOffsetChange);
+  JSClass<JSRefresh>::StaticMethod("pullDownRatio",
+                                   &JSRefresh::SetPullDownRatio);
+  JSClass<JSRefresh>::StaticMethod("onAttach", &JSInteractableView::JsOnAttach);
+  JSClass<JSRefresh>::StaticMethod("onAppear", &JSInteractableView::JsOnAppear);
+  JSClass<JSRefresh>::StaticMethod("onDetach", &JSInteractableView::JsOnDetach);
+  JSClass<JSRefresh>::StaticMethod("onDisAppear",
+                                   &JSInteractableView::JsOnDisAppear);
+  JSClass<JSRefresh>::StaticMethod("onTouch", &JSInteractableView::JsOnTouch);
+  JSClass<JSRefresh>::InheritAndBind<JSContainerBase>(globalObj);
 }
 
-void JSRefresh::SetPullDownRatio(const JSCallbackInfo& info)
-{
-    if (info.Length() < 1) {
-        return;
-    }
+void JSRefresh::SetPullDownRatio(const JSCallbackInfo &info) {
+  if (info.Length() < 1) {
+    return;
+  }
 
-    auto args = info[0];
-    std::optional<float> pulldownRatio = std::nullopt;
-    if (!args->IsNumber() || std::isnan(args->ToNumber<float>())) {
-        RefreshModel::GetInstance()->SetPullDownRatio(pulldownRatio);
-        return;
-    }
-    pulldownRatio = std::clamp(args->ToNumber<float>(), 0.f, 1.f);
+  auto args = info[0];
+  std::optional<float> pulldownRatio = std::nullopt;
+  if (!args->IsNumber() || std::isnan(args->ToNumber<float>())) {
     RefreshModel::GetInstance()->SetPullDownRatio(pulldownRatio);
+    return;
+  }
+  pulldownRatio = std::clamp(args->ToNumber<float>(), 0.f, 1.f);
+  RefreshModel::GetInstance()->SetPullDownRatio(pulldownRatio);
 }
 
-void JSRefresh::JsRefreshOffset(const JSCallbackInfo& info)
-{
-    if (info.Length() < 1) {
-        return;
-    }
-    JsRefreshOffset(info[0]);
+void JSRefresh::JsRefreshOffset(const JSCallbackInfo &info) {
+  if (info.Length() < 1) {
+    return;
+  }
+  JsRefreshOffset(info[0]);
 }
 
-void JSRefresh::JsRefreshOffset(const JSRef<JSVal>& jsVal)
-{
-    CalcDimension value(0.0f);
-    if (!ParseJsDimensionVpNG(jsVal, value)) {
-        value.SetValue(0.0f);
-    }
-    RefreshModel::GetInstance()->SetRefreshOffset(value);
+void JSRefresh::JsRefreshOffset(const JSRef<JSVal> &jsVal) {
+  CalcDimension value(0.0f);
+  if (!ParseJsDimensionVpNG(jsVal, value)) {
+    value.SetValue(0.0f);
+  }
+  RefreshModel::GetInstance()->SetRefreshOffset(value);
 }
 
-void JSRefresh::Create(const JSCallbackInfo& info)
-{
-    if (!info[0]->IsObject()) {
-        return;
-    }
-    RefPtr<RefreshTheme> theme = GetTheme<RefreshTheme>();
-    if (!theme) {
-        return;
-    }
-    auto paramObject = JSRef<JSObject>::Cast(info[0]);
-    auto refreshing = paramObject->GetProperty("refreshing");
-    auto jsOffset = paramObject->GetProperty("offset");
-    auto friction = paramObject->GetProperty("friction");
-    auto promptText = paramObject->GetProperty("promptText");
-    RefreshModel::GetInstance()->Create();
-    RefreshModel::GetInstance()->SetProgressColor(theme->GetProgressColor());
+void JSRefresh::Create(const JSCallbackInfo &info) {
+  if (!info[0]->IsObject()) {
+    return;
+  }
+  RefPtr<RefreshTheme> theme = GetTheme<RefreshTheme>();
+  if (!theme) {
+    return;
+  }
+  auto paramObject = JSRef<JSObject>::Cast(info[0]);
+  auto refreshing = paramObject->GetProperty("refreshing");
+  auto jsOffset = paramObject->GetProperty("offset");
+  auto friction = paramObject->GetProperty("friction");
+  auto promptText = paramObject->GetProperty("promptText");
+  RefreshModel::GetInstance()->Create();
+  RefreshModel::GetInstance()->SetProgressColor(theme->GetProgressColor());
 
-    if (refreshing->IsBoolean()) {
-        RefreshModel::GetInstance()->SetRefreshing(refreshing->ToBoolean());
-    } else if (refreshing->IsObject()) {
-        JSRef<JSObject> refreshingObj = JSRef<JSObject>::Cast(refreshing);
-        ParseRefreshingObject(info, refreshingObj);
-        RefreshModel::GetInstance()->SetRefreshing(refreshingObj->GetProperty("value")->ToBoolean());
+  if (refreshing->IsBoolean()) {
+    RefreshModel::GetInstance()->SetRefreshing(refreshing->ToBoolean());
+  } else if (refreshing->IsObject()) {
+    JSRef<JSObject> refreshingObj = JSRef<JSObject>::Cast(refreshing);
+    ParseRefreshingObject(info, refreshingObj);
+    RefreshModel::GetInstance()->SetRefreshing(
+        refreshingObj->GetProperty("value")->ToBoolean());
+  } else {
+    RefreshModel::GetInstance()->SetRefreshing(false);
+  }
+  CalcDimension offset;
+  if (ParseJsDimensionVp(jsOffset, offset)) {
+    if (LessNotEqual(offset.Value(), 0.0) ||
+        offset.Unit() == DimensionUnit::PERCENT) {
+      RefreshModel::GetInstance()->SetRefreshDistance(
+          theme->GetRefreshDistance());
     } else {
-        RefreshModel::GetInstance()->SetRefreshing(false);
+      RefreshModel::GetInstance()->SetIndicatorOffset(offset);
     }
-    CalcDimension offset;
-    if (ParseJsDimensionVp(jsOffset, offset)) {
-        if (LessNotEqual(offset.Value(), 0.0) || offset.Unit() == DimensionUnit::PERCENT) {
-            RefreshModel::GetInstance()->SetRefreshDistance(theme->GetRefreshDistance());
-        } else {
-            RefreshModel::GetInstance()->SetIndicatorOffset(offset);
-        }
-    }
-    ParsFrictionData(friction);
-    if (!ParseRefreshingContent(paramObject)) {
-        bool isCustomBuilderExist = ParseCustomBuilder(info);
-        RefreshModel::GetInstance()->SetIsCustomBuilderExist(isCustomBuilderExist);
-    }
+  }
+  ParsFrictionData(friction);
+  if (!ParseRefreshingContent(paramObject)) {
+    bool isCustomBuilderExist = ParseCustomBuilder(info);
+    RefreshModel::GetInstance()->SetIsCustomBuilderExist(isCustomBuilderExist);
+  }
 
-    std::string loadingStr = "";
-    if (ParseJsString(promptText, loadingStr)) {
-        RefreshModel::GetInstance()->SetLoadingText(loadingStr);
-    } else {
-        RefreshModel::GetInstance()->ResetLoadingText();
-    }
+  std::string loadingStr = "";
+  if (ParseJsString(promptText, loadingStr)) {
+    RefreshModel::GetInstance()->SetLoadingText(loadingStr);
+  } else {
+    RefreshModel::GetInstance()->ResetLoadingText();
+  }
 }
 
-bool JSRefresh::ParseRefreshingContent(const JSRef<JSObject>& paramObject)
-{
-    JSRef<JSVal> contentParam = paramObject->GetProperty("refreshingContent");
-    if (!contentParam->IsObject()) {
-        return false;
+bool JSRefresh::ParseRefreshingContent(const JSRef<JSObject> &paramObject) {
+  JSRef<JSVal> contentParam = paramObject->GetProperty("refreshingContent");
+  if (!contentParam->IsObject()) {
+    return false;
+  }
+  JSRef<JSObject> contentObject = JSRef<JSObject>::Cast(contentParam);
+  JSRef<JSVal> builderNodeParam = contentObject->GetProperty("builderNode_");
+  if (!builderNodeParam->IsObject()) {
+    return false;
+  }
+  JSRef<JSObject> builderNodeObject = JSRef<JSObject>::Cast(builderNodeParam);
+  JSRef<JSVal> nodeptr = builderNodeObject->GetProperty("nodePtr_");
+  if (nodeptr.IsEmpty()) {
+    return false;
+  }
+  const auto *vm = nodeptr->GetEcmaVM();
+  auto *node = nodeptr->GetLocalHandle()->ToNativePointer(vm)->Value();
+  auto *frameNode = reinterpret_cast<NG::FrameNode *>(node);
+  CHECK_NULL_RETURN(frameNode, false);
+  RefPtr<NG::FrameNode> refPtrFrameNode = AceType::Claim(frameNode);
+  RefreshModel::GetInstance()->SetCustomBuilder(refPtrFrameNode);
+  RefreshModel::GetInstance()->SetIsCustomBuilderExist(false);
+  return true;
+}
+
+bool JSRefresh::ParseCustomBuilder(const JSCallbackInfo &info) {
+  if (!info[0]->IsObject()) {
+    return false;
+  }
+  auto paramObject = JSRef<JSObject>::Cast(info[0]);
+  auto builder = paramObject->GetProperty("builder");
+  RefPtr<NG::UINode> customNode;
+  if (builder->IsFunction()) {
+    {
+      NG::ScopedViewStackProcessor builderViewStackProcessor;
+      JsFunction Jsfunc(info.This(), JSRef<JSFunc>::Cast(builder));
+      Jsfunc.Execute();
+      customNode = NG::ViewStackProcessor::GetInstance()->Finish();
     }
-    JSRef<JSObject> contentObject = JSRef<JSObject>::Cast(contentParam);
-    JSRef<JSVal> builderNodeParam = contentObject->GetProperty("builderNode_");
-    if (!builderNodeParam->IsObject()) {
-        return false;
-    }
-    JSRef<JSObject> builderNodeObject = JSRef<JSObject>::Cast(builderNodeParam);
-    JSRef<JSVal> nodeptr = builderNodeObject->GetProperty("nodePtr_");
-    if (nodeptr.IsEmpty()) {
-        return false;
-    }
-    const auto* vm = nodeptr->GetEcmaVM();
-    auto* node = nodeptr->GetLocalHandle()->ToNativePointer(vm)->Value();
-    auto* frameNode = reinterpret_cast<NG::FrameNode*>(node);
-    CHECK_NULL_RETURN(frameNode, false);
-    RefPtr<NG::FrameNode> refPtrFrameNode = AceType::Claim(frameNode);
-    RefreshModel::GetInstance()->SetCustomBuilder(refPtrFrameNode);
-    RefreshModel::GetInstance()->SetIsCustomBuilderExist(false);
+    RefreshModel::GetInstance()->SetCustomBuilder(customNode);
     return true;
+  } else {
+    RefreshModel::GetInstance()->SetCustomBuilder(customNode);
+    return false;
+  }
 }
 
-bool JSRefresh::ParseCustomBuilder(const JSCallbackInfo& info)
-{
-    if (!info[0]->IsObject()) {
-        return false;
-    }
-    auto paramObject = JSRef<JSObject>::Cast(info[0]);
-    auto builder = paramObject->GetProperty("builder");
-    RefPtr<NG::UINode> customNode;
-    if (builder->IsFunction()) {
-        {
-            NG::ScopedViewStackProcessor builderViewStackProcessor;
-            JsFunction Jsfunc(info.This(), JSRef<JSFunc>::Cast(builder));
-            Jsfunc.Execute();
-            customNode = NG::ViewStackProcessor::GetInstance()->Finish();
-        }
-        RefreshModel::GetInstance()->SetCustomBuilder(customNode);
-        return true;
-    } else {
-        RefreshModel::GetInstance()->SetCustomBuilder(customNode);
-        return false;
-    }
-}
-
-void JSRefresh::OnStateChange(const JSCallbackInfo& args)
-{
-    if (!args[0]->IsFunction()) {
-        return;
-    }
-    auto jsFunc = AceType::MakeRefPtr<JsFunction>(JSRef<JSObject>(), JSRef<JSFunc>::Cast(args[0]));
-    WeakPtr<NG::FrameNode> targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
-    auto onStateChange = [execCtx = args.GetExecutionContext(), func = std::move(jsFunc), node = targetNode](
-                             const int32_t& value) {
-        JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
-        ACE_SCORING_EVENT("Refresh.OnStateChange");
-        PipelineContext::SetCallBackNode(node);
-        auto newJSVal = JSRef<JSVal>::Make(ToJSValue(value));
-        func->ExecuteJS(1, &newJSVal);
+void JSRefresh::OnStateChange(const JSCallbackInfo &args) {
+  if (!args[0]->IsFunction()) {
+    return;
+  }
+  auto jsFunc = AceType::MakeRefPtr<JsFunction>(JSRef<JSObject>(),
+                                                JSRef<JSFunc>::Cast(args[0]));
+  WeakPtr<NG::FrameNode> targetNode = AceType::WeakClaim(
+      NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
+  auto onStateChange = [execCtx = args.GetExecutionContext(),
+                        func = std::move(jsFunc),
+                        node = targetNode](const int32_t &value) {
+    JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
+    ACE_SCORING_EVENT("Refresh.OnStateChange");
+    PipelineContext::SetCallBackNode(node);
+    auto newJSVal = JSRef<JSVal>::Make(ToJSValue(value));
+    func->ExecuteJS(1, &newJSVal);
 #if !defined(PREVIEW) && defined(OHOS_PLATFORM)
-        UiSessionManager::GetInstance().ReportComponentChangeEvent("event", "Refresh.OnStateChange");
+    UiSessionManager::GetInstance().ReportComponentChangeEvent(
+        "event", "Refresh.OnStateChange");
 #endif
-    };
-    RefreshModel::GetInstance()->SetOnStateChange(std::move(onStateChange));
+  };
+  RefreshModel::GetInstance()->SetOnStateChange(std::move(onStateChange));
 }
 
-void JSRefresh::OnRefreshing(const JSCallbackInfo& args)
-{
-    if (!args[0]->IsFunction()) {
-        return;
-    }
-    auto jsFunc = AceType::MakeRefPtr<JsFunction>(JSRef<JSObject>(), JSRef<JSFunc>::Cast(args[0]));
-    WeakPtr<NG::FrameNode> targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
-    auto onRefreshing = [execCtx = args.GetExecutionContext(), func = std::move(jsFunc), node = targetNode]() {
-        JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
-        ACE_SCORING_EVENT("Refresh.OnRefreshing");
-        PipelineContext::SetCallBackNode(node);
-        auto newJSVal = JSRef<JSVal>::Make();
-        func->ExecuteJS(1, &newJSVal);
-    };
-    RefreshModel::GetInstance()->SetOnRefreshing(std::move(onRefreshing));
+void JSRefresh::OnRefreshing(const JSCallbackInfo &args) {
+  if (!args[0]->IsFunction()) {
+    return;
+  }
+  auto jsFunc = AceType::MakeRefPtr<JsFunction>(JSRef<JSObject>(),
+                                                JSRef<JSFunc>::Cast(args[0]));
+  WeakPtr<NG::FrameNode> targetNode = AceType::WeakClaim(
+      NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
+  auto onRefreshing = [execCtx = args.GetExecutionContext(),
+                       func = std::move(jsFunc), node = targetNode]() {
+    JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
+    ACE_SCORING_EVENT("Refresh.OnRefreshing");
+    PipelineContext::SetCallBackNode(node);
+    auto newJSVal = JSRef<JSVal>::Make();
+    func->ExecuteJS(1, &newJSVal);
+  };
+  RefreshModel::GetInstance()->SetOnRefreshing(std::move(onRefreshing));
 }
 
-void JSRefresh::OnOffsetChange(const JSCallbackInfo& args)
-{
-    if (!args[0]->IsFunction()) {
-        RefreshModel::GetInstance()->ResetOnOffsetChange();
-        return;
-    }
-    auto jsFunc = AceType::MakeRefPtr<JsFunction>(JSRef<JSObject>(), JSRef<JSFunc>::Cast(args[0]));
-    WeakPtr<NG::FrameNode> targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
-    auto offsetChange = [execCtx = args.GetExecutionContext(), func = std::move(jsFunc), node = targetNode](
-                                const float& value) {
-        JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
-        ACE_SCORING_EVENT("Refresh.OnOffsetChange");
-        PipelineContext::SetCallBackNode(node);
-        auto newJSVal = JSRef<JSVal>::Make(ToJSValue(value));
-        func->ExecuteJS(1, &newJSVal);
-    };
-    RefreshModel::GetInstance()->SetOnOffsetChange(std::move(offsetChange));
+void JSRefresh::OnOffsetChange(const JSCallbackInfo &args) {
+  if (!args[0]->IsFunction()) {
+    RefreshModel::GetInstance()->ResetOnOffsetChange();
+    return;
+  }
+  auto jsFunc = AceType::MakeRefPtr<JsFunction>(JSRef<JSObject>(),
+                                                JSRef<JSFunc>::Cast(args[0]));
+  WeakPtr<NG::FrameNode> targetNode = AceType::WeakClaim(
+      NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
+  auto offsetChange = [execCtx = args.GetExecutionContext(),
+                       func = std::move(jsFunc),
+                       node = targetNode](const float &value) {
+    JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
+    ACE_SCORING_EVENT("Refresh.OnOffsetChange");
+    PipelineContext::SetCallBackNode(node);
+    auto newJSVal = JSRef<JSVal>::Make(ToJSValue(value));
+    func->ExecuteJS(1, &newJSVal);
+  };
+  RefreshModel::GetInstance()->SetOnOffsetChange(std::move(offsetChange));
 }
 
-void JSRefresh::ParsFrictionData(const JsiRef<JsiValue>& friction)
-{
-    int32_t frictionNumber = DEFAULT_FRICTION;
-    if (friction->IsString()) {
-        frictionNumber = StringUtils::StringToInt(friction->ToString());
-        if ((frictionNumber == 0 && friction->ToString() != "0") || frictionNumber < 0 ||
-            frictionNumber > MAX_FRICTION) {
-            frictionNumber = DEFAULT_FRICTION;
-        }
-    } else if (friction->IsNumber()) {
-        frictionNumber = friction->ToNumber<int32_t>();
-        if (frictionNumber < 0 || frictionNumber > MAX_FRICTION) {
-            frictionNumber = DEFAULT_FRICTION;
-        }
+void JSRefresh::ParsFrictionData(const JsiRef<JsiValue> &friction) {
+  int32_t frictionNumber = DEFAULT_FRICTION;
+  if (friction->IsString()) {
+    frictionNumber = StringUtils::StringToInt(friction->ToString());
+    if ((frictionNumber == 0 && friction->ToString() != "0") ||
+        frictionNumber < 0 || frictionNumber > MAX_FRICTION) {
+      frictionNumber = DEFAULT_FRICTION;
     }
-    RefreshModel::GetInstance()->SetFriction(frictionNumber);
+  } else if (friction->IsNumber()) {
+    frictionNumber = friction->ToNumber<int32_t>();
+    if (frictionNumber < 0 || frictionNumber > MAX_FRICTION) {
+      frictionNumber = DEFAULT_FRICTION;
+    }
+  }
+  RefreshModel::GetInstance()->SetFriction(frictionNumber);
 }
 } // namespace OHOS::Ace::Framework

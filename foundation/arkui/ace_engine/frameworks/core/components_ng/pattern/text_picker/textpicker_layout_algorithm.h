@@ -18,70 +18,68 @@
 
 #include "core/components_ng/base/ui_node.h"
 #include "core/components_ng/layout/layout_wrapper.h"
-#include "core/components_ng/pattern/text_picker/textpicker_pattern.h"
 #include "core/components_ng/pattern/linear_layout/linear_layout_algorithm.h"
+#include "core/components_ng/pattern/text_picker/textpicker_pattern.h"
 
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT TextPickerLayoutAlgorithm : public LinearLayoutAlgorithm {
-    DECLARE_ACE_TYPE(TextPickerLayoutAlgorithm, LinearLayoutAlgorithm);
+  DECLARE_ACE_TYPE(TextPickerLayoutAlgorithm, LinearLayoutAlgorithm);
 
 public:
-    TextPickerLayoutAlgorithm() = default;
-    ~TextPickerLayoutAlgorithm() override = default;
+  TextPickerLayoutAlgorithm() = default;
+  ~TextPickerLayoutAlgorithm() override = default;
 
-    void OnReset() override {}
+  void OnReset() override {}
 
-    void Measure(LayoutWrapper* layoutWrapper) override;
-    void Layout(LayoutWrapper* layoutWrapper) override;
-    void MeasureText(LayoutWrapper* layoutWrapper, const SizeF& size);
-    void ChangeTextStyle(uint32_t index, uint32_t showOptionCount, const SizeF& size,
-        const RefPtr<LayoutWrapper>& childLayoutWrapper, LayoutWrapper* layoutWrapper);
-    void GetColumnSize(const RefPtr<TextPickerLayoutProperty>& LayoutProperty, const RefPtr<PickerTheme>& pickerTheme,
-        const RefPtr<DialogTheme>& dialogTheme, SizeF& frameSize, const RefPtr<FrameNode>& pickerNode);
-    float GetGradientPercent(const RefPtr<TextPickerLayoutProperty>& LayoutProperty,
-        const RefPtr<TextPickerPattern>& textPickerPattern, SizeF& frameSize, const RefPtr<PickerTheme>& pickerTheme);
+  void Measure(LayoutWrapper *layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
+  void MeasureText(LayoutWrapper *layoutWrapper, const SizeF &size);
+  void ChangeTextStyle(uint32_t index, uint32_t showOptionCount,
+                       const SizeF &size,
+                       const RefPtr<LayoutWrapper> &childLayoutWrapper,
+                       LayoutWrapper *layoutWrapper);
+  void GetColumnSize(const RefPtr<TextPickerLayoutProperty> &LayoutProperty,
+                     const RefPtr<PickerTheme> &pickerTheme,
+                     const RefPtr<DialogTheme> &dialogTheme, SizeF &frameSize,
+                     const RefPtr<FrameNode> &pickerNode);
+  float
+  GetGradientPercent(const RefPtr<TextPickerLayoutProperty> &LayoutProperty,
+                     const RefPtr<TextPickerPattern> &textPickerPattern,
+                     SizeF &frameSize, const RefPtr<PickerTheme> &pickerTheme);
 
-    std::vector<int32_t> GetCurrentOffset() const
-    {
-        return currentOffset_;
-    }
+  std::vector<int32_t> GetCurrentOffset() const { return currentOffset_; }
 
-    void SetCurrentOffset(const std::vector<int32_t>& currentOffset)
-    {
-        currentOffset_ = currentOffset;
-    }
+  void SetCurrentOffset(const std::vector<int32_t> &currentOffset) {
+    currentOffset_ = currentOffset;
+  }
 
-    double GetDefaultPickerItemHeight() const
-    {
-        return defaultPickerItemHeight_;
-    }
+  double GetDefaultPickerItemHeight() const { return defaultPickerItemHeight_; }
 
-    void SetDefaultPickerItemHeight(double defaultPickerItemHeight)
-    {
-        defaultPickerItemHeight_ = defaultPickerItemHeight;
-    }
+  void SetDefaultPickerItemHeight(double defaultPickerItemHeight) {
+    defaultPickerItemHeight_ = defaultPickerItemHeight;
+  }
 
-    int32_t GetHalfDisplayCounts() const
-    {
-        return halfDisplayCounts_;
-    }
+  int32_t GetHalfDisplayCounts() const { return halfDisplayCounts_; }
 
 private:
-    float pickerItemHeight_ = 0.0f;
-    std::vector<int32_t> currentOffset_;
-    double defaultPickerItemHeight_ = 0.0;
-    bool isDefaultPickerItemHeight_ = false;
-    int32_t halfDisplayCounts_ = 0;
-    float dividerSpacingFontScale_ = 1.0f;
-    float gradientFontScale_ = 1.0f;
-    const Dimension AdjustFontSizeScale(const Dimension& fontSizeValue, double fontScale);
-    bool NeedAdaptForAging();
-    float ReCalcItemHeightScale(const Dimension& userSetHeight, bool isDividerSpacing = true);
-    void InitGradient(const float& gradientPercent, const RefPtr<FrameNode> stackNode,
-        const RefPtr<FrameNode> columnNode);
+  float pickerItemHeight_ = 0.0f;
+  std::vector<int32_t> currentOffset_;
+  double defaultPickerItemHeight_ = 0.0;
+  bool isDefaultPickerItemHeight_ = false;
+  int32_t halfDisplayCounts_ = 0;
+  float dividerSpacingFontScale_ = 1.0f;
+  float gradientFontScale_ = 1.0f;
+  const Dimension AdjustFontSizeScale(const Dimension &fontSizeValue,
+                                      double fontScale);
+  bool NeedAdaptForAging();
+  float ReCalcItemHeightScale(const Dimension &userSetHeight,
+                              bool isDividerSpacing = true);
+  void InitGradient(const float &gradientPercent,
+                    const RefPtr<FrameNode> stackNode,
+                    const RefPtr<FrameNode> columnNode);
 
-    ACE_DISALLOW_COPY_AND_MOVE(TextPickerLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(TextPickerLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 

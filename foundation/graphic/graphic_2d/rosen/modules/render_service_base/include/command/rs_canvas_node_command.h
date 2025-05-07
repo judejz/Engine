@@ -16,7 +16,6 @@
 #ifndef ROSEN_RENDER_SERVICE_BASE_COMMAND_RS_CANVAS_NODE_COMMAND_H
 #define ROSEN_RENDER_SERVICE_BASE_COMMAND_RS_CANVAS_NODE_COMMAND_H
 
-
 #include "command/rs_command_templates.h"
 #include "common/rs_macros.h"
 #include "modifier/rs_modifier_type.h"
@@ -26,9 +25,9 @@ namespace OHOS {
 namespace Rosen {
 
 enum RSCanvasNodeCommandType : uint16_t {
-    CANVAS_NODE_CREATE,
-    CANVAS_NODE_UPDATE_RECORDING,
-    CANVAS_NODE_CLEAR_RECORDING,
+  CANVAS_NODE_CREATE,
+  CANVAS_NODE_UPDATE_RECORDING,
+  CANVAS_NODE_CLEAR_RECORDING,
 };
 
 namespace Drawing {
@@ -37,21 +36,30 @@ class DrawCmdList;
 
 class RSB_EXPORT RSCanvasNodeCommandHelper {
 public:
-    static void Create(RSContext& context, NodeId id, bool isTextureExportNode = false);
-    static void UpdateRecording(
-        RSContext& context, NodeId id, std::shared_ptr<Drawing::DrawCmdList> drawCmds, uint16_t modifierType);
-    static void ClearRecording(RSContext& context, NodeId id);
+  static void Create(RSContext &context, NodeId id,
+                     bool isTextureExportNode = false);
+  static void UpdateRecording(RSContext &context, NodeId id,
+                              std::shared_ptr<Drawing::DrawCmdList> drawCmds,
+                              uint16_t modifierType);
+  static void ClearRecording(RSContext &context, NodeId id);
+
 private:
-    static bool AddCmdToSingleFrameComposer(std::shared_ptr<RSCanvasRenderNode> node,
-        std::shared_ptr<Drawing::DrawCmdList> drawCmds, RSModifierType type);
+  static bool
+  AddCmdToSingleFrameComposer(std::shared_ptr<RSCanvasRenderNode> node,
+                              std::shared_ptr<Drawing::DrawCmdList> drawCmds,
+                              RSModifierType type);
 };
 
-ADD_COMMAND(RSCanvasNodeCreate, ARG(CANVAS_NODE, CANVAS_NODE_CREATE, RSCanvasNodeCommandHelper::Create, NodeId, bool))
+ADD_COMMAND(RSCanvasNodeCreate,
+            ARG(CANVAS_NODE, CANVAS_NODE_CREATE,
+                RSCanvasNodeCommandHelper::Create, NodeId, bool))
 ADD_COMMAND(RSCanvasNodeUpdateRecording,
-    ARG(CANVAS_NODE, CANVAS_NODE_UPDATE_RECORDING, RSCanvasNodeCommandHelper::UpdateRecording, NodeId,
-        std::shared_ptr<Drawing::DrawCmdList>, uint16_t))
+            ARG(CANVAS_NODE, CANVAS_NODE_UPDATE_RECORDING,
+                RSCanvasNodeCommandHelper::UpdateRecording, NodeId,
+                std::shared_ptr<Drawing::DrawCmdList>, uint16_t))
 ADD_COMMAND(RSCanvasNodeClearRecording,
-    ARG(CANVAS_NODE, CANVAS_NODE_CLEAR_RECORDING, RSCanvasNodeCommandHelper::ClearRecording, NodeId))
+            ARG(CANVAS_NODE, CANVAS_NODE_CLEAR_RECORDING,
+                RSCanvasNodeCommandHelper::ClearRecording, NodeId))
 
 } // namespace Rosen
 } // namespace OHOS

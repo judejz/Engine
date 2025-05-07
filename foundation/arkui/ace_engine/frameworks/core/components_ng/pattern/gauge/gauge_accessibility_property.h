@@ -21,24 +21,21 @@
 
 namespace OHOS::Ace::NG {
 class GaugeAccessibilityProperty : public AccessibilityProperty {
-    DECLARE_ACE_TYPE(GaugeAccessibilityProperty, AccessibilityProperty);
+  DECLARE_ACE_TYPE(GaugeAccessibilityProperty, AccessibilityProperty);
 
 public:
-    GaugeAccessibilityProperty() = default;
+  GaugeAccessibilityProperty() = default;
 
-    ~GaugeAccessibilityProperty() override = default;
+  ~GaugeAccessibilityProperty() override = default;
 
-    bool HasRange() const override
-    {
-        return true;
-    }
+  bool HasRange() const override { return true; }
 
-    AccessibilityValue GetAccessibilityValue() const override;
+  AccessibilityValue GetAccessibilityValue() const override;
 
-    std::string GetText() const override;
+  std::string GetText() const override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(GaugeAccessibilityProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(GaugeAccessibilityProperty);
 };
 } // namespace OHOS::Ace::NG
 

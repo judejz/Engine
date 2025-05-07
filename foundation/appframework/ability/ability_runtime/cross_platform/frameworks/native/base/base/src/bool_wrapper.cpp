@@ -20,45 +20,42 @@ namespace AAFwk {
 IINTERFACE_IMPL_1(Boolean, Object, IBoolean);
 ErrCode Boolean::GetValue(bool &value) /* [out] */
 {
-    VALIDATE_NOT_NULL(&value);
+  VALIDATE_NOT_NULL(&value);
 
-    value = value_;
-    return ERR_OK;
+  value = value_;
+  return ERR_OK;
 }
 
 bool Boolean::Equals(IObject &other) /* [in] */
 {
-    Boolean *otherObj = static_cast<Boolean *>(IBoolean::Query(&other));
-    return otherObj != nullptr && otherObj->value_ == value_;
+  Boolean *otherObj = static_cast<Boolean *>(IBoolean::Query(&other));
+  return otherObj != nullptr && otherObj->value_ == value_;
 }
 
-std::string Boolean::ToString()
-{
-    return value_ ? "true" : "false";
-}
+std::string Boolean::ToString() { return value_ ? "true" : "false"; }
 
 sptr<IBoolean> Boolean::Box(bool value) /* [in] */
 {
-    sptr<IBoolean> object = new Boolean(value);
-    return object;
+  sptr<IBoolean> object = new Boolean(value);
+  return object;
 }
 
 bool Boolean::Unbox(IBoolean *object) /* [in] */
 {
-    bool value = false;
-    object->GetValue(value);
-    return value;
+  bool value = false;
+  object->GetValue(value);
+  return value;
 }
 
 sptr<IBoolean> Boolean::Parse(const std::string &str) /* [in] */
 {
-    sptr<IBoolean> object;
-    if (str == "true") {
-        object = new Boolean(true);
-    } else if (str == "false") {
-        object = new Boolean(false);
-    }
-    return object;
+  sptr<IBoolean> object;
+  if (str == "true") {
+    object = new Boolean(true);
+  } else if (str == "false") {
+    object = new Boolean(false);
+  }
+  return object;
 }
-}  // namespace AAFwk
-}  // namespace OHOS
+} // namespace AAFwk
+} // namespace OHOS

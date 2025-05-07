@@ -25,8 +25,8 @@ NS_ASSUME_NONNULL_BEGIN
 @end
 
 @interface BridgeTaskQueue : NSObject <BridgeTaskQueueDelegate>
-- (instancetype)initWithQueueName:(NSString*)queueName;
-- (instancetype)initWithQueueName:(NSString*)queueName isSerial:(BOOL)isSerial;
+- (instancetype)initWithQueueName:(NSString *)queueName;
+- (instancetype)initWithQueueName:(NSString *)queueName isSerial:(BOOL)isSerial;
 - (void)dispatch:(dispatch_block_t)block;
 @end
 

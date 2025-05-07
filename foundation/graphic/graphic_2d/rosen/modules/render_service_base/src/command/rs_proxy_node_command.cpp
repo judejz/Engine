@@ -16,26 +16,28 @@
 #include "command/rs_proxy_node_command.h"
 
 #include "pipeline/rs_proxy_render_node.h"
-#include "pipeline/rs_surface_render_node.h"
 #include "pipeline/rs_render_node_gc.h"
+#include "pipeline/rs_surface_render_node.h"
 #include "platform/common/rs_log.h"
 
 namespace OHOS {
 namespace Rosen {
-void ProxyNodeCommandHelper::Create(RSContext& context, NodeId id, NodeId targetId)
-{
-    // PLANNING: if we run in RS and target not found, we should display a warning
-    auto targetNode = context.GetNodeMap().GetRenderNode<RSSurfaceRenderNode>(targetId);
-    auto node = std::shared_ptr<RSProxyRenderNode>(new RSProxyRenderNode(id,
-        targetNode, targetId, context.weak_from_this()), RSRenderNodeGC::NodeDestructor);
-    context.GetMutableNodeMap().RegisterRenderNode(node);
+void ProxyNodeCommandHelper::Create(RSContext &context, NodeId id,
+                                    NodeId targetId) {
+  // PLANNING: if we run in RS and target not found, we should display a warning
+  auto targetNode =
+      context.GetNodeMap().GetRenderNode<RSSurfaceRenderNode>(targetId);
+  auto node = std::shared_ptr<RSProxyRenderNode>(
+      new RSProxyRenderNode(id, targetNode, targetId, context.weak_from_this()),
+      RSRenderNodeGC::NodeDestructor);
+  context.GetMutableNodeMap().RegisterRenderNode(node);
 }
 
-void ProxyNodeCommandHelper::ResetContextVariableCache(RSContext& context, NodeId id)
-{
-    if (auto node = context.GetNodeMap().GetRenderNode<RSProxyRenderNode>(id)) {
-        node->ResetContextVariableCache();
-    }
+void ProxyNodeCommandHelper::ResetContextVariableCache(RSContext &context,
+                                                       NodeId id) {
+  if (auto node = context.GetNodeMap().GetRenderNode<RSProxyRenderNode>(id)) {
+    node->ResetContextVariableCache();
+  }
 }
 } // namespace Rosen
 } // namespace OHOS

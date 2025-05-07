@@ -25,13 +25,13 @@
 namespace OHOS::Ace::NG {
 class ACE_FORCE_EXPORT MenuItemGroupView {
 public:
-    // createMenuItem with custom
-    static void Create();
+  // createMenuItem with custom
+  static void Create();
 
-    static void SetHeader(const RefPtr<UINode>& header);
-    static void SetHeader(const std::string& headerStr);
-    static void SetFooter(const RefPtr<UINode>& footer);
-    static void SetFooter(const std::string& footerStr);
+  static void SetHeader(const RefPtr<UINode> &header);
+  static void SetHeader(const std::string &headerStr);
+  static void SetFooter(const RefPtr<UINode> &footer);
+  static void SetFooter(const std::string &footerStr);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_MENU_MENU_ITEM_GROUP_MENU_ITEM_GROUP_VIEW_H

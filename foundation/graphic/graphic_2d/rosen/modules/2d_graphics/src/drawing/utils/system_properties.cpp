@@ -13,24 +13,26 @@
  * limitations under the License.
  */
 
+#include "utils/system_properties.h"
 #include <parameter.h>
 #include <parameters.h>
-#include "utils/system_properties.h"
 
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
 
-bool SystemProperties::GetHMSymbolEnable()
-{
-    static bool isHMSymbolEnable =
-        (std::atoi(system::GetParameter("persist.sys.graphic.hmsymbolenable", "1").c_str()) != 0);
-    return isHMSymbolEnable;
+bool SystemProperties::GetHMSymbolEnable() {
+  static bool isHMSymbolEnable =
+      (std::atoi(system::GetParameter("persist.sys.graphic.hmsymbolenable", "1")
+                     .c_str()) != 0);
+  return isHMSymbolEnable;
 }
 
-#if (defined (ACE_ENABLE_GL) && defined (ACE_ENABLE_VK)) || (defined (RS_ENABLE_GL) && defined (RS_ENABLE_VK))
-const GpuApiType SystemProperties::systemGpuApiType_ = SystemProperties::GetSystemGraphicGpuType();
-#elif defined (ACE_ENABLE_GL) || defined (RS_ENABLE_GL)
+#if (defined(ACE_ENABLE_GL) && defined(ACE_ENABLE_VK)) ||                      \
+    (defined(RS_ENABLE_GL) && defined(RS_ENABLE_VK))
+const GpuApiType SystemProperties::systemGpuApiType_ =
+    SystemProperties::GetSystemGraphicGpuType();
+#elif defined(ACE_ENABLE_GL) || defined(RS_ENABLE_GL)
 const GpuApiType SystemProperties::systemGpuApiType_ = GpuApiType::OPENGL;
 #else
 const GpuApiType SystemProperties::systemGpuApiType_ = GpuApiType::VULKAN;

@@ -18,23 +18,22 @@
 #include "core/components/remote_window/remote_window_component.h"
 
 namespace OHOS::Ace {
-void RenderRemoteWindow::Update(const RefPtr<Component>& component)
-{
-    MarkNeedLayout();
+void RenderRemoteWindow::Update(const RefPtr<Component> &component) {
+  MarkNeedLayout();
 }
 
-void RenderRemoteWindow::PerformLayout()
-{
-    if (!NeedLayout()) {
-        return;
-    }
+void RenderRemoteWindow::PerformLayout() {
+  if (!NeedLayout()) {
+    return;
+  }
 
-    // render remoteWindow do not support child.
-    drawSize_ = Size(GetLayoutParam().GetMaxSize().Width(),
-                     (GetLayoutParam().GetMaxSize().Height() == Size::INFINITE_SIZE) ?
-                     Size::INFINITE_SIZE :
-                     (GetLayoutParam().GetMaxSize().Height()));
-    SetLayoutSize(drawSize_);
-    SetNeedLayout(false);
+  // render remoteWindow do not support child.
+  drawSize_ =
+      Size(GetLayoutParam().GetMaxSize().Width(),
+           (GetLayoutParam().GetMaxSize().Height() == Size::INFINITE_SIZE)
+               ? Size::INFINITE_SIZE
+               : (GetLayoutParam().GetMaxSize().Height()));
+  SetLayoutSize(drawSize_);
+  SetNeedLayout(false);
 }
 } // namespace OHOS::Ace

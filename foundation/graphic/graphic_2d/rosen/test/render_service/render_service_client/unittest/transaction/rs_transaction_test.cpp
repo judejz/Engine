@@ -22,10 +22,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSTransactionTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSTransactionTest::SetUpTestCase() {}
@@ -40,12 +40,11 @@ void RSTransactionTest::TearDown() {}
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(RSTransactionTest, FlushImplicitTransaction001, TestSize.Level1)
-{
-    // RSRenderThreadClient cannot be created,
-    //      which constructor is privated.
-    //      Only use its static function.
-    RSTransaction::FlushImplicitTransaction();
+HWTEST_F(RSTransactionTest, FlushImplicitTransaction001, TestSize.Level1) {
+  // RSRenderThreadClient cannot be created,
+  //      which constructor is privated.
+  //      Only use its static function.
+  RSTransaction::FlushImplicitTransaction();
 }
 
 /**
@@ -55,15 +54,14 @@ HWTEST_F(RSTransactionTest, FlushImplicitTransaction001, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(RSTransactionTest, Marshalling001, TestSize.Level1)
-{
-    RSTransaction rsTransaction;
-    rsTransaction.Begin();
-    rsTransaction.OpenSyncTransaction();
-    rsTransaction.CloseSyncTransaction();
-    rsTransaction.Commit();
-    Parcel parcel;
-    EXPECT_TRUE(rsTransaction.Marshalling(parcel));
-    EXPECT_NE(rsTransaction.Unmarshalling(parcel), nullptr);
+HWTEST_F(RSTransactionTest, Marshalling001, TestSize.Level1) {
+  RSTransaction rsTransaction;
+  rsTransaction.Begin();
+  rsTransaction.OpenSyncTransaction();
+  rsTransaction.CloseSyncTransaction();
+  rsTransaction.Commit();
+  Parcel parcel;
+  EXPECT_TRUE(rsTransaction.Marshalling(parcel));
+  EXPECT_NE(rsTransaction.Unmarshalling(parcel), nullptr);
 }
 } // namespace OHOS::Rosen

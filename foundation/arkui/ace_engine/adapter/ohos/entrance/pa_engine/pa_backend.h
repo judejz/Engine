@@ -36,83 +36,86 @@
 namespace OHOS::Ace {
 
 class PaBackend : public Backend {
-    DECLARE_ACE_TYPE(PaBackend, Backend);
+  DECLARE_ACE_TYPE(PaBackend, Backend);
 
 public:
+  PaBackend() = default;
+  ~PaBackend() override;
 
-    PaBackend() = default;
-    ~PaBackend() override;
+  bool Initialize(BackendType type, SrcLanguage language) override;
 
-    bool Initialize(BackendType type, SrcLanguage language) override;
+  void LoadEngine(const char *libName, int32_t instanceId) override;
 
-    void LoadEngine(const char* libName, int32_t instanceId) override;
+  void UpdateState(Backend::State state) override;
 
-    void UpdateState(Backend::State state) override;
+  void SetJsEngine(const RefPtr<JsBackendEngine> &jsBackEngine) {
+    jsBackendEngine_ = jsBackEngine;
+  }
 
-    void SetJsEngine(const RefPtr<JsBackendEngine>& jsBackEngine)
-    {
-        jsBackendEngine_ = jsBackEngine;
+  void SetAssetManager(const RefPtr<AssetManager> &assetManager) override;
+
+  void RunPa(const std::string &url, const OHOS::AAFwk::Want &want);
+  void OnCreate(const OHOS::AAFwk::Want &want);
+  void OnDelete(const int64_t formId);
+  void OnTriggerEvent(const int64_t formId, const std::string &message);
+  void OnUpdate(const int64_t formId);
+  void OnCastTemptoNormal(const int64_t formId);
+  void OnVisibilityChanged(const std::map<int64_t, int32_t> &formEventsMap);
+  int32_t OnAcquireFormState(const OHOS::AAFwk::Want &want);
+  sptr<IRemoteObject> OnConnect(const OHOS::AAFwk::Want &want);
+  void OnDisConnect(const OHOS::AAFwk::Want &want);
+
+  int32_t Insert(const Uri &uri, const OHOS::NativeRdb::ValuesBucket &value);
+  std::shared_ptr<OHOS::NativeRdb::AbsSharedResultSet>
+  Query(const Uri &uri, const std::vector<std::string> &columns,
+        const OHOS::NativeRdb::DataAbilityPredicates &predicates);
+  int32_t Update(const Uri &uri, const OHOS::NativeRdb::ValuesBucket &value,
+                 const OHOS::NativeRdb::DataAbilityPredicates &predicates);
+  int32_t Delete(const Uri &uri,
+                 const OHOS::NativeRdb::DataAbilityPredicates &predicates);
+
+  int32_t BatchInsert(const Uri &uri,
+                      const std::vector<OHOS::NativeRdb::ValuesBucket> &values);
+  std::string GetType(const Uri &uri);
+  std::vector<std::string> GetFileTypes(const Uri &uri,
+                                        const std::string &mimeTypeFilter);
+  int32_t OpenFile(const Uri &uri, const std::string &mode);
+  int32_t OpenRawFile(const Uri &uri, const std::string &mode);
+  Uri NormalizeUri(const Uri &uri);
+  Uri DenormalizeUri(const Uri &uri);
+  std::shared_ptr<AppExecFwk::PacMap> Call(const Uri &uri,
+                                           const std::string &method,
+                                           const std::string &arg,
+                                           const AppExecFwk::PacMap &pacMap);
+  bool OnShare(int64_t formId, OHOS::AAFwk::WantParams &wantParams);
+
+  AppExecFwk::FormProviderData GetFormData() const {
+    if (jsBackendEngine_) {
+      return jsBackendEngine_->GetFormData();
+    } else {
+      LOGE("PA: PaBackend::jsBackendEngine_ is null");
+      return AppExecFwk::FormProviderData("");
     }
+  }
 
-    void SetAssetManager(const RefPtr<AssetManager>& assetManager) override;
-
-    void RunPa(const std::string& url, const OHOS::AAFwk::Want& want);
-    void OnCreate(const OHOS::AAFwk::Want& want);
-    void OnDelete(const int64_t formId);
-    void OnTriggerEvent(const int64_t formId, const std::string& message);
-    void OnUpdate(const int64_t formId);
-    void OnCastTemptoNormal(const int64_t formId);
-    void OnVisibilityChanged(const std::map<int64_t, int32_t>& formEventsMap);
-    int32_t OnAcquireFormState(const OHOS::AAFwk::Want& want);
-    sptr<IRemoteObject> OnConnect(const OHOS::AAFwk::Want& want);
-    void OnDisConnect(const OHOS::AAFwk::Want& want);
-
-    int32_t Insert(const Uri& uri, const OHOS::NativeRdb::ValuesBucket& value);
-    std::shared_ptr<OHOS::NativeRdb::AbsSharedResultSet> Query(const Uri& uri, const std::vector<std::string>& columns,
-        const OHOS::NativeRdb::DataAbilityPredicates& predicates);
-    int32_t Update(const Uri& uri, const OHOS::NativeRdb::ValuesBucket& value,
-        const OHOS::NativeRdb::DataAbilityPredicates& predicates);
-    int32_t Delete(const Uri& uri, const OHOS::NativeRdb::DataAbilityPredicates& predicates);
-
-    int32_t BatchInsert(const Uri& uri, const std::vector<OHOS::NativeRdb::ValuesBucket>& values);
-    std::string GetType(const Uri& uri);
-    std::vector<std::string> GetFileTypes(const Uri& uri, const std::string& mimeTypeFilter);
-    int32_t OpenFile(const Uri& uri, const std::string& mode);
-    int32_t OpenRawFile(const Uri& uri, const std::string& mode);
-    Uri NormalizeUri(const Uri& uri);
-    Uri DenormalizeUri(const Uri& uri);
-    std::shared_ptr<AppExecFwk::PacMap> Call(const Uri& uri,
-        const std::string& method, const std::string& arg, const AppExecFwk::PacMap& pacMap);
-    bool OnShare(int64_t formId, OHOS::AAFwk::WantParams &wantParams);
-
-    AppExecFwk::FormProviderData GetFormData() const
-    {
-        if (jsBackendEngine_) {
-            return jsBackendEngine_->GetFormData();
-        } else {
-            LOGE("PA: PaBackend::jsBackendEngine_ is null");
-            return AppExecFwk::FormProviderData("");
-        }
-    }
-
-    void OnCommand(const OHOS::AAFwk::Want &want, int startId);
+  void OnCommand(const OHOS::AAFwk::Want &want, int startId);
 
 private:
-    void ParseManifest();
-    void LoadPa(const std::string& url, const OHOS::AAFwk::Want& want);
+  void ParseManifest();
+  void LoadPa(const std::string &url, const OHOS::AAFwk::Want &want);
 
-    BackendType type_ = BackendType::SERVICE;
-    SrcLanguage language_ = SrcLanguage::ETS;
+  BackendType type_ = BackendType::SERVICE;
+  SrcLanguage language_ = SrcLanguage::ETS;
 
-    RefPtr<Framework::ManifestParser> manifestParser_ = nullptr;
-    RefPtr<AssetManager> assetManager_ = nullptr;
-    RefPtr<JsBackendAssetManager> jsBackendAssetManager_ = nullptr;
-    RefPtr<JsBackendEngine> jsBackendEngine_ = nullptr;
+  RefPtr<Framework::ManifestParser> manifestParser_ = nullptr;
+  RefPtr<AssetManager> assetManager_ = nullptr;
+  RefPtr<JsBackendAssetManager> jsBackendAssetManager_ = nullptr;
+  RefPtr<JsBackendEngine> jsBackendEngine_ = nullptr;
 
-    mutable std::once_flag onceFlag_;
-    std::mutex LoadPaMutex_;
-    std::condition_variable condition_;
-    bool isStagingPageExist_ = false;
+  mutable std::once_flag onceFlag_;
+  std::mutex LoadPaMutex_;
+  std::condition_variable condition_;
+  bool isStagingPageExist_ = false;
 };
 } // namespace OHOS::Ace
 

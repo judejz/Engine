@@ -21,22 +21,24 @@
 #include "core/pipeline/base/composed_element.h"
 
 namespace OHOS::Ace::V2 {
-class ACE_EXPORT TimePickerDialogComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(TimePickerDialogComposedElement, InspectorComposedElement)
+class ACE_EXPORT TimePickerDialogComposedElement
+    : public InspectorComposedElement {
+  DECLARE_ACE_TYPE(TimePickerDialogComposedElement, InspectorComposedElement)
 
 public:
-    explicit TimePickerDialogComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~TimePickerDialogComposedElement() override = default;
+  explicit TimePickerDialogComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~TimePickerDialogComposedElement() override = default;
 
-    void Dump() override;
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
+  void Dump() override;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
 
-    std::string GetShow() const;
-    std::string GetSelected() const;
-    std::string GetUseMilitaryTime() const;
+  std::string GetShow() const;
+  std::string GetSelected() const;
+  std::string GetUseMilitaryTime() const;
 
 private:
-    RefPtr<RenderPickerBase> GetRenderPickerBase() const;
+  RefPtr<RenderPickerBase> GetRenderPickerBase() const;
 };
 } // namespace OHOS::Ace::V2
 

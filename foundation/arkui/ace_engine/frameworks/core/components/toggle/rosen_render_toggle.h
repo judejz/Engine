@@ -26,26 +26,26 @@
 namespace OHOS::Ace {
 
 class RosenRenderToggle : public RenderToggle {
-    DECLARE_ACE_TYPE(RosenRenderToggle, RenderToggle);
+  DECLARE_ACE_TYPE(RosenRenderToggle, RenderToggle);
 
 public:
-    RosenRenderToggle() = default;
-    ~RosenRenderToggle() override = default;
+  RosenRenderToggle() = default;
+  ~RosenRenderToggle() override = default;
 
-    void PerformLayout() override;
-    bool HasEffectiveTransform() const override;
-    void Paint(RenderContext& context, const Offset& offset) override;
+  void PerformLayout() override;
+  bool HasEffectiveTransform() const override;
+  void Paint(RenderContext &context, const Offset &offset) override;
 
 private:
-    Size Measure() override;
+  Size Measure() override;
 #ifndef USE_ROSEN_DRAWING
-    void DrawToggle(SkCanvas* canvas, const Offset& offset) const;
+  void DrawToggle(SkCanvas *canvas, const Offset &offset) const;
 #else
-    void DrawToggle(RSCanvas* canvas, const Offset& offset) const;
+  void DrawToggle(RSCanvas *canvas, const Offset &offset) const;
 #endif
-    void UpdateLayer();
-    Color GetStatusColor() const;
-    Matrix4 transformLayer_ = Matrix4::CreateIdentity();
+  void UpdateLayer();
+  Color GetStatusColor() const;
+  Matrix4 transformLayer_ = Matrix4::CreateIdentity();
 };
 
 } // namespace OHOS::Ace

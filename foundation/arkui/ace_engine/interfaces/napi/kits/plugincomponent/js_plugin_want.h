@@ -27,13 +27,15 @@ namespace OHOS::Ace::Napi {
 using namespace OHOS::AAFwk;
 using namespace OHOS::AppExecFwk;
 
-napi_value AceWrapElementName(napi_env env, const ElementName& elementName);
-bool AceUnwrapElementName(napi_env env, napi_value param, ElementName& elementName);
+napi_value AceWrapElementName(napi_env env, const ElementName &elementName);
+bool AceUnwrapElementName(napi_env env, napi_value param,
+                          ElementName &elementName);
 
-napi_value AceWrapWantParams(napi_env env, const AAFwk::WantParams& wantParams);
-bool AceUnwrapWantParams(napi_env env, napi_value param, AAFwk::WantParams& wantParams);
+napi_value AceWrapWantParams(napi_env env, const AAFwk::WantParams &wantParams);
+bool AceUnwrapWantParams(napi_env env, napi_value param,
+                         AAFwk::WantParams &wantParams);
 
-napi_value AceWrapWant(napi_env env, const Want& want);
-bool AceUnwrapWant(napi_env env, napi_value param, Want& want);
+napi_value AceWrapWant(napi_env env, const Want &want);
+bool AceUnwrapWant(napi_env env, napi_value param, Want &want);
 } // namespace OHOS::Ace::Napi
 #endif // OHOS_NAPI_ACE_PLUGIN_WANT_H

@@ -24,50 +24,39 @@
 namespace OHOS::Ace::NG {
 
 class RelativeContainerPattern : public Pattern {
-    DECLARE_ACE_TYPE(RelativeContainerPattern, Pattern);
+  DECLARE_ACE_TYPE(RelativeContainerPattern, Pattern);
 
 public:
-    RelativeContainerPattern() = default;
-    ~RelativeContainerPattern() override = default;
+  RelativeContainerPattern() = default;
+  ~RelativeContainerPattern() override = default;
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<RelativeContainerLayoutAlgorithm>();
-    }
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<RelativeContainerLayoutAlgorithm>();
+  }
 
-    RefPtr<LayoutProperty> CreateLayoutProperty() override
-    {
-        return MakeRefPtr<RelativeContainerLayoutProperty>();
-    }
+  RefPtr<LayoutProperty> CreateLayoutProperty() override {
+    return MakeRefPtr<RelativeContainerLayoutProperty>();
+  }
 
-    bool IsAtomicNode() const override
-    {
-        return false;
-    }
+  bool IsAtomicNode() const override { return false; }
 
-    void SetTopologicalResult(std::string result)
-    {
-        topologicalResult_ = result;
-    }
+  void SetTopologicalResult(std::string result) { topologicalResult_ = result; }
 
-    FocusPattern GetFocusPattern() const override
-    {
-        return { FocusType::SCOPE, true };
-    }
+  FocusPattern GetFocusPattern() const override {
+    return {FocusType::SCOPE, true};
+  }
 
-    ScopeFocusAlgorithm GetScopeFocusAlgorithm() override
-    {
-        return { true, true, ScopeType::PROJECT_AREA };
-    }
+  ScopeFocusAlgorithm GetScopeFocusAlgorithm() override {
+    return {true, true, ScopeType::PROJECT_AREA};
+  }
 
-    void DumpInfo() override
-    {
-        DumpLog::GetInstance().AddDesc(std::string("topologicalResult:").append(topologicalResult_));
-    }
+  void DumpInfo() override {
+    DumpLog::GetInstance().AddDesc(
+        std::string("topologicalResult:").append(topologicalResult_));
+  }
 
 private:
-    std::string topologicalResult_;
-
+  std::string topologicalResult_;
 };
 
 } // namespace OHOS::Ace::NG

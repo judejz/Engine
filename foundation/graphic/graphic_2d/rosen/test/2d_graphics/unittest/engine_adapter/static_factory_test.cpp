@@ -30,10 +30,10 @@ namespace Rosen {
 namespace Drawing {
 class StaticFactoryTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void StaticFactoryTest::SetUpTestCase() {}
@@ -47,13 +47,13 @@ void StaticFactoryTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(StaticFactoryTest, MakeFromRSXform001, TestSize.Level1)
-{
-    char text[10] = { 0 };
-    RSXform xform[] = { { 25, 36, 2, 5 }, { 7, 8, 9, 12 } };
-    Font font;
-    auto factory = StaticFactory::MakeFromRSXform(text, 10, xform, font, TextEncoding::UTF8);
-    ASSERT_TRUE(factory != nullptr);
+HWTEST_F(StaticFactoryTest, MakeFromRSXform001, TestSize.Level1) {
+  char text[10] = {0};
+  RSXform xform[] = {{25, 36, 2, 5}, {7, 8, 9, 12}};
+  Font font;
+  auto factory =
+      StaticFactory::MakeFromRSXform(text, 10, xform, font, TextEncoding::UTF8);
+  ASSERT_TRUE(factory != nullptr);
 }
 
 /**
@@ -62,13 +62,12 @@ HWTEST_F(StaticFactoryTest, MakeFromRSXform001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(StaticFactoryTest, MakeFromStream001, TestSize.Level1)
-{
-    char data[10] = { 0 };
-    auto stream = std::make_unique<MemoryStream>(data, 10);
-    ASSERT_TRUE(stream != nullptr);
-    auto factory = StaticFactory::MakeFromStream(std::move(stream), 0);
-    ASSERT_TRUE(factory == nullptr);
+HWTEST_F(StaticFactoryTest, MakeFromStream001, TestSize.Level1) {
+  char data[10] = {0};
+  auto stream = std::make_unique<MemoryStream>(data, 10);
+  ASSERT_TRUE(stream != nullptr);
+  auto factory = StaticFactory::MakeFromStream(std::move(stream), 0);
+  ASSERT_TRUE(factory == nullptr);
 }
 
 /**
@@ -77,11 +76,10 @@ HWTEST_F(StaticFactoryTest, MakeFromStream001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(StaticFactoryTest, MakeFromName001, TestSize.Level1)
-{
-    char familyName[] = "Arial";
-    auto factory = StaticFactory::MakeFromName(familyName, Drawing::FontStyle());
-    ASSERT_TRUE(factory != nullptr);
+HWTEST_F(StaticFactoryTest, MakeFromName001, TestSize.Level1) {
+  char familyName[] = "Arial";
+  auto factory = StaticFactory::MakeFromName(familyName, Drawing::FontStyle());
+  ASSERT_TRUE(factory != nullptr);
 }
 
 #ifdef RS_ENABLE_VK
@@ -91,25 +89,27 @@ HWTEST_F(StaticFactoryTest, MakeFromName001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(StaticFactoryTest, MakeFromBackendRenderTarget001, TestSize.Level1)
-{
-    auto gpuContext = new GPUContext();
-    ASSERT_TRUE(gpuContext != nullptr);
-    TextureInfo info;
-    info.SetWidth(10);
-    auto colorSpace = std::make_shared<ColorSpace>(ColorSpace::ColorSpaceType::NO_TYPE);
-    ASSERT_TRUE(colorSpace != nullptr);
-    auto type = system::GetParameter("persist.sys.graphic.GpuApitype", "-1");
-    system::SetParameter("persist.sys.graphic.GpuApitype", "0");
-    auto surface = StaticFactory::MakeFromBackendRenderTarget(gpuContext, info, TextureOrigin::TOP_LEFT,
-        ColorType::COLORTYPE_RGBA_8888, colorSpace, nullptr, nullptr);
-    ASSERT_TRUE(surface == nullptr);
-    system::SetParameter("persist.sys.graphic.GpuApitype", "1");
-    surface = StaticFactory::MakeFromBackendRenderTarget(gpuContext, info, TextureOrigin::TOP_LEFT,
-        ColorType::COLORTYPE_RGBA_8888, colorSpace, nullptr, nullptr);
-    ASSERT_TRUE(surface == nullptr);
-    system::SetParameter("persist.sys.graphic.GpuApitype", type);
-    delete gpuContext;
+HWTEST_F(StaticFactoryTest, MakeFromBackendRenderTarget001, TestSize.Level1) {
+  auto gpuContext = new GPUContext();
+  ASSERT_TRUE(gpuContext != nullptr);
+  TextureInfo info;
+  info.SetWidth(10);
+  auto colorSpace =
+      std::make_shared<ColorSpace>(ColorSpace::ColorSpaceType::NO_TYPE);
+  ASSERT_TRUE(colorSpace != nullptr);
+  auto type = system::GetParameter("persist.sys.graphic.GpuApitype", "-1");
+  system::SetParameter("persist.sys.graphic.GpuApitype", "0");
+  auto surface = StaticFactory::MakeFromBackendRenderTarget(
+      gpuContext, info, TextureOrigin::TOP_LEFT, ColorType::COLORTYPE_RGBA_8888,
+      colorSpace, nullptr, nullptr);
+  ASSERT_TRUE(surface == nullptr);
+  system::SetParameter("persist.sys.graphic.GpuApitype", "1");
+  surface = StaticFactory::MakeFromBackendRenderTarget(
+      gpuContext, info, TextureOrigin::TOP_LEFT, ColorType::COLORTYPE_RGBA_8888,
+      colorSpace, nullptr, nullptr);
+  ASSERT_TRUE(surface == nullptr);
+  system::SetParameter("persist.sys.graphic.GpuApitype", type);
+  delete gpuContext;
 }
 #endif
 
@@ -119,11 +119,10 @@ HWTEST_F(StaticFactoryTest, MakeFromBackendRenderTarget001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(StaticFactoryTest, DeserializeTypeface001, TestSize.Level1)
-{
-    char data[10] = { 0 };
-    auto deserialize = StaticFactory::DeserializeTypeface(data, 10);
-    ASSERT_TRUE(deserialize == nullptr);
+HWTEST_F(StaticFactoryTest, DeserializeTypeface001, TestSize.Level1) {
+  char data[10] = {0};
+  auto deserialize = StaticFactory::DeserializeTypeface(data, 10);
+  ASSERT_TRUE(deserialize == nullptr);
 }
 
 /**
@@ -132,10 +131,9 @@ HWTEST_F(StaticFactoryTest, DeserializeTypeface001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(StaticFactoryTest, AsBlendMode001, TestSize.Level1)
-{
-    Brush brush;
-    ASSERT_TRUE(StaticFactory::AsBlendMode(brush) == true);
+HWTEST_F(StaticFactoryTest, AsBlendMode001, TestSize.Level1) {
+  Brush brush;
+  ASSERT_TRUE(StaticFactory::AsBlendMode(brush) == true);
 }
 
 /**
@@ -144,16 +142,15 @@ HWTEST_F(StaticFactoryTest, AsBlendMode001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(StaticFactoryTest, GetDrawingGlyphIDforTextBlob001, TestSize.Level1)
-{
-    std::vector<uint16_t> glyphId;
-    char text[] = "hello";
-    int byteLength = 5;
-    Font font;
-    std::shared_ptr<TextBlob> blob =
-        TextBlob::MakeFromText(text, byteLength, font, static_cast<TextEncoding>(TextEncoding::UTF8));
-    StaticFactory::GetDrawingGlyphIDforTextBlob(blob.get(), glyphId);
-    ASSERT_TRUE(blob != nullptr);
+HWTEST_F(StaticFactoryTest, GetDrawingGlyphIDforTextBlob001, TestSize.Level1) {
+  std::vector<uint16_t> glyphId;
+  char text[] = "hello";
+  int byteLength = 5;
+  Font font;
+  std::shared_ptr<TextBlob> blob = TextBlob::MakeFromText(
+      text, byteLength, font, static_cast<TextEncoding>(TextEncoding::UTF8));
+  StaticFactory::GetDrawingGlyphIDforTextBlob(blob.get(), glyphId);
+  ASSERT_TRUE(blob != nullptr);
 }
 
 /**
@@ -162,16 +159,15 @@ HWTEST_F(StaticFactoryTest, GetDrawingGlyphIDforTextBlob001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(StaticFactoryTest, GetDrawingPointsForTextBlob001, TestSize.Level1)
-{
-    char text[] = "hello";
-    int byteLength = 5;
-    Font font;
-    std::shared_ptr<TextBlob> blob =
-        TextBlob::MakeFromText(text, byteLength, font, static_cast<TextEncoding>(TextEncoding::UTF8));
-    std::vector<Point> points;
-    StaticFactory::GetDrawingPointsForTextBlob(blob.get(), points);
-    ASSERT_TRUE(blob != nullptr);
+HWTEST_F(StaticFactoryTest, GetDrawingPointsForTextBlob001, TestSize.Level1) {
+  char text[] = "hello";
+  int byteLength = 5;
+  Font font;
+  std::shared_ptr<TextBlob> blob = TextBlob::MakeFromText(
+      text, byteLength, font, static_cast<TextEncoding>(TextEncoding::UTF8));
+  std::vector<Point> points;
+  StaticFactory::GetDrawingPointsForTextBlob(blob.get(), points);
+  ASSERT_TRUE(blob != nullptr);
 }
 
 /**
@@ -180,12 +176,11 @@ HWTEST_F(StaticFactoryTest, GetDrawingPointsForTextBlob001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(StaticFactoryTest, GetGroupParameters001, TestSize.Level1)
-{
-    DrawingAnimationType type = DrawingAnimationType::SCALE_TYPE;
-    DrawingCommonSubType subType = DrawingCommonSubType::DOWN;
-    auto param = StaticFactory::GetGroupParameters(type, 0, 0, subType);
-    ASSERT_TRUE(param.empty());
+HWTEST_F(StaticFactoryTest, GetGroupParameters001, TestSize.Level1) {
+  DrawingAnimationType type = DrawingAnimationType::SCALE_TYPE;
+  DrawingCommonSubType subType = DrawingCommonSubType::DOWN;
+  auto param = StaticFactory::GetGroupParameters(type, 0, 0, subType);
+  ASSERT_TRUE(param.empty());
 }
 
 } // namespace Drawing

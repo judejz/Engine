@@ -25,50 +25,56 @@
 namespace OHOS::Ace::Framework {
 
 enum class AnimatorOperation {
-    NONE,
-    PLAY,
-    FINISH,
-    PAUSE,
-    CANCEL,
-    REVERSE,
+  NONE,
+  PLAY,
+  FINISH,
+  PAUSE,
+  CANCEL,
+  REVERSE,
 };
 
 class ACE_EXPORT BaseAnimationBridgeUtils {
 public:
-    static constexpr int32_t TRANSFORM_ORIGIN_DEFAULT_SIZE = 2;
-    static constexpr const char ITERATIONS_INFINITY[] = "Infinity";
-    static constexpr const char ANIMATION_FROM[] = "0.0";
-    static constexpr const char ANIMATION_TO[] = "100.0";
-    // prefix id of TweenComponent, for differentiation from id of ComposedComponent
-    static constexpr const char COMPONENT_PREFIX[] = "FrontendTween";
+  static constexpr int32_t TRANSFORM_ORIGIN_DEFAULT_SIZE = 2;
+  static constexpr const char ITERATIONS_INFINITY[] = "Infinity";
+  static constexpr const char ANIMATION_FROM[] = "0.0";
+  static constexpr const char ANIMATION_TO[] = "100.0";
+  // prefix id of TweenComponent, for differentiation from id of
+  // ComposedComponent
+  static constexpr const char COMPONENT_PREFIX[] = "FrontendTween";
 
-    static std::vector<Dimension> HandleTransformOrigin(
-        const std::vector<std::unordered_map<std::string, std::string>>& animationFrames);
+  static std::vector<Dimension> HandleTransformOrigin(
+      const std::vector<std::unordered_map<std::string, std::string>>
+          &animationFrames);
 
-    static void SetTweenComponentParams(const RefPtr<Curve>& curve,
-        const std::vector<std::unordered_map<std::string, std::string>>& animationFrames,
-        RefPtr<TweenComponent>& tweenComponent, TweenOption& tweenOption);
-    static void JsParseAnimationFrames(
-        const std::string& content, std::vector<std::unordered_map<std::string, std::string>>& animationFrames);
+  static void SetTweenComponentParams(
+      const RefPtr<Curve> &curve,
+      const std::vector<std::unordered_map<std::string, std::string>>
+          &animationFrames,
+      RefPtr<TweenComponent> &tweenComponent, TweenOption &tweenOption);
+  static void JsParseAnimationFrames(
+      const std::string &content,
+      std::vector<std::unordered_map<std::string, std::string>>
+          &animationFrames);
 
-    static void JsParseAnimationOptions(const std::string& content, int32_t& iterations,
-        std::unordered_map<std::string, double>& animationDoubleOptions,
-        std::unordered_map<std::string, std::string>& animationStringOptions);
+  static void JsParseAnimationOptions(
+      const std::string &content, int32_t &iterations,
+      std::unordered_map<std::string, double> &animationDoubleOptions,
+      std::unordered_map<std::string, std::string> &animationStringOptions);
 
-    static void JsParseAnimatorParams(const std::string& content, int32_t& iterations,
-        std::unordered_map<std::string, double>& animationDoubleParams,
-        std::unordered_map<std::string, std::string>& animationStringParams);
+  static void JsParseAnimatorParams(
+      const std::string &content, int32_t &iterations,
+      std::unordered_map<std::string, double> &animationDoubleParams,
+      std::unordered_map<std::string, std::string> &animationStringParams);
 };
 
 class BaseAnimationBridge : public virtual AceType {
-    DECLARE_ACE_TYPE(BaseAnimationBridge, AceType);
-public:
-    virtual void OnJsEngineDestroy() {}
+  DECLARE_ACE_TYPE(BaseAnimationBridge, AceType);
 
-    virtual RefPtr<Animator> JsGetAnimator()
-    {
-        return nullptr;
-    };
+public:
+  virtual void OnJsEngineDestroy() {}
+
+  virtual RefPtr<Animator> JsGetAnimator() { return nullptr; };
 };
 
 } // namespace OHOS::Ace::Framework

@@ -23,22 +23,23 @@
 #include "core/components/scroll_bar/scroll_bar_proxy.h"
 #include "core/components/scroll_bar/scroll_proxy.h"
 #include "core/components_ng/pattern/scroll_bar/proxy/scroll_bar_proxy.h"
-#include "core/components_ng/pattern/scroll_bar/scroll_bar_pattern.h"
 #include "core/components_ng/pattern/scroll_bar/scroll_bar_model.h"
+#include "core/components_ng/pattern/scroll_bar/scroll_bar_pattern.h"
 
 namespace OHOS::Ace {
 class ACE_FORCE_EXPORT ScrollBarModel {
 public:
-    static ScrollBarModel* GetInstance();
-    virtual ~ScrollBarModel() = default;
+  static ScrollBarModel *GetInstance();
+  virtual ~ScrollBarModel() = default;
 
-    virtual RefPtr<ScrollProxy> GetScrollBarProxy(const RefPtr<ScrollProxy>& scrollProxy) = 0;
-    virtual void Create(const RefPtr<ScrollProxy>& proxy, bool infoflag, bool proxyFlag,
-        int directionValue, int stateValue) = 0;
+  virtual RefPtr<ScrollProxy>
+  GetScrollBarProxy(const RefPtr<ScrollProxy> &scrollProxy) = 0;
+  virtual void Create(const RefPtr<ScrollProxy> &proxy, bool infoflag,
+                      bool proxyFlag, int directionValue, int stateValue) = 0;
 
 private:
-    static std::unique_ptr<ScrollBarModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<ScrollBarModel> instance_;
+  static std::mutex mutex_;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SCROLL_BAR_SCROLL_BAR_MODEL_H

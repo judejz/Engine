@@ -21,31 +21,32 @@
 namespace OHOS::NetStack::Http {
 class HttpExecIosIml : public HttpExecInterface {
 public:
-    HttpExecIosIml() = default;
-    ~HttpExecIosIml() override;
+  HttpExecIosIml() = default;
+  ~HttpExecIosIml() override;
 
-    bool SendRequest(HttpRequestOptions& requestOptions, void* userData) override;
+  bool SendRequest(HttpRequestOptions &requestOptions, void *userData) override;
 
-    void SetSuccessCallback(SuccessCallback successResponseCallback) override;
+  void SetSuccessCallback(SuccessCallback successResponseCallback) override;
 
-    void SetFailedCallback(FailedCallback failedResponseCallback) override;
+  void SetFailedCallback(FailedCallback failedResponseCallback) override;
 
-    void SetProgressCallback(ProgressCallback progressCallback) override;
+  void SetProgressCallback(ProgressCallback progressCallback) override;
 
-    void SetWritingBodyCallback(WritingBodyCallback writingBodyCallback) override;
+  void SetWritingBodyCallback(WritingBodyCallback writingBodyCallback) override;
 
-    void SetWritingHeaderCallback(WritingHeaderCallback writingHeaderCallback) override;
+  void SetWritingHeaderCallback(
+      WritingHeaderCallback writingHeaderCallback) override;
 
-    std::string GetCacheFileName() override;
-    
+  std::string GetCacheFileName() override;
+
 private:
-    void* request_ = nullptr;
-    void RequestCallBack();
-    static SuccessCallback successResponseCallback_;
-    static FailedCallback failedResponseCallback_;
-    static ProgressCallback progressCallback_;
-    static WritingBodyCallback writingBodyCallback_;
-    static WritingHeaderCallback writingHeaderCallback_;
+  void *request_ = nullptr;
+  void RequestCallBack();
+  static SuccessCallback successResponseCallback_;
+  static FailedCallback failedResponseCallback_;
+  static ProgressCallback progressCallback_;
+  static WritingBodyCallback writingBodyCallback_;
+  static WritingHeaderCallback writingHeaderCallback_;
 };
 } // namespace OHOS::NetStack::Http
 #endif /* PLUGINS_NET_HTTP_HTTP_EXEC_IOS_IML_H */

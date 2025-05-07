@@ -21,20 +21,20 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT UIExtensionLayoutAlgorithm : public BoxLayoutAlgorithm {
-    DECLARE_ACE_TYPE(UIExtensionLayoutAlgorithm, BoxLayoutAlgorithm);
+  DECLARE_ACE_TYPE(UIExtensionLayoutAlgorithm, BoxLayoutAlgorithm);
 
 public:
-    UIExtensionLayoutAlgorithm() = default;
-    ~UIExtensionLayoutAlgorithm() override = default;
+  UIExtensionLayoutAlgorithm() = default;
+  ~UIExtensionLayoutAlgorithm() override = default;
 
-    std::optional<SizeF> MeasureContent(
-        const LayoutConstraintF& contentConstraint, LayoutWrapper* /* layoutWrapper */) override
-    {
-        return contentConstraint.selfIdealSize.ConvertToSizeT();
-    }
+  std::optional<SizeF>
+  MeasureContent(const LayoutConstraintF &contentConstraint,
+                 LayoutWrapper * /* layoutWrapper */) override {
+    return contentConstraint.selfIdealSize.ConvertToSizeT();
+  }
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(UIExtensionLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(UIExtensionLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_UI_EXTENSION_UI_EXTENSION_LAYOUT_ALGORITHM_H

@@ -33,103 +33,103 @@ const Color BLACK_BG = Color(0x33000000);
 
 } // namespace
 
-RefPtr<Element> SlidingPanelComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<SlidingPanelElement>();
+RefPtr<Element> SlidingPanelComponent::CreateElement() {
+  return AceType::MakeRefPtr<SlidingPanelElement>();
 }
 
-RefPtr<Component> SlidingPanelComponent::Create(const RefPtr<PanelComponent>& component)
-{
-    auto child = component->GetChild();
-    auto hasBoxStyle = component->HasBoxStyle();
-    auto boxStyle = component->GetBoxStyle();
-    auto slidingPanel = AceType::MakeRefPtr<SlidingPanelComponent>();
-    slidingPanel->SetOnSizeChanged(component->GetOnSizeChanged());
-    slidingPanel->SetChild(child);
-    slidingPanel->SetHasBoxStyle(hasBoxStyle);
-    slidingPanel->SetType(component->GetPanelType());
-    slidingPanel->SetFullHeight(component->GetFullHeight());
-    slidingPanel->SetHalfHeight(component->GetHalfHeight());
-    slidingPanel->SetMiniHeight(component->GetMiniHeight());
-    slidingPanel->BuildInnerChild(boxStyle, component);
-    slidingPanel->SetPanelId(StringUtils::StringToInt(component->GetId()));
-    auto box = AceType::MakeRefPtr<BoxComponent>();
-    box->SetChild(slidingPanel);
-    Component::MergeRSNode(box, slidingPanel);
-    auto decoration = AceType::MakeRefPtr<Decoration>();
-    if (component->GetPanelType() == PanelType::TEMP_DISPLAY) {
-        decoration->SetBackgroundColor(BLACK_BG);
-    }
-    box->SetBackDecoration(decoration);
-    auto focusCollaboration = AceType::MakeRefPtr<FocusCollaborationComponent>();
-    focusCollaboration->InsertChild(0, box);
-    auto dropFilter = AceType::MakeRefPtr<DropFilterComponent>(focusCollaboration, 0, 0);
-    if (component->GetPanelType() == PanelType::TEMP_DISPLAY) {
-        dropFilter->SetSigmaX(0.5); // 0.5: gaussian standard deviation of temp display
-        dropFilter->SetSigmaY(0.5);
-        dropFilter->SetInterceptEvent(true);
-    }
-    dropFilter->SetUsePanelTouchRect(true);
-    return dropFilter;
+RefPtr<Component>
+SlidingPanelComponent::Create(const RefPtr<PanelComponent> &component) {
+  auto child = component->GetChild();
+  auto hasBoxStyle = component->HasBoxStyle();
+  auto boxStyle = component->GetBoxStyle();
+  auto slidingPanel = AceType::MakeRefPtr<SlidingPanelComponent>();
+  slidingPanel->SetOnSizeChanged(component->GetOnSizeChanged());
+  slidingPanel->SetChild(child);
+  slidingPanel->SetHasBoxStyle(hasBoxStyle);
+  slidingPanel->SetType(component->GetPanelType());
+  slidingPanel->SetFullHeight(component->GetFullHeight());
+  slidingPanel->SetHalfHeight(component->GetHalfHeight());
+  slidingPanel->SetMiniHeight(component->GetMiniHeight());
+  slidingPanel->BuildInnerChild(boxStyle, component);
+  slidingPanel->SetPanelId(StringUtils::StringToInt(component->GetId()));
+  auto box = AceType::MakeRefPtr<BoxComponent>();
+  box->SetChild(slidingPanel);
+  Component::MergeRSNode(box, slidingPanel);
+  auto decoration = AceType::MakeRefPtr<Decoration>();
+  if (component->GetPanelType() == PanelType::TEMP_DISPLAY) {
+    decoration->SetBackgroundColor(BLACK_BG);
+  }
+  box->SetBackDecoration(decoration);
+  auto focusCollaboration = AceType::MakeRefPtr<FocusCollaborationComponent>();
+  focusCollaboration->InsertChild(0, box);
+  auto dropFilter =
+      AceType::MakeRefPtr<DropFilterComponent>(focusCollaboration, 0, 0);
+  if (component->GetPanelType() == PanelType::TEMP_DISPLAY) {
+    dropFilter->SetSigmaX(
+        0.5); // 0.5: gaussian standard deviation of temp display
+    dropFilter->SetSigmaY(0.5);
+    dropFilter->SetInterceptEvent(true);
+  }
+  dropFilter->SetUsePanelTouchRect(true);
+  return dropFilter;
 }
 
-RefPtr<RenderNode> SlidingPanelComponent::CreateRenderNode()
-{
-    return RenderSlidingPanel::Create();
+RefPtr<RenderNode> SlidingPanelComponent::CreateRenderNode() {
+  return RenderSlidingPanel::Create();
 }
 
 // Build SlidingPanel structure
-void SlidingPanelComponent::BuildInnerChild(const RefPtr<BoxComponent>& boxStyle, const RefPtr<PanelComponent>& panel)
-{
-    auto mode = panel->GetPanelMode();
-    auto hasBoxStyle = panel->HasBoxStyle();
-    auto hasDecoration = panel->HasDecorationStyle();
-    auto textDirection = panel->GetTextDirection();
-    auto hasDragBar = panel->HasDragBar();
-    mode_ = mode;
-    auto boxForContent = AceType::MakeRefPtr<BoxComponent>();
-    if (hasBoxStyle) {
-        boxForContent->SetPadding(boxStyle->GetPadding());
-        boxForContent->SetMargin(boxStyle->GetMargin());
+void SlidingPanelComponent::BuildInnerChild(
+    const RefPtr<BoxComponent> &boxStyle, const RefPtr<PanelComponent> &panel) {
+  auto mode = panel->GetPanelMode();
+  auto hasBoxStyle = panel->HasBoxStyle();
+  auto hasDecoration = panel->HasDecorationStyle();
+  auto textDirection = panel->GetTextDirection();
+  auto hasDragBar = panel->HasDragBar();
+  mode_ = mode;
+  auto boxForContent = AceType::MakeRefPtr<BoxComponent>();
+  if (hasBoxStyle) {
+    boxForContent->SetPadding(boxStyle->GetPadding());
+    boxForContent->SetMargin(boxStyle->GetMargin());
+  }
+  boxForContent->SetFlex(BoxFlex::FLEX_X);
+  auto dragBar = AceType::MakeRefPtr<DragBarComponent>();
+  dragBar->SetPanelMode(mode);
+  dragBar->SetHasDragBar(hasDragBar);
+  auto backDecoration = AceType::MakeRefPtr<Decoration>();
+  auto frontDecoration = AceType::MakeRefPtr<Decoration>();
+  if (hasDecoration) {
+    if (boxStyle->GetBackDecoration()) {
+      backDecoration = boxStyle->GetBackDecoration();
     }
-    boxForContent->SetFlex(BoxFlex::FLEX_X);
-    auto dragBar = AceType::MakeRefPtr<DragBarComponent>();
-    dragBar->SetPanelMode(mode);
-    dragBar->SetHasDragBar(hasDragBar);
-    auto backDecoration = AceType::MakeRefPtr<Decoration>();
-    auto frontDecoration = AceType::MakeRefPtr<Decoration>();
-    if (hasDecoration) {
-        if (boxStyle->GetBackDecoration()) {
-            backDecoration = boxStyle->GetBackDecoration();
-        }
-        if (boxStyle->GetFrontDecoration()) {
-            frontDecoration = boxStyle->GetFrontDecoration();
-        }
+    if (boxStyle->GetFrontDecoration()) {
+      frontDecoration = boxStyle->GetFrontDecoration();
     }
-    if (!panel->HasBorderStyle()) {
-        Border border;
-        border.SetTopLeftRadius(Radius(DRAG_BAR_RADIUS));
-        border.SetTopRightRadius(Radius(DRAG_BAR_RADIUS));
-        backDecoration->SetBorder(border);
-    }
-    if (!panel->HasBackgroundColor() && !backDecoration->GetImage()) {
-        backDecoration->SetBackgroundColor(BG_COLOR);
-    }
-    auto column =
-        AceType::MakeRefPtr<ColumnComponent>(FlexAlign::FLEX_START, FlexAlign::CENTER, std::list<RefPtr<Component>>());
-    column->SetCrossAxisSize(CrossAxisSize::MAX);
-    column->SetTextDirection(textDirection);
-    auto flexItem = AceType::MakeRefPtr<FlexItemComponent>(1, 1, 0);
-    flexItem->SetAlignSelf(FlexAlign::FLEX_START);
-    flexItem->SetChild(GetChild());
-    column->AppendChild(dragBar);
-    column->AppendChild(flexItem);
-    boxForContent->SetBackDecoration(backDecoration);
-    boxForContent->SetFrontDecoration(frontDecoration);
-    boxForContent->SetChild(column);
-    SetChild(boxForContent);
+  }
+  if (!panel->HasBorderStyle()) {
+    Border border;
+    border.SetTopLeftRadius(Radius(DRAG_BAR_RADIUS));
+    border.SetTopRightRadius(Radius(DRAG_BAR_RADIUS));
+    backDecoration->SetBorder(border);
+  }
+  if (!panel->HasBackgroundColor() && !backDecoration->GetImage()) {
+    backDecoration->SetBackgroundColor(BG_COLOR);
+  }
+  auto column = AceType::MakeRefPtr<ColumnComponent>(
+      FlexAlign::FLEX_START, FlexAlign::CENTER, std::list<RefPtr<Component>>());
+  column->SetCrossAxisSize(CrossAxisSize::MAX);
+  column->SetTextDirection(textDirection);
+  auto flexItem = AceType::MakeRefPtr<FlexItemComponent>(1, 1, 0);
+  flexItem->SetAlignSelf(FlexAlign::FLEX_START);
+  flexItem->SetChild(GetChild());
+  column->AppendChild(dragBar);
+  column->AppendChild(flexItem);
+  boxForContent->SetBackDecoration(backDecoration);
+  boxForContent->SetFrontDecoration(frontDecoration);
+  boxForContent->SetChild(column);
+  SetChild(boxForContent);
 
-    Component::MergeRSNode(boxForContent, column);
+  Component::MergeRSNode(boxForContent, column);
 }
 
 } // namespace OHOS::Ace

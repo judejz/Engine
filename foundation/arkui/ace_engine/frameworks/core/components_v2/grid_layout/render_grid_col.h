@@ -22,32 +22,26 @@
 namespace OHOS::Ace::V2 {
 
 class RenderGridCol : public RenderNode {
-    DECLARE_ACE_TYPE(RenderGridCol, RenderNode);
+  DECLARE_ACE_TYPE(RenderGridCol, RenderNode);
 
 public:
-    ~RenderGridCol() override = default;
+  ~RenderGridCol() override = default;
 
-    static RefPtr<RenderNode> Create();
+  static RefPtr<RenderNode> Create();
 
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
-    void SetSizeType(GridSizeType sizeType)
-    {
-        sizeType_ = sizeType;
-    }
-    GridSizeType GetSizeType() const
-    {
-        return sizeType_;
-    }
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
+  void SetSizeType(GridSizeType sizeType) { sizeType_ = sizeType; }
+  GridSizeType GetSizeType() const { return sizeType_; }
 
-    int32_t GetSpan(GridSizeType sizeType) const;
-    int32_t GetOffset(GridSizeType sizeType) const;
+  int32_t GetSpan(GridSizeType sizeType) const;
+  int32_t GetOffset(GridSizeType sizeType) const;
 
-    int32_t GetOrder(GridSizeType sizeType) const;
+  int32_t GetOrder(GridSizeType sizeType) const;
 
 private:
-    RefPtr<Component> component_;
-    GridSizeType sizeType_ = GridSizeType::XS;
+  RefPtr<Component> component_;
+  GridSizeType sizeType_ = GridSizeType::XS;
 };
 } // namespace OHOS::Ace::V2
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_GRID_LAYOUT_RENDER_GRID_COL_H

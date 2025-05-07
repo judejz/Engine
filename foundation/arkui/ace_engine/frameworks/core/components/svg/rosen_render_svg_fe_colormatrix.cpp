@@ -21,21 +21,23 @@
 namespace OHOS::Ace {
 
 #ifndef USE_ROSEN_DRAWING
-void RosenRenderSvgFeColorMatrix::OnAsImageFilter(sk_sp<SkImageFilter>& imageFilter) const
-{
-    auto colorFilter = SkColorFilters::Matrix(matrix_);
+void RosenRenderSvgFeColorMatrix::OnAsImageFilter(
+    sk_sp<SkImageFilter> &imageFilter) const {
+  auto colorFilter = SkColorFilters::Matrix(matrix_);
 
-    imageFilter = SkImageFilters::ColorFilter(colorFilter, imageFilter);
+  imageFilter = SkImageFilters::ColorFilter(colorFilter, imageFilter);
 }
 #else
-void RosenRenderSvgFeColorMatrix::OnAsImageFilter(std::shared_ptr<RSImageFilter>& imageFilter) const
-{
-    RSColorMatrix colorMatrix;
-    colorMatrix.SetArray(matrix_);
-    auto colorFilter = RSRecordingColorFilter::CreateMatrixColorFilter(colorMatrix);
-    if (colorFilter) {
-        imageFilter = RSRecordingImageFilter::CreateColorFilterImageFilter(*colorFilter, imageFilter);
-    }
+void RosenRenderSvgFeColorMatrix::OnAsImageFilter(
+    std::shared_ptr<RSImageFilter> &imageFilter) const {
+  RSColorMatrix colorMatrix;
+  colorMatrix.SetArray(matrix_);
+  auto colorFilter =
+      RSRecordingColorFilter::CreateMatrixColorFilter(colorMatrix);
+  if (colorFilter) {
+    imageFilter = RSRecordingImageFilter::CreateColorFilterImageFilter(
+        *colorFilter, imageFilter);
+  }
 }
 #endif
 

@@ -18,24 +18,23 @@
 #include "core/components_ng/render/drawing_mock.h"
 
 namespace OHOS::Ace {
-RefPtr<DrawingColorFilter> DrawingColorFilter::CreateDrawingColorFilter(void* sptrAddr)
-{
-    return nullptr;
+RefPtr<DrawingColorFilter>
+DrawingColorFilter::CreateDrawingColorFilter(void *sptrAddr) {
+  return nullptr;
 }
 
-RefPtr<DrawingColorFilter> DrawingColorFilter::CreateDrawingColorFilter(const std::vector<float>& matrix)
-{
-    return nullptr;
+RefPtr<DrawingColorFilter>
+DrawingColorFilter::CreateDrawingColorFilter(const std::vector<float> &matrix) {
+  return nullptr;
 }
 
-RefPtr<DrawingColorFilter> DrawingColorFilter::CreateDrawingColorFilterFromNative(void* sptrAddr)
-{
-    return nullptr;
+RefPtr<DrawingColorFilter>
+DrawingColorFilter::CreateDrawingColorFilterFromNative(void *sptrAddr) {
+  return nullptr;
 }
 
-void* DrawingColorFilterOhos::GetDrawingColorFilterSptrAddr()
-{
-    auto colorFilter = std::make_shared<RSColorFilter>();
-    return static_cast<void*>(&colorFilter);
+void *DrawingColorFilterOhos::GetDrawingColorFilterSptrAddr() {
+  auto colorFilter = std::make_shared<RSColorFilter>();
+  return static_cast<void *>(&colorFilter);
 }
 } // namespace OHOS::Ace

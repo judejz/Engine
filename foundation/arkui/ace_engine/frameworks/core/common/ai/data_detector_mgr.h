@@ -25,25 +25,29 @@
 namespace OHOS::Ace {
 class ACE_EXPORT DataDetectorMgr : public DataDetectorInterface {
 public:
-    static DataDetectorMgr& GetInstance();
+  static DataDetectorMgr &GetInstance();
 
-    bool IsDataDetectorSupported() override;
-    void GetAIEntityMenu(TextDataDetectResult& textDataDetectResult) override;
-    void DataDetect(const TextDataDetectInfo& info, const TextDetectResultFunc& resultFunc) override;
+  bool IsDataDetectorSupported() override;
+  void GetAIEntityMenu(TextDataDetectResult &textDataDetectResult) override;
+  void DataDetect(const TextDataDetectInfo &info,
+                  const TextDetectResultFunc &resultFunc) override;
 
-    void AdjustCursorPosition(int32_t& caretPos, const std::string& content, TimeStamp& lastAiPosTimeStamp,
-        const TimeStamp& lastClickTimeStamp);
-    void AdjustWordSelection(int32_t& caretPos, const std::string& content, int32_t& start, int32_t& end);
+  void AdjustCursorPosition(int32_t &caretPos, const std::string &content,
+                            TimeStamp &lastAiPosTimeStamp,
+                            const TimeStamp &lastClickTimeStamp);
+  void AdjustWordSelection(int32_t &caretPos, const std::string &content,
+                           int32_t &start, int32_t &end);
 
-    int8_t GetCursorPosition(const std::string& text, int8_t offset) override;
-    std::vector<int8_t> GetWordSelection(const std::string& text, int8_t offset) override;
+  int8_t GetCursorPosition(const std::string &text, int8_t offset) override;
+  std::vector<int8_t> GetWordSelection(const std::string &text,
+                                       int8_t offset) override;
 
 protected:
-    ~DataDetectorMgr() = default;
+  ~DataDetectorMgr() = default;
 
 private:
-    DataDetectorMgr();
-    DataDetectorInstance engine_ = nullptr;
+  DataDetectorMgr();
+  DataDetectorInstance engine_ = nullptr;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_INTERFACE_INNERKITS_DATA_DETECTOR_MGR_H

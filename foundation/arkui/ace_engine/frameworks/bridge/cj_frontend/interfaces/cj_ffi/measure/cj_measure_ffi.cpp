@@ -17,131 +17,107 @@
 
 #include <malloc.h>
 
-#include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
 #include "bridge/cj_frontend/frontend/cj_frontend_abstract.h"
+#include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
 
 using namespace OHOS::Ace;
 using namespace OHOS::Ace::Framework;
 
 namespace {
-std::vector<FontStyle> FONTSTYLE_TYPES = {
-    FontStyle::NORMAL, FontStyle::ITALIC
-};
+std::vector<FontStyle> FONTSTYLE_TYPES = {FontStyle::NORMAL, FontStyle::ITALIC};
 
-std::vector<TextAlign> TEXT_ALIGNS = {
-    TextAlign::START,
-    TextAlign::CENTER,
-    TextAlign::END,
-    TextAlign::LEFT,
-    TextAlign::RIGHT,
-    TextAlign::JUSTIFY
-};
+std::vector<TextAlign> TEXT_ALIGNS = {TextAlign::START, TextAlign::CENTER,
+                                      TextAlign::END,   TextAlign::LEFT,
+                                      TextAlign::RIGHT, TextAlign::JUSTIFY};
 std::vector<TextOverflow> TEXTOVERFLOW = {
-    TextOverflow::NONE,
-    TextOverflow::CLIP,
-    TextOverflow::ELLIPSIS,
-    TextOverflow::MARQUEE
-};
-std::vector<TextCase> TEXTCASE = {
-    TextCase::NORMAL,
-    TextCase::LOWERCASE,
-    TextCase::UPPERCASE
-};
-std::vector<WordBreak> WORDBREAK = {
-    WordBreak::NORMAL,
-    WordBreak::BREAK_ALL,
-    WordBreak::BREAK_WORD
-};
+    TextOverflow::NONE, TextOverflow::CLIP, TextOverflow::ELLIPSIS,
+    TextOverflow::MARQUEE};
+std::vector<TextCase> TEXTCASE = {TextCase::NORMAL, TextCase::LOWERCASE,
+                                  TextCase::UPPERCASE};
+std::vector<WordBreak> WORDBREAK = {WordBreak::NORMAL, WordBreak::BREAK_ALL,
+                                    WordBreak::BREAK_WORD};
 
-MeasureContext FromCJCreateMeasureContext(CJMeasureContextToC context)
-{
-    MeasureContext measureContext;
+MeasureContext FromCJCreateMeasureContext(CJMeasureContextToC context) {
+  MeasureContext measureContext;
 
-    measureContext.textContent = std::string(context.textContent);
-    measureContext.fontWeight = std::string(context.fontWeight);
-    measureContext.fontFamily = std::string(context.fontFamily);
-    measureContext.maxlines = static_cast<int32_t>(context.maxLines);
-    measureContext.textAlign = TEXT_ALIGNS[context.textAlign];
-    measureContext.fontStyle = FONTSTYLE_TYPES[context.fontStyle];
-    measureContext.textOverlayFlow = TEXTOVERFLOW[context.overflow];
-    measureContext.textCase = TEXTCASE[context.textCase];
-    measureContext.wordBreak = WORDBREAK[context.wordBreak];
+  measureContext.textContent = std::string(context.textContent);
+  measureContext.fontWeight = std::string(context.fontWeight);
+  measureContext.fontFamily = std::string(context.fontFamily);
+  measureContext.maxlines = static_cast<int32_t>(context.maxLines);
+  measureContext.textAlign = TEXT_ALIGNS[context.textAlign];
+  measureContext.fontStyle = FONTSTYLE_TYPES[context.fontStyle];
+  measureContext.textOverlayFlow = TEXTOVERFLOW[context.overflow];
+  measureContext.textCase = TEXTCASE[context.textCase];
+  measureContext.wordBreak = WORDBREAK[context.wordBreak];
 
-    if (context.constraintWidth.hasValue) {
-        measureContext.constraintWidth = Dimension(
-            context.constraintWidth.value.value,
-            DimensionUnit(context.constraintWidth.value.unitType)
-        );
-    }
+  if (context.constraintWidth.hasValue) {
+    measureContext.constraintWidth =
+        Dimension(context.constraintWidth.value.value,
+                  DimensionUnit(context.constraintWidth.value.unitType));
+  }
 
-    if (context.fontSize.hasValue) {
-        measureContext.fontSize = Dimension(
-            context.fontSize.value.value,
-            DimensionUnit(context.fontSize.value.unitType)
-        );
-    }
+  if (context.fontSize.hasValue) {
+    measureContext.fontSize =
+        Dimension(context.fontSize.value.value,
+                  DimensionUnit(context.fontSize.value.unitType));
+  }
 
-    if (context.lineHeight.hasValue) {
-        measureContext.lineHeight = Dimension(
-            context.lineHeight.value.value,
-            DimensionUnit(context.lineHeight.value.unitType)
-        );
-    }
+  if (context.lineHeight.hasValue) {
+    measureContext.lineHeight =
+        Dimension(context.lineHeight.value.value,
+                  DimensionUnit(context.lineHeight.value.unitType));
+  }
 
-    if (context.baselineOffset.hasValue) {
-        measureContext.baselineOffset = Dimension(
-            context.baselineOffset.value.value,
-            DimensionUnit(context.baselineOffset.value.unitType)
-        );
-    }
+  if (context.baselineOffset.hasValue) {
+    measureContext.baselineOffset =
+        Dimension(context.baselineOffset.value.value,
+                  DimensionUnit(context.baselineOffset.value.unitType));
+  }
 
-    if (context.letterSpacing.hasValue) {
-        measureContext.letterSpacing = Dimension(
-            context.letterSpacing.value.value,
-            DimensionUnit(context.letterSpacing.value.unitType)
-        );
-    }
+  if (context.letterSpacing.hasValue) {
+    measureContext.letterSpacing =
+        Dimension(context.letterSpacing.value.value,
+                  DimensionUnit(context.letterSpacing.value.unitType));
+  }
 
-    if (context.textIndent.hasValue) {
-        measureContext.textIndent = Dimension(
-            context.textIndent.value.value,
-            DimensionUnit(context.textIndent.value.unitType)
-        );
-    }
+  if (context.textIndent.hasValue) {
+    measureContext.textIndent =
+        Dimension(context.textIndent.value.value,
+                  DimensionUnit(context.textIndent.value.unitType));
+  }
 
-    return measureContext;
+  return measureContext;
 }
 } // namespace
 
-
 extern "C" {
-double FfiMeasureText(const CJMeasureContextToC cjcontext)
-{
-    auto frontend = AceType::DynamicCast<CJFrontendAbstract>(Utils::GetCurrentFrontend());
-    if (!frontend) {
-        LOGE("Can not get frontend.");
-        return 0.0;
-    }
-    MeasureContext context = FromCJCreateMeasureContext(cjcontext);
+double FfiMeasureText(const CJMeasureContextToC cjcontext) {
+  auto frontend =
+      AceType::DynamicCast<CJFrontendAbstract>(Utils::GetCurrentFrontend());
+  if (!frontend) {
+    LOGE("Can not get frontend.");
+    return 0.0;
+  }
+  MeasureContext context = FromCJCreateMeasureContext(cjcontext);
 
-    return frontend->MeasureText(context);
+  return frontend->MeasureText(context);
 }
 
-CJSize FfiMeasureTextSize(const CJMeasureContextToC cjcontext)
-{
-    auto frontend = AceType::DynamicCast<CJFrontendAbstract>(Utils::GetCurrentFrontend());
-    CJSize thisSize;
-    thisSize.height = 0.0;
-    thisSize.width = 0.0;
-    if (!frontend) {
-        LOGE("Can not get frontend.");
-        return thisSize;
-    }
-
-    MeasureContext measureContext = FromCJCreateMeasureContext(cjcontext);
-    auto size = frontend->MeasureTextSize(measureContext);
-    thisSize.height = size.Height();
-    thisSize.width = size.Width();
+CJSize FfiMeasureTextSize(const CJMeasureContextToC cjcontext) {
+  auto frontend =
+      AceType::DynamicCast<CJFrontendAbstract>(Utils::GetCurrentFrontend());
+  CJSize thisSize;
+  thisSize.height = 0.0;
+  thisSize.width = 0.0;
+  if (!frontend) {
+    LOGE("Can not get frontend.");
     return thisSize;
+  }
+
+  MeasureContext measureContext = FromCJCreateMeasureContext(cjcontext);
+  auto size = frontend->MeasureTextSize(measureContext);
+  thisSize.height = size.Height();
+  thisSize.width = size.Width();
+  return thisSize;
 }
 }

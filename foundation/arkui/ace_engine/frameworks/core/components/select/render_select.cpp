@@ -20,81 +20,77 @@
 
 namespace OHOS::Ace {
 
-void RenderSelect::OnTouchTestHit(
-    const Offset& coordinateOffset, const TouchRestrict& touchRestrict, TouchTestResult& result)
-{
-    if (clickRecognizer_) {
-        clickRecognizer_->SetCoordinateOffset(coordinateOffset);
-        result.emplace_back(clickRecognizer_);
-        clickRecognizer_->SetIsExternalGesture(true);
-    }
+void RenderSelect::OnTouchTestHit(const Offset &coordinateOffset,
+                                  const TouchRestrict &touchRestrict,
+                                  TouchTestResult &result) {
+  if (clickRecognizer_) {
+    clickRecognizer_->SetCoordinateOffset(coordinateOffset);
+    result.emplace_back(clickRecognizer_);
+    clickRecognizer_->SetIsExternalGesture(true);
+  }
 
-    if (rawRecognizer_) {
-        rawRecognizer_->SetCoordinateOffset(coordinateOffset);
-        result.emplace_back(rawRecognizer_);
-    }
+  if (rawRecognizer_) {
+    rawRecognizer_->SetCoordinateOffset(coordinateOffset);
+    result.emplace_back(rawRecognizer_);
+  }
 }
 
-void RenderSelect::Update(const RefPtr<Component>& component)
-{
-    data_ = AceType::DynamicCast<SelectComponent>(component);
+void RenderSelect::Update(const RefPtr<Component> &component) {
+  data_ = AceType::DynamicCast<SelectComponent>(component);
 
-    ApplyRestoreInfo();
+  ApplyRestoreInfo();
 
-    MarkNeedLayout();
+  MarkNeedLayout();
 }
 
-void RenderSelect::PerformLayout()
-{
-    auto children = GetChildren();
-    if (children.empty()) {
-        LOGE("select: there has no child.");
-        return;
-    }
+void RenderSelect::PerformLayout() {
+  auto children = GetChildren();
+  if (children.empty()) {
+    LOGE("select: there has no child.");
+    return;
+  }
 
-    auto child = children.front();
-    if (!child) {
-        LOGE("select: there has no child now in render select.");
-        return;
-    }
+  auto child = children.front();
+  if (!child) {
+    LOGE("select: there has no child now in render select.");
+    return;
+  }
 
-    child->Layout(GetLayoutParam());
-    selectSize_ = child->GetLayoutSize();
-    selectSize_ = GetLayoutParam().Constrain(selectSize_);
-    SetLayoutSize(selectSize_);
+  child->Layout(GetLayoutParam());
+  selectSize_ = child->GetLayoutSize();
+  selectSize_ = GetLayoutParam().Constrain(selectSize_);
+  SetLayoutSize(selectSize_);
 }
 
-std::string RenderSelect::ProvideRestoreInfo()
-{
-    std::size_t optionCount = data_->GetSelectOptionCount();
-    index_ = 0;
-    for (std::size_t index = 0; index < optionCount; index++) {
-        auto optionComponent = data_->GetSelectOption(index);
-        if (optionComponent->GetSelected()) {
-            index_ = index;
-            break;
-        }
+std::string RenderSelect::ProvideRestoreInfo() {
+  std::size_t optionCount = data_->GetSelectOptionCount();
+  index_ = 0;
+  for (std::size_t index = 0; index < optionCount; index++) {
+    auto optionComponent = data_->GetSelectOption(index);
+    if (optionComponent->GetSelected()) {
+      index_ = index;
+      break;
     }
-    return std::to_string(index_);
+  }
+  return std::to_string(index_);
 }
 
-void RenderSelect::ApplyRestoreInfo()
-{
-    if (GetRestoreInfo().empty()) {
-        return;
-    }
-    index_ = static_cast<size_t>(StringUtils::StringToInt(GetRestoreInfo()));
-    SetRestoreInfo("");
+void RenderSelect::ApplyRestoreInfo() {
+  if (GetRestoreInfo().empty()) {
+    return;
+  }
+  index_ = static_cast<size_t>(StringUtils::StringToInt(GetRestoreInfo()));
+  SetRestoreInfo("");
 
-    auto tipText = data_->GetTipText();
-    auto optionComponent = data_->GetSelectOption(index_);
-    optionComponent->SetSelected(true);
+  auto tipText = data_->GetTipText();
+  auto optionComponent = data_->GetSelectOption(index_);
+  optionComponent->SetSelected(true);
 
-    auto optionText = optionComponent->GetText();
-    if (!optionText) {
-        return;
-    }
-    tipText->SetData(optionText->GetData());
+  auto optionText = optionComponent->GetText();
+  if (!optionText) {
+    return;
+  }
+  tipText->SetData(optionText->GetData());
 }
 
 } // namespace OHOS::Ace

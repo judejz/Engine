@@ -27,10 +27,10 @@ namespace Rosen {
 namespace Drawing {
 class ColorFilterTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void ColorFilterTest::SetUpTestCase() {}
@@ -45,10 +45,10 @@ void ColorFilterTest::TearDown() {}
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(ColorFilterTest, CreateBlendModeColorFilter001, TestSize.Level1)
-{
-    auto colorFilter = ColorFilter::CreateBlendModeColorFilter(11, OHOS::Rosen::Drawing::BlendMode::CLEAR);
-    EXPECT_FALSE(nullptr == colorFilter);
+HWTEST_F(ColorFilterTest, CreateBlendModeColorFilter001, TestSize.Level1) {
+  auto colorFilter = ColorFilter::CreateBlendModeColorFilter(
+      11, OHOS::Rosen::Drawing::BlendMode::CLEAR);
+  EXPECT_FALSE(nullptr == colorFilter);
 }
 
 /**
@@ -58,10 +58,10 @@ HWTEST_F(ColorFilterTest, CreateBlendModeColorFilter001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(ColorFilterTest, CreateBlendModeColorFilter002, TestSize.Level1)
-{
-    auto colorFilter = ColorFilter::CreateBlendModeColorFilter(10, OHOS::Rosen::Drawing::BlendMode::SRC);
-    EXPECT_FALSE(nullptr == colorFilter);
+HWTEST_F(ColorFilterTest, CreateBlendModeColorFilter002, TestSize.Level1) {
+  auto colorFilter = ColorFilter::CreateBlendModeColorFilter(
+      10, OHOS::Rosen::Drawing::BlendMode::SRC);
+  EXPECT_FALSE(nullptr == colorFilter);
 }
 
 /**
@@ -71,12 +71,12 @@ HWTEST_F(ColorFilterTest, CreateBlendModeColorFilter002, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(ColorFilterTest, CreateComposeColorFilter001, TestSize.Level1)
-{
-    ColorFilter colorFilter1(ColorFilter::FilterType::NO_TYPE);
-    ColorFilter colorFilter2(ColorFilter::FilterType::MATRIX);
-    auto colorFilter = ColorFilter::CreateComposeColorFilter(colorFilter1, colorFilter2);
-    EXPECT_FALSE(nullptr == colorFilter);
+HWTEST_F(ColorFilterTest, CreateComposeColorFilter001, TestSize.Level1) {
+  ColorFilter colorFilter1(ColorFilter::FilterType::NO_TYPE);
+  ColorFilter colorFilter2(ColorFilter::FilterType::MATRIX);
+  auto colorFilter =
+      ColorFilter::CreateComposeColorFilter(colorFilter1, colorFilter2);
+  EXPECT_FALSE(nullptr == colorFilter);
 }
 
 /**
@@ -86,12 +86,12 @@ HWTEST_F(ColorFilterTest, CreateComposeColorFilter001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(ColorFilterTest, CreateComposeColorFilter002, TestSize.Level1)
-{
-    ColorFilter colorFilter1(ColorFilter::FilterType::COMPOSE);
-    ColorFilter colorFilter2(ColorFilter::FilterType::MATRIX);
-    auto colorFilter = ColorFilter::CreateComposeColorFilter(colorFilter1, colorFilter2);
-    EXPECT_FALSE(nullptr == colorFilter);
+HWTEST_F(ColorFilterTest, CreateComposeColorFilter002, TestSize.Level1) {
+  ColorFilter colorFilter1(ColorFilter::FilterType::COMPOSE);
+  ColorFilter colorFilter2(ColorFilter::FilterType::MATRIX);
+  auto colorFilter =
+      ColorFilter::CreateComposeColorFilter(colorFilter1, colorFilter2);
+  EXPECT_FALSE(nullptr == colorFilter);
 }
 
 /**
@@ -101,11 +101,10 @@ HWTEST_F(ColorFilterTest, CreateComposeColorFilter002, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(ColorFilterTest, CreateMatrixColorFilter001, TestSize.Level1)
-{
-    ColorMatrix colorMatrix;
-    auto colorFilter = ColorFilter::CreateMatrixColorFilter(colorMatrix);
-    EXPECT_FALSE(nullptr == colorFilter);
+HWTEST_F(ColorFilterTest, CreateMatrixColorFilter001, TestSize.Level1) {
+  ColorMatrix colorMatrix;
+  auto colorFilter = ColorFilter::CreateMatrixColorFilter(colorMatrix);
+  EXPECT_FALSE(nullptr == colorFilter);
 }
 
 /**
@@ -115,10 +114,9 @@ HWTEST_F(ColorFilterTest, CreateMatrixColorFilter001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(ColorFilterTest, CreateLinearToSrgbGamma001, TestSize.Level1)
-{
-    auto colorFilter = ColorFilter::CreateLinearToSrgbGamma();
-    EXPECT_FALSE(nullptr == colorFilter);
+HWTEST_F(ColorFilterTest, CreateLinearToSrgbGamma001, TestSize.Level1) {
+  auto colorFilter = ColorFilter::CreateLinearToSrgbGamma();
+  EXPECT_FALSE(nullptr == colorFilter);
 }
 
 /**
@@ -128,10 +126,9 @@ HWTEST_F(ColorFilterTest, CreateLinearToSrgbGamma001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(ColorFilterTest, CreateSrgbGammaToLinear001, TestSize.Level1)
-{
-    auto colorFilter = ColorFilter::CreateSrgbGammaToLinear();
-    EXPECT_FALSE(nullptr == colorFilter);
+HWTEST_F(ColorFilterTest, CreateSrgbGammaToLinear001, TestSize.Level1) {
+  auto colorFilter = ColorFilter::CreateSrgbGammaToLinear();
+  EXPECT_FALSE(nullptr == colorFilter);
 }
 
 /**
@@ -140,10 +137,9 @@ HWTEST_F(ColorFilterTest, CreateSrgbGammaToLinear001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I73UXK
  */
-HWTEST_F(ColorFilterTest, CreateLumaColorFilter001, TestSize.Level1)
-{
-    auto colorFilter = ColorFilter::CreateLumaColorFilter();
-    EXPECT_FALSE(nullptr == colorFilter);
+HWTEST_F(ColorFilterTest, CreateLumaColorFilter001, TestSize.Level1) {
+  auto colorFilter = ColorFilter::CreateLumaColorFilter();
+  EXPECT_FALSE(nullptr == colorFilter);
 }
 
 /**
@@ -153,12 +149,11 @@ HWTEST_F(ColorFilterTest, CreateLumaColorFilter001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(ColorFilterTest, GetType001, TestSize.Level1)
-{
-    ColorFilter::FilterType filter = ColorFilter::FilterType::NO_TYPE;
-    auto colorFilter = std::make_shared<ColorFilter>(filter);
-    auto filterType = colorFilter->GetType();
-    EXPECT_TRUE(filterType == ColorFilter::FilterType::NO_TYPE);
+HWTEST_F(ColorFilterTest, GetType001, TestSize.Level1) {
+  ColorFilter::FilterType filter = ColorFilter::FilterType::NO_TYPE;
+  auto colorFilter = std::make_shared<ColorFilter>(filter);
+  auto filterType = colorFilter->GetType();
+  EXPECT_TRUE(filterType == ColorFilter::FilterType::NO_TYPE);
 }
 
 /**
@@ -168,11 +163,11 @@ HWTEST_F(ColorFilterTest, GetType001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(ColorFilterTest, GetType002, TestSize.Level1)
-{
-    auto colorFilter = std::make_shared<ColorFilter>(ColorFilter::FilterType::MATRIX);
-    auto filterType = colorFilter->GetType();
-    EXPECT_TRUE(filterType == ColorFilter::FilterType::MATRIX);
+HWTEST_F(ColorFilterTest, GetType002, TestSize.Level1) {
+  auto colorFilter =
+      std::make_shared<ColorFilter>(ColorFilter::FilterType::MATRIX);
+  auto filterType = colorFilter->GetType();
+  EXPECT_TRUE(filterType == ColorFilter::FilterType::MATRIX);
 }
 
 /**
@@ -182,12 +177,12 @@ HWTEST_F(ColorFilterTest, GetType002, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(ColorFilterTest, Compose001, TestSize.Level1)
-{
-    auto colorFilter = std::make_shared<ColorFilter>(ColorFilter::FilterType::MATRIX);
-    ASSERT_TRUE(colorFilter != nullptr);
-    ColorFilter filter(ColorFilter::FilterType::BLEND_MODE);
-    colorFilter->Compose(filter);
+HWTEST_F(ColorFilterTest, Compose001, TestSize.Level1) {
+  auto colorFilter =
+      std::make_shared<ColorFilter>(ColorFilter::FilterType::MATRIX);
+  ASSERT_TRUE(colorFilter != nullptr);
+  ColorFilter filter(ColorFilter::FilterType::BLEND_MODE);
+  colorFilter->Compose(filter);
 }
 
 /**
@@ -197,12 +192,12 @@ HWTEST_F(ColorFilterTest, Compose001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(ColorFilterTest, Compose002, TestSize.Level1)
-{
-    auto colorFilter = std::make_shared<ColorFilter>(ColorFilter::FilterType::SRGB_GAMMA_TO_LINEAR);
-    ASSERT_TRUE(colorFilter != nullptr);
-    ColorFilter filter(ColorFilter::FilterType::COMPOSE);
-    colorFilter->Compose(filter);
+HWTEST_F(ColorFilterTest, Compose002, TestSize.Level1) {
+  auto colorFilter = std::make_shared<ColorFilter>(
+      ColorFilter::FilterType::SRGB_GAMMA_TO_LINEAR);
+  ASSERT_TRUE(colorFilter != nullptr);
+  ColorFilter filter(ColorFilter::FilterType::COMPOSE);
+  colorFilter->Compose(filter);
 }
 
 /**
@@ -212,11 +207,11 @@ HWTEST_F(ColorFilterTest, Compose002, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(ColorFilterTest, CreateInstance001, TestSize.Level1)
-{
-    auto colorFilter =
-        std::make_unique<ColorFilter>(ColorFilter::FilterType::BLEND_MODE, 10, OHOS::Rosen::Drawing::BlendMode::DST);
-    EXPECT_FALSE(colorFilter == nullptr);
+HWTEST_F(ColorFilterTest, CreateInstance001, TestSize.Level1) {
+  auto colorFilter =
+      std::make_unique<ColorFilter>(ColorFilter::FilterType::BLEND_MODE, 10,
+                                    OHOS::Rosen::Drawing::BlendMode::DST);
+  EXPECT_FALSE(colorFilter == nullptr);
 }
 
 /**
@@ -226,11 +221,11 @@ HWTEST_F(ColorFilterTest, CreateInstance001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(ColorFilterTest, CreateInstance002, TestSize.Level1)
-{
-    auto colorFilter = std::make_unique<ColorFilter>(
-        ColorFilter::FilterType::SRGB_GAMMA_TO_LINEAR, 2, OHOS::Rosen::Drawing::BlendMode::SRC);
-    EXPECT_FALSE(colorFilter == nullptr);
+HWTEST_F(ColorFilterTest, CreateInstance002, TestSize.Level1) {
+  auto colorFilter = std::make_unique<ColorFilter>(
+      ColorFilter::FilterType::SRGB_GAMMA_TO_LINEAR, 2,
+      OHOS::Rosen::Drawing::BlendMode::SRC);
+  EXPECT_FALSE(colorFilter == nullptr);
 }
 
 /**
@@ -240,11 +235,11 @@ HWTEST_F(ColorFilterTest, CreateInstance002, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(ColorFilterTest, CreateInstance003, TestSize.Level1)
-{
-    ColorMatrix colorMatrix;
-    auto colorFilter = std::make_unique<ColorFilter>(ColorFilter::FilterType::BLEND_MODE, colorMatrix);
-    EXPECT_FALSE(colorFilter == nullptr);
+HWTEST_F(ColorFilterTest, CreateInstance003, TestSize.Level1) {
+  ColorMatrix colorMatrix;
+  auto colorFilter = std::make_unique<ColorFilter>(
+      ColorFilter::FilterType::BLEND_MODE, colorMatrix);
+  EXPECT_FALSE(colorFilter == nullptr);
 }
 
 /**
@@ -254,11 +249,11 @@ HWTEST_F(ColorFilterTest, CreateInstance003, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(ColorFilterTest, CreateInstance004, TestSize.Level1)
-{
-    ColorMatrix colorMatrix;
-    auto colorFilter = std::make_unique<ColorFilter>(ColorFilter::FilterType::SRGB_GAMMA_TO_LINEAR, colorMatrix);
-    EXPECT_FALSE(colorFilter == nullptr);
+HWTEST_F(ColorFilterTest, CreateInstance004, TestSize.Level1) {
+  ColorMatrix colorMatrix;
+  auto colorFilter = std::make_unique<ColorFilter>(
+      ColorFilter::FilterType::SRGB_GAMMA_TO_LINEAR, colorMatrix);
+  EXPECT_FALSE(colorFilter == nullptr);
 }
 
 /**
@@ -268,12 +263,12 @@ HWTEST_F(ColorFilterTest, CreateInstance004, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(ColorFilterTest, CreateInstance005, TestSize.Level1)
-{
-    ColorFilter colorFilter1(ColorFilter::FilterType::LINEAR_TO_SRGB_GAMMA);
-    ColorFilter colorFilter2(ColorFilter::FilterType::BLEND_MODE);
-    auto colorFilter = std::make_unique<ColorFilter>(ColorFilter::FilterType::BLEND_MODE, colorFilter1, colorFilter2);
-    EXPECT_FALSE(colorFilter == nullptr);
+HWTEST_F(ColorFilterTest, CreateInstance005, TestSize.Level1) {
+  ColorFilter colorFilter1(ColorFilter::FilterType::LINEAR_TO_SRGB_GAMMA);
+  ColorFilter colorFilter2(ColorFilter::FilterType::BLEND_MODE);
+  auto colorFilter = std::make_unique<ColorFilter>(
+      ColorFilter::FilterType::BLEND_MODE, colorFilter1, colorFilter2);
+  EXPECT_FALSE(colorFilter == nullptr);
 }
 
 /**
@@ -283,13 +278,13 @@ HWTEST_F(ColorFilterTest, CreateInstance005, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(ColorFilterTest, CreateInstance006, TestSize.Level1)
-{
-    ColorFilter colorFilter1(ColorFilter::FilterType::BLEND_MODE);
-    ColorFilter colorFilter2(ColorFilter::FilterType::LINEAR_TO_SRGB_GAMMA);
-    auto colorFilter =
-        std::make_unique<ColorFilter>(ColorFilter::FilterType::SRGB_GAMMA_TO_LINEAR, colorFilter1, colorFilter2);
-    EXPECT_FALSE(colorFilter == nullptr);
+HWTEST_F(ColorFilterTest, CreateInstance006, TestSize.Level1) {
+  ColorFilter colorFilter1(ColorFilter::FilterType::BLEND_MODE);
+  ColorFilter colorFilter2(ColorFilter::FilterType::LINEAR_TO_SRGB_GAMMA);
+  auto colorFilter = std::make_unique<ColorFilter>(
+      ColorFilter::FilterType::SRGB_GAMMA_TO_LINEAR, colorFilter1,
+      colorFilter2);
+  EXPECT_FALSE(colorFilter == nullptr);
 }
 
 /**
@@ -299,10 +294,10 @@ HWTEST_F(ColorFilterTest, CreateInstance006, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(ColorFilterTest, CreateInstance007, TestSize.Level1)
-{
-    auto colorFilter = std::make_unique<ColorFilter>(ColorFilter::FilterType::BLEND_MODE);
-    EXPECT_FALSE(colorFilter == nullptr);
+HWTEST_F(ColorFilterTest, CreateInstance007, TestSize.Level1) {
+  auto colorFilter =
+      std::make_unique<ColorFilter>(ColorFilter::FilterType::BLEND_MODE);
+  EXPECT_FALSE(colorFilter == nullptr);
 }
 
 /**
@@ -312,10 +307,10 @@ HWTEST_F(ColorFilterTest, CreateInstance007, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(ColorFilterTest, CreateInstance008, TestSize.Level1)
-{
-    auto colorFilter = std::make_unique<ColorFilter>(ColorFilter::FilterType::NO_TYPE);
-    EXPECT_FALSE(colorFilter == nullptr);
+HWTEST_F(ColorFilterTest, CreateInstance008, TestSize.Level1) {
+  auto colorFilter =
+      std::make_unique<ColorFilter>(ColorFilter::FilterType::NO_TYPE);
+  EXPECT_FALSE(colorFilter == nullptr);
 }
 } // namespace Drawing
 } // namespace Rosen

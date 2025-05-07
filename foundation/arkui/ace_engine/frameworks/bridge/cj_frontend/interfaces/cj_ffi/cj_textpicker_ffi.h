@@ -21,22 +21,29 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_common_ffi.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 
-using VectorStringPtr = void*;
+using VectorStringPtr = void *;
 
 extern "C" {
 struct CJDialogShow {
-    uint32_t selected;
-    double height;
-    int32_t heightUnit;
-    void (*accept)(CJTextPickerResult pickerResult);
-    void (*cancel)();
-    void (*change)(CJTextPickerResult pickerResult);
+  uint32_t selected;
+  double height;
+  int32_t heightUnit;
+  void (*accept)(CJTextPickerResult pickerResult);
+  void (*cancel)();
+  void (*change)(CJTextPickerResult pickerResult);
 };
-CJ_EXPORT void FfiOHOSAceFrameworkTextPickerDialogShow(VectorStringPtr vecContent, CJDialogShow value);
-CJ_EXPORT void FfiOHOSAceFrameworkTextPickerSetDefaultPickerItemHeight(double height, int32_t unit);
+CJ_EXPORT void
+FfiOHOSAceFrameworkTextPickerDialogShow(VectorStringPtr vecContent,
+                                        CJDialogShow value);
+CJ_EXPORT void
+FfiOHOSAceFrameworkTextPickerSetDefaultPickerItemHeight(double height,
+                                                        int32_t unit);
 CJ_EXPORT void FfiOHOSAceFrameworkTextPickerSetCanLoop(bool value);
-CJ_EXPORT void FfiOHOSAceFrameworkTextPickerOnChange(void (*callback)(CJTextPickerResult pickerResult));
-CJ_EXPORT void FfiOHOSAceFrameworkTextPickerCreate(VectorStringPtr vecContent, uint32_t selected, const char* value);
+CJ_EXPORT void FfiOHOSAceFrameworkTextPickerOnChange(
+    void (*callback)(CJTextPickerResult pickerResult));
+CJ_EXPORT void FfiOHOSAceFrameworkTextPickerCreate(VectorStringPtr vecContent,
+                                                   uint32_t selected,
+                                                   const char *value);
 }
 
 #endif // OHOS_ACE_FRAMEWORK_CJ_TEXTPICKER_FFI_H

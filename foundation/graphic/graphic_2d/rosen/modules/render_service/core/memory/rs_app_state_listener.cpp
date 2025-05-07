@@ -17,22 +17,17 @@
 #include "pipeline/rs_main_thread.h"
 
 namespace OHOS::Rosen {
-RSAppStateListener::RSAppStateListener()
-{
+RSAppStateListener::RSAppStateListener() {}
+
+RSAppStateListener::~RSAppStateListener() {}
+
+void RSAppStateListener::OnTrim(Memory::SystemMemoryLevel level) {
+  RSMainThread::Instance()->HandleOnTrim(level);
 }
 
-RSAppStateListener::~RSAppStateListener()
-{
-}
-
-void RSAppStateListener::OnTrim(Memory::SystemMemoryLevel level)
-{
-    RSMainThread::Instance()->HandleOnTrim(level);
-}
-
-void RSAppStateListener::ForceReclaim(int32_t pid, int32_t uid)
-{
-    Memory::SystemMemoryLevel level = Memory::SystemMemoryLevel::MEMORY_LEVEL_CRITICAL;
-    RSMainThread::Instance()->HandleOnTrim(level);
+void RSAppStateListener::ForceReclaim(int32_t pid, int32_t uid) {
+  Memory::SystemMemoryLevel level =
+      Memory::SystemMemoryLevel::MEMORY_LEVEL_CRITICAL;
+  RSMainThread::Instance()->HandleOnTrim(level);
 }
 } // namespace OHOS::Rosen

@@ -33,51 +33,57 @@ constexpr uint32_t MIN_REQUEST_ID = DEFAULT_REQUEST_ID + 1;
 constexpr uint32_t MAX_REQUEST_ID = 0x7FFFFFFF;
 class INetActivateCallback {
 public:
-    virtual ~INetActivateCallback() = default;
+  virtual ~INetActivateCallback() = default;
 
 public:
-    virtual void OnNetActivateTimeOut(uint32_t reqId) = 0;
+  virtual void OnNetActivateTimeOut(uint32_t reqId) = 0;
 };
 
 class NetActivate : public std::enable_shared_from_this<NetActivate> {
 public:
-    using TimeOutHandler = std::function<int32_t(uint32_t &reqId)>;
+  using TimeOutHandler = std::function<int32_t(uint32_t &reqId)>;
 
 public:
-    NetActivate(const sptr<NetSpecifier> &specifier, const sptr<INetConnCallback> &callback,
-                std::weak_ptr<INetActivateCallback> timeoutCallback, const uint32_t &timeoutMS,
-                const std::shared_ptr<AppExecFwk::EventHandler> &netActEventHandler,
-                const int32_t registerType = REGISTER);
-    ~NetActivate();
-    bool MatchRequestAndNetwork(sptr<NetSupplier> supplier, bool skipCheckIdent = false);
-    void SetRequestId(uint32_t reqId);
-    uint32_t GetRequestId() const;
-    sptr<NetSupplier> GetServiceSupply() const;
-    void SetServiceSupply(sptr<NetSupplier> netServiceSupplied);
-    sptr<INetConnCallback> GetNetCallback();
-    sptr<NetSpecifier> GetNetSpecifier();
-    int32_t GetRegisterType() const;
-    std::set<NetBearType> GetBearType() const;
-    void StartTimeOutNetAvailable();
-private:
-    bool CompareByNetworkIdent(const std::string &ident, NetBearType bearerType, bool skipCheckIdent);
-    bool CompareByNetworkCapabilities(const NetCaps &netCaps);
-    bool CompareByNetworkNetType(NetBearType bearerType);
-    bool CompareByNetworkBand(uint32_t netLinkUpBand, uint32_t netLinkDownBand);
-    bool HaveCapability(NetCap netCap) const;
-    bool HaveTypes(const std::set<NetBearType> &bearerTypes) const;
-    void TimeOutNetAvailable();
+  NetActivate(
+      const sptr<NetSpecifier> &specifier,
+      const sptr<INetConnCallback> &callback,
+      std::weak_ptr<INetActivateCallback> timeoutCallback,
+      const uint32_t &timeoutMS,
+      const std::shared_ptr<AppExecFwk::EventHandler> &netActEventHandler,
+      const int32_t registerType = REGISTER);
+  ~NetActivate();
+  bool MatchRequestAndNetwork(sptr<NetSupplier> supplier,
+                              bool skipCheckIdent = false);
+  void SetRequestId(uint32_t reqId);
+  uint32_t GetRequestId() const;
+  sptr<NetSupplier> GetServiceSupply() const;
+  void SetServiceSupply(sptr<NetSupplier> netServiceSupplied);
+  sptr<INetConnCallback> GetNetCallback();
+  sptr<NetSpecifier> GetNetSpecifier();
+  int32_t GetRegisterType() const;
+  std::set<NetBearType> GetBearType() const;
+  void StartTimeOutNetAvailable();
 
 private:
-    uint32_t requestId_ = 1;
-    sptr<NetSpecifier> netSpecifier_ = nullptr;
-    sptr<INetConnCallback> netConnCallback_ = nullptr;
-    sptr<NetSupplier> netServiceSupplied_ = nullptr;
-    uint32_t timeoutMS_ = 0;
-    std::weak_ptr<INetActivateCallback> timeoutCallback_;
-    std::shared_ptr<AppExecFwk::EventHandler> netActEventHandler_;
-    std::string activateName_ = "";
-    int32_t registerType_ = REGISTER;
+  bool CompareByNetworkIdent(const std::string &ident, NetBearType bearerType,
+                             bool skipCheckIdent);
+  bool CompareByNetworkCapabilities(const NetCaps &netCaps);
+  bool CompareByNetworkNetType(NetBearType bearerType);
+  bool CompareByNetworkBand(uint32_t netLinkUpBand, uint32_t netLinkDownBand);
+  bool HaveCapability(NetCap netCap) const;
+  bool HaveTypes(const std::set<NetBearType> &bearerTypes) const;
+  void TimeOutNetAvailable();
+
+private:
+  uint32_t requestId_ = 1;
+  sptr<NetSpecifier> netSpecifier_ = nullptr;
+  sptr<INetConnCallback> netConnCallback_ = nullptr;
+  sptr<NetSupplier> netServiceSupplied_ = nullptr;
+  uint32_t timeoutMS_ = 0;
+  std::weak_ptr<INetActivateCallback> timeoutCallback_;
+  std::shared_ptr<AppExecFwk::EventHandler> netActEventHandler_;
+  std::string activateName_ = "";
+  int32_t registerType_ = REGISTER;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

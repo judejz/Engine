@@ -37,596 +37,485 @@ const Dimension TIME_FOCUS_PAINT_WIDTH = 2.0_vp;
 }
 
 class TimePickerRowPattern : public LinearLayoutPattern {
-    DECLARE_ACE_TYPE(TimePickerRowPattern, LinearLayoutPattern);
+  DECLARE_ACE_TYPE(TimePickerRowPattern, LinearLayoutPattern);
 
 public:
-    TimePickerRowPattern() : LinearLayoutPattern(false) {};
+  TimePickerRowPattern() : LinearLayoutPattern(false){};
 
-    ~TimePickerRowPattern() override = default;
+  ~TimePickerRowPattern() override = default;
 
-    bool IsAtomicNode() const override
-    {
-        return true;
-    }
+  bool IsAtomicNode() const override { return true; }
 
-    RefPtr<EventHub> CreateEventHub() override
-    {
-        return MakeRefPtr<TimePickerEventHub>();
-    }
+  RefPtr<EventHub> CreateEventHub() override {
+    return MakeRefPtr<TimePickerEventHub>();
+  }
 
-    RefPtr<NodePaintMethod> CreateNodePaintMethod() override
-    {
-        auto paintMethod = MakeRefPtr<TimePickerPaintMethod>();
-        paintMethod->SetEnabled(enabled_);
-        paintMethod->SetBackgroundColor(backgroundColor_);
-        return paintMethod;
-    }
+  RefPtr<NodePaintMethod> CreateNodePaintMethod() override {
+    auto paintMethod = MakeRefPtr<TimePickerPaintMethod>();
+    paintMethod->SetEnabled(enabled_);
+    paintMethod->SetBackgroundColor(backgroundColor_);
+    return paintMethod;
+  }
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<LinearLayoutAlgorithm>();
-    }
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<LinearLayoutAlgorithm>();
+  }
 
-    void SetConfirmNode(WeakPtr<FrameNode> buttonConfirmNode)
-    {
-        weakButtonConfirm_ = buttonConfirmNode;
-    }
+  void SetConfirmNode(WeakPtr<FrameNode> buttonConfirmNode) {
+    weakButtonConfirm_ = buttonConfirmNode;
+  }
 
-    void updateFontConfigurationEvent(const std::function<void()>& closeDialogEvent)
-    {
-        closeDialogEvent_ = closeDialogEvent;
-    }
+  void
+  updateFontConfigurationEvent(const std::function<void()> &closeDialogEvent) {
+    closeDialogEvent_ = closeDialogEvent;
+  }
 
-    void SetIsShowInDialog(bool isShowInDialog)
-    {
-        isShowInDialog_ = isShowInDialog;
-    }
+  void SetIsShowInDialog(bool isShowInDialog) {
+    isShowInDialog_ = isShowInDialog;
+  }
 
-    bool GetIsShowInDialog() const
-    {
-        return isShowInDialog_;
-    }
-    void SetCancelNode(WeakPtr<FrameNode> buttonCancelNode)
-    {
-        weakButtonCancel_ = buttonCancelNode;
-    }
+  bool GetIsShowInDialog() const { return isShowInDialog_; }
+  void SetCancelNode(WeakPtr<FrameNode> buttonCancelNode) {
+    weakButtonCancel_ = buttonCancelNode;
+  }
 
-    void OnLanguageConfigurationUpdate() override;
-    void OnFontConfigurationUpdate() override;
+  void OnLanguageConfigurationUpdate() override;
+  void OnFontConfigurationUpdate() override;
 
-    RefPtr<LayoutProperty> CreateLayoutProperty() override
-    {
-        return MakeRefPtr<TimePickerLayoutProperty>();
-    }
+  RefPtr<LayoutProperty> CreateLayoutProperty() override {
+    return MakeRefPtr<TimePickerLayoutProperty>();
+  }
 
-    RefPtr<AccessibilityProperty> CreateAccessibilityProperty() override
-    {
-        return MakeRefPtr<TimePickerRowAccessibilityProperty>();
-    }
+  RefPtr<AccessibilityProperty> CreateAccessibilityProperty() override {
+    return MakeRefPtr<TimePickerRowAccessibilityProperty>();
+  }
 
-    void OnColumnsBuilding();
+  void OnColumnsBuilding();
 
-    const std::unordered_map<std::string, WeakPtr<FrameNode>>& GetAllChildNode()
-    {
-        return allChildNode_;
-    }
+  const std::unordered_map<std::string, WeakPtr<FrameNode>> &GetAllChildNode() {
+    return allChildNode_;
+  }
 
-    void UpdateAllChildNode();
+  void UpdateAllChildNode();
 
-    void HandleHourColumnBuilding();
+  void HandleHourColumnBuilding();
 
-    void HandleMinAndSecColumnBuilding();
+  void HandleMinAndSecColumnBuilding();
 
-    void FlushColumn();
+  void FlushColumn();
 
-    void FlushAmPmFormatString();
+  void FlushAmPmFormatString();
 
-    void OnDataLinking(
-        const RefPtr<FrameNode>& tag, bool isAdd, uint32_t index, std::vector<RefPtr<FrameNode>>& resultTags);
+  void OnDataLinking(const RefPtr<FrameNode> &tag, bool isAdd, uint32_t index,
+                     std::vector<RefPtr<FrameNode>> &resultTags);
 
-    void HandleHour12Change(bool isAdd, uint32_t index, std::vector<RefPtr<FrameNode>>& resultTags);
+  void HandleHour12Change(bool isAdd, uint32_t index,
+                          std::vector<RefPtr<FrameNode>> &resultTags);
 
-    void SetChangeCallback(ColumnChangeCallback&& value);
+  void SetChangeCallback(ColumnChangeCallback &&value);
 
-    void HandleColumnChange(const RefPtr<FrameNode>& tag, bool isAdd, uint32_t index, bool needNotify);
+  void HandleColumnChange(const RefPtr<FrameNode> &tag, bool isAdd,
+                          uint32_t index, bool needNotify);
 
-    void SetEventCallback(EventCallback&& value);
+  void SetEventCallback(EventCallback &&value);
 
-    void FireChangeEvent(bool refresh);
+  void FireChangeEvent(bool refresh);
 
-    std::string GetSelectedObject(bool isColumnChange, int32_t status = -1);
+  std::string GetSelectedObject(bool isColumnChange, int32_t status = -1);
 
-    PickerTime GetCurrentTime();
+  PickerTime GetCurrentTime();
 
-    uint32_t GetHourFromAmPm(bool isAm, uint32_t amPmhour) const;
+  uint32_t GetHourFromAmPm(bool isAm, uint32_t amPmhour) const;
 
-    bool HasTitleNode() const
-    {
-        return titleId_.has_value();
-    }
+  bool HasTitleNode() const { return titleId_.has_value(); }
 
-    int32_t GetTitleId()
-    {
-        if (!titleId_.has_value()) {
-            titleId_ = ElementRegister::GetInstance()->MakeUniqueId();
-        }
-        return titleId_.value();
+  int32_t GetTitleId() {
+    if (!titleId_.has_value()) {
+      titleId_ = ElementRegister::GetInstance()->MakeUniqueId();
     }
+    return titleId_.value();
+  }
 
-    uint32_t GetShowCount() const
-    {
-        return showCount_;
-    }
+  uint32_t GetShowCount() const { return showCount_; }
 
-    void SetShowCount(uint32_t showCount)
-    {
-        showCount_ = showCount;
-    }
+  void SetShowCount(uint32_t showCount) { showCount_ = showCount; }
 
-    uint32_t GetOptionCount(const RefPtr<FrameNode>& frameNode)
-    {
-        return optionsTotalCount_[frameNode];
-    }
+  uint32_t GetOptionCount(const RefPtr<FrameNode> &frameNode) {
+    return optionsTotalCount_[frameNode];
+  }
 
-    std::string GetOptionValue(const RefPtr<FrameNode>& frmeNode, uint32_t index)
-    {
-        if (index >= GetOptionCount(frmeNode)) {
-            return nullptr;
-        }
-        return options_[frmeNode][index];
+  std::string GetOptionValue(const RefPtr<FrameNode> &frmeNode,
+                             uint32_t index) {
+    if (index >= GetOptionCount(frmeNode)) {
+      return nullptr;
     }
+    return options_[frmeNode][index];
+  }
 
-    bool HasDividerNode() const
-    {
-        return DividerId_.has_value();
-    }
+  bool HasDividerNode() const { return DividerId_.has_value(); }
 
-    int32_t GetDividerId()
-    {
-        if (!DividerId_.has_value()) {
-            DividerId_ = ElementRegister::GetInstance()->MakeUniqueId();
-        }
-        return DividerId_.value();
+  int32_t GetDividerId() {
+    if (!DividerId_.has_value()) {
+      DividerId_ = ElementRegister::GetInstance()->MakeUniqueId();
     }
+    return DividerId_.value();
+  }
 
-    const std::string& GetOptionsValue(const RefPtr<FrameNode>& frameNode, uint32_t optionIndex);
+  const std::string &GetOptionsValue(const RefPtr<FrameNode> &frameNode,
+                                     uint32_t optionIndex);
 
-    const std::map<WeakPtr<FrameNode>, uint32_t>& GetOptionsCount() const
-    {
-        return optionsTotalCount_;
-    }
+  const std::map<WeakPtr<FrameNode>, uint32_t> &GetOptionsCount() const {
+    return optionsTotalCount_;
+  }
 
-    void SetHour24(bool value)
-    {
-        isForceUpdate_ = value != hour24_;
-        hour24_ = value;
-    }
+  void SetHour24(bool value) {
+    isForceUpdate_ = value != hour24_;
+    hour24_ = value;
+  }
 
-    bool GetHour24() const
-    {
-        auto timePickerLayoutProperty = GetLayoutProperty<TimePickerLayoutProperty>();
-        CHECK_NULL_RETURN(timePickerLayoutProperty, hour24_);
-        return timePickerLayoutProperty->GetIsUseMilitaryTimeValue(hour24_);
-    }
+  bool GetHour24() const {
+    auto timePickerLayoutProperty =
+        GetLayoutProperty<TimePickerLayoutProperty>();
+    CHECK_NULL_RETURN(timePickerLayoutProperty, hour24_);
+    return timePickerLayoutProperty->GetIsUseMilitaryTimeValue(hour24_);
+  }
 
-    void SetDateTimeOptionUpdate(bool value)
-    {
-        isDateTimeOptionUpdate_ = value;
-    }
+  void SetDateTimeOptionUpdate(bool value) { isDateTimeOptionUpdate_ = value; }
 
-    void SetPrefixHour(ZeroPrefixType& value)
-    {
-        prefixHour_ = value;
-    }
+  void SetPrefixHour(ZeroPrefixType &value) { prefixHour_ = value; }
 
-    ZeroPrefixType GetPrefixHour() const
-    {
-        return prefixHour_;
-    }
+  ZeroPrefixType GetPrefixHour() const { return prefixHour_; }
 
-    void ClearOptionsHour()
-    {
-        // when switch IsUseMilitaryTime state, should clear options_[hourColumn]
-        // Hour24 : Index = [0, 23] -> hour = [0, 23]
-        // Hour12 : Index = [0, 11] -> hour = [1, 12]
-        auto hourColumn = allChildNode_["hour"];
-        options_[hourColumn].clear();
-    }
+  void ClearOptionsHour() {
+    // when switch IsUseMilitaryTime state, should clear options_[hourColumn]
+    // Hour24 : Index = [0, 23] -> hour = [0, 23]
+    // Hour12 : Index = [0, 11] -> hour = [1, 12]
+    auto hourColumn = allChildNode_["hour"];
+    options_[hourColumn].clear();
+  }
 
-    void SetSelectedTime(const PickerTime& value)
-    {
-        selectedTime_ = value;
-        isFiredTimeChange_ = firedTimeStr_.has_value() && firedTimeStr_.value() == value.ToString(true, hasSecond_);
-        firedTimeStr_.reset();
-    }
+  void SetSelectedTime(const PickerTime &value) {
+    selectedTime_ = value;
+    isFiredTimeChange_ =
+        firedTimeStr_.has_value() &&
+        firedTimeStr_.value() == value.ToString(true, hasSecond_);
+    firedTimeStr_.reset();
+  }
 
-    const PickerTime& GetSelectedTime()
-    {
-        return selectedTime_;
-    }
+  const PickerTime &GetSelectedTime() { return selectedTime_; }
 
-    void SetDialogTitleDate(const PickerDate& value)
-    {
-        dialogTitleDate_ = value;
-    }
+  void SetDialogTitleDate(const PickerDate &value) { dialogTitleDate_ = value; }
 
-    const PickerDate& GetDialogTitleDate()
-    {
-        return dialogTitleDate_;
-    }
+  const PickerDate &GetDialogTitleDate() { return dialogTitleDate_; }
 
-    bool HasAmPmNode() const
-    {
-        return amPmId_.has_value();
-    }
+  bool HasAmPmNode() const { return amPmId_.has_value(); }
 
-    int32_t GetAmPmId()
-    {
-        if (!amPmId_.has_value()) {
-            amPmId_ = ElementRegister::GetInstance()->MakeUniqueId();
-        }
-        return amPmId_.value();
+  int32_t GetAmPmId() {
+    if (!amPmId_.has_value()) {
+      amPmId_ = ElementRegister::GetInstance()->MakeUniqueId();
     }
+    return amPmId_.value();
+  }
 
-    bool HasHourNode() const
-    {
-        return hourId_.has_value();
-    }
+  bool HasHourNode() const { return hourId_.has_value(); }
 
-    int32_t GetHourId()
-    {
-        if (!hourId_.has_value()) {
-            hourId_ = ElementRegister::GetInstance()->MakeUniqueId();
-        }
-        return hourId_.value();
+  int32_t GetHourId() {
+    if (!hourId_.has_value()) {
+      hourId_ = ElementRegister::GetInstance()->MakeUniqueId();
     }
+    return hourId_.value();
+  }
 
-    bool HasMinuteNode() const
-    {
-        return minuteId_.has_value();
-    }
+  bool HasMinuteNode() const { return minuteId_.has_value(); }
 
-    int32_t GetMinuteId()
-    {
-        if (!minuteId_.has_value()) {
-            minuteId_ = ElementRegister::GetInstance()->MakeUniqueId();
-        }
-        return minuteId_.value();
+  int32_t GetMinuteId() {
+    if (!minuteId_.has_value()) {
+      minuteId_ = ElementRegister::GetInstance()->MakeUniqueId();
     }
+    return minuteId_.value();
+  }
 
-    bool HasSecondNode() const
-    {
-        return secondId_.has_value();
-    }
+  bool HasSecondNode() const { return secondId_.has_value(); }
 
-    int32_t GetSecondId()
-    {
-        if (!secondId_.has_value()) {
-            secondId_ = ElementRegister::GetInstance()->MakeUniqueId();
-        }
-        return secondId_.value();
+  int32_t GetSecondId() {
+    if (!secondId_.has_value()) {
+      secondId_ = ElementRegister::GetInstance()->MakeUniqueId();
     }
+    return secondId_.value();
+  }
 
-    bool GetHasSecond() const
-    {
-        return hasSecond_;
-    }
-    void SetHasSecond(bool value)
-    {
-        hasSecond_ = value;
-    }
+  bool GetHasSecond() const { return hasSecond_; }
+  void SetHasSecond(bool value) { hasSecond_ = value; }
 
-    void SetPrefixMinute(ZeroPrefixType value)
-    {
-        prefixMinute_ = value;
-    }
+  void SetPrefixMinute(ZeroPrefixType value) { prefixMinute_ = value; }
 
-    ZeroPrefixType GetPrefixMinute() const
-    {
-        auto timePickerLayoutProperty = GetLayoutProperty<TimePickerLayoutProperty>();
-        CHECK_NULL_RETURN(timePickerLayoutProperty, prefixMinute_);
-        return static_cast<ZeroPrefixType>(
-            timePickerLayoutProperty->GetPrefixMinuteValue(0));
-    }
+  ZeroPrefixType GetPrefixMinute() const {
+    auto timePickerLayoutProperty =
+        GetLayoutProperty<TimePickerLayoutProperty>();
+    CHECK_NULL_RETURN(timePickerLayoutProperty, prefixMinute_);
+    return static_cast<ZeroPrefixType>(
+        timePickerLayoutProperty->GetPrefixMinuteValue(0));
+  }
 
-    void SetPrefixSecond(ZeroPrefixType value)
-    {
-        prefixSecond_ = value;
-    }
+  void SetPrefixSecond(ZeroPrefixType value) { prefixSecond_ = value; }
 
-    ZeroPrefixType GetPrefixSecond() const
-    {
-        auto timePickerLayoutProperty = GetLayoutProperty<TimePickerLayoutProperty>();
-        CHECK_NULL_RETURN(timePickerLayoutProperty, prefixSecond_);
-        return static_cast<ZeroPrefixType>(
-            timePickerLayoutProperty->GetPrefixSecondValue(0));
-    }
+  ZeroPrefixType GetPrefixSecond() const {
+    auto timePickerLayoutProperty =
+        GetLayoutProperty<TimePickerLayoutProperty>();
+    CHECK_NULL_RETURN(timePickerLayoutProperty, prefixSecond_);
+    return static_cast<ZeroPrefixType>(
+        timePickerLayoutProperty->GetPrefixSecondValue(0));
+  }
 
-    bool GetWheelModeEnabled() const
-    {
-        auto timePickerLayoutProperty = GetLayoutProperty<TimePickerLayoutProperty>();
-        CHECK_NULL_RETURN(timePickerLayoutProperty, wheelModeEnabled_);
-        return timePickerLayoutProperty->GetLoopValue(true);
-    }
+  bool GetWheelModeEnabled() const {
+    auto timePickerLayoutProperty =
+        GetLayoutProperty<TimePickerLayoutProperty>();
+    CHECK_NULL_RETURN(timePickerLayoutProperty, wheelModeEnabled_);
+    return timePickerLayoutProperty->GetLoopValue(true);
+  }
 
-    void SetWheelModeEnabled(bool value)
-    {
-        wheelModeEnabled_ = value;
-    }
+  void SetWheelModeEnabled(bool value) { wheelModeEnabled_ = value; }
 
-    RefPtr<FrameNode> GetColumn(int32_t tag) const
-    {
-        auto iter = std::find_if(timePickerColumns_.begin(), timePickerColumns_.end(), [tag](const auto& c) {
-                auto column = c.Upgrade();
-                return column && column->GetId() == tag;
-            });
-        return (iter == timePickerColumns_.end()) ? nullptr : (*iter).Upgrade();
-    }
+  RefPtr<FrameNode> GetColumn(int32_t tag) const {
+    auto iter = std::find_if(timePickerColumns_.begin(),
+                             timePickerColumns_.end(), [tag](const auto &c) {
+                               auto column = c.Upgrade();
+                               return column && column->GetId() == tag;
+                             });
+    return (iter == timePickerColumns_.end()) ? nullptr : (*iter).Upgrade();
+  }
 
-    void SetColumn(const RefPtr<FrameNode>& value)
-    {
-        timePickerColumns_.emplace_back(value);
-    }
+  void SetColumn(const RefPtr<FrameNode> &value) {
+    timePickerColumns_.emplace_back(value);
+  }
 
-    void SetBackgroundColor(const Color& color)
-    {
-        backgroundColor_ = color;
-    }
+  void SetBackgroundColor(const Color &color) { backgroundColor_ = color; }
 
-    const Color GetBackgroundColor() const
-    {
-        return backgroundColor_;
-    }
+  const Color GetBackgroundColor() const { return backgroundColor_; }
 
-    void SetIsEnableHaptic(bool value)
-    {
-        if (isEnableHaptic_ != value) {
-            isHapticChanged_ = true;
-        }
-        isEnableHaptic_ = value;
+  void SetIsEnableHaptic(bool value) {
+    if (isEnableHaptic_ != value) {
+      isHapticChanged_ = true;
     }
+    isEnableHaptic_ = value;
+  }
 
-    bool GetIsEnableHaptic() const
-    {
-        return isEnableHaptic_;
-    }
+  bool GetIsEnableHaptic() const { return isEnableHaptic_; }
 
-    bool IsAmHour(uint32_t hourOf24) const;
+  bool IsAmHour(uint32_t hourOf24) const;
 
-    uint32_t GetAmPmHour(uint32_t hourOf24) const;
+  uint32_t GetAmPmHour(uint32_t hourOf24) const;
 
-    std::string GetAmFormatString() const;
+  std::string GetAmFormatString() const;
 
-    std::string GetPmFormatString() const;
+  std::string GetPmFormatString() const;
 
-    std::string AddZeroPrefix(const std::string& value) const;
+  std::string AddZeroPrefix(const std::string &value) const;
 
-    std::string GetHourFormatString(uint32_t hour) const;
+  std::string GetHourFormatString(uint32_t hour) const;
 
-    std::string GetMinuteFormatString(uint32_t minute) const;
+  std::string GetMinuteFormatString(uint32_t minute) const;
 
-    std::string GetSecondFormatString(uint32_t Second) const;
+  std::string GetSecondFormatString(uint32_t Second) const;
 
-    FocusPattern GetFocusPattern() const override
-    {
-        auto pipeline = PipelineBase::GetCurrentContext();
-        CHECK_NULL_RETURN(pipeline, FocusPattern());
-        auto pickerTheme = pipeline->GetTheme<PickerTheme>();
-        CHECK_NULL_RETURN(pickerTheme, FocusPattern());
-        auto focusColor = pickerTheme->GetFocusColor();
-        FocusPaintParam focusPaintParams;
-        focusPaintParams.SetPaintColor(focusColor);
-        focusPaintParams.SetPaintWidth(TIME_FOCUS_PAINT_WIDTH);
-        return { FocusType::NODE, true, FocusStyleType::CUSTOM_REGION, focusPaintParams };
-    }
+  FocusPattern GetFocusPattern() const override {
+    auto pipeline = PipelineBase::GetCurrentContext();
+    CHECK_NULL_RETURN(pipeline, FocusPattern());
+    auto pickerTheme = pipeline->GetTheme<PickerTheme>();
+    CHECK_NULL_RETURN(pickerTheme, FocusPattern());
+    auto focusColor = pickerTheme->GetFocusColor();
+    FocusPaintParam focusPaintParams;
+    focusPaintParams.SetPaintColor(focusColor);
+    focusPaintParams.SetPaintWidth(TIME_FOCUS_PAINT_WIDTH);
+    return {FocusType::NODE, true, FocusStyleType::CUSTOM_REGION,
+            focusPaintParams};
+  }
 
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override
-    {
-        /* no fixed attr below, just return */
-        if (filter.IsFastFilter()) {
-            return;
-        }
-        json->PutExtAttr("selected", selectedTime_.ToString(false, false).c_str(), filter);
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override {
+    /* no fixed attr below, just return */
+    if (filter.IsFastFilter()) {
+      return;
     }
+    json->PutExtAttr("selected", selectedTime_.ToString(false, false).c_str(),
+                     filter);
+  }
 
-    void CreateAmPmNode();
-    void OnColorConfigurationUpdate() override;
+  void CreateAmPmNode();
+  void OnColorConfigurationUpdate() override;
 
-    void SetContentRowNode(RefPtr<FrameNode>& contentRowNode)
-    {
-        contentRowNode_ = contentRowNode;
-    }
+  void SetContentRowNode(RefPtr<FrameNode> &contentRowNode) {
+    contentRowNode_ = contentRowNode;
+  }
 
-    void SetbuttonTitleNode(RefPtr<FrameNode>& buttonTitleNode)
-    {
-        buttonTitleNode_ = buttonTitleNode;
-    }
+  void SetbuttonTitleNode(RefPtr<FrameNode> &buttonTitleNode) {
+    buttonTitleNode_ = buttonTitleNode;
+  }
 
-    void SetPickerTag(bool isPicker)
-    {
-        isPicker_ = isPicker;
-    }
+  void SetPickerTag(bool isPicker) { isPicker_ = isPicker; }
 
-    void SetFocusDisable();
-    void SetFocusEnable();
-
-    void UpdateLanguageAndAmPmTimeOrder()
-    {
-        if (language_ == "ug") {
-            isPreLanguageUg_ = true;
-        }
-        language_ = AceApplicationInfo::GetInstance().GetLanguage();
-
-        auto preAmPmTimeOrder = amPmTimeOrder_;
-        amPmTimeOrder_ = DateTimeSequence::GetAmPmTimeOrder(language_).amPmTimeOrder;
-        preAmPmTimeOrder == amPmTimeOrder_ ? isAmPmTimeOrderUpdate_ = false : isAmPmTimeOrderUpdate_ = true;
-    }
+  void SetFocusDisable();
+  void SetFocusEnable();
 
-    void HasUserDefinedDisappearFontFamily(bool isUserDefined)
-    {
-        hasUserDefinedDisappearFontFamily_ = isUserDefined;
+  void UpdateLanguageAndAmPmTimeOrder() {
+    if (language_ == "ug") {
+      isPreLanguageUg_ = true;
     }
+    language_ = AceApplicationInfo::GetInstance().GetLanguage();
 
-    bool GetHasUserDefinedDisappearFontFamily()
-    {
-        return hasUserDefinedDisappearFontFamily_;
-    }
+    auto preAmPmTimeOrder = amPmTimeOrder_;
+    amPmTimeOrder_ =
+        DateTimeSequence::GetAmPmTimeOrder(language_).amPmTimeOrder;
+    preAmPmTimeOrder == amPmTimeOrder_ ? isAmPmTimeOrderUpdate_ = false
+                                       : isAmPmTimeOrderUpdate_ = true;
+  }
 
-    void HasUserDefinedNormalFontFamily(bool isUserDefined)
-    {
-        hasUserDefinedNormalFontFamily_ = isUserDefined;
-    }
+  void HasUserDefinedDisappearFontFamily(bool isUserDefined) {
+    hasUserDefinedDisappearFontFamily_ = isUserDefined;
+  }
 
-    bool GetHasUserDefinedNormalFontFamily()
-    {
-        return hasUserDefinedNormalFontFamily_;
-    }
+  bool GetHasUserDefinedDisappearFontFamily() {
+    return hasUserDefinedDisappearFontFamily_;
+  }
 
-    void HasUserDefinedSelectedFontFamily(bool isUserDefined)
-    {
-        hasUserDefinedSelectedFontFamily_ = isUserDefined;
-    }
+  void HasUserDefinedNormalFontFamily(bool isUserDefined) {
+    hasUserDefinedNormalFontFamily_ = isUserDefined;
+  }
 
-    bool GetHasUserDefinedSelectedFontFamily()
-    {
-        return hasUserDefinedSelectedFontFamily_;
-    }
+  bool GetHasUserDefinedNormalFontFamily() {
+    return hasUserDefinedNormalFontFamily_;
+  }
 
-    const PickerTextProperties& GetTextProperties() const
-    {
-        return textProperties_;
-    }
+  void HasUserDefinedSelectedFontFamily(bool isUserDefined) {
+    hasUserDefinedSelectedFontFamily_ = isUserDefined;
+  }
 
-    void SetTextProperties(const PickerTextProperties& properties)
-    {
-        textProperties_ = properties;
-        if (properties.disappearTextStyle_.fontSize.has_value() && properties.disappearTextStyle_.fontSize->IsValid()) {
-            isUserSetGradientFont_ = true;
-            gradientHeight_ = properties.disappearTextStyle_.fontSize.value();
-        }
-
-        if (properties.normalTextStyle_.fontSize.has_value() && properties.normalTextStyle_.fontSize->IsValid()) {
-            isUserSetGradientFont_ = true;
-            gradientHeight_ = std::max(properties.normalTextStyle_.fontSize.value(), gradientHeight_);
-        }
-
-        if (properties.selectedTextStyle_.fontSize.has_value() && properties.selectedTextStyle_.fontSize->IsValid()) {
-            isUserSetDividerSpacingFont_ = true;
-            dividerSpacing_ = properties.selectedTextStyle_.fontSize.value();
-        }
-    }
+  bool GetHasUserDefinedSelectedFontFamily() {
+    return hasUserDefinedSelectedFontFamily_;
+  }
 
-    bool GetIsUserSetDividerSpacingFont()
-    {
-        return isUserSetDividerSpacingFont_;
-    }
+  const PickerTextProperties &GetTextProperties() const {
+    return textProperties_;
+  }
 
-    bool GetIsUserSetGradientFont()
-    {
-        return isUserSetGradientFont_;
+  void SetTextProperties(const PickerTextProperties &properties) {
+    textProperties_ = properties;
+    if (properties.disappearTextStyle_.fontSize.has_value() &&
+        properties.disappearTextStyle_.fontSize->IsValid()) {
+      isUserSetGradientFont_ = true;
+      gradientHeight_ = properties.disappearTextStyle_.fontSize.value();
     }
 
-    Dimension GetDividerSpacing()
-    {
-        return dividerSpacing_;
+    if (properties.normalTextStyle_.fontSize.has_value() &&
+        properties.normalTextStyle_.fontSize->IsValid()) {
+      isUserSetGradientFont_ = true;
+      gradientHeight_ = std::max(properties.normalTextStyle_.fontSize.value(),
+                                 gradientHeight_);
     }
 
-    Dimension GetGradientHeight()
-    {
-        return gradientHeight_;
+    if (properties.selectedTextStyle_.fontSize.has_value() &&
+        properties.selectedTextStyle_.fontSize->IsValid()) {
+      isUserSetDividerSpacingFont_ = true;
+      dividerSpacing_ = properties.selectedTextStyle_.fontSize.value();
     }
+  }
 
-    void SetPaintDividerSpacing(float& value)
-    {
-        paintDividerSpacing_ = value;
-    }
+  bool GetIsUserSetDividerSpacingFont() { return isUserSetDividerSpacingFont_; }
 
-    float GetPaintDividerSpacing()
-    {
-        return paintDividerSpacing_;
-    }
+  bool GetIsUserSetGradientFont() { return isUserSetGradientFont_; }
+
+  Dimension GetDividerSpacing() { return dividerSpacing_; }
+
+  Dimension GetGradientHeight() { return gradientHeight_; }
+
+  void SetPaintDividerSpacing(float &value) { paintDividerSpacing_ = value; }
+
+  float GetPaintDividerSpacing() { return paintDividerSpacing_; }
 
 private:
-    void OnModifyDone() override;
-    void OnAttachToFrameNode() override;
-    bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& config) override;
+  void OnModifyDone() override;
+  void OnAttachToFrameNode() override;
+  bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper> &dirty,
+                                const DirtySwapConfig &config) override;
 
-    void InitOnKeyEvent(const RefPtr<FocusHub>& focusHub);
-    bool OnKeyEvent(const KeyEvent& event);
-    bool HandleDirectionKey(KeyCode code);
-    void InitDisabled();
-    void GetInnerFocusPaintRect(RoundRect& paintRect);
-    void PaintFocusState();
-    void SetButtonIdeaSize();
-    double SetAmPmButtonIdeaSize();
-    void GetAllChildNodeWithSecond();
-    void CreateOrDeleteSecondNode();
-    RefPtr<FrameNode> GetAmPmNode(std::list<RefPtr<UINode>>::iterator& iter);
-    RefPtr<FrameNode> GetHourNode(std::list<RefPtr<UINode>>::iterator& iter);
-    RefPtr<FrameNode> GetMinuteNode(std::list<RefPtr<UINode>>::iterator& iter);
-    RefPtr<FrameNode> GetSecondNode(std::list<RefPtr<UINode>>::iterator& iter);
-    void UpdateAllChildNodeForUg();
-    void UpdateNodePositionForUg();
-    void MountSecondNode(const RefPtr<FrameNode>& stackSecondNode);
-    void RemoveSecondNode();
-    void ColumnPatternInitHapticController();
+  void InitOnKeyEvent(const RefPtr<FocusHub> &focusHub);
+  bool OnKeyEvent(const KeyEvent &event);
+  bool HandleDirectionKey(KeyCode code);
+  void InitDisabled();
+  void GetInnerFocusPaintRect(RoundRect &paintRect);
+  void PaintFocusState();
+  void SetButtonIdeaSize();
+  double SetAmPmButtonIdeaSize();
+  void GetAllChildNodeWithSecond();
+  void CreateOrDeleteSecondNode();
+  RefPtr<FrameNode> GetAmPmNode(std::list<RefPtr<UINode>>::iterator &iter);
+  RefPtr<FrameNode> GetHourNode(std::list<RefPtr<UINode>>::iterator &iter);
+  RefPtr<FrameNode> GetMinuteNode(std::list<RefPtr<UINode>>::iterator &iter);
+  RefPtr<FrameNode> GetSecondNode(std::list<RefPtr<UINode>>::iterator &iter);
+  void UpdateAllChildNodeForUg();
+  void UpdateNodePositionForUg();
+  void MountSecondNode(const RefPtr<FrameNode> &stackSecondNode);
+  void RemoveSecondNode();
+  void ColumnPatternInitHapticController();
 
-    RefPtr<ClickEvent> clickEventListener_;
-    bool enabled_ = true;
-    int32_t focusKeyID_ = 0;
-    std::unordered_map<std::string, WeakPtr<FrameNode>> allChildNode_;
-    std::map<WeakPtr<FrameNode>, std::unordered_map<uint32_t, std::string>> options_;
-    std::map<WeakPtr<FrameNode>, uint32_t> optionsTotalCount_;
-    uint32_t showCount_ = 0;
-    Color backgroundColor_ = Color::WHITE;
-    // true, use 24 hours style; false, use 12 hours style.
-    bool hour24_ = !Localization::GetInstance()->IsAmPmHour();
-    ZeroPrefixType prefixHour_ = ZeroPrefixType::AUTO;
-    ZeroPrefixType prefixMinute_ = ZeroPrefixType::AUTO;
-    ZeroPrefixType prefixSecond_ = ZeroPrefixType::AUTO;
-    PickerTime selectedTime_ = PickerTime::Current();
-    PickerDate dialogTitleDate_ = PickerDate::Current();
-    std::optional<int32_t> amPmId_;
-    std::optional<int32_t> hourId_;
-    std::optional<int32_t> minuteId_;
-    std::optional<int32_t> secondId_;
-    std::optional<int32_t> titleId_;
-    std::optional<int32_t> ButtonTitleId_;
-    std::optional<int32_t> DividerId_;
-    WeakPtr<FrameNode> weakButtonConfirm_;
-    WeakPtr<FrameNode> weakButtonCancel_;
-    std::function<void()> closeDialogEvent_;
-    bool hasSecond_ = false;
-    bool wheelModeEnabled_ = true;
-    std::vector<WeakPtr<FrameNode>> timePickerColumns_;
-    std::vector<std::string> vecAmPm_ = Localization::GetInstance()->GetAmPmStrings();
+  RefPtr<ClickEvent> clickEventListener_;
+  bool enabled_ = true;
+  int32_t focusKeyID_ = 0;
+  std::unordered_map<std::string, WeakPtr<FrameNode>> allChildNode_;
+  std::map<WeakPtr<FrameNode>, std::unordered_map<uint32_t, std::string>>
+      options_;
+  std::map<WeakPtr<FrameNode>, uint32_t> optionsTotalCount_;
+  uint32_t showCount_ = 0;
+  Color backgroundColor_ = Color::WHITE;
+  // true, use 24 hours style; false, use 12 hours style.
+  bool hour24_ = !Localization::GetInstance()->IsAmPmHour();
+  ZeroPrefixType prefixHour_ = ZeroPrefixType::AUTO;
+  ZeroPrefixType prefixMinute_ = ZeroPrefixType::AUTO;
+  ZeroPrefixType prefixSecond_ = ZeroPrefixType::AUTO;
+  PickerTime selectedTime_ = PickerTime::Current();
+  PickerDate dialogTitleDate_ = PickerDate::Current();
+  std::optional<int32_t> amPmId_;
+  std::optional<int32_t> hourId_;
+  std::optional<int32_t> minuteId_;
+  std::optional<int32_t> secondId_;
+  std::optional<int32_t> titleId_;
+  std::optional<int32_t> ButtonTitleId_;
+  std::optional<int32_t> DividerId_;
+  WeakPtr<FrameNode> weakButtonConfirm_;
+  WeakPtr<FrameNode> weakButtonCancel_;
+  std::function<void()> closeDialogEvent_;
+  bool hasSecond_ = false;
+  bool wheelModeEnabled_ = true;
+  std::vector<WeakPtr<FrameNode>> timePickerColumns_;
+  std::vector<std::string> vecAmPm_ =
+      Localization::GetInstance()->GetAmPmStrings();
 
-    bool hasUserDefinedDisappearFontFamily_ = false;
-    bool hasUserDefinedNormalFontFamily_ = false;
-    bool hasUserDefinedSelectedFontFamily_ = false;
+  bool hasUserDefinedDisappearFontFamily_ = false;
+  bool hasUserDefinedNormalFontFamily_ = false;
+  bool hasUserDefinedSelectedFontFamily_ = false;
 
-    ACE_DISALLOW_COPY_AND_MOVE(TimePickerRowPattern);
+  ACE_DISALLOW_COPY_AND_MOVE(TimePickerRowPattern);
 
-    WeakPtr<FrameNode> buttonTitleNode_;
-    WeakPtr<FrameNode> contentRowNode_;
-    bool isPicker_ = false;
-    bool isFiredTimeChange_ = false;
-    bool isForceUpdate_ = false;
-    bool isDateTimeOptionUpdate_ = false;
-    bool isEnableHaptic_ = true;
-    bool isHapticChanged_ = false;
-    std::optional<std::string> firedTimeStr_;
-    std::string language_;
-    std::string amPmTimeOrder_;
-    bool isAmPmTimeOrderUpdate_ = false;
-    bool isPreLanguageUg_ = false;
-    bool isShowInDialog_ = false;
-    bool isUserSetDividerSpacingFont_ = false;
-    bool isUserSetGradientFont_ = false;
-    Dimension gradientHeight_;
-    Dimension dividerSpacing_;
-    float paintDividerSpacing_ = 1.0f;
-    PickerTextProperties textProperties_;
+  WeakPtr<FrameNode> buttonTitleNode_;
+  WeakPtr<FrameNode> contentRowNode_;
+  bool isPicker_ = false;
+  bool isFiredTimeChange_ = false;
+  bool isForceUpdate_ = false;
+  bool isDateTimeOptionUpdate_ = false;
+  bool isEnableHaptic_ = true;
+  bool isHapticChanged_ = false;
+  std::optional<std::string> firedTimeStr_;
+  std::string language_;
+  std::string amPmTimeOrder_;
+  bool isAmPmTimeOrderUpdate_ = false;
+  bool isPreLanguageUg_ = false;
+  bool isShowInDialog_ = false;
+  bool isUserSetDividerSpacingFont_ = false;
+  bool isUserSetGradientFont_ = false;
+  Dimension gradientHeight_;
+  Dimension dividerSpacing_;
+  float paintDividerSpacing_ = 1.0f;
+  PickerTextProperties textProperties_;
 };
 } // namespace OHOS::Ace::NG
 

@@ -19,37 +19,32 @@
 namespace OHOS {
 namespace Rosen {
 
-#define RS_DECLARE_SINGLETON(MyClass)             \
-private:                                          \
-    friend RSSingleton<MyClass>;                  \
-    MyClass &operator=(const MyClass &) = delete; \
-    MyClass(const MyClass &) = delete;            \
-    MyClass();                                    \
-    ~MyClass();
+#define RS_DECLARE_SINGLETON(MyClass)                                          \
+private:                                                                       \
+  friend RSSingleton<MyClass>;                                                 \
+  MyClass &operator=(const MyClass &) = delete;                                \
+  MyClass(const MyClass &) = delete;                                           \
+  MyClass();                                                                   \
+  ~MyClass();
 
-template <typename T>
-class RSSingleton {
+template <typename T> class RSSingleton {
 public:
-    static T& GetInstance()
-    {
-        return instance_;
-    }
+  static T &GetInstance() { return instance_; }
 
 protected:
-    RSSingleton() = default;
-    virtual ~RSSingleton() = default;
+  RSSingleton() = default;
+  virtual ~RSSingleton() = default;
 
 private:
-    RSSingleton(const RSSingleton&) = delete;
-    RSSingleton& operator=(const RSSingleton&) = delete;
-    RSSingleton(RSSingleton&&) = delete;
-    RSSingleton& operator=(RSSingleton&&) = delete;
+  RSSingleton(const RSSingleton &) = delete;
+  RSSingleton &operator=(const RSSingleton &) = delete;
+  RSSingleton(RSSingleton &&) = delete;
+  RSSingleton &operator=(RSSingleton &&) = delete;
 
-    static T instance_;
+  static T instance_;
 };
 
-template <typename T>
-T RSSingleton<T>::instance_;
+template <typename T> T RSSingleton<T>::instance_;
 
 } // namespace Rosen
 } // namespace OHOS

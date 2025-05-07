@@ -13,10 +13,10 @@
  * limitations under the License.
  */
 #include "render/rs_linear_gradient_blur_filter.h"
-#include "src/core/SkOpts.h"
-#include "platform/common/rs_log.h"
 #include "common/rs_optional_trace.h"
 #include "draw/surface.h"
+#include "platform/common/rs_log.h"
+#include "src/core/SkOpts.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -25,263 +25,304 @@ constexpr static float FLOAT_ZERO_THRESHOLD = 0.001f;
 constexpr static uint8_t DIRECTION_NUM = 4;
 } // namespace
 
-std::shared_ptr<Drawing::RuntimeEffect> RSLinearGradientBlurFilter::horizontalMeanBlurShaderEffect_ = nullptr;
-std::shared_ptr<Drawing::RuntimeEffect> RSLinearGradientBlurFilter::verticalMeanBlurShaderEffect_ = nullptr;
-std::shared_ptr<Drawing::RuntimeEffect> RSLinearGradientBlurFilter::maskBlurShaderEffect_ = nullptr;
+std::shared_ptr<Drawing::RuntimeEffect>
+    RSLinearGradientBlurFilter::horizontalMeanBlurShaderEffect_ = nullptr;
+std::shared_ptr<Drawing::RuntimeEffect>
+    RSLinearGradientBlurFilter::verticalMeanBlurShaderEffect_ = nullptr;
+std::shared_ptr<Drawing::RuntimeEffect>
+    RSLinearGradientBlurFilter::maskBlurShaderEffect_ = nullptr;
 
-RSLinearGradientBlurFilter::RSLinearGradientBlurFilter(const std::shared_ptr<RSLinearGradientBlurPara>& para,
-    const float geoWidth, const float geoHeight)
-    : RSDrawingFilterOriginal(nullptr),
-      linearGradientBlurPara_(para)
-{
-    geoWidth_ = geoWidth;
-    geoHeight_ = geoHeight;
-    type_ = FilterType::LINEAR_GRADIENT_BLUR;
-    hash_ = SkOpts::hash(&type_, sizeof(type_), 0);
-    hash_ = SkOpts::hash(&linearGradientBlurPara_, sizeof(linearGradientBlurPara_), hash_);
+RSLinearGradientBlurFilter::RSLinearGradientBlurFilter(
+    const std::shared_ptr<RSLinearGradientBlurPara> &para, const float geoWidth,
+    const float geoHeight)
+    : RSDrawingFilterOriginal(nullptr), linearGradientBlurPara_(para) {
+  geoWidth_ = geoWidth;
+  geoHeight_ = geoHeight;
+  type_ = FilterType::LINEAR_GRADIENT_BLUR;
+  hash_ = SkOpts::hash(&type_, sizeof(type_), 0);
+  hash_ = SkOpts::hash(&linearGradientBlurPara_,
+                       sizeof(linearGradientBlurPara_), hash_);
 }
 
 RSLinearGradientBlurFilter::~RSLinearGradientBlurFilter() = default;
 
-void RSLinearGradientBlurFilter::DrawImageRect(Drawing::Canvas& canvas, const std::shared_ptr<Drawing::Image>& image,
-    const Drawing::Rect& src, const Drawing::Rect& dst) const
-{
-    auto& para = linearGradientBlurPara_;
-    if (!image || para == nullptr || para->blurRadius_ <= 0) {
-        return;
+void RSLinearGradientBlurFilter::DrawImageRect(
+    Drawing::Canvas &canvas, const std::shared_ptr<Drawing::Image> &image,
+    const Drawing::Rect &src, const Drawing::Rect &dst) const {
+  auto &para = linearGradientBlurPara_;
+  if (!image || para == nullptr || para->blurRadius_ <= 0) {
+    return;
+  }
+
+  RS_OPTIONAL_TRACE_NAME("DrawLinearGradientBlur");
+  ComputeScale(dst.GetWidth(), dst.GetHeight(), para->useMaskAlgorithm_);
+  if (imageScale_ <= 0) {
+    return;
+  }
+  auto clipIPadding =
+      Drawing::Rect(0, 0, geoWidth_ * imageScale_, geoHeight_ * imageScale_);
+  uint8_t directionBias = 0;
+  auto alphaGradientShader =
+      MakeAlphaGradientShader(clipIPadding, para, directionBias);
+  if (alphaGradientShader == nullptr) {
+    ROSEN_LOGE(
+        "RSLinearGradientBlurFilter::DrawImageRect alphaGradientShader null");
+    return;
+  }
+
+  if (OHOS::Rosen::RSSystemProperties::GetGpuApiType() ==
+      OHOS::Rosen::GpuApiType::DDGR) {
+    DrawImageRectByDDGRGpuApiType(canvas, directionBias, clipIPadding, image,
+                                  para);
+    return;
+  }
+  if (RSSystemProperties::GetMaskLinearBlurEnabled() &&
+      para->useMaskAlgorithm_) {
+    // use faster LinearGradientBlur if valid
+    RS_OPTIONAL_TRACE_NAME("LinearGradientBlur_mask");
+    if (para->LinearGradientBlurFilter_ == nullptr) {
+      ROSEN_LOGE("RSPropertiesPainter::DrawLinearGradientBlur blurFilter null");
+      return;
     }
 
-    RS_OPTIONAL_TRACE_NAME("DrawLinearGradientBlur");
-    ComputeScale(dst.GetWidth(), dst.GetHeight(), para->useMaskAlgorithm_);
-    if (imageScale_ <= 0) {
-        return;
-    }
-    auto clipIPadding = Drawing::Rect(0, 0, geoWidth_ * imageScale_, geoHeight_ * imageScale_);
-    uint8_t directionBias = 0;
-    auto alphaGradientShader = MakeAlphaGradientShader(clipIPadding, para, directionBias);
-    if (alphaGradientShader == nullptr) {
-        ROSEN_LOGE("RSLinearGradientBlurFilter::DrawImageRect alphaGradientShader null");
-        return;
-    }
-
-    if (OHOS::Rosen::RSSystemProperties::GetGpuApiType() == OHOS::Rosen::GpuApiType::DDGR) {
-        DrawImageRectByDDGRGpuApiType(canvas, directionBias, clipIPadding, image, para);
-        return;
-    }
-    if (RSSystemProperties::GetMaskLinearBlurEnabled() && para->useMaskAlgorithm_) {
-        // use faster LinearGradientBlur if valid
-        RS_OPTIONAL_TRACE_NAME("LinearGradientBlur_mask");
-        if (para->LinearGradientBlurFilter_ == nullptr) {
-            ROSEN_LOGE("RSPropertiesPainter::DrawLinearGradientBlur blurFilter null");
-            return;
-        }
-
-        auto& RSFilter = para->LinearGradientBlurFilter_;
-        auto filter = std::static_pointer_cast<RSDrawingFilterOriginal>(RSFilter);
-        DrawMaskLinearGradientBlur(image, canvas, filter, alphaGradientShader, dst);
-    } else {
-        // use original LinearGradientBlur
-        RS_OPTIONAL_TRACE_NAME("LinearGradientBlur_radius");
-        float radius = para->blurRadius_ - para->originalBase_;
-        radius = std::clamp(radius, 0.0f, 60.0f);  // 60.0 represents largest blur radius
-        radius = radius / 2 * imageScale_;         // 2 half blur radius
-        MakeHorizontalMeanBlurEffect();
-        MakeVerticalMeanBlurEffect();
-        DrawMeanLinearGradientBlur(image, canvas, radius, alphaGradientShader, dst);
-    }
+    auto &RSFilter = para->LinearGradientBlurFilter_;
+    auto filter = std::static_pointer_cast<RSDrawingFilterOriginal>(RSFilter);
+    DrawMaskLinearGradientBlur(image, canvas, filter, alphaGradientShader, dst);
+  } else {
+    // use original LinearGradientBlur
+    RS_OPTIONAL_TRACE_NAME("LinearGradientBlur_radius");
+    float radius = para->blurRadius_ - para->originalBase_;
+    radius =
+        std::clamp(radius, 0.0f, 60.0f); // 60.0 represents largest blur radius
+    radius = radius / 2 * imageScale_;   // 2 half blur radius
+    MakeHorizontalMeanBlurEffect();
+    MakeVerticalMeanBlurEffect();
+    DrawMeanLinearGradientBlur(image, canvas, radius, alphaGradientShader, dst);
+  }
 }
 
-void RSLinearGradientBlurFilter::DrawImageRectByDDGRGpuApiType(Drawing::Canvas& canvas, uint8_t directionBias,
-    Drawing::RectF& clipIPadding, const std::shared_ptr<Drawing::Image>& image,
-    std::shared_ptr<RSLinearGradientBlurPara> para)
-{
-    uint8_t direction = static_cast<uint8_t>(para->direction_);
-    TransformGradientBlurDirection(direction, directionBias);
-    float radius = para->blurRadius_;
+void RSLinearGradientBlurFilter::DrawImageRectByDDGRGpuApiType(
+    Drawing::Canvas &canvas, uint8_t directionBias,
+    Drawing::RectF &clipIPadding, const std::shared_ptr<Drawing::Image> &image,
+    std::shared_ptr<RSLinearGradientBlurPara> para) {
+  uint8_t direction = static_cast<uint8_t>(para->direction_);
+  TransformGradientBlurDirection(direction, directionBias);
+  float radius = para->blurRadius_;
 
-    Drawing::Brush brush;
-    Drawing::Filter imageFilter;
-    Drawing::GradientBlurType blurType;
-    if (RSSystemProperties::GetMaskLinearBlurEnabled() && para->useMaskAlgorithm_) {
-        blurType = Drawing::GradientBlurType::ALPHA_BLEND;
-        radius /= 2; // 2: half radius.
-    } else {
-        radius -= para->originalBase_;
-        radius = std::clamp(radius, 0.0f, 60.0f); // 60.0 represents largest blur radius
-        blurType = Drawing::GradientBlurType::RADIUS_GRADIENT;
-    }
-    imageFilter.SetImageFilter(Drawing::ImageFilter::CreateGradientBlurImageFilter(
-        radius, para->fractionStops_, static_cast<Drawing::GradientDir>(direction),
-        blurType, nullptr));
-    brush.SetFilter(imageFilter);
+  Drawing::Brush brush;
+  Drawing::Filter imageFilter;
+  Drawing::GradientBlurType blurType;
+  if (RSSystemProperties::GetMaskLinearBlurEnabled() &&
+      para->useMaskAlgorithm_) {
+    blurType = Drawing::GradientBlurType::ALPHA_BLEND;
+    radius /= 2; // 2: half radius.
+  } else {
+    radius -= para->originalBase_;
+    radius =
+        std::clamp(radius, 0.0f, 60.0f); // 60.0 represents largest blur radius
+    blurType = Drawing::GradientBlurType::RADIUS_GRADIENT;
+  }
+  imageFilter.SetImageFilter(
+      Drawing::ImageFilter::CreateGradientBlurImageFilter(
+          radius, para->fractionStops_,
+          static_cast<Drawing::GradientDir>(direction), blurType, nullptr));
+  brush.SetFilter(imageFilter);
 
-    canvas.AttachBrush(brush);
-    Drawing::Rect rect = clipIPadding;
-    rect.Offset(-clipIPadding.GetLeft(), -clipIPadding.GetTop());
-    canvas.DrawImageRect(
-        *image, rect, clipIPadding, Drawing::SamplingOptions(),
-        Drawing::SrcRectConstraint::FAST_SRC_RECT_CONSTRAINT);
-    canvas.DetachBrush();
+  canvas.AttachBrush(brush);
+  Drawing::Rect rect = clipIPadding;
+  rect.Offset(-clipIPadding.GetLeft(), -clipIPadding.GetTop());
+  canvas.DrawImageRect(*image, rect, clipIPadding, Drawing::SamplingOptions(),
+                       Drawing::SrcRectConstraint::FAST_SRC_RECT_CONSTRAINT);
+  canvas.DetachBrush();
 }
 
-void RSLinearGradientBlurFilter::ComputeScale(float width, float height, bool useMaskAlgorithm)
-{
-    if (RSSystemProperties::GetMaskLinearBlurEnabled() && useMaskAlgorithm) {
-        imageScale_ = 1.f;
+void RSLinearGradientBlurFilter::ComputeScale(float width, float height,
+                                              bool useMaskAlgorithm) {
+  if (RSSystemProperties::GetMaskLinearBlurEnabled() && useMaskAlgorithm) {
+    imageScale_ = 1.f;
+  } else {
+    if (width * height < 10000) { // 10000 for 100 * 100 resolution
+      imageScale_ = 0.7f;         // 0.7 for scale
     } else {
-        if (width * height < 10000) {   // 10000 for 100 * 100 resolution
-            imageScale_ = 0.7f;         // 0.7 for scale
-        } else {
-            imageScale_ = 0.5f;         // 0.5 for scale
-        }
+      imageScale_ = 0.5f; // 0.5 for scale
     }
+  }
 }
 
-uint8_t RSLinearGradientBlurFilter::CalcDirectionBias(const Drawing::Matrix& mat)
-{
-    uint8_t directionBias = 0;
-    // 1 and 3 represents rotate matrix's index
-    if ((mat.Get(1) > FLOAT_ZERO_THRESHOLD) && (mat.Get(3) < (0 - FLOAT_ZERO_THRESHOLD))) {
-        directionBias = 1; // 1 represents rotate 90 degree
+uint8_t
+RSLinearGradientBlurFilter::CalcDirectionBias(const Drawing::Matrix &mat) {
+  uint8_t directionBias = 0;
+  // 1 and 3 represents rotate matrix's index
+  if ((mat.Get(1) > FLOAT_ZERO_THRESHOLD) &&
+      (mat.Get(3) < (0 - FLOAT_ZERO_THRESHOLD))) {
+    directionBias = 1; // 1 represents rotate 90 degree
     // 0 and 4 represents rotate matrix's index
-    } else if ((mat.Get(0) < (0 - FLOAT_ZERO_THRESHOLD)) && (mat.Get(4) < (0 - FLOAT_ZERO_THRESHOLD))) {
-        directionBias = 2; // 2 represents rotate 180 degree
+  } else if ((mat.Get(0) < (0 - FLOAT_ZERO_THRESHOLD)) &&
+             (mat.Get(4) < (0 - FLOAT_ZERO_THRESHOLD))) {
+    directionBias = 2; // 2 represents rotate 180 degree
     // 1 and 3 represents rotate matrix's index
-    } else if ((mat.Get(1) < (0 - FLOAT_ZERO_THRESHOLD)) && (mat.Get(3) > FLOAT_ZERO_THRESHOLD)) {
-        directionBias = 3; // 3 represents rotate 270 degree
-    }
-    return directionBias;
+  } else if ((mat.Get(1) < (0 - FLOAT_ZERO_THRESHOLD)) &&
+             (mat.Get(3) > FLOAT_ZERO_THRESHOLD)) {
+    directionBias = 3; // 3 represents rotate 270 degree
+  }
+  return directionBias;
 }
 
-void RSLinearGradientBlurFilter::TransformGradientBlurDirection(uint8_t& direction, const uint8_t directionBias)
-{
-    if (direction == static_cast<uint8_t>(GradientDirection::LEFT_BOTTOM)) {
-        direction += 2; // 2 is used to transtorm diagnal direction.
-    } else if (direction == static_cast<uint8_t>(GradientDirection::RIGHT_TOP) ||
-                    direction == static_cast<uint8_t>(GradientDirection::RIGHT_BOTTOM)) {
-        direction -= 1; // 1 is used to transtorm diagnal direction.
+void RSLinearGradientBlurFilter::TransformGradientBlurDirection(
+    uint8_t &direction, const uint8_t directionBias) {
+  if (direction == static_cast<uint8_t>(GradientDirection::LEFT_BOTTOM)) {
+    direction += 2; // 2 is used to transtorm diagnal direction.
+  } else if (direction == static_cast<uint8_t>(GradientDirection::RIGHT_TOP) ||
+             direction ==
+                 static_cast<uint8_t>(GradientDirection::RIGHT_BOTTOM)) {
+    direction -= 1; // 1 is used to transtorm diagnal direction.
+  }
+  if (direction <= static_cast<uint8_t>(GradientDirection::BOTTOM)) {
+    if (direction < directionBias) {
+      direction += DIRECTION_NUM;
     }
-    if (direction <= static_cast<uint8_t>(GradientDirection::BOTTOM)) {
-        if (direction < directionBias) {
-            direction += DIRECTION_NUM;
-        }
-        direction -= directionBias;
-    } else {
-        direction -= DIRECTION_NUM;
-        if (direction < directionBias) {
-            direction += DIRECTION_NUM;
-        }
-        direction -= directionBias;
-        direction += DIRECTION_NUM;
+    direction -= directionBias;
+  } else {
+    direction -= DIRECTION_NUM;
+    if (direction < directionBias) {
+      direction += DIRECTION_NUM;
     }
-    if (direction == static_cast<uint8_t>(GradientDirection::RIGHT_BOTTOM)) {
-        direction -= 2; // 2 is used to restore diagnal direction.
-    } else if (direction == static_cast<uint8_t>(GradientDirection::LEFT_BOTTOM) ||
-                        direction == static_cast<uint8_t>(GradientDirection::RIGHT_TOP)) {
-        direction += 1; // 1 is used to restore diagnal direction.
-    }
+    direction -= directionBias;
+    direction += DIRECTION_NUM;
+  }
+  if (direction == static_cast<uint8_t>(GradientDirection::RIGHT_BOTTOM)) {
+    direction -= 2; // 2 is used to restore diagnal direction.
+  } else if (direction ==
+                 static_cast<uint8_t>(GradientDirection::LEFT_BOTTOM) ||
+             direction == static_cast<uint8_t>(GradientDirection::RIGHT_TOP)) {
+    direction += 1; // 1 is used to restore diagnal direction.
+  }
 }
 
 bool RSLinearGradientBlurFilter::GetGradientDirectionPoints(
-    Drawing::Point (&pts)[2], const Drawing::Rect& clipBounds, GradientDirection direction)
-{
-    switch (direction) {
-        case GradientDirection::BOTTOM: {
-            pts[0].Set(clipBounds.GetWidth() / 2 + clipBounds.GetLeft(), clipBounds.GetTop()); // 2 middle of width;
-            pts[1].Set(clipBounds.GetWidth() / 2 + clipBounds.GetLeft(), clipBounds.GetBottom()); // 2  middle of width;
-            break;
-        }
-        case GradientDirection::TOP: {
-            pts[0].Set(clipBounds.GetWidth() / 2 + clipBounds.GetLeft(), clipBounds.GetBottom()); // 2  middle of width;
-            pts[1].Set(clipBounds.GetWidth() / 2 + clipBounds.GetLeft(), clipBounds.GetTop()); // 2  middle of width;
-            break;
-        }
-        case GradientDirection::RIGHT: {
-            pts[0].Set(clipBounds.GetLeft(), clipBounds.GetHeight() / 2 + clipBounds.GetTop()); // 2  middle of height;
-            pts[1].Set(clipBounds.GetRight(), clipBounds.GetHeight() / 2 + clipBounds.GetTop()); // 2  middle of height;
-            break;
-        }
-        case GradientDirection::LEFT: {
-            pts[0].Set(clipBounds.GetRight(), clipBounds.GetHeight() / 2 + clipBounds.GetTop()); // 2  middle of height;
-            pts[1].Set(clipBounds.GetLeft(), clipBounds.GetHeight() / 2 + clipBounds.GetTop()); // 2  middle of height;
-            break;
-        }
-        case GradientDirection::RIGHT_BOTTOM: {
-            pts[0].Set(clipBounds.GetLeft(), clipBounds.GetTop());
-            pts[1].Set(clipBounds.GetRight(), clipBounds.GetBottom());
-            break;
-        }
-        case GradientDirection::LEFT_TOP: {
-            pts[0].Set(clipBounds.GetRight(), clipBounds.GetBottom());
-            pts[1].Set(clipBounds.GetLeft(), clipBounds.GetTop());
-            break;
-        }
-        case GradientDirection::LEFT_BOTTOM: {
-            pts[0].Set(clipBounds.GetRight(), clipBounds.GetTop());
-            pts[1].Set(clipBounds.GetLeft(), clipBounds.GetBottom());
-            break;
-        }
-        case GradientDirection::RIGHT_TOP: {
-            pts[0].Set(clipBounds.GetLeft(), clipBounds.GetBottom());
-            pts[1].Set(clipBounds.GetRight(), clipBounds.GetTop());
-            break;
-        }
-        default: { return false; }
-    }
+    Drawing::Point (&pts)[2], const Drawing::Rect &clipBounds,
+    GradientDirection direction) {
+  switch (direction) {
+  case GradientDirection::BOTTOM: {
+    pts[0].Set(clipBounds.GetWidth() / 2 + clipBounds.GetLeft(),
+               clipBounds.GetTop()); // 2 middle of width;
+    pts[1].Set(clipBounds.GetWidth() / 2 + clipBounds.GetLeft(),
+               clipBounds.GetBottom()); // 2  middle of width;
+    break;
+  }
+  case GradientDirection::TOP: {
+    pts[0].Set(clipBounds.GetWidth() / 2 + clipBounds.GetLeft(),
+               clipBounds.GetBottom()); // 2  middle of width;
+    pts[1].Set(clipBounds.GetWidth() / 2 + clipBounds.GetLeft(),
+               clipBounds.GetTop()); // 2  middle of width;
+    break;
+  }
+  case GradientDirection::RIGHT: {
+    pts[0].Set(clipBounds.GetLeft(),
+               clipBounds.GetHeight() / 2 +
+                   clipBounds.GetTop()); // 2  middle of height;
+    pts[1].Set(clipBounds.GetRight(),
+               clipBounds.GetHeight() / 2 +
+                   clipBounds.GetTop()); // 2  middle of height;
+    break;
+  }
+  case GradientDirection::LEFT: {
+    pts[0].Set(clipBounds.GetRight(),
+               clipBounds.GetHeight() / 2 +
+                   clipBounds.GetTop()); // 2  middle of height;
+    pts[1].Set(clipBounds.GetLeft(),
+               clipBounds.GetHeight() / 2 +
+                   clipBounds.GetTop()); // 2  middle of height;
+    break;
+  }
+  case GradientDirection::RIGHT_BOTTOM: {
+    pts[0].Set(clipBounds.GetLeft(), clipBounds.GetTop());
+    pts[1].Set(clipBounds.GetRight(), clipBounds.GetBottom());
+    break;
+  }
+  case GradientDirection::LEFT_TOP: {
+    pts[0].Set(clipBounds.GetRight(), clipBounds.GetBottom());
+    pts[1].Set(clipBounds.GetLeft(), clipBounds.GetTop());
+    break;
+  }
+  case GradientDirection::LEFT_BOTTOM: {
+    pts[0].Set(clipBounds.GetRight(), clipBounds.GetTop());
+    pts[1].Set(clipBounds.GetLeft(), clipBounds.GetBottom());
+    break;
+  }
+  case GradientDirection::RIGHT_TOP: {
+    pts[0].Set(clipBounds.GetLeft(), clipBounds.GetBottom());
+    pts[1].Set(clipBounds.GetRight(), clipBounds.GetTop());
+    break;
+  }
+  default: {
+    return false;
+  }
+  }
 
-    Drawing::Matrix pointsMat = mat_;
-    if (isOffscreenCanvas_) { pointsMat.PostTranslate(-tranX_, -tranY_); }
-    std::vector<Drawing::Point> points(pts, pts + 2); // 2 size of pts
-    pointsMat.MapPoints(points, points, points.size());
-    pts[0].Set(points[0].GetX(), points[0].GetY());
-    pts[1].Set(points[1].GetX(), points[1].GetY());
+  Drawing::Matrix pointsMat = mat_;
+  if (isOffscreenCanvas_) {
+    pointsMat.PostTranslate(-tranX_, -tranY_);
+  }
+  std::vector<Drawing::Point> points(pts, pts + 2); // 2 size of pts
+  pointsMat.MapPoints(points, points, points.size());
+  pts[0].Set(points[0].GetX(), points[0].GetY());
+  pts[1].Set(points[1].GetX(), points[1].GetY());
 
-    return true;
+  return true;
 }
 
-std::shared_ptr<Drawing::ShaderEffect> RSLinearGradientBlurFilter::MakeAlphaGradientShader(
-    const Drawing::Rect& clipBounds, const std::shared_ptr<RSLinearGradientBlurPara>& para, uint8_t directionBias)
-{
-    if (para->fractionStops_.size() < 1) {
-        return nullptr;
-    }
+std::shared_ptr<Drawing::ShaderEffect>
+RSLinearGradientBlurFilter::MakeAlphaGradientShader(
+    const Drawing::Rect &clipBounds,
+    const std::shared_ptr<RSLinearGradientBlurPara> &para,
+    uint8_t directionBias) {
+  if (para->fractionStops_.size() < 1) {
+    return nullptr;
+  }
 
-    std::vector<Drawing::ColorQuad> c;
-    std::vector<Drawing::scalar> p;
-    Drawing::Point pts[2];
+  std::vector<Drawing::ColorQuad> c;
+  std::vector<Drawing::scalar> p;
+  Drawing::Point pts[2];
 
-    uint8_t direction = static_cast<uint8_t>(para->direction_);
-    if (directionBias != 0) {
-        TransformGradientBlurDirection(direction, directionBias);
-    }
-    bool result = GetGradientDirectionPoints(pts, clipBounds, static_cast<GradientDirection>(direction));
-    if (!result) {
-        return nullptr;
-    }
-    uint8_t ColorMax = 255;
-    uint8_t ColorMin = 0;
-    if (para->fractionStops_[0].second > 0.01) {  // 0.01 represents the fraction bias
-        c.emplace_back(Drawing::Color::ColorQuadSetARGB(ColorMin, ColorMax, ColorMax, ColorMax));
-        p.emplace_back(para->fractionStops_[0].second - 0.01); // 0.01 represents the fraction bias
-    }
-    for (size_t i = 0; i < para->fractionStops_.size(); i++) {
-        c.emplace_back(Drawing::Color::ColorQuadSetARGB(
-            static_cast<uint8_t>(para->fractionStops_[i].first * ColorMax), ColorMax, ColorMax, ColorMax));
-        p.emplace_back(para->fractionStops_[i].second);
-    }
+  uint8_t direction = static_cast<uint8_t>(para->direction_);
+  if (directionBias != 0) {
+    TransformGradientBlurDirection(direction, directionBias);
+  }
+  bool result = GetGradientDirectionPoints(
+      pts, clipBounds, static_cast<GradientDirection>(direction));
+  if (!result) {
+    return nullptr;
+  }
+  uint8_t ColorMax = 255;
+  uint8_t ColorMin = 0;
+  if (para->fractionStops_[0].second >
+      0.01) { // 0.01 represents the fraction bias
+    c.emplace_back(Drawing::Color::ColorQuadSetARGB(ColorMin, ColorMax,
+                                                    ColorMax, ColorMax));
+    p.emplace_back(para->fractionStops_[0].second -
+                   0.01); // 0.01 represents the fraction bias
+  }
+  for (size_t i = 0; i < para->fractionStops_.size(); i++) {
+    c.emplace_back(Drawing::Color::ColorQuadSetARGB(
+        static_cast<uint8_t>(para->fractionStops_[i].first * ColorMax),
+        ColorMax, ColorMax, ColorMax));
+    p.emplace_back(para->fractionStops_[i].second);
+  }
+  // 0.01 represents the fraction bias
+  if (para->fractionStops_.back().second < (1 - 0.01)) {
+    c.emplace_back(Drawing::Color::ColorQuadSetARGB(ColorMin, ColorMax,
+                                                    ColorMax, ColorMax));
     // 0.01 represents the fraction bias
-    if (para->fractionStops_.back().second < (1 - 0.01)) {
-        c.emplace_back(Drawing::Color::ColorQuadSetARGB(ColorMin, ColorMax, ColorMax, ColorMax));
-        // 0.01 represents the fraction bias
-        p.emplace_back(para->fractionStops_.back().second + 0.01);
-    }
-    return Drawing::ShaderEffect::CreateLinearGradient(pts[0], pts[1], c, p, Drawing::TileMode::CLAMP);
+    p.emplace_back(para->fractionStops_.back().second + 0.01);
+  }
+  return Drawing::ShaderEffect::CreateLinearGradient(pts[0], pts[1], c, p,
+                                                     Drawing::TileMode::CLAMP);
 }
 
-void RSLinearGradientBlurFilter::MakeHorizontalMeanBlurEffect()
-{
-    static const std::string HorizontalBlurString(
-        R"(
+void RSLinearGradientBlurFilter::MakeHorizontalMeanBlurEffect() {
+  static const std::string HorizontalBlurString(
+      R"(
         uniform half r;
         uniform shader imageShader;
         uniform shader gradientShader;
@@ -310,15 +351,15 @@ void RSLinearGradientBlurFilter::MakeHorizontalMeanBlurEffect()
         }
     )");
 
-    if (horizontalMeanBlurShaderEffect_ == nullptr) {
-        horizontalMeanBlurShaderEffect_ = Drawing::RuntimeEffect::CreateForShader(HorizontalBlurString);
-    }
+  if (horizontalMeanBlurShaderEffect_ == nullptr) {
+    horizontalMeanBlurShaderEffect_ =
+        Drawing::RuntimeEffect::CreateForShader(HorizontalBlurString);
+  }
 }
 
-void RSLinearGradientBlurFilter::MakeVerticalMeanBlurEffect()
-{
-    static const std::string VerticalBlurString(
-        R"(
+void RSLinearGradientBlurFilter::MakeVerticalMeanBlurEffect() {
+  static const std::string VerticalBlurString(
+      R"(
         uniform half r;
         uniform shader imageShader;
         uniform shader gradientShader;
@@ -347,100 +388,123 @@ void RSLinearGradientBlurFilter::MakeVerticalMeanBlurEffect()
         }
     )");
 
-    if (verticalMeanBlurShaderEffect_ == nullptr) {
-        verticalMeanBlurShaderEffect_ = Drawing::RuntimeEffect::CreateForShader(VerticalBlurString);
-    }
+  if (verticalMeanBlurShaderEffect_ == nullptr) {
+    verticalMeanBlurShaderEffect_ =
+        Drawing::RuntimeEffect::CreateForShader(VerticalBlurString);
+  }
 }
 
-void RSLinearGradientBlurFilter::DrawMeanLinearGradientBlur(const std::shared_ptr<Drawing::Image>& image,
-    Drawing::Canvas& canvas, float radius, std::shared_ptr<Drawing::ShaderEffect> alphaGradientShader,
-    const Drawing::Rect& dst)
-{
-    if (!horizontalMeanBlurShaderEffect_ || !verticalMeanBlurShaderEffect_ ||!image) { return; }
+void RSLinearGradientBlurFilter::DrawMeanLinearGradientBlur(
+    const std::shared_ptr<Drawing::Image> &image, Drawing::Canvas &canvas,
+    float radius, std::shared_ptr<Drawing::ShaderEffect> alphaGradientShader,
+    const Drawing::Rect &dst) {
+  if (!horizontalMeanBlurShaderEffect_ || !verticalMeanBlurShaderEffect_ ||
+      !image) {
+    return;
+  }
 
-    Drawing::Matrix m;
-    Drawing::Matrix blurMatrix;
-    blurMatrix.PostScale(imageScale_, imageScale_);
-    blurMatrix.PostTranslate(dst.GetLeft(), dst.GetTop());
+  Drawing::Matrix m;
+  Drawing::Matrix blurMatrix;
+  blurMatrix.PostScale(imageScale_, imageScale_);
+  blurMatrix.PostTranslate(dst.GetLeft(), dst.GetTop());
 
-    auto width = image->GetWidth();
-    auto height = image->GetHeight();
-    auto originImageInfo = image->GetImageInfo();
-    auto scaledInfo = Drawing::ImageInfo(std::ceil(width * imageScale_), std::ceil(height * imageScale_),
-        originImageInfo.GetColorType(), originImageInfo.GetAlphaType(), originImageInfo.GetColorSpace());
-    Drawing::SamplingOptions linear(Drawing::FilterMode::LINEAR, Drawing::MipmapMode::NONE);
+  auto width = image->GetWidth();
+  auto height = image->GetHeight();
+  auto originImageInfo = image->GetImageInfo();
+  auto scaledInfo = Drawing::ImageInfo(
+      std::ceil(width * imageScale_), std::ceil(height * imageScale_),
+      originImageInfo.GetColorType(), originImageInfo.GetAlphaType(),
+      originImageInfo.GetColorSpace());
+  Drawing::SamplingOptions linear(Drawing::FilterMode::LINEAR,
+                                  Drawing::MipmapMode::NONE);
 
-    Drawing::RuntimeShaderBuilder hBlurBuilder(horizontalMeanBlurShaderEffect_);
-    hBlurBuilder.SetUniform("r", radius);
-    hBlurBuilder.SetChild("imageShader", Drawing::ShaderEffect::CreateImageShader(*image, Drawing::TileMode::CLAMP,
-        Drawing::TileMode::CLAMP, linear, blurMatrix));
-    hBlurBuilder.SetChild("gradientShader", alphaGradientShader);
-    std::shared_ptr<Drawing::Image> tmpBlur(hBlurBuilder.MakeImage(
-        canvas.GetGPUContext().get(), nullptr, scaledInfo, false));
+  Drawing::RuntimeShaderBuilder hBlurBuilder(horizontalMeanBlurShaderEffect_);
+  hBlurBuilder.SetUniform("r", radius);
+  hBlurBuilder.SetChild("imageShader",
+                        Drawing::ShaderEffect::CreateImageShader(
+                            *image, Drawing::TileMode::CLAMP,
+                            Drawing::TileMode::CLAMP, linear, blurMatrix));
+  hBlurBuilder.SetChild("gradientShader", alphaGradientShader);
+  std::shared_ptr<Drawing::Image> tmpBlur(hBlurBuilder.MakeImage(
+      canvas.GetGPUContext().get(), nullptr, scaledInfo, false));
 
-    Drawing::RuntimeShaderBuilder vBlurBuilder(verticalMeanBlurShaderEffect_);
-    vBlurBuilder.SetUniform("r", radius);
-    vBlurBuilder.SetChild("imageShader", Drawing::ShaderEffect::CreateImageShader(*tmpBlur, Drawing::TileMode::CLAMP,
-        Drawing::TileMode::CLAMP, linear, m));
-    vBlurBuilder.SetChild("gradientShader", alphaGradientShader);
-    std::shared_ptr<Drawing::Image> tmpBlur2(vBlurBuilder.MakeImage(
-        canvas.GetGPUContext().get(), nullptr, scaledInfo, false));
+  Drawing::RuntimeShaderBuilder vBlurBuilder(verticalMeanBlurShaderEffect_);
+  vBlurBuilder.SetUniform("r", radius);
+  vBlurBuilder.SetChild("imageShader",
+                        Drawing::ShaderEffect::CreateImageShader(
+                            *tmpBlur, Drawing::TileMode::CLAMP,
+                            Drawing::TileMode::CLAMP, linear, m));
+  vBlurBuilder.SetChild("gradientShader", alphaGradientShader);
+  std::shared_ptr<Drawing::Image> tmpBlur2(vBlurBuilder.MakeImage(
+      canvas.GetGPUContext().get(), nullptr, scaledInfo, false));
 
-    hBlurBuilder.SetChild("imageShader", Drawing::ShaderEffect::CreateImageShader(*tmpBlur2, Drawing::TileMode::CLAMP,
-        Drawing::TileMode::CLAMP, linear, m));
-    std::shared_ptr<Drawing::Image> tmpBlur3(hBlurBuilder.MakeImage(
-        canvas.GetGPUContext().get(), nullptr, scaledInfo, false));
+  hBlurBuilder.SetChild("imageShader",
+                        Drawing::ShaderEffect::CreateImageShader(
+                            *tmpBlur2, Drawing::TileMode::CLAMP,
+                            Drawing::TileMode::CLAMP, linear, m));
+  std::shared_ptr<Drawing::Image> tmpBlur3(hBlurBuilder.MakeImage(
+      canvas.GetGPUContext().get(), nullptr, scaledInfo, false));
 
-    vBlurBuilder.SetChild("imageShader", Drawing::ShaderEffect::CreateImageShader(*tmpBlur3, Drawing::TileMode::CLAMP,
-        Drawing::TileMode::CLAMP, linear, m));
-    std::shared_ptr<Drawing::Image> tmpBlur4(vBlurBuilder.MakeImage(
-        canvas.GetGPUContext().get(), nullptr, scaledInfo, false));
+  vBlurBuilder.SetChild("imageShader",
+                        Drawing::ShaderEffect::CreateImageShader(
+                            *tmpBlur3, Drawing::TileMode::CLAMP,
+                            Drawing::TileMode::CLAMP, linear, m));
+  std::shared_ptr<Drawing::Image> tmpBlur4(vBlurBuilder.MakeImage(
+      canvas.GetGPUContext().get(), nullptr, scaledInfo, false));
 
-    float invBlurScale = 1.0f / imageScale_;
-    Drawing::Matrix invBlurMatrix;
-    invBlurMatrix.PostScale(invBlurScale, invBlurScale);
-    auto blurShader = Drawing::ShaderEffect::CreateImageShader(*tmpBlur4, Drawing::TileMode::CLAMP,
-        Drawing::TileMode::CLAMP, linear, invBlurMatrix);
+  float invBlurScale = 1.0f / imageScale_;
+  Drawing::Matrix invBlurMatrix;
+  invBlurMatrix.PostScale(invBlurScale, invBlurScale);
+  auto blurShader = Drawing::ShaderEffect::CreateImageShader(
+      *tmpBlur4, Drawing::TileMode::CLAMP, Drawing::TileMode::CLAMP, linear,
+      invBlurMatrix);
 
-    Drawing::Brush brush;
-    brush.SetShaderEffect(blurShader);
-    canvas.AttachBrush(brush);
-    canvas.DrawRect(dst);
-    canvas.DetachBrush();
+  Drawing::Brush brush;
+  brush.SetShaderEffect(blurShader);
+  canvas.AttachBrush(brush);
+  canvas.DrawRect(dst);
+  canvas.DetachBrush();
 }
 
-void RSLinearGradientBlurFilter::DrawMaskLinearGradientBlur(const std::shared_ptr<Drawing::Image>& image,
-    Drawing::Canvas& canvas, std::shared_ptr<RSDrawingFilterOriginal>& blurFilter,
-    std::shared_ptr<Drawing::ShaderEffect> alphaGradientShader, const Drawing::Rect& dst)
-{
-    if (image == nullptr) {
-        ROSEN_LOGE("RSLinearGradientBlurFilter::DrawMaskLinearGradientBlur image is null");
-        return;
-    }
+void RSLinearGradientBlurFilter::DrawMaskLinearGradientBlur(
+    const std::shared_ptr<Drawing::Image> &image, Drawing::Canvas &canvas,
+    std::shared_ptr<RSDrawingFilterOriginal> &blurFilter,
+    std::shared_ptr<Drawing::ShaderEffect> alphaGradientShader,
+    const Drawing::Rect &dst) {
+  if (image == nullptr) {
+    ROSEN_LOGE(
+        "RSLinearGradientBlurFilter::DrawMaskLinearGradientBlur image is null");
+    return;
+  }
 
-    auto imageInfo = image->GetImageInfo();
-    auto srcRect = Drawing::Rect(0, 0, imageInfo.GetWidth(), imageInfo.GetHeight());
-    blurFilter->DrawImageRect(canvas, image, srcRect, dst);
+  auto imageInfo = image->GetImageInfo();
+  auto srcRect =
+      Drawing::Rect(0, 0, imageInfo.GetWidth(), imageInfo.GetHeight());
+  blurFilter->DrawImageRect(canvas, image, srcRect, dst);
 
-    Drawing::Matrix inputMatrix;
-    inputMatrix.Translate(dst.GetLeft(), dst.GetTop());
-    inputMatrix.PostScale(dst.GetWidth() / imageInfo.GetWidth(), dst.GetHeight() / imageInfo.GetHeight());
+  Drawing::Matrix inputMatrix;
+  inputMatrix.Translate(dst.GetLeft(), dst.GetTop());
+  inputMatrix.PostScale(dst.GetWidth() / imageInfo.GetWidth(),
+                        dst.GetHeight() / imageInfo.GetHeight());
 
-    auto srcImageShader = Drawing::ShaderEffect::CreateImageShader(*image, Drawing::TileMode::CLAMP,
-        Drawing::TileMode::CLAMP, Drawing::SamplingOptions(Drawing::FilterMode::LINEAR), inputMatrix);
-    auto shader = MakeMaskLinearGradientBlurShader(srcImageShader, alphaGradientShader);
+  auto srcImageShader = Drawing::ShaderEffect::CreateImageShader(
+      *image, Drawing::TileMode::CLAMP, Drawing::TileMode::CLAMP,
+      Drawing::SamplingOptions(Drawing::FilterMode::LINEAR), inputMatrix);
+  auto shader =
+      MakeMaskLinearGradientBlurShader(srcImageShader, alphaGradientShader);
 
-    Drawing::Brush brush;
-    brush.SetShaderEffect(shader);
-    canvas.AttachBrush(brush);
-    canvas.DrawRect(dst);
-    canvas.DetachBrush();
+  Drawing::Brush brush;
+  brush.SetShaderEffect(shader);
+  canvas.AttachBrush(brush);
+  canvas.DrawRect(dst);
+  canvas.DetachBrush();
 }
 
-std::shared_ptr<Drawing::ShaderEffect> RSLinearGradientBlurFilter::MakeMaskLinearGradientBlurShader(
-    std::shared_ptr<Drawing::ShaderEffect> srcImageShader, std::shared_ptr<Drawing::ShaderEffect> gradientShader)
-{
-    static const char* prog = R"(
+std::shared_ptr<Drawing::ShaderEffect>
+RSLinearGradientBlurFilter::MakeMaskLinearGradientBlurShader(
+    std::shared_ptr<Drawing::ShaderEffect> srcImageShader,
+    std::shared_ptr<Drawing::ShaderEffect> gradientShader) {
+  static const char *prog = R"(
         uniform shader srcImageShader;
         uniform shader gradientShader;
         
@@ -451,30 +515,30 @@ std::shared_ptr<Drawing::ShaderEffect> RSLinearGradientBlurFilter::MakeMaskLinea
         }
     )";
 
+  if (maskBlurShaderEffect_ == nullptr) {
+    maskBlurShaderEffect_ = Drawing::RuntimeEffect::CreateForShader(prog);
     if (maskBlurShaderEffect_ == nullptr) {
-        maskBlurShaderEffect_ = Drawing::RuntimeEffect::CreateForShader(prog);
-        if (maskBlurShaderEffect_ == nullptr) {
-            return nullptr;
-        }
+      return nullptr;
     }
+  }
 
-    auto builder = std::make_shared<Drawing::RuntimeShaderBuilder>(maskBlurShaderEffect_);
-    builder->SetChild("srcImageShader", srcImageShader);
-    builder->SetChild("gradientShader", gradientShader);
-    return builder->MakeShader(nullptr, false);
+  auto builder =
+      std::make_shared<Drawing::RuntimeShaderBuilder>(maskBlurShaderEffect_);
+  builder->SetChild("srcImageShader", srcImageShader);
+  builder->SetChild("gradientShader", gradientShader);
+  return builder->MakeShader(nullptr, false);
 }
 
-std::string RSLinearGradientBlurFilter::GetDescription()
-{
-    return "RSLinearGradientBlurFilter";
+std::string RSLinearGradientBlurFilter::GetDescription() {
+  return "RSLinearGradientBlurFilter";
 }
 
-std::string RSLinearGradientBlurFilter::GetDetailedDescription()
-{
-    if (linearGradientBlurPara_ == nullptr) {
-        return "linearGradientBlurPara is nullptr";
-    }
-    return "RSLinearGradientBlurFilterBlur, radius: " + std::to_string(linearGradientBlurPara_->blurRadius_);
+std::string RSLinearGradientBlurFilter::GetDetailedDescription() {
+  if (linearGradientBlurPara_ == nullptr) {
+    return "linearGradientBlurPara is nullptr";
+  }
+  return "RSLinearGradientBlurFilterBlur, radius: " +
+         std::to_string(linearGradientBlurPara_->blurRadius_);
 }
 } // namespace Rosen
 } // namespace OHOS

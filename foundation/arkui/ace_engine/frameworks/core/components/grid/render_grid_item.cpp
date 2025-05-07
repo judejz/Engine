@@ -20,45 +20,39 @@
 
 namespace OHOS::Ace {
 
-RefPtr<RenderNode> RenderGridItem::Create()
-{
-    return AceType::MakeRefPtr<RenderGridItem>();
+RefPtr<RenderNode> RenderGridItem::Create() {
+  return AceType::MakeRefPtr<RenderGridItem>();
 }
 
-void RenderGridItem::Update(const RefPtr<Component>& component)
-{
-    const RefPtr<GridItemComponent> gridItem = AceType::DynamicCast<GridItemComponent>(component);
-    if (!gridItem) {
-        return;
-    }
-    SetColumnSpan(gridItem->GetColumnSpan());
-    MarkNeedLayout();
+void RenderGridItem::Update(const RefPtr<Component> &component) {
+  const RefPtr<GridItemComponent> gridItem =
+      AceType::DynamicCast<GridItemComponent>(component);
+  if (!gridItem) {
+    return;
+  }
+  SetColumnSpan(gridItem->GetColumnSpan());
+  MarkNeedLayout();
 }
 
-void RenderGridItem::PerformLayout()
-{
-    if (GetChildren().empty()) {
-        LOGE("RenderGridItem: no child found in RenderGridItem!");
-    } else {
-        auto child = GetChildren().front();
-        child->Layout(GetLayoutParam());
-        child->SetPosition(Offset::Zero());
-        SetLayoutSize(child->GetLayoutSize());
-    }
+void RenderGridItem::PerformLayout() {
+  if (GetChildren().empty()) {
+    LOGE("RenderGridItem: no child found in RenderGridItem!");
+  } else {
+    auto child = GetChildren().front();
+    child->Layout(GetLayoutParam());
+    child->SetPosition(Offset::Zero());
+    SetLayoutSize(child->GetLayoutSize());
+  }
 }
 
-void RenderGridItem::SetColumnSpan(int32_t span)
-{
-    if (span <= 0) {
-        LOGE("Invalid span: %{public}d", span);
-        return;
-    }
-    columnSpan_ = span;
+void RenderGridItem::SetColumnSpan(int32_t span) {
+  if (span <= 0) {
+    LOGE("Invalid span: %{public}d", span);
+    return;
+  }
+  columnSpan_ = span;
 }
 
-int32_t RenderGridItem::GetColumnSpan() const
-{
-    return columnSpan_;
-}
+int32_t RenderGridItem::GetColumnSpan() const { return columnSpan_; }
 
 } // namespace OHOS::Ace

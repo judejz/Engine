@@ -19,64 +19,60 @@
 
 namespace OHOS::Ace {
 
-SvgMask::SvgMask() : SvgNode()
-{
-    component_ = AceType::MakeRefPtr<SvgMaskComponent>();
+SvgMask::SvgMask() : SvgNode() {
+  component_ = AceType::MakeRefPtr<SvgMaskComponent>();
 }
 
-RefPtr<SvgNode> SvgMask::Create()
-{
-    return AceType::MakeRefPtr<SvgMask>();
+RefPtr<SvgNode> SvgMask::Create() { return AceType::MakeRefPtr<SvgMask>(); }
+
+void SvgMask::SetAttr(const std::string &name, const std::string &value) {
+  if (!component_->GetDeclaration()->SetSpecializedAttr(
+          std::make_pair(name, value))) {
+    component_->GetDeclaration()->SetAttr({std::make_pair(name, value)});
+  }
 }
 
-void SvgMask::SetAttr(const std::string& name, const std::string& value)
-{
-    if (!component_->GetDeclaration()->SetSpecializedAttr(std::make_pair(name, value))) {
-        component_->GetDeclaration()->SetAttr({ std::make_pair(name, value) });
-    }
+void SvgMask::AppendChild(const RefPtr<SvgNode> &child) {
+  children_.emplace_back(child);
+  component_->AppendChild(child->GetComponent());
 }
 
-void SvgMask::AppendChild(const RefPtr<SvgNode>& child)
-{
-    children_.emplace_back(child);
-    component_->AppendChild(child->GetComponent());
+void SvgMask::Update(RefPtr<RenderNode> &node) {
+  if (node) {
+    node->Update(component_);
+  }
 }
 
-void SvgMask::Update(RefPtr<RenderNode>& node)
-{
-    if (node) {
-        node->Update(component_);
-    }
-}
+RefPtr<RenderNode>
+SvgMask::CreateRender(const LayoutParam &layoutParam,
+                      const RefPtr<SvgBaseDeclaration> &parent, bool useBox) {
+  auto svgContext = svgContext_.Upgrade();
+  if (svgContext == nullptr) {
+    LOGW("svgContext is null.");
+    return nullptr;
+  }
+  auto ifMaskIsUsed = svgContext->IfIdInMaskReferSet(nodeId_);
+  if (!ifMaskIsUsed) {
+    return nullptr;
+  }
+  auto renderNode =
+      AceType::DynamicCast<RenderSvgMask>(component_->CreateRenderNode());
+  if (renderNode == nullptr) {
+    return nullptr;
+  }
+  component_->Inherit(parent);
+  renderNode->SetSvgRoot(svgContext->GetSvgRoot());
+  renderNode->Attach(context_);
 
-RefPtr<RenderNode> SvgMask::CreateRender(
-    const LayoutParam& layoutParam, const RefPtr<SvgBaseDeclaration>& parent, bool useBox)
-{
-    auto svgContext = svgContext_.Upgrade();
-    if (svgContext == nullptr) {
-        LOGW("svgContext is null.");
-        return nullptr;
+  for (auto child : children_) {
+    auto childRender =
+        child->CreateRender(layoutParam, component_->GetDeclaration(), useBox);
+    if (childRender) {
+      renderNode->AddChild(childRender, renderNode->GetChildren().size());
+      child->Update(childRender);
     }
-    auto ifMaskIsUsed = svgContext->IfIdInMaskReferSet(nodeId_);
-    if (!ifMaskIsUsed) {
-        return nullptr;
-    }
-    auto renderNode = AceType::DynamicCast<RenderSvgMask>(component_->CreateRenderNode());
-    if (renderNode == nullptr) {
-        return nullptr;
-    }
-    component_->Inherit(parent);
-    renderNode->SetSvgRoot(svgContext->GetSvgRoot());
-    renderNode->Attach(context_);
-
-    for (auto child : children_) {
-        auto childRender = child->CreateRender(layoutParam, component_->GetDeclaration(), useBox);
-        if (childRender) {
-            renderNode->AddChild(childRender, renderNode->GetChildren().size());
-            child->Update(childRender);
-        }
-    }
-    return renderNode;
+  }
+  return renderNode;
 }
 
 } // namespace OHOS::Ace

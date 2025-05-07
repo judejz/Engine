@@ -24,49 +24,48 @@
 
 namespace OHOS::Ace {
 class XComponentDelegate : public XComponentResource {
-    DECLARE_ACE_TYPE(XComponentDelegate, XComponentResource);
+  DECLARE_ACE_TYPE(XComponentDelegate, XComponentResource);
 
 public:
-    using CreatedCallback = std::function<void()>;
-    using ReleasedCallback = std::function<void(bool)>;
-    using EventCallback = std::function<void()>;
-    enum class State: char {
-        WAITINGFORSIZE,
-        CREATING,
-        CREATED,
-        CREATEFAILED,
-        RELEASED,
-    };
+  using CreatedCallback = std::function<void()>;
+  using ReleasedCallback = std::function<void(bool)>;
+  using EventCallback = std::function<void()>;
+  enum class State : char {
+    WAITINGFORSIZE,
+    CREATING,
+    CREATED,
+    CREATEFAILED,
+    RELEASED,
+  };
 
-    XComponentDelegate() = delete;
-    ~XComponentDelegate() override;
-    XComponentDelegate(const WeakPtr<XComponentComponent>& xcomponentComponent,
-        const WeakPtr<PipelineContext>& context, ErrorCallback&& onError, const std::string& type)
-        : XComponentResource(type, context, std::move(onError)),
-        xcomponentComponent_(xcomponentComponent), state_(State::WAITINGFORSIZE) {
-        ACE_DCHECK(!type.empty());
-    }
+  XComponentDelegate() = delete;
+  ~XComponentDelegate() override;
+  XComponentDelegate(const WeakPtr<XComponentComponent> &xcomponentComponent,
+                     const WeakPtr<PipelineContext> &context,
+                     ErrorCallback &&onError, const std::string &type)
+      : XComponentResource(type, context, std::move(onError)),
+        xcomponentComponent_(xcomponentComponent),
+        state_(State::WAITINGFORSIZE) {
+    ACE_DCHECK(!type.empty());
+  }
 
-    void CreatePlatformResource(const Size& size, const Offset& position,
-        const WeakPtr<PipelineContext>& context);
-    void CreatePluginResource(const Size& size, const Offset& position,
-        const WeakPtr<PipelineContext>& context);
-    void AddCreatedCallback(const CreatedCallback& createdCallback);
-    void RemoveCreatedCallback();
-    void AddReleasedCallback(const ReleasedCallback& releasedCallback);
-    void RemoveReleasedCallback();
+  void CreatePlatformResource(const Size &size, const Offset &position,
+                              const WeakPtr<PipelineContext> &context);
+  void CreatePluginResource(const Size &size, const Offset &position,
+                            const WeakPtr<PipelineContext> &context);
+  void AddCreatedCallback(const CreatedCallback &createdCallback);
+  void RemoveCreatedCallback();
+  void AddReleasedCallback(const ReleasedCallback &releasedCallback);
+  void RemoveReleasedCallback();
 
-    WeakPtr<XComponentComponent> GetXComponent()
-    {
-        return xcomponentComponent_;
-    }
+  WeakPtr<XComponentComponent> GetXComponent() { return xcomponentComponent_; }
 
 private:
-    void ReleasePlatformResource();
-    WeakPtr<XComponentComponent> xcomponentComponent_;
-    std::list<CreatedCallback> createdCallbacks_;
-    std::list<ReleasedCallback> releasedCallbacks_;
-    State state_ {State::WAITINGFORSIZE};
+  void ReleasePlatformResource();
+  WeakPtr<XComponentComponent> xcomponentComponent_;
+  std::list<CreatedCallback> createdCallbacks_;
+  std::list<ReleasedCallback> releasedCallbacks_;
+  State state_{State::WAITINGFORSIZE};
 };
 } // namespace OHOS::Ace
 

@@ -22,43 +22,40 @@
 namespace OHOS::Ace {
 
 class SliderElement : public RenderElement, public FocusNode {
-    DECLARE_ACE_TYPE(SliderElement, RenderElement, FocusNode);
+  DECLARE_ACE_TYPE(SliderElement, RenderElement, FocusNode);
 
 public:
-    bool OnKeyEvent(const KeyEvent& keyEvent) override
-    {
-        if (keyEvent.action != KeyAction::DOWN) {
-            return false;
-        }
-        auto renderSlider = AceType::DynamicCast<RenderSlider>(renderNode_);
-        return renderSlider && renderSlider->HandleFocusEvent(keyEvent);
+  bool OnKeyEvent(const KeyEvent &keyEvent) override {
+    if (keyEvent.action != KeyAction::DOWN) {
+      return false;
     }
+    auto renderSlider = AceType::DynamicCast<RenderSlider>(renderNode_);
+    return renderSlider && renderSlider->HandleFocusEvent(keyEvent);
+  }
 
-    void OnFocus() override
-    {
-        slider_ = AceType::DynamicCast<RenderSlider>(renderNode_);
-        if (!slider_) {
-            LOGE("Render slider create error!");
-            return;
-        }
-        auto context = context_.Upgrade();
-        if (context && context->GetIsTabKeyPressed()) {
-            slider_->ChangeStatus(RenderStatus::FOCUS);
-            slider_->SetFocus(true);
-        }
+  void OnFocus() override {
+    slider_ = AceType::DynamicCast<RenderSlider>(renderNode_);
+    if (!slider_) {
+      LOGE("Render slider create error!");
+      return;
     }
+    auto context = context_.Upgrade();
+    if (context && context->GetIsTabKeyPressed()) {
+      slider_->ChangeStatus(RenderStatus::FOCUS);
+      slider_->SetFocus(true);
+    }
+  }
 
-    void OnBlur() override
-    {
-        if (!slider_) {
-            return;
-        }
-        slider_->ChangeStatus(RenderStatus::BLUR);
-        slider_->SetFocus(false);
+  void OnBlur() override {
+    if (!slider_) {
+      return;
     }
+    slider_->ChangeStatus(RenderStatus::BLUR);
+    slider_->SetFocus(false);
+  }
 
 private:
-    RefPtr<RenderSlider> slider_;
+  RefPtr<RenderSlider> slider_;
 };
 
 } // namespace OHOS::Ace

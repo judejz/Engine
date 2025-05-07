@@ -28,35 +28,33 @@
 
 namespace OHOS::Ace::Framework {
 class JSBaseNode : public AceType {
-    DECLARE_ACE_TYPE(JSBaseNode, AceType)
+  DECLARE_ACE_TYPE(JSBaseNode, AceType)
 public:
-    JSBaseNode() = default;
-    JSBaseNode(const NG::OptionalSizeF& size, NodeRenderType renderType, std::string surfaceId)
-        : size_(size), renderType_(renderType), surfaceId_(std::move(surfaceId))
-    {}
-    ~JSBaseNode() override = default;
+  JSBaseNode() = default;
+  JSBaseNode(const NG::OptionalSizeF &size, NodeRenderType renderType,
+             std::string surfaceId)
+      : size_(size), renderType_(renderType), surfaceId_(std::move(surfaceId)) {
+  }
+  ~JSBaseNode() override = default;
 
-    static void JSBind(BindingTarget globalObj);
-    static void ConstructorCallback(const JSCallbackInfo& info);
-    static void DestructorCallback(JSBaseNode* node);
-    void FinishUpdateFunc(const JSCallbackInfo& info);
-    void Create(const JSCallbackInfo& info);
-    void BuildNode(const JSCallbackInfo& info);
-    void ProccessNode(bool isSupportExportTexture);
-    void PostTouchEvent(const JSCallbackInfo& info);
-    void UpdateStart(const JSCallbackInfo& info);
-    void UpdateEnd(const JSCallbackInfo& info);
-    void Dispose(const JSCallbackInfo&  /*info*/)
-    {
-        viewNode_.Reset();
-    }
+  static void JSBind(BindingTarget globalObj);
+  static void ConstructorCallback(const JSCallbackInfo &info);
+  static void DestructorCallback(JSBaseNode *node);
+  void FinishUpdateFunc(const JSCallbackInfo &info);
+  void Create(const JSCallbackInfo &info);
+  void BuildNode(const JSCallbackInfo &info);
+  void ProccessNode(bool isSupportExportTexture);
+  void PostTouchEvent(const JSCallbackInfo &info);
+  void UpdateStart(const JSCallbackInfo &info);
+  void UpdateEnd(const JSCallbackInfo &info);
+  void Dispose(const JSCallbackInfo & /*info*/) { viewNode_.Reset(); }
 
 private:
-    RefPtr<NG::FrameNode> viewNode_;
-    NG::OptionalSizeF size_;
-    NodeRenderType renderType_ = NodeRenderType::RENDER_TYPE_DISPLAY;
-    std::string surfaceId_;
-    std::unique_ptr<NG::ScopedViewStackProcessor> scopedViewStackProcessor_;
+  RefPtr<NG::FrameNode> viewNode_;
+  NG::OptionalSizeF size_;
+  NodeRenderType renderType_ = NodeRenderType::RENDER_TYPE_DISPLAY;
+  std::string surfaceId_;
+  std::unique_ptr<NG::ScopedViewStackProcessor> scopedViewStackProcessor_;
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_BASE_NODE_H

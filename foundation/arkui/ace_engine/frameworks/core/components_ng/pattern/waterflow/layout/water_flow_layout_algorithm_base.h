@@ -22,26 +22,31 @@
 
 namespace OHOS::Ace::NG {
 class WaterFlowLayoutBase : public LayoutAlgorithm {
-    DECLARE_ACE_TYPE(WaterFlowLayoutBase, LayoutAlgorithm);
+  DECLARE_ACE_TYPE(WaterFlowLayoutBase, LayoutAlgorithm);
 
 public:
-    virtual void SetCanOverScroll(bool canOverScroll) = 0;
-    struct PredictLayoutParam {
-        std::list<int32_t> items;
-        LayoutConstraintF layoutConstraint;
-    };
+  virtual void SetCanOverScroll(bool canOverScroll) = 0;
+  struct PredictLayoutParam {
+    std::list<int32_t> items;
+    LayoutConstraintF layoutConstraint;
+  };
 
 protected:
-    void PreBuildItems(LayoutWrapper* layoutWrapper, const RefPtr<WaterFlowLayoutInfoBase>& info,
-        const LayoutConstraintF& constraint, int32_t cachedCount);
-        
-    static int32_t GetUpdateIdx(LayoutWrapper* host, int32_t footerIdx);
+  void PreBuildItems(LayoutWrapper *layoutWrapper,
+                     const RefPtr<WaterFlowLayoutInfoBase> &info,
+                     const LayoutConstraintF &constraint, int32_t cachedCount);
+
+  static int32_t GetUpdateIdx(LayoutWrapper *host, int32_t footerIdx);
 
 private:
-    std::list<int32_t> LayoutCachedItem(
-        LayoutWrapper* wrapper, const RefPtr<WaterFlowLayoutInfoBase>& info, int32_t cachedCount);
-    static bool PredictBuildItem(RefPtr<LayoutWrapper> wrapper, const LayoutConstraintF& constraint);
-    static void PostIdleTask(RefPtr<FrameNode> frameNode, const PredictLayoutParam& param);
+  std::list<int32_t>
+  LayoutCachedItem(LayoutWrapper *wrapper,
+                   const RefPtr<WaterFlowLayoutInfoBase> &info,
+                   int32_t cachedCount);
+  static bool PredictBuildItem(RefPtr<LayoutWrapper> wrapper,
+                               const LayoutConstraintF &constraint);
+  static void PostIdleTask(RefPtr<FrameNode> frameNode,
+                           const PredictLayoutParam &param);
 };
 
 enum class WaterFlowLayoutMode { TOP_DOWN = 0, SLIDING_WINDOW = 1 };

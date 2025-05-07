@@ -21,51 +21,53 @@ namespace OHOS::Ace {
 
 using namespace Framework;
 
-void SvgFeCompositeDeclaration::InitSpecialized()
-{
-    AddSpecializedAttribute(DeclarationConstants::DEFAULT_SVG_FE_COMPOSITE_ATTR);
+void SvgFeCompositeDeclaration::InitSpecialized() {
+  AddSpecializedAttribute(DeclarationConstants::DEFAULT_SVG_FE_COMPOSITE_ATTR);
 }
 
-void SvgFeCompositeDeclaration::InitializeStyle()
-{
-    // self attribute must be initialized first. Otherwise, may be initialized as a base attribute.
-    MaybeResetAttribute<SvgFeCompositeAttribute>(AttributeTag::SPECIALIZED_ATTR);
+void SvgFeCompositeDeclaration::InitializeStyle() {
+  // self attribute must be initialized first. Otherwise, may be initialized as
+  // a base attribute.
+  MaybeResetAttribute<SvgFeCompositeAttribute>(AttributeTag::SPECIALIZED_ATTR);
 }
 
-bool SvgFeCompositeDeclaration::SetSpecializedValue(const std::pair<std::string, std::string>& attr)
-{
-    static const LinearMapNode<void (*)(const std::string&, SvgFeCompositeDeclaration&)> attrs[] = {
-        { DOM_SVG_FE_IN2,
-            [](const std::string& val, SvgFeCompositeDeclaration& declaration) {
-                declaration.SetIn2(val);
-            } },
-        { DOM_SVG_FE_K1,
-            [](const std::string& val, SvgFeCompositeDeclaration& declaration) {
-                declaration.SetK1(declaration.ParseDouble(val));
-            } },
-        { DOM_SVG_FE_K2,
-            [](const std::string& val, SvgFeCompositeDeclaration& declaration) {
-                declaration.SetK2(declaration.ParseDouble(val));
-            } },
-        { DOM_SVG_FE_K3,
-            [](const std::string& val, SvgFeCompositeDeclaration& declaration) {
-                declaration.SetK3(declaration.ParseDouble(val));
-            } },
-        { DOM_SVG_FE_K4,
-            [](const std::string& val, SvgFeCompositeDeclaration& declaration) {
-                declaration.SetK4(declaration.ParseDouble(val));
-            } },
-        { DOM_SVG_FE_OPERATOR_TYPE,
-            [](const std::string& val, SvgFeCompositeDeclaration& declaration) {
-                declaration.SetOperatorType(val);
-            } },
-    };
-    auto attrIter = BinarySearchFindIndex(attrs, ArraySize(attrs), attr.first.c_str());
-    if (attrIter != -1) {
-        attrs[attrIter].value(attr.second, *this);
-        return true;
-    }
-    return SvgFeDeclaration::SetSpecializedValue(attr);
+bool SvgFeCompositeDeclaration::SetSpecializedValue(
+    const std::pair<std::string, std::string> &attr) {
+  static const LinearMapNode<void (*)(const std::string &,
+                                      SvgFeCompositeDeclaration &)>
+      attrs[] = {
+          {DOM_SVG_FE_IN2,
+           [](const std::string &val, SvgFeCompositeDeclaration &declaration) {
+             declaration.SetIn2(val);
+           }},
+          {DOM_SVG_FE_K1,
+           [](const std::string &val, SvgFeCompositeDeclaration &declaration) {
+             declaration.SetK1(declaration.ParseDouble(val));
+           }},
+          {DOM_SVG_FE_K2,
+           [](const std::string &val, SvgFeCompositeDeclaration &declaration) {
+             declaration.SetK2(declaration.ParseDouble(val));
+           }},
+          {DOM_SVG_FE_K3,
+           [](const std::string &val, SvgFeCompositeDeclaration &declaration) {
+             declaration.SetK3(declaration.ParseDouble(val));
+           }},
+          {DOM_SVG_FE_K4,
+           [](const std::string &val, SvgFeCompositeDeclaration &declaration) {
+             declaration.SetK4(declaration.ParseDouble(val));
+           }},
+          {DOM_SVG_FE_OPERATOR_TYPE,
+           [](const std::string &val, SvgFeCompositeDeclaration &declaration) {
+             declaration.SetOperatorType(val);
+           }},
+      };
+  auto attrIter =
+      BinarySearchFindIndex(attrs, ArraySize(attrs), attr.first.c_str());
+  if (attrIter != -1) {
+    attrs[attrIter].value(attr.second, *this);
+    return true;
+  }
+  return SvgFeDeclaration::SetSpecializedValue(attr);
 }
 
 } // namespace OHOS::Ace

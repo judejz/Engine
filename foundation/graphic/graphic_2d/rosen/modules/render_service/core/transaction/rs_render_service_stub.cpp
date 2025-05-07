@@ -21,62 +21,66 @@ namespace OHOS {
 namespace Rosen {
 class RSConnectionTokenProxy : public IRemoteProxy<RSIConnectionToken> {
 public:
-    explicit RSConnectionTokenProxy(const sptr<IRemoteObject>& impl)
-        : IRemoteProxy<RSIConnectionToken>(impl) {}
-    virtual ~RSConnectionTokenProxy() noexcept = default;
+  explicit RSConnectionTokenProxy(const sptr<IRemoteObject> &impl)
+      : IRemoteProxy<RSIConnectionToken>(impl) {}
+  virtual ~RSConnectionTokenProxy() noexcept = default;
 
 private:
-    static inline BrokerDelegator<RSConnectionTokenProxy> delegator_;
+  static inline BrokerDelegator<RSConnectionTokenProxy> delegator_;
 };
 
-int RSRenderServiceStub::OnRemoteRequest(
-    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
-{
+int RSRenderServiceStub::OnRemoteRequest(uint32_t code, MessageParcel &data,
+                                         MessageParcel &reply,
+                                         MessageOption &option) {
 #ifdef ENABLE_IPC_SECURITY_ACCESS_COUNTER
-    auto accessCount = securityUtils_.GetCodeAccessCounter(code);
-    if (!securityManager_.IsAccessTimesRestricted(code, accessCount)) {
-        RS_LOGE("RSRenderServiceStub::OnRemoteRequest This Function[ID=%{public}u] invoke times:%{public}d"
-            "by pid[%{public}d]", code, accessCount, GetCallingPid());
-        return ERR_INVALID_STATE;
-    }
+  auto accessCount = securityUtils_.GetCodeAccessCounter(code);
+  if (!securityManager_.IsAccessTimesRestricted(code, accessCount)) {
+    RS_LOGE("RSRenderServiceStub::OnRemoteRequest This Function[ID=%{public}u] "
+            "invoke times:%{public}d"
+            "by pid[%{public}d]",
+            code, accessCount, GetCallingPid());
+    return ERR_INVALID_STATE;
+  }
 #endif
 #ifdef ENABLE_IPC_SECURITY_ACCESS_COUNTER
-    securityUtils_.IncreaseAccessCounter(code);
+  securityUtils_.IncreaseAccessCounter(code);
 #endif
-    int ret = ERR_NONE;
-    switch (code) {
-        case static_cast<uint32_t>(RSIRenderServiceInterfaceCode::CREATE_CONNECTION): {
-            auto interfaceToken = data.ReadInterfaceToken();
-            if (interfaceToken != RSIRenderService::GetDescriptor()) {
-                ret = ERR_INVALID_STATE;
-                break;
-            }
-
-            auto remoteObj = data.ReadRemoteObject();
-            if (remoteObj == nullptr) {
-                ret = ERR_NULL_OBJECT;
-                break;
-            }
-
-            if (!remoteObj->IsProxyObject()) {
-                ret = ERR_UNKNOWN_OBJECT;
-                break;
-            }
-
-            auto token = iface_cast<RSIConnectionToken>(remoteObj);
-            auto newConn = CreateConnection(token);
-            reply.WriteRemoteObject(newConn->AsObject());
-            break;
-        }
-        default: {
-            return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
-        }
+  int ret = ERR_NONE;
+  switch (code) {
+  case static_cast<uint32_t>(
+      RSIRenderServiceInterfaceCode::CREATE_CONNECTION): {
+    auto interfaceToken = data.ReadInterfaceToken();
+    if (interfaceToken != RSIRenderService::GetDescriptor()) {
+      ret = ERR_INVALID_STATE;
+      break;
     }
 
-    return ret;
+    auto remoteObj = data.ReadRemoteObject();
+    if (remoteObj == nullptr) {
+      ret = ERR_NULL_OBJECT;
+      break;
+    }
+
+    if (!remoteObj->IsProxyObject()) {
+      ret = ERR_UNKNOWN_OBJECT;
+      break;
+    }
+
+    auto token = iface_cast<RSIConnectionToken>(remoteObj);
+    auto newConn = CreateConnection(token);
+    reply.WriteRemoteObject(newConn->AsObject());
+    break;
+  }
+  default: {
+    return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
+  }
+  }
+
+  return ret;
 }
 
-const RSInterfaceCodeSecurityManager RSRenderServiceStub::securityManager_ = \
-    RSInterfaceCodeSecurityManager::CreateInstance<RSIRenderServiceInterfaceCodeAccessVerifier>();
+const RSInterfaceCodeSecurityManager RSRenderServiceStub::securityManager_ =
+    RSInterfaceCodeSecurityManager::CreateInstance<
+        RSIRenderServiceInterfaceCodeAccessVerifier>();
 } // namespace Rosen
 } // namespace OHOS

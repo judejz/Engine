@@ -26,23 +26,23 @@ namespace Rosen {
 namespace Drawing {
 class CameraImpl : public BaseImpl {
 public:
-    CameraImpl() {}
-    ~CameraImpl() override {}
+  CameraImpl() {}
+  ~CameraImpl() override {}
 
-    virtual void Save() = 0;
-    virtual void Restore() = 0;
+  virtual void Save() = 0;
+  virtual void Restore() = 0;
 
-    virtual void Translate(scalar x, scalar y, scalar z) = 0;
-    virtual void RotateX(scalar deg) = 0;
-    virtual void RotateY(scalar deg) = 0;
-    virtual void RotateZ(scalar deg) = 0;
+  virtual void Translate(scalar x, scalar y, scalar z) = 0;
+  virtual void RotateX(scalar deg) = 0;
+  virtual void RotateY(scalar deg) = 0;
+  virtual void RotateZ(scalar deg) = 0;
 
-    virtual void SetCameraPos(scalar x, scalar y, scalar z) = 0;
-    virtual scalar GetCameraPosX() const = 0;
-    virtual scalar GetCameraPosY() const = 0;
-    virtual scalar GetCameraPosZ() const = 0;
+  virtual void SetCameraPos(scalar x, scalar y, scalar z) = 0;
+  virtual scalar GetCameraPosX() const = 0;
+  virtual scalar GetCameraPosY() const = 0;
+  virtual scalar GetCameraPosZ() const = 0;
 
-    virtual void ApplyToMatrix(Matrix& m) = 0;
+  virtual void ApplyToMatrix(Matrix &m) = 0;
 };
 } // namespace Drawing
 } // namespace Rosen

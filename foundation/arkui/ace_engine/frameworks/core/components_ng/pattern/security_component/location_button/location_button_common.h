@@ -16,31 +16,31 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_LOCATION_BUTTON_LOCATION_COMMON_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_LOCATION_BUTTON_LOCATION_COMMON_H
 
-#include <cstdint>
 #include "base/geometry/dimension.h"
 #include "core/components_ng/pattern/security_component/security_component_common.h"
+#include <cstdint>
 
 namespace OHOS::Ace {
 enum class LocationButtonIconStyle : int32_t {
-    ICON_NULL = -1,
-    ICON_FULL_FILLED = 0,
-    ICON_LINE = 1
+  ICON_NULL = -1,
+  ICON_FULL_FILLED = 0,
+  ICON_LINE = 1
 };
 
 enum class LocationButtonLocationDescription : int32_t {
-    TEXT_NULL = -1,
-    CURRENT_LOCATION = 0,
-    ADD_LOCATION,
-    SELECT_LOCATION,
-    SHARE_LOCATION,
-    SEND_LOCATION,
-    LOCATING,
-    LOCATION,
-    SEND_CURRENT_LOCATION,
-    RELOCATION,
-    PUNCHIN,
-    CURRENT_POSITION,
-    MAX_LABEL_TYPE
+  TEXT_NULL = -1,
+  CURRENT_LOCATION = 0,
+  ADD_LOCATION,
+  SELECT_LOCATION,
+  SHARE_LOCATION,
+  SEND_LOCATION,
+  LOCATING,
+  LOCATION,
+  SEND_CURRENT_LOCATION,
+  RELOCATION,
+  PUNCHIN,
+  CURRENT_POSITION,
+  MAX_LABEL_TYPE
 };
 } // namespace OHOS::Ace
 

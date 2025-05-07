@@ -30,27 +30,30 @@
 
 namespace OHOS::Ace::NG {
 struct GroupDividerInfo {
-    float strokeWidth = 0.0f;
-    float startMargin = 0.0f;
-    float endMargin = 0.0f;
-    Color color = Color::TRANSPARENT;
-    float width = 0.0f;
-    float topMargin = 0.0f;
+  float strokeWidth = 0.0f;
+  float startMargin = 0.0f;
+  float endMargin = 0.0f;
+  Color color = Color::TRANSPARENT;
+  float width = 0.0f;
+  float topMargin = 0.0f;
 };
 class ACE_EXPORT MenuItemGroupPaintMethod : public NodePaintMethod {
-    DECLARE_ACE_TYPE(MenuItemGroupPaintMethod, NodePaintMethod)
+  DECLARE_ACE_TYPE(MenuItemGroupPaintMethod, NodePaintMethod)
 public:
-    MenuItemGroupPaintMethod() = default;
-    ~MenuItemGroupPaintMethod() override = default;
+  MenuItemGroupPaintMethod() = default;
+  ~MenuItemGroupPaintMethod() override = default;
 
-    CanvasDrawFunction GetOverlayDrawFunction(PaintWrapper* paintWrapper) override;
+  CanvasDrawFunction
+  GetOverlayDrawFunction(PaintWrapper *paintWrapper) override;
 
 private:
-    void PaintDivider(RSCanvas& canvas, PaintWrapper* paintWrapper, GroupDividerInfo info);
-    GroupDividerInfo PreparePaintData(RefPtr<PipelineBase>& pipeline,
-        RefPtr<MenuItemGroupPaintProperty>& props, PaintWrapper* paintWrapper);
+  void PaintDivider(RSCanvas &canvas, PaintWrapper *paintWrapper,
+                    GroupDividerInfo info);
+  GroupDividerInfo PreparePaintData(RefPtr<PipelineBase> &pipeline,
+                                    RefPtr<MenuItemGroupPaintProperty> &props,
+                                    PaintWrapper *paintWrapper);
 
-    ACE_DISALLOW_COPY_AND_MOVE(MenuItemGroupPaintMethod);
+  ACE_DISALLOW_COPY_AND_MOVE(MenuItemGroupPaintMethod);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_MENU_MENU_ITEM_GROUP_MENU_ITEM_GROUP_PAINT_METHOD_H

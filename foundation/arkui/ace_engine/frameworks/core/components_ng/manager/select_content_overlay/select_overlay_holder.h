@@ -28,84 +28,69 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT SelectOverlayHolder : public virtual AceType {
-    DECLARE_ACE_TYPE(SelectOverlayHolder, AceType);
+  DECLARE_ACE_TYPE(SelectOverlayHolder, AceType);
 
 public:
-    SelectOverlayHolder() = default;
-    ~SelectOverlayHolder() override = default;
+  SelectOverlayHolder() = default;
+  ~SelectOverlayHolder() override = default;
 
-    void OnBind(const WeakPtr<AceType>& manager)
-    {
-        bindManager_ = manager;
-        if (manager.Invalid()) {
-            auto callback = GetCallback();
-            CHECK_NULL_VOID(callback);
-            callback->OnUnbind();
-        }
+  void OnBind(const WeakPtr<AceType> &manager) {
+    bindManager_ = manager;
+    if (manager.Invalid()) {
+      auto callback = GetCallback();
+      CHECK_NULL_VOID(callback);
+      callback->OnUnbind();
     }
+  }
 
-    template<typename T>
-    RefPtr<T> GetManager() const
-    {
-        return DynamicCast<T>(bindManager_.Upgrade());
-    }
+  template <typename T> RefPtr<T> GetManager() const {
+    return DynamicCast<T>(bindManager_.Upgrade());
+  }
 
-    virtual int32_t GetOwnerId()
-    {
-        auto owner = GetOwner();
-        return owner ? owner->GetId() : -1;
-    }
+  virtual int32_t GetOwnerId() {
+    auto owner = GetOwner();
+    return owner ? owner->GetId() : -1;
+  }
 
-    virtual RefPtr<FrameNode> GetOwner()
-    {
-        return nullptr;
-    }
+  virtual RefPtr<FrameNode> GetOwner() { return nullptr; }
 
-    virtual std::optional<SelectHandleInfo> GetFirstHandleInfo()
-    {
-        return std::nullopt;
-    }
+  virtual std::optional<SelectHandleInfo> GetFirstHandleInfo() {
+    return std::nullopt;
+  }
 
-    virtual std::optional<SelectHandleInfo> GetSecondHandleInfo()
-    {
-        return std::nullopt;
-    }
+  virtual std::optional<SelectHandleInfo> GetSecondHandleInfo() {
+    return std::nullopt;
+  }
 
-    virtual void OnUpdateMenuInfo(SelectMenuInfo& menuInfo, SelectOverlayDirtyFlag dirtyFlag) {}
+  virtual void OnUpdateMenuInfo(SelectMenuInfo &menuInfo,
+                                SelectOverlayDirtyFlag dirtyFlag) {}
 
-    virtual void OnUpdateSelectOverlayInfo(SelectOverlayInfo& overlayInfo, int32_t requestCode) {}
+  virtual void OnUpdateSelectOverlayInfo(SelectOverlayInfo &overlayInfo,
+                                         int32_t requestCode) {}
 
-    virtual void OnHandleMarkInfoChange(std::shared_ptr<SelectOverlayInfo> info, SelectOverlayDirtyFlag flag) {}
+  virtual void OnHandleMarkInfoChange(std::shared_ptr<SelectOverlayInfo> info,
+                                      SelectOverlayDirtyFlag flag) {}
 
-    virtual void OnHandleExistOverlay(SelectOverlayInfo info, int32_t requestCode) {}
+  virtual void OnHandleExistOverlay(SelectOverlayInfo info,
+                                    int32_t requestCode) {}
 
-    virtual std::optional<RectF> GetAncestorNodeViewPort()
-    {
-        return std::nullopt;
-    }
+  virtual std::optional<RectF> GetAncestorNodeViewPort() {
+    return std::nullopt;
+  }
 
-    virtual bool CheckRestartHiddenHandleTask(int32_t requestCode)
-    {
-        return true;
-    }
+  virtual bool CheckRestartHiddenHandleTask(int32_t requestCode) {
+    return true;
+  }
 
-    virtual RefPtr<SelectOverlayCallback> GetCallback()
-    {
-        return nullptr;
-    }
+  virtual RefPtr<SelectOverlayCallback> GetCallback() { return nullptr; }
 
-    virtual RectF GetSelectArea()
-    {
-        return {};
-    }
+  virtual RectF GetSelectArea() { return {}; }
 
-    virtual std::string GetSelectedText()
-    {
-        return "";
-    }
+  virtual std::string GetSelectedText() { return ""; }
+
 private:
-    WeakPtr<AceType> bindManager_;
-    ACE_DISALLOW_COPY_AND_MOVE(SelectOverlayHolder);
+  WeakPtr<AceType> bindManager_;
+  ACE_DISALLOW_COPY_AND_MOVE(SelectOverlayHolder);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MANAGER_SELECT_CONTENT_OVERLAY_SELECT_OVERLAY_HOLDER_H

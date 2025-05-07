@@ -35,16 +35,16 @@ constexpr uint16_t TEST_NETID = 2000;
 } // namespace
 class PhysicalNetworkTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
-    static inline std::shared_ptr<PhysicalNetwork> instance_ = nullptr;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
+  static inline std::shared_ptr<PhysicalNetwork> instance_ = nullptr;
 };
 
-void PhysicalNetworkTest::SetUpTestCase()
-{
-    instance_ = std::make_shared<PhysicalNetwork>(TEST_NETID, NetworkPermission::PERMISSION_NETWORK);
+void PhysicalNetworkTest::SetUpTestCase() {
+  instance_ = std::make_shared<PhysicalNetwork>(
+      TEST_NETID, NetworkPermission::PERMISSION_NETWORK);
 }
 
 void PhysicalNetworkTest::TearDownTestCase() {}
@@ -53,130 +53,126 @@ void PhysicalNetworkTest::SetUp() {}
 
 void PhysicalNetworkTest::TearDown() {}
 
-HWTEST_F(PhysicalNetworkTest, AddInterfaceTest001, TestSize.Level1)
-{
-    NETNATIVE_LOGI("AddInterfaceTest001 enter");
-    PhysicalNetwork physicNetwork(2, NetworkPermission::PERMISSION_NETWORK);
-    std::string interfaceName1 = "wlan0";
-    auto ifaceList = NetManagerStandard::NetsysController::GetInstance().InterfaceGetList();
-    bool wlan0NotExist = std::find(ifaceList.begin(), ifaceList.end(), interfaceName1) == ifaceList.end();
-    if (wlan0NotExist) {
-        return;
-    }
-    int32_t ret = physicNetwork.AddInterface(interfaceName1);
+HWTEST_F(PhysicalNetworkTest, AddInterfaceTest001, TestSize.Level1) {
+  NETNATIVE_LOGI("AddInterfaceTest001 enter");
+  PhysicalNetwork physicNetwork(2, NetworkPermission::PERMISSION_NETWORK);
+  std::string interfaceName1 = "wlan0";
+  auto ifaceList =
+      NetManagerStandard::NetsysController::GetInstance().InterfaceGetList();
+  bool wlan0NotExist = std::find(ifaceList.begin(), ifaceList.end(),
+                                 interfaceName1) == ifaceList.end();
+  if (wlan0NotExist) {
+    return;
+  }
+  int32_t ret = physicNetwork.AddInterface(interfaceName1);
+  EXPECT_EQ(ret, 0);
+  physicNetwork.AddDefault();
+  physicNetwork.interfaces_.insert(interfaceName1);
+  ret = physicNetwork.AddInterface(interfaceName1);
+  EXPECT_EQ(ret, 0);
+  std::string interfaceName2 = "eth1";
+  ifaceList =
+      NetManagerStandard::NetsysController::GetInstance().InterfaceGetList();
+  bool eth1Exist = std::find(ifaceList.begin(), ifaceList.end(),
+                             interfaceName2) != ifaceList.end();
+  if (eth1Exist) {
+    ret = physicNetwork.AddInterface(interfaceName2);
     EXPECT_EQ(ret, 0);
-    physicNetwork.AddDefault();
-    physicNetwork.interfaces_.insert(interfaceName1);
-    ret = physicNetwork.AddInterface(interfaceName1);
-    EXPECT_EQ(ret, 0);
-    std::string interfaceName2 = "eth1";
-    ifaceList = NetManagerStandard::NetsysController::GetInstance().InterfaceGetList();
-    bool eth1Exist = std::find(ifaceList.begin(), ifaceList.end(), interfaceName2) != ifaceList.end();
-    if (eth1Exist) {
-        ret = physicNetwork.AddInterface(interfaceName2);
-        EXPECT_EQ(ret, 0);
-    }
+  }
 
-    ret = physicNetwork.RemoveInterface(interfaceName1);
-    physicNetwork.RemoveDefault();
-    physicNetwork.RemoveInterface(interfaceName2);
-    std::string interfaceName3 = "eth2";
-    physicNetwork.RemoveInterface(interfaceName3);
-    physicNetwork.IsPhysical();
-    physicNetwork.GetPermission();
-    physicNetwork.GetNetworkType();
+  ret = physicNetwork.RemoveInterface(interfaceName1);
+  physicNetwork.RemoveDefault();
+  physicNetwork.RemoveInterface(interfaceName2);
+  std::string interfaceName3 = "eth2";
+  physicNetwork.RemoveInterface(interfaceName3);
+  physicNetwork.IsPhysical();
+  physicNetwork.GetPermission();
+  physicNetwork.GetNetworkType();
 }
 
-HWTEST_F(PhysicalNetworkTest, AddInterfaceTest002, TestSize.Level1)
-{
-    std::string interfaceName = "test";
-    auto ret = instance_->AddInterface(interfaceName);
-    EXPECT_EQ(ret, NETMANAGER_ERROR);
-    interfaceName = "wlan0";
-    ret = instance_->AddInterface(interfaceName);
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
-    interfaceName = "wlan1";
-    auto ifaceList = NetManagerStandard::NetsysController::GetInstance().InterfaceGetList();
-    bool wlan1Exist = std::find(ifaceList.begin(), ifaceList.end(), interfaceName) != ifaceList.end();
-    if (wlan1Exist) {
-        return;
-    }
-    ret = instance_->AddInterface(interfaceName);
-    EXPECT_EQ(ret, NETMANAGER_ERROR);
+HWTEST_F(PhysicalNetworkTest, AddInterfaceTest002, TestSize.Level1) {
+  std::string interfaceName = "test";
+  auto ret = instance_->AddInterface(interfaceName);
+  EXPECT_EQ(ret, NETMANAGER_ERROR);
+  interfaceName = "wlan0";
+  ret = instance_->AddInterface(interfaceName);
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+  interfaceName = "wlan1";
+  auto ifaceList =
+      NetManagerStandard::NetsysController::GetInstance().InterfaceGetList();
+  bool wlan1Exist = std::find(ifaceList.begin(), ifaceList.end(),
+                              interfaceName) != ifaceList.end();
+  if (wlan1Exist) {
+    return;
+  }
+  ret = instance_->AddInterface(interfaceName);
+  EXPECT_EQ(ret, NETMANAGER_ERROR);
 }
 
-HWTEST_F(PhysicalNetworkTest, AddInterfaceTest003, TestSize.Level1)
-{
-    instance_->interfaces_.clear();
-    std::string interfaceName = "wlan0";
-    instance_->isDefault_ = true;
-    auto ret = instance_->AddInterface(interfaceName);
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+HWTEST_F(PhysicalNetworkTest, AddInterfaceTest003, TestSize.Level1) {
+  instance_->interfaces_.clear();
+  std::string interfaceName = "wlan0";
+  instance_->isDefault_ = true;
+  auto ret = instance_->AddInterface(interfaceName);
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
-HWTEST_F(PhysicalNetworkTest, AddInterfaceTest004, TestSize.Level1)
-{
-    instance_->interfaces_.clear();
-    std::string interfaceName = "wlan0";
-    instance_->isDefault_ = false;
-    auto ret = instance_->AddInterface(interfaceName);
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+HWTEST_F(PhysicalNetworkTest, AddInterfaceTest004, TestSize.Level1) {
+  instance_->interfaces_.clear();
+  std::string interfaceName = "wlan0";
+  instance_->isDefault_ = false;
+  auto ret = instance_->AddInterface(interfaceName);
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
-HWTEST_F(PhysicalNetworkTest, RemoveInterfaceTest001, TestSize.Level1)
-{
-    std::string interfaceName = "test";
-    auto ret = instance_->RemoveInterface(interfaceName);
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
-    interfaceName = "wlan0";
-    ret = instance_->RemoveInterface(interfaceName);
-    EXPECT_EQ(ret, NETMANAGER_ERROR);
-    interfaceName = "wlan1";
-    ret = instance_->RemoveInterface(interfaceName);
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+HWTEST_F(PhysicalNetworkTest, RemoveInterfaceTest001, TestSize.Level1) {
+  std::string interfaceName = "test";
+  auto ret = instance_->RemoveInterface(interfaceName);
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+  interfaceName = "wlan0";
+  ret = instance_->RemoveInterface(interfaceName);
+  EXPECT_EQ(ret, NETMANAGER_ERROR);
+  interfaceName = "wlan1";
+  ret = instance_->RemoveInterface(interfaceName);
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
-HWTEST_F(PhysicalNetworkTest, RemoveInterfaceTest002, TestSize.Level1)
-{
-    instance_->interfaces_.clear();
-    std::string interfaceName = "wlan0";
-    instance_->isDefault_ = true;
-    auto ret = instance_->AddInterface(interfaceName);
-    ret = instance_->RemoveInterface(interfaceName);
-    EXPECT_EQ(ret, NETMANAGER_ERROR);
+HWTEST_F(PhysicalNetworkTest, RemoveInterfaceTest002, TestSize.Level1) {
+  instance_->interfaces_.clear();
+  std::string interfaceName = "wlan0";
+  instance_->isDefault_ = true;
+  auto ret = instance_->AddInterface(interfaceName);
+  ret = instance_->RemoveInterface(interfaceName);
+  EXPECT_EQ(ret, NETMANAGER_ERROR);
 }
 
-HWTEST_F(PhysicalNetworkTest, RemoveInterfaceTest003, TestSize.Level1)
-{
-    instance_->interfaces_.clear();
-    std::string interfaceName = "wlan0";
-    instance_->isDefault_ = false;
-    auto ret = instance_->AddInterface(interfaceName);
-    ret = instance_->RemoveInterface(interfaceName);
-    EXPECT_EQ(ret, NETMANAGER_ERROR);
+HWTEST_F(PhysicalNetworkTest, RemoveInterfaceTest003, TestSize.Level1) {
+  instance_->interfaces_.clear();
+  std::string interfaceName = "wlan0";
+  instance_->isDefault_ = false;
+  auto ret = instance_->AddInterface(interfaceName);
+  ret = instance_->RemoveInterface(interfaceName);
+  EXPECT_EQ(ret, NETMANAGER_ERROR);
 }
 
-HWTEST_F(PhysicalNetworkTest, RemoveInterfaceTest004, TestSize.Level1)
-{
-    instance_->interfaces_.clear();
-    std::string interfaceName = "wlan0";
-    instance_->isDefault_ = false;
-    auto ret = instance_->RemoveInterface(interfaceName);
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+HWTEST_F(PhysicalNetworkTest, RemoveInterfaceTest004, TestSize.Level1) {
+  instance_->interfaces_.clear();
+  std::string interfaceName = "wlan0";
+  instance_->isDefault_ = false;
+  auto ret = instance_->RemoveInterface(interfaceName);
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
-HWTEST_F(PhysicalNetworkTest, AddDefaultTest001, TestSize.Level1)
-{
-    instance_->AddDefault();
-    EXPECT_TRUE(instance_->isDefault_);
-    instance_->RemoveDefault();
-    EXPECT_FALSE(instance_->isDefault_);
+HWTEST_F(PhysicalNetworkTest, AddDefaultTest001, TestSize.Level1) {
+  instance_->AddDefault();
+  EXPECT_TRUE(instance_->isDefault_);
+  instance_->RemoveDefault();
+  EXPECT_FALSE(instance_->isDefault_);
 }
 
-HWTEST_F(PhysicalNetworkTest, RemoveDefaultTest001, TestSize.Level1)
-{
-    instance_->RemoveDefault();
-    EXPECT_FALSE(instance_->isDefault_);
+HWTEST_F(PhysicalNetworkTest, RemoveDefaultTest001, TestSize.Level1) {
+  instance_->RemoveDefault();
+  EXPECT_FALSE(instance_->isDefault_);
 }
 } // namespace NetsysNative
 } // namespace OHOS

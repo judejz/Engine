@@ -24,13 +24,13 @@ namespace NetManagerStandard {
 using namespace testing::ext;
 class NetSupplierCallbackBaseTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
 
-    static inline std::shared_ptr<NetSupplierCallbackBase> supplierCbStub_ =
-        std::make_shared<NetSupplierCallbackBase>();
+  static inline std::shared_ptr<NetSupplierCallbackBase> supplierCbStub_ =
+      std::make_shared<NetSupplierCallbackBase>();
 };
 
 void NetSupplierCallbackBaseTest::SetUpTestCase() {}
@@ -41,22 +41,20 @@ void NetSupplierCallbackBaseTest::SetUp() {}
 
 void NetSupplierCallbackBaseTest::TearDown() {}
 
-HWTEST_F(NetSupplierCallbackBaseTest, RequestNetwork001, TestSize.Level1)
-{
-    std::string ident = "testsupid";
-    std::set<NetCap> netCaps;
-    netCaps.insert(NetCap::NET_CAPABILITY_NOT_METERED);
-    int32_t ret = supplierCbStub_->RequestNetwork(ident, netCaps);
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+HWTEST_F(NetSupplierCallbackBaseTest, RequestNetwork001, TestSize.Level1) {
+  std::string ident = "testsupid";
+  std::set<NetCap> netCaps;
+  netCaps.insert(NetCap::NET_CAPABILITY_NOT_METERED);
+  int32_t ret = supplierCbStub_->RequestNetwork(ident, netCaps);
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
-HWTEST_F(NetSupplierCallbackBaseTest, ReleaseNetwork001, TestSize.Level1)
-{
-    std::string ident = "testsupid";
-    std::set<NetCap> netCaps;
-    netCaps.insert(NetCap::NET_CAPABILITY_NOT_METERED);
-    int32_t ret = supplierCbStub_->ReleaseNetwork(ident, netCaps);
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+HWTEST_F(NetSupplierCallbackBaseTest, ReleaseNetwork001, TestSize.Level1) {
+  std::string ident = "testsupid";
+  std::set<NetCap> netCaps;
+  netCaps.insert(NetCap::NET_CAPABILITY_NOT_METERED);
+  int32_t ret = supplierCbStub_->ReleaseNetwork(ident, netCaps);
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

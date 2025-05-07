@@ -23,87 +23,77 @@
 
 namespace OHOS::Ace::Platform {
 using CallbackTypeIsCurrentRunnerThread = std::function<bool(void)>;
-using CallbackTypePostTask = std::function<void(const std::function<void()>&, int64_t)>;
-using CallbackTypeHspBufferTracker = std::function<bool(const std::string&, uint8_t**, size_t*, std::string&)>;
-using CallbackTypeSetClipboardData = std::function<void(const std::string&)>;
+using CallbackTypePostTask =
+    std::function<void(const std::function<void()> &, int64_t)>;
+using CallbackTypeHspBufferTracker = std::function<bool(
+    const std::string &, uint8_t **, size_t *, std::string &)>;
+using CallbackTypeSetClipboardData = std::function<void(const std::string &)>;
 using CallbackTypeGetClipboardData = std::function<const std::string(void)>;
 using CallbackFlushEmpty = std::function<bool(const uint64_t)>;
 class ACE_FORCE_EXPORT AcePreviewHelper {
 public:
-    static AcePreviewHelper* GetInstance();
-    ~AcePreviewHelper() = default;
+  static AcePreviewHelper *GetInstance();
+  ~AcePreviewHelper() = default;
 
-    void SetCallbackFlushEmpty(const CallbackFlushEmpty&& flushEmpty)
-    {
-        flushEmpty_ =  flushEmpty;
-    }
+  void SetCallbackFlushEmpty(const CallbackFlushEmpty &&flushEmpty) {
+    flushEmpty_ = flushEmpty;
+  }
 
-    CallbackFlushEmpty GetCallbackFlushEmpty()
-    {
-        return flushEmpty_;
-    }
+  CallbackFlushEmpty GetCallbackFlushEmpty() { return flushEmpty_; }
 
-    void SetCallbackOfPostTask(const CallbackTypePostTask&& postTask)
-    {
-        postTask_ = postTask;
-    }
+  void SetCallbackOfPostTask(const CallbackTypePostTask &&postTask) {
+    postTask_ = postTask;
+  }
 
-    CallbackTypePostTask GetCallbackOfPostTask()
-    {
-        return postTask_;
-    }
+  CallbackTypePostTask GetCallbackOfPostTask() { return postTask_; }
 
-    void SetCallbackOfIsCurrentRunnerThread(const CallbackTypeIsCurrentRunnerThread&& isCurrentRunnerThread)
-    {
-        isCurrentRunnerThread_ = isCurrentRunnerThread;
-    }
+  void SetCallbackOfIsCurrentRunnerThread(
+      const CallbackTypeIsCurrentRunnerThread &&isCurrentRunnerThread) {
+    isCurrentRunnerThread_ = isCurrentRunnerThread;
+  }
 
-    CallbackTypeIsCurrentRunnerThread GetCallbackOfIsCurrentRunnerThread()
-    {
-        return isCurrentRunnerThread_;
-    }
+  CallbackTypeIsCurrentRunnerThread GetCallbackOfIsCurrentRunnerThread() {
+    return isCurrentRunnerThread_;
+  }
 
-    void SetCallbackOfHspBufferTracker(const CallbackTypeHspBufferTracker&& hspBufferTracker)
-    {
-        hspBufferTracker_ = hspBufferTracker;
-    }
+  void SetCallbackOfHspBufferTracker(
+      const CallbackTypeHspBufferTracker &&hspBufferTracker) {
+    hspBufferTracker_ = hspBufferTracker;
+  }
 
-    CallbackTypeHspBufferTracker GetCallbackOfHspBufferTracker()
-    {
-        return hspBufferTracker_;
-    }
+  CallbackTypeHspBufferTracker GetCallbackOfHspBufferTracker() {
+    return hspBufferTracker_;
+  }
 
-    void SetCallbackOfSetClipboardData(const CallbackTypeSetClipboardData&& setClipboardData)
-    {
-        setClipboardData_ = std::move(setClipboardData);
-    }
+  void SetCallbackOfSetClipboardData(
+      const CallbackTypeSetClipboardData &&setClipboardData) {
+    setClipboardData_ = std::move(setClipboardData);
+  }
 
-    CallbackTypeSetClipboardData GetCallbackOfSetClipboardData()
-    {
-        return setClipboardData_;
-    }
+  CallbackTypeSetClipboardData GetCallbackOfSetClipboardData() {
+    return setClipboardData_;
+  }
 
-    void SetCallbackOfGetClipboardData(const CallbackTypeGetClipboardData&& getClipboardData)
-    {
-        getClipboardData_ = std::move(getClipboardData);
-    }
+  void SetCallbackOfGetClipboardData(
+      const CallbackTypeGetClipboardData &&getClipboardData) {
+    getClipboardData_ = std::move(getClipboardData);
+  }
 
-    CallbackTypeGetClipboardData GetCallbackOfGetClipboardData()
-    {
-        return getClipboardData_;
-    }
+  CallbackTypeGetClipboardData GetCallbackOfGetClipboardData() {
+    return getClipboardData_;
+  }
 
 private:
-    AcePreviewHelper() = default;
-    AcePreviewHelper(const AcePreviewHelper&) = delete;
-    AcePreviewHelper& operator=(const AcePreviewHelper&) = delete;
+  AcePreviewHelper() = default;
+  AcePreviewHelper(const AcePreviewHelper &) = delete;
+  AcePreviewHelper &operator=(const AcePreviewHelper &) = delete;
 
-    CallbackTypePostTask postTask_ = nullptr;
-    CallbackTypeIsCurrentRunnerThread isCurrentRunnerThread_ = nullptr;
-    CallbackTypeHspBufferTracker hspBufferTracker_ = nullptr;
-    CallbackTypeSetClipboardData setClipboardData_ = nullptr;
-    CallbackTypeGetClipboardData getClipboardData_ = nullptr;
-    CallbackFlushEmpty flushEmpty_ = nullptr;
+  CallbackTypePostTask postTask_ = nullptr;
+  CallbackTypeIsCurrentRunnerThread isCurrentRunnerThread_ = nullptr;
+  CallbackTypeHspBufferTracker hspBufferTracker_ = nullptr;
+  CallbackTypeSetClipboardData setClipboardData_ = nullptr;
+  CallbackTypeGetClipboardData getClipboardData_ = nullptr;
+  CallbackFlushEmpty flushEmpty_ = nullptr;
 };
 } // namespace OHOS::Ace::Platform
 #endif // FOUNDATION_ACE_ADAPTER_PREVIEW_ACE_PREVIEW_HELPER_H

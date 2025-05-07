@@ -20,25 +20,19 @@
 
 namespace OHOS::Ace {
 class ACE_EXPORT FoldableWindow : public AceType {
-    DECLARE_ACE_TYPE(FoldableWindow, AceType)
+  DECLARE_ACE_TYPE(FoldableWindow, AceType)
 
 public:
-    static RefPtr<FoldableWindow> CreateFoldableWindow(int32_t instanceId);
+  static RefPtr<FoldableWindow> CreateFoldableWindow(int32_t instanceId);
 
-    virtual bool IsFoldExpand() = 0;
+  virtual bool IsFoldExpand() = 0;
 
-    int32_t GetFoldableWindowId() const
-    {
-        return foldableWindowId_;
-    }
+  int32_t GetFoldableWindowId() const { return foldableWindowId_; }
 
-    void SetFoldableWindowId(int32_t id)
-    {
-        foldableWindowId_ = id;
-    }
+  void SetFoldableWindowId(int32_t id) { foldableWindowId_ = id; }
 
 private:
-    int32_t foldableWindowId_ = 0;
+  int32_t foldableWindowId_ = 0;
 };
 } // namespace OHOS::Ace
 

@@ -18,18 +18,20 @@
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-TexgineMemoryStream::TexgineMemoryStream(): memoryStream_(std::make_unique<RSMemoryStream>()) {}
+TexgineMemoryStream::TexgineMemoryStream()
+    : memoryStream_(std::make_unique<RSMemoryStream>()) {}
 
-TexgineMemoryStream::TexgineMemoryStream(std::unique_ptr<RSMemoryStream> stream): memoryStream_(std::move(stream)) {}
+TexgineMemoryStream::TexgineMemoryStream(std::unique_ptr<RSMemoryStream> stream)
+    : memoryStream_(std::move(stream)) {}
 
-std::unique_ptr<RSMemoryStream> TexgineMemoryStream::GetStream()
-{
-    return std::move(memoryStream_);
+std::unique_ptr<RSMemoryStream> TexgineMemoryStream::GetStream() {
+  return std::move(memoryStream_);
 }
 
-std::unique_ptr<TexgineMemoryStream> TexgineMemoryStream::MakeCopy(const void *data, size_t length)
-{
-    return std::make_unique<TexgineMemoryStream>(std::make_unique<RSMemoryStream>(data, length, true));
+std::unique_ptr<TexgineMemoryStream>
+TexgineMemoryStream::MakeCopy(const void *data, size_t length) {
+  return std::make_unique<TexgineMemoryStream>(
+      std::make_unique<RSMemoryStream>(data, length, true));
 }
 } // namespace TextEngine
 } // namespace Rosen

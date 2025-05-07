@@ -22,30 +22,31 @@
 namespace OHOS::Ace::Framework {
 
 class DOMCamera final : public DOMNode {
-    DECLARE_ACE_TYPE(DOMCamera, DOMNode);
+  DECLARE_ACE_TYPE(DOMCamera, DOMNode);
 
 public:
-    DOMCamera(NodeId nodeId, const std::string& nodeName);
-    ~DOMCamera() override = default;
+  DOMCamera(NodeId nodeId, const std::string &nodeName);
+  ~DOMCamera() override = default;
 
-    RefPtr<Component> GetSpecializedComponent() override
-    {
-        return cameraComponent_;
-    }
+  RefPtr<Component> GetSpecializedComponent() override {
+    return cameraComponent_;
+  }
 
 protected:
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    bool AddSpecializedEvent(int32_t pageId, const std::string& event) override;
-    void CallSpecializedMethod(const std::string& method, const std::string& args) override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  bool AddSpecializedEvent(int32_t pageId, const std::string &event) override;
+  void CallSpecializedMethod(const std::string &method,
+                             const std::string &args) override;
 
-    TakePhotoParams GetParamFromJson(const std::string& args) const;
-    std::string GetRecorderParam(const std::string& args) const;
+  TakePhotoParams GetParamFromJson(const std::string &args) const;
+  std::string GetRecorderParam(const std::string &args) const;
 
-    static FlashType GetFlashType(const std::string& val);
-    static DevicePosition GetDevicePosition(const std::string& val);
+  static FlashType GetFlashType(const std::string &val);
+  static DevicePosition GetDevicePosition(const std::string &val);
 
 private:
-    RefPtr<CameraComponent> cameraComponent_;
+  RefPtr<CameraComponent> cameraComponent_;
 };
 
 } // namespace OHOS::Ace::Framework

@@ -23,22 +23,28 @@
 namespace OHOS {
 namespace Ace {
 struct AceExtraInputData {
-    float interpolatedX = 0.f;
-    float interpolatedY = 0.f;
-    float interpolatedDisplayX = 0.f;
-    float interpolatedDisplayY = 0.f;
-    uint64_t msSinceEpoch = 0;
+  float interpolatedX = 0.f;
+  float interpolatedY = 0.f;
+  float interpolatedDisplayX = 0.f;
+  float interpolatedDisplayY = 0.f;
+  uint64_t msSinceEpoch = 0;
 
-    AceExtraInputData() = default;
-    AceExtraInputData(float x, float y, float displayX, float displayY, const TimeStamp& time)
-        : interpolatedX(x), interpolatedY(y), interpolatedDisplayX(displayX), interpolatedDisplayY(displayY)
-    {
-        auto stamp = std::chrono::duration_cast<std::chrono::milliseconds>(time.time_since_epoch()).count();
-        msSinceEpoch = static_cast<uint64_t>(stamp);
-    }
-    static void WriteToInput(const std::shared_ptr<MMI::InputEvent>& inputEvent, AceExtraInputData &data);
-    static void ReadToTouchEvent(const std::shared_ptr<MMI::InputEvent>& inputEvent, TouchEvent& touchEvent);
-    static void InsertInterpolatePoints(const TouchEventInfo& info);
+  AceExtraInputData() = default;
+  AceExtraInputData(float x, float y, float displayX, float displayY,
+                    const TimeStamp &time)
+      : interpolatedX(x), interpolatedY(y), interpolatedDisplayX(displayX),
+        interpolatedDisplayY(displayY) {
+    auto stamp = std::chrono::duration_cast<std::chrono::milliseconds>(
+                     time.time_since_epoch())
+                     .count();
+    msSinceEpoch = static_cast<uint64_t>(stamp);
+  }
+  static void WriteToInput(const std::shared_ptr<MMI::InputEvent> &inputEvent,
+                           AceExtraInputData &data);
+  static void
+  ReadToTouchEvent(const std::shared_ptr<MMI::InputEvent> &inputEvent,
+                   TouchEvent &touchEvent);
+  static void InsertInterpolatePoints(const TouchEventInfo &info);
 };
 
 } // namespace Ace

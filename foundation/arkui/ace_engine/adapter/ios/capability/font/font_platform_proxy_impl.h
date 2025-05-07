@@ -24,12 +24,12 @@ namespace OHOS::Ace::Platform {
 
 class FontPlatformProxyImpl final : public FontPlatformInterface {
 public:
-    FontPlatformProxyImpl() = default;
-    ~FontPlatformProxyImpl() = default;
+  FontPlatformProxyImpl() = default;
+  ~FontPlatformProxyImpl() = default;
 
-    RefPtr<FontPlatform> GetFontPlatform() const override;
+  RefPtr<FontPlatform> GetFontPlatform() const override;
 
-    ACE_DISALLOW_COPY_AND_MOVE(FontPlatformProxyImpl);
+  ACE_DISALLOW_COPY_AND_MOVE(FontPlatformProxyImpl);
 };
 
 } // namespace OHOS::Ace::Platform

@@ -16,98 +16,99 @@
 #include "core/components_ng/pattern/toast/toast_layout_algorithm.h"
 
 #include "base/utils/utils.h"
-#include "core/components_ng/layout/layout_wrapper.h"
 #include "core/components/dialog/dialog_properties.h"
-#include "core/components_ng/pattern/toast/toast_view.h"
-#include "core/components_ng/pattern/toast/toast_pattern.h"
+#include "core/components_ng/layout/layout_wrapper.h"
 #include "core/components_ng/pattern/text/text_layout_algorithm.h"
 #include "core/components_ng/pattern/text/text_layout_property.h"
+#include "core/components_ng/pattern/toast/toast_pattern.h"
+#include "core/components_ng/pattern/toast/toast_view.h"
 
 namespace OHOS::Ace::NG {
-void UpdateToastAlign(int32_t& alignment)
-{
+void UpdateToastAlign(int32_t &alignment) {
+  bool isRtl = AceApplicationInfo::GetInstance().IsRightToLeft();
+  if (alignment == static_cast<int32_t>(ToastAlignment::TOP_START)) {
+    if (isRtl) {
+      alignment = static_cast<int32_t>(ToastAlignment::TOP_END);
+    }
+  } else if (alignment == static_cast<int32_t>(ToastAlignment::TOP_END)) {
+    if (isRtl) {
+      alignment = static_cast<int32_t>(ToastAlignment::TOP_START);
+    }
+  } else if (alignment == static_cast<int32_t>(ToastAlignment::CENTER_START)) {
+    if (isRtl) {
+      alignment = static_cast<int32_t>(ToastAlignment::CENTER_END);
+    }
+  } else if (alignment == static_cast<int32_t>(ToastAlignment::CENTER_END)) {
+    if (isRtl) {
+      alignment = static_cast<int32_t>(ToastAlignment::CENTER_START);
+    }
+  } else if (alignment == static_cast<int32_t>(ToastAlignment::BOTTOM_START)) {
+    if (isRtl) {
+      alignment = static_cast<int32_t>(ToastAlignment::BOTTOM_END);
+    }
+  } else if (alignment == static_cast<int32_t>(ToastAlignment::BOTTOM_END)) {
+    if (isRtl) {
+      alignment = static_cast<int32_t>(ToastAlignment::BOTTOM_START);
+    }
+  }
+}
+
+void ToastLayoutAlgorithm::Layout(LayoutWrapper *layoutWrapper) {
+  CHECK_NULL_VOID(layoutWrapper);
+  auto frameNode = layoutWrapper->GetHostNode();
+  CHECK_NULL_VOID(frameNode);
+  auto toastPattern = frameNode->GetPattern<ToastPattern>();
+  CHECK_NULL_VOID(toastPattern);
+  auto toastProperty = frameNode->GetLayoutProperty<ToastLayoutProperty>();
+  CHECK_NULL_VOID(toastProperty);
+  auto alignment = toastPattern->GetToastInfo().alignment;
+  UpdateToastAlign(alignment);
+  auto align = Alignment::ParseAlignment(alignment);
+  if (align.has_value()) {
+    toastProperty->UpdateToastAlignment(align.value());
+  } else {
+    toastProperty->ResetToastAlignment();
+  }
+  auto offset = toastPattern->GetToastInfo().offset;
+  if (offset.has_value()) {
     bool isRtl = AceApplicationInfo::GetInstance().IsRightToLeft();
-    if (alignment == static_cast<int32_t>(ToastAlignment::TOP_START)) {
-        if (isRtl) {
-            alignment = static_cast<int32_t>(ToastAlignment::TOP_END);
-        }
-    } else if (alignment == static_cast<int32_t>(ToastAlignment::TOP_END)) {
-        if (isRtl) {
-            alignment = static_cast<int32_t>(ToastAlignment::TOP_START);
-        }
-    } else if (alignment == static_cast<int32_t>(ToastAlignment::CENTER_START)) {
-        if (isRtl) {
-            alignment = static_cast<int32_t>(ToastAlignment::CENTER_END);
-        }
-    } else if (alignment == static_cast<int32_t>(ToastAlignment::CENTER_END)) {
-        if (isRtl) {
-            alignment = static_cast<int32_t>(ToastAlignment::CENTER_START);
-        }
-    } else if (alignment == static_cast<int32_t>(ToastAlignment::BOTTOM_START)) {
-        if (isRtl) {
-            alignment = static_cast<int32_t>(ToastAlignment::BOTTOM_END);
-        }
-    } else if (alignment == static_cast<int32_t>(ToastAlignment::BOTTOM_END)) {
-        if (isRtl) {
-            alignment = static_cast<int32_t>(ToastAlignment::BOTTOM_START);
-        }
-    }
+    Dimension offsetX = isRtl ? offset->GetX() * (-1) : offset->GetX();
+    offset->SetX(offsetX);
+    toastProperty->UpdateToastOffset(offset.value());
+  } else {
+    toastProperty->ResetToastOffset();
+  }
+  auto text = layoutWrapper->GetOrCreateChildByIndex(0);
+  text->Layout();
 }
 
-void ToastLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
-{
-    CHECK_NULL_VOID(layoutWrapper);
-    auto frameNode = layoutWrapper->GetHostNode();
-    CHECK_NULL_VOID(frameNode);
-    auto toastPattern = frameNode->GetPattern<ToastPattern>();
-    CHECK_NULL_VOID(toastPattern);
-    auto toastProperty = frameNode->GetLayoutProperty<ToastLayoutProperty>();
-    CHECK_NULL_VOID(toastProperty);
-    auto alignment = toastPattern->GetToastInfo().alignment;
-    UpdateToastAlign(alignment);
-    auto align = Alignment::ParseAlignment(alignment);
-    if (align.has_value()) {
-        toastProperty->UpdateToastAlignment(align.value());
-    } else {
-        toastProperty->ResetToastAlignment();
-    }
-    auto offset = toastPattern->GetToastInfo().offset;
-    if (offset.has_value()) {
-        bool isRtl = AceApplicationInfo::GetInstance().IsRightToLeft();
-        Dimension offsetX = isRtl ? offset->GetX() * (-1) : offset->GetX();
-        offset->SetX(offsetX);
-        toastProperty->UpdateToastOffset(offset.value());
-    } else {
-        toastProperty->ResetToastOffset();
-    }
-    auto text = layoutWrapper->GetOrCreateChildByIndex(0);
-    text->Layout();
+size_t GetLineCount(const RefPtr<LayoutWrapper> &textWrapper,
+                    LayoutConstraintF &layoutConstraint) {
+  textWrapper->Measure(layoutConstraint);
+  auto layoutAlgorithmWrapper = AceType::DynamicCast<LayoutAlgorithmWrapper>(
+      textWrapper->GetLayoutAlgorithm());
+  CHECK_NULL_RETURN(layoutAlgorithmWrapper, 0);
+  auto textLayoutAlgorithm = AceType::DynamicCast<TextLayoutAlgorithm>(
+      layoutAlgorithmWrapper->GetLayoutAlgorithm());
+  CHECK_NULL_RETURN(textLayoutAlgorithm, 0);
+  auto paragraph = textLayoutAlgorithm->GetSingleParagraph();
+  CHECK_NULL_RETURN(paragraph, 0);
+  auto paragLineCount = paragraph->GetLineCount();
+  return paragLineCount;
 }
 
-size_t GetLineCount(const RefPtr<LayoutWrapper>& textWrapper, LayoutConstraintF& layoutConstraint)
-{
-    textWrapper->Measure(layoutConstraint);
-    auto layoutAlgorithmWrapper = AceType::DynamicCast<LayoutAlgorithmWrapper>(textWrapper->GetLayoutAlgorithm());
-    CHECK_NULL_RETURN(layoutAlgorithmWrapper, 0);
-    auto textLayoutAlgorithm = AceType::DynamicCast<TextLayoutAlgorithm>(layoutAlgorithmWrapper->GetLayoutAlgorithm());
-    CHECK_NULL_RETURN(textLayoutAlgorithm, 0);
-    auto paragraph = textLayoutAlgorithm->GetSingleParagraph();
-    CHECK_NULL_RETURN(paragraph, 0);
-    auto paragLineCount = paragraph->GetLineCount();
-    return paragLineCount;
-}
-
-void ToastLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
-{
-    auto layoutConstraint = layoutWrapper->GetLayoutProperty()->CreateChildConstraint();
-    auto text = layoutWrapper->GetOrCreateChildByIndex(0);
-    // TextAlign should be START when lines of text are greater than 1
-    if (GetLineCount(text, layoutConstraint) > 1) {
-        auto textLayoutProp = DynamicCast<TextLayoutProperty>(text->GetLayoutProperty());
-        CHECK_NULL_VOID(textLayoutProp);
-        textLayoutProp->UpdateTextAlign(TextAlign::START);
-    }
-    text->Measure(layoutConstraint);
-    PerformMeasureSelf(layoutWrapper);
+void ToastLayoutAlgorithm::Measure(LayoutWrapper *layoutWrapper) {
+  auto layoutConstraint =
+      layoutWrapper->GetLayoutProperty()->CreateChildConstraint();
+  auto text = layoutWrapper->GetOrCreateChildByIndex(0);
+  // TextAlign should be START when lines of text are greater than 1
+  if (GetLineCount(text, layoutConstraint) > 1) {
+    auto textLayoutProp =
+        DynamicCast<TextLayoutProperty>(text->GetLayoutProperty());
+    CHECK_NULL_VOID(textLayoutProp);
+    textLayoutProp->UpdateTextAlign(TextAlign::START);
+  }
+  text->Measure(layoutConstraint);
+  PerformMeasureSelf(layoutWrapper);
 }
 } // namespace OHOS::Ace::NG

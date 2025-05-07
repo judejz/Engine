@@ -26,24 +26,27 @@ namespace Rosen {
 
 class GEAIBarShaderFilter : public GEShaderFilter {
 public:
-    GEAIBarShaderFilter(const Drawing::GEAIBarShaderFilterParams& params);
-    GEAIBarShaderFilter(const GEAIBarShaderFilter&) = delete;
-    GEAIBarShaderFilter operator=(const GEAIBarShaderFilter&) = delete;
-    ~GEAIBarShaderFilter() override = default;
+  GEAIBarShaderFilter(const Drawing::GEAIBarShaderFilterParams &params);
+  GEAIBarShaderFilter(const GEAIBarShaderFilter &) = delete;
+  GEAIBarShaderFilter operator=(const GEAIBarShaderFilter &) = delete;
+  ~GEAIBarShaderFilter() override = default;
 
-    std::shared_ptr<Drawing::Image> ProcessImage(Drawing::Canvas& canvas, const std::shared_ptr<Drawing::Image> image,
-        const Drawing::Rect& src, const Drawing::Rect& dst) override;
+  std::shared_ptr<Drawing::Image>
+  ProcessImage(Drawing::Canvas &canvas,
+               const std::shared_ptr<Drawing::Image> image,
+               const Drawing::Rect &src, const Drawing::Rect &dst) override;
 
-    const std::string GetDescription() const;
+  const std::string GetDescription() const;
 
 private:
-    float aiBarLow_;
-    float aiBarHigh_;
-    float aiBarThreshold_;
-    float aiBarOpacity_;
-    float aiBarSaturation_;
-    std::shared_ptr<Drawing::RuntimeShaderBuilder> MakeBinarizationShader(
-        float imageWidth, float imageHeight, std::shared_ptr<Drawing::ShaderEffect> imageShader);
+  float aiBarLow_;
+  float aiBarHigh_;
+  float aiBarThreshold_;
+  float aiBarOpacity_;
+  float aiBarSaturation_;
+  std::shared_ptr<Drawing::RuntimeShaderBuilder>
+  MakeBinarizationShader(float imageWidth, float imageHeight,
+                         std::shared_ptr<Drawing::ShaderEffect> imageShader);
 };
 
 } // namespace Rosen

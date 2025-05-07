@@ -27,41 +27,62 @@
 
 namespace OHOS::Ace::Platform {
 
-using CallbackSetClipboardPixmapData = std::function<void(const RefPtr<PixelMap>&)>;
-using CallbackGetClipboardPixmapData = std::function<const RefPtr<PixelMap>(void)>;
+using CallbackSetClipboardPixmapData =
+    std::function<void(const RefPtr<PixelMap> &)>;
+using CallbackGetClipboardPixmapData =
+    std::function<const RefPtr<PixelMap>(void)>;
 
 class ClipboardImpl final : public Clipboard {
 public:
-    explicit ClipboardImpl(const RefPtr<TaskExecutor>& taskExecutor) : Clipboard(taskExecutor) {}
-    ~ClipboardImpl() override = default;
+  explicit ClipboardImpl(const RefPtr<TaskExecutor> &taskExecutor)
+      : Clipboard(taskExecutor) {}
+  ~ClipboardImpl() override = default;
 
-    void SetData(
-        const std::string& data, CopyOptions copyOption = CopyOptions::InApp, bool isDragData = false) override;
-    void GetData(const std::function<void(const std::string&)>& callback, bool syncMode = false) override;
-    void SetPixelMapData(const RefPtr<PixelMap>& pixmap, CopyOptions copyOption = CopyOptions::InApp) override;
-    void GetPixelMapData(const std::function<void(const RefPtr<PixelMap>&)>& callback, bool syncMode = false) override;
-    void Clear() override;
-    void HasData(const std::function<void(bool hasData)>& callback) override;
-    void HasDataType(
-        const std::function<void(bool hasData)>& callback, const std::vector<std::string>& mimeTypes) override;
-    void RegisterCallbackSetClipboardPixmapData(CallbackSetClipboardPixmapData callback);
-    void RegisterCallbackGetClipboardPixmapData(CallbackGetClipboardPixmapData callback);
-    void AddPixelMapRecord(const RefPtr<PasteDataMix>& pasteData, const RefPtr<PixelMap>& pixmap) override;
-    void AddImageRecord(const RefPtr<PasteDataMix>& pasteData, const std::string& uri) override;
-    void AddTextRecord(const RefPtr<PasteDataMix>& pasteData, const std::string& selectedStr) override;
-    void AddSpanStringRecord(const RefPtr<PasteDataMix>& pasteData, std::vector<uint8_t>& data) override;
-    void SetData(const RefPtr<PasteDataMix>& pasteData, CopyOptions copyOption) override;
-    void GetData(const std::function<void(const std::string&, bool isLastRecord)>& textCallback,
-        const std::function<void(const RefPtr<PixelMap>&, bool isLastRecord)>& pixelMapCallback,
-        const std::function<void(const std::string&, bool isLastRecord)>& urlCallback, bool syncMode = false) override;
-    void GetSpanStringData(
-        const std::function<void(std::vector<uint8_t>&, const std::string&)>& callback, bool syncMode = false) override;
-    RefPtr<PasteDataMix> CreatePasteDataMix() override;
+  void SetData(const std::string &data,
+               CopyOptions copyOption = CopyOptions::InApp,
+               bool isDragData = false) override;
+  void GetData(const std::function<void(const std::string &)> &callback,
+               bool syncMode = false) override;
+  void SetPixelMapData(const RefPtr<PixelMap> &pixmap,
+                       CopyOptions copyOption = CopyOptions::InApp) override;
+  void
+  GetPixelMapData(const std::function<void(const RefPtr<PixelMap> &)> &callback,
+                  bool syncMode = false) override;
+  void Clear() override;
+  void HasData(const std::function<void(bool hasData)> &callback) override;
+  void HasDataType(const std::function<void(bool hasData)> &callback,
+                   const std::vector<std::string> &mimeTypes) override;
+  void RegisterCallbackSetClipboardPixmapData(
+      CallbackSetClipboardPixmapData callback);
+  void RegisterCallbackGetClipboardPixmapData(
+      CallbackGetClipboardPixmapData callback);
+  void AddPixelMapRecord(const RefPtr<PasteDataMix> &pasteData,
+                         const RefPtr<PixelMap> &pixmap) override;
+  void AddImageRecord(const RefPtr<PasteDataMix> &pasteData,
+                      const std::string &uri) override;
+  void AddTextRecord(const RefPtr<PasteDataMix> &pasteData,
+                     const std::string &selectedStr) override;
+  void AddSpanStringRecord(const RefPtr<PasteDataMix> &pasteData,
+                           std::vector<uint8_t> &data) override;
+  void SetData(const RefPtr<PasteDataMix> &pasteData,
+               CopyOptions copyOption) override;
+  void GetData(const std::function<void(const std::string &, bool isLastRecord)>
+                   &textCallback,
+               const std::function<void(const RefPtr<PixelMap> &,
+                                        bool isLastRecord)> &pixelMapCallback,
+               const std::function<void(const std::string &, bool isLastRecord)>
+                   &urlCallback,
+               bool syncMode = false) override;
+  void GetSpanStringData(
+      const std::function<void(std::vector<uint8_t> &, const std::string &)>
+          &callback,
+      bool syncMode = false) override;
+  RefPtr<PasteDataMix> CreatePasteDataMix() override;
 
 private:
-    CallbackSetClipboardPixmapData callbackSetClipboardPixmapData_;
-    CallbackGetClipboardPixmapData callbackGetClipboardPixmapData_;
-    ACE_DISALLOW_COPY_AND_MOVE(ClipboardImpl);
+  CallbackSetClipboardPixmapData callbackSetClipboardPixmapData_;
+  CallbackGetClipboardPixmapData callbackGetClipboardPixmapData_;
+  ACE_DISALLOW_COPY_AND_MOVE(ClipboardImpl);
 };
 } // namespace OHOS::Ace::Platform
 

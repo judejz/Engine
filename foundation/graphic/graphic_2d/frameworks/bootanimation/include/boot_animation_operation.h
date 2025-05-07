@@ -28,60 +28,61 @@
 #include "render_context_factory.h"
 #include "rs_surface_factory.h"
 #endif
+#include "util.h"
 #include <render_context/render_context.h>
 #include <ui/rs_display_node.h>
 #include <ui/rs_surface_extractor.h>
-#include "util.h"
 
 namespace OHOS {
 class BootAnimationOperation {
 public:
-    BootAnimationOperation() = default;
+  BootAnimationOperation() = default;
 
-    virtual ~BootAnimationOperation();
+  virtual ~BootAnimationOperation();
 
-    void Init(const BootAnimationConfig& config, int32_t width, int32_t height, int32_t duration);
+  void Init(const BootAnimationConfig &config, int32_t width, int32_t height,
+            int32_t duration);
 
-    void SetSoundEnable(bool isEnabled);
+  void SetSoundEnable(bool isEnabled);
 
-    std::thread& GetThread();
-
-private:
-    void StartEventHandler(const BootAnimationConfig& config);
-    bool IsBootVideoEnabled(const BootAnimationConfig& config);
-    bool InitRsDisplayNode();
-    bool InitRsSurfaceNode(int32_t degree);
-    bool InitRsSurface();
-    void PlayVideo(const std::string& path);
-    void PlayPicture(const std::string& path);
-    void PlaySound(const std::string& path);
-    void StopBootAnimation();
+  std::thread &GetThread();
 
 private:
-    bool isSoundEnabled_ = true;
-    int32_t windowWidth_;
-    int32_t windowHeight_;
-    int32_t duration_;
-    Rosen::ScreenId currentScreenId_;
-    OHOS::BootAnimationCallback callback_;
+  void StartEventHandler(const BootAnimationConfig &config);
+  bool IsBootVideoEnabled(const BootAnimationConfig &config);
+  bool InitRsDisplayNode();
+  bool InitRsSurfaceNode(int32_t degree);
+  bool InitRsSurface();
+  void PlayVideo(const std::string &path);
+  void PlayPicture(const std::string &path);
+  void PlaySound(const std::string &path);
+  void StopBootAnimation();
 
-    std::mutex eventMutex_;
-    std::thread eventThread_;
-    std::condition_variable eventCon_;
+private:
+  bool isSoundEnabled_ = true;
+  int32_t windowWidth_;
+  int32_t windowHeight_;
+  int32_t duration_;
+  Rosen::ScreenId currentScreenId_;
+  OHOS::BootAnimationCallback callback_;
+
+  std::mutex eventMutex_;
+  std::thread eventThread_;
+  std::condition_variable eventCon_;
 
 #ifdef NEW_RENDER_CONTEXT
-    std::shared_ptr<OHOS::Rosen::RSRenderSurface> rsSurface_;
+  std::shared_ptr<OHOS::Rosen::RSRenderSurface> rsSurface_;
 #endif
-    std::shared_ptr<OHOS::Rosen::RSSurface> rsSurface_;
-    std::shared_ptr<OHOS::Rosen::RSDisplayNode> rsDisplayNode_;
-    std::shared_ptr<OHOS::Rosen::RSSurfaceNode> rsSurfaceNode_;
+  std::shared_ptr<OHOS::Rosen::RSSurface> rsSurface_;
+  std::shared_ptr<OHOS::Rosen::RSDisplayNode> rsDisplayNode_;
+  std::shared_ptr<OHOS::Rosen::RSSurfaceNode> rsSurfaceNode_;
 
-    std::shared_ptr<OHOS::AppExecFwk::EventRunner> runner_;
-    std::shared_ptr<OHOS::AppExecFwk::EventHandler> mainHandler_;
+  std::shared_ptr<OHOS::AppExecFwk::EventRunner> runner_;
+  std::shared_ptr<OHOS::AppExecFwk::EventHandler> mainHandler_;
 
-    std::shared_ptr<BootPlayer> picPlayer_;
-    std::shared_ptr<BootPlayer> soundPlayer_;
-    std::shared_ptr<BootPlayer> videoPlayer_;
+  std::shared_ptr<BootPlayer> picPlayer_;
+  std::shared_ptr<BootPlayer> soundPlayer_;
+  std::shared_ptr<BootPlayer> videoPlayer_;
 };
 } // namespace OHOS
 

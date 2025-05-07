@@ -19,19 +19,19 @@
 namespace OHOS::Ace {
 class HttpConstant {
 public:
-    static const int ERROR = -1;
-    static const int TIME_OUT = 30000;
-    static const int BUFFER_SIZE = 8192;
-    inline static const std::string URL_PARAM_SEPARATOR = "?";
-    inline static const std::string URL_PARAM_DELIMITER = "&";
-    inline static const std::string HTTP_METHOD_GET = "GET";
-    inline static const std::string HTTP_METHOD_HEAD = "HEAD";
-    inline static const std::string HTTP_METHOD_OPTIONS = "OPTIONS";
-    inline static const std::string HTTP_METHOD_TRACE = "TRACE";
-    inline static const std::string HTTP_METHOD_DELETE = "DELETE";
-    inline static const std::string HTTP_METHOD_CONNECT = "CONNECT";
-    inline static const std::string HTTP_METHOD_POST = "POST";
-    inline static const std::string HTTP_METHOD_PUT = "PUT";
+  static const int ERROR = -1;
+  static const int TIME_OUT = 30000;
+  static const int BUFFER_SIZE = 8192;
+  inline static const std::string URL_PARAM_SEPARATOR = "?";
+  inline static const std::string URL_PARAM_DELIMITER = "&";
+  inline static const std::string HTTP_METHOD_GET = "GET";
+  inline static const std::string HTTP_METHOD_HEAD = "HEAD";
+  inline static const std::string HTTP_METHOD_OPTIONS = "OPTIONS";
+  inline static const std::string HTTP_METHOD_TRACE = "TRACE";
+  inline static const std::string HTTP_METHOD_DELETE = "DELETE";
+  inline static const std::string HTTP_METHOD_CONNECT = "CONNECT";
+  inline static const std::string HTTP_METHOD_POST = "POST";
+  inline static const std::string HTTP_METHOD_PUT = "PUT";
 };
 } // namespace OHOS::Ace
 

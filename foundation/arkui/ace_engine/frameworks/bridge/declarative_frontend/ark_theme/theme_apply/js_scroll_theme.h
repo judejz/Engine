@@ -22,16 +22,16 @@
 namespace OHOS::Ace::Framework {
 class JSScrollTheme {
 public:
-    static void ApplyTheme()
-    {
-        auto themeColors = JSThemeUtils::GetThemeColors();
-        if (!themeColors) {
-            // no need to apply custom theme colors
-            return;
-        }
-
-        ScrollModel::GetInstance()->SetScrollBarColor(themeColors->CompFocusedTertiary());
+  static void ApplyTheme() {
+    auto themeColors = JSThemeUtils::GetThemeColors();
+    if (!themeColors) {
+      // no need to apply custom theme colors
+      return;
     }
+
+    ScrollModel::GetInstance()->SetScrollBarColor(
+        themeColors->CompFocusedTertiary());
+  }
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_THEME_JS_INDEXER_THEME_H

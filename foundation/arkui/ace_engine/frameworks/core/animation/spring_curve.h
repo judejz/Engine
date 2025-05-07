@@ -22,69 +22,58 @@
 namespace OHOS::Ace {
 
 class ACE_EXPORT SpringCurve : public Curve {
-    DECLARE_ACE_TYPE(SpringCurve, Curve);
+  DECLARE_ACE_TYPE(SpringCurve, Curve);
 
 public:
-    SpringCurve(float velocity, float mass, float stiffness, float damping);
-    ~SpringCurve() override = default;
+  SpringCurve(float velocity, float mass, float stiffness, float damping);
+  ~SpringCurve() override = default;
 
-    float MoveInternal(float time) override;
-    const std::string ToString() override;
+  float MoveInternal(float time) override;
+  const std::string ToString() override;
 
-    void UpdateVelocity(float velocity)
-    {
-        velocity_ = velocity;
-        SetEndPosition(1.0f, velocity_);
-    }
+  void UpdateVelocity(float velocity) {
+    velocity_ = velocity;
+    SetEndPosition(1.0f, velocity_);
+  }
 
-    float GetCurrentVelocity() const
-    {
-        return velocity_;
-    }
+  float GetCurrentVelocity() const { return velocity_; }
 
-    float GetMass() const
-    {
-        return mass_;
-    }
+  float GetMass() const { return mass_; }
 
-    float GetStiffness() const
-    {
-        return stiffness_;
-    }
+  float GetStiffness() const { return stiffness_; }
 
-    float GetDamping() const
-    {
-        return damping_;
+  float GetDamping() const { return damping_; }
+  bool IsEqual(const RefPtr<Curve> &curve) const override {
+    auto other = DynamicCast<SpringCurve>(curve);
+    if (!other) {
+      return false;
     }
-    bool IsEqual(const RefPtr<Curve>& curve) const override
-    {
-        auto other = DynamicCast<SpringCurve>(curve);
-        if (!other) {
-            return false;
-        }
-        return NearEqual(other->GetCurrentVelocity(), velocity_) && NearEqual(other->GetMass(), mass_) &&
-               NearEqual(other->GetStiffness(), stiffness_) && NearEqual(other->GetDamping(), damping_);
-    }
+    return NearEqual(other->GetCurrentVelocity(), velocity_) &&
+           NearEqual(other->GetMass(), mass_) &&
+           NearEqual(other->GetStiffness(), stiffness_) &&
+           NearEqual(other->GetDamping(), damping_);
+  }
 
 private:
-    void SetEndPosition(float endPosition, float startVelocity);
-    void InitEstimateDuration();
+  void SetEndPosition(float endPosition, float startVelocity);
+  void InitEstimateDuration();
 
-    float estimateDuration_ = 1.0f;
-    float startPosition_ = 0.0f;
-    float endPosition_ = 0.0f;
-    float currentVelocity_ = 0.0f;
-    float currentPosition_ = 0.0f;
-    float velocityThreshold_ = 0.001f;
-    float valueThreshold_ = 0.001f;
-    float velocity_ = 0.0f;
-    float mass_ = 0.0f;
-    float stiffness_ = 0.0f;
-    float damping_ = 0.0f;
-    RefPtr<SpringProperty> property_; // Contain: mass & stiffness & damping
-    RefPtr<SpringModel> solution_;    // Maybe: CriticalDamped or Overdamped or Underdamped
+  float estimateDuration_ = 1.0f;
+  float startPosition_ = 0.0f;
+  float endPosition_ = 0.0f;
+  float currentVelocity_ = 0.0f;
+  float currentPosition_ = 0.0f;
+  float velocityThreshold_ = 0.001f;
+  float valueThreshold_ = 0.001f;
+  float velocity_ = 0.0f;
+  float mass_ = 0.0f;
+  float stiffness_ = 0.0f;
+  float damping_ = 0.0f;
+  RefPtr<SpringProperty> property_; // Contain: mass & stiffness & damping
+  RefPtr<SpringModel>
+      solution_; // Maybe: CriticalDamped or Overdamped or Underdamped
 
-    friend class NativeCurveHelper;
+  friend class NativeCurveHelper;
 };
 
 } // namespace OHOS::Ace

@@ -22,35 +22,33 @@
 
 namespace OHOS::Ace::NG {
 class MockPipelineContext : public PipelineContext {
-    DECLARE_ACE_TYPE(MockPipelineContext, PipelineContext);
+  DECLARE_ACE_TYPE(MockPipelineContext, PipelineContext);
 
 public:
-    MockPipelineContext() = default;
-    ~MockPipelineContext() override = default;
+  MockPipelineContext() = default;
+  ~MockPipelineContext() override = default;
 
-    static void SetUp();
-    static void TearDown();
-    static void SetCurrentWindowRect(Rect rect);
-    static RefPtr<MockPipelineContext> GetCurrent();
-    void SetRootSize(double rootWidth, double rootHeight);
+  static void SetUp();
+  static void TearDown();
+  static void SetCurrentWindowRect(Rect rect);
+  static RefPtr<MockPipelineContext> GetCurrent();
+  void SetRootSize(double rootWidth, double rootHeight);
 
-    MOCK_CONST_METHOD0(GetSafeAreaWithoutProcess, SafeAreaInsets());
-    MOCK_METHOD(void, FlushUITasks, (bool triggeredByImplicitAnimation), (override));
-    MOCK_METHOD(float, GetFontScale, ());
-    MOCK_METHOD(SafeAreaInsets, GetSafeArea, (), (const));
+  MOCK_CONST_METHOD0(GetSafeAreaWithoutProcess, SafeAreaInsets());
+  MOCK_METHOD(void, FlushUITasks, (bool triggeredByImplicitAnimation),
+              (override));
+  MOCK_METHOD(float, GetFontScale, ());
+  MOCK_METHOD(SafeAreaInsets, GetSafeArea, (), (const));
 
-    bool GetIsDeclarative() const override
-    {
-        return isDeclarative_;
-    }
+  bool GetIsDeclarative() const override { return isDeclarative_; }
 
-    static RefPtr<MockPipelineContext> pipeline_;
+  static RefPtr<MockPipelineContext> pipeline_;
 
 protected:
-    float fontScale_ = 1.0f;
-    bool isDeclarative_ = false;
-    double dipScale_ = 1.0;
-    RefPtr<TaskExecutor> taskExecutor_;
+  float fontScale_ = 1.0f;
+  bool isDeclarative_ = false;
+  double dipScale_ = 1.0;
+  RefPtr<TaskExecutor> taskExecutor_;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_PIPELINE_CONTEXT_H

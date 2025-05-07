@@ -21,16 +21,16 @@
 
 namespace OHOS::Ace::NG {
 class MenuWrapperLayoutAlgorithm : public LayoutAlgorithm {
-    DECLARE_ACE_TYPE(MenuWrapperLayoutAlgorithm, LayoutAlgorithm)
+  DECLARE_ACE_TYPE(MenuWrapperLayoutAlgorithm, LayoutAlgorithm)
 public:
-    MenuWrapperLayoutAlgorithm() = default;
-    ~MenuWrapperLayoutAlgorithm() override = default;
+  MenuWrapperLayoutAlgorithm() = default;
+  ~MenuWrapperLayoutAlgorithm() override = default;
 
-    void Measure(LayoutWrapper* layoutWrapper) override;
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  void Measure(LayoutWrapper *layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(MenuWrapperLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(MenuWrapperLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 

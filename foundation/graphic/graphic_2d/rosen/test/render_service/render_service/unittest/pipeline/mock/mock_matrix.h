@@ -24,11 +24,11 @@ namespace Rosen {
 namespace Mock {
 class MatrixMock : public Drawing::Matrix {
 public:
-    MatrixMock();
-    ~MatrixMock() override;
-    static MatrixMock* GetInstance();
+  MatrixMock();
+  ~MatrixMock() override;
+  static MatrixMock *GetInstance();
 
-    MOCK_METHOD1(GetMinMaxScales, bool(Drawing::scalar));
+  MOCK_METHOD1(GetMinMaxScales, bool(Drawing::scalar));
 };
 } // namespace Mock
 } // namespace Rosen

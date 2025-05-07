@@ -14,10 +14,10 @@
  */
 
 #include "text_blob_builder_fuzzer.h"
-#include <cstddef>
-#include <cstdint>
 #include "get_object.h"
 #include "text/text_blob_builder.h"
+#include <cstddef>
+#include <cstdint>
 
 namespace OHOS {
 namespace Rosen {
@@ -26,49 +26,46 @@ constexpr size_t MAX_SIZE = 5000;
 }
 namespace Drawing {
 
-bool TextBlobBuilderFuzzTest001(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+bool TextBlobBuilderFuzzTest001(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    TextBlobBuilder builder;
-    Font font;
-    int count = 9;
-    builder.AllocRunPos(font, count, nullptr);
-    builder.Make();
-    return true;
+  TextBlobBuilder builder;
+  Font font;
+  int count = 9;
+  builder.AllocRunPos(font, count, nullptr);
+  builder.Make();
+  return true;
 }
 
-bool TextBlobBuilderFuzzTest002(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+bool TextBlobBuilderFuzzTest002(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    TextBlobBuilder builder;
-    Font font;
-    int count = GetObject<int>() % MAX_SIZE;
-    builder.AllocRunRSXform(font, count);
-    return true;
+  TextBlobBuilder builder;
+  Font font;
+  int count = GetObject<int>() % MAX_SIZE;
+  builder.AllocRunRSXform(font, count);
+  return true;
 }
 } // namespace Drawing
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::Drawing::TextBlobBuilderFuzzTest001(data, size);
-    OHOS::Rosen::Drawing::TextBlobBuilderFuzzTest002(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::Drawing::TextBlobBuilderFuzzTest001(data, size);
+  OHOS::Rosen::Drawing::TextBlobBuilderFuzzTest002(data, size);
+  return 0;
 }

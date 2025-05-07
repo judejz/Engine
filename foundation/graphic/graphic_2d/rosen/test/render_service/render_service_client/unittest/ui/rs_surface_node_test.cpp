@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
-#include "ui/rs_surface_node.h"
 #include "limit_number.h"
+#include "ui/rs_surface_node.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -25,14 +25,17 @@ static constexpr uint32_t THIRD_COLOR_VALUE = 0x32aadd;
 namespace OHOS::Rosen {
 class RSSurfaceNodeTest : public testing::Test {
 public:
-    constexpr static float floatData[] = {
-        0.0f, 485.44f, -34.4f,
-        std::numeric_limits<float>::max(), std::numeric_limits<float>::min(),
-        };
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  constexpr static float floatData[] = {
+      0.0f,
+      485.44f,
+      -34.4f,
+      std::numeric_limits<float>::max(),
+      std::numeric_limits<float>::min(),
+  };
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSSurfaceNodeTest::SetUpTestCase() {}
@@ -45,14 +48,13 @@ void RSSurfaceNodeTest::TearDown() {}
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSSurfaceNodeTest, CreateNodeInRenderThread001, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
+HWTEST_F(RSSurfaceNodeTest, CreateNodeInRenderThread001, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
 
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    ASSERT_TRUE(surfaceNode != nullptr);
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  ASSERT_TRUE(surfaceNode != nullptr);
 
-    surfaceNode->CreateNodeInRenderThread();
+  surfaceNode->CreateNodeInRenderThread();
 }
 
 /**
@@ -60,17 +62,15 @@ HWTEST_F(RSSurfaceNodeTest, CreateNodeInRenderThread001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSSurfaceNodeTest, SetBufferAvailableCallback001, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
+HWTEST_F(RSSurfaceNodeTest, SetBufferAvailableCallback001, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
 
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    ASSERT_TRUE(surfaceNode != nullptr);
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  ASSERT_TRUE(surfaceNode != nullptr);
 
-    bool isSuccess = surfaceNode->SetBufferAvailableCallback([]() {
-        std::cout << "SetBufferAvailableCallback" << std::endl;
-    });
-    ASSERT_TRUE(isSuccess);
+  bool isSuccess = surfaceNode->SetBufferAvailableCallback(
+      []() { std::cout << "SetBufferAvailableCallback" << std::endl; });
+  ASSERT_TRUE(isSuccess);
 }
 
 /**
@@ -78,17 +78,17 @@ HWTEST_F(RSSurfaceNodeTest, SetBufferAvailableCallback001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSSurfaceNodeTest, SetandGetBounds001, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetBounds(TestSrc::limitNumber::floatLimit[0], TestSrc::limitNumber::floatLimit[1],
-        TestSrc::limitNumber::floatLimit[2], TestSrc::limitNumber::floatLimit[3]);
-    auto bounds = surfaceNode->GetStagingProperties().GetBounds();
-    EXPECT_TRUE(ROSEN_EQ(bounds.x_, TestSrc::limitNumber::floatLimit[0]));
-    EXPECT_TRUE(ROSEN_EQ(bounds.y_, TestSrc::limitNumber::floatLimit[1]));
-    EXPECT_TRUE(ROSEN_EQ(bounds.z_, TestSrc::limitNumber::floatLimit[2]));
-    EXPECT_TRUE(ROSEN_EQ(bounds.w_, TestSrc::limitNumber::floatLimit[3]));
+HWTEST_F(RSSurfaceNodeTest, SetandGetBounds001, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetBounds(
+      TestSrc::limitNumber::floatLimit[0], TestSrc::limitNumber::floatLimit[1],
+      TestSrc::limitNumber::floatLimit[2], TestSrc::limitNumber::floatLimit[3]);
+  auto bounds = surfaceNode->GetStagingProperties().GetBounds();
+  EXPECT_TRUE(ROSEN_EQ(bounds.x_, TestSrc::limitNumber::floatLimit[0]));
+  EXPECT_TRUE(ROSEN_EQ(bounds.y_, TestSrc::limitNumber::floatLimit[1]));
+  EXPECT_TRUE(ROSEN_EQ(bounds.z_, TestSrc::limitNumber::floatLimit[2]));
+  EXPECT_TRUE(ROSEN_EQ(bounds.w_, TestSrc::limitNumber::floatLimit[3]));
 }
 
 /**
@@ -96,17 +96,17 @@ HWTEST_F(RSSurfaceNodeTest, SetandGetBounds001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSSurfaceNodeTest, SetandGetBounds002, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetBounds(TestSrc::limitNumber::floatLimit[3], TestSrc::limitNumber::floatLimit[1],
-        TestSrc::limitNumber::floatLimit[2], TestSrc::limitNumber::floatLimit[0]);
-    auto bounds = surfaceNode->GetStagingProperties().GetBounds();
-    EXPECT_TRUE(ROSEN_EQ(bounds.x_, TestSrc::limitNumber::floatLimit[3]));
-    EXPECT_TRUE(ROSEN_EQ(bounds.y_, TestSrc::limitNumber::floatLimit[1]));
-    EXPECT_TRUE(ROSEN_EQ(bounds.z_, TestSrc::limitNumber::floatLimit[2]));
-    EXPECT_TRUE(ROSEN_EQ(bounds.w_, TestSrc::limitNumber::floatLimit[0]));
+HWTEST_F(RSSurfaceNodeTest, SetandGetBounds002, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetBounds(
+      TestSrc::limitNumber::floatLimit[3], TestSrc::limitNumber::floatLimit[1],
+      TestSrc::limitNumber::floatLimit[2], TestSrc::limitNumber::floatLimit[0]);
+  auto bounds = surfaceNode->GetStagingProperties().GetBounds();
+  EXPECT_TRUE(ROSEN_EQ(bounds.x_, TestSrc::limitNumber::floatLimit[3]));
+  EXPECT_TRUE(ROSEN_EQ(bounds.y_, TestSrc::limitNumber::floatLimit[1]));
+  EXPECT_TRUE(ROSEN_EQ(bounds.z_, TestSrc::limitNumber::floatLimit[2]));
+  EXPECT_TRUE(ROSEN_EQ(bounds.w_, TestSrc::limitNumber::floatLimit[0]));
 }
 
 /**
@@ -114,17 +114,17 @@ HWTEST_F(RSSurfaceNodeTest, SetandGetBounds002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSSurfaceNodeTest, SetandGetBounds003, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetBounds(TestSrc::limitNumber::floatLimit[3], TestSrc::limitNumber::floatLimit[2],
-        TestSrc::limitNumber::floatLimit[1], TestSrc::limitNumber::floatLimit[0]);
-    auto bounds = surfaceNode->GetStagingProperties().GetBounds();
-    EXPECT_TRUE(ROSEN_EQ(bounds.x_, TestSrc::limitNumber::floatLimit[3]));
-    EXPECT_TRUE(ROSEN_EQ(bounds.y_, TestSrc::limitNumber::floatLimit[2]));
-    EXPECT_TRUE(ROSEN_EQ(bounds.z_, TestSrc::limitNumber::floatLimit[1]));
-    EXPECT_TRUE(ROSEN_EQ(bounds.w_, TestSrc::limitNumber::floatLimit[0]));
+HWTEST_F(RSSurfaceNodeTest, SetandGetBounds003, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetBounds(
+      TestSrc::limitNumber::floatLimit[3], TestSrc::limitNumber::floatLimit[2],
+      TestSrc::limitNumber::floatLimit[1], TestSrc::limitNumber::floatLimit[0]);
+  auto bounds = surfaceNode->GetStagingProperties().GetBounds();
+  EXPECT_TRUE(ROSEN_EQ(bounds.x_, TestSrc::limitNumber::floatLimit[3]));
+  EXPECT_TRUE(ROSEN_EQ(bounds.y_, TestSrc::limitNumber::floatLimit[2]));
+  EXPECT_TRUE(ROSEN_EQ(bounds.z_, TestSrc::limitNumber::floatLimit[1]));
+  EXPECT_TRUE(ROSEN_EQ(bounds.w_, TestSrc::limitNumber::floatLimit[0]));
 }
 
 /**
@@ -132,18 +132,18 @@ HWTEST_F(RSSurfaceNodeTest, SetandGetBounds003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSSurfaceNodeTest, SetandGetBounds004, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    Vector4f quaternion(TestSrc::limitNumber::floatLimit[0], TestSrc::limitNumber::floatLimit[1],
-        TestSrc::limitNumber::floatLimit[2], TestSrc::limitNumber::floatLimit[3]);
-    surfaceNode->SetBounds(quaternion);
-    auto bounds = surfaceNode->GetStagingProperties().GetBounds();
-    EXPECT_TRUE(ROSEN_EQ(bounds.x_, TestSrc::limitNumber::floatLimit[0]));
-    EXPECT_TRUE(ROSEN_EQ(bounds.y_, TestSrc::limitNumber::floatLimit[1]));
-    EXPECT_TRUE(ROSEN_EQ(bounds.z_, TestSrc::limitNumber::floatLimit[2]));
-    EXPECT_TRUE(ROSEN_EQ(bounds.w_, TestSrc::limitNumber::floatLimit[3]));
+HWTEST_F(RSSurfaceNodeTest, SetandGetBounds004, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  Vector4f quaternion(
+      TestSrc::limitNumber::floatLimit[0], TestSrc::limitNumber::floatLimit[1],
+      TestSrc::limitNumber::floatLimit[2], TestSrc::limitNumber::floatLimit[3]);
+  surfaceNode->SetBounds(quaternion);
+  auto bounds = surfaceNode->GetStagingProperties().GetBounds();
+  EXPECT_TRUE(ROSEN_EQ(bounds.x_, TestSrc::limitNumber::floatLimit[0]));
+  EXPECT_TRUE(ROSEN_EQ(bounds.y_, TestSrc::limitNumber::floatLimit[1]));
+  EXPECT_TRUE(ROSEN_EQ(bounds.z_, TestSrc::limitNumber::floatLimit[2]));
+  EXPECT_TRUE(ROSEN_EQ(bounds.w_, TestSrc::limitNumber::floatLimit[3]));
 }
 
 /**
@@ -151,18 +151,18 @@ HWTEST_F(RSSurfaceNodeTest, SetandGetBounds004, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSSurfaceNodeTest, SetandGetBounds005, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    Vector4f quaternion(TestSrc::limitNumber::floatLimit[3], TestSrc::limitNumber::floatLimit[1],
-        TestSrc::limitNumber::floatLimit[2], TestSrc::limitNumber::floatLimit[0]);
-    surfaceNode->SetBounds(quaternion);
-    auto bounds = surfaceNode->GetStagingProperties().GetBounds();
-    EXPECT_TRUE(ROSEN_EQ(bounds.x_, TestSrc::limitNumber::floatLimit[3]));
-    EXPECT_TRUE(ROSEN_EQ(bounds.y_, TestSrc::limitNumber::floatLimit[1]));
-    EXPECT_TRUE(ROSEN_EQ(bounds.z_, TestSrc::limitNumber::floatLimit[2]));
-    EXPECT_TRUE(ROSEN_EQ(bounds.w_, TestSrc::limitNumber::floatLimit[0]));
+HWTEST_F(RSSurfaceNodeTest, SetandGetBounds005, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  Vector4f quaternion(
+      TestSrc::limitNumber::floatLimit[3], TestSrc::limitNumber::floatLimit[1],
+      TestSrc::limitNumber::floatLimit[2], TestSrc::limitNumber::floatLimit[0]);
+  surfaceNode->SetBounds(quaternion);
+  auto bounds = surfaceNode->GetStagingProperties().GetBounds();
+  EXPECT_TRUE(ROSEN_EQ(bounds.x_, TestSrc::limitNumber::floatLimit[3]));
+  EXPECT_TRUE(ROSEN_EQ(bounds.y_, TestSrc::limitNumber::floatLimit[1]));
+  EXPECT_TRUE(ROSEN_EQ(bounds.z_, TestSrc::limitNumber::floatLimit[2]));
+  EXPECT_TRUE(ROSEN_EQ(bounds.w_, TestSrc::limitNumber::floatLimit[0]));
 }
 
 /**
@@ -170,18 +170,18 @@ HWTEST_F(RSSurfaceNodeTest, SetandGetBounds005, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSSurfaceNodeTest, SetandGetBounds006, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    Vector4f quaternion(TestSrc::limitNumber::floatLimit[3], TestSrc::limitNumber::floatLimit[2],
-        TestSrc::limitNumber::floatLimit[1], TestSrc::limitNumber::floatLimit[0]);
-    surfaceNode->SetBounds(quaternion);
-    auto bounds = surfaceNode->GetStagingProperties().GetBounds();
-    EXPECT_TRUE(ROSEN_EQ(bounds.x_, TestSrc::limitNumber::floatLimit[3]));
-    EXPECT_TRUE(ROSEN_EQ(bounds.y_, TestSrc::limitNumber::floatLimit[2]));
-    EXPECT_TRUE(ROSEN_EQ(bounds.z_, TestSrc::limitNumber::floatLimit[1]));
-    EXPECT_TRUE(ROSEN_EQ(bounds.w_, TestSrc::limitNumber::floatLimit[0]));
+HWTEST_F(RSSurfaceNodeTest, SetandGetBounds006, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  Vector4f quaternion(
+      TestSrc::limitNumber::floatLimit[3], TestSrc::limitNumber::floatLimit[2],
+      TestSrc::limitNumber::floatLimit[1], TestSrc::limitNumber::floatLimit[0]);
+  surfaceNode->SetBounds(quaternion);
+  auto bounds = surfaceNode->GetStagingProperties().GetBounds();
+  EXPECT_TRUE(ROSEN_EQ(bounds.x_, TestSrc::limitNumber::floatLimit[3]));
+  EXPECT_TRUE(ROSEN_EQ(bounds.y_, TestSrc::limitNumber::floatLimit[2]));
+  EXPECT_TRUE(ROSEN_EQ(bounds.z_, TestSrc::limitNumber::floatLimit[1]));
+  EXPECT_TRUE(ROSEN_EQ(bounds.w_, TestSrc::limitNumber::floatLimit[0]));
 }
 
 /**
@@ -189,13 +189,12 @@ HWTEST_F(RSSurfaceNodeTest, SetandGetBounds006, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSSurfaceNodeTest, SetandGetBoundsWidth001, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetBoundsWidth(TestSrc::limitNumber::floatLimit[1]);
-    auto bounds = surfaceNode->GetStagingProperties().GetBounds();
-    EXPECT_TRUE(ROSEN_EQ(bounds.z_, TestSrc::limitNumber::floatLimit[1]));
+HWTEST_F(RSSurfaceNodeTest, SetandGetBoundsWidth001, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetBoundsWidth(TestSrc::limitNumber::floatLimit[1]);
+  auto bounds = surfaceNode->GetStagingProperties().GetBounds();
+  EXPECT_TRUE(ROSEN_EQ(bounds.z_, TestSrc::limitNumber::floatLimit[1]));
 }
 
 /**
@@ -203,13 +202,12 @@ HWTEST_F(RSSurfaceNodeTest, SetandGetBoundsWidth001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSSurfaceNodeTest, SetandGetBoundsWidth002, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetBoundsWidth(TestSrc::limitNumber::floatLimit[2]);
-    auto bounds = surfaceNode->GetStagingProperties().GetBounds();
-    EXPECT_TRUE(ROSEN_EQ(bounds.z_, TestSrc::limitNumber::floatLimit[2]));
+HWTEST_F(RSSurfaceNodeTest, SetandGetBoundsWidth002, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetBoundsWidth(TestSrc::limitNumber::floatLimit[2]);
+  auto bounds = surfaceNode->GetStagingProperties().GetBounds();
+  EXPECT_TRUE(ROSEN_EQ(bounds.z_, TestSrc::limitNumber::floatLimit[2]));
 }
 
 /**
@@ -217,13 +215,12 @@ HWTEST_F(RSSurfaceNodeTest, SetandGetBoundsWidth002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSSurfaceNodeTest, SetandGetBoundsWidth003, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetBoundsWidth(TestSrc::limitNumber::floatLimit[3]);
-    auto bounds = surfaceNode->GetStagingProperties().GetBounds();
-    EXPECT_TRUE(ROSEN_EQ(bounds.z_, TestSrc::limitNumber::floatLimit[3]));
+HWTEST_F(RSSurfaceNodeTest, SetandGetBoundsWidth003, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetBoundsWidth(TestSrc::limitNumber::floatLimit[3]);
+  auto bounds = surfaceNode->GetStagingProperties().GetBounds();
+  EXPECT_TRUE(ROSEN_EQ(bounds.z_, TestSrc::limitNumber::floatLimit[3]));
 }
 
 /**
@@ -231,13 +228,12 @@ HWTEST_F(RSSurfaceNodeTest, SetandGetBoundsWidth003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSSurfaceNodeTest, SetandGetBoundsWidth004, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetBoundsWidth(TestSrc::limitNumber::floatLimit[4]);
-    auto bounds = surfaceNode->GetStagingProperties().GetBounds();
-    EXPECT_TRUE(ROSEN_EQ(bounds.z_, TestSrc::limitNumber::floatLimit[4]));
+HWTEST_F(RSSurfaceNodeTest, SetandGetBoundsWidth004, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetBoundsWidth(TestSrc::limitNumber::floatLimit[4]);
+  auto bounds = surfaceNode->GetStagingProperties().GetBounds();
+  EXPECT_TRUE(ROSEN_EQ(bounds.z_, TestSrc::limitNumber::floatLimit[4]));
 }
 
 /**
@@ -245,13 +241,12 @@ HWTEST_F(RSSurfaceNodeTest, SetandGetBoundsWidth004, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSSurfaceNodeTest, SetandGetBoundsWidth005, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetBoundsWidth(TestSrc::limitNumber::floatLimit[0]);
-    auto bounds = surfaceNode->GetStagingProperties().GetBounds();
-    EXPECT_TRUE(ROSEN_EQ(bounds.z_, TestSrc::limitNumber::floatLimit[0]));
+HWTEST_F(RSSurfaceNodeTest, SetandGetBoundsWidth005, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetBoundsWidth(TestSrc::limitNumber::floatLimit[0]);
+  auto bounds = surfaceNode->GetStagingProperties().GetBounds();
+  EXPECT_TRUE(ROSEN_EQ(bounds.z_, TestSrc::limitNumber::floatLimit[0]));
 }
 
 /**
@@ -259,13 +254,12 @@ HWTEST_F(RSSurfaceNodeTest, SetandGetBoundsWidth005, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSSurfaceNodeTest, SetandGetBoundsHeight001, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetBoundsHeight(TestSrc::limitNumber::floatLimit[1]);
-    auto bounds = surfaceNode->GetStagingProperties().GetBounds();
-    EXPECT_TRUE(ROSEN_EQ(bounds.w_, TestSrc::limitNumber::floatLimit[1]));
+HWTEST_F(RSSurfaceNodeTest, SetandGetBoundsHeight001, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetBoundsHeight(TestSrc::limitNumber::floatLimit[1]);
+  auto bounds = surfaceNode->GetStagingProperties().GetBounds();
+  EXPECT_TRUE(ROSEN_EQ(bounds.w_, TestSrc::limitNumber::floatLimit[1]));
 }
 
 /**
@@ -273,13 +267,12 @@ HWTEST_F(RSSurfaceNodeTest, SetandGetBoundsHeight001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSSurfaceNodeTest, SetandGetBoundsHeight002, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetBoundsHeight(TestSrc::limitNumber::floatLimit[2]);
-    auto bounds = surfaceNode->GetStagingProperties().GetBounds();
-    EXPECT_TRUE(ROSEN_EQ(bounds.w_, TestSrc::limitNumber::floatLimit[2]));
+HWTEST_F(RSSurfaceNodeTest, SetandGetBoundsHeight002, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetBoundsHeight(TestSrc::limitNumber::floatLimit[2]);
+  auto bounds = surfaceNode->GetStagingProperties().GetBounds();
+  EXPECT_TRUE(ROSEN_EQ(bounds.w_, TestSrc::limitNumber::floatLimit[2]));
 }
 
 /**
@@ -287,13 +280,12 @@ HWTEST_F(RSSurfaceNodeTest, SetandGetBoundsHeight002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSSurfaceNodeTest, SetandGetBoundsHeight003, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetBoundsHeight(TestSrc::limitNumber::floatLimit[3]);
-    auto bounds = surfaceNode->GetStagingProperties().GetBounds();
-    EXPECT_TRUE(ROSEN_EQ(bounds.w_, TestSrc::limitNumber::floatLimit[3]));
+HWTEST_F(RSSurfaceNodeTest, SetandGetBoundsHeight003, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetBoundsHeight(TestSrc::limitNumber::floatLimit[3]);
+  auto bounds = surfaceNode->GetStagingProperties().GetBounds();
+  EXPECT_TRUE(ROSEN_EQ(bounds.w_, TestSrc::limitNumber::floatLimit[3]));
 }
 
 /**
@@ -301,13 +293,12 @@ HWTEST_F(RSSurfaceNodeTest, SetandGetBoundsHeight003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSSurfaceNodeTest, SetandGetBoundsHeight004, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetBoundsHeight(TestSrc::limitNumber::floatLimit[4]);
-    auto bounds = surfaceNode->GetStagingProperties().GetBounds();
-    EXPECT_TRUE(ROSEN_EQ(bounds.w_, TestSrc::limitNumber::floatLimit[4]));
+HWTEST_F(RSSurfaceNodeTest, SetandGetBoundsHeight004, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetBoundsHeight(TestSrc::limitNumber::floatLimit[4]);
+  auto bounds = surfaceNode->GetStagingProperties().GetBounds();
+  EXPECT_TRUE(ROSEN_EQ(bounds.w_, TestSrc::limitNumber::floatLimit[4]));
 }
 
 /**
@@ -315,13 +306,12 @@ HWTEST_F(RSSurfaceNodeTest, SetandGetBoundsHeight004, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSSurfaceNodeTest, SetandGetBoundsHeight005, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetBoundsHeight(TestSrc::limitNumber::floatLimit[0]);
-    auto bounds = surfaceNode->GetStagingProperties().GetBounds();
-    EXPECT_TRUE(ROSEN_EQ(bounds.w_, TestSrc::limitNumber::floatLimit[0]));
+HWTEST_F(RSSurfaceNodeTest, SetandGetBoundsHeight005, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetBoundsHeight(TestSrc::limitNumber::floatLimit[0]);
+  auto bounds = surfaceNode->GetStagingProperties().GetBounds();
+  EXPECT_TRUE(ROSEN_EQ(bounds.w_, TestSrc::limitNumber::floatLimit[0]));
 }
 
 /**
@@ -329,12 +319,11 @@ HWTEST_F(RSSurfaceNodeTest, SetandGetBoundsHeight005, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSSurfaceNodeTest, SetSecurityLayer001, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetSecurityLayer(true);
-    EXPECT_TRUE(surfaceNode->GetSecurityLayer());
+HWTEST_F(RSSurfaceNodeTest, SetSecurityLayer001, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetSecurityLayer(true);
+  EXPECT_TRUE(surfaceNode->GetSecurityLayer());
 }
 
 /**
@@ -342,12 +331,11 @@ HWTEST_F(RSSurfaceNodeTest, SetSecurityLayer001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSSurfaceNodeTest, SetSecurityLayer002, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetSecurityLayer(false);
-    EXPECT_FALSE(surfaceNode->GetSecurityLayer());
+HWTEST_F(RSSurfaceNodeTest, SetSecurityLayer002, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetSecurityLayer(false);
+  EXPECT_FALSE(surfaceNode->GetSecurityLayer());
 }
 
 /**
@@ -355,11 +343,10 @@ HWTEST_F(RSSurfaceNodeTest, SetSecurityLayer002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSSurfaceNodeTest, GetSecurityLayer001, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    EXPECT_FALSE(surfaceNode->GetSecurityLayer());
+HWTEST_F(RSSurfaceNodeTest, GetSecurityLayer001, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  EXPECT_FALSE(surfaceNode->GetSecurityLayer());
 }
 
 /**
@@ -367,12 +354,11 @@ HWTEST_F(RSSurfaceNodeTest, GetSecurityLayer001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSSurfaceNodeTest, SetSkipLayer001, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetSkipLayer(true);
-    EXPECT_TRUE(surfaceNode->GetSkipLayer());
+HWTEST_F(RSSurfaceNodeTest, SetSkipLayer001, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetSkipLayer(true);
+  EXPECT_TRUE(surfaceNode->GetSkipLayer());
 }
 
 /**
@@ -380,12 +366,11 @@ HWTEST_F(RSSurfaceNodeTest, SetSkipLayer001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSSurfaceNodeTest, SetSkipLayer002, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetSkipLayer(false);
-    EXPECT_FALSE(surfaceNode->GetSkipLayer());
+HWTEST_F(RSSurfaceNodeTest, SetSkipLayer002, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetSkipLayer(false);
+  EXPECT_FALSE(surfaceNode->GetSkipLayer());
 }
 
 /**
@@ -393,11 +378,10 @@ HWTEST_F(RSSurfaceNodeTest, SetSkipLayer002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSSurfaceNodeTest, GetSkipLayer001, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    EXPECT_FALSE(surfaceNode->GetSkipLayer());
+HWTEST_F(RSSurfaceNodeTest, GetSkipLayer001, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  EXPECT_FALSE(surfaceNode->GetSkipLayer());
 }
 
 /**
@@ -405,15 +389,14 @@ HWTEST_F(RSSurfaceNodeTest, GetSkipLayer001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSSurfaceNodeTest, Marshalling001, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
+HWTEST_F(RSSurfaceNodeTest, Marshalling001, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
 
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    ASSERT_TRUE(surfaceNode != nullptr);
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  ASSERT_TRUE(surfaceNode != nullptr);
 
-    Parcel parcel;
-    surfaceNode->Marshalling(parcel);
+  Parcel parcel;
+  surfaceNode->Marshalling(parcel);
 }
 
 /**
@@ -421,11 +404,10 @@ HWTEST_F(RSSurfaceNodeTest, Marshalling001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSSurfaceNodeTest, Marshalling002, TestSize.Level1)
-{
-    Parcel parcel;
-    auto surfaceNode = RSSurfaceNode::Unmarshalling(parcel);
-    EXPECT_TRUE(surfaceNode == nullptr);
+HWTEST_F(RSSurfaceNodeTest, Marshalling002, TestSize.Level1) {
+  Parcel parcel;
+  auto surfaceNode = RSSurfaceNode::Unmarshalling(parcel);
+  EXPECT_TRUE(surfaceNode == nullptr);
 }
 
 /**
@@ -433,16 +415,15 @@ HWTEST_F(RSSurfaceNodeTest, Marshalling002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSSurfaceNodeTest, Marshalling003, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
+HWTEST_F(RSSurfaceNodeTest, Marshalling003, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
 
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    ASSERT_TRUE(surfaceNode != nullptr);
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  ASSERT_TRUE(surfaceNode != nullptr);
 
-    Parcel parcel;
-    surfaceNode->Marshalling(parcel);
-    RSSurfaceNode::Unmarshalling(parcel);
+  Parcel parcel;
+  surfaceNode->Marshalling(parcel);
+  RSSurfaceNode::Unmarshalling(parcel);
 }
 
 /**
@@ -450,17 +431,16 @@ HWTEST_F(RSSurfaceNodeTest, Marshalling003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSSurfaceNodeTest, Marshalling004, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
+HWTEST_F(RSSurfaceNodeTest, Marshalling004, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
 
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    ASSERT_TRUE(surfaceNode != nullptr);
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  ASSERT_TRUE(surfaceNode != nullptr);
 
-    Parcel parcel;
-    surfaceNode->Marshalling(parcel);
-    RSSurfaceNode::Unmarshalling(parcel);
-    RSSurfaceNode::Unmarshalling(parcel);
+  Parcel parcel;
+  surfaceNode->Marshalling(parcel);
+  RSSurfaceNode::Unmarshalling(parcel);
+  RSSurfaceNode::Unmarshalling(parcel);
 }
 
 /**
@@ -468,19 +448,18 @@ HWTEST_F(RSSurfaceNodeTest, Marshalling004, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSSurfaceNodeTest, Marshalling005, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
+HWTEST_F(RSSurfaceNodeTest, Marshalling005, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
 
-    RSSurfaceNode::SharedPtr surfaceNode1 = RSSurfaceNode::Create(c);
-    ASSERT_TRUE(surfaceNode1 != nullptr);
-    RSSurfaceNode::SharedPtr surfaceNode2 = RSSurfaceNode::Create(c);
-    ASSERT_TRUE(surfaceNode2 != nullptr);
+  RSSurfaceNode::SharedPtr surfaceNode1 = RSSurfaceNode::Create(c);
+  ASSERT_TRUE(surfaceNode1 != nullptr);
+  RSSurfaceNode::SharedPtr surfaceNode2 = RSSurfaceNode::Create(c);
+  ASSERT_TRUE(surfaceNode2 != nullptr);
 
-    Parcel parcel;
-    surfaceNode1->Marshalling(parcel);
-    surfaceNode2->Marshalling(parcel);
-    RSSurfaceNode::Unmarshalling(parcel);
+  Parcel parcel;
+  surfaceNode1->Marshalling(parcel);
+  surfaceNode2->Marshalling(parcel);
+  RSSurfaceNode::Unmarshalling(parcel);
 }
 
 /**
@@ -488,14 +467,13 @@ HWTEST_F(RSSurfaceNodeTest, Marshalling005, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSSurfaceNodeTest, GetSurface001, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
+HWTEST_F(RSSurfaceNodeTest, GetSurface001, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
 
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    ASSERT_TRUE(surfaceNode != nullptr);
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  ASSERT_TRUE(surfaceNode != nullptr);
 
-    surfaceNode->GetSurface();
+  surfaceNode->GetSurface();
 }
 
 /**
@@ -503,13 +481,12 @@ HWTEST_F(RSSurfaceNodeTest, GetSurface001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSSurfaceNodeTest, GetType001, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
+HWTEST_F(RSSurfaceNodeTest, GetType001, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
 
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    ASSERT_TRUE(surfaceNode != nullptr);
-    ASSERT_TRUE(surfaceNode->GetType() == RSUINodeType::SURFACE_NODE);
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  ASSERT_TRUE(surfaceNode != nullptr);
+  ASSERT_TRUE(surfaceNode->GetType() == RSUINodeType::SURFACE_NODE);
 }
 
 /**
@@ -518,14 +495,13 @@ HWTEST_F(RSSurfaceNodeTest, GetType001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5J8R1
  */
-HWTEST_F(RSSurfaceNodeTest, SetCornerRadius001, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetCornerRadius(floatData[0]);
-    ASSERT_TRUE(surfaceNode != nullptr);
-    auto result = surfaceNode->GetStagingProperties().GetCornerRadius()[0];
-    EXPECT_TRUE(ROSEN_EQ(floatData[0], result));
+HWTEST_F(RSSurfaceNodeTest, SetCornerRadius001, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetCornerRadius(floatData[0]);
+  ASSERT_TRUE(surfaceNode != nullptr);
+  auto result = surfaceNode->GetStagingProperties().GetCornerRadius()[0];
+  EXPECT_TRUE(ROSEN_EQ(floatData[0], result));
 }
 
 /**
@@ -534,14 +510,13 @@ HWTEST_F(RSSurfaceNodeTest, SetCornerRadius001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5J8R1
  */
-HWTEST_F(RSSurfaceNodeTest, SetCornerRadius002, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetCornerRadius(floatData[1]);
-    ASSERT_TRUE(surfaceNode != nullptr);
-    auto result = surfaceNode->GetStagingProperties().GetCornerRadius()[1];
-    EXPECT_TRUE(ROSEN_EQ(floatData[1], result));
+HWTEST_F(RSSurfaceNodeTest, SetCornerRadius002, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetCornerRadius(floatData[1]);
+  ASSERT_TRUE(surfaceNode != nullptr);
+  auto result = surfaceNode->GetStagingProperties().GetCornerRadius()[1];
+  EXPECT_TRUE(ROSEN_EQ(floatData[1], result));
 }
 
 /**
@@ -550,14 +525,13 @@ HWTEST_F(RSSurfaceNodeTest, SetCornerRadius002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5J8R1
  */
-HWTEST_F(RSSurfaceNodeTest, SetCornerRadius003, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetCornerRadius(floatData[2]);
-    ASSERT_TRUE(surfaceNode != nullptr);
-    auto result = surfaceNode->GetStagingProperties().GetCornerRadius()[2];
-    EXPECT_TRUE(ROSEN_EQ(floatData[2], result));
+HWTEST_F(RSSurfaceNodeTest, SetCornerRadius003, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetCornerRadius(floatData[2]);
+  ASSERT_TRUE(surfaceNode != nullptr);
+  auto result = surfaceNode->GetStagingProperties().GetCornerRadius()[2];
+  EXPECT_TRUE(ROSEN_EQ(floatData[2], result));
 }
 
 /**
@@ -566,15 +540,16 @@ HWTEST_F(RSSurfaceNodeTest, SetCornerRadius003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5J8R1
  */
-HWTEST_F(RSSurfaceNodeTest, SetBackgroundFilter001, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    std::shared_ptr<RSFilter> backgroundFilter = RSFilter::CreateBlurFilter(floatData[0],
-    floatData[1]);
-    surfaceNode->SetBackgroundFilter(backgroundFilter);
-    EXPECT_TRUE(surfaceNode->GetStagingProperties().GetBackgroundBlurRadiusX() == floatData[0]);
-    EXPECT_TRUE(surfaceNode->GetStagingProperties().GetBackgroundBlurRadiusY() == floatData[1]);
+HWTEST_F(RSSurfaceNodeTest, SetBackgroundFilter001, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  std::shared_ptr<RSFilter> backgroundFilter =
+      RSFilter::CreateBlurFilter(floatData[0], floatData[1]);
+  surfaceNode->SetBackgroundFilter(backgroundFilter);
+  EXPECT_TRUE(surfaceNode->GetStagingProperties().GetBackgroundBlurRadiusX() ==
+              floatData[0]);
+  EXPECT_TRUE(surfaceNode->GetStagingProperties().GetBackgroundBlurRadiusY() ==
+              floatData[1]);
 }
 
 /**
@@ -583,15 +558,16 @@ HWTEST_F(RSSurfaceNodeTest, SetBackgroundFilter001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5J8R1
  */
-HWTEST_F(RSSurfaceNodeTest, SetBackgroundFilter002, TestSize.Level2)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    std::shared_ptr<RSFilter> backgroundFilter = RSFilter::CreateBlurFilter(floatData[1],
-    floatData[2]);
-    surfaceNode->SetBackgroundFilter(backgroundFilter);
-    EXPECT_TRUE(surfaceNode->GetStagingProperties().GetBackgroundBlurRadiusX() == floatData[1]);
-    EXPECT_TRUE(surfaceNode->GetStagingProperties().GetBackgroundBlurRadiusY() == floatData[2]);
+HWTEST_F(RSSurfaceNodeTest, SetBackgroundFilter002, TestSize.Level2) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  std::shared_ptr<RSFilter> backgroundFilter =
+      RSFilter::CreateBlurFilter(floatData[1], floatData[2]);
+  surfaceNode->SetBackgroundFilter(backgroundFilter);
+  EXPECT_TRUE(surfaceNode->GetStagingProperties().GetBackgroundBlurRadiusX() ==
+              floatData[1]);
+  EXPECT_TRUE(surfaceNode->GetStagingProperties().GetBackgroundBlurRadiusY() ==
+              floatData[2]);
 }
 
 /**
@@ -600,15 +576,16 @@ HWTEST_F(RSSurfaceNodeTest, SetBackgroundFilter002, TestSize.Level2)
  * @tc.type: FUNC
  * @tc.require: issueI5J8R1
  */
-HWTEST_F(RSSurfaceNodeTest, SetBackgroundFilter003, TestSize.Level3)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    std::shared_ptr<RSFilter> backgroundFilter = RSFilter::CreateBlurFilter(floatData[2],
-    floatData[3]);
-    surfaceNode->SetBackgroundFilter(backgroundFilter);
-    EXPECT_TRUE(surfaceNode->GetStagingProperties().GetBackgroundBlurRadiusX() == floatData[2]);
-    EXPECT_TRUE(surfaceNode->GetStagingProperties().GetBackgroundBlurRadiusY() == floatData[3]);
+HWTEST_F(RSSurfaceNodeTest, SetBackgroundFilter003, TestSize.Level3) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  std::shared_ptr<RSFilter> backgroundFilter =
+      RSFilter::CreateBlurFilter(floatData[2], floatData[3]);
+  surfaceNode->SetBackgroundFilter(backgroundFilter);
+  EXPECT_TRUE(surfaceNode->GetStagingProperties().GetBackgroundBlurRadiusX() ==
+              floatData[2]);
+  EXPECT_TRUE(surfaceNode->GetStagingProperties().GetBackgroundBlurRadiusY() ==
+              floatData[3]);
 }
 
 /**
@@ -617,15 +594,16 @@ HWTEST_F(RSSurfaceNodeTest, SetBackgroundFilter003, TestSize.Level3)
  * @tc.type: FUNC
  * @tc.require: issueI5J8R1
  */
-HWTEST_F(RSSurfaceNodeTest, SetFilter001, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    std::shared_ptr<RSFilter> filter = RSFilter::CreateBlurFilter(floatData[0],
-    floatData[1]);
-    surfaceNode->SetFilter(filter);
-    EXPECT_TRUE(surfaceNode->GetStagingProperties().GetForegroundBlurRadiusX() == floatData[0]);
-    EXPECT_TRUE(surfaceNode->GetStagingProperties().GetForegroundBlurRadiusY() == floatData[1]);
+HWTEST_F(RSSurfaceNodeTest, SetFilter001, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  std::shared_ptr<RSFilter> filter =
+      RSFilter::CreateBlurFilter(floatData[0], floatData[1]);
+  surfaceNode->SetFilter(filter);
+  EXPECT_TRUE(surfaceNode->GetStagingProperties().GetForegroundBlurRadiusX() ==
+              floatData[0]);
+  EXPECT_TRUE(surfaceNode->GetStagingProperties().GetForegroundBlurRadiusY() ==
+              floatData[1]);
 }
 
 /**
@@ -634,15 +612,16 @@ HWTEST_F(RSSurfaceNodeTest, SetFilter001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5J8R1
  */
-HWTEST_F(RSSurfaceNodeTest, SetFilter002, TestSize.Level2)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    std::shared_ptr<RSFilter> filter = RSFilter::CreateBlurFilter(floatData[1],
-    floatData[2]);
-    surfaceNode->SetFilter(filter);
-    EXPECT_TRUE(surfaceNode->GetStagingProperties().GetForegroundBlurRadiusX() == floatData[1]);
-    EXPECT_TRUE(surfaceNode->GetStagingProperties().GetForegroundBlurRadiusY() == floatData[2]);
+HWTEST_F(RSSurfaceNodeTest, SetFilter002, TestSize.Level2) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  std::shared_ptr<RSFilter> filter =
+      RSFilter::CreateBlurFilter(floatData[1], floatData[2]);
+  surfaceNode->SetFilter(filter);
+  EXPECT_TRUE(surfaceNode->GetStagingProperties().GetForegroundBlurRadiusX() ==
+              floatData[1]);
+  EXPECT_TRUE(surfaceNode->GetStagingProperties().GetForegroundBlurRadiusY() ==
+              floatData[2]);
 }
 
 /**
@@ -651,15 +630,16 @@ HWTEST_F(RSSurfaceNodeTest, SetFilter002, TestSize.Level2)
  * @tc.type: FUNC
  * @tc.require: issueI5J8R1
  */
-HWTEST_F(RSSurfaceNodeTest, SetFilter003, TestSize.Level3)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    std::shared_ptr<RSFilter> filter = RSFilter::CreateBlurFilter(floatData[2],
-    floatData[3]);
-    surfaceNode->SetFilter(filter);
-    EXPECT_TRUE(surfaceNode->GetStagingProperties().GetForegroundBlurRadiusX() == floatData[2]);
-    EXPECT_TRUE(surfaceNode->GetStagingProperties().GetForegroundBlurRadiusY() == floatData[3]);
+HWTEST_F(RSSurfaceNodeTest, SetFilter003, TestSize.Level3) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  std::shared_ptr<RSFilter> filter =
+      RSFilter::CreateBlurFilter(floatData[2], floatData[3]);
+  surfaceNode->SetFilter(filter);
+  EXPECT_TRUE(surfaceNode->GetStagingProperties().GetForegroundBlurRadiusX() ==
+              floatData[2]);
+  EXPECT_TRUE(surfaceNode->GetStagingProperties().GetForegroundBlurRadiusY() ==
+              floatData[3]);
 }
 
 /**
@@ -668,14 +648,13 @@ HWTEST_F(RSSurfaceNodeTest, SetFilter003, TestSize.Level3)
  * @tc.type: FUNC
  * @tc.require: issueI5J8R1
  */
-HWTEST_F(RSSurfaceNodeTest, SetCompositingFilter001, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    ASSERT_TRUE(surfaceNode != nullptr);
-    auto compositingFilter = RSFilter::CreateBlurFilter(floatData[0],
-    floatData[1]);
-    surfaceNode->SetCompositingFilter(compositingFilter);
+HWTEST_F(RSSurfaceNodeTest, SetCompositingFilter001, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  ASSERT_TRUE(surfaceNode != nullptr);
+  auto compositingFilter =
+      RSFilter::CreateBlurFilter(floatData[0], floatData[1]);
+  surfaceNode->SetCompositingFilter(compositingFilter);
 }
 
 /**
@@ -684,14 +663,13 @@ HWTEST_F(RSSurfaceNodeTest, SetCompositingFilter001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5J8R1
  */
-HWTEST_F(RSSurfaceNodeTest, SetCompositingFilter002, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    ASSERT_TRUE(surfaceNode != nullptr);
-    auto compositingFilter = RSFilter::CreateBlurFilter(floatData[1],
-    floatData[2]);
-    surfaceNode->SetCompositingFilter(compositingFilter);
+HWTEST_F(RSSurfaceNodeTest, SetCompositingFilter002, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  ASSERT_TRUE(surfaceNode != nullptr);
+  auto compositingFilter =
+      RSFilter::CreateBlurFilter(floatData[1], floatData[2]);
+  surfaceNode->SetCompositingFilter(compositingFilter);
 }
 
 /**
@@ -700,14 +678,13 @@ HWTEST_F(RSSurfaceNodeTest, SetCompositingFilter002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5J8R1
  */
-HWTEST_F(RSSurfaceNodeTest, SetCompositingFilter003, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    ASSERT_TRUE(surfaceNode != nullptr);
-    auto compositingFilter = RSFilter::CreateBlurFilter(floatData[2],
-    floatData[3]);
-    surfaceNode->SetCompositingFilter(compositingFilter);
+HWTEST_F(RSSurfaceNodeTest, SetCompositingFilter003, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  ASSERT_TRUE(surfaceNode != nullptr);
+  auto compositingFilter =
+      RSFilter::CreateBlurFilter(floatData[2], floatData[3]);
+  surfaceNode->SetCompositingFilter(compositingFilter);
 }
 
 /**
@@ -716,13 +693,14 @@ HWTEST_F(RSSurfaceNodeTest, SetCompositingFilter003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5J8R1
  */
-HWTEST_F(RSSurfaceNodeTest, SetShadowOffset001, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetShadowOffset(floatData[2], floatData[3]);
-    EXPECT_TRUE(ROSEN_EQ(surfaceNode->GetStagingProperties().GetShadowOffsetX(), floatData[2]));
-    EXPECT_TRUE(ROSEN_EQ(surfaceNode->GetStagingProperties().GetShadowOffsetY(), floatData[3]));
+HWTEST_F(RSSurfaceNodeTest, SetShadowOffset001, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetShadowOffset(floatData[2], floatData[3]);
+  EXPECT_TRUE(ROSEN_EQ(surfaceNode->GetStagingProperties().GetShadowOffsetX(),
+                       floatData[2]));
+  EXPECT_TRUE(ROSEN_EQ(surfaceNode->GetStagingProperties().GetShadowOffsetY(),
+                       floatData[3]));
 }
 
 /**
@@ -731,13 +709,14 @@ HWTEST_F(RSSurfaceNodeTest, SetShadowOffset001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5J8R1
  */
-HWTEST_F(RSSurfaceNodeTest, SetShadowOffset002, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetShadowOffset(floatData[2], floatData[0]);
-    EXPECT_TRUE(ROSEN_EQ(surfaceNode->GetStagingProperties().GetShadowOffsetX(), floatData[2]));
-    EXPECT_TRUE(ROSEN_EQ(surfaceNode->GetStagingProperties().GetShadowOffsetY(), floatData[0]));
+HWTEST_F(RSSurfaceNodeTest, SetShadowOffset002, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetShadowOffset(floatData[2], floatData[0]);
+  EXPECT_TRUE(ROSEN_EQ(surfaceNode->GetStagingProperties().GetShadowOffsetX(),
+                       floatData[2]));
+  EXPECT_TRUE(ROSEN_EQ(surfaceNode->GetStagingProperties().GetShadowOffsetY(),
+                       floatData[0]));
 }
 
 /**
@@ -746,13 +725,14 @@ HWTEST_F(RSSurfaceNodeTest, SetShadowOffset002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5J8R1
  */
-HWTEST_F(RSSurfaceNodeTest, SetShadowOffset003, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetShadowOffset(floatData[1], floatData[3]);
-    EXPECT_TRUE(ROSEN_EQ(surfaceNode->GetStagingProperties().GetShadowOffsetX(), floatData[1]));
-    EXPECT_TRUE(ROSEN_EQ(surfaceNode->GetStagingProperties().GetShadowOffsetY(), floatData[3]));
+HWTEST_F(RSSurfaceNodeTest, SetShadowOffset003, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetShadowOffset(floatData[1], floatData[3]);
+  EXPECT_TRUE(ROSEN_EQ(surfaceNode->GetStagingProperties().GetShadowOffsetX(),
+                       floatData[1]));
+  EXPECT_TRUE(ROSEN_EQ(surfaceNode->GetStagingProperties().GetShadowOffsetY(),
+                       floatData[3]));
 }
 /**
  * @tc.name: SetShadowOffsetX001
@@ -760,12 +740,12 @@ HWTEST_F(RSSurfaceNodeTest, SetShadowOffset003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5J8R1
  */
-HWTEST_F(RSSurfaceNodeTest, SetShadowOffsetX001, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetShadowOffsetX(floatData[1]);
-    EXPECT_TRUE(ROSEN_EQ(surfaceNode->GetStagingProperties().GetShadowOffsetX(), floatData[1]));
+HWTEST_F(RSSurfaceNodeTest, SetShadowOffsetX001, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetShadowOffsetX(floatData[1]);
+  EXPECT_TRUE(ROSEN_EQ(surfaceNode->GetStagingProperties().GetShadowOffsetX(),
+                       floatData[1]));
 }
 
 /**
@@ -774,12 +754,12 @@ HWTEST_F(RSSurfaceNodeTest, SetShadowOffsetX001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5J8R1
  */
-HWTEST_F(RSSurfaceNodeTest, SetShadowOffsetX002, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetShadowOffsetX(floatData[2]);
-    EXPECT_TRUE(ROSEN_EQ(surfaceNode->GetStagingProperties().GetShadowOffsetX(), floatData[2]));
+HWTEST_F(RSSurfaceNodeTest, SetShadowOffsetX002, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetShadowOffsetX(floatData[2]);
+  EXPECT_TRUE(ROSEN_EQ(surfaceNode->GetStagingProperties().GetShadowOffsetX(),
+                       floatData[2]));
 }
 
 /**
@@ -788,12 +768,12 @@ HWTEST_F(RSSurfaceNodeTest, SetShadowOffsetX002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5J8R1
  */
-HWTEST_F(RSSurfaceNodeTest, SetShadowOffsetX003, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetShadowOffsetX(floatData[3]);
-    EXPECT_TRUE(ROSEN_EQ(surfaceNode->GetStagingProperties().GetShadowOffsetX(), floatData[3]));
+HWTEST_F(RSSurfaceNodeTest, SetShadowOffsetX003, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetShadowOffsetX(floatData[3]);
+  EXPECT_TRUE(ROSEN_EQ(surfaceNode->GetStagingProperties().GetShadowOffsetX(),
+                       floatData[3]));
 }
 
 /**
@@ -802,12 +782,12 @@ HWTEST_F(RSSurfaceNodeTest, SetShadowOffsetX003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5J8R1
  */
-HWTEST_F(RSSurfaceNodeTest, SetShadowOffsetY001, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetShadowOffsetY(floatData[1]);
-    EXPECT_TRUE(ROSEN_EQ(surfaceNode->GetStagingProperties().GetShadowOffsetY(), floatData[1]));
+HWTEST_F(RSSurfaceNodeTest, SetShadowOffsetY001, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetShadowOffsetY(floatData[1]);
+  EXPECT_TRUE(ROSEN_EQ(surfaceNode->GetStagingProperties().GetShadowOffsetY(),
+                       floatData[1]));
 }
 
 /**
@@ -816,12 +796,12 @@ HWTEST_F(RSSurfaceNodeTest, SetShadowOffsetY001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5J8R1
  */
-HWTEST_F(RSSurfaceNodeTest, SetShadowOffsetY002, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetShadowOffsetY(floatData[2]);
-    EXPECT_TRUE(ROSEN_EQ(surfaceNode->GetStagingProperties().GetShadowOffsetY(), floatData[2]));
+HWTEST_F(RSSurfaceNodeTest, SetShadowOffsetY002, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetShadowOffsetY(floatData[2]);
+  EXPECT_TRUE(ROSEN_EQ(surfaceNode->GetStagingProperties().GetShadowOffsetY(),
+                       floatData[2]));
 }
 
 /**
@@ -830,12 +810,12 @@ HWTEST_F(RSSurfaceNodeTest, SetShadowOffsetY002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5J8R1
  */
-HWTEST_F(RSSurfaceNodeTest, SetShadowOffsetY003, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetShadowOffsetY(floatData[3]);
-    EXPECT_TRUE(ROSEN_EQ(surfaceNode->GetStagingProperties().GetShadowOffsetY(), floatData[3]));
+HWTEST_F(RSSurfaceNodeTest, SetShadowOffsetY003, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetShadowOffsetY(floatData[3]);
+  EXPECT_TRUE(ROSEN_EQ(surfaceNode->GetStagingProperties().GetShadowOffsetY(),
+                       floatData[3]));
 }
 
 /**
@@ -844,12 +824,12 @@ HWTEST_F(RSSurfaceNodeTest, SetShadowOffsetY003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5J8R1
  */
-HWTEST_F(RSSurfaceNodeTest, SetShadowAlpha001, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetShadowAlpha(floatData[1]);
-    EXPECT_TRUE(ROSEN_EQ(surfaceNode->GetStagingProperties().GetShadowAlpha(), floatData[1]));
+HWTEST_F(RSSurfaceNodeTest, SetShadowAlpha001, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetShadowAlpha(floatData[1]);
+  EXPECT_TRUE(ROSEN_EQ(surfaceNode->GetStagingProperties().GetShadowAlpha(),
+                       floatData[1]));
 }
 
 /**
@@ -858,12 +838,12 @@ HWTEST_F(RSSurfaceNodeTest, SetShadowAlpha001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5J8R1
  */
-HWTEST_F(RSSurfaceNodeTest, SetShadowAlpha002, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetShadowAlpha(floatData[2]);
-    EXPECT_TRUE(ROSEN_EQ(surfaceNode->GetStagingProperties().GetShadowAlpha(), floatData[2]));
+HWTEST_F(RSSurfaceNodeTest, SetShadowAlpha002, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetShadowAlpha(floatData[2]);
+  EXPECT_TRUE(ROSEN_EQ(surfaceNode->GetStagingProperties().GetShadowAlpha(),
+                       floatData[2]));
 }
 
 /**
@@ -872,12 +852,12 @@ HWTEST_F(RSSurfaceNodeTest, SetShadowAlpha002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5J8R1
  */
-HWTEST_F(RSSurfaceNodeTest, SetShadowAlpha003, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetShadowAlpha(floatData[3]);
-    EXPECT_TRUE(ROSEN_EQ(surfaceNode->GetStagingProperties().GetShadowAlpha(), floatData[3]));
+HWTEST_F(RSSurfaceNodeTest, SetShadowAlpha003, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetShadowAlpha(floatData[3]);
+  EXPECT_TRUE(ROSEN_EQ(surfaceNode->GetStagingProperties().GetShadowAlpha(),
+                       floatData[3]));
 }
 
 /**
@@ -886,12 +866,12 @@ HWTEST_F(RSSurfaceNodeTest, SetShadowAlpha003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5J8R1
  */
-HWTEST_F(RSSurfaceNodeTest, SetShadowElevation001, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetShadowElevation(floatData[1]);
-    EXPECT_TRUE(ROSEN_EQ(surfaceNode->GetStagingProperties().GetShadowElevation(), floatData[1]));
+HWTEST_F(RSSurfaceNodeTest, SetShadowElevation001, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetShadowElevation(floatData[1]);
+  EXPECT_TRUE(ROSEN_EQ(surfaceNode->GetStagingProperties().GetShadowElevation(),
+                       floatData[1]));
 }
 
 /**
@@ -900,12 +880,12 @@ HWTEST_F(RSSurfaceNodeTest, SetShadowElevation001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5J8R1
  */
-HWTEST_F(RSSurfaceNodeTest, SetShadowElevation002, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetShadowElevation(floatData[2]);
-    EXPECT_TRUE(ROSEN_EQ(surfaceNode->GetStagingProperties().GetShadowElevation(), floatData[2]));
+HWTEST_F(RSSurfaceNodeTest, SetShadowElevation002, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetShadowElevation(floatData[2]);
+  EXPECT_TRUE(ROSEN_EQ(surfaceNode->GetStagingProperties().GetShadowElevation(),
+                       floatData[2]));
 }
 
 /**
@@ -914,12 +894,12 @@ HWTEST_F(RSSurfaceNodeTest, SetShadowElevation002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5J8R1
  */
-HWTEST_F(RSSurfaceNodeTest, SetShadowElevation003, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetShadowElevation(floatData[3]);
-    EXPECT_TRUE(ROSEN_EQ(surfaceNode->GetStagingProperties().GetShadowElevation(), floatData[3]));
+HWTEST_F(RSSurfaceNodeTest, SetShadowElevation003, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetShadowElevation(floatData[3]);
+  EXPECT_TRUE(ROSEN_EQ(surfaceNode->GetStagingProperties().GetShadowElevation(),
+                       floatData[3]));
 }
 
 /**
@@ -928,12 +908,12 @@ HWTEST_F(RSSurfaceNodeTest, SetShadowElevation003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5J8R1
  */
-HWTEST_F(RSSurfaceNodeTest, SetShadowRadius001, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetShadowRadius(floatData[1]);
-    EXPECT_TRUE(ROSEN_EQ(surfaceNode->GetStagingProperties().GetShadowRadius(), floatData[1]));
+HWTEST_F(RSSurfaceNodeTest, SetShadowRadius001, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetShadowRadius(floatData[1]);
+  EXPECT_TRUE(ROSEN_EQ(surfaceNode->GetStagingProperties().GetShadowRadius(),
+                       floatData[1]));
 }
 
 /**
@@ -942,12 +922,12 @@ HWTEST_F(RSSurfaceNodeTest, SetShadowRadius001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5J8R1
  */
-HWTEST_F(RSSurfaceNodeTest, SetShadowRadius002, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetShadowRadius(floatData[2]);
-    EXPECT_TRUE(ROSEN_EQ(surfaceNode->GetStagingProperties().GetShadowRadius(), floatData[2]));
+HWTEST_F(RSSurfaceNodeTest, SetShadowRadius002, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetShadowRadius(floatData[2]);
+  EXPECT_TRUE(ROSEN_EQ(surfaceNode->GetStagingProperties().GetShadowRadius(),
+                       floatData[2]));
 }
 
 /**
@@ -956,12 +936,12 @@ HWTEST_F(RSSurfaceNodeTest, SetShadowRadius002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5J8R1
  */
-HWTEST_F(RSSurfaceNodeTest, SetShadowRadius003, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetShadowRadius(floatData[3]);
-    EXPECT_TRUE(ROSEN_EQ(surfaceNode->GetStagingProperties().GetShadowRadius(), floatData[3]));
+HWTEST_F(RSSurfaceNodeTest, SetShadowRadius003, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetShadowRadius(floatData[3]);
+  EXPECT_TRUE(ROSEN_EQ(surfaceNode->GetStagingProperties().GetShadowRadius(),
+                       floatData[3]));
 }
 
 /**
@@ -970,12 +950,12 @@ HWTEST_F(RSSurfaceNodeTest, SetShadowRadius003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5J8R1
  */
-HWTEST_F(RSSurfaceNodeTest, SetShadowColor001, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetShadowColor(FIRST_COLOR_VALUE);
-    EXPECT_TRUE(surfaceNode->GetStagingProperties().GetShadowColor() == Color::FromArgbInt(FIRST_COLOR_VALUE));
+HWTEST_F(RSSurfaceNodeTest, SetShadowColor001, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetShadowColor(FIRST_COLOR_VALUE);
+  EXPECT_TRUE(surfaceNode->GetStagingProperties().GetShadowColor() ==
+              Color::FromArgbInt(FIRST_COLOR_VALUE));
 }
 
 /**
@@ -984,12 +964,12 @@ HWTEST_F(RSSurfaceNodeTest, SetShadowColor001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5J8R1
  */
-HWTEST_F(RSSurfaceNodeTest, SetShadowColor002, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetShadowColor(SECOND_COLOR_VALUE);
-    EXPECT_TRUE(surfaceNode->GetStagingProperties().GetShadowColor() == Color::FromArgbInt(SECOND_COLOR_VALUE));
+HWTEST_F(RSSurfaceNodeTest, SetShadowColor002, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetShadowColor(SECOND_COLOR_VALUE);
+  EXPECT_TRUE(surfaceNode->GetStagingProperties().GetShadowColor() ==
+              Color::FromArgbInt(SECOND_COLOR_VALUE));
 }
 
 /**
@@ -998,12 +978,12 @@ HWTEST_F(RSSurfaceNodeTest, SetShadowColor002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5J8R1
  */
-HWTEST_F(RSSurfaceNodeTest, SetShadowColor003, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetShadowColor(THIRD_COLOR_VALUE);
-    EXPECT_TRUE(surfaceNode->GetStagingProperties().GetShadowColor() == Color::FromArgbInt(THIRD_COLOR_VALUE));
+HWTEST_F(RSSurfaceNodeTest, SetShadowColor003, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetShadowColor(THIRD_COLOR_VALUE);
+  EXPECT_TRUE(surfaceNode->GetStagingProperties().GetShadowColor() ==
+              Color::FromArgbInt(THIRD_COLOR_VALUE));
 }
 
 /**
@@ -1012,11 +992,10 @@ HWTEST_F(RSSurfaceNodeTest, SetShadowColor003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5J8R1
  */
-HWTEST_F(RSSurfaceNodeTest, SetFreeze001, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetFreeze(true);
+HWTEST_F(RSSurfaceNodeTest, SetFreeze001, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetFreeze(true);
 }
 
 /**
@@ -1025,11 +1004,10 @@ HWTEST_F(RSSurfaceNodeTest, SetFreeze001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5J8R1
  */
-HWTEST_F(RSSurfaceNodeTest, SetContainerWindow001, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetContainerWindow(true, 1.f);
+HWTEST_F(RSSurfaceNodeTest, SetContainerWindow001, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetContainerWindow(true, 1.f);
 }
 
 /**
@@ -1038,11 +1016,10 @@ HWTEST_F(RSSurfaceNodeTest, SetContainerWindow001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5J8R1
  */
-HWTEST_F(RSSurfaceNodeTest, SetIsNotifyUIBufferAvailable001, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetIsNotifyUIBufferAvailable(true);
+HWTEST_F(RSSurfaceNodeTest, SetIsNotifyUIBufferAvailable001, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetIsNotifyUIBufferAvailable(true);
 }
 
 /**
@@ -1051,16 +1028,15 @@ HWTEST_F(RSSurfaceNodeTest, SetIsNotifyUIBufferAvailable001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5J8R1
  */
-HWTEST_F(RSSurfaceNodeTest, ClearChildren001, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->CreateNodeInRenderThread();
-    RSSurfaceNodeConfig c2;
-    RSSurfaceNode::SharedPtr surfaceNode2 = RSSurfaceNode::Create(c2);
-    surfaceNode->AddChild(surfaceNode2, -1);
-    surfaceNode->RemoveChild(surfaceNode2);
-    surfaceNode->ClearChildren();
+HWTEST_F(RSSurfaceNodeTest, ClearChildren001, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->CreateNodeInRenderThread();
+  RSSurfaceNodeConfig c2;
+  RSSurfaceNode::SharedPtr surfaceNode2 = RSSurfaceNode::Create(c2);
+  surfaceNode->AddChild(surfaceNode2, -1);
+  surfaceNode->RemoveChild(surfaceNode2);
+  surfaceNode->ClearChildren();
 }
 
 /**
@@ -1069,12 +1045,11 @@ HWTEST_F(RSSurfaceNodeTest, ClearChildren001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSSurfaceNodeTest, SetFreeze_True, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    ASSERT_NE(surfaceNode, nullptr);
-    surfaceNode->SetFreeze(true);
+HWTEST_F(RSSurfaceNodeTest, SetFreeze_True, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  ASSERT_NE(surfaceNode, nullptr);
+  surfaceNode->SetFreeze(true);
 }
 
 /**
@@ -1083,12 +1058,11 @@ HWTEST_F(RSSurfaceNodeTest, SetFreeze_True, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSSurfaceNodeTest, SetFreeze_False, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    ASSERT_NE(surfaceNode, nullptr);
-    surfaceNode->SetFreeze(false);
+HWTEST_F(RSSurfaceNodeTest, SetFreeze_False, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  ASSERT_NE(surfaceNode, nullptr);
+  surfaceNode->SetFreeze(false);
 }
 
 /**
@@ -1097,12 +1071,11 @@ HWTEST_F(RSSurfaceNodeTest, SetFreeze_False, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSSurfaceNodeTest, SetContainerWindow_True, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    ASSERT_NE(surfaceNode, nullptr);
-    surfaceNode->SetContainerWindow(true, 1.0f);
+HWTEST_F(RSSurfaceNodeTest, SetContainerWindow_True, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  ASSERT_NE(surfaceNode, nullptr);
+  surfaceNode->SetContainerWindow(true, 1.0f);
 }
 
 /**
@@ -1111,12 +1084,11 @@ HWTEST_F(RSSurfaceNodeTest, SetContainerWindow_True, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSSurfaceNodeTest, SetContainerWindow_False, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    ASSERT_NE(surfaceNode, nullptr);
-    surfaceNode->SetContainerWindow(false, 1.0f);
+HWTEST_F(RSSurfaceNodeTest, SetContainerWindow_False, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  ASSERT_NE(surfaceNode, nullptr);
+  surfaceNode->SetContainerWindow(false, 1.0f);
 }
 
 /**
@@ -1125,14 +1097,13 @@ HWTEST_F(RSSurfaceNodeTest, SetContainerWindow_False, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI6Z3YK
  */
-HWTEST_F(RSSurfaceNodeTest, Fingerprint, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetFingerprint(true);
-    ASSERT_EQ(true, surfaceNode->GetFingerprint());
-    surfaceNode->SetFingerprint(false);
-    ASSERT_EQ(false, surfaceNode->GetFingerprint());
+HWTEST_F(RSSurfaceNodeTest, Fingerprint, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetFingerprint(true);
+  ASSERT_EQ(true, surfaceNode->GetFingerprint());
+  surfaceNode->SetFingerprint(false);
+  ASSERT_EQ(false, surfaceNode->GetFingerprint());
 }
 
 /**
@@ -1141,14 +1112,13 @@ HWTEST_F(RSSurfaceNodeTest, Fingerprint, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:SR000HSUII
  */
-HWTEST_F(RSSurfaceNodeTest, SetBootAnimationTest, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetBootAnimation(true);
-    ASSERT_EQ(true, surfaceNode->GetBootAnimation());
-    surfaceNode->SetBootAnimation(false);
-    ASSERT_EQ(false, surfaceNode->GetBootAnimation());
+HWTEST_F(RSSurfaceNodeTest, SetBootAnimationTest, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetBootAnimation(true);
+  ASSERT_EQ(true, surfaceNode->GetBootAnimation());
+  surfaceNode->SetBootAnimation(false);
+  ASSERT_EQ(false, surfaceNode->GetBootAnimation());
 }
 
 /**
@@ -1157,11 +1127,10 @@ HWTEST_F(RSSurfaceNodeTest, SetBootAnimationTest, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:issueI9MWJR
  */
-HWTEST_F(RSSurfaceNodeTest, IsBufferAvailableTest, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    ASSERT_FALSE(surfaceNode->IsBufferAvailable());
+HWTEST_F(RSSurfaceNodeTest, IsBufferAvailableTest, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  ASSERT_FALSE(surfaceNode->IsBufferAvailable());
 }
 
 /**
@@ -1170,13 +1139,12 @@ HWTEST_F(RSSurfaceNodeTest, IsBufferAvailableTest, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:issueI9MWJR
  */
-HWTEST_F(RSSurfaceNodeTest, SetBoundsChangedCallbackTest, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    BoundsChangedCallback callback = [](const Rosen::Vector4f& bounds) {};
-    surfaceNode->SetBoundsChangedCallback(callback);
-    ASSERT_NE(surfaceNode->boundsChangedCallback_, nullptr);
+HWTEST_F(RSSurfaceNodeTest, SetBoundsChangedCallbackTest, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  BoundsChangedCallback callback = [](const Rosen::Vector4f &bounds) {};
+  surfaceNode->SetBoundsChangedCallback(callback);
+  ASSERT_NE(surfaceNode->boundsChangedCallback_, nullptr);
 }
 
 /**
@@ -1185,18 +1153,17 @@ HWTEST_F(RSSurfaceNodeTest, SetBoundsChangedCallbackTest, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:SR000HSUII
  */
-HWTEST_F(RSSurfaceNodeTest, SetTextureExport, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetTextureExport(true);
-    //for test
-    bool ret = true;
-    ASSERT_EQ(true, ret);
-    surfaceNode->SetTextureExport(false);
-    //for test
-    ret = false;
-    ASSERT_EQ(false, ret);
+HWTEST_F(RSSurfaceNodeTest, SetTextureExport, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetTextureExport(true);
+  // for test
+  bool ret = true;
+  ASSERT_EQ(true, ret);
+  surfaceNode->SetTextureExport(false);
+  // for test
+  ret = false;
+  ASSERT_EQ(false, ret);
 }
 
 /**
@@ -1205,18 +1172,17 @@ HWTEST_F(RSSurfaceNodeTest, SetTextureExport, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:SR000HSUII
  */
-HWTEST_F(RSSurfaceNodeTest, SetHardwareEnabled, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetHardwareEnabled(true);
-    //for test
-    bool ret = true;
-    ASSERT_EQ(true, ret);
-    surfaceNode->SetHardwareEnabled(false);
-    //for test
-    ret = false;
-    ASSERT_EQ(false, ret);
+HWTEST_F(RSSurfaceNodeTest, SetHardwareEnabled, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetHardwareEnabled(true);
+  // for test
+  bool ret = true;
+  ASSERT_EQ(true, ret);
+  surfaceNode->SetHardwareEnabled(false);
+  // for test
+  ret = false;
+  ASSERT_EQ(false, ret);
 }
 
 /**
@@ -1225,16 +1191,15 @@ HWTEST_F(RSSurfaceNodeTest, SetHardwareEnabled, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:SR000HSUII
  */
-HWTEST_F(RSSurfaceNodeTest, DetachToDisplay, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    //for test
-    uint64_t screenId = 0;
-    surfaceNode->DetachToDisplay(screenId);
-    //for test
-    bool ret = true;
-    ASSERT_EQ(true, ret);
+HWTEST_F(RSSurfaceNodeTest, DetachToDisplay, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  // for test
+  uint64_t screenId = 0;
+  surfaceNode->DetachToDisplay(screenId);
+  // for test
+  bool ret = true;
+  ASSERT_EQ(true, ret);
 }
 
 /**
@@ -1243,16 +1208,15 @@ HWTEST_F(RSSurfaceNodeTest, DetachToDisplay, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:SR000HSUII
  */
-HWTEST_F(RSSurfaceNodeTest, AttachToDisplay, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    //for test
-    uint64_t screenId = 0;
-    surfaceNode->AttachToDisplay(screenId);
-    //for test
-    bool ret = true;
-    ASSERT_EQ(true, ret);
+HWTEST_F(RSSurfaceNodeTest, AttachToDisplay, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  // for test
+  uint64_t screenId = 0;
+  surfaceNode->AttachToDisplay(screenId);
+  // for test
+  bool ret = true;
+  ASSERT_EQ(true, ret);
 }
 
 /**
@@ -1261,12 +1225,11 @@ HWTEST_F(RSSurfaceNodeTest, AttachToDisplay, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:SR000HSUII
  */
-HWTEST_F(RSSurfaceNodeTest, SetAnimationFinished, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetAnimationFinished();
-    ASSERT_FALSE(surfaceNode->isSkipLayer_);
+HWTEST_F(RSSurfaceNodeTest, SetAnimationFinished, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetAnimationFinished();
+  ASSERT_FALSE(surfaceNode->isSkipLayer_);
 }
 
 /**
@@ -1275,18 +1238,17 @@ HWTEST_F(RSSurfaceNodeTest, SetAnimationFinished, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:issueI9MWJR
  */
-HWTEST_F(RSSurfaceNodeTest, SetForceHardwareAndFixRotation, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetForceHardwareAndFixRotation(true);
-    ASSERT_FALSE(surfaceNode->isSkipLayer_);
-    surfaceNode->SetTextureExport(true);
-    ASSERT_TRUE(surfaceNode->isTextureExportNode_);
-    surfaceNode->SetTextureExport(false);
-    ASSERT_FALSE(surfaceNode->isTextureExportNode_);
-    surfaceNode->SetTextureExport(false);
-    ASSERT_FALSE(surfaceNode->isTextureExportNode_);
+HWTEST_F(RSSurfaceNodeTest, SetForceHardwareAndFixRotation, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetForceHardwareAndFixRotation(true);
+  ASSERT_FALSE(surfaceNode->isSkipLayer_);
+  surfaceNode->SetTextureExport(true);
+  ASSERT_TRUE(surfaceNode->isTextureExportNode_);
+  surfaceNode->SetTextureExport(false);
+  ASSERT_FALSE(surfaceNode->isTextureExportNode_);
+  surfaceNode->SetTextureExport(false);
+  ASSERT_FALSE(surfaceNode->isTextureExportNode_);
 }
 
 /**
@@ -1295,11 +1257,11 @@ HWTEST_F(RSSurfaceNodeTest, SetForceHardwareAndFixRotation, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:issueI9MWJR
  */
-HWTEST_F(RSSurfaceNodeTest, GetColorSpace, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    ASSERT_TRUE(surfaceNode->GetColorSpace() == GraphicColorGamut::GRAPHIC_COLOR_GAMUT_SRGB);
+HWTEST_F(RSSurfaceNodeTest, GetColorSpace, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  ASSERT_TRUE(surfaceNode->GetColorSpace() ==
+              GraphicColorGamut::GRAPHIC_COLOR_GAMUT_SRGB);
 }
 
 /**
@@ -1308,33 +1270,34 @@ HWTEST_F(RSSurfaceNodeTest, GetColorSpace, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:issueI9MWJR
  */
-HWTEST_F(RSSurfaceNodeTest, ResetContextAlpha, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    ASSERT_EQ(surfaceNode->GetBundleName(), std::string(""));
-    surfaceNode->ResetContextAlpha();
-    ASSERT_NE(RSTransactionProxy::GetInstance()->implicitRemoteTransactionData_, nullptr);
+HWTEST_F(RSSurfaceNodeTest, ResetContextAlpha, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  ASSERT_EQ(surfaceNode->GetBundleName(), std::string(""));
+  surfaceNode->ResetContextAlpha();
+  ASSERT_NE(RSTransactionProxy::GetInstance()->implicitRemoteTransactionData_,
+            nullptr);
 }
 
 /**
  * @tc.name: SetForeground Test
- * @tc.desc: SetForeground and SetForceUIFirst and SetAncoForceDoDirect and SetHDRPresent
+ * @tc.desc: SetForeground and SetForceUIFirst and SetAncoForceDoDirect and
+ * SetHDRPresent
  * @tc.type: FUNC
  * @tc.require:issueI9MWJR
  */
-HWTEST_F(RSSurfaceNodeTest, SetForeground, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetForeground(true);
-    surfaceNode->SetForceUIFirst(true);
-    surfaceNode->SetAncoForceDoDirect(true);
-    surfaceNode->SetHDRPresent(true, 0);
-    ASSERT_NE(RSTransactionProxy::GetInstance()->implicitRemoteTransactionData_, nullptr);
-    //for test
-    bool ret = true;
-    ASSERT_EQ(true, ret);
+HWTEST_F(RSSurfaceNodeTest, SetForeground, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetForeground(true);
+  surfaceNode->SetForceUIFirst(true);
+  surfaceNode->SetAncoForceDoDirect(true);
+  surfaceNode->SetHDRPresent(true, 0);
+  ASSERT_NE(RSTransactionProxy::GetInstance()->implicitRemoteTransactionData_,
+            nullptr);
+  // for test
+  bool ret = true;
+  ASSERT_EQ(true, ret);
 }
 
 /**
@@ -1343,16 +1306,15 @@ HWTEST_F(RSSurfaceNodeTest, SetForeground, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:SR000HSUII
  */
-HWTEST_F(RSSurfaceNodeTest, SetBoundsChangedCallback, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    using BoundsChangedCallback = std::function<void(const Rosen::Vector4f&)>;
-    BoundsChangedCallback callback;
-    surfaceNode->SetBoundsChangedCallback(callback);
-    //for test
-    bool ret = true;
-    ASSERT_EQ(true, ret);
+HWTEST_F(RSSurfaceNodeTest, SetBoundsChangedCallback, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  using BoundsChangedCallback = std::function<void(const Rosen::Vector4f &)>;
+  BoundsChangedCallback callback;
+  surfaceNode->SetBoundsChangedCallback(callback);
+  // for test
+  bool ret = true;
+  ASSERT_EQ(true, ret);
 }
 
 /**
@@ -1361,12 +1323,11 @@ HWTEST_F(RSSurfaceNodeTest, SetBoundsChangedCallback, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:SR000HSUII
  */
-HWTEST_F(RSSurfaceNodeTest, IsBufferAvailable, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    bool ret = surfaceNode->IsBufferAvailable();
-    ASSERT_EQ(false, ret);
+HWTEST_F(RSSurfaceNodeTest, IsBufferAvailable, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  bool ret = surfaceNode->IsBufferAvailable();
+  ASSERT_EQ(false, ret);
 }
 
 /**
@@ -1375,14 +1336,13 @@ HWTEST_F(RSSurfaceNodeTest, IsBufferAvailable, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:SR000HSUII
  */
-HWTEST_F(RSSurfaceNodeTest, MarkUIHidden, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    bool isHidden = true;
-    surfaceNode->MarkUIHidden(isHidden);
-    bool res = true;
-    ASSERT_EQ(true, res);
+HWTEST_F(RSSurfaceNodeTest, MarkUIHidden, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  bool isHidden = true;
+  surfaceNode->MarkUIHidden(isHidden);
+  bool res = true;
+  ASSERT_EQ(true, res);
 }
 
 /**
@@ -1391,14 +1351,13 @@ HWTEST_F(RSSurfaceNodeTest, MarkUIHidden, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:SR000HSUII
  */
-HWTEST_F(RSSurfaceNodeTest, SetIsNotifyUIBufferAvailable, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    bool available = true;
-    surfaceNode->SetIsNotifyUIBufferAvailable(available);
-    bool res = true;
-    ASSERT_EQ(true, res);
+HWTEST_F(RSSurfaceNodeTest, SetIsNotifyUIBufferAvailable, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  bool available = true;
+  surfaceNode->SetIsNotifyUIBufferAvailable(available);
+  bool res = true;
+  ASSERT_EQ(true, res);
 }
 
 /**
@@ -1407,14 +1366,13 @@ HWTEST_F(RSSurfaceNodeTest, SetIsNotifyUIBufferAvailable, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:SR000HSUII
  */
-HWTEST_F(RSSurfaceNodeTest, SetAbilityBGAlpha, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    uint8_t alpha = 0;
-    surfaceNode->SetAbilityBGAlpha(alpha);
-    bool res = true;
-    ASSERT_EQ(true, res);
+HWTEST_F(RSSurfaceNodeTest, SetAbilityBGAlpha, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  uint8_t alpha = 0;
+  surfaceNode->SetAbilityBGAlpha(alpha);
+  bool res = true;
+  ASSERT_EQ(true, res);
 }
 
 /**
@@ -1423,13 +1381,12 @@ HWTEST_F(RSSurfaceNodeTest, SetAbilityBGAlpha, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:SR000HSUII
  */
-HWTEST_F(RSSurfaceNodeTest, NeedForcedSendToRemote, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->NeedForcedSendToRemote();
-    bool res = true;
-    ASSERT_EQ(true, res);
+HWTEST_F(RSSurfaceNodeTest, NeedForcedSendToRemote, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->NeedForcedSendToRemote();
+  bool res = true;
+  ASSERT_EQ(true, res);
 }
 
 /**
@@ -1438,13 +1395,13 @@ HWTEST_F(RSSurfaceNodeTest, NeedForcedSendToRemote, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:SR000HSUII
  */
-HWTEST_F(RSSurfaceNodeTest, CreateNode, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    const RSSurfaceRenderNodeConfig& config = {0, "SurfaceNode", "", RSSurfaceNodeType::DEFAULT, nullptr, false, false};
-    bool res = surfaceNode->CreateNode(config);
-    ASSERT_EQ(true, res);
+HWTEST_F(RSSurfaceNodeTest, CreateNode, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  const RSSurfaceRenderNodeConfig &config = {
+      0, "SurfaceNode", "", RSSurfaceNodeType::DEFAULT, nullptr, false, false};
+  bool res = surfaceNode->CreateNode(config);
+  ASSERT_EQ(true, res);
 }
 
 /**
@@ -1453,14 +1410,14 @@ HWTEST_F(RSSurfaceNodeTest, CreateNode, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:SR000HSUII
  */
-HWTEST_F(RSSurfaceNodeTest, CreateNodeAndSurface, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    const RSSurfaceRenderNodeConfig& config = {0, "SurfaceNode", "", RSSurfaceNodeType::DEFAULT, nullptr, false, false};
-    SurfaceId surfaceId = 0;
-    bool res = surfaceNode->CreateNodeAndSurface(config, surfaceId);
-    ASSERT_EQ(true, res);
+HWTEST_F(RSSurfaceNodeTest, CreateNodeAndSurface, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  const RSSurfaceRenderNodeConfig &config = {
+      0, "SurfaceNode", "", RSSurfaceNodeType::DEFAULT, nullptr, false, false};
+  SurfaceId surfaceId = 0;
+  bool res = surfaceNode->CreateNodeAndSurface(config, surfaceId);
+  ASSERT_EQ(true, res);
 }
 
 /**
@@ -1469,13 +1426,12 @@ HWTEST_F(RSSurfaceNodeTest, CreateNodeAndSurface, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:SR000HSUII
  */
-HWTEST_F(RSSurfaceNodeTest, OnBoundsSizeChanged, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->OnBoundsSizeChanged();
-    bool res = true;
-    ASSERT_EQ(true, res);
+HWTEST_F(RSSurfaceNodeTest, OnBoundsSizeChanged, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->OnBoundsSizeChanged();
+  bool res = true;
+  ASSERT_EQ(true, res);
 }
 
 /**
@@ -1484,13 +1440,12 @@ HWTEST_F(RSSurfaceNodeTest, OnBoundsSizeChanged, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:SR000HSUII
  */
-HWTEST_F(RSSurfaceNodeTest, SetSurfaceIdToRenderNode, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetSurfaceIdToRenderNode();
-    bool res = true;
-    ASSERT_EQ(true, res);
+HWTEST_F(RSSurfaceNodeTest, SetSurfaceIdToRenderNode, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetSurfaceIdToRenderNode();
+  bool res = true;
+  ASSERT_EQ(true, res);
 }
 
 /**
@@ -1499,13 +1454,13 @@ HWTEST_F(RSSurfaceNodeTest, SetSurfaceIdToRenderNode, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:SR000HSUII
  */
-HWTEST_F(RSSurfaceNodeTest, CreateTextureExportRenderNodeInRT, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->CreateTextureExportRenderNodeInRT();
-    bool res = true;
-    ASSERT_EQ(true, res);
+HWTEST_F(RSSurfaceNodeTest, CreateTextureExportRenderNodeInRT,
+         TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->CreateTextureExportRenderNodeInRT();
+  bool res = true;
+  ASSERT_EQ(true, res);
 }
 
 /**
@@ -1514,14 +1469,13 @@ HWTEST_F(RSSurfaceNodeTest, CreateTextureExportRenderNodeInRT, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:SR000HSUII
  */
-HWTEST_F(RSSurfaceNodeTest, SetIsTextureExportNode, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    bool isTextureExportNode = true;
-    surfaceNode->SetIsTextureExportNode(isTextureExportNode);
-    bool res = true;
-    ASSERT_EQ(true, res);
+HWTEST_F(RSSurfaceNodeTest, SetIsTextureExportNode, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  bool isTextureExportNode = true;
+  surfaceNode->SetIsTextureExportNode(isTextureExportNode);
+  bool res = true;
+  ASSERT_EQ(true, res);
 }
 
 /**
@@ -1530,14 +1484,14 @@ HWTEST_F(RSSurfaceNodeTest, SetIsTextureExportNode, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:SR000HSUII
  */
-HWTEST_F(RSSurfaceNodeTest, SplitSurfaceNodeName, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    std::string surfaceNodeName = "0#1";
-    std::pair<std::string, std::string> res = surfaceNode->SplitSurfaceNodeName(surfaceNodeName);
-    EXPECT_EQ(res.first, "0");
-    EXPECT_EQ(res.second, "1");
+HWTEST_F(RSSurfaceNodeTest, SplitSurfaceNodeName, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  std::string surfaceNodeName = "0#1";
+  std::pair<std::string, std::string> res =
+      surfaceNode->SplitSurfaceNodeName(surfaceNodeName);
+  EXPECT_EQ(res.first, "0");
+  EXPECT_EQ(res.second, "1");
 }
 
 /**
@@ -1546,12 +1500,12 @@ HWTEST_F(RSSurfaceNodeTest, SplitSurfaceNodeName, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSSurfaceNodeTest, SetColorSpace, TestSize.Level1)
-{
-    RSSurfaceNodeConfig config;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(config);
-    surfaceNode->SetColorSpace(GraphicColorGamut::GRAPHIC_COLOR_GAMUT_SRGB);
-    ASSERT_EQ(surfaceNode->colorSpace_, GraphicColorGamut::GRAPHIC_COLOR_GAMUT_SRGB);
+HWTEST_F(RSSurfaceNodeTest, SetColorSpace, TestSize.Level1) {
+  RSSurfaceNodeConfig config;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(config);
+  surfaceNode->SetColorSpace(GraphicColorGamut::GRAPHIC_COLOR_GAMUT_SRGB);
+  ASSERT_EQ(surfaceNode->colorSpace_,
+            GraphicColorGamut::GRAPHIC_COLOR_GAMUT_SRGB);
 }
 
 /**
@@ -1560,15 +1514,14 @@ HWTEST_F(RSSurfaceNodeTest, SetColorSpace, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9U6LX
  */
-HWTEST_F(RSSurfaceNodeTest, SetSkipDraw, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    surfaceNode->SetSkipDraw(true);
-    EXPECT_TRUE(surfaceNode->GetSkipDraw());
+HWTEST_F(RSSurfaceNodeTest, SetSkipDraw, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  surfaceNode->SetSkipDraw(true);
+  EXPECT_TRUE(surfaceNode->GetSkipDraw());
 
-    surfaceNode->SetSkipDraw(false);
-    EXPECT_FALSE(surfaceNode->GetSkipDraw());
+  surfaceNode->SetSkipDraw(false);
+  EXPECT_FALSE(surfaceNode->GetSkipDraw());
 }
 
 /**
@@ -1577,10 +1530,9 @@ HWTEST_F(RSSurfaceNodeTest, SetSkipDraw, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9U6LX
  */
-HWTEST_F(RSSurfaceNodeTest, GetSkipDraw, TestSize.Level1)
-{
-    RSSurfaceNodeConfig c;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    EXPECT_FALSE(surfaceNode->GetSkipDraw());
+HWTEST_F(RSSurfaceNodeTest, GetSkipDraw, TestSize.Level1) {
+  RSSurfaceNodeConfig c;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
+  EXPECT_FALSE(surfaceNode->GetSkipDraw());
 }
 } // namespace OHOS::Rosen

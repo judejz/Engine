@@ -19,9 +19,9 @@
 namespace OHOS {
 namespace nmd {
 enum NetworkPermission : int32_t {
-    PERMISSION_NONE = 0x0,
-    PERMISSION_NETWORK = 0x1,
-    PERMISSION_SYSTEM = 0x3,
+  PERMISSION_NONE = 0x0,
+  PERMISSION_NETWORK = 0x1,
+  PERMISSION_SYSTEM = 0x3,
 };
 } // namespace nmd
 } // namespace OHOS

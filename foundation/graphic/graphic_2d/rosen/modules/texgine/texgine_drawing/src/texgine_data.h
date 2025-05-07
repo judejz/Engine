@@ -28,19 +28,19 @@ namespace Rosen {
 namespace TextEngine {
 class TexgineData {
 public:
-    /*
-     * @brief Return the instance of SkData
-     */
-    std::shared_ptr<RSData> GetData() const;
+  /*
+   * @brief Return the instance of SkData
+   */
+  std::shared_ptr<RSData> GetData() const;
 
-    /*
-     * @brief Set SkData to TexgineData
-     */
-    void SetData(const std::shared_ptr<RSData> &data);
-    static std::shared_ptr<TexgineData> MakeFromFileName(const std::string &path);
+  /*
+   * @brief Set SkData to TexgineData
+   */
+  void SetData(const std::shared_ptr<RSData> &data);
+  static std::shared_ptr<TexgineData> MakeFromFileName(const std::string &path);
 
 private:
-    std::shared_ptr<RSData> data_ = nullptr;
+  std::shared_ptr<RSData> data_ = nullptr;
 };
 } // namespace TextEngine
 } // namespace Rosen

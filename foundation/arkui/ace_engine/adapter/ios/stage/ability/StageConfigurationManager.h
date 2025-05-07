@@ -17,8 +17,8 @@
 #define FOUNDATION_ACE_ADAPTER_IOS_STAGE_ABILITY_CONFIGURATION_MANAGER_H
 
 #import <Foundation/Foundation.h>
-#import <UIKit/UIInterface.h>
 #import <UIKit/UIDevice.h>
+#import <UIKit/UIInterface.h>
 #import <UIKit/UIScreen.h>
 
 NS_ASSUME_NONNULL_BEGIN

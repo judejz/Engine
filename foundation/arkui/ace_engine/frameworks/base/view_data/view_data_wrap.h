@@ -26,40 +26,44 @@ enum class AutoFillType;
 
 namespace OHOS::Ace {
 class ACE_EXPORT ViewDataWrap : public AceType {
-    DECLARE_ACE_TYPE(ViewDataWrap, AceType);
+  DECLARE_ACE_TYPE(ViewDataWrap, AceType);
 
 public:
-    static RefPtr<ViewDataWrap> CreateViewDataWrap();
-    static RefPtr<ViewDataWrap> CreateViewDataWrap(const AbilityBase::ViewData& viewData);
-    static AbilityBase::AutoFillType ViewDataToType(const AbilityBase::ViewData& viewData);
-    static bool GetPlaceHolderValue(AbilityBase::ViewData& viewData);
-    static bool LoadHint2Type(const std::vector<std::string>& placeHolder, std::vector<int>& type,
-                                    std::vector<std::string>& metadata);
-    static AbilityBase::AutoFillType HintToAutoFillType(const int& intType);
+  static RefPtr<ViewDataWrap> CreateViewDataWrap();
+  static RefPtr<ViewDataWrap>
+  CreateViewDataWrap(const AbilityBase::ViewData &viewData);
+  static AbilityBase::AutoFillType
+  ViewDataToType(const AbilityBase::ViewData &viewData);
+  static bool GetPlaceHolderValue(AbilityBase::ViewData &viewData);
+  static bool LoadHint2Type(const std::vector<std::string> &placeHolder,
+                            std::vector<int> &type,
+                            std::vector<std::string> &metadata);
+  static AbilityBase::AutoFillType HintToAutoFillType(const int &intType);
 
-    virtual void SetBundleName(const std::string& bundleName) {}
-    virtual const std::string& GetBundleName() const = 0;
+  virtual void SetBundleName(const std::string &bundleName) {}
+  virtual const std::string &GetBundleName() const = 0;
 
-    virtual void SetModuleName(const std::string& moduleName) {}
-    virtual const std::string& GetModuleName() const = 0;
+  virtual void SetModuleName(const std::string &moduleName) {}
+  virtual const std::string &GetModuleName() const = 0;
 
-    virtual void SetAbilityName(const std::string& abilityName) {}
-    virtual const std::string& GetAbilityName() const = 0;
+  virtual void SetAbilityName(const std::string &abilityName) {}
+  virtual const std::string &GetAbilityName() const = 0;
 
-    virtual void SetPageUrl(const std::string& pageUrl) {}
-    virtual const std::string& GetPageUrl() const = 0;
+  virtual void SetPageUrl(const std::string &pageUrl) {}
+  virtual const std::string &GetPageUrl() const = 0;
 
-    virtual void AddPageNodeInfoWrap(RefPtr<PageNodeInfoWrap> pageNodeInfoWrap) {}
-    virtual const std::vector<RefPtr<PageNodeInfoWrap>>& GetPageNodeInfoWraps() = 0;
+  virtual void AddPageNodeInfoWrap(RefPtr<PageNodeInfoWrap> pageNodeInfoWrap) {}
+  virtual const std::vector<RefPtr<PageNodeInfoWrap>> &
+  GetPageNodeInfoWraps() = 0;
 
-    virtual void SetPageRect(const NG::RectF& rect) {}
-    virtual const NG::RectF& GetPageRect() const = 0;
+  virtual void SetPageRect(const NG::RectF &rect) {}
+  virtual const NG::RectF &GetPageRect() const = 0;
 
-    virtual void SetUserSelected(bool isUserSelected) {}
-    virtual bool GetUserSelected() const = 0;
+  virtual void SetUserSelected(bool isUserSelected) {}
+  virtual bool GetUserSelected() const = 0;
 
-    virtual void SetOtherAccount(bool isOtherAccount) {}
-    virtual bool GetOtherAccount() const = 0;
+  virtual void SetOtherAccount(bool isOtherAccount) {}
+  virtual bool GetOtherAccount() const = 0;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_VIEW_DATA_WRAP_H

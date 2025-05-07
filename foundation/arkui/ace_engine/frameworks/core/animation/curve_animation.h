@@ -23,110 +23,102 @@
 
 namespace OHOS::Ace {
 
-template<typename T>
+template <typename T>
 class ACE_FORCE_EXPORT CurveAnimation : public Animation<T> {
 public:
-    CurveAnimation(const T& begin, const T& end, const RefPtr<Curve>& curve)
-        : begin_(begin), end_(end), currentValue_(begin)
-    {
-        if (curve) {
-            curve_ = curve;
-        } else {
-            LOGW("curve is empty when construct animation, use EASE as default.");
-            curve_ = Curves::EASE;
-        }
-        reverseCurve_ = curve_;
+  CurveAnimation(const T &begin, const T &end, const RefPtr<Curve> &curve)
+      : begin_(begin), end_(end), currentValue_(begin) {
+    if (curve) {
+      curve_ = curve;
+    } else {
+      LOGW("curve is empty when construct animation, use EASE as default.");
+      curve_ = Curves::EASE;
+    }
+    reverseCurve_ = curve_;
+  }
+
+  ~CurveAnimation() override = default;
+
+  const T &GetValue() const override { return currentValue_; }
+
+  void SetCurve(const RefPtr<Curve> &curve) override {
+    if (!curve) {
+      LOGE("set curve failed. curve is null.");
+      return;
+    }
+    curve_ = curve;
+    reverseCurve_ = curve;
+  }
+
+  void SetReverseCurve(const RefPtr<Curve> &reverseCurve) {
+    if (!reverseCurve) {
+      LOGE("set reverse curve failed. reverse curve is null.");
+      return;
+    }
+    reverseCurve_ = reverseCurve;
+  }
+
+  void SetEvaluator(const RefPtr<Evaluator<T>> &evaluator) {
+    if (evaluator) {
+      isSupportedRunningAsync_ = false;
+      evaluator_ = evaluator;
+    }
+  }
+
+  bool IsSupportedRunningAsynchronously() override {
+    return isSupportedRunningAsync_;
+  }
+
+  bool RunAsync(const WeakPtr<Scheduler> &weakScheduler,
+                const AnimationOption &option,
+                const std::function<void()> prepareCallback = nullptr,
+                const std::function<void()> finishCallback = nullptr) override {
+    if (!isSupportedRunningAsync_) {
+      LOGE("can not run animation asynchronously with nonlinear evaluator.");
+      return false;
     }
 
-    ~CurveAnimation() override = default;
+    return Interpolator::RunAsync(weakScheduler, option, prepareCallback,
+                                  finishCallback);
+  }
 
-    const T& GetValue() const override
-    {
-        return currentValue_;
-    }
-
-    void SetCurve(const RefPtr<Curve>& curve) override
-    {
-        if (!curve) {
-            LOGE("set curve failed. curve is null.");
-            return;
-        }
-        curve_ = curve;
-        reverseCurve_ = curve;
-    }
-
-    void SetReverseCurve(const RefPtr<Curve>& reverseCurve)
-    {
-        if (!reverseCurve) {
-            LOGE("set reverse curve failed. reverse curve is null.");
-            return;
-        }
-        reverseCurve_ = reverseCurve;
-    }
-
-    void SetEvaluator(const RefPtr<Evaluator<T>>& evaluator)
-    {
-        if (evaluator) {
-            isSupportedRunningAsync_ = false;
-            evaluator_ = evaluator;
-        }
-    }
-
-    bool IsSupportedRunningAsynchronously() override
-    {
-        return isSupportedRunningAsync_;
-    }
-
-    bool RunAsync(const WeakPtr<Scheduler>& weakScheduler, const AnimationOption& option,
-        const std::function<void()> prepareCallback = nullptr,
-        const std::function<void()> finishCallback = nullptr) override
-    {
-        if (!isSupportedRunningAsync_) {
-            LOGE("can not run animation asynchronously with nonlinear evaluator.");
-            return false;
-        }
-
-        return Interpolator::RunAsync(weakScheduler, option, prepareCallback, finishCallback);
-    }
-
-    RefPtr<Curve> GetCurve() override
-    {
-        return curve_ != nullptr ? curve_ : AceType::DynamicCast<Curve>(Curves::EASE_IN_OUT);
-    }
+  RefPtr<Curve> GetCurve() override {
+    return curve_ != nullptr ? curve_
+                             : AceType::DynamicCast<Curve>(Curves::EASE_IN_OUT);
+  }
 
 private:
-    // Use the normalized time [0.0, 1.0] to get the current data value.
-    // Map the value of the curve motion to the real data range.
-    void Calculate(float time, const RefPtr<Curve>& curve)
-    {
-        if (NearZero(time)) {
-            currentValue_ = begin_;
-            return;
-        }
-        if (NearEqual(time, 1.0)) {
-            currentValue_ = end_;
-            return;
-        }
-        currentValue_ = evaluator_->Evaluate(begin_, end_, curve->Move(time));
+  // Use the normalized time [0.0, 1.0] to get the current data value.
+  // Map the value of the curve motion to the real data range.
+  void Calculate(float time, const RefPtr<Curve> &curve) {
+    if (NearZero(time)) {
+      currentValue_ = begin_;
+      return;
     }
-
-    void OnNormalizedTimestampChanged(float normalized, bool reverse) override
-    {
-        if (normalized < NORMALIZED_DURATION_MIN || normalized > NORMALIZED_DURATION_MAX) {
-            LOGE("normalized time check failed. normalized: %{public}f", normalized);
-            return;
-        }
-        Calculate(normalized, reverse ? reverseCurve_ : curve_);
-        ValueListenable<T>::NotifyListener(currentValue_);
+    if (NearEqual(time, 1.0)) {
+      currentValue_ = end_;
+      return;
     }
+    currentValue_ = evaluator_->Evaluate(begin_, end_, curve->Move(time));
+  }
 
-    T begin_;
-    T end_;
-    T currentValue_;
-    bool isSupportedRunningAsync_ { true };
-    RefPtr<Curve> curve_;
-    RefPtr<Curve> reverseCurve_;
-    RefPtr<Evaluator<T>> evaluator_ = AceType::MakeRefPtr<LinearEvaluator<T>>();
+  void OnNormalizedTimestampChanged(float normalized, bool reverse) override {
+    if (normalized < NORMALIZED_DURATION_MIN ||
+        normalized > NORMALIZED_DURATION_MAX) {
+      LOGE("normalized time check failed. normalized: %{public}f", normalized);
+      return;
+    }
+    Calculate(normalized, reverse ? reverseCurve_ : curve_);
+    ValueListenable<T>::NotifyListener(currentValue_);
+  }
+
+  T begin_;
+  T end_;
+  T currentValue_;
+  bool isSupportedRunningAsync_{true};
+  RefPtr<Curve> curve_;
+  RefPtr<Curve> reverseCurve_;
+  RefPtr<Evaluator<T>> evaluator_ = AceType::MakeRefPtr<LinearEvaluator<T>>();
 };
 
 } // namespace OHOS::Ace

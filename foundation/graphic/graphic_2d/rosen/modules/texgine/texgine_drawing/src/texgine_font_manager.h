@@ -29,45 +29,49 @@ namespace Rosen {
 namespace TextEngine {
 class TexgineFontManager {
 public:
-    TexgineFontManager();
+  TexgineFontManager();
 
-    /*
-     * @brief Get default font manager
-     */
-    static std::shared_ptr<TexgineFontManager> RefDefault();
+  /*
+   * @brief Get default font manager
+   */
+  static std::shared_ptr<TexgineFontManager> RefDefault();
 
-    /*
-     * @brief Get the font manager
-     */
-    std::shared_ptr<RSFontMgr> GetFontMgr() const;
+  /*
+   * @brief Get the font manager
+   */
+  std::shared_ptr<RSFontMgr> GetFontMgr() const;
 
-    void SetFontMgr(const std::shared_ptr<RSFontMgr> mgr);
+  void SetFontMgr(const std::shared_ptr<RSFontMgr> mgr);
 
-    /*
-     * @brief Use the system fallback to find a typeface for the given character.
-     * @param familyName The family names of user setting
-     *        style        The font style of user setting
-     *        bcp47[]      is a combination of ISO 639, 15924, and 3166-1 codes,
-     *                     so it is fine to just pass a ISO 639 here
-     *        bcp47Count   The length of bcp47[]
-     *        character    The character what you want to match typeface
-     * @return Will return nullptr if no family can be found
-     */
-    std::shared_ptr<TexgineTypeface> MatchFamilyStyleCharacter(const std::string &familyName,
-        const TexgineFontStyle &style, const char* bcp47[], int bcp47Count, int32_t character);
+  /*
+   * @brief Use the system fallback to find a typeface for the given character.
+   * @param familyName The family names of user setting
+   *        style        The font style of user setting
+   *        bcp47[]      is a combination of ISO 639, 15924, and 3166-1 codes,
+   *                     so it is fine to just pass a ISO 639 here
+   *        bcp47Count   The length of bcp47[]
+   *        character    The character what you want to match typeface
+   * @return Will return nullptr if no family can be found
+   */
+  std::shared_ptr<TexgineTypeface>
+  MatchFamilyStyleCharacter(const std::string &familyName,
+                            const TexgineFontStyle &style, const char *bcp47[],
+                            int bcp47Count, int32_t character);
 
-    /*
-     * @brief Get the font style set
-     * @param familyName The family names of user setting
-     * @return Never return nullptr, will return an empty set if the name is NULL
-     */
-    std::shared_ptr<TexgineFontStyleSet> MatchFamily(const std::string &familyName);
+  /*
+   * @brief Get the font style set
+   * @param familyName The family names of user setting
+   * @return Never return nullptr, will return an empty set if the name is NULL
+   */
+  std::shared_ptr<TexgineFontStyleSet>
+  MatchFamily(const std::string &familyName);
 
-    std::shared_ptr<TexgineTypeface> MatchFamilyStyle(const std::string &familyName,
-        const TexgineFontStyle &style);
+  std::shared_ptr<TexgineTypeface>
+  MatchFamilyStyle(const std::string &familyName,
+                   const TexgineFontStyle &style);
 
 private:
-    std::shared_ptr<RSFontMgr> fontMgr_ = nullptr;
+  std::shared_ptr<RSFontMgr> fontMgr_ = nullptr;
 };
 } // namespace TextEngine
 } // namespace Rosen

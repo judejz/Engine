@@ -28,24 +28,24 @@
 namespace OHOS::Ace {
 
 class ACE_EXPORT LongPressGesture : public Gesture {
-    DECLARE_ACE_TYPE(LongPressGesture, Gesture);
+  DECLARE_ACE_TYPE(LongPressGesture, Gesture);
 
 public:
-    LongPressGesture(
-        int32_t fingers, bool repeat, int32_t duration, bool isForDrag = false, bool isDisableMouseLeft = false)
-        : Gesture(fingers), repeat_(repeat), duration_(duration), isForDrag_(isForDrag),
-          isDisableMouseLeft_(isDisableMouseLeft)
-    {}
-    ~LongPressGesture() override = default;
+  LongPressGesture(int32_t fingers, bool repeat, int32_t duration,
+                   bool isForDrag = false, bool isDisableMouseLeft = false)
+      : Gesture(fingers), repeat_(repeat), duration_(duration),
+        isForDrag_(isForDrag), isDisableMouseLeft_(isDisableMouseLeft) {}
+  ~LongPressGesture() override = default;
 
 protected:
-    RefPtr<GestureRecognizer> CreateRecognizer(WeakPtr<PipelineBase> context) override;
+  RefPtr<GestureRecognizer>
+  CreateRecognizer(WeakPtr<PipelineBase> context) override;
 
 private:
-    bool repeat_ = false;
-    int32_t duration_ = 500;
-    bool isForDrag_ = false;
-    bool isDisableMouseLeft_ = false;
+  bool repeat_ = false;
+  int32_t duration_ = 500;
+  bool isForDrag_ = false;
+  bool isDisableMouseLeft_ = false;
 };
 
 } // namespace OHOS::Ace

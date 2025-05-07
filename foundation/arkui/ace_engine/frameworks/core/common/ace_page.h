@@ -25,34 +25,25 @@
 namespace OHOS::Ace {
 
 class AcePage : public virtual AceType {
-    DECLARE_ACE_TYPE(AcePage, AceType);
+  DECLARE_ACE_TYPE(AcePage, AceType);
 
 public:
-    explicit AcePage(int32_t pageId) : pageId_(pageId) {}
-    ~AcePage() override = default;
+  explicit AcePage(int32_t pageId) : pageId_(pageId) {}
+  ~AcePage() override = default;
 
-    virtual RefPtr<PageComponent> BuildPage(const std::string& content) = 0;
+  virtual RefPtr<PageComponent> BuildPage(const std::string &content) = 0;
 
-    int32_t GetPageId() const
-    {
-        return pageId_;
-    }
+  int32_t GetPageId() const { return pageId_; }
 
-    void SetSubStage(bool useSubStage)
-    {
-        useSubStage_ = useSubStage;
-    }
+  void SetSubStage(bool useSubStage) { useSubStage_ = useSubStage; }
 
-    bool GetSubStageFlag() const
-    {
-        return useSubStage_;
-    }
+  bool GetSubStageFlag() const { return useSubStage_; }
 
 private:
-    int32_t pageId_ = 0;
-    bool useSubStage_ = false;
+  int32_t pageId_ = 0;
+  bool useSubStage_ = false;
 
-    ACE_DISALLOW_COPY_AND_MOVE(AcePage);
+  ACE_DISALLOW_COPY_AND_MOVE(AcePage);
 };
 
 } // namespace OHOS::Ace

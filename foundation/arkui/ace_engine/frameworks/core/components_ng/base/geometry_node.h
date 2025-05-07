@@ -37,376 +37,319 @@
 namespace OHOS::Ace::NG {
 class InspectorFilter;
 
-// GeometryNode acts as a physical property of the size and position of the component
+// GeometryNode acts as a physical property of the size and position of the
+// component
 class ACE_EXPORT GeometryNode : public AceType {
-    DECLARE_ACE_TYPE(GeometryNode, AceType)
+  DECLARE_ACE_TYPE(GeometryNode, AceType)
 public:
-    GeometryNode() = default;
-    ~GeometryNode() override = default;
+  GeometryNode() = default;
+  ~GeometryNode() override = default;
 
-    void Reset();
+  void Reset();
 
-    bool CheckUnchanged(const GeometryNode& geometryNode)
-    {
-        return (frame_ == geometryNode.frame_) && (margin_ == geometryNode.margin_) &&
-               (content_ == geometryNode.content_) && (parentGlobalOffset_ == geometryNode.parentGlobalOffset_) &&
-               (parentLayoutConstraint_ == geometryNode.parentLayoutConstraint_);
+  bool CheckUnchanged(const GeometryNode &geometryNode) {
+    return (frame_ == geometryNode.frame_) &&
+           (margin_ == geometryNode.margin_) &&
+           (content_ == geometryNode.content_) &&
+           (parentGlobalOffset_ == geometryNode.parentGlobalOffset_) &&
+           (parentLayoutConstraint_ == geometryNode.parentLayoutConstraint_);
+  }
+
+  RefPtr<GeometryNode> Clone() const;
+
+  SizeF GetMarginFrameSize(bool withSafeArea = false) const {
+    auto size = frame_.rect_.GetSize();
+    if (withSafeArea) {
+      size += selfAdjust_.GetSize();
     }
-
-    RefPtr<GeometryNode> Clone() const;
-
-    SizeF GetMarginFrameSize(bool withSafeArea = false) const
-    {
-        auto size = frame_.rect_.GetSize();
-        if (withSafeArea) {
-            size += selfAdjust_.GetSize();
-        }
-        if (margin_) {
-            AddPaddingToSize(*margin_, size);
-        }
-        return size;
+    if (margin_) {
+      AddPaddingToSize(*margin_, size);
     }
+    return size;
+  }
 
-    OffsetF GetMarginFrameOffset(bool withSafeArea = false) const
-    {
-        auto offset = frame_.rect_.GetOffset();
-        if (withSafeArea) {
-            offset += selfAdjust_.GetOffset();
-        }
-        if (margin_) {
-            offset -= OffsetF(margin_->left.value_or(0), margin_->top.value_or(0));
-        }
-        return offset;
+  OffsetF GetMarginFrameOffset(bool withSafeArea = false) const {
+    auto offset = frame_.rect_.GetOffset();
+    if (withSafeArea) {
+      offset += selfAdjust_.GetOffset();
     }
-
-    RectF GetMarginFrameRect(bool withSafeArea = false) const
-    {
-        auto offset = frame_.rect_.GetOffset();
-        auto size = frame_.rect_.GetSize();
-        if (withSafeArea) {
-            offset += selfAdjust_.GetOffset();
-            size += selfAdjust_.GetSize();
-        }
-        if (margin_) {
-            offset -= OffsetF(margin_->left.value_or(0), margin_->top.value_or(0));
-            AddPaddingToSize(*margin_, size);
-        }
-        return RectF(offset, size);
+    if (margin_) {
+      offset -= OffsetF(margin_->left.value_or(0), margin_->top.value_or(0));
     }
+    return offset;
+  }
 
-    void SetMarginFrameOffset(const OffsetF& translate)
-    {
-        OffsetF offset;
-        if (margin_) {
-            offset += OffsetF(margin_->left.value_or(0), margin_->top.value_or(0));
-        }
-        frame_.rect_.SetOffset(translate + offset);
+  RectF GetMarginFrameRect(bool withSafeArea = false) const {
+    auto offset = frame_.rect_.GetOffset();
+    auto size = frame_.rect_.GetSize();
+    if (withSafeArea) {
+      offset += selfAdjust_.GetOffset();
+      size += selfAdjust_.GetSize();
     }
-
-    RectF GetFrameRect(bool withSafeArea = false) const
-    {
-        auto result = frame_.rect_;
-        if (withSafeArea) {
-            result += selfAdjust_;
-        }
-        return result;
+    if (margin_) {
+      offset -= OffsetF(margin_->left.value_or(0), margin_->top.value_or(0));
+      AddPaddingToSize(*margin_, size);
     }
+    return RectF(offset, size);
+  }
 
-    SizeF GetFrameSize(bool withSafeArea = false) const
-    {
-        auto result = frame_.rect_.GetSize();
-        if (withSafeArea) {
-            result += selfAdjust_.GetSize();
-        }
-        return result;
+  void SetMarginFrameOffset(const OffsetF &translate) {
+    OffsetF offset;
+    if (margin_) {
+      offset += OffsetF(margin_->left.value_or(0), margin_->top.value_or(0));
     }
+    frame_.rect_.SetOffset(translate + offset);
+  }
 
-    OffsetF GetFrameOffset(bool withSafeArea = false) const
-    {
-        auto result = frame_.rect_.GetOffset();
-        if (withSafeArea) {
-            result += selfAdjust_.GetOffset();
-        }
-        return result;
+  RectF GetFrameRect(bool withSafeArea = false) const {
+    auto result = frame_.rect_;
+    if (withSafeArea) {
+      result += selfAdjust_;
     }
+    return result;
+  }
 
-    void SetFrameOffset(const OffsetF& offset)
-    {
-        frame_.rect_.SetOffset(offset);
+  SizeF GetFrameSize(bool withSafeArea = false) const {
+    auto result = frame_.rect_.GetSize();
+    if (withSafeArea) {
+      result += selfAdjust_.GetSize();
     }
+    return result;
+  }
 
-    void SetFrameSize(const SizeF& size)
-    {
-        frame_.rect_.SetSize(size);
+  OffsetF GetFrameOffset(bool withSafeArea = false) const {
+    auto result = frame_.rect_.GetOffset();
+    if (withSafeArea) {
+      result += selfAdjust_.GetOffset();
     }
+    return result;
+  }
 
-    void SetFrameHeight(const float heigth)
-    {
-        frame_.rect_.SetHeight(heigth);
+  void SetFrameOffset(const OffsetF &offset) { frame_.rect_.SetOffset(offset); }
+
+  void SetFrameSize(const SizeF &size) { frame_.rect_.SetSize(size); }
+
+  void SetFrameHeight(const float heigth) { frame_.rect_.SetHeight(heigth); }
+
+  void SetFrameWidth(const float width) { frame_.rect_.SetWidth(width); }
+
+  void SetMarginFrameOffsetX(int32_t offsetX) {
+    float offset = offsetX;
+    if (margin_) {
+      offset += margin_->left.value_or(0);
     }
+    frame_.rect_.SetLeft(offset);
+  }
 
-    void SetFrameWidth(const float width)
-    {
-        frame_.rect_.SetWidth(width);
+  void SetMarginFrameOffsetY(int32_t offsetY) {
+    float offset = offsetY;
+    if (margin_) {
+      offset += margin_->top.value_or(0);
     }
+    frame_.rect_.SetTop(offset);
+  }
 
-    void SetMarginFrameOffsetX(int32_t offsetX)
-    {
-        float offset = offsetX;
-        if (margin_) {
-            offset += margin_->left.value_or(0);
-        }
-        frame_.rect_.SetLeft(offset);
+  SizeF GetPaddingSize(bool withSafeArea = false) const {
+    auto size = frame_.rect_.GetSize();
+    if (withSafeArea) {
+      size += selfAdjust_.GetSize();
     }
-
-    void SetMarginFrameOffsetY(int32_t offsetY)
-    {
-        float offset = offsetY;
-        if (margin_) {
-            offset += margin_->top.value_or(0);
-        }
-        frame_.rect_.SetTop(offset);
+    if (padding_) {
+      MinusPaddingToSize(*padding_, size);
     }
+    return size;
+  }
 
-    SizeF GetPaddingSize(bool withSafeArea = false) const
-    {
-        auto size = frame_.rect_.GetSize();
-        if (withSafeArea) {
-            size += selfAdjust_.GetSize();
-        }
-        if (padding_) {
-            MinusPaddingToSize(*padding_, size);
-        }
-        return size;
+  OffsetF GetPaddingOffset(bool withSafeArea = false) const {
+    auto offset = frame_.rect_.GetOffset();
+    if (withSafeArea) {
+      offset += selfAdjust_.GetOffset();
     }
-
-    OffsetF GetPaddingOffset(bool withSafeArea = false) const
-    {
-        auto offset = frame_.rect_.GetOffset();
-        if (withSafeArea) {
-            offset += selfAdjust_.GetOffset();
-        }
-        if (padding_) {
-            offset += OffsetF(padding_->left.value_or(0), padding_->top.value_or(0));
-        }
-        return offset;
+    if (padding_) {
+      offset += OffsetF(padding_->left.value_or(0), padding_->top.value_or(0));
     }
+    return offset;
+  }
 
-    RectF GetPaddingRect(bool withSafeArea = false) const
-    {
-        auto rect = frame_.rect_;
-        if (withSafeArea) {
-            rect += selfAdjust_;
-        }
-        if (padding_) {
-            auto size = rect.GetSize();
-            MinusPaddingToSize(*padding_, size);
-            rect.SetSize(size);
-            auto offset = rect.GetOffset();
-            offset += OffsetF(padding_->left.value_or(0), padding_->top.value_or(0));
-            rect.SetOffset(offset);
-        }
-        return rect;
+  RectF GetPaddingRect(bool withSafeArea = false) const {
+    auto rect = frame_.rect_;
+    if (withSafeArea) {
+      rect += selfAdjust_;
     }
-
-    void SetContentSize(const SizeF& size)
-    {
-        if (!content_) {
-            content_ = std::make_unique<GeometryProperty>();
-        }
-        content_->rect_.SetSize(size);
+    if (padding_) {
+      auto size = rect.GetSize();
+      MinusPaddingToSize(*padding_, size);
+      rect.SetSize(size);
+      auto offset = rect.GetOffset();
+      offset += OffsetF(padding_->left.value_or(0), padding_->top.value_or(0));
+      rect.SetOffset(offset);
     }
+    return rect;
+  }
 
-    void SetContentOffset(const OffsetF& translate)
-    {
-        if (!content_) {
-            content_ = std::make_unique<GeometryProperty>();
-        }
-        content_->rect_.SetOffset(translate);
+  void SetContentSize(const SizeF &size) {
+    if (!content_) {
+      content_ = std::make_unique<GeometryProperty>();
     }
+    content_->rect_.SetSize(size);
+  }
 
-    RectF GetContentRect() const
-    {
-        return content_ ? content_->rect_ : RectF();
+  void SetContentOffset(const OffsetF &translate) {
+    if (!content_) {
+      content_ = std::make_unique<GeometryProperty>();
     }
+    content_->rect_.SetOffset(translate);
+  }
 
-    SizeF GetContentSize() const
-    {
-        return content_ ? content_->rect_.GetSize() : SizeF();
+  RectF GetContentRect() const { return content_ ? content_->rect_ : RectF(); }
+
+  SizeF GetContentSize() const {
+    return content_ ? content_->rect_.GetSize() : SizeF();
+  }
+
+  OffsetF GetContentOffset() const {
+    return content_ ? content_->rect_.GetOffset() : OffsetF();
+  }
+
+  SizeF GetPixelRoundContentSize() const {
+    auto deltaSize = GetPixelGridRoundSize() - GetFrameSize();
+    return content_ ? (content_->rect_.GetSize() + deltaSize) : SizeF();
+  }
+
+  OffsetF GetPixelRoundContentOffset() const {
+    return content_ ? content_->rect_.GetOffset() : OffsetF();
+  }
+
+  const std::unique_ptr<GeometryProperty> &GetContent() const {
+    return content_;
+  }
+
+  const std::unique_ptr<MarginPropertyF> &GetMargin() const { return margin_; }
+
+  const std::unique_ptr<PaddingPropertyF> &GetPadding() const {
+    return padding_;
+  }
+
+  void UpdateMargin(const MarginPropertyF &margin) {
+    if (!margin_) {
+      margin_ = std::make_unique<MarginPropertyF>(margin);
+      return;
     }
-
-    OffsetF GetContentOffset() const
-    {
-        return content_ ? content_->rect_.GetOffset() : OffsetF();
+    margin_->Reset();
+    if (margin.left) {
+      margin_->left = margin.left;
     }
-
-    SizeF GetPixelRoundContentSize() const
-    {
-        auto deltaSize = GetPixelGridRoundSize() - GetFrameSize();
-        return content_ ? (content_->rect_.GetSize() + deltaSize) : SizeF();
+    if (margin.right) {
+      margin_->right = margin.right;
     }
-
-    OffsetF GetPixelRoundContentOffset() const
-    {
-        return content_ ? content_->rect_.GetOffset() : OffsetF();
+    if (margin.top) {
+      margin_->top = margin.top;
     }
-
-    const std::unique_ptr<GeometryProperty>& GetContent() const
-    {
-        return content_;
+    if (margin.bottom) {
+      margin_->bottom = margin.bottom;
     }
+  }
 
-    const std::unique_ptr<MarginPropertyF>& GetMargin() const
-    {
-        return margin_;
+  void UpdatePaddingWithBorder(const PaddingPropertyF &padding) {
+    if (!padding_) {
+      padding_ = std::make_unique<PaddingPropertyF>(padding);
+      return;
     }
-
-    const std::unique_ptr<PaddingPropertyF>& GetPadding() const
-    {
-        return padding_;
+    padding_->Reset();
+    if (padding.left) {
+      padding_->left = padding.left;
     }
-
-    void UpdateMargin(const MarginPropertyF& margin)
-    {
-        if (!margin_) {
-            margin_ = std::make_unique<MarginPropertyF>(margin);
-            return;
-        }
-        margin_->Reset();
-        if (margin.left) {
-            margin_->left = margin.left;
-        }
-        if (margin.right) {
-            margin_->right = margin.right;
-        }
-        if (margin.top) {
-            margin_->top = margin.top;
-        }
-        if (margin.bottom) {
-            margin_->bottom = margin.bottom;
-        }
+    if (padding.right) {
+      padding_->right = padding.right;
     }
-
-    void UpdatePaddingWithBorder(const PaddingPropertyF& padding)
-    {
-        if (!padding_) {
-            padding_ = std::make_unique<PaddingPropertyF>(padding);
-            return;
-        }
-        padding_->Reset();
-        if (padding.left) {
-            padding_->left = padding.left;
-        }
-        if (padding.right) {
-            padding_->right = padding.right;
-        }
-        if (padding.top) {
-            padding_->top = padding.top;
-        }
-        if (padding.bottom) {
-            padding_->bottom = padding.bottom;
-        }
+    if (padding.top) {
+      padding_->top = padding.top;
     }
-
-    const OffsetF& GetParentGlobalOffset() const
-    {
-        return parentGlobalOffset_;
+    if (padding.bottom) {
+      padding_->bottom = padding.bottom;
     }
+  }
 
-    void SetParentGlobalOffset(const OffsetF& parentGlobalOffset)
-    {
-        parentGlobalOffset_ = parentGlobalOffset;
-    }
+  const OffsetF &GetParentGlobalOffset() const { return parentGlobalOffset_; }
 
-    const OffsetF& GetPixelGridRoundOffset() const
-    {
-        return pixelGridRoundOffset_;
-    }
+  void SetParentGlobalOffset(const OffsetF &parentGlobalOffset) {
+    parentGlobalOffset_ = parentGlobalOffset;
+  }
 
-    void SetPixelGridRoundOffset(const OffsetF& pixelGridRoundOffset)
-    {
-        pixelGridRoundOffset_ = pixelGridRoundOffset;
-    }
+  const OffsetF &GetPixelGridRoundOffset() const {
+    return pixelGridRoundOffset_;
+  }
 
-    const SizeF& GetPixelGridRoundSize() const
-    {
-        return pixelGridRoundSize_;
-    }
+  void SetPixelGridRoundOffset(const OffsetF &pixelGridRoundOffset) {
+    pixelGridRoundOffset_ = pixelGridRoundOffset;
+  }
 
-    RectF GetPixelGridRoundRect() const
-    {
-        return RectF(pixelGridRoundOffset_, pixelGridRoundSize_);
-    }
+  const SizeF &GetPixelGridRoundSize() const { return pixelGridRoundSize_; }
 
-    void SetPixelGridRoundSize(const SizeF& pixelGridRoundSize)
-    {
-        pixelGridRoundSize_ = pixelGridRoundSize;
-    }
+  RectF GetPixelGridRoundRect() const {
+    return RectF(pixelGridRoundOffset_, pixelGridRoundSize_);
+  }
 
-    const OffsetF& GetParentAbsoluteOffset() const
-    {
-        return parentAbsoluteOffset_;
-    }
+  void SetPixelGridRoundSize(const SizeF &pixelGridRoundSize) {
+    pixelGridRoundSize_ = pixelGridRoundSize;
+  }
 
-    void SetParentAbsoluteOffset(const OffsetF& parentAbsoluteOffset)
-    {
-        parentAbsoluteOffset_ = parentAbsoluteOffset;
-    }
+  const OffsetF &GetParentAbsoluteOffset() const {
+    return parentAbsoluteOffset_;
+  }
 
-    void ResetParentLayoutConstraint()
-    {
-        parentLayoutConstraint_ = std::nullopt;
-    }
+  void SetParentAbsoluteOffset(const OffsetF &parentAbsoluteOffset) {
+    parentAbsoluteOffset_ = parentAbsoluteOffset;
+  }
 
-    void SetParentLayoutConstraint(const LayoutConstraintF& layoutConstraint)
-    {
-        parentLayoutConstraint_ = layoutConstraint;
-    }
+  void ResetParentLayoutConstraint() { parentLayoutConstraint_ = std::nullopt; }
 
-    const std::optional<LayoutConstraintF>& GetParentLayoutConstraint() const
-    {
-        return parentLayoutConstraint_;
-    }
+  void SetParentLayoutConstraint(const LayoutConstraintF &layoutConstraint) {
+    parentLayoutConstraint_ = layoutConstraint;
+  }
 
-    void SetBaselineDistance(float baselineDistance)
-    {
-        baselineDistance_ = baselineDistance;
-    }
+  const std::optional<LayoutConstraintF> &GetParentLayoutConstraint() const {
+    return parentLayoutConstraint_;
+  }
 
-    float GetBaselineDistance()
-    {
-        return baselineDistance_.value_or(frame_.rect_.GetY());
-    }
+  void SetBaselineDistance(float baselineDistance) {
+    baselineDistance_ = baselineDistance;
+  }
 
-    RectF GetParentAdjust() const;
-    void SetParentAdjust(RectF parentAdjust);
-    RectF GetSelfAdjust() const;
-    void SetSelfAdjust(RectF selfAdjust);
+  float GetBaselineDistance() {
+    return baselineDistance_.value_or(frame_.rect_.GetY());
+  }
 
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const;
+  RectF GetParentAdjust() const;
+  void SetParentAdjust(RectF parentAdjust);
+  RectF GetSelfAdjust() const;
+  void SetSelfAdjust(RectF selfAdjust);
+
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const;
 
 private:
-    // the layoutConstraint of prev measure task.
-    std::optional<LayoutConstraintF> parentLayoutConstraint_;
+  // the layoutConstraint of prev measure task.
+  std::optional<LayoutConstraintF> parentLayoutConstraint_;
 
-    std::optional<float> baselineDistance_;
+  std::optional<float> baselineDistance_;
 
-    // the frame size in parent local coordinate.
-    GeometryProperty frame_;
-    // the size of margin property.
-    std::unique_ptr<MarginPropertyF> margin_;
-    // the size of padding property.
-    std::unique_ptr<MarginPropertyF> padding_;
-    // the size of content rect in current node local coordinate.
-    std::unique_ptr<GeometryProperty> content_;
+  // the frame size in parent local coordinate.
+  GeometryProperty frame_;
+  // the size of margin property.
+  std::unique_ptr<MarginPropertyF> margin_;
+  // the size of padding property.
+  std::unique_ptr<MarginPropertyF> padding_;
+  // the size of content rect in current node local coordinate.
+  std::unique_ptr<GeometryProperty> content_;
 
-    RectF parentAdjust_;
-    RectF selfAdjust_;
+  RectF parentAdjust_;
+  RectF selfAdjust_;
 
-    OffsetF parentGlobalOffset_;
-    OffsetF parentAbsoluteOffset_;
-    OffsetF pixelGridRoundOffset_;
-    SizeF pixelGridRoundSize_;
+  OffsetF parentGlobalOffset_;
+  OffsetF parentAbsoluteOffset_;
+  OffsetF pixelGridRoundOffset_;
+  SizeF pixelGridRoundSize_;
 };
 } // namespace OHOS::Ace::NG
 

@@ -24,54 +24,52 @@
 
 namespace OHOS::Ace {
 
-template<typename T>
-class AnimatableData : public Animatable {
-    DECLARE_ACE_TYPE(AnimatableData, Animatable);
+template <typename T> class AnimatableData : public Animatable {
+  DECLARE_ACE_TYPE(AnimatableData, Animatable);
 
 public:
-    static T Blend(const T& start, const T& end, float process)
-    {
-        return start + (end - start) * process;
-    }
+  static T Blend(const T &start, const T &end, float process) {
+    return start + (end - start) * process;
+  }
 
-    // do not add explicit for this constructor.
-    explicit AnimatableData(const T& value) : value_(value) {}
-    ~AnimatableData() = default;
+  // do not add explicit for this constructor.
+  explicit AnimatableData(const T &value) : value_(value) {}
+  ~AnimatableData() = default;
 
-    virtual T Animate(const T& start, const T& end, float process)
-    {
-        return Blend(start, end, process);
-    }
+  virtual T Animate(const T &start, const T &end, float process) {
+    return Blend(start, end, process);
+  }
 
-    const T& GetValue() const
-    {
-        return value_;
-    }
+  const T &GetValue() const { return value_; }
 
-    void SetValue(const T& value)
-    {
-        value_ = value;
-    }
+  void SetValue(const T &value) { value_ = value; }
 
 protected:
-    T value_;
+  T value_;
 };
 
-template<>
-BorderStyle AnimatableData<BorderStyle>::Blend(const BorderStyle& start, const BorderStyle& end, float process);
+template <>
+BorderStyle AnimatableData<BorderStyle>::Blend(const BorderStyle &start,
+                                               const BorderStyle &end,
+                                               float process);
 
-template<>
-Shadow AnimatableData<Shadow>::Blend(const Shadow& start, const Shadow& end, float process);
+template <>
+Shadow AnimatableData<Shadow>::Blend(const Shadow &start, const Shadow &end,
+                                     float process);
 
-template<>
-BackgroundImageSize AnimatableData<BackgroundImageSize>::Blend(
-    const BackgroundImageSize& start, const BackgroundImageSize& end, float process);
+template <>
+BackgroundImageSize
+AnimatableData<BackgroundImageSize>::Blend(const BackgroundImageSize &start,
+                                           const BackgroundImageSize &end,
+                                           float process);
 
-template<>
-Dimension AnimatableData<Dimension>::Blend(const Dimension& start, const Dimension& end, float process);
+template <>
+Dimension AnimatableData<Dimension>::Blend(const Dimension &start,
+                                           const Dimension &end, float process);
 
-template<>
-Color AnimatableData<Color>::Blend(const Color& start, const Color& end, float process);
+template <>
+Color AnimatableData<Color>::Blend(const Color &start, const Color &end,
+                                   float process);
 
 } // namespace OHOS::Ace
 

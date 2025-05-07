@@ -50,20 +50,16 @@ const DragType DRAG_TYPE_GRID = DragType::GRID;
 
 class DragDropProxyTestNg : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
 
 protected:
 };
 
-void DragDropProxyTestNg::SetUpTestCase()
-{
-    MockPipelineContext::SetUp();
-}
+void DragDropProxyTestNg::SetUpTestCase() { MockPipelineContext::SetUp(); }
 
-void DragDropProxyTestNg::TearDownTestCase()
-{
-    MockPipelineContext::TearDown();
+void DragDropProxyTestNg::TearDownTestCase() {
+  MockPipelineContext::TearDown();
 }
 
 /**
@@ -72,44 +68,43 @@ void DragDropProxyTestNg::TearDownTestCase()
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropProxyTestNg, DragDropProxyTest001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a DragDropProxy with unfitted proxyId
-     * @tc.expected: step1. id_ = PROXY_ID_NOT_FIT
-     */
-    auto proxyUnFitted = AceType::MakeRefPtr<DragDropProxy>(PROXY_ID_NOT_FIT);
-    EXPECT_EQ(proxyUnFitted->id_, PROXY_ID_NOT_FIT);
+HWTEST_F(DragDropProxyTestNg, DragDropProxyTest001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a DragDropProxy with unfitted proxyId
+   * @tc.expected: step1. id_ = PROXY_ID_NOT_FIT
+   */
+  auto proxyUnFitted = AceType::MakeRefPtr<DragDropProxy>(PROXY_ID_NOT_FIT);
+  EXPECT_EQ(proxyUnFitted->id_, PROXY_ID_NOT_FIT);
 
-    /**
-     * @tc.steps: step2. call onDragStart
-     * @tc.expected: step2. no fatal errors happended
-     *                      DragDropManager->OnDragStart() & AddDataToClipboard() will not be called
-     *                      frameNode's nodeName_ not change
-     */
-    auto frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    GestureEvent info;
-    proxyUnFitted->OnDragStart(info, EXTRA_INFO_DRAG_START, frameNode);
-    auto nodeName = frameNode->GetNodeName();
-    EXPECT_EQ(nodeName, "");
+  /**
+   * @tc.steps: step2. call onDragStart
+   * @tc.expected: step2. no fatal errors happended
+   *                      DragDropManager->OnDragStart() & AddDataToClipboard()
+   * will not be called frameNode's nodeName_ not change
+   */
+  auto frameNode = AceType::MakeRefPtr<FrameNode>(
+      NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  GestureEvent info;
+  proxyUnFitted->OnDragStart(info, EXTRA_INFO_DRAG_START, frameNode);
+  auto nodeName = frameNode->GetNodeName();
+  EXPECT_EQ(nodeName, "");
 
-    /**
-     * @tc.steps: step3. construct a DragDropProxy with fitted proxyId
-     * @tc.expected: step3. id_ = PROXY_ID
-     */
-    auto proxy = AceType::MakeRefPtr<DragDropProxy>(PROXY_ID);
-    EXPECT_EQ(proxy->id_, PROXY_ID);
+  /**
+   * @tc.steps: step3. construct a DragDropProxy with fitted proxyId
+   * @tc.expected: step3. id_ = PROXY_ID
+   */
+  auto proxy = AceType::MakeRefPtr<DragDropProxy>(PROXY_ID);
+  EXPECT_EQ(proxy->id_, PROXY_ID);
 
-    /**
-     * @tc.steps: step4. call onDragStart
-     * @tc.expected: step4. DragDropManager->OnDragStart() & AddDataToClipboard() will be called
-     *                      some logs will be print
-     *                      they are defined in "mock_drag_drop_manager.cpp"
-     *                      frameNode's nodeName_ not change
-     */
-    proxy->OnDragStart(info, EXTRA_INFO_DRAG_START, frameNode);
-    nodeName = frameNode->GetNodeName();
-    EXPECT_EQ(nodeName, "");
+  /**
+   * @tc.steps: step4. call onDragStart
+   * @tc.expected: step4. DragDropManager->OnDragStart() & AddDataToClipboard()
+   * will be called some logs will be print they are defined in
+   * "mock_drag_drop_manager.cpp" frameNode's nodeName_ not change
+   */
+  proxy->OnDragStart(info, EXTRA_INFO_DRAG_START, frameNode);
+  nodeName = frameNode->GetNodeName();
+  EXPECT_EQ(nodeName, "");
 }
 
 /**
@@ -118,37 +113,37 @@ HWTEST_F(DragDropProxyTestNg, DragDropProxyTest001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropProxyTestNg, DragDropProxyTest002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a DragDropProxy with unfitted proxyId
-     * @tc.expected: step1. id_ = PROXY_ID_NOT_FIT
-     */
-    auto proxyUnFitted = AceType::MakeRefPtr<DragDropProxy>(PROXY_ID_NOT_FIT);
-    EXPECT_EQ(proxyUnFitted->id_, PROXY_ID_NOT_FIT);
+HWTEST_F(DragDropProxyTestNg, DragDropProxyTest002, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a DragDropProxy with unfitted proxyId
+   * @tc.expected: step1. id_ = PROXY_ID_NOT_FIT
+   */
+  auto proxyUnFitted = AceType::MakeRefPtr<DragDropProxy>(PROXY_ID_NOT_FIT);
+  EXPECT_EQ(proxyUnFitted->id_, PROXY_ID_NOT_FIT);
 
-    /**
-     * @tc.steps: step2. call OnDragMove
-     * @tc.expected: step2. no fatal errors happended
-     *                      DragDropManager->OnDragMove() & GetExtraInfoFromClipboard() will not be called
-     */
-    GestureEvent info;
-    proxyUnFitted->OnDragMove(info);
+  /**
+   * @tc.steps: step2. call OnDragMove
+   * @tc.expected: step2. no fatal errors happended
+   *                      DragDropManager->OnDragMove() &
+   * GetExtraInfoFromClipboard() will not be called
+   */
+  GestureEvent info;
+  proxyUnFitted->OnDragMove(info);
 
-    /**
-     * @tc.steps: step3. construct a DragDropProxy with fitted proxyId
-     * @tc.expected: step3. id_ = PROXY_ID
-     */
-    auto proxy = AceType::MakeRefPtr<DragDropProxy>(PROXY_ID);
-    EXPECT_EQ(proxy->id_, PROXY_ID);
+  /**
+   * @tc.steps: step3. construct a DragDropProxy with fitted proxyId
+   * @tc.expected: step3. id_ = PROXY_ID
+   */
+  auto proxy = AceType::MakeRefPtr<DragDropProxy>(PROXY_ID);
+  EXPECT_EQ(proxy->id_, PROXY_ID);
 
-    /**
-     * @tc.steps: step4. call OnDragMove
-     * @tc.expected: step4. DragDropManager->OnDragMove() & GetExtraInfoFromClipboard() will be called
-     *                      some logs will be print
-     *                      they are defined in "mock_drag_drop_manager.cpp"
-     */
-    proxy->OnDragMove(info);
+  /**
+   * @tc.steps: step4. call OnDragMove
+   * @tc.expected: step4. DragDropManager->OnDragMove() &
+   * GetExtraInfoFromClipboard() will be called some logs will be print they are
+   * defined in "mock_drag_drop_manager.cpp"
+   */
+  proxy->OnDragMove(info);
 }
 
 /**
@@ -157,38 +152,37 @@ HWTEST_F(DragDropProxyTestNg, DragDropProxyTest002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropProxyTestNg, DragDropProxyTest003, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a DragDropProxy with unfitted proxyId
-     * @tc.expected: step1. id_ = PROXY_ID_NOT_FIT
-     */
-    auto proxyUnFitted = AceType::MakeRefPtr<DragDropProxy>(PROXY_ID_NOT_FIT);
-    EXPECT_EQ(proxyUnFitted->id_, PROXY_ID_NOT_FIT);
+HWTEST_F(DragDropProxyTestNg, DragDropProxyTest003, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a DragDropProxy with unfitted proxyId
+   * @tc.expected: step1. id_ = PROXY_ID_NOT_FIT
+   */
+  auto proxyUnFitted = AceType::MakeRefPtr<DragDropProxy>(PROXY_ID_NOT_FIT);
+  EXPECT_EQ(proxyUnFitted->id_, PROXY_ID_NOT_FIT);
 
-    /**
-     * @tc.steps: step2. call OnDragEnd
-     * @tc.expected: step2. no fatal errors happended
-     *                      DragDropManager->OnDragEnd() & GetExtraInfoFromClipboard() &
-     *                      RestoreClipboardData() will not be called
-     */
-    GestureEvent info;
-    proxyUnFitted->OnDragEnd(info);
+  /**
+   * @tc.steps: step2. call OnDragEnd
+   * @tc.expected: step2. no fatal errors happended
+   *                      DragDropManager->OnDragEnd() &
+   * GetExtraInfoFromClipboard() & RestoreClipboardData() will not be called
+   */
+  GestureEvent info;
+  proxyUnFitted->OnDragEnd(info);
 
-    /**
-     * @tc.steps: step3. construct a DragDropProxy with fitted proxyId
-     * @tc.expected: step3. id_ = PROXY_ID
-     */
-    auto proxy = AceType::MakeRefPtr<DragDropProxy>(PROXY_ID);
-    EXPECT_EQ(proxy->id_, PROXY_ID);
+  /**
+   * @tc.steps: step3. construct a DragDropProxy with fitted proxyId
+   * @tc.expected: step3. id_ = PROXY_ID
+   */
+  auto proxy = AceType::MakeRefPtr<DragDropProxy>(PROXY_ID);
+  EXPECT_EQ(proxy->id_, PROXY_ID);
 
-    /**
-     * @tc.steps: step4. call OnDragEnd
-     * @tc.expected: step4. DragDropManager->OnDragEnd() & GetExtraInfoFromClipboard() &
-     *                      RestoreClipboardData() will be called
-     *                      some logs will be print they are defined in "mock_drag_drop_manager.cpp"
-     */
-    proxy->OnDragEnd(info);
+  /**
+   * @tc.steps: step4. call OnDragEnd
+   * @tc.expected: step4. DragDropManager->OnDragEnd() &
+   * GetExtraInfoFromClipboard() & RestoreClipboardData() will be called some
+   * logs will be print they are defined in "mock_drag_drop_manager.cpp"
+   */
+  proxy->OnDragEnd(info);
 }
 
 /**
@@ -197,39 +191,38 @@ HWTEST_F(DragDropProxyTestNg, DragDropProxyTest003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropProxyTestNg, DragDropProxyOnDragEndTest001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a DragDropProxy with unfitted proxyId
-     * @tc.expected: step1. id_ = PROXY_ID_NOT_FIT
-     */
-    auto proxyUnFitted = AceType::MakeRefPtr<DragDropProxy>(PROXY_ID_NOT_FIT);
-    EXPECT_EQ(proxyUnFitted->id_, PROXY_ID_NOT_FIT);
+HWTEST_F(DragDropProxyTestNg, DragDropProxyOnDragEndTest001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a DragDropProxy with unfitted proxyId
+   * @tc.expected: step1. id_ = PROXY_ID_NOT_FIT
+   */
+  auto proxyUnFitted = AceType::MakeRefPtr<DragDropProxy>(PROXY_ID_NOT_FIT);
+  EXPECT_EQ(proxyUnFitted->id_, PROXY_ID_NOT_FIT);
 
-    /**
-     * @tc.steps: step2. call OnDragEnd
-     * @tc.expected: step2. no fatal errors happended
-     *                      DragDropManager->OnDragEnd() & GetExtraInfoFromClipboard() &
-     *                      RestoreClipboardData() will not be called
-     */
-    GestureEvent info;
-    proxyUnFitted->OnDragEnd(info, true);
+  /**
+   * @tc.steps: step2. call OnDragEnd
+   * @tc.expected: step2. no fatal errors happended
+   *                      DragDropManager->OnDragEnd() &
+   * GetExtraInfoFromClipboard() & RestoreClipboardData() will not be called
+   */
+  GestureEvent info;
+  proxyUnFitted->OnDragEnd(info, true);
 
-    /**
-     * @tc.steps: step3. construct a DragDropProxy with fitted proxyId
-     * @tc.expected: step3. id_ = PROXY_ID
-     */
-    auto proxy = AceType::MakeRefPtr<DragDropProxy>(PROXY_ID);
-    EXPECT_EQ(proxy->id_, PROXY_ID);
+  /**
+   * @tc.steps: step3. construct a DragDropProxy with fitted proxyId
+   * @tc.expected: step3. id_ = PROXY_ID
+   */
+  auto proxy = AceType::MakeRefPtr<DragDropProxy>(PROXY_ID);
+  EXPECT_EQ(proxy->id_, PROXY_ID);
 
-    /**
-     * @tc.steps: step4. call OnDragEnd
-     * @tc.expected: step4. DragDropManager->OnDragEnd() & GetExtraInfoFromClipboard() &
-     *                      RestoreClipboardData() will be called
-     *                      some logs will be print they are defined in "mock_drag_drop_manager.cpp"
-     */
-    proxy->OnDragEnd(info, true);
-    EXPECT_EQ(proxy->id_, PROXY_ID);
+  /**
+   * @tc.steps: step4. call OnDragEnd
+   * @tc.expected: step4. DragDropManager->OnDragEnd() &
+   * GetExtraInfoFromClipboard() & RestoreClipboardData() will be called some
+   * logs will be print they are defined in "mock_drag_drop_manager.cpp"
+   */
+  proxy->OnDragEnd(info, true);
+  EXPECT_EQ(proxy->id_, PROXY_ID);
 }
 
 /**
@@ -238,38 +231,38 @@ HWTEST_F(DragDropProxyTestNg, DragDropProxyOnDragEndTest001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropProxyTestNg, DragDropProxyTest004, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a DragDropProxy with unfitted proxyId
-     * @tc.expected: step1. id_ = PROXY_ID_NOT_FIT
-     */
-    auto proxyUnFitted = AceType::MakeRefPtr<DragDropProxy>(PROXY_ID_NOT_FIT);
-    EXPECT_EQ(proxyUnFitted->id_, PROXY_ID_NOT_FIT);
+HWTEST_F(DragDropProxyTestNg, DragDropProxyTest004, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a DragDropProxy with unfitted proxyId
+   * @tc.expected: step1. id_ = PROXY_ID_NOT_FIT
+   */
+  auto proxyUnFitted = AceType::MakeRefPtr<DragDropProxy>(PROXY_ID_NOT_FIT);
+  EXPECT_EQ(proxyUnFitted->id_, PROXY_ID_NOT_FIT);
 
-    /**
-     * @tc.steps: step2. call onDragCancel
-     * @tc.expected: step2. no fatal errors happended
-     *                      DragDropManager->onDragCancel() will not be called
-     */
-    proxyUnFitted->onDragCancel();
+  /**
+   * @tc.steps: step2. call onDragCancel
+   * @tc.expected: step2. no fatal errors happended
+   *                      DragDropManager->onDragCancel() will not be called
+   */
+  proxyUnFitted->onDragCancel();
 
-    /**
-     * @tc.steps: step3. construct a DragDropProxy with fitted proxyId
-     * @tc.expected: step3. id_ = PROXY_ID
-     */
-    auto proxy = AceType::MakeRefPtr<DragDropProxy>(PROXY_ID);
-    EXPECT_EQ(proxy->id_, PROXY_ID);
+  /**
+   * @tc.steps: step3. construct a DragDropProxy with fitted proxyId
+   * @tc.expected: step3. id_ = PROXY_ID
+   */
+  auto proxy = AceType::MakeRefPtr<DragDropProxy>(PROXY_ID);
+  EXPECT_EQ(proxy->id_, PROXY_ID);
 
-    /**
-     * @tc.steps: step4. call onDragCancel
-     * @tc.expected: step4. DragDropManager->onDragCancel() will be called
-     *                      some logs will be print they are defined in "mock_drag_drop_manager.cpp"
-     */
-    auto pipeline = PipelineContext::GetCurrentContext();
-    auto manager = pipeline->GetDragDropManager();
-    manager->currentId_ = PROXY_ID;
-    proxy->onDragCancel();
+  /**
+   * @tc.steps: step4. call onDragCancel
+   * @tc.expected: step4. DragDropManager->onDragCancel() will be called
+   *                      some logs will be print they are defined in
+   * "mock_drag_drop_manager.cpp"
+   */
+  auto pipeline = PipelineContext::GetCurrentContext();
+  auto manager = pipeline->GetDragDropManager();
+  manager->currentId_ = PROXY_ID;
+  proxy->onDragCancel();
 }
 
 /**
@@ -278,43 +271,43 @@ HWTEST_F(DragDropProxyTestNg, DragDropProxyTest004, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropProxyTestNg, DragDropProxyTest005, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a DragDropProxy with unfitted proxyId
-     * @tc.expected: step1. id_ = PROXY_ID_NOT_FIT
-     */
-    auto proxyUnFitted = AceType::MakeRefPtr<DragDropProxy>(PROXY_ID_NOT_FIT);
-    EXPECT_EQ(proxyUnFitted->id_, PROXY_ID_NOT_FIT);
+HWTEST_F(DragDropProxyTestNg, DragDropProxyTest005, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a DragDropProxy with unfitted proxyId
+   * @tc.expected: step1. id_ = PROXY_ID_NOT_FIT
+   */
+  auto proxyUnFitted = AceType::MakeRefPtr<DragDropProxy>(PROXY_ID_NOT_FIT);
+  EXPECT_EQ(proxyUnFitted->id_, PROXY_ID_NOT_FIT);
 
-    /**
-     * @tc.steps: step2. call OnItemDragStart
-     * @tc.expected: step2. no fatal errors happended
-     *                      DragDropManager->OnItemDragStart() will not be called
-     *                      frameNode' nodeName not change
-     */
-    auto frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    GestureEvent info;
-    proxyUnFitted->OnItemDragStart(info, frameNode);
-    auto nodeName = frameNode->GetNodeName();
-    EXPECT_EQ(nodeName, "");
+  /**
+   * @tc.steps: step2. call OnItemDragStart
+   * @tc.expected: step2. no fatal errors happended
+   *                      DragDropManager->OnItemDragStart() will not be called
+   *                      frameNode' nodeName not change
+   */
+  auto frameNode = AceType::MakeRefPtr<FrameNode>(
+      NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  GestureEvent info;
+  proxyUnFitted->OnItemDragStart(info, frameNode);
+  auto nodeName = frameNode->GetNodeName();
+  EXPECT_EQ(nodeName, "");
 
-    /**
-     * @tc.steps: step3. construct a DragDropProxy with fitted proxyId
-     * @tc.expected: step3. id_ = PROXY_ID
-     */
-    auto proxy = AceType::MakeRefPtr<DragDropProxy>(PROXY_ID);
-    EXPECT_EQ(proxy->id_, PROXY_ID);
+  /**
+   * @tc.steps: step3. construct a DragDropProxy with fitted proxyId
+   * @tc.expected: step3. id_ = PROXY_ID
+   */
+  auto proxy = AceType::MakeRefPtr<DragDropProxy>(PROXY_ID);
+  EXPECT_EQ(proxy->id_, PROXY_ID);
 
-    /**
-     * @tc.steps: step4. call OnItemDragStart
-     * @tc.expected: step4. DragDropManager->OnItemDragStart() will be called
-     *                      some logs will be print they are defined in "mock_drag_drop_manager.cpp"
-     *                      frameNode' nodeName not change
-     */
-    proxy->OnItemDragStart(info, frameNode);
-    nodeName = frameNode->GetNodeName();
-    EXPECT_EQ(nodeName, "");
+  /**
+   * @tc.steps: step4. call OnItemDragStart
+   * @tc.expected: step4. DragDropManager->OnItemDragStart() will be called
+   *                      some logs will be print they are defined in
+   * "mock_drag_drop_manager.cpp" frameNode' nodeName not change
+   */
+  proxy->OnItemDragStart(info, frameNode);
+  nodeName = frameNode->GetNodeName();
+  EXPECT_EQ(nodeName, "");
 }
 
 /**
@@ -323,36 +316,36 @@ HWTEST_F(DragDropProxyTestNg, DragDropProxyTest005, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropProxyTestNg, DragDropProxyTest006, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a DragDropProxy with unfitted proxyId
-     * @tc.expected: step1. id_ = PROXY_ID_NOT_FIT
-     */
-    auto proxyUnFitted = AceType::MakeRefPtr<DragDropProxy>(PROXY_ID_NOT_FIT);
-    EXPECT_EQ(proxyUnFitted->id_, PROXY_ID_NOT_FIT);
+HWTEST_F(DragDropProxyTestNg, DragDropProxyTest006, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a DragDropProxy with unfitted proxyId
+   * @tc.expected: step1. id_ = PROXY_ID_NOT_FIT
+   */
+  auto proxyUnFitted = AceType::MakeRefPtr<DragDropProxy>(PROXY_ID_NOT_FIT);
+  EXPECT_EQ(proxyUnFitted->id_, PROXY_ID_NOT_FIT);
 
-    /**
-     * @tc.steps: step2. call OnItemDragMove
-     * @tc.expected: step2. no fatal errors happended
-     *                      DragDropManager->OnItemDragMove() will not be called
-     */
-    GestureEvent info;
-    proxyUnFitted->OnItemDragMove(info, DRAGGED_INDEX, DRAG_TYPE_GRID);
+  /**
+   * @tc.steps: step2. call OnItemDragMove
+   * @tc.expected: step2. no fatal errors happended
+   *                      DragDropManager->OnItemDragMove() will not be called
+   */
+  GestureEvent info;
+  proxyUnFitted->OnItemDragMove(info, DRAGGED_INDEX, DRAG_TYPE_GRID);
 
-    /**
-     * @tc.steps: step3. construct a DragDropProxy with fitted proxyId
-     * @tc.expected: step3. id_ = PROXY_ID
-     */
-    auto proxy = AceType::MakeRefPtr<DragDropProxy>(PROXY_ID);
-    EXPECT_EQ(proxy->id_, PROXY_ID);
+  /**
+   * @tc.steps: step3. construct a DragDropProxy with fitted proxyId
+   * @tc.expected: step3. id_ = PROXY_ID
+   */
+  auto proxy = AceType::MakeRefPtr<DragDropProxy>(PROXY_ID);
+  EXPECT_EQ(proxy->id_, PROXY_ID);
 
-    /**
-     * @tc.steps: step4. call OnItemDragMove
-     * @tc.expected: step4. DragDropManager->OnItemDragMove() will be called
-     *                      some logs will be print they are defined in "mock_drag_drop_manager.cpp"
-     */
-    proxy->OnItemDragMove(info, DRAGGED_INDEX, DRAG_TYPE_GRID);
+  /**
+   * @tc.steps: step4. call OnItemDragMove
+   * @tc.expected: step4. DragDropManager->OnItemDragMove() will be called
+   *                      some logs will be print they are defined in
+   * "mock_drag_drop_manager.cpp"
+   */
+  proxy->OnItemDragMove(info, DRAGGED_INDEX, DRAG_TYPE_GRID);
 }
 
 /**
@@ -361,36 +354,36 @@ HWTEST_F(DragDropProxyTestNg, DragDropProxyTest006, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropProxyTestNg, DragDropProxyTest007, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a DragDropProxy with unfitted proxyId
-     * @tc.expected: step1. id_ = PROXY_ID_NOT_FIT
-     */
-    auto proxyUnFitted = AceType::MakeRefPtr<DragDropProxy>(PROXY_ID_NOT_FIT);
-    EXPECT_EQ(proxyUnFitted->id_, PROXY_ID_NOT_FIT);
+HWTEST_F(DragDropProxyTestNg, DragDropProxyTest007, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a DragDropProxy with unfitted proxyId
+   * @tc.expected: step1. id_ = PROXY_ID_NOT_FIT
+   */
+  auto proxyUnFitted = AceType::MakeRefPtr<DragDropProxy>(PROXY_ID_NOT_FIT);
+  EXPECT_EQ(proxyUnFitted->id_, PROXY_ID_NOT_FIT);
 
-    /**
-     * @tc.steps: step2. call OnItemDragEnd
-     * @tc.expected: step2. no fatal errors happended
-     *                      DragDropManager->OnItemDragEnd() will not be called
-     */
-    GestureEvent info;
-    proxyUnFitted->OnItemDragEnd(info, DRAGGED_INDEX, DRAG_TYPE_GRID);
+  /**
+   * @tc.steps: step2. call OnItemDragEnd
+   * @tc.expected: step2. no fatal errors happended
+   *                      DragDropManager->OnItemDragEnd() will not be called
+   */
+  GestureEvent info;
+  proxyUnFitted->OnItemDragEnd(info, DRAGGED_INDEX, DRAG_TYPE_GRID);
 
-    /**
-     * @tc.steps: step3. construct a DragDropProxy with fitted proxyId
-     * @tc.expected: step3. id_ = PROXY_ID
-     */
-    auto proxy = AceType::MakeRefPtr<DragDropProxy>(PROXY_ID);
-    EXPECT_EQ(proxy->id_, PROXY_ID);
+  /**
+   * @tc.steps: step3. construct a DragDropProxy with fitted proxyId
+   * @tc.expected: step3. id_ = PROXY_ID
+   */
+  auto proxy = AceType::MakeRefPtr<DragDropProxy>(PROXY_ID);
+  EXPECT_EQ(proxy->id_, PROXY_ID);
 
-    /**
-     * @tc.steps: step4. call OnItemDragEnd
-     * @tc.expected: step4. DragDropManager->OnItemDragEnd() will be called
-     *                      some logs will be print they are defined in "mock_drag_drop_manager.cpp"
-     */
-    proxy->OnItemDragEnd(info, DRAGGED_INDEX, DRAG_TYPE_GRID);
+  /**
+   * @tc.steps: step4. call OnItemDragEnd
+   * @tc.expected: step4. DragDropManager->OnItemDragEnd() will be called
+   *                      some logs will be print they are defined in
+   * "mock_drag_drop_manager.cpp"
+   */
+  proxy->OnItemDragEnd(info, DRAGGED_INDEX, DRAG_TYPE_GRID);
 }
 
 /**
@@ -399,36 +392,36 @@ HWTEST_F(DragDropProxyTestNg, DragDropProxyTest007, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropProxyTestNg, DragDropProxyTest008, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a DragDropProxy with unfitted proxyId
-     * @tc.expected: step1. id_ = PROXY_ID_NOT_FIT
-     */
-    auto proxyUnFitted = AceType::MakeRefPtr<DragDropProxy>(PROXY_ID_NOT_FIT);
-    EXPECT_EQ(proxyUnFitted->id_, PROXY_ID_NOT_FIT);
+HWTEST_F(DragDropProxyTestNg, DragDropProxyTest008, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a DragDropProxy with unfitted proxyId
+   * @tc.expected: step1. id_ = PROXY_ID_NOT_FIT
+   */
+  auto proxyUnFitted = AceType::MakeRefPtr<DragDropProxy>(PROXY_ID_NOT_FIT);
+  EXPECT_EQ(proxyUnFitted->id_, PROXY_ID_NOT_FIT);
 
-    /**
-     * @tc.steps: step2. call onItemDragCancel
-     * @tc.expected: step2. no fatal errors happended
-     *                      DragDropManager->onItemDragCancel() will not be called
-     */
-    GestureEvent info;
-    proxyUnFitted->onItemDragCancel();
+  /**
+   * @tc.steps: step2. call onItemDragCancel
+   * @tc.expected: step2. no fatal errors happended
+   *                      DragDropManager->onItemDragCancel() will not be called
+   */
+  GestureEvent info;
+  proxyUnFitted->onItemDragCancel();
 
-    /**
-     * @tc.steps: step3. construct a DragDropProxy with fitted proxyId
-     * @tc.expected: step3. id_ = PROXY_ID
-     */
-    auto proxy = AceType::MakeRefPtr<DragDropProxy>(PROXY_ID);
-    EXPECT_EQ(proxy->id_, PROXY_ID);
+  /**
+   * @tc.steps: step3. construct a DragDropProxy with fitted proxyId
+   * @tc.expected: step3. id_ = PROXY_ID
+   */
+  auto proxy = AceType::MakeRefPtr<DragDropProxy>(PROXY_ID);
+  EXPECT_EQ(proxy->id_, PROXY_ID);
 
-    /**
-     * @tc.steps: step4. call onItemDragCancel
-     * @tc.expected: step4. DragDropManager->onItemDragCancel() will be called
-     *                      some logs will be print they are defined in "mock_drag_drop_manager.cpp"
-     */
-    proxy->onItemDragCancel();
+  /**
+   * @tc.steps: step4. call onItemDragCancel
+   * @tc.expected: step4. DragDropManager->onItemDragCancel() will be called
+   *                      some logs will be print they are defined in
+   * "mock_drag_drop_manager.cpp"
+   */
+  proxy->onItemDragCancel();
 }
 
 /**
@@ -437,29 +430,28 @@ HWTEST_F(DragDropProxyTestNg, DragDropProxyTest008, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropProxyTestNg, DragDropProxyTest009, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a DragDropProxy with unfitted proxyId.
-     * @tc.expected: step1. id_ is equal to PROXY_ID_NOT_FIT.
-     */
-    auto proxyUnFitted = AceType::MakeRefPtr<DragDropProxy>(PROXY_ID_NOT_FIT);
-    EXPECT_EQ(proxyUnFitted->id_, PROXY_ID_NOT_FIT);
+HWTEST_F(DragDropProxyTestNg, DragDropProxyTest009, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a DragDropProxy with unfitted proxyId.
+   * @tc.expected: step1. id_ is equal to PROXY_ID_NOT_FIT.
+   */
+  auto proxyUnFitted = AceType::MakeRefPtr<DragDropProxy>(PROXY_ID_NOT_FIT);
+  EXPECT_EQ(proxyUnFitted->id_, PROXY_ID_NOT_FIT);
 
-    /**
-     * @tc.steps: step2. construct a manager and update currentId_.
-     */
-    auto pipeline = PipelineContext::GetCurrentContext();
-    auto manager = pipeline->GetDragDropManager();
-    manager->currentId_ = PROXY_ID_NOT_FIT;
+  /**
+   * @tc.steps: step2. construct a manager and update currentId_.
+   */
+  auto pipeline = PipelineContext::GetCurrentContext();
+  auto manager = pipeline->GetDragDropManager();
+  manager->currentId_ = PROXY_ID_NOT_FIT;
 
-    /**
-     * @tc.steps: step3. call OnTextDragStart with ON_DRAG_START.
-     * @tc.expected: step3. retFlag is true.
-     */
-    proxyUnFitted->OnTextDragStart(ON_DRAG_START);
-    auto retFlag = manager->CheckDragDropProxy(PROXY_ID_NOT_FIT);
-    EXPECT_TRUE(retFlag);
+  /**
+   * @tc.steps: step3. call OnTextDragStart with ON_DRAG_START.
+   * @tc.expected: step3. retFlag is true.
+   */
+  proxyUnFitted->OnTextDragStart(ON_DRAG_START);
+  auto retFlag = manager->CheckDragDropProxy(PROXY_ID_NOT_FIT);
+  EXPECT_TRUE(retFlag);
 }
 
 /**
@@ -468,30 +460,30 @@ HWTEST_F(DragDropProxyTestNg, DragDropProxyTest009, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropProxyTestNg, DragDropProxyTest010, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a DragDropProxy with unfitted proxyUnFitted.
-     * @tc.expected: step1. id_ is equal to PROXY_ID_NOT_FIT.
-     */
-    auto proxyUnFitted = AceType::MakeRefPtr<DragDropProxy>(PROXY_ID_NOT_FIT);
-    EXPECT_EQ(proxyUnFitted->id_, PROXY_ID_NOT_FIT);
+HWTEST_F(DragDropProxyTestNg, DragDropProxyTest010, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a DragDropProxy with unfitted proxyUnFitted.
+   * @tc.expected: step1. id_ is equal to PROXY_ID_NOT_FIT.
+   */
+  auto proxyUnFitted = AceType::MakeRefPtr<DragDropProxy>(PROXY_ID_NOT_FIT);
+  EXPECT_EQ(proxyUnFitted->id_, PROXY_ID_NOT_FIT);
 
-    /**
-     * @tc.steps: step2. construct a manager and update currentId_.
-     */
-    auto pipeline = PipelineContext::GetCurrentContext();
-    auto manager = pipeline->GetDragDropManager();
-    manager->currentId_ = PROXY_ID_NOT_FIT;
+  /**
+   * @tc.steps: step2. construct a manager and update currentId_.
+   */
+  auto pipeline = PipelineContext::GetCurrentContext();
+  auto manager = pipeline->GetDragDropManager();
+  manager->currentId_ = PROXY_ID_NOT_FIT;
 
-    /**
-     * @tc.steps: step3. call onDragStart with GestureEvent and frameNode.
-     * @tc.expected: step3. proxyUnFitted->id_ is equal to manager->currentId_.
-     */
-    GestureEvent info;
-    auto frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    proxyUnFitted->OnDragStart(info, EXTRA_INFO_DRAG_START, frameNode);
-    EXPECT_EQ(proxyUnFitted->id_, manager->currentId_);
+  /**
+   * @tc.steps: step3. call onDragStart with GestureEvent and frameNode.
+   * @tc.expected: step3. proxyUnFitted->id_ is equal to manager->currentId_.
+   */
+  GestureEvent info;
+  auto frameNode = AceType::MakeRefPtr<FrameNode>(
+      NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  proxyUnFitted->OnDragStart(info, EXTRA_INFO_DRAG_START, frameNode);
+  EXPECT_EQ(proxyUnFitted->id_, manager->currentId_);
 }
 
 /**
@@ -500,30 +492,29 @@ HWTEST_F(DragDropProxyTestNg, DragDropProxyTest010, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropProxyTestNg, DragDropProxyTest011, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a DragDropProxy with fitted proxy.
-     * @tc.expected: step1. id_ is equal to PROXY_ID.
-     */
-    auto proxy = AceType::MakeRefPtr<DragDropProxy>(PROXY_ID);
-    EXPECT_EQ(proxy->id_, PROXY_ID);
+HWTEST_F(DragDropProxyTestNg, DragDropProxyTest011, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a DragDropProxy with fitted proxy.
+   * @tc.expected: step1. id_ is equal to PROXY_ID.
+   */
+  auto proxy = AceType::MakeRefPtr<DragDropProxy>(PROXY_ID);
+  EXPECT_EQ(proxy->id_, PROXY_ID);
 
-    /**
-     * @tc.steps: step2. construct a manager and update currentId_.
-     */
-    auto pipeline = PipelineContext::GetCurrentContext();
-    auto manager = pipeline->GetDragDropManager();
-    EXPECT_TRUE(manager);
+  /**
+   * @tc.steps: step2. construct a manager and update currentId_.
+   */
+  auto pipeline = PipelineContext::GetCurrentContext();
+  auto manager = pipeline->GetDragDropManager();
+  EXPECT_TRUE(manager);
 
-    /**
-     * @tc.steps: step3. call OnDragEnd with GestureEvent and true.
-     * @tc.expected: step3. manager->currentId_ is equal to -1.
-     */
-    GestureEvent info;
-    manager->currentId_ = PROXY_ID;
-    proxy->OnDragEnd(info, true);
-    EXPECT_EQ(manager->currentId_, -1);
+  /**
+   * @tc.steps: step3. call OnDragEnd with GestureEvent and true.
+   * @tc.expected: step3. manager->currentId_ is equal to -1.
+   */
+  GestureEvent info;
+  manager->currentId_ = PROXY_ID;
+  proxy->OnDragEnd(info, true);
+  EXPECT_EQ(manager->currentId_, -1);
 }
 
 /**
@@ -532,27 +523,26 @@ HWTEST_F(DragDropProxyTestNg, DragDropProxyTest011, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropProxyTestNg, DragDropProxyTest012, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a DragDropProxy with fitted proxy.
-     * @tc.expected: step1. id_ is equal to PROXY_ID.
-     */
-    auto proxy = AceType::MakeRefPtr<DragDropProxy>(PROXY_ID);
-    EXPECT_EQ(proxy->id_, PROXY_ID);
+HWTEST_F(DragDropProxyTestNg, DragDropProxyTest012, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a DragDropProxy with fitted proxy.
+   * @tc.expected: step1. id_ is equal to PROXY_ID.
+   */
+  auto proxy = AceType::MakeRefPtr<DragDropProxy>(PROXY_ID);
+  EXPECT_EQ(proxy->id_, PROXY_ID);
 
-    /**
-     * @tc.steps: step2. construct a manager and update currentId_.
-     */
-    auto pipeline = PipelineContext::GetCurrentContext();
-    auto manager = pipeline->GetDragDropManager();
-    manager->currentId_ = PROXY_ID;
+  /**
+   * @tc.steps: step2. construct a manager and update currentId_.
+   */
+  auto pipeline = PipelineContext::GetCurrentContext();
+  auto manager = pipeline->GetDragDropManager();
+  manager->currentId_ = PROXY_ID;
 
-    /**
-     * @tc.steps: step3. call DestroyDragWindow.
-     * @tc.expected: step3. manager->currentId_ is equal to proxy->id_.
-     */
-    proxy->DestroyDragWindow();
-    EXPECT_EQ(manager->currentId_, -1);
+  /**
+   * @tc.steps: step3. call DestroyDragWindow.
+   * @tc.expected: step3. manager->currentId_ is equal to proxy->id_.
+   */
+  proxy->DestroyDragWindow();
+  EXPECT_EQ(manager->currentId_, -1);
 }
 } // namespace OHOS::Ace::NG

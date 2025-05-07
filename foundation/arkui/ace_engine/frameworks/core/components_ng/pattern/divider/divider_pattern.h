@@ -25,49 +25,46 @@
 
 namespace OHOS::Ace::NG {
 class DividerPattern : public Pattern {
-    DECLARE_ACE_TYPE(DividerPattern, Pattern);
+  DECLARE_ACE_TYPE(DividerPattern, Pattern);
 
 public:
-    DividerPattern() = default;
-    ~DividerPattern() override = default;
+  DividerPattern() = default;
+  ~DividerPattern() override = default;
 
-    RefPtr<NodePaintMethod> CreateNodePaintMethod() override
-    {
-        if (!dividerModifier_) {
-            dividerModifier_ = AceType::MakeRefPtr<DividerModifier>();
-        }
-        return MakeRefPtr<DividerPaintMethod>(
-            constrainStrokeWidth_, dividerLength_, vertical_, strokeWidthLimitation_, dividerModifier_);
+  RefPtr<NodePaintMethod> CreateNodePaintMethod() override {
+    if (!dividerModifier_) {
+      dividerModifier_ = AceType::MakeRefPtr<DividerModifier>();
     }
+    return MakeRefPtr<DividerPaintMethod>(constrainStrokeWidth_, dividerLength_,
+                                          vertical_, strokeWidthLimitation_,
+                                          dividerModifier_);
+  }
 
-    RefPtr<LayoutProperty> CreateLayoutProperty() override
-    {
-        return MakeRefPtr<DividerLayoutProperty>();
-    }
+  RefPtr<LayoutProperty> CreateLayoutProperty() override {
+    return MakeRefPtr<DividerLayoutProperty>();
+  }
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<DividerLayoutAlgorithm>();
-    }
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<DividerLayoutAlgorithm>();
+  }
 
-    RefPtr<PaintProperty> CreatePaintProperty() override
-    {
-        return MakeRefPtr<DividerRenderProperty>();
-    }
+  RefPtr<PaintProperty> CreatePaintProperty() override {
+    return MakeRefPtr<DividerRenderProperty>();
+  }
 
-    FocusPattern GetFocusPattern() const override
-    {
-        return { FocusType::NODE, false, FocusStyleType::OUTER_BORDER };
-    }
+  FocusPattern GetFocusPattern() const override {
+    return {FocusType::NODE, false, FocusStyleType::OUTER_BORDER};
+  }
 
 private:
-    bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& config) override;
-    float constrainStrokeWidth_ = 0;
-    float dividerLength_ = 0;
-    bool vertical_ = false;
-    bool strokeWidthLimitation_ = true;
-    RefPtr<DividerModifier> dividerModifier_;
-    ACE_DISALLOW_COPY_AND_MOVE(DividerPattern);
+  bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper> &dirty,
+                                const DirtySwapConfig &config) override;
+  float constrainStrokeWidth_ = 0;
+  float dividerLength_ = 0;
+  bool vertical_ = false;
+  bool strokeWidthLimitation_ = true;
+  RefPtr<DividerModifier> dividerModifier_;
+  ACE_DISALLOW_COPY_AND_MOVE(DividerPattern);
 };
 } // namespace OHOS::Ace::NG
 

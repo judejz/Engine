@@ -12,13 +12,13 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #ifndef HISTREAMER_MEDIA_DOWNLOADER_H
 #define HISTREAMER_MEDIA_DOWNLOADER_H
 
-#include <string>
-#include "plugin/interface/plugin_base.h"
 #include "download/downloader.h"
+#include "plugin/interface/plugin_base.h"
+#include <string>
 
 namespace OHOS {
 namespace Media {
@@ -26,37 +26,26 @@ namespace Plugin {
 namespace HttpPlugin {
 class MediaDownloader {
 public:
-    virtual ~MediaDownloader() = default;
-    virtual bool Open(const std::string& url) = 0;
-    virtual void Close(bool isAsync) = 0;
-    virtual void Pause() = 0;
-    virtual void Resume() = 0;
-    virtual bool Read(unsigned char* buff, unsigned int wantReadLength, unsigned int& realReadLength, bool& isEos) = 0;
-    virtual bool SeekToPos(int64_t offset) 
-    {
-        return 0;
-    }
-    virtual size_t GetContentLength() const = 0;
-    virtual int64_t GetDuration() const = 0;
-    virtual Seekable GetSeekable() const = 0;
-    virtual void SetCallback(Callback* cb) = 0;
-    virtual void SetStatusCallback(StatusCallbackFunc cb) = 0;
-    virtual bool GetStartedStatus() = 0;
-    virtual bool SeekToTime(int64_t offset) 
-    {
-        return 0;
-    }	
-    virtual std::vector<uint32_t> GetBitRates()
-    {
-        return {};
-    }
-    virtual bool SelectBitRate(uint32_t bitRate)
-    {
-        return 0;
-    }
+  virtual ~MediaDownloader() = default;
+  virtual bool Open(const std::string &url) = 0;
+  virtual void Close(bool isAsync) = 0;
+  virtual void Pause() = 0;
+  virtual void Resume() = 0;
+  virtual bool Read(unsigned char *buff, unsigned int wantReadLength,
+                    unsigned int &realReadLength, bool &isEos) = 0;
+  virtual bool SeekToPos(int64_t offset) { return 0; }
+  virtual size_t GetContentLength() const = 0;
+  virtual int64_t GetDuration() const = 0;
+  virtual Seekable GetSeekable() const = 0;
+  virtual void SetCallback(Callback *cb) = 0;
+  virtual void SetStatusCallback(StatusCallbackFunc cb) = 0;
+  virtual bool GetStartedStatus() = 0;
+  virtual bool SeekToTime(int64_t offset) { return 0; }
+  virtual std::vector<uint32_t> GetBitRates() { return {}; }
+  virtual bool SelectBitRate(uint32_t bitRate) { return 0; }
 };
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugin
+} // namespace Media
+} // namespace OHOS
 #endif

@@ -22,91 +22,98 @@ namespace OHOS::Ace::V2 {
 
 namespace {
 
-const std::unordered_map<std::string, std::function<std::string(const DividerComposedElement&)>> CREATE_JSON_MAP {
-    { "vertical", [](const DividerComposedElement& inspector) { return inspector.GetDividerVertical(); } },
-    { "color", [](const DividerComposedElement& inspector) { return inspector.GetDividerColor(); } },
-    { "strokeWidth", [](const DividerComposedElement& inspector) { return inspector.GetStrokeWidth(); } },
-    { "lineCap", [](const DividerComposedElement& inspector) { return inspector.GetDividerLineCap(); } },
-};
+const std::unordered_map<
+    std::string, std::function<std::string(const DividerComposedElement &)>>
+    CREATE_JSON_MAP{
+        {"vertical",
+         [](const DividerComposedElement &inspector) {
+           return inspector.GetDividerVertical();
+         }},
+        {"color",
+         [](const DividerComposedElement &inspector) {
+           return inspector.GetDividerColor();
+         }},
+        {"strokeWidth",
+         [](const DividerComposedElement &inspector) {
+           return inspector.GetStrokeWidth();
+         }},
+        {"lineCap",
+         [](const DividerComposedElement &inspector) {
+           return inspector.GetDividerLineCap();
+         }},
+    };
 
 }
 
-void DividerComposedElement::Dump()
-{
-    InspectorComposedElement::Dump();
-    DumpLog::GetInstance().AddDesc(
-        std::string("vertical: ").append(GetDividerVertical().c_str()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("color: ").append(GetDividerColor().c_str()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("strokeWidth: ").append(GetStrokeWidth().c_str()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("lineCap: ").append(GetDividerLineCap().c_str()));
+void DividerComposedElement::Dump() {
+  InspectorComposedElement::Dump();
+  DumpLog::GetInstance().AddDesc(
+      std::string("vertical: ").append(GetDividerVertical().c_str()));
+  DumpLog::GetInstance().AddDesc(
+      std::string("color: ").append(GetDividerColor().c_str()));
+  DumpLog::GetInstance().AddDesc(
+      std::string("strokeWidth: ").append(GetStrokeWidth().c_str()));
+  DumpLog::GetInstance().AddDesc(
+      std::string("lineCap: ").append(GetDividerLineCap().c_str()));
 }
 
-std::unique_ptr<JsonValue> DividerComposedElement::ToJsonObject() const
-{
-    auto resultJson = InspectorComposedElement::ToJsonObject();
-    for (const auto& value : CREATE_JSON_MAP) {
-        resultJson->Put(value.first.c_str(), value.second(*this).c_str());
-    }
-    return resultJson;
+std::unique_ptr<JsonValue> DividerComposedElement::ToJsonObject() const {
+  auto resultJson = InspectorComposedElement::ToJsonObject();
+  for (const auto &value : CREATE_JSON_MAP) {
+    resultJson->Put(value.first.c_str(), value.second(*this).c_str());
+  }
+  return resultJson;
 }
 
-std::string DividerComposedElement::GetDividerVertical() const
-{
-    auto renderDivider = GetRenderDivider();
-    auto vertical = renderDivider ? renderDivider->GetIsVertical() : false;
-    return ConvertBoolToString(vertical);
+std::string DividerComposedElement::GetDividerVertical() const {
+  auto renderDivider = GetRenderDivider();
+  auto vertical = renderDivider ? renderDivider->GetIsVertical() : false;
+  return ConvertBoolToString(vertical);
 }
 
-std::string DividerComposedElement::GetDividerColor() const
-{
-    auto renderDivider = GetRenderDivider();
-    auto color = renderDivider ? renderDivider->GetDividerColor() : Color::BLACK;
-    return ConvertColorToString(color);
+std::string DividerComposedElement::GetDividerColor() const {
+  auto renderDivider = GetRenderDivider();
+  auto color = renderDivider ? renderDivider->GetDividerColor() : Color::BLACK;
+  return ConvertColorToString(color);
 }
 
-std::string DividerComposedElement::GetStrokeWidth() const
-{
-    auto renderDivider = GetRenderDivider();
-    auto strokeWidth = renderDivider ? renderDivider->GetStrokeWidth() : Dimension(1.0);
-    return std::to_string(strokeWidth.Value());
+std::string DividerComposedElement::GetStrokeWidth() const {
+  auto renderDivider = GetRenderDivider();
+  auto strokeWidth =
+      renderDivider ? renderDivider->GetStrokeWidth() : Dimension(1.0);
+  return std::to_string(strokeWidth.Value());
 }
 
-std::string DividerComposedElement::GetDividerLineCap() const
-{
-    auto renderDivider = GetRenderDivider();
-    auto lineCap = renderDivider ? renderDivider->GetLineCap() : LineCap::BUTT;
-    return ConvertLineCapToString(lineCap);
+std::string DividerComposedElement::GetDividerLineCap() const {
+  auto renderDivider = GetRenderDivider();
+  auto lineCap = renderDivider ? renderDivider->GetLineCap() : LineCap::BUTT;
+  return ConvertLineCapToString(lineCap);
 }
 
-RefPtr<RenderDivider> DividerComposedElement::GetRenderDivider() const
-{
-    auto node = GetInspectorNode(DividerElement::TypeId());
-    if (node) {
-        return AceType::DynamicCast<RenderDivider>(node);
-    }
-    return nullptr;
+RefPtr<RenderDivider> DividerComposedElement::GetRenderDivider() const {
+  auto node = GetInspectorNode(DividerElement::TypeId());
+  if (node) {
+    return AceType::DynamicCast<RenderDivider>(node);
+  }
+  return nullptr;
 }
 
-std::string DividerComposedElement::ConvertLineCapToString(LineCap cap) const
-{
-    std::string result = "";
-    switch (cap) {
-        case LineCap::BUTT:
-            result = "LineCapStyle.Butt";
-            break;
-        case LineCap::ROUND:
-            result = "LineCapStyle.Round";
-            break;
-        case LineCap::SQUARE:
-            result = "LineCapStyle.Square";
-            break;
-        default:
-            break;
-    }
-    return result;
+std::string DividerComposedElement::ConvertLineCapToString(LineCap cap) const {
+  std::string result = "";
+  switch (cap) {
+  case LineCap::BUTT:
+    result = "LineCapStyle.Butt";
+    break;
+  case LineCap::ROUND:
+    result = "LineCapStyle.Round";
+    break;
+  case LineCap::SQUARE:
+    result = "LineCapStyle.Square";
+    break;
+  default:
+    break;
+  }
+  return result;
 }
 
 } // namespace OHOS::Ace::V2

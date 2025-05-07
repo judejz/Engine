@@ -22,20 +22,20 @@
 namespace OHOS::Ace::Framework {
 
 class ACE_EXPORT DOMSvgFeColorMatrix : public DOMSvgBase {
-    DECLARE_ACE_TYPE(DOMSvgFeColorMatrix, DOMSvgBase);
+  DECLARE_ACE_TYPE(DOMSvgFeColorMatrix, DOMSvgBase);
 
 public:
-    DOMSvgFeColorMatrix(NodeId nodeId, const std::string& nodeName);
-    ~DOMSvgFeColorMatrix() override = default;
+  DOMSvgFeColorMatrix(NodeId nodeId, const std::string &nodeName);
+  ~DOMSvgFeColorMatrix() override = default;
 
 protected:
-    void OnMounted(const RefPtr<DOMNode>& parentNode) override;
-    void OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot) override;
-    void PrepareSpecializedComponent() override;
-    RefPtr<Component> GetSpecializedComponent() override;
+  void OnMounted(const RefPtr<DOMNode> &parentNode) override;
+  void OnChildNodeAdded(const RefPtr<DOMNode> &child, int32_t slot) override;
+  void PrepareSpecializedComponent() override;
+  RefPtr<Component> GetSpecializedComponent() override;
 
 private:
-    RefPtr<SvgFeColorMatrixComponent> feColorMatrixComponent_;
+  RefPtr<SvgFeColorMatrixComponent> feColorMatrixComponent_;
 };
 
 } // namespace OHOS::Ace::Framework

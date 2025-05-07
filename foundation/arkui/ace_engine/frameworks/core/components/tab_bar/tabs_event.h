@@ -21,20 +21,18 @@
 namespace OHOS::Ace {
 
 class ACE_EXPORT TabContentChangeEvent : public BaseEventInfo {
-    DECLARE_RELATIONSHIP_OF_CLASSES(TabContentChangeEvent, BaseEventInfo);
+  DECLARE_RELATIONSHIP_OF_CLASSES(TabContentChangeEvent, BaseEventInfo);
 
 public:
-    explicit TabContentChangeEvent(int32_t index) : BaseEventInfo("TabContentChangeEvent"), index_(index) {}
+  explicit TabContentChangeEvent(int32_t index)
+      : BaseEventInfo("TabContentChangeEvent"), index_(index) {}
 
-    ~TabContentChangeEvent() override = default;
+  ~TabContentChangeEvent() override = default;
 
-    int32_t GetIndex() const
-    {
-        return index_;
-    }
+  int32_t GetIndex() const { return index_; }
 
 private:
-    int32_t index_ = 0;
+  int32_t index_ = 0;
 };
 
 } // namespace OHOS::Ace

@@ -24,46 +24,41 @@ namespace OHOS::Ace {
 std::unique_ptr<ViewStackModel> ViewStackModel::instance_ = nullptr;
 std::mutex ViewStackModel::mutex_;
 
-ViewStackModel* ViewStackModel::GetInstance()
-{
+ViewStackModel *ViewStackModel::GetInstance() {
+  if (!instance_) {
+    std::lock_guard<std::mutex> lock(mutex_);
     if (!instance_) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (!instance_) {
 #ifdef NG_BUILD
-            instance_.reset(new NG::ViewStackModelNG());
+      instance_.reset(new NG::ViewStackModelNG());
 #else
-            if (Container::IsCurrentUseNewPipeline()) {
-                instance_.reset(new NG::ViewStackModelNG());
-            } else {
-                instance_.reset(new Framework::ViewStackModelImpl());
-            }
+      if (Container::IsCurrentUseNewPipeline()) {
+        instance_.reset(new NG::ViewStackModelNG());
+      } else {
+        instance_.reset(new Framework::ViewStackModelImpl());
+      }
 #endif
-        }
     }
-    return instance_.get();
+  }
+  return instance_.get();
 }
 
 } // namespace OHOS::Ace
 
 namespace OHOS::Ace::Framework {
-void CJViewStackProcessor::StartGetAccessRecordingFor(int32_t elmtId)
-{
-    return ViewStackModel::GetInstance()->StartGetAccessRecordingFor(elmtId);
+void CJViewStackProcessor::StartGetAccessRecordingFor(int32_t elmtId) {
+  return ViewStackModel::GetInstance()->StartGetAccessRecordingFor(elmtId);
 }
 
-int32_t CJViewStackProcessor::GetElmtIdToAccountFor()
-{
-    return ViewStackModel::GetInstance()->GetElmtIdToAccountFor();
+int32_t CJViewStackProcessor::GetElmtIdToAccountFor() {
+  return ViewStackModel::GetInstance()->GetElmtIdToAccountFor();
 }
 
-void CJViewStackProcessor::StopGetAccessRecording()
-{
-    return ViewStackModel::GetInstance()->StopGetAccessRecording();
+void CJViewStackProcessor::StopGetAccessRecording() {
+  return ViewStackModel::GetInstance()->StopGetAccessRecording();
 }
 
-void CJViewStackProcessor::ImplicitPopBeforeContinue()
-{
-    ViewStackModel::GetInstance()->ImplicitPopBeforeContinue();
+void CJViewStackProcessor::ImplicitPopBeforeContinue() {
+  ViewStackModel::GetInstance()->ImplicitPopBeforeContinue();
 }
 
 } // namespace OHOS::Ace::Framework

@@ -30,19 +30,19 @@ namespace OHOS {
 namespace NetManagerStandard {
 class GetNetQuotaPoliciesContext final : public BaseContext {
 public:
-    GetNetQuotaPoliciesContext() = delete;
-    explicit GetNetQuotaPoliciesContext(napi_env env, EventManager *manager);
+  GetNetQuotaPoliciesContext() = delete;
+  explicit GetNetQuotaPoliciesContext(napi_env env, EventManager *manager);
 
-    void ParseParams(napi_value *params, size_t paramsCount);
+  void ParseParams(napi_value *params, size_t paramsCount);
 
 public:
-    std::vector<NetQuotaPolicy> quotaPolicys_;
-    std::vector<uint32_t> uids_;
-    NetQuotaPolicy quotaPolicy_;
-    bool backgroundPolicy_ = false;
+  std::vector<NetQuotaPolicy> quotaPolicys_;
+  std::vector<uint32_t> uids_;
+  NetQuotaPolicy quotaPolicy_;
+  bool backgroundPolicy_ = false;
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+  bool CheckParamsType(napi_value *params, size_t paramsCount);
 };
 
 using GetBackgroundPolicyContext = GetNetQuotaPoliciesContext;

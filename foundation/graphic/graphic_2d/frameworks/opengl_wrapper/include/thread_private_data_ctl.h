@@ -16,34 +16,35 @@
 #ifndef FRAMEWORKS_OPENGL_WRAPPER_THREAD_PRIVATE_DATA_H
 #define FRAMEWORKS_OPENGL_WRAPPER_THREAD_PRIVATE_DATA_H
 
-#include <pthread.h>
 #include <EGL/egl.h>
+#include <pthread.h>
 
 #include "hook.h"
 namespace OHOS {
 struct ThreadPrivateData {
-    ThreadPrivateData() : error(EGL_SUCCESS), ctx(nullptr), table(nullptr) {}
-    EGLint      error;
-    EGLContext  ctx;
-    GlHookTable *table;
+  ThreadPrivateData() : error(EGL_SUCCESS), ctx(nullptr), table(nullptr) {}
+  EGLint error;
+  EGLContext ctx;
+  GlHookTable *table;
 };
 
 class ThreadPrivateDataCtl {
 public:
-    static ThreadPrivateData* GetPrivateData();
-    static void ClearError();
-    static void ClearPrivateData();
-    static EGLint GetError();
-    static void SetError(EGLint error);
-    static void SetContext(EGLContext ctx);
-    static EGLContext GetContext();
-    static void SetGlHookTable(GlHookTable *table);
-    static GlHookTable *GetGlHookTable();
+  static ThreadPrivateData *GetPrivateData();
+  static void ClearError();
+  static void ClearPrivateData();
+  static EGLint GetError();
+  static void SetError(EGLint error);
+  static void SetContext(EGLContext ctx);
+  static EGLContext GetContext();
+  static void SetGlHookTable(GlHookTable *table);
+  static GlHookTable *GetGlHookTable();
+
 private:
-    static void KeyInit();
-    static void ValidateKey();
-    static pthread_key_t key_;
-    static pthread_once_t onceCtl_;
+  static void KeyInit();
+  static void ValidateKey();
+  static pthread_key_t key_;
+  static pthread_once_t onceCtl_;
 };
 } // namespace OHOS
 #endif // FRAMEWORKS_OPENGL_WRAPPER_THREAD_PRIVATE_DATA_H

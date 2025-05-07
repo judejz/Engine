@@ -22,20 +22,21 @@
 namespace OHOS::Ace {
 
 struct Date {
-    Date() = default;
-    Date(uint32_t year, uint32_t month, uint32_t day) : year(year), month(month), day(day) {}
-    ~Date() = default;
+  Date() = default;
+  Date(uint32_t year, uint32_t month, uint32_t day)
+      : year(year), month(month), day(day) {}
+  ~Date() = default;
 
-    static Date Current();
-    static int32_t DayOfMonth(int32_t year, int32_t month);
-    static bool IsLeapYear(int32_t year);
-    static int32_t CalculateWeekDay(int32_t year, int32_t month, int32_t day);
-    static int64_t GetMilliSecondsByDateTime(std::tm& dateTime);
+  static Date Current();
+  static int32_t DayOfMonth(int32_t year, int32_t month);
+  static bool IsLeapYear(int32_t year);
+  static int32_t CalculateWeekDay(int32_t year, int32_t month, int32_t day);
+  static int64_t GetMilliSecondsByDateTime(std::tm &dateTime);
 
-    uint32_t year = 1900;
-    uint32_t month = 0;
-    uint32_t day = 1;
-    uint32_t week = 0;
+  uint32_t year = 1900;
+  uint32_t month = 0;
+  uint32_t day = 1;
+  uint32_t week = 0;
 };
 
 } // namespace OHOS::Ace

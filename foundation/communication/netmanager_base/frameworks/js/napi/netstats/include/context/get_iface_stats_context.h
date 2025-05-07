@@ -29,28 +29,28 @@ namespace OHOS {
 namespace NetManagerStandard {
 class GetIfaceStatsContext final : public BaseContext {
 public:
-    GetIfaceStatsContext() = delete;
-    explicit GetIfaceStatsContext(napi_env env, EventManager *manager);
+  GetIfaceStatsContext() = delete;
+  explicit GetIfaceStatsContext(napi_env env, EventManager *manager);
 
-    void SetInterfaceName(std::string interfaceName);
-    void SetStatsInfo(NetStatsInfo statsInfo);
-    void SetStart(uint32_t start);
-    void SetEnd(uint32_t end);
-    std::string GetInterfaceName() const;
-    NetStatsInfo &GetStatsInfo();
-    uint32_t GetStart() const;
-    uint32_t GetEnd() const;
+  void SetInterfaceName(std::string interfaceName);
+  void SetStatsInfo(NetStatsInfo statsInfo);
+  void SetStart(uint32_t start);
+  void SetEnd(uint32_t end);
+  std::string GetInterfaceName() const;
+  NetStatsInfo &GetStatsInfo();
+  uint32_t GetStart() const;
+  uint32_t GetEnd() const;
 
-    void ParseParams(napi_value *params, size_t paramsCount);
-
-private:
-    std::string interfaceName_;
-    NetStatsInfo statsInfo_;
-    uint32_t start_ = 0;
-    uint32_t end_ = 0;
+  void ParseParams(napi_value *params, size_t paramsCount);
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+  std::string interfaceName_;
+  NetStatsInfo statsInfo_;
+  uint32_t start_ = 0;
+  uint32_t end_ = 0;
+
+private:
+  bool CheckParamsType(napi_value *params, size_t paramsCount);
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

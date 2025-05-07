@@ -21,13 +21,13 @@
 namespace OHOS::Ace {
 
 class RosenRenderArcTrack : public RenderArcTrack {
-    DECLARE_ACE_TYPE(RosenRenderArcTrack, RenderArcTrack);
+  DECLARE_ACE_TYPE(RosenRenderArcTrack, RenderArcTrack);
 
 public:
-    RosenRenderArcTrack() = default;
-    ~RosenRenderArcTrack() override = default;
+  RosenRenderArcTrack() = default;
+  ~RosenRenderArcTrack() override = default;
 
-    void Paint(RenderContext& context, const Offset& offset) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
 };
 
 } // namespace OHOS::Ace

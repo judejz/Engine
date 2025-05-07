@@ -23,11 +23,11 @@
 namespace OHOS {
 namespace NetManagerStandard {
 class PowerSaveFirewallRule : public FirewallRule {
-    DECLARE_DELAYED_SINGLETON(PowerSaveFirewallRule);
+  DECLARE_DELAYED_SINGLETON(PowerSaveFirewallRule);
 
 protected:
-    uint32_t chainType_;
-    std::string chainName_;
+  uint32_t chainType_;
+  std::string chainName_;
 
 private:
 };

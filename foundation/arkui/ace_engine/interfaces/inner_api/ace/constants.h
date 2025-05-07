@@ -18,28 +18,28 @@
 
 namespace OHOS::Ace {
 enum UIContentErrorCode : uint16_t {
-    NO_ERRORS = 0,
-    NULL_WINDOW,
-    NULL_POINTER,
-    PARSE_MANIFEST_FAILED,
-    NULL_PAGE_ROUTER,
-    STAGING_PAGE_EXIST,
-    NULL_CARD_CALLBACK,
-    NULL_CARD_RES,
-    CARD_PAGE_NOT_READY,
-    INVALID_PAGE_ID,
-    NULL_URL,
-    WRONG_PAGE_ROUTER,
-    NO_STAGE,
-    INVALID_URL,
+  NO_ERRORS = 0,
+  NULL_WINDOW,
+  NULL_POINTER,
+  PARSE_MANIFEST_FAILED,
+  NULL_PAGE_ROUTER,
+  STAGING_PAGE_EXIST,
+  NULL_CARD_CALLBACK,
+  NULL_CARD_RES,
+  CARD_PAGE_NOT_READY,
+  INVALID_PAGE_ID,
+  NULL_URL,
+  WRONG_PAGE_ROUTER,
+  NO_STAGE,
+  INVALID_URL,
 };
 
 enum class UIContentType {
-    UNDEFINED,
-    NORMA,                     // app
-    FORM,                      // form
-    UI_EXTENSION,              // ui extension
-    SECURITY_UI_EXTENSION,     // security ui extension
+  UNDEFINED,
+  NORMA,                 // app
+  FORM,                  // form
+  UI_EXTENSION,          // ui extension
+  SECURITY_UI_EXTENSION, // security ui extension
 };
 } // namespace OHOS::Ace
 

@@ -22,51 +22,48 @@
 namespace OHOS::Ace {
 
 class Storage : public AceType {
-    DECLARE_ACE_TYPE(Storage, AceType);
+  DECLARE_ACE_TYPE(Storage, AceType);
 
 public:
-    enum class DataType : uint32_t {
-        NONE = 0,
-        STRING,
-        DOUBLE,
-        BOOLEAN,
-    };
+  enum class DataType : uint32_t {
+    NONE = 0,
+    STRING,
+    DOUBLE,
+    BOOLEAN,
+  };
 
-    using DataOnChange = std::function<void(const std::string& key)>;
+  using DataOnChange = std::function<void(const std::string &key)>;
 
-    ~Storage() override = default;
+  ~Storage() override = default;
 
-    virtual void SetString(const std::string& key, const std::string& value) = 0;
-    virtual std::string GetString(const std::string& key) = 0;
-    virtual void SetDouble(const std::string& key, const double value) = 0;
-    virtual bool GetDouble(const std::string& key, double& value) = 0;
-    virtual void SetBoolean(const std::string& key, const bool value) = 0;
-    virtual bool GetBoolean(const std::string& key, bool& value) = 0;
+  virtual void SetString(const std::string &key, const std::string &value) = 0;
+  virtual std::string GetString(const std::string &key) = 0;
+  virtual void SetDouble(const std::string &key, const double value) = 0;
+  virtual bool GetDouble(const std::string &key, double &value) = 0;
+  virtual void SetBoolean(const std::string &key, const bool value) = 0;
+  virtual bool GetBoolean(const std::string &key, bool &value) = 0;
 
-    virtual DataType GetDataType(const std::string& key)
-    {
-        return DataType::NONE;
+  virtual DataType GetDataType(const std::string &key) {
+    return DataType::NONE;
+  }
+
+  virtual void Clear() = 0;
+  virtual void Delete(const std::string &key) = 0;
+
+  void SetDataOnChangeCallback(DataOnChange &&dataOnChange) {
+    dataOnChange_ = std::move(dataOnChange);
+  }
+
+  void OnDataChange(const std::string &key) {
+    if (dataOnChange_) {
+      dataOnChange_(key);
     }
-
-    virtual void Clear() = 0;
-    virtual void Delete(const std::string& key) = 0;
-
-    void SetDataOnChangeCallback(DataOnChange&& dataOnChange)
-    {
-        dataOnChange_ = std::move(dataOnChange);
-    }
-
-    void OnDataChange(const std::string& key)
-    {
-        if (dataOnChange_) {
-            dataOnChange_(key);
-        }
-    }
+  }
 
 protected:
-    Storage() = default;
-    RefPtr<TaskExecutor> taskExecutor_;
-    DataOnChange dataOnChange_;
+  Storage() = default;
+  RefPtr<TaskExecutor> taskExecutor_;
+  DataOnChange dataOnChange_;
 };
 
 } // namespace OHOS::Ace

@@ -22,23 +22,23 @@ namespace OHOS {
 namespace NetManagerStandard {
 class NetHttpProbeResult {
 public:
-    NetHttpProbeResult() = default;
-    ~NetHttpProbeResult() = default;
-    NetHttpProbeResult(int32_t code, const std::string &redirectUrl);
+  NetHttpProbeResult() = default;
+  ~NetHttpProbeResult() = default;
+  NetHttpProbeResult(int32_t code, const std::string &redirectUrl);
 
-    int32_t GetCode() const;
-    std::string GetRedirectUrl() const;
-    bool IsSuccessful() const;
-    bool IsNeedPortal() const;
-    bool IsFailed() const;
+  int32_t GetCode() const;
+  std::string GetRedirectUrl() const;
+  bool IsSuccessful() const;
+  bool IsNeedPortal() const;
+  bool IsFailed() const;
 
-    bool operator==(const NetHttpProbeResult &result) const;
-    bool operator!=(const NetHttpProbeResult &result) const;
-    NetHttpProbeResult &operator=(const NetHttpProbeResult &result);
+  bool operator==(const NetHttpProbeResult &result) const;
+  bool operator!=(const NetHttpProbeResult &result) const;
+  NetHttpProbeResult &operator=(const NetHttpProbeResult &result);
 
 private:
-    int32_t responseCode_ = 0;
-    std::string redirectUrl_;
+  int32_t responseCode_ = 0;
+  std::string redirectUrl_;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

@@ -21,37 +21,37 @@
 
 namespace OHOS::Ace::NG {
 class TimePickerColumnAccessibilityProperty : public AccessibilityProperty {
-    DECLARE_ACE_TYPE(TimePickerColumnAccessibilityProperty, AccessibilityProperty);
+  DECLARE_ACE_TYPE(TimePickerColumnAccessibilityProperty,
+                   AccessibilityProperty);
 
 public:
-    TimePickerColumnAccessibilityProperty() = default;
+  TimePickerColumnAccessibilityProperty() = default;
 
-    ~TimePickerColumnAccessibilityProperty() override = default;
+  ~TimePickerColumnAccessibilityProperty() override = default;
 
-    int32_t GetCollectionItemCounts() const override;
+  int32_t GetCollectionItemCounts() const override;
 
-    bool IsScrollable() const override
-    {
-        if (GetCollectionItemCounts() > 1) {
-            return true;
-        } else {
-            return false;
-        }
+  bool IsScrollable() const override {
+    if (GetCollectionItemCounts() > 1) {
+      return true;
+    } else {
+      return false;
     }
+  }
 
-    int32_t GetBeginIndex() const override;
+  int32_t GetBeginIndex() const override;
 
-    int32_t GetCurrentIndex() const override;
+  int32_t GetCurrentIndex() const override;
 
-    int32_t GetEndIndex() const override;
+  int32_t GetEndIndex() const override;
 
-    std::string GetText() const override;
+  std::string GetText() const override;
 
 protected:
-    void SetSpecificSupportAction() override;
+  void SetSpecificSupportAction() override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(TimePickerColumnAccessibilityProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(TimePickerColumnAccessibilityProperty);
 };
 } // namespace OHOS::Ace::NG
 

@@ -22,26 +22,24 @@
 namespace OHOS::Ace {
 
 class SvgPattern : public SvgNode {
-    DECLARE_ACE_TYPE(SvgPattern, SvgNode);
+  DECLARE_ACE_TYPE(SvgPattern, SvgNode);
 
 public:
-    SvgPattern();
-    ~SvgPattern() override = default;
-    static RefPtr<SvgNode> Create();
+  SvgPattern();
+  ~SvgPattern() override = default;
+  static RefPtr<SvgNode> Create();
 
-    void SetAttr(const std::string& name, const std::string& value) override;
-    RefPtr<RenderNode> CreateRender(
-        const LayoutParam& layoutParam, const RefPtr<SvgBaseDeclaration>& parent, bool useBox = true) override;
-    void AppendChild(const RefPtr<SvgNode>& child) override;
-    void Update(RefPtr<RenderNode>& node) override;
+  void SetAttr(const std::string &name, const std::string &value) override;
+  RefPtr<RenderNode> CreateRender(const LayoutParam &layoutParam,
+                                  const RefPtr<SvgBaseDeclaration> &parent,
+                                  bool useBox = true) override;
+  void AppendChild(const RefPtr<SvgNode> &child) override;
+  void Update(RefPtr<RenderNode> &node) override;
 
-    RefPtr<Component> GetComponent() const override
-    {
-        return component_;
-    }
+  RefPtr<Component> GetComponent() const override { return component_; }
 
 private:
-    RefPtr<SvgPatternComponent> component_;
+  RefPtr<SvgPatternComponent> component_;
 };
 
 } // namespace OHOS::Ace

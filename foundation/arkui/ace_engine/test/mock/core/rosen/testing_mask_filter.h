@@ -22,23 +22,23 @@
 
 namespace OHOS::Ace::Testing {
 enum class BlurType {
-    NORMAL,
-    SOLID,
-    OUTER,
-    INNER,
+  NORMAL,
+  SOLID,
+  OUTER,
+  INNER,
 };
 
 class TestingMaskFilter {
 public:
-    typedef float scalar;
-    TestingMaskFilter() = default;
-    ~TestingMaskFilter() = default;
+  typedef float scalar;
+  TestingMaskFilter() = default;
+  ~TestingMaskFilter() = default;
 
-    static std::shared_ptr<TestingMaskFilter> CreateBlurMaskFilter(
-        BlurType blurType, scalar sigma, bool respectCTM = true)
-    {
-        return std::make_shared<TestingMaskFilter>();
-    }
+  static std::shared_ptr<TestingMaskFilter>
+  CreateBlurMaskFilter(BlurType blurType, scalar sigma,
+                       bool respectCTM = true) {
+    return std::make_shared<TestingMaskFilter>();
+  }
 };
 } // namespace OHOS::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_MASK_FILTER_H

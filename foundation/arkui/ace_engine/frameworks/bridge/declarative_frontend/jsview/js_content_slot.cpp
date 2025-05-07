@@ -22,60 +22,60 @@
 
 namespace OHOS::Ace::Framework {
 
-void JSContentSlot::JSBind(BindingTarget globalObj)
-{
-    JSClass<JSContentSlot>::Declare("ContentSlot");
-    JSClass<JSContentSlot>::StaticMethod("create", &JSContentSlot::Create);
-    JSClass<JSContentSlot>::StaticMethod("pop", &JSContentSlot::Pop);
+void JSContentSlot::JSBind(BindingTarget globalObj) {
+  JSClass<JSContentSlot>::Declare("ContentSlot");
+  JSClass<JSContentSlot>::StaticMethod("create", &JSContentSlot::Create);
+  JSClass<JSContentSlot>::StaticMethod("pop", &JSContentSlot::Pop);
 
-    JSClass<JSContentSlot>::Bind<>(globalObj);
+  JSClass<JSContentSlot>::Bind<>(globalObj);
 }
 
-void JSContentSlot::Create(const JSCallbackInfo& info)
-{
-    NG::NodeContent* content = nullptr;
-    if (info.Length() > 0 && info[0]->IsObject()) {
-        auto hasNativePtr = JSRef<JSObject>::Cast(info[0])->HasProperty("nativePtr_");
-        if (hasNativePtr) {
-            auto nodeContent = JSRef<JSObject>::Cast(info[0])->GetProperty("nativePtr_");
-            auto contentHandle = nodeContent.Get().GetLocalHandle();
-            content = reinterpret_cast<NG::NodeContent*>(contentHandle->ToNativePointer(info.GetVm())->Value());
-        }
+void JSContentSlot::Create(const JSCallbackInfo &info) {
+  NG::NodeContent *content = nullptr;
+  if (info.Length() > 0 && info[0]->IsObject()) {
+    auto hasNativePtr =
+        JSRef<JSObject>::Cast(info[0])->HasProperty("nativePtr_");
+    if (hasNativePtr) {
+      auto nodeContent =
+          JSRef<JSObject>::Cast(info[0])->GetProperty("nativePtr_");
+      auto contentHandle = nodeContent.Get().GetLocalHandle();
+      content = reinterpret_cast<NG::NodeContent *>(
+          contentHandle->ToNativePointer(info.GetVm())->Value());
     }
-    NG::ContentSlotModel::Create(content);
+  }
+  NG::ContentSlotModel::Create(content);
 }
 
 void JSContentSlot::Pop() {}
 
-void JSNodeContent::Constructor(const JSCallbackInfo& info)
-{
-    auto content = Referenced::MakeRefPtr<NG::NodeContent>();
-    content->IncRefCount();
-    info.SetReturnValue(Referenced::RawPtr(content));
+void JSNodeContent::Constructor(const JSCallbackInfo &info) {
+  auto content = Referenced::MakeRefPtr<NG::NodeContent>();
+  content->IncRefCount();
+  info.SetReturnValue(Referenced::RawPtr(content));
 }
 
-void JSNodeContent::Destructor(NG::NodeContent* nodeContent)
-{
-    if (nodeContent != nullptr) {
-        nodeContent->DecRefCount();
-    }
+void JSNodeContent::Destructor(NG::NodeContent *nodeContent) {
+  if (nodeContent != nullptr) {
+    nodeContent->DecRefCount();
+  }
 }
 
-void JSNodeContent::GetNativeContent(const JSCallbackInfo& info)
-{
-    if (info.Length() != 1 && !info[0]->IsObject()) {
-        return;
-    }
-    auto* nodeContent = JSRef<JSObject>::Cast(info[0])->Unwrap<NG::NodeContent>();
-    EcmaVM* vm = info.GetVm();
-    info.SetReturnValue(JSRef<JSVal>::Make(panda::NativePointerRef::New(vm, nodeContent)));
+void JSNodeContent::GetNativeContent(const JSCallbackInfo &info) {
+  if (info.Length() != 1 && !info[0]->IsObject()) {
+    return;
+  }
+  auto *nodeContent = JSRef<JSObject>::Cast(info[0])->Unwrap<NG::NodeContent>();
+  EcmaVM *vm = info.GetVm();
+  info.SetReturnValue(
+      JSRef<JSVal>::Make(panda::NativePointerRef::New(vm, nodeContent)));
 }
 
-void JSNodeContent::JSBind(BindingTarget globalObj)
-{
-    JSClass<NG::NodeContent>::Declare("ArkUINativeNodeContent");
-    JSClass<NG::NodeContent>::StaticMethod("getNativeContent", &JSNodeContent::GetNativeContent);
-    JSClass<NG::NodeContent>::Bind(globalObj, JSNodeContent::Constructor, JSNodeContent::Destructor);
+void JSNodeContent::JSBind(BindingTarget globalObj) {
+  JSClass<NG::NodeContent>::Declare("ArkUINativeNodeContent");
+  JSClass<NG::NodeContent>::StaticMethod("getNativeContent",
+                                         &JSNodeContent::GetNativeContent);
+  JSClass<NG::NodeContent>::Bind(globalObj, JSNodeContent::Constructor,
+                                 JSNodeContent::Destructor);
 }
 
 } // namespace OHOS::Ace::Framework

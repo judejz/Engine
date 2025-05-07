@@ -12,8 +12,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-#ifndef  NET_DNS_HEALTH_CALLBACK_PROXY_H
-#define  NET_DNS_HEALTH_CALLBACK_PROXY_H
+#ifndef NET_DNS_HEALTH_CALLBACK_PROXY_H
+#define NET_DNS_HEALTH_CALLBACK_PROXY_H
 #include "iremote_proxy.h"
 
 #include "i_net_dns_health_callback.h"
@@ -22,13 +22,13 @@ namespace OHOS {
 namespace NetsysNative {
 class NetDnsHealthCallbackProxy : public IRemoteProxy<INetDnsHealthCallback> {
 public:
-    explicit NetDnsHealthCallbackProxy(const sptr<IRemoteObject> &impl);
-    virtual ~NetDnsHealthCallbackProxy() = default;
+  explicit NetDnsHealthCallbackProxy(const sptr<IRemoteObject> &impl);
+  virtual ~NetDnsHealthCallbackProxy() = default;
 
-    int32_t OnDnsHealthReport(const NetDnsHealthReport &dnsHealthReport) override;
+  int32_t OnDnsHealthReport(const NetDnsHealthReport &dnsHealthReport) override;
 
 private:
-    static inline BrokerDelegator<NetDnsHealthCallbackProxy> delegator_;
+  static inline BrokerDelegator<NetDnsHealthCallbackProxy> delegator_;
 };
 } // namespace NetsysNative
 } // namespace OHOS

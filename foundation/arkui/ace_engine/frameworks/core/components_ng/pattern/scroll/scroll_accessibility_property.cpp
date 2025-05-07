@@ -20,31 +20,30 @@
 #include "core/components_ng/pattern/scroll/scroll_pattern.h"
 
 namespace OHOS::Ace::NG {
-bool ScrollAccessibilityProperty::IsScrollable() const
-{
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, false);
-    auto scrollPattern = frameNode->GetPattern<ScrollPattern>();
-    CHECK_NULL_RETURN(scrollPattern, false);
-    if (scrollPattern->IsScrollable() && scrollPattern->GetScrollableDistance() > 0.0f) {
-        return true;
-    }
-    return false;
+bool ScrollAccessibilityProperty::IsScrollable() const {
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, false);
+  auto scrollPattern = frameNode->GetPattern<ScrollPattern>();
+  CHECK_NULL_RETURN(scrollPattern, false);
+  if (scrollPattern->IsScrollable() &&
+      scrollPattern->GetScrollableDistance() > 0.0f) {
+    return true;
+  }
+  return false;
 }
 
-void ScrollAccessibilityProperty::SetSpecificSupportAction()
-{
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_VOID(frameNode);
-    auto scrollPattern = frameNode->GetPattern<ScrollPattern>();
-    CHECK_NULL_VOID(scrollPattern);
-    if (IsScrollable()) {
-        if (!scrollPattern->IsAtTop()) {
-            AddSupportAction(AceAction::ACTION_SCROLL_BACKWARD);
-        }
-        if (!scrollPattern->IsAtBottom()) {
-            AddSupportAction(AceAction::ACTION_SCROLL_FORWARD);
-        }
+void ScrollAccessibilityProperty::SetSpecificSupportAction() {
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_VOID(frameNode);
+  auto scrollPattern = frameNode->GetPattern<ScrollPattern>();
+  CHECK_NULL_VOID(scrollPattern);
+  if (IsScrollable()) {
+    if (!scrollPattern->IsAtTop()) {
+      AddSupportAction(AceAction::ACTION_SCROLL_BACKWARD);
     }
+    if (!scrollPattern->IsAtBottom()) {
+      AddSupportAction(AceAction::ACTION_SCROLL_FORWARD);
+    }
+  }
 }
 } // namespace OHOS::Ace::NG

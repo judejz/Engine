@@ -20,60 +20,42 @@
 
 namespace OHOS::Ace {
 
-SvgUseComponent::SvgUseComponent()
-{
-    InitDeclaration();
+SvgUseComponent::SvgUseComponent() { InitDeclaration(); }
+
+SvgUseComponent::SvgUseComponent(const std::list<RefPtr<Component>> &children)
+    : ComponentGroup(children) {
+  InitDeclaration();
 }
 
-SvgUseComponent::SvgUseComponent(const std::list<RefPtr<Component>>& children) : ComponentGroup(children)
-{
-    InitDeclaration();
+void SvgUseComponent::InitDeclaration() {
+  if (!declaration_) {
+    declaration_ = AceType::MakeRefPtr<SvgDeclaration>();
+    declaration_->Init();
+    declaration_->InitializeStyle();
+  }
 }
 
-void SvgUseComponent::InitDeclaration()
-{
-    if (!declaration_) {
-        declaration_ = AceType::MakeRefPtr<SvgDeclaration>();
-        declaration_->Init();
-        declaration_->InitializeStyle();
-    }
+RefPtr<Element> SvgUseComponent::CreateElement() {
+  return AceType::MakeRefPtr<SvgUseElement>();
 }
 
-RefPtr<Element> SvgUseComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<SvgUseElement>();
+RefPtr<RenderNode> SvgUseComponent::CreateRenderNode() {
+  return RenderSvgUse::Create();
 }
 
-RefPtr<RenderNode> SvgUseComponent::CreateRenderNode()
-{
-    return RenderSvgUse::Create();
-}
+void SvgUseComponent::SetX(const Dimension &x) { declaration_->SetX(x); }
 
-void SvgUseComponent::SetX(const Dimension& x)
-{
-    declaration_->SetX(x);
-}
+const Dimension &SvgUseComponent::GetX() const { return declaration_->GetX(); }
 
-const Dimension& SvgUseComponent::GetX() const
-{
-    return declaration_->GetX();
-}
+void SvgUseComponent::SetY(const Dimension &y) { declaration_->SetY(y); }
 
-void SvgUseComponent::SetY(const Dimension& y)
-{
-    declaration_->SetY(y);
-}
+const Dimension &SvgUseComponent::GetY() const { return declaration_->GetY(); }
 
-const Dimension& SvgUseComponent::GetY() const
-{
-    return declaration_->GetY();
-}
-
-void SvgUseComponent::SetDeclaration(const RefPtr<SvgDeclaration>& declaration)
-{
-    if (declaration) {
-        declaration_ = declaration;
-    }
+void SvgUseComponent::SetDeclaration(
+    const RefPtr<SvgDeclaration> &declaration) {
+  if (declaration) {
+    declaration_ = declaration;
+  }
 }
 
 } // namespace OHOS::Ace

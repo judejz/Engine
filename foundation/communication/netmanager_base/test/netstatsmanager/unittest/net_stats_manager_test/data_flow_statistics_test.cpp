@@ -35,11 +35,11 @@ const std::string ETH_IFACE_NAME = "eth0";
 } // namespace
 class DataFlowStatisticsTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
-    sptr<NetStatsCallbackTest> GetINetStatsCallbackSample() const;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
+  sptr<NetStatsCallbackTest> GetINetStatsCallbackSample() const;
 };
 
 void DataFlowStatisticsTest::SetUpTestCase() {}
@@ -50,10 +50,11 @@ void DataFlowStatisticsTest::SetUp() {}
 
 void DataFlowStatisticsTest::TearDown() {}
 
-sptr<NetStatsCallbackTest> DataFlowStatisticsTest::GetINetStatsCallbackSample() const
-{
-    sptr<NetStatsCallbackTest> callback = new (std::nothrow) NetStatsCallbackTest();
-    return callback;
+sptr<NetStatsCallbackTest>
+DataFlowStatisticsTest::GetINetStatsCallbackSample() const {
+  sptr<NetStatsCallbackTest> callback =
+      new (std::nothrow) NetStatsCallbackTest();
+  return callback;
 }
 
 /**
@@ -61,11 +62,11 @@ sptr<NetStatsCallbackTest> DataFlowStatisticsTest::GetINetStatsCallbackSample() 
  * @tc.desc: Test DataFlowStatisticsTest GetCellularRxBytes.
  * @tc.type: FUNC
  */
-HWTEST_F(DataFlowStatisticsTest, NetStatsManager001, TestSize.Level1)
-{
-    std::unique_ptr<DataFlowStatistics> flow = std::make_unique<DataFlowStatistics>();
-    int64_t ret = flow->GetCellularRxBytes();
-    ASSERT_GE(ret, 0);
+HWTEST_F(DataFlowStatisticsTest, NetStatsManager001, TestSize.Level1) {
+  std::unique_ptr<DataFlowStatistics> flow =
+      std::make_unique<DataFlowStatistics>();
+  int64_t ret = flow->GetCellularRxBytes();
+  ASSERT_GE(ret, 0);
 }
 
 /**
@@ -73,11 +74,11 @@ HWTEST_F(DataFlowStatisticsTest, NetStatsManager001, TestSize.Level1)
  * @tc.desc: Test DataFlowStatisticsTest GetCellularTxBytes.
  * @tc.type: FUNC
  */
-HWTEST_F(DataFlowStatisticsTest, NetStatsManager002, TestSize.Level1)
-{
-    std::unique_ptr<DataFlowStatistics> flow = std::make_unique<DataFlowStatistics>();
-    int64_t ret = flow->GetCellularTxBytes();
-    ASSERT_GE(ret, 0);
+HWTEST_F(DataFlowStatisticsTest, NetStatsManager002, TestSize.Level1) {
+  std::unique_ptr<DataFlowStatistics> flow =
+      std::make_unique<DataFlowStatistics>();
+  int64_t ret = flow->GetCellularTxBytes();
+  ASSERT_GE(ret, 0);
 }
 
 /**
@@ -85,11 +86,11 @@ HWTEST_F(DataFlowStatisticsTest, NetStatsManager002, TestSize.Level1)
  * @tc.desc: Test DataFlowStatisticsTest GetAllRxBytes.
  * @tc.type: FUNC
  */
-HWTEST_F(DataFlowStatisticsTest, NetStatsManager003, TestSize.Level1)
-{
-    std::unique_ptr<DataFlowStatistics> flow = std::make_unique<DataFlowStatistics>();
-    int64_t ret = flow->GetAllRxBytes();
-    ASSERT_GE(ret, 0);
+HWTEST_F(DataFlowStatisticsTest, NetStatsManager003, TestSize.Level1) {
+  std::unique_ptr<DataFlowStatistics> flow =
+      std::make_unique<DataFlowStatistics>();
+  int64_t ret = flow->GetAllRxBytes();
+  ASSERT_GE(ret, 0);
 }
 
 /**
@@ -97,20 +98,20 @@ HWTEST_F(DataFlowStatisticsTest, NetStatsManager003, TestSize.Level1)
  * @tc.desc: Test DataFlowStatisticsTest GetAllTxBytes.
  * @tc.type: FUNC
  */
-HWTEST_F(DataFlowStatisticsTest, NetStatsManager004, TestSize.Level1)
-{
-    std::unique_ptr<DataFlowStatistics> flow = std::make_unique<DataFlowStatistics>();
-    int64_t ret = flow->GetAllTxBytes();
-    ASSERT_GE(ret, 0);
+HWTEST_F(DataFlowStatisticsTest, NetStatsManager004, TestSize.Level1) {
+  std::unique_ptr<DataFlowStatistics> flow =
+      std::make_unique<DataFlowStatistics>();
+  int64_t ret = flow->GetAllTxBytes();
+  ASSERT_GE(ret, 0);
 }
 
-HWTEST_F(DataFlowStatisticsTest, NetStatsManager005, TestSize.Level1)
-{
-    std::unique_ptr<DataFlowStatistics> flow = std::make_unique<DataFlowStatistics>();
-    int64_t ret = flow->GetUidTxBytes(TEST_UID);
-    ASSERT_GE(ret, -1);
-    ret = flow->GetUidRxBytes(TEST_UID);
-    ASSERT_GE(ret, -1);
+HWTEST_F(DataFlowStatisticsTest, NetStatsManager005, TestSize.Level1) {
+  std::unique_ptr<DataFlowStatistics> flow =
+      std::make_unique<DataFlowStatistics>();
+  int64_t ret = flow->GetUidTxBytes(TEST_UID);
+  ASSERT_GE(ret, -1);
+  ret = flow->GetUidRxBytes(TEST_UID);
+  ASSERT_GE(ret, -1);
 }
 
 /**
@@ -118,12 +119,12 @@ HWTEST_F(DataFlowStatisticsTest, NetStatsManager005, TestSize.Level1)
  * @tc.desc: Test DataFlowStatisticsTest GetIfaceRxBytes.
  * @tc.type: FUNC
  */
-HWTEST_F(DataFlowStatisticsTest, NetStatsManager007, TestSize.Level1)
-{
-    std::unique_ptr<DataFlowStatistics> flow = std::make_unique<DataFlowStatistics>();
-    std::string iface = ETH_IFACE_NAME;
-    int64_t ret = flow->GetIfaceRxBytes(iface);
-    ASSERT_GE(ret, 0);
+HWTEST_F(DataFlowStatisticsTest, NetStatsManager007, TestSize.Level1) {
+  std::unique_ptr<DataFlowStatistics> flow =
+      std::make_unique<DataFlowStatistics>();
+  std::string iface = ETH_IFACE_NAME;
+  int64_t ret = flow->GetIfaceRxBytes(iface);
+  ASSERT_GE(ret, 0);
 }
 
 /**
@@ -131,12 +132,12 @@ HWTEST_F(DataFlowStatisticsTest, NetStatsManager007, TestSize.Level1)
  * @tc.desc: Test DataFlowStatisticsTest GetIfaceTxBytes.
  * @tc.type: FUNC
  */
-HWTEST_F(DataFlowStatisticsTest, NetStatsManager008, TestSize.Level1)
-{
-    std::unique_ptr<DataFlowStatistics> flow = std::make_unique<DataFlowStatistics>();
-    std::string iface = ETH_IFACE_NAME;
-    int64_t ret = flow->GetIfaceTxBytes(iface);
-    ASSERT_GE(ret, 0);
+HWTEST_F(DataFlowStatisticsTest, NetStatsManager008, TestSize.Level1) {
+  std::unique_ptr<DataFlowStatistics> flow =
+      std::make_unique<DataFlowStatistics>();
+  std::string iface = ETH_IFACE_NAME;
+  int64_t ret = flow->GetIfaceTxBytes(iface);
+  ASSERT_GE(ret, 0);
 }
 
 /**
@@ -144,12 +145,12 @@ HWTEST_F(DataFlowStatisticsTest, NetStatsManager008, TestSize.Level1)
  * @tc.desc: Test DataFlowStatisticsTest GetIfaceRxPackets.
  * @tc.type: FUNC
  */
-HWTEST_F(DataFlowStatisticsTest, NetStatsManager009, TestSize.Level1)
-{
-    std::unique_ptr<DataFlowStatistics> flow = std::make_unique<DataFlowStatistics>();
-    std::string iface = ETH_IFACE_NAME;
-    int64_t ret = flow->GetIfaceRxPackets(iface);
-    ASSERT_GE(ret, 0);
+HWTEST_F(DataFlowStatisticsTest, NetStatsManager009, TestSize.Level1) {
+  std::unique_ptr<DataFlowStatistics> flow =
+      std::make_unique<DataFlowStatistics>();
+  std::string iface = ETH_IFACE_NAME;
+  int64_t ret = flow->GetIfaceRxPackets(iface);
+  ASSERT_GE(ret, 0);
 }
 
 /**
@@ -157,12 +158,12 @@ HWTEST_F(DataFlowStatisticsTest, NetStatsManager009, TestSize.Level1)
  * @tc.desc: Test DataFlowStatisticsTest GetIfaceTxPackets.
  * @tc.type: FUNC
  */
-HWTEST_F(DataFlowStatisticsTest, NetStatsManager010, TestSize.Level1)
-{
-    std::unique_ptr<DataFlowStatistics> flow = std::make_unique<DataFlowStatistics>();
-    std::string iface = ETH_IFACE_NAME;
-    int64_t ret = flow->GetIfaceTxPackets(iface);
-    ASSERT_GE(ret, 0);
+HWTEST_F(DataFlowStatisticsTest, NetStatsManager010, TestSize.Level1) {
+  std::unique_ptr<DataFlowStatistics> flow =
+      std::make_unique<DataFlowStatistics>();
+  std::string iface = ETH_IFACE_NAME;
+  int64_t ret = flow->GetIfaceTxPackets(iface);
+  ASSERT_GE(ret, 0);
 }
 
 /**
@@ -170,14 +171,16 @@ HWTEST_F(DataFlowStatisticsTest, NetStatsManager010, TestSize.Level1)
  * @tc.desc: Test DataFlowStatisticsTest RegisterNetStatsCallback.
  * @tc.type: FUNC
  */
-HWTEST_F(DataFlowStatisticsTest, NetStatsManager011, TestSize.Level1)
-{
-    NetManagerBaseAccessToken token;
-    sptr<NetStatsCallbackTest> callback = GetINetStatsCallbackSample();
-    int32_t result = DelayedSingleton<NetStatsClient>::GetInstance()->RegisterNetStatsCallback(callback);
-    ASSERT_EQ(result, NETMANAGER_SUCCESS);
-    result = DelayedSingleton<NetStatsClient>::GetInstance()->UnregisterNetStatsCallback(callback);
-    ASSERT_EQ(result, NETMANAGER_SUCCESS);
+HWTEST_F(DataFlowStatisticsTest, NetStatsManager011, TestSize.Level1) {
+  NetManagerBaseAccessToken token;
+  sptr<NetStatsCallbackTest> callback = GetINetStatsCallbackSample();
+  int32_t result =
+      DelayedSingleton<NetStatsClient>::GetInstance()->RegisterNetStatsCallback(
+          callback);
+  ASSERT_EQ(result, NETMANAGER_SUCCESS);
+  result = DelayedSingleton<NetStatsClient>::GetInstance()
+               ->UnregisterNetStatsCallback(callback);
+  ASSERT_EQ(result, NETMANAGER_SUCCESS);
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

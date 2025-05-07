@@ -30,32 +30,31 @@ extern const char _binary_picker_abc_start[];
 extern const char _binary_picker_abc_end[];
 
 namespace OHOS::Plugin {
-static napi_value Export(napi_env env, napi_value exports)
-{
-    DocumentViewPickerInit(env, exports);
-    return exports;
+static napi_value Export(napi_env env, napi_value exports) {
+  DocumentViewPickerInit(env, exports);
+  return exports;
 }
 
-extern "C" __attribute__((visibility("default"))) void NAPI_file_picker_GetJSCode(const char** buf, int* bufLen)
-{
-    if (buf != nullptr) {
-        *buf = _binary_picker_js_start;
-    }
+extern "C" __attribute__((visibility("default"))) void
+NAPI_file_picker_GetJSCode(const char **buf, int *bufLen) {
+  if (buf != nullptr) {
+    *buf = _binary_picker_js_start;
+  }
 
-    if (bufLen != nullptr) {
-        *bufLen = _binary_picker_js_end - _binary_picker_js_start;
-    }
+  if (bufLen != nullptr) {
+    *bufLen = _binary_picker_js_end - _binary_picker_js_start;
+  }
 }
 
-extern "C" __attribute__((visibility("default"))) void NAPI_file_picker_GetABCCode(const char** buf, int* bufLen)
-{
-    if (buf != nullptr) {
-        *buf = _binary_picker_abc_start;
-    }
+extern "C" __attribute__((visibility("default"))) void
+NAPI_file_picker_GetABCCode(const char **buf, int *bufLen) {
+  if (buf != nullptr) {
+    *buf = _binary_picker_abc_start;
+  }
 
-    if (bufLen != nullptr) {
-        *bufLen = _binary_picker_abc_end - _binary_picker_abc_start;
-    }
+  if (bufLen != nullptr) {
+    *bufLen = _binary_picker_abc_end - _binary_picker_abc_start;
+  }
 }
 
 /*
@@ -67,7 +66,7 @@ static napi_module_with_js g_module = {
     .nm_filename = nullptr,
     .nm_register_func = Export,
     .nm_modname = "file.picker",
-    .nm_priv = reinterpret_cast<void*>(0),
+    .nm_priv = reinterpret_cast<void *>(0),
     .nm_get_abc_code = NAPI_file_picker_GetABCCode,
     .nm_get_js_code = NAPI_file_picker_GetJSCode,
 };
@@ -75,13 +74,13 @@ static napi_module_with_js g_module = {
 /*
  * module register
  */
-extern "C" __attribute__((constructor)) void RegisterModule()
-{
-    LOGI("ohos.picker RegisterModule enter");
+extern "C" __attribute__((constructor)) void RegisterModule() {
+  LOGI("ohos.picker RegisterModule enter");
 #ifdef ANDROID_PLATFORM
-    const char className[] = "ohos.ace.plugin.file.fs.picker.filepicker.FilePicker";
-    ARKUI_X_Plugin_RegisterJavaPlugin(&FilePickerJni::Register, className);
+  const char className[] =
+      "ohos.ace.plugin.file.fs.picker.filepicker.FilePicker";
+  ARKUI_X_Plugin_RegisterJavaPlugin(&FilePickerJni::Register, className);
 #endif
-    napi_module_with_js_register(&g_module);
+  napi_module_with_js_register(&g_module);
 }
 } // namespace OHOS::Plugin

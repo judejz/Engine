@@ -24,44 +24,37 @@
 namespace OHOS::Ace {
 
 class MenuElement : public ComposedElement {
-    DECLARE_ACE_TYPE(MenuElement, ComposedElement);
+  DECLARE_ACE_TYPE(MenuElement, ComposedElement);
 
 public:
-    explicit MenuElement(const ComposeId& id) : ComposedElement(id) {}
-    ~MenuElement() override = default;
+  explicit MenuElement(const ComposeId &id) : ComposedElement(id) {}
+  ~MenuElement() override = default;
 
-    void PerformBuild() override;
+  void PerformBuild() override;
 
-    void SetMenuShow(bool status)
-    {
-        menuShow_ = status;
+  void SetMenuShow(bool status) { menuShow_ = status; }
+
+  bool GetMenuShow() { return menuShow_; }
+
+  std::vector<RefPtr<OptionComponent>> GetSelectOptions() {
+    if (data_) {
+      return data_->GetOptions();
     }
-
-    bool GetMenuShow()
-    {
-        return menuShow_;
-    }
-
-    std::vector<RefPtr<OptionComponent>> GetSelectOptions()
-    {
-        if (data_) {
-            return data_->GetOptions();
-        }
-        return std::vector<RefPtr<OptionComponent>>();
-    }
+    return std::vector<RefPtr<OptionComponent>>();
+  }
 
 private:
-    void OnTargetCallback(const ComposeId& id, const Offset& point);
-    void OnTargetContextCallback(const ComposeId& id, const Offset& point);
-    void OnOptionCallback(std::size_t index);
-    void OnCanceledCallback();
-    RefPtr<RenderBox> GetBoxRenderChild(const RefPtr<Element>& element);
+  void OnTargetCallback(const ComposeId &id, const Offset &point);
+  void OnTargetContextCallback(const ComposeId &id, const Offset &point);
+  void OnOptionCallback(std::size_t index);
+  void OnCanceledCallback();
+  RefPtr<RenderBox> GetBoxRenderChild(const RefPtr<Element> &element);
 
-    RefPtr<SelectPopupComponent> popup_;
-    RefPtr<MenuComponent> data_;
-    std::function<void(const std::string&)> jsSuccessCallback_;
-    std::function<void(const std::string&)> jsCancelCallback_;
-    bool menuShow_ = false;
+  RefPtr<SelectPopupComponent> popup_;
+  RefPtr<MenuComponent> data_;
+  std::function<void(const std::string &)> jsSuccessCallback_;
+  std::function<void(const std::string &)> jsCancelCallback_;
+  bool menuShow_ = false;
 };
 
 } // namespace OHOS::Ace

@@ -25,42 +25,46 @@
 namespace OHOS::Ace::NG {
 // used for linear measure and layout
 struct LinearMeasureProperty {
-    OptionalSizeF realSize;
-    float crossSize = 0.0f;
-    float allocatedSize = 0.0f;
-    std::list<RefPtr<LayoutWrapper>> relativeNodes;
-    std::list<RefPtr<LayoutWrapper>> weightNodes;
-    float totalFlexWeight = 0.0f;
-    float space = 0.0f;
+  OptionalSizeF realSize;
+  float crossSize = 0.0f;
+  float allocatedSize = 0.0f;
+  std::list<RefPtr<LayoutWrapper>> relativeNodes;
+  std::list<RefPtr<LayoutWrapper>> weightNodes;
+  float totalFlexWeight = 0.0f;
+  float space = 0.0f;
 };
 
 struct LayoutConditions {
-    LayoutWrapper* layoutWrapper = nullptr;
-    bool isVertical = true;
-    FlexAlign crossAlign = FlexAlign::FLEX_START;
-    FlexAlign mainAlign = FlexAlign::FLEX_START;
-    SizeF size { 0.0f, 0.0f };
-    OffsetF paddingOffset { 0.0f, 0.0f };
-    float space = 0.0f;
+  LayoutWrapper *layoutWrapper = nullptr;
+  bool isVertical = true;
+  FlexAlign crossAlign = FlexAlign::FLEX_START;
+  FlexAlign mainAlign = FlexAlign::FLEX_START;
+  SizeF size{0.0f, 0.0f};
+  OffsetF paddingOffset{0.0f, 0.0f};
+  float space = 0.0f;
 };
 
 // BoxLayout is the class for box type measure, layout.
 class LinearLayoutUtils {
 public:
-    LinearLayoutUtils() = delete;
-    ~LinearLayoutUtils() = delete;
+  LinearLayoutUtils() = delete;
+  ~LinearLayoutUtils() = delete;
 
-    // Called to perform measure current node and children.
-    static void Measure(LayoutWrapper* layoutWrapper, bool isVertical);
+  // Called to perform measure current node and children.
+  static void Measure(LayoutWrapper *layoutWrapper, bool isVertical);
 
-    // Called to perform layout render node.
-    static void Layout(LayoutWrapper* layoutWrapper, bool isVertical, FlexAlign crossAlign, FlexAlign mainAlign);
+  // Called to perform layout render node.
+  static void Layout(LayoutWrapper *layoutWrapper, bool isVertical,
+                     FlexAlign crossAlign, FlexAlign mainAlign);
 
-    static void LayoutCondition(
-        const std::list<RefPtr<LayoutWrapper>>& children, TextDirection direction, LayoutConditions& layoutConditions);
+  static void LayoutCondition(const std::list<RefPtr<LayoutWrapper>> &children,
+                              TextDirection direction,
+                              LayoutConditions &layoutConditions);
 
-    static OffsetF AdjustChildOnDirection(
-        const RefPtr<LayoutWrapper>& child, const OffsetF& offset, TextDirection direction, float parentWidth);
+  static OffsetF AdjustChildOnDirection(const RefPtr<LayoutWrapper> &child,
+                                        const OffsetF &offset,
+                                        TextDirection direction,
+                                        float parentWidth);
 };
 } // namespace OHOS::Ace::NG
 

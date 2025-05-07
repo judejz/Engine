@@ -24,45 +24,45 @@
 
 namespace OHOS::Ace::Framework {
 
-void RowModelImpl::Create(const std::optional<Dimension>& space, AlignDeclaration* declaration, const std::string& tag)
-{
-    std::list<RefPtr<Component>> children;
-    RefPtr<RowComponent> rowComponent =
-        AceType::MakeRefPtr<OHOS::Ace::RowComponent>(FlexAlign::FLEX_START, FlexAlign::CENTER, children);
-    ViewStackProcessor::GetInstance()->ClaimElementId(rowComponent);
-    rowComponent->SetMainAxisSize(MainAxisSize::MIN);
-    rowComponent->SetCrossAxisSize(CrossAxisSize::MIN);
-    if (space.has_value() && space->Value() >= 0.0) {
-        rowComponent->SetSpace(space.value());
-    }
-    if (declaration != nullptr) {
-        rowComponent->SetAlignDeclarationPtr(declaration);
-    }
-    ViewStackProcessor::GetInstance()->Push(rowComponent);
+void RowModelImpl::Create(const std::optional<Dimension> &space,
+                          AlignDeclaration *declaration,
+                          const std::string &tag) {
+  std::list<RefPtr<Component>> children;
+  RefPtr<RowComponent> rowComponent =
+      AceType::MakeRefPtr<OHOS::Ace::RowComponent>(FlexAlign::FLEX_START,
+                                                   FlexAlign::CENTER, children);
+  ViewStackProcessor::GetInstance()->ClaimElementId(rowComponent);
+  rowComponent->SetMainAxisSize(MainAxisSize::MIN);
+  rowComponent->SetCrossAxisSize(CrossAxisSize::MIN);
+  if (space.has_value() && space->Value() >= 0.0) {
+    rowComponent->SetSpace(space.value());
+  }
+  if (declaration != nullptr) {
+    rowComponent->SetAlignDeclarationPtr(declaration);
+  }
+  ViewStackProcessor::GetInstance()->Push(rowComponent);
 }
 
-void RowModelImpl::SetAlignItems(FlexAlign flexAlign)
-{
-    FlexModel::GetInstance()->SetAlignItems(static_cast<int32_t>(flexAlign));
+void RowModelImpl::SetAlignItems(FlexAlign flexAlign) {
+  FlexModel::GetInstance()->SetAlignItems(static_cast<int32_t>(flexAlign));
 }
 
-void RowModelImpl::SetJustifyContent(FlexAlign flexAlign)
-{
-    FlexModel::GetInstance()->SetJustifyContent(static_cast<int32_t>(flexAlign));
+void RowModelImpl::SetJustifyContent(FlexAlign flexAlign) {
+  FlexModel::GetInstance()->SetJustifyContent(static_cast<int32_t>(flexAlign));
 }
 
-void RowModelImpl::CreateWithWrap()
-{
-    std::list<RefPtr<Component>> children;
-    RefPtr<OHOS::Ace::WrapComponent> component = AceType::MakeRefPtr<WrapComponent>(0.0, 0.0, children);
+void RowModelImpl::CreateWithWrap() {
+  std::list<RefPtr<Component>> children;
+  RefPtr<OHOS::Ace::WrapComponent> component =
+      AceType::MakeRefPtr<WrapComponent>(0.0, 0.0, children);
 
-    component->SetDirection(WrapDirection::HORIZONTAL);
-    component->SetMainAlignment(WrapAlignment::START);
-    component->SetCrossAlignment(WrapAlignment::START);
-    component->SetAlignment(WrapAlignment::START);
-    component->SetDialogStretch(false);
+  component->SetDirection(WrapDirection::HORIZONTAL);
+  component->SetMainAlignment(WrapAlignment::START);
+  component->SetCrossAlignment(WrapAlignment::START);
+  component->SetAlignment(WrapAlignment::START);
+  component->SetDialogStretch(false);
 
-    ViewStackProcessor::GetInstance()->Push(component);
+  ViewStackProcessor::GetInstance()->Push(component);
 }
 
 } // namespace OHOS::Ace::Framework

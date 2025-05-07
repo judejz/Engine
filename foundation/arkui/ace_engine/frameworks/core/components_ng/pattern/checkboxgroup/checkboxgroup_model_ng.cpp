@@ -26,175 +26,181 @@ namespace OHOS::Ace {
 std::unique_ptr<CheckBoxGroupModel> CheckBoxGroupModel::instance_ = nullptr;
 std::mutex CheckBoxGroupModel::mutex_;
 
-CheckBoxGroupModel* CheckBoxGroupModel::GetInstance()
-{
+CheckBoxGroupModel *CheckBoxGroupModel::GetInstance() {
+  if (!instance_) {
+    std::lock_guard<std::mutex> lock(mutex_);
     if (!instance_) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (!instance_) {
 #ifdef NG_BUILD
-            instance_.reset(new NG::CheckBoxGroupModelNG());
+      instance_.reset(new NG::CheckBoxGroupModelNG());
 #else
-            if (Container::IsCurrentUseNewPipeline()) {
-                instance_.reset(new NG::CheckBoxGroupModelNG());
-            } else {
-                instance_.reset(new Framework::CheckBoxGroupModelImpl());
-            }
+      if (Container::IsCurrentUseNewPipeline()) {
+        instance_.reset(new NG::CheckBoxGroupModelNG());
+      } else {
+        instance_.reset(new Framework::CheckBoxGroupModelImpl());
+      }
 #endif
-        }
     }
-    return instance_.get();
+  }
+  return instance_.get();
 }
 } // namespace OHOS::Ace
 
 namespace OHOS::Ace::NG {
-void CheckBoxGroupModelNG::Create(const std::optional<std::string>& groupName)
-{
-    auto* stack = ViewStackProcessor::GetInstance();
-    int32_t nodeId = stack->ClaimNodeId();
-    ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::CHECKBOXGROUP_ETS_TAG, nodeId);
-    auto frameNode = FrameNode::GetOrCreateFrameNode(
-        V2::CHECKBOXGROUP_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<CheckBoxGroupPattern>(); });
-    ViewStackProcessor::GetInstance()->Push(frameNode);
+void CheckBoxGroupModelNG::Create(const std::optional<std::string> &groupName) {
+  auto *stack = ViewStackProcessor::GetInstance();
+  int32_t nodeId = stack->ClaimNodeId();
+  ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::CHECKBOXGROUP_ETS_TAG,
+                          nodeId);
+  auto frameNode =
+      FrameNode::GetOrCreateFrameNode(V2::CHECKBOXGROUP_ETS_TAG, nodeId, []() {
+        return AceType::MakeRefPtr<CheckBoxGroupPattern>();
+      });
+  ViewStackProcessor::GetInstance()->Push(frameNode);
 
-    auto eventHub = frameNode->GetEventHub<NG::CheckBoxGroupEventHub>();
-    if (groupName.has_value()) {
-        eventHub->SetGroupName(groupName.value());
-    }
+  auto eventHub = frameNode->GetEventHub<NG::CheckBoxGroupEventHub>();
+  if (groupName.has_value()) {
+    eventHub->SetGroupName(groupName.value());
+  }
 }
 
-void CheckBoxGroupModelNG::SetSelectAll(bool isSelected)
-{
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    CHECK_NULL_VOID(frameNode);
-    auto pattern = frameNode->GetPattern<CheckBoxGroupPattern>();
-    pattern->SetUpdateFlag(true);
-    auto eventHub = frameNode->GetEventHub<CheckBoxGroupEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetCurrentUIState(UI_STATE_SELECTED, isSelected);
+void CheckBoxGroupModelNG::SetSelectAll(bool isSelected) {
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  CHECK_NULL_VOID(frameNode);
+  auto pattern = frameNode->GetPattern<CheckBoxGroupPattern>();
+  pattern->SetUpdateFlag(true);
+  auto eventHub = frameNode->GetEventHub<CheckBoxGroupEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetCurrentUIState(UI_STATE_SELECTED, isSelected);
 
-    ACE_UPDATE_PAINT_PROPERTY(CheckBoxGroupPaintProperty, CheckBoxGroupSelect, isSelected);
+  ACE_UPDATE_PAINT_PROPERTY(CheckBoxGroupPaintProperty, CheckBoxGroupSelect,
+                            isSelected);
 }
 
-void CheckBoxGroupModelNG::SetSelectedColor(const Color& color)
-{
-    ACE_UPDATE_PAINT_PROPERTY(CheckBoxGroupPaintProperty, CheckBoxGroupSelectedColor, color);
+void CheckBoxGroupModelNG::SetSelectedColor(const Color &color) {
+  ACE_UPDATE_PAINT_PROPERTY(CheckBoxGroupPaintProperty,
+                            CheckBoxGroupSelectedColor, color);
 }
 
-void CheckBoxGroupModelNG::SetUnSelectedColor(const Color& color)
-{
-    ACE_UPDATE_PAINT_PROPERTY(CheckBoxGroupPaintProperty, CheckBoxGroupUnSelectedColor, color);
+void CheckBoxGroupModelNG::SetUnSelectedColor(const Color &color) {
+  ACE_UPDATE_PAINT_PROPERTY(CheckBoxGroupPaintProperty,
+                            CheckBoxGroupUnSelectedColor, color);
 }
 
-void CheckBoxGroupModelNG::SetCheckMarkColor(const Color& color)
-{
-    ACE_UPDATE_PAINT_PROPERTY(CheckBoxGroupPaintProperty, CheckBoxGroupCheckMarkColor, color);
+void CheckBoxGroupModelNG::SetCheckMarkColor(const Color &color) {
+  ACE_UPDATE_PAINT_PROPERTY(CheckBoxGroupPaintProperty,
+                            CheckBoxGroupCheckMarkColor, color);
 }
 
-void CheckBoxGroupModelNG::SetCheckMarkSize(const Dimension& size)
-{
-    ACE_UPDATE_PAINT_PROPERTY(CheckBoxGroupPaintProperty, CheckBoxGroupCheckMarkSize, size);
+void CheckBoxGroupModelNG::SetCheckMarkSize(const Dimension &size) {
+  ACE_UPDATE_PAINT_PROPERTY(CheckBoxGroupPaintProperty,
+                            CheckBoxGroupCheckMarkSize, size);
 }
 
-void CheckBoxGroupModelNG::SetCheckMarkWidth(const Dimension& width)
-{
-    ACE_UPDATE_PAINT_PROPERTY(CheckBoxGroupPaintProperty, CheckBoxGroupCheckMarkWidth, width);
+void CheckBoxGroupModelNG::SetCheckMarkWidth(const Dimension &width) {
+  ACE_UPDATE_PAINT_PROPERTY(CheckBoxGroupPaintProperty,
+                            CheckBoxGroupCheckMarkWidth, width);
 }
 
-void CheckBoxGroupModelNG::SetOnChange(GroupChangeEvent&& onChange)
-{
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    CHECK_NULL_VOID(frameNode);
-    auto eventHub = frameNode->GetEventHub<CheckBoxGroupEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetOnChange(std::move(onChange));
+void CheckBoxGroupModelNG::SetOnChange(GroupChangeEvent &&onChange) {
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  CHECK_NULL_VOID(frameNode);
+  auto eventHub = frameNode->GetEventHub<CheckBoxGroupEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetOnChange(std::move(onChange));
 }
 
-void CheckBoxGroupModelNG::SetWidth(const Dimension& width)
-{
-    NG::ViewAbstract::SetWidth(NG::CalcLength(width));
+void CheckBoxGroupModelNG::SetWidth(const Dimension &width) {
+  NG::ViewAbstract::SetWidth(NG::CalcLength(width));
 }
 
-void CheckBoxGroupModelNG::SetHeight(const Dimension& height)
-{
-    NG::ViewAbstract::SetHeight(NG::CalcLength(height));
+void CheckBoxGroupModelNG::SetHeight(const Dimension &height) {
+  NG::ViewAbstract::SetHeight(NG::CalcLength(height));
 }
 
-void CheckBoxGroupModelNG::SetPadding(const NG::PaddingPropertyF& args, const NG::PaddingProperty& newArgs, bool flag)
-{
-    NG::ViewAbstract::SetPadding(newArgs);
+void CheckBoxGroupModelNG::SetPadding(const NG::PaddingPropertyF &args,
+                                      const NG::PaddingProperty &newArgs,
+                                      bool flag) {
+  NG::ViewAbstract::SetPadding(newArgs);
 }
 
-void CheckBoxGroupModelNG::SetChangeEvent(GroupChangeEvent&& changeEvent)
-{
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    CHECK_NULL_VOID(frameNode);
-    auto eventHub = frameNode->GetEventHub<CheckBoxGroupEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetChangeEvent(std::move(changeEvent));
+void CheckBoxGroupModelNG::SetChangeEvent(GroupChangeEvent &&changeEvent) {
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  CHECK_NULL_VOID(frameNode);
+  auto eventHub = frameNode->GetEventHub<CheckBoxGroupEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetChangeEvent(std::move(changeEvent));
 }
 
-void CheckBoxGroupModelNG::SetResponseRegion(const std::vector<DimensionRect>& responseRegion)
-{
-    NG::ViewAbstract::SetResponseRegion(responseRegion);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    CHECK_NULL_VOID(frameNode);
-    auto pattern = frameNode->GetPattern<CheckBoxGroupPattern>();
-    CHECK_NULL_VOID(pattern);
-    pattern->SetIsUserSetResponseRegion(true);
+void CheckBoxGroupModelNG::SetResponseRegion(
+    const std::vector<DimensionRect> &responseRegion) {
+  NG::ViewAbstract::SetResponseRegion(responseRegion);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  CHECK_NULL_VOID(frameNode);
+  auto pattern = frameNode->GetPattern<CheckBoxGroupPattern>();
+  CHECK_NULL_VOID(pattern);
+  pattern->SetIsUserSetResponseRegion(true);
 }
 
-void CheckBoxGroupModelNG::SetSelectAll(FrameNode* frameNode, bool isSelected)
-{
-    CHECK_NULL_VOID(frameNode);
-    auto pattern = frameNode->GetPattern<CheckBoxGroupPattern>();
-    pattern->SetUpdateFlag(true);
-    ACE_UPDATE_PAINT_PROPERTY(CheckBoxGroupPaintProperty, CheckBoxGroupSelect, isSelected);
+void CheckBoxGroupModelNG::SetSelectAll(FrameNode *frameNode, bool isSelected) {
+  CHECK_NULL_VOID(frameNode);
+  auto pattern = frameNode->GetPattern<CheckBoxGroupPattern>();
+  pattern->SetUpdateFlag(true);
+  ACE_UPDATE_PAINT_PROPERTY(CheckBoxGroupPaintProperty, CheckBoxGroupSelect,
+                            isSelected);
 }
 
-void CheckBoxGroupModelNG::SetSelectedColor(FrameNode* frameNode, const Color& color)
-{
-    ACE_UPDATE_NODE_PAINT_PROPERTY(CheckBoxGroupPaintProperty, CheckBoxGroupSelectedColor, color, frameNode);
+void CheckBoxGroupModelNG::SetSelectedColor(FrameNode *frameNode,
+                                            const Color &color) {
+  ACE_UPDATE_NODE_PAINT_PROPERTY(CheckBoxGroupPaintProperty,
+                                 CheckBoxGroupSelectedColor, color, frameNode);
 }
 
-void CheckBoxGroupModelNG::SetUnSelectedColor(FrameNode* frameNode, const Color& color)
-{
-    ACE_UPDATE_NODE_PAINT_PROPERTY(CheckBoxGroupPaintProperty, CheckBoxGroupUnSelectedColor, color, frameNode);
+void CheckBoxGroupModelNG::SetUnSelectedColor(FrameNode *frameNode,
+                                              const Color &color) {
+  ACE_UPDATE_NODE_PAINT_PROPERTY(CheckBoxGroupPaintProperty,
+                                 CheckBoxGroupUnSelectedColor, color,
+                                 frameNode);
 }
 
-void CheckBoxGroupModelNG::SetCheckMarkColor(FrameNode* frameNode, const Color& color)
-{
-    ACE_UPDATE_NODE_PAINT_PROPERTY(CheckBoxGroupPaintProperty, CheckBoxGroupCheckMarkColor, color, frameNode);
+void CheckBoxGroupModelNG::SetCheckMarkColor(FrameNode *frameNode,
+                                             const Color &color) {
+  ACE_UPDATE_NODE_PAINT_PROPERTY(CheckBoxGroupPaintProperty,
+                                 CheckBoxGroupCheckMarkColor, color, frameNode);
 }
 
-void CheckBoxGroupModelNG::SetCheckMarkSize(FrameNode* frameNode, const Dimension& size)
-{
-    ACE_UPDATE_NODE_PAINT_PROPERTY(CheckBoxGroupPaintProperty, CheckBoxGroupCheckMarkSize, size, frameNode);
+void CheckBoxGroupModelNG::SetCheckMarkSize(FrameNode *frameNode,
+                                            const Dimension &size) {
+  ACE_UPDATE_NODE_PAINT_PROPERTY(CheckBoxGroupPaintProperty,
+                                 CheckBoxGroupCheckMarkSize, size, frameNode);
 }
 
-void CheckBoxGroupModelNG::SetCheckMarkWidth(FrameNode* frameNode, const Dimension& width)
-{
-    ACE_UPDATE_NODE_PAINT_PROPERTY(CheckBoxGroupPaintProperty, CheckBoxGroupCheckMarkWidth, width, frameNode);
+void CheckBoxGroupModelNG::SetCheckMarkWidth(FrameNode *frameNode,
+                                             const Dimension &width) {
+  ACE_UPDATE_NODE_PAINT_PROPERTY(CheckBoxGroupPaintProperty,
+                                 CheckBoxGroupCheckMarkWidth, width, frameNode);
 }
 
-void CheckBoxGroupModelNG::SetHeight(FrameNode* frameNode, const Dimension& height)
-{
-    NG::ViewAbstract::SetHeight(frameNode, NG::CalcLength(height));
+void CheckBoxGroupModelNG::SetHeight(FrameNode *frameNode,
+                                     const Dimension &height) {
+  NG::ViewAbstract::SetHeight(frameNode, NG::CalcLength(height));
 }
 
-void CheckBoxGroupModelNG::SetWidth(FrameNode* frameNode, const Dimension& width)
-{
-    NG::ViewAbstract::SetWidth(frameNode, NG::CalcLength(width));
+void CheckBoxGroupModelNG::SetWidth(FrameNode *frameNode,
+                                    const Dimension &width) {
+  NG::ViewAbstract::SetWidth(frameNode, NG::CalcLength(width));
 }
 
-void CheckBoxGroupModelNG::SetCheckboxGroupStyle(CheckBoxStyle checkboxGroupStyle)
-{
-    ACE_UPDATE_PAINT_PROPERTY(CheckBoxGroupPaintProperty, CheckBoxGroupSelectedStyle, checkboxGroupStyle);
+void CheckBoxGroupModelNG::SetCheckboxGroupStyle(
+    CheckBoxStyle checkboxGroupStyle) {
+  ACE_UPDATE_PAINT_PROPERTY(CheckBoxGroupPaintProperty,
+                            CheckBoxGroupSelectedStyle, checkboxGroupStyle);
 }
 
-void CheckBoxGroupModelNG::SetCheckboxGroupStyle(FrameNode* frameNode, CheckBoxStyle checkboxGroupStyle)
-{
-    ACE_UPDATE_NODE_PAINT_PROPERTY(
-        CheckBoxGroupPaintProperty, CheckBoxGroupSelectedStyle, checkboxGroupStyle, frameNode);
+void CheckBoxGroupModelNG::SetCheckboxGroupStyle(
+    FrameNode *frameNode, CheckBoxStyle checkboxGroupStyle) {
+  ACE_UPDATE_NODE_PAINT_PROPERTY(CheckBoxGroupPaintProperty,
+                                 CheckBoxGroupSelectedStyle, checkboxGroupStyle,
+                                 frameNode);
 }
 
 } // namespace OHOS::Ace::NG

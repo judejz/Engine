@@ -19,42 +19,40 @@
 
 namespace OHOS::Ace {
 
-void RenderShadow::PerformLayout()
-{
-    SetLayoutSize(GetLayoutParam().GetMaxSize());
+void RenderShadow::PerformLayout() {
+  SetLayoutSize(GetLayoutParam().GetMaxSize());
 }
 
-void RenderShadow::SetShadowProperties(const RRect& rrect, const Offset& offset)
-{
-    if (SystemProperties::GetDeviceType() != DeviceType::TV) {
-        return;
-    }
-    rrect_ = rrect;
-    offset_ = offset - GetGlobalOffset();
-    isDisplay_ = true;
-    MarkNeedRender(true);
+void RenderShadow::SetShadowProperties(const RRect &rrect,
+                                       const Offset &offset) {
+  if (SystemProperties::GetDeviceType() != DeviceType::TV) {
+    return;
+  }
+  rrect_ = rrect;
+  offset_ = offset - GetGlobalOffset();
+  isDisplay_ = true;
+  MarkNeedRender(true);
 }
 
-void RenderShadow::SetShadowProperties(const RRect& rrect, const Offset& offset, const Rect& clipRect)
-{
-    if (SystemProperties::GetDeviceType() != DeviceType::TV) {
-        return;
-    }
-    clipRect_ = clipRect;
-    isNeedClip_ = true;
-    rrect_ = rrect;
-    offset_ = offset - GetGlobalOffset();
-    isDisplay_ = true;
-    MarkNeedRender(true);
+void RenderShadow::SetShadowProperties(const RRect &rrect, const Offset &offset,
+                                       const Rect &clipRect) {
+  if (SystemProperties::GetDeviceType() != DeviceType::TV) {
+    return;
+  }
+  clipRect_ = clipRect;
+  isNeedClip_ = true;
+  rrect_ = rrect;
+  offset_ = offset - GetGlobalOffset();
+  isDisplay_ = true;
+  MarkNeedRender(true);
 }
 
-void RenderShadow::CancelShadow()
-{
-    if (SystemProperties::GetDeviceType() != DeviceType::TV) {
-        return;
-    }
-    isDisplay_ = false;
-    MarkNeedRender(true);
+void RenderShadow::CancelShadow() {
+  if (SystemProperties::GetDeviceType() != DeviceType::TV) {
+    return;
+  }
+  isDisplay_ = false;
+  MarkNeedRender(true);
 }
 
 } // namespace OHOS::Ace

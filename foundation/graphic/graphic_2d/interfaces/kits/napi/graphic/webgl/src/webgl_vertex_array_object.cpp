@@ -21,46 +21,47 @@
 namespace OHOS {
 namespace Rosen {
 using namespace std;
-napi_value WebGLVertexArrayObject::Constructor(napi_env env, napi_callback_info info)
-{
-    NFuncArg funcArg(env, info);
-    if (!funcArg.InitArgs(NARG_CNT::ZERO)) {
-        return nullptr;
-    }
+napi_value WebGLVertexArrayObject::Constructor(napi_env env,
+                                               napi_callback_info info) {
+  NFuncArg funcArg(env, info);
+  if (!funcArg.InitArgs(NARG_CNT::ZERO)) {
+    return nullptr;
+  }
 
-    unique_ptr<WebGLVertexArrayObject> webGlVertexArrayObject = make_unique<WebGLVertexArrayObject>();
-    if (!NClass::SetEntityFor<WebGLVertexArrayObject>(env, funcArg.GetThisVar(), move(webGlVertexArrayObject))) {
-        LOGE("SetEntityFor webGlVertexArrayObject failed.");
-        return nullptr;
-    }
-    return funcArg.GetThisVar();
+  unique_ptr<WebGLVertexArrayObject> webGlVertexArrayObject =
+      make_unique<WebGLVertexArrayObject>();
+  if (!NClass::SetEntityFor<WebGLVertexArrayObject>(
+          env, funcArg.GetThisVar(), move(webGlVertexArrayObject))) {
+    LOGE("SetEntityFor webGlVertexArrayObject failed.");
+    return nullptr;
+  }
+  return funcArg.GetThisVar();
 }
 
-bool WebGLVertexArrayObject::Export(napi_env env, napi_value exports)
-{
-    vector<napi_property_descriptor> props = {};
+bool WebGLVertexArrayObject::Export(napi_env env, napi_value exports) {
+  vector<napi_property_descriptor> props = {};
 
-    string className = GetClassName();
-    bool succ = false;
-    napi_value clas = nullptr;
-    tie(succ, clas) =
-        NClass::DefineClass(exports_.env_, className, WebGLVertexArrayObject::Constructor, std::move(props));
-    if (!succ) {
-        LOGE("WebGLVertexArrayObject defineClass failed.");
-        return false;
-    }
-    succ = NClass::SaveClass(exports_.env_, className, clas);
-    if (!succ) {
-        LOGE("WebGLVertexArrayObject saveClass failed.");
-        return false;
-    }
+  string className = GetClassName();
+  bool succ = false;
+  napi_value clas = nullptr;
+  tie(succ, clas) = NClass::DefineClass(exports_.env_, className,
+                                        WebGLVertexArrayObject::Constructor,
+                                        std::move(props));
+  if (!succ) {
+    LOGE("WebGLVertexArrayObject defineClass failed.");
+    return false;
+  }
+  succ = NClass::SaveClass(exports_.env_, className, clas);
+  if (!succ) {
+    LOGE("WebGLVertexArrayObject saveClass failed.");
+    return false;
+  }
 
-    return exports_.AddProp(className, clas);
+  return exports_.AddProp(className, clas);
 }
 
-string WebGLVertexArrayObject::GetClassName()
-{
-    return WebGLVertexArrayObject::className;
+string WebGLVertexArrayObject::GetClassName() {
+  return WebGLVertexArrayObject::className;
 }
 } // namespace Rosen
 } // namespace OHOS

@@ -21,18 +21,22 @@
 namespace OHOS::Ace::NG {
 class SessionWrapper;
 
-class AccessibilitySessionAdapterUIExtension : public AccessibilitySessionAdapter {
-    DECLARE_ACE_TYPE(AccessibilitySessionAdapterUIExtension, AceType);
-public:
-    explicit AccessibilitySessionAdapterUIExtension(const WeakPtr<SessionWrapper> sessionWrapper)
-        : sessionWrapper_(sessionWrapper) { }
-    ~AccessibilitySessionAdapterUIExtension() override = default;
+class AccessibilitySessionAdapterUIExtension
+    : public AccessibilitySessionAdapter {
+  DECLARE_ACE_TYPE(AccessibilitySessionAdapterUIExtension, AceType);
 
-    void TransferHoverEvent(const PointF& point, SourceType source,
-        AccessibilityHoverEventType eventType, TimeStamp time) override;
+public:
+  explicit AccessibilitySessionAdapterUIExtension(
+      const WeakPtr<SessionWrapper> sessionWrapper)
+      : sessionWrapper_(sessionWrapper) {}
+  ~AccessibilitySessionAdapterUIExtension() override = default;
+
+  void TransferHoverEvent(const PointF &point, SourceType source,
+                          AccessibilityHoverEventType eventType,
+                          TimeStamp time) override;
 
 private:
-    WeakPtr<SessionWrapper> sessionWrapper_;
+  WeakPtr<SessionWrapper> sessionWrapper_;
 };
 } // namespace OHOS::Ace::NG
 

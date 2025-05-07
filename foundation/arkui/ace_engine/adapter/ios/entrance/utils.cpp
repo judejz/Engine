@@ -24,11 +24,15 @@
 
 namespace OHOS::Ace {
 
-NG::SafeAreaInsets ConvertAvoidArea(const OHOS::Rosen::AvoidArea& avoidArea)
-{
-    return NG::SafeAreaInsets({ avoidArea.leftRect_.posX_, avoidArea.leftRect_.posX_ + avoidArea.leftRect_.width_ },
-        { avoidArea.topRect_.posY_, avoidArea.topRect_.posY_ + avoidArea.topRect_.height_ },
-        { avoidArea.rightRect_.posX_, avoidArea.rightRect_.posX_ + avoidArea.rightRect_.width_ },
-        { avoidArea.bottomRect_.posY_, avoidArea.bottomRect_.posY_ + avoidArea.bottomRect_.height_ });
+NG::SafeAreaInsets ConvertAvoidArea(const OHOS::Rosen::AvoidArea &avoidArea) {
+  return NG::SafeAreaInsets(
+      {avoidArea.leftRect_.posX_,
+       avoidArea.leftRect_.posX_ + avoidArea.leftRect_.width_},
+      {avoidArea.topRect_.posY_,
+       avoidArea.topRect_.posY_ + avoidArea.topRect_.height_},
+      {avoidArea.rightRect_.posX_,
+       avoidArea.rightRect_.posX_ + avoidArea.rightRect_.width_},
+      {avoidArea.bottomRect_.posY_,
+       avoidArea.bottomRect_.posY_ + avoidArea.bottomRect_.height_});
 }
 } // namespace OHOS::Ace

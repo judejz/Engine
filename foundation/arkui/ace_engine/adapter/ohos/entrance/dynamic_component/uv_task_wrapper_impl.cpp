@@ -17,39 +17,36 @@
 
 namespace OHOS::Ace::NG {
 
-UVTaskWrapperImpl::UVTaskWrapperImpl(napi_env env)
-{
-    if (env == nullptr) {
-        LOGE("env is null");
-        return;
-    }
-    auto engine = reinterpret_cast<NativeEngine*>(env);
-    if (engine == nullptr) {
-        LOGE("native engine is null");
-        return;
-    }
-    loop_ = engine->GetUVLoop();
-    threadId_ = engine->GetTid();
+UVTaskWrapperImpl::UVTaskWrapperImpl(napi_env env) {
+  if (env == nullptr) {
+    LOGE("env is null");
+    return;
+  }
+  auto engine = reinterpret_cast<NativeEngine *>(env);
+  if (engine == nullptr) {
+    LOGE("native engine is null");
+    return;
+  }
+  loop_ = engine->GetUVLoop();
+  threadId_ = engine->GetTid();
 }
 
-bool UVTaskWrapperImpl::WillRunOnCurrentThread()
-{
-    return pthread_self() == threadId_;
+bool UVTaskWrapperImpl::WillRunOnCurrentThread() {
+  return pthread_self() == threadId_;
 }
 
-void UVTaskWrapperImpl::Call(const TaskExecutor::Task& task)
-{
-    if (loop_ == nullptr) {
-        LOGW("loop is null");
-        return;
-    }
-    UVWorkWrapper* workWrapper = new UVWorkWrapper(task);
-    uv_queue_work(
-        loop_, workWrapper, [](uv_work_t* req) {},
-        [](uv_work_t* req, int status) {
-            auto workWrapper = static_cast<UVWorkWrapper*>(req);
-            (*workWrapper)();
-            delete workWrapper;
-        });
+void UVTaskWrapperImpl::Call(const TaskExecutor::Task &task) {
+  if (loop_ == nullptr) {
+    LOGW("loop is null");
+    return;
+  }
+  UVWorkWrapper *workWrapper = new UVWorkWrapper(task);
+  uv_queue_work(
+      loop_, workWrapper, [](uv_work_t *req) {},
+      [](uv_work_t *req, int status) {
+        auto workWrapper = static_cast<UVWorkWrapper *>(req);
+        (*workWrapper)();
+        delete workWrapper;
+      });
 }
 } // namespace OHOS::Ace::NG

@@ -22,12 +22,13 @@
 namespace OHOS::Ace {
 
 class RosenRenderTabBarItem : public RenderTabBarItem {
-    DECLARE_ACE_TYPE(RosenRenderTabBarItem, RenderTabBarItem);
+  DECLARE_ACE_TYPE(RosenRenderTabBarItem, RenderTabBarItem);
 
 public:
-    void Paint(RenderContext& context, const Offset& offset) override;
-    void RenderTabBarItemBoundary(RenderContext& context, const Offset& offset,
-        double width, double height);
+  void Paint(RenderContext &context, const Offset &offset) override;
+  void RenderTabBarItemBoundary(RenderContext &context, const Offset &offset,
+                                double width, double height);
+
 private:
 };
 

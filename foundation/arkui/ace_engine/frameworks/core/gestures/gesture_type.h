@@ -19,16 +19,16 @@
 namespace OHOS::Ace {
 
 enum class GestureType {
-    CLICK = 0,
-    LONG_PRESS,
-    TOUCH_START,
-    TOUCH_MOVE,
-    TOUCH_SLIDE,
-    TOUCH_CANCEL,
-    TOUCH_END,
-    REMOTE_MESSAGE,
-    PAN,
-    GROUP,
+  CLICK = 0,
+  LONG_PRESS,
+  TOUCH_START,
+  TOUCH_MOVE,
+  TOUCH_SLIDE,
+  TOUCH_CANCEL,
+  TOUCH_END,
+  REMOTE_MESSAGE,
+  PAN,
+  GROUP,
 };
 
 } // namespace OHOS::Ace

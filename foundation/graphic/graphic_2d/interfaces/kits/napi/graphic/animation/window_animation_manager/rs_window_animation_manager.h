@@ -31,30 +31,35 @@ namespace OHOS {
 namespace Rosen {
 class RSWindowAnimationManager final {
 public:
-    RSWindowAnimationManager() = default;
-    ~RSWindowAnimationManager() = default;
+  RSWindowAnimationManager() = default;
+  ~RSWindowAnimationManager() = default;
 
-    static napi_value Init(napi_env env, napi_value exportObj);
+  static napi_value Init(napi_env env, napi_value exportObj);
 
-    static void Finalizer(napi_env env, void* data, void* hint);
+  static void Finalizer(napi_env env, void *data, void *hint);
 
-    static napi_value SetController(napi_env env, napi_callback_info info);
+  static napi_value SetController(napi_env env, napi_callback_info info);
 
-    static napi_value MinimizeWindowWithAnimation(napi_env env, napi_callback_info info);
+  static napi_value MinimizeWindowWithAnimation(napi_env env,
+                                                napi_callback_info info);
 
-    static napi_value GetWindowAnimationTargets(napi_env env, napi_callback_info info);
+  static napi_value GetWindowAnimationTargets(napi_env env,
+                                              napi_callback_info info);
 
 private:
-    napi_value OnSetController(napi_env env, napi_callback_info info);
+  napi_value OnSetController(napi_env env, napi_callback_info info);
 
-    napi_value OnMinimizeWindowWithAnimation(napi_env env, napi_callback_info info);
+  napi_value OnMinimizeWindowWithAnimation(napi_env env,
+                                           napi_callback_info info);
 
-    napi_value OnGetWindowAnimationTargets(napi_env env, napi_callback_info info);
+  napi_value OnGetWindowAnimationTargets(napi_env env, napi_callback_info info);
 
-    int32_t GetWindowId(const napi_env& env, const size_t& argc, const napi_value& object, uint32_t& windowId);
+  int32_t GetWindowId(const napi_env &env, const size_t &argc,
+                      const napi_value &object, uint32_t &windowId);
 
-    int32_t GetMissionIds(
-        const napi_env& env, const size_t& argc, const napi_value& array, std::vector<uint32_t>& missionIds);
+  int32_t GetMissionIds(const napi_env &env, const size_t &argc,
+                        const napi_value &array,
+                        std::vector<uint32_t> &missionIds);
 };
 } // namespace Rosen
 } // namespace OHOS

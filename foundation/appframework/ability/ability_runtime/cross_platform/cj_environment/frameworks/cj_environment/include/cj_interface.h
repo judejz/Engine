@@ -18,60 +18,66 @@
 
 #include <stdint.h>
 
-using CJThreadHandle = void*;
+using CJThreadHandle = void *;
 
 namespace OHOS {
 
 enum RTLogLevel {
-    RTLOG_VERBOSE,
-    RTLOG_DEBUGY,
-    RTLOG_INFO,
-    RTLOG_WARNING,
-    RTLOG_ERROR,
-    RTLOG_FATAL_WITHOUT_ABORT,
-    RTLOG_FATAL,
-    RTLOG_OFF
+  RTLOG_VERBOSE,
+  RTLOG_DEBUGY,
+  RTLOG_INFO,
+  RTLOG_WARNING,
+  RTLOG_ERROR,
+  RTLOG_FATAL_WITHOUT_ABORT,
+  RTLOG_FATAL,
+  RTLOG_OFF
 };
 
-enum RTErrorCode { E_OK = 0, E_ARGS = -1, E_TIMEOUT = -2, E_STATE = -3, E_FAILED = -4 };
+enum RTErrorCode {
+  E_OK = 0,
+  E_ARGS = -1,
+  E_TIMEOUT = -2,
+  E_STATE = -3,
+  E_FAILED = -4
+};
 
 struct HeapParam {
-    size_t regionSize;
-    size_t heapSize;
-    double exemptionThreshold;
-    double heapUtilization;
-    double heapGrowth;
-    double allocationRate;
-    size_t allocationWaitTime;
+  size_t regionSize;
+  size_t heapSize;
+  double exemptionThreshold;
+  double heapUtilization;
+  double heapGrowth;
+  double allocationRate;
+  size_t allocationWaitTime;
 };
 
 struct GCParam {
-    size_t gcThreshold;
-    double garbageThreshold;
-    uint64_t gcInterval;
-    uint64_t backupGCInterval;
-    int32_t gcThreads;
+  size_t gcThreshold;
+  double garbageThreshold;
+  uint64_t gcInterval;
+  uint64_t backupGCInterval;
+  int32_t gcThreads;
 };
 
 struct LogParam {
-    enum RTLogLevel logLevel;
+  enum RTLogLevel logLevel;
 };
 
 struct ConcurrencyParam {
-    size_t thStackSize;
-    size_t coStackSize;
-    uint32_t processorNum;
+  size_t thStackSize;
+  size_t coStackSize;
+  uint32_t processorNum;
 };
 
 struct RuntimeParam {
-    struct HeapParam heapParam;
-    struct GCParam gcParam;
-    struct LogParam logParam;
-    struct ConcurrencyParam coParam;
+  struct HeapParam heapParam;
+  struct GCParam gcParam;
+  struct LogParam logParam;
+  struct ConcurrencyParam coParam;
 };
 
 #if defined(__OHOS__) && (__OHOS__ == 1)
-using LogHandle = void (*)(const char*);
+using LogHandle = void (*)(const char *);
 #endif
-}
+} // namespace OHOS
 #endif // OHOS_ABILITY_CJ_ENVIRONMENT_CJ_INTERFACE_H

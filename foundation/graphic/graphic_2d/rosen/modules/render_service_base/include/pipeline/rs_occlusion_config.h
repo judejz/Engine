@@ -23,21 +23,18 @@ namespace OHOS {
 namespace Rosen {
 class RSOcclusionConfig {
 public:
-    static RSOcclusionConfig& GetInstance();
-    bool IsLeashWindow(std::string win);
-    bool IsStartingWindow(std::string win);
-    bool IsAlphaWindow(std::string win);
-    bool IsDividerBar(std::string win);
+  static RSOcclusionConfig &GetInstance();
+  bool IsLeashWindow(std::string win);
+  bool IsStartingWindow(std::string win);
+  bool IsAlphaWindow(std::string win);
+  bool IsDividerBar(std::string win);
+
 private:
-    std::vector<std::string> alphaWins_ = {
-        "StatusBar",
-        "NavigationBar",
-        "DropdownPanel",
-        "SUBWINDOW",
-        "freeze0"};
-    std::string leashWin_ = "leashWindow";
-    std::string startWin_ = "startingWindow";
-    std::string dividerBar_ = "divider_bar";
+  std::vector<std::string> alphaWins_ = {
+      "StatusBar", "NavigationBar", "DropdownPanel", "SUBWINDOW", "freeze0"};
+  std::string leashWin_ = "leashWindow";
+  std::string startWin_ = "startingWindow";
+  std::string dividerBar_ = "divider_bar";
 };
 } // namespace Rosen
 } // namespace OHOS

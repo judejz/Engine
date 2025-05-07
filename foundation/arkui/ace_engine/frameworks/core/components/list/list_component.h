@@ -34,552 +34,342 @@ namespace OHOS::Ace {
 inline constexpr int32_t INDEX_EXPAND_ALL = -999;
 
 class ACE_EXPORT ListComponent : public ComponentGroup {
-    DECLARE_ACE_TYPE(ListComponent, ComponentGroup);
+  DECLARE_ACE_TYPE(ListComponent, ComponentGroup);
 
 public:
-    ListComponent() = default;
-    explicit ListComponent(const std::list<RefPtr<Component>>& children);
-    ~ListComponent() override = default;
-
-    void InsertChild(int32_t position, const RefPtr<Component>& child) override;
-    void AppendChild(const RefPtr<Component>& child) override;
-    void RemoveChild(const RefPtr<Component>& child) override;
-    void SetGroupState(int32_t expandIndex, bool expand);
-
-    RefPtr<Element> CreateElement() override;
-    RefPtr<RenderNode> CreateRenderNode() override;
-
-    void SetScrollPage(bool scrollPage)
-    {
-        scrollPage_ = scrollPage;
-    }
+  ListComponent() = default;
+  explicit ListComponent(const std::list<RefPtr<Component>> &children);
+  ~ListComponent() override = default;
 
-    void SetChainAnimation(bool chainAnimation)
-    {
-        chainAnimation_ = chainAnimation;
-    }
+  void InsertChild(int32_t position, const RefPtr<Component> &child) override;
+  void AppendChild(const RefPtr<Component> &child) override;
+  void RemoveChild(const RefPtr<Component> &child) override;
+  void SetGroupState(int32_t expandIndex, bool expand);
 
-    void SetOnScroll(const EventMarker& onScroll)
-    {
-        onScroll_ = onScroll;
-    }
+  RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
 
-    void SetOnScrollBottom(const EventMarker& onScrollBottom)
-    {
-        onScrollBottom_ = onScrollBottom;
-    }
+  void SetScrollPage(bool scrollPage) { scrollPage_ = scrollPage; }
 
-    void SetOnScrollTop(const EventMarker& onScrollTop)
-    {
-        onScrollTop_ = onScrollTop;
-    }
+  void SetChainAnimation(bool chainAnimation) {
+    chainAnimation_ = chainAnimation;
+  }
 
-    void SetOnScrollEnd(const EventMarker& onScrollEnd)
-    {
-        onScrollEnd_ = onScrollEnd;
-    }
+  void SetOnScroll(const EventMarker &onScroll) { onScroll_ = onScroll; }
 
-    void SetOnScrollTouchUp(const EventMarker& onScrollTouchUp)
-    {
-        onScrollTouchUp_ = onScrollTouchUp;
-    }
+  void SetOnScrollBottom(const EventMarker &onScrollBottom) {
+    onScrollBottom_ = onScrollBottom;
+  }
 
-    bool GetScrollPage() const
-    {
-        return scrollPage_;
-    }
+  void SetOnScrollTop(const EventMarker &onScrollTop) {
+    onScrollTop_ = onScrollTop;
+  }
 
-    bool GetChainAnimation() const
-    {
-        return chainAnimation_;
-    }
+  void SetOnScrollEnd(const EventMarker &onScrollEnd) {
+    onScrollEnd_ = onScrollEnd;
+  }
 
-    FlexDirection GetDirection() const
-    {
-        return direction_;
-    }
+  void SetOnScrollTouchUp(const EventMarker &onScrollTouchUp) {
+    onScrollTouchUp_ = onScrollTouchUp;
+  }
 
-    void SetDirection(FlexDirection direction)
-    {
-        direction_ = direction;
-    }
+  bool GetScrollPage() const { return scrollPage_; }
 
-    int32_t GetTotalCount() const
-    {
-        return totalCount_;
-    }
+  bool GetChainAnimation() const { return chainAnimation_; }
 
-    int32_t GetItemsCount() const
-    {
-        return GetChildren().size();
-    }
+  FlexDirection GetDirection() const { return direction_; }
 
-    void SetTotalCount(int32_t totalCount)
-    {
-        if (totalCount < 0) {
-            LOGE("Invalid TotalCount %{public}d", totalCount);
-            return;
-        }
-        totalCount_ = totalCount;
-    }
+  void SetDirection(FlexDirection direction) { direction_ = direction; }
 
-    const EventMarker& GetOnRequestItem() const
-    {
-        return onRequestItem_;
-    }
+  int32_t GetTotalCount() const { return totalCount_; }
 
-    void SetOnRequestItem(const EventMarker& onRequestItem)
-    {
-        onRequestItem_ = onRequestItem;
-    }
+  int32_t GetItemsCount() const { return GetChildren().size(); }
 
-    int32_t GetCachedCount() const
-    {
-        return cachedCount_;
+  void SetTotalCount(int32_t totalCount) {
+    if (totalCount < 0) {
+      LOGE("Invalid TotalCount %{public}d", totalCount);
+      return;
     }
+    totalCount_ = totalCount;
+  }
 
-    int32_t GetBeginIndex() const
-    {
-        return beginIndex_;
-    }
+  const EventMarker &GetOnRequestItem() const { return onRequestItem_; }
 
-    int32_t GetEndIndex() const
-    {
-        return endIndex_;
-    }
+  void SetOnRequestItem(const EventMarker &onRequestItem) {
+    onRequestItem_ = onRequestItem;
+  }
 
-    int32_t GetRepeatedLength() const
-    {
-        return repeatedLength_;
-    }
+  int32_t GetCachedCount() const { return cachedCount_; }
 
-    int32_t GetIndexOffset() const
-    {
-        return indexOffset_;
-    }
+  int32_t GetBeginIndex() const { return beginIndex_; }
 
-    void SetCachedCount(int32_t cachedCount)
-    {
-        if (cachedCount <= 0) {
-            LOGE("Invalid CachedCount %{public}d", cachedCount);
-            return;
-        }
-        cachedCount_ = cachedCount;
-    }
+  int32_t GetEndIndex() const { return endIndex_; }
 
-    void SetBeginIndex(int32_t beginIndex)
-    {
-        beginIndex_ = beginIndex;
-    }
+  int32_t GetRepeatedLength() const { return repeatedLength_; }
 
-    void SetEndIndex(int32_t endIndex)
-    {
-        endIndex_ = endIndex;
-    }
+  int32_t GetIndexOffset() const { return indexOffset_; }
 
-    void SetRepeatedLength(int32_t repeatedLength)
-    {
-        repeatedLength_ = repeatedLength;
+  void SetCachedCount(int32_t cachedCount) {
+    if (cachedCount <= 0) {
+      LOGE("Invalid CachedCount %{public}d", cachedCount);
+      return;
     }
+    cachedCount_ = cachedCount;
+  }
 
-    void SetIndexOffset(int32_t indexOffset)
-    {
-        indexOffset_ = indexOffset;
-    }
+  void SetBeginIndex(int32_t beginIndex) { beginIndex_ = beginIndex; }
 
-    RefPtr<ScrollPositionController> GetPositionController() const
-    {
-        return positionController_;
-    }
+  void SetEndIndex(int32_t endIndex) { endIndex_ = endIndex; }
 
-    void SetPositionController(const RefPtr<ScrollPositionController>& controller)
-    {
-        positionController_ = controller;
-    }
+  void SetRepeatedLength(int32_t repeatedLength) {
+    repeatedLength_ = repeatedLength;
+  }
 
-    const RefPtr<ScrollEdgeEffect>& GetScrollEffect() const
-    {
-        return scrollEffect_;
-    }
+  void SetIndexOffset(int32_t indexOffset) { indexOffset_ = indexOffset; }
 
-    void SetScrollEffect(const RefPtr<ScrollEdgeEffect>& scrollEffect)
-    {
-        scrollEffect_ = scrollEffect;
-    }
+  RefPtr<ScrollPositionController> GetPositionController() const {
+    return positionController_;
+  }
 
-    const EventMarker& GetOnScroll() const
-    {
-        return onScroll_;
-    }
+  void
+  SetPositionController(const RefPtr<ScrollPositionController> &controller) {
+    positionController_ = controller;
+  }
 
-    const EventMarker& GetOnScrollBottom() const
-    {
-        return onScrollBottom_;
-    }
+  const RefPtr<ScrollEdgeEffect> &GetScrollEffect() const {
+    return scrollEffect_;
+  }
 
-    const EventMarker& GetOnScrollTop() const
-    {
-        return onScrollTop_;
-    }
+  void SetScrollEffect(const RefPtr<ScrollEdgeEffect> &scrollEffect) {
+    scrollEffect_ = scrollEffect;
+  }
 
-    const EventMarker& GetOnScrollEnd() const
-    {
-        return onScrollEnd_;
-    }
+  const EventMarker &GetOnScroll() const { return onScroll_; }
 
-    const EventMarker& GetOnScrollTouchUp() const
-    {
-        return onScrollTouchUp_;
-    }
+  const EventMarker &GetOnScrollBottom() const { return onScrollBottom_; }
 
-    void InitStyle(const RefPtr<ListTheme>& theme);
+  const EventMarker &GetOnScrollTop() const { return onScrollTop_; }
 
-    const Dimension& GetGradientWidth() const
-    {
-        return gradientWidth_;
-    }
+  const EventMarker &GetOnScrollEnd() const { return onScrollEnd_; }
 
-    void SetGradientWidth(const Dimension& gradientWidth)
-    {
-        if (gradientWidth.Value() < 0.0) {
-            LOGE("Invalid GradientWidth %{public}lf", gradientWidth_.Value());
-            return;
-        }
-        gradientWidth_ = gradientWidth;
-    }
+  const EventMarker &GetOnScrollTouchUp() const { return onScrollTouchUp_; }
 
-    const Color& GetBackgroundColor() const
-    {
-        return backgroundColor_;
-    }
+  void InitStyle(const RefPtr<ListTheme> &theme);
+
+  const Dimension &GetGradientWidth() const { return gradientWidth_; }
 
-    void SetBackgroundColor(const Color& backgroundColor)
-    {
-        backgroundColor_ = backgroundColor;
+  void SetGradientWidth(const Dimension &gradientWidth) {
+    if (gradientWidth.Value() < 0.0) {
+      LOGE("Invalid GradientWidth %{public}lf", gradientWidth_.Value());
+      return;
     }
+    gradientWidth_ = gradientWidth;
+  }
 
-    void SetFlexAlign(FlexAlign flexAlign);
+  const Color &GetBackgroundColor() const { return backgroundColor_; }
 
-    void SetColumnCount(int32_t count);
+  void SetBackgroundColor(const Color &backgroundColor) {
+    backgroundColor_ = backgroundColor;
+  }
 
-    void SetColumnExtent(int32_t extent);
+  void SetFlexAlign(FlexAlign flexAlign);
 
-    void SetItemExtent(const Dimension& itemExtent);
+  void SetColumnCount(int32_t count);
 
-    void SetWidth(double width);
+  void SetColumnExtent(int32_t extent);
 
-    void SetHeight(double height);
+  void SetItemExtent(const Dimension &itemExtent);
 
-    void SetInRefresh(bool inRefresh)
-    {
-        inRefresh_ = inRefresh;
-    }
+  void SetWidth(double width);
 
-    void SetSupportItemCenter(bool center)
-    {
-        supportItemCenter_ = center;
-    }
+  void SetHeight(double height);
 
-    bool GetSupportItemCenter() const
-    {
-        return supportItemCenter_;
-    }
+  void SetInRefresh(bool inRefresh) { inRefresh_ = inRefresh; }
 
-    FlexAlign GetFlexAlign() const
-    {
-        return flexAlign_;
-    }
+  void SetSupportItemCenter(bool center) { supportItemCenter_ = center; }
 
-    int32_t GetColumnCount() const
-    {
-        return columnCount_;
-    }
+  bool GetSupportItemCenter() const { return supportItemCenter_; }
 
-    int32_t GetColumnExtent() const
-    {
-        return columnExtent_;
-    }
+  FlexAlign GetFlexAlign() const { return flexAlign_; }
 
-    const Dimension& GetItemExtent() const
-    {
-        return itemExtent_;
-    }
+  int32_t GetColumnCount() const { return columnCount_; }
 
-    double GetWidth() const
-    {
-        return width_;
-    }
+  int32_t GetColumnExtent() const { return columnExtent_; }
 
-    double GetHeight() const
-    {
-        return height_;
-    }
+  const Dimension &GetItemExtent() const { return itemExtent_; }
 
-    bool NeedPreBuild() const
-    {
-        return needPreBuild_;
-    }
+  double GetWidth() const { return width_; }
 
-    bool NeedUpdateElement() const
-    {
-        return needUpdateElement_;
-    }
+  double GetHeight() const { return height_; }
 
-    bool IsInRefresh() const
-    {
-        return inRefresh_;
-    }
+  bool NeedPreBuild() const { return needPreBuild_; }
 
-    void MarkNeedUpdateElement(bool needUpdateElement)
-    {
-        needUpdateElement_ = needUpdateElement;
-    }
+  bool NeedUpdateElement() const { return needUpdateElement_; }
 
-    void SetScrollBar(const RefPtr<ScrollBar>& scrollBar)
-    {
-        scrollBar_ = scrollBar;
-    }
+  bool IsInRefresh() const { return inRefresh_; }
 
-    RefPtr<ScrollBar> GetScrollBar() const
-    {
-        return scrollBar_;
-    }
+  void MarkNeedUpdateElement(bool needUpdateElement) {
+    needUpdateElement_ = needUpdateElement;
+  }
 
-    void SetRightToLeft(bool rightToLeft)
-    {
-        rightToLeft_ = rightToLeft;
-    }
+  void SetScrollBar(const RefPtr<ScrollBar> &scrollBar) {
+    scrollBar_ = scrollBar;
+  }
 
-    bool GetRightToLeft() const
-    {
-        return rightToLeft_;
-    }
+  RefPtr<ScrollBar> GetScrollBar() const { return scrollBar_; }
 
-    void SetUpdateEffect(bool updateEffect)
-    {
-        updateEffect_ = updateEffect;
-    }
+  void SetRightToLeft(bool rightToLeft) { rightToLeft_ = rightToLeft; }
 
-    bool GetUpdateEffect() const
-    {
-        return updateEffect_;
-    }
+  bool GetRightToLeft() const { return rightToLeft_; }
 
-    void UpdateListItemIndex()
-    {
-        int32_t index = 0; // Update the item index by the order in list.
-        for (const auto& iter : GetChildren()) {
-            auto listItemComponent = ListItemComponent::GetListItem(iter);
-            if (listItemComponent) {
-                listItemComponent->SetIndex(index++);
-            }
-        }
-    }
+  void SetUpdateEffect(bool updateEffect) { updateEffect_ = updateEffect; }
 
-    void SetPageReady(bool pageReady)
-    {
-        pageReady_ = pageReady;
-    }
+  bool GetUpdateEffect() const { return updateEffect_; }
 
-    bool GetPageReady() const
-    {
-        return pageReady_;
+  void UpdateListItemIndex() {
+    int32_t index = 0; // Update the item index by the order in list.
+    for (const auto &iter : GetChildren()) {
+      auto listItemComponent = ListItemComponent::GetListItem(iter);
+      if (listItemComponent) {
+        listItemComponent->SetIndex(index++);
+      }
     }
+  }
 
-    bool IsCenterLayout() const
-    {
-        return isCenterLayout_;
-    }
+  void SetPageReady(bool pageReady) { pageReady_ = pageReady; }
 
-    void MarkCenterLayout(bool isCenter)
-    {
-        isCenterLayout_ = isCenter;
-    }
+  bool GetPageReady() const { return pageReady_; }
 
-    bool IsItemScale() const
-    {
-        return itemScale_;
-    }
+  bool IsCenterLayout() const { return isCenterLayout_; }
 
-    void SetItemScale(bool itemScale)
-    {
-        itemScale_ = itemScale;
-    }
+  void MarkCenterLayout(bool isCenter) { isCenterLayout_ = isCenter; }
 
-    const RefPtr<RotationController>& GetRotationController() const
-    {
-        return rotationController_;
-    }
+  bool IsItemScale() const { return itemScale_; }
 
-    void SetChainProperty(const SpringChainProperty& property)
-    {
-        chainProperty_ = property;
-    }
+  void SetItemScale(bool itemScale) { itemScale_ = itemScale; }
 
-    const SpringChainProperty& GetChainProperty() const
-    {
-        return chainProperty_;
-    }
+  const RefPtr<RotationController> &GetRotationController() const {
+    return rotationController_;
+  }
 
-    void SetOverSpringProperty(const RefPtr<SpringProperty>& property)
-    {
-        if (property && property->IsValid()) {
-            overSpringProperty_ = property;
-        }
-    }
+  void SetChainProperty(const SpringChainProperty &property) {
+    chainProperty_ = property;
+  }
 
-    void SetOverSpringProperty(double mass, double stiffness, double damping)
-    {
-        overSpringProperty_ = AceType::MakeRefPtr<SpringProperty>(mass, stiffness, damping);
-    }
+  const SpringChainProperty &GetChainProperty() const { return chainProperty_; }
 
-    const RefPtr<SpringProperty>& OverSpringProperty()
-    {
-        return overSpringProperty_;
+  void SetOverSpringProperty(const RefPtr<SpringProperty> &property) {
+    if (property && property->IsValid()) {
+      overSpringProperty_ = property;
     }
+  }
 
-    bool NeedDivider() const
-    {
-        return needDivider_;
-    }
+  void SetOverSpringProperty(double mass, double stiffness, double damping) {
+    overSpringProperty_ =
+        AceType::MakeRefPtr<SpringProperty>(mass, stiffness, damping);
+  }
 
-    void MarkNeedDivider(bool needDivider)
-    {
-        needDivider_ = needDivider;
-    }
+  const RefPtr<SpringProperty> &OverSpringProperty() {
+    return overSpringProperty_;
+  }
 
-    const Dimension& GetDividerOrigin() const
-    {
-        return dividerOrigin_;
-    }
+  bool NeedDivider() const { return needDivider_; }
 
-    void SetDividerOrigin(const Dimension& origin)
-    {
-        dividerOrigin_ = origin;
-    }
+  void MarkNeedDivider(bool needDivider) { needDivider_ = needDivider; }
 
-    const Dimension& GetDividerLength() const
-    {
-        return dividerLength_;
-    }
+  const Dimension &GetDividerOrigin() const { return dividerOrigin_; }
 
-    void SetDividerLength(const Dimension& length)
-    {
-        dividerLength_ = length;
-    }
+  void SetDividerOrigin(const Dimension &origin) { dividerOrigin_ = origin; }
 
-    const Color& GetDividerColor() const
-    {
-        return dividerColor_;
-    }
+  const Dimension &GetDividerLength() const { return dividerLength_; }
 
-    void SetDividerColor(const Color& color)
-    {
-        dividerColor_ = color;
-    }
+  void SetDividerLength(const Dimension &length) { dividerLength_ = length; }
 
-    const Dimension& GetDividerHeight() const
-    {
-        return dividerHeight_;
-    }
+  const Color &GetDividerColor() const { return dividerColor_; }
 
-    void SetDividerHeight(const Dimension& dividerHeight)
-    {
-        dividerHeight_ = dividerHeight;
-    }
+  void SetDividerColor(const Color &color) { dividerColor_ = color; }
 
-    const EventMarker& GetOnRotateId() const
-    {
-        return onRotateId_;
-    }
+  const Dimension &GetDividerHeight() const { return dividerHeight_; }
 
-    void SetOnRotateId(const EventMarker& onRotateId)
-    {
-        onRotateId_ = onRotateId;
-    }
+  void SetDividerHeight(const Dimension &dividerHeight) {
+    dividerHeight_ = dividerHeight;
+  }
 
-    void SetScrollVibrate(bool scrollVibrate)
-    {
-        scrollVibrate_ = scrollVibrate;
-    }
+  const EventMarker &GetOnRotateId() const { return onRotateId_; }
 
-    bool GetScrollVibrate()
-    {
-        return scrollVibrate_;
-    }
+  void SetOnRotateId(const EventMarker &onRotateId) {
+    onRotateId_ = onRotateId;
+  }
 
-    bool IsRotationVibrate() const
-    {
-        return rotationVibrate_;
-    }
+  void SetScrollVibrate(bool scrollVibrate) { scrollVibrate_ = scrollVibrate; }
 
-    void MarkNeedRotationVibrate(bool needVibrate)
-    {
-        rotationVibrate_ = needVibrate;
-    }
+  bool GetScrollVibrate() { return scrollVibrate_; }
 
-    void SetAccessibilityDisabled(bool disable)
-    {
-        accessibilityDisabled_ = disable;
-    }
+  bool IsRotationVibrate() const { return rotationVibrate_; }
 
-    bool IsAccessibilityDisabled() const
-    {
-        return accessibilityDisabled_;
-    }
+  void MarkNeedRotationVibrate(bool needVibrate) {
+    rotationVibrate_ = needVibrate;
+  }
+
+  void SetAccessibilityDisabled(bool disable) {
+    accessibilityDisabled_ = disable;
+  }
+
+  bool IsAccessibilityDisabled() const { return accessibilityDisabled_; }
 
 private:
-    EventMarker onRequestItem_;
-    EventMarker onScroll_;
-    EventMarker onScrollBottom_;
-    EventMarker onScrollTop_;
-    EventMarker onScrollEnd_;
-    EventMarker onScrollTouchUp_;
-    EventMarker onRotateId_;
-    Dimension gradientWidth_;
-    Color backgroundColor_ = Color::WHITE;
-    FlexDirection direction_ = FlexDirection::COLUMN;
-    bool scrollPage_ { false };
-    bool chainAnimation_ { false };
-    int32_t totalCount_ { 0 };
-    int32_t cachedCount_ { 1 }; // the default value of cached child number.
-    int32_t beginIndex_ { LIST_PARAM_INVAID };
-    int32_t endIndex_ { LIST_PARAM_INVAID };
-    int32_t repeatedLength_ { 0 };
-    int32_t indexOffset_ { 0 };
-    RefPtr<ScrollPositionController> positionController_;
-    RefPtr<RotationController> rotationController_ = AceType::MakeRefPtr<RotationController>();
-    RefPtr<ScrollEdgeEffect> scrollEffect_;
-    FlexAlign flexAlign_ { FlexAlign::STRETCH };
-    double width_ { DEFAULT_GRID_WIDTH };
-    double height_ { DEFAULT_GRID_HEIGHT };
-    int32_t columnCount_ { DEFAULT_COLUMN_COUNT };
-    int32_t columnExtent_ { DEFAULT_COLUMN_EXTENT };
-    Dimension itemExtent_;
-    bool needPreBuild_ = false;
-    bool needUpdateElement_ = false;
-    bool rightToLeft_ = false;
-    RefPtr<ScrollBar> scrollBar_;
-    bool inRefresh_ = false;
-    bool supportItemCenter_ = false;
-    bool updateEffect_ = false;
-    bool pageReady_ = false;
-    bool itemScale_ = false;
-    bool isCenterLayout_ = false;
-    SpringChainProperty chainProperty_;
-    RefPtr<SpringProperty> overSpringProperty_;
-    WeakPtr<ListElement> listElement_;
+  EventMarker onRequestItem_;
+  EventMarker onScroll_;
+  EventMarker onScrollBottom_;
+  EventMarker onScrollTop_;
+  EventMarker onScrollEnd_;
+  EventMarker onScrollTouchUp_;
+  EventMarker onRotateId_;
+  Dimension gradientWidth_;
+  Color backgroundColor_ = Color::WHITE;
+  FlexDirection direction_ = FlexDirection::COLUMN;
+  bool scrollPage_{false};
+  bool chainAnimation_{false};
+  int32_t totalCount_{0};
+  int32_t cachedCount_{1}; // the default value of cached child number.
+  int32_t beginIndex_{LIST_PARAM_INVAID};
+  int32_t endIndex_{LIST_PARAM_INVAID};
+  int32_t repeatedLength_{0};
+  int32_t indexOffset_{0};
+  RefPtr<ScrollPositionController> positionController_;
+  RefPtr<RotationController> rotationController_ =
+      AceType::MakeRefPtr<RotationController>();
+  RefPtr<ScrollEdgeEffect> scrollEffect_;
+  FlexAlign flexAlign_{FlexAlign::STRETCH};
+  double width_{DEFAULT_GRID_WIDTH};
+  double height_{DEFAULT_GRID_HEIGHT};
+  int32_t columnCount_{DEFAULT_COLUMN_COUNT};
+  int32_t columnExtent_{DEFAULT_COLUMN_EXTENT};
+  Dimension itemExtent_;
+  bool needPreBuild_ = false;
+  bool needUpdateElement_ = false;
+  bool rightToLeft_ = false;
+  RefPtr<ScrollBar> scrollBar_;
+  bool inRefresh_ = false;
+  bool supportItemCenter_ = false;
+  bool updateEffect_ = false;
+  bool pageReady_ = false;
+  bool itemScale_ = false;
+  bool isCenterLayout_ = false;
+  SpringChainProperty chainProperty_;
+  RefPtr<SpringProperty> overSpringProperty_;
+  WeakPtr<ListElement> listElement_;
 
-    // divider style
-    Dimension dividerOrigin_;
-    Dimension dividerLength_;
-    Dimension dividerHeight_ = DIVIDER_DEFAULT_HEIGHT;
-    Color dividerColor_;
-    bool needDivider_ = false;
+  // divider style
+  Dimension dividerOrigin_;
+  Dimension dividerLength_;
+  Dimension dividerHeight_ = DIVIDER_DEFAULT_HEIGHT;
+  Color dividerColor_;
+  bool needDivider_ = false;
 
-    bool scrollVibrate_ = true;
-    bool rotationVibrate_ = false;
-    bool accessibilityDisabled_ = false;
+  bool scrollVibrate_ = true;
+  bool rotationVibrate_ = false;
+  bool accessibilityDisabled_ = false;
 };
 
 } // namespace OHOS::Ace

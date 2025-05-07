@@ -15,15 +15,15 @@
 #ifndef OHOS_UIEFFECT_FILTER_NAPI_H
 #define OHOS_UIEFFECT_FILTER_NAPI_H
 
-#include <hilog/log.h>
-#include <iostream>
 #include "filter/include/filter.h"
 #include "filter/include/filter_blur_para.h"
+#include "filter/include/filter_fly_out_para.h"
 #include "filter/include/filter_pixel_stretch_para.h"
 #include "filter/include/filter_water_ripple_para.h"
-#include "filter/include/filter_fly_out_para.h"
 #include "napi/native_api.h"
 #include "napi/native_node_api.h"
+#include <hilog/log.h>
+#include <iostream>
 
 namespace OHOS {
 namespace Rosen {
@@ -39,26 +39,26 @@ namespace Rosen {
 
 class FilterNapi {
 public:
-    FilterNapi();
-    ~FilterNapi();
-    static napi_value Init(napi_env env, napi_value exports);
+  FilterNapi();
+  ~FilterNapi();
+  static napi_value Init(napi_env env, napi_value exports);
 
 private:
-    static thread_local napi_ref sConstructor_;
-    static napi_value Constructor(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void* nativeObject, void* finalize);
+  static thread_local napi_ref sConstructor_;
+  static napi_value Constructor(napi_env env, napi_callback_info info);
+  static void Destructor(napi_env env, void *nativeObject, void *finalize);
 
-    static napi_value CreateFilter(napi_env env, napi_callback_info info);
-    static napi_value SetBlur(napi_env env, napi_callback_info info);
-    static napi_value SetPixelStretch(napi_env env, napi_callback_info info);
-    static napi_value SetWaterRipple(napi_env env, napi_callback_info info);
-    static napi_value SetFlyOut(napi_env env, napi_callback_info info);
-    static Drawing::TileMode ParserArgumentType(napi_env env, napi_value argv);
+  static napi_value CreateFilter(napi_env env, napi_callback_info info);
+  static napi_value SetBlur(napi_env env, napi_callback_info info);
+  static napi_value SetPixelStretch(napi_env env, napi_callback_info info);
+  static napi_value SetWaterRipple(napi_env env, napi_callback_info info);
+  static napi_value SetFlyOut(napi_env env, napi_callback_info info);
+  static Drawing::TileMode ParserArgumentType(napi_env env, napi_value argv);
 
-    static float GetSpecialValue(napi_env env, napi_value argValue);
-    static uint32_t GetSpecialIntValue(napi_env env, napi_value argValue);
+  static float GetSpecialValue(napi_env env, napi_value argValue);
+  static uint32_t GetSpecialIntValue(napi_env env, napi_value argValue);
 
-    std::shared_ptr<Filter> m_FilterObj = nullptr;
+  std::shared_ptr<Filter> m_FilterObj = nullptr;
 };
 } // namespace Rosen
 } // namespace OHOS

@@ -44,22 +44,18 @@ constexpr int32_t INVALID_VALUE = -1;
 
 class ConnManagerTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
-    static inline std::shared_ptr<ConnManager> instance_ = nullptr;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
+  static inline std::shared_ptr<ConnManager> instance_ = nullptr;
 };
 
-void ConnManagerTest::SetUpTestCase()
-{
-    instance_ = std::make_shared<ConnManager>();
+void ConnManagerTest::SetUpTestCase() {
+  instance_ = std::make_shared<ConnManager>();
 }
 
-void ConnManagerTest::TearDownTestCase()
-{
-    instance_ = nullptr;
-}
+void ConnManagerTest::TearDownTestCase() { instance_ = nullptr; }
 
 void ConnManagerTest::SetUp() {}
 
@@ -70,13 +66,12 @@ void ConnManagerTest::TearDown() {}
  * @tc.desc: Test ConnManager SetInternetPermission.
  * @tc.type: FUNC
  */
-HWTEST_F(ConnManagerTest, SetInternetPermission001, TestSize.Level1)
-{
-    uint32_t uid = 0;
-    uint8_t allow = 0;
-    uint8_t isBroker = 0;
-    int32_t ret = instance_->SetInternetPermission(uid, allow, isBroker);
-    EXPECT_EQ(ret, NETMANAGER_ERROR);
+HWTEST_F(ConnManagerTest, SetInternetPermission001, TestSize.Level1) {
+  uint32_t uid = 0;
+  uint8_t allow = 0;
+  uint8_t isBroker = 0;
+  int32_t ret = instance_->SetInternetPermission(uid, allow, isBroker);
+  EXPECT_EQ(ret, NETMANAGER_ERROR);
 }
 
 /**
@@ -84,13 +79,12 @@ HWTEST_F(ConnManagerTest, SetInternetPermission001, TestSize.Level1)
  * @tc.desc: Test ConnManager SetInternetPermission.
  * @tc.type: FUNC
  */
-HWTEST_F(ConnManagerTest, SetInternetPermission002, TestSize.Level1)
-{
-    uint32_t uid = 0;
-    uint8_t allow = 0;
-    uint8_t isBroker = 0;
-    int32_t ret = instance_->SetInternetPermission(uid, allow, isBroker);
-    EXPECT_EQ(ret, NETMANAGER_ERROR);
+HWTEST_F(ConnManagerTest, SetInternetPermission002, TestSize.Level1) {
+  uint32_t uid = 0;
+  uint8_t allow = 0;
+  uint8_t isBroker = 0;
+  int32_t ret = instance_->SetInternetPermission(uid, allow, isBroker);
+  EXPECT_EQ(ret, NETMANAGER_ERROR);
 }
 
 /**
@@ -98,10 +92,9 @@ HWTEST_F(ConnManagerTest, SetInternetPermission002, TestSize.Level1)
  * @tc.desc: Test ConnManager CreatePhysicalNetwork.
  * @tc.type: FUNC
  */
-HWTEST_F(ConnManagerTest, CreatePhysicalNetworkTest001, TestSize.Level1)
-{
-    int32_t ret = instance_->CreatePhysicalNetwork(NETID, PERMISSION_NONE);
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+HWTEST_F(ConnManagerTest, CreatePhysicalNetworkTest001, TestSize.Level1) {
+  int32_t ret = instance_->CreatePhysicalNetwork(NETID, PERMISSION_NONE);
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
 /**
@@ -109,12 +102,11 @@ HWTEST_F(ConnManagerTest, CreatePhysicalNetworkTest001, TestSize.Level1)
  * @tc.desc: Test ConnManager CreatePhysicalNetwork.
  * @tc.type: FUNC
  */
-HWTEST_F(ConnManagerTest, CreatePhysicalNetworkTest002, TestSize.Level1)
-{
-    int32_t ret = instance_->ReinitRoute();
-    ASSERT_EQ(ret, NETMANAGER_SUCCESS);
-    ret = instance_->CreatePhysicalNetwork(NETID, PERMISSION_NONE);
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+HWTEST_F(ConnManagerTest, CreatePhysicalNetworkTest002, TestSize.Level1) {
+  int32_t ret = instance_->ReinitRoute();
+  ASSERT_EQ(ret, NETMANAGER_SUCCESS);
+  ret = instance_->CreatePhysicalNetwork(NETID, PERMISSION_NONE);
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
 /**
@@ -122,10 +114,9 @@ HWTEST_F(ConnManagerTest, CreatePhysicalNetworkTest002, TestSize.Level1)
  * @tc.desc: Test ConnManager CreatePhysicalNetwork.
  * @tc.type: FUNC
  */
-HWTEST_F(ConnManagerTest, CreatePhysicalNetworkTest003, TestSize.Level1)
-{
-    auto ret = instance_->CreatePhysicalNetwork(INTERNAL_NETID, PERMISSION_NONE);
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+HWTEST_F(ConnManagerTest, CreatePhysicalNetworkTest003, TestSize.Level1) {
+  auto ret = instance_->CreatePhysicalNetwork(INTERNAL_NETID, PERMISSION_NONE);
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
 /**
@@ -133,12 +124,11 @@ HWTEST_F(ConnManagerTest, CreatePhysicalNetworkTest003, TestSize.Level1)
  * @tc.desc: Test ConnManager CreateVirtualNetwork.
  * @tc.type: FUNC
  */
-HWTEST_F(ConnManagerTest, CreateVirtualNetwork001, TestSize.Level1)
-{
-    uint16_t netId = 1;
-    bool hasDns = true;
-    int32_t ret = instance_->CreateVirtualNetwork(netId, hasDns);
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+HWTEST_F(ConnManagerTest, CreateVirtualNetwork001, TestSize.Level1) {
+  uint16_t netId = 1;
+  bool hasDns = true;
+  int32_t ret = instance_->CreateVirtualNetwork(netId, hasDns);
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
 /**
@@ -146,10 +136,9 @@ HWTEST_F(ConnManagerTest, CreateVirtualNetwork001, TestSize.Level1)
  * @tc.desc: Test ConnManager DestroyNetwork.
  * @tc.type: FUNC
  */
-HWTEST_F(ConnManagerTest, DestroyNetworkTest001, TestSize.Level1)
-{
-    auto ret = instance_->DestroyNetwork(LOCAL_NET_ID);
-    EXPECT_EQ(ret, NETMANAGER_ERROR);
+HWTEST_F(ConnManagerTest, DestroyNetworkTest001, TestSize.Level1) {
+  auto ret = instance_->DestroyNetwork(LOCAL_NET_ID);
+  EXPECT_EQ(ret, NETMANAGER_ERROR);
 }
 
 /**
@@ -157,12 +146,11 @@ HWTEST_F(ConnManagerTest, DestroyNetworkTest001, TestSize.Level1)
  * @tc.desc: Test ConnManager DestroyNetwork.
  * @tc.type: FUNC
  */
-HWTEST_F(ConnManagerTest, DestroyNetworkTest002, TestSize.Level1)
-{
-    int32_t ret = instance_->DestroyNetwork(NETID);
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
-    ret = instance_->DestroyNetwork(NETID);
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+HWTEST_F(ConnManagerTest, DestroyNetworkTest002, TestSize.Level1) {
+  int32_t ret = instance_->DestroyNetwork(NETID);
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+  ret = instance_->DestroyNetwork(NETID);
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
 /**
@@ -170,14 +158,13 @@ HWTEST_F(ConnManagerTest, DestroyNetworkTest002, TestSize.Level1)
  * @tc.desc: Test ConnManager DestroyNetwork.
  * @tc.type: FUNC
  */
-HWTEST_F(ConnManagerTest, DestroyNetworkTest003, TestSize.Level1)
-{
-    int32_t netId = 100;
-    int32_t ret = instance_->CreatePhysicalNetwork(netId, PERMISSION_NONE);
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+HWTEST_F(ConnManagerTest, DestroyNetworkTest003, TestSize.Level1) {
+  int32_t netId = 100;
+  int32_t ret = instance_->CreatePhysicalNetwork(netId, PERMISSION_NONE);
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 
-    ret = instance_->DestroyNetwork(netId);
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+  ret = instance_->DestroyNetwork(netId);
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
 /**
@@ -185,12 +172,11 @@ HWTEST_F(ConnManagerTest, DestroyNetworkTest003, TestSize.Level1)
  * @tc.desc: Test ConnManager SetDefaultNetwork.
  * @tc.type: FUNC
  */
-HWTEST_F(ConnManagerTest, SetDefaultNetworkTest001, TestSize.Level1)
-{
-    int32_t ret = instance_->SetDefaultNetwork(NETID);
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
-    ret = instance_->SetDefaultNetwork(NETID);
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+HWTEST_F(ConnManagerTest, SetDefaultNetworkTest001, TestSize.Level1) {
+  int32_t ret = instance_->SetDefaultNetwork(NETID);
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+  ret = instance_->SetDefaultNetwork(NETID);
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
 /**
@@ -198,14 +184,13 @@ HWTEST_F(ConnManagerTest, SetDefaultNetworkTest001, TestSize.Level1)
  * @tc.desc: Test ConnManager SetDefaultNetwork.
  * @tc.type: FUNC
  */
-HWTEST_F(ConnManagerTest, SetDefaultNetworkTest002, TestSize.Level1)
-{
-    int32_t ret = instance_->SetDefaultNetwork(0);
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
-    ret = instance_->SetDefaultNetwork(0);
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
-    ret = instance_->SetDefaultNetwork(NETID);
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+HWTEST_F(ConnManagerTest, SetDefaultNetworkTest002, TestSize.Level1) {
+  int32_t ret = instance_->SetDefaultNetwork(0);
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+  ret = instance_->SetDefaultNetwork(0);
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+  ret = instance_->SetDefaultNetwork(NETID);
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
 /**
@@ -213,12 +198,11 @@ HWTEST_F(ConnManagerTest, SetDefaultNetworkTest002, TestSize.Level1)
  * @tc.desc: Test ConnManager ClearDefaultNetwork.
  * @tc.type: FUNC
  */
-HWTEST_F(ConnManagerTest, ClearDefaultNetwork001, TestSize.Level1)
-{
-    int32_t ret = instance_->ClearDefaultNetwork();
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
-    ret = instance_->ClearDefaultNetwork();
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+HWTEST_F(ConnManagerTest, ClearDefaultNetwork001, TestSize.Level1) {
+  int32_t ret = instance_->ClearDefaultNetwork();
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+  ret = instance_->ClearDefaultNetwork();
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
 /**
@@ -226,12 +210,11 @@ HWTEST_F(ConnManagerTest, ClearDefaultNetwork001, TestSize.Level1)
  * @tc.desc: Test ConnManager GetDefaultNetwork.
  * @tc.type: FUNC
  */
-HWTEST_F(ConnManagerTest, GetDefaultNetworkTest001, TestSize.Level1)
-{
-    int32_t ret = instance_->SetDefaultNetwork(NETID);
-    ASSERT_EQ(ret, NETMANAGER_SUCCESS);
-    ret = instance_->GetDefaultNetwork();
-    EXPECT_EQ(ret, NETID);
+HWTEST_F(ConnManagerTest, GetDefaultNetworkTest001, TestSize.Level1) {
+  int32_t ret = instance_->SetDefaultNetwork(NETID);
+  ASSERT_EQ(ret, NETMANAGER_SUCCESS);
+  ret = instance_->GetDefaultNetwork();
+  EXPECT_EQ(ret, NETID);
 }
 
 /**
@@ -239,15 +222,14 @@ HWTEST_F(ConnManagerTest, GetDefaultNetworkTest001, TestSize.Level1)
  * @tc.desc: Test ConnManager AddInterfaceToNetwork.
  * @tc.type: FUNC
  */
-HWTEST_F(ConnManagerTest, AddInterfaceToNetworkTest001, TestSize.Level1)
-{
-    std::string iface = INTERFACENAME;
-    int32_t ret = instance_->AddInterfaceToNetwork(NETID, iface, BEARER_DEFAULT);
-    EXPECT_NE(ret, 0);
+HWTEST_F(ConnManagerTest, AddInterfaceToNetworkTest001, TestSize.Level1) {
+  std::string iface = INTERFACENAME;
+  int32_t ret = instance_->AddInterfaceToNetwork(NETID, iface, BEARER_DEFAULT);
+  EXPECT_NE(ret, 0);
 
-    iface = INTERNAL_INTERFACENAME;
-    ret = instance_->AddInterfaceToNetwork(INTERNAL_NETID, iface, BEARER_DEFAULT);
-    EXPECT_EQ(ret, 0);
+  iface = INTERNAL_INTERFACENAME;
+  ret = instance_->AddInterfaceToNetwork(INTERNAL_NETID, iface, BEARER_DEFAULT);
+  EXPECT_EQ(ret, 0);
 }
 
 /**
@@ -255,14 +237,15 @@ HWTEST_F(ConnManagerTest, AddInterfaceToNetworkTest001, TestSize.Level1)
  * @tc.desc: Test ConnManager AddInterfaceToNetwork.
  * @tc.type: FUNC
  */
-HWTEST_F(ConnManagerTest, AddInterfaceToNetworkTest002, TestSize.Level1)
-{
-    std::string testInterfaceName = "testName";
-    int32_t ret = instance_->AddInterfaceToNetwork(NETID, testInterfaceName, BEARER_DEFAULT);
-    EXPECT_NE(ret, 0);
+HWTEST_F(ConnManagerTest, AddInterfaceToNetworkTest002, TestSize.Level1) {
+  std::string testInterfaceName = "testName";
+  int32_t ret = instance_->AddInterfaceToNetwork(NETID, testInterfaceName,
+                                                 BEARER_DEFAULT);
+  EXPECT_NE(ret, 0);
 
-    ret = instance_->AddInterfaceToNetwork(INTERNAL_NETID, testInterfaceName, BEARER_DEFAULT);
-    EXPECT_EQ(ret, 0);
+  ret = instance_->AddInterfaceToNetwork(INTERNAL_NETID, testInterfaceName,
+                                         BEARER_DEFAULT);
+  EXPECT_EQ(ret, 0);
 }
 
 /**
@@ -270,15 +253,14 @@ HWTEST_F(ConnManagerTest, AddInterfaceToNetworkTest002, TestSize.Level1)
  * @tc.desc: Test ConnManager RemoveInterfaceFromNetwork.
  * @tc.type: FUNC
  */
-HWTEST_F(ConnManagerTest, RemoveInterfaceFromNetworkTest001, TestSize.Level1)
-{
-    std::string iface = INTERFACENAME;
-    int32_t ret = instance_->RemoveInterfaceFromNetwork(NETID, iface);
-    EXPECT_LE(ret, NETMANAGER_SUCCESS);
+HWTEST_F(ConnManagerTest, RemoveInterfaceFromNetworkTest001, TestSize.Level1) {
+  std::string iface = INTERFACENAME;
+  int32_t ret = instance_->RemoveInterfaceFromNetwork(NETID, iface);
+  EXPECT_LE(ret, NETMANAGER_SUCCESS);
 
-    iface = INTERNAL_INTERFACENAME;
-    ret = instance_->RemoveInterfaceFromNetwork(INTERNAL_NETID, iface);
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+  iface = INTERNAL_INTERFACENAME;
+  ret = instance_->RemoveInterfaceFromNetwork(INTERNAL_NETID, iface);
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
 /**
@@ -286,14 +268,14 @@ HWTEST_F(ConnManagerTest, RemoveInterfaceFromNetworkTest001, TestSize.Level1)
  * @tc.desc: Test ConnManager RemoveInterfaceFromNetwork.
  * @tc.type: FUNC
  */
-HWTEST_F(ConnManagerTest, RemoveInterfaceFromNetworkTest002, TestSize.Level1)
-{
-    std::string testInterfaceName = "testName";
-    auto ret = instance_->RemoveInterfaceFromNetwork(NETID, testInterfaceName);
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+HWTEST_F(ConnManagerTest, RemoveInterfaceFromNetworkTest002, TestSize.Level1) {
+  std::string testInterfaceName = "testName";
+  auto ret = instance_->RemoveInterfaceFromNetwork(NETID, testInterfaceName);
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 
-    ret = instance_->RemoveInterfaceFromNetwork(INTERNAL_NETID, testInterfaceName);
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+  ret =
+      instance_->RemoveInterfaceFromNetwork(INTERNAL_NETID, testInterfaceName);
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
 /**
@@ -301,12 +283,13 @@ HWTEST_F(ConnManagerTest, RemoveInterfaceFromNetworkTest002, TestSize.Level1)
  * @tc.desc: Test ConnManager AddRoute.
  * @tc.type: FUNC
  */
-HWTEST_F(ConnManagerTest, AddRouteTest001, TestSize.Level1)
-{
-    int32_t ret = instance_->AddRoute(NETID, INTERFACENAME, "0.0.0.0/0", "192.168.113.222");
-    EXPECT_LE(ret, 0);
-    ret = instance_->AddRoute(NETID, INTERFACENAME, "192.168.113.0/24", "0.0.0.0");
-    EXPECT_LE(ret, 0);
+HWTEST_F(ConnManagerTest, AddRouteTest001, TestSize.Level1) {
+  int32_t ret =
+      instance_->AddRoute(NETID, INTERFACENAME, "0.0.0.0/0", "192.168.113.222");
+  EXPECT_LE(ret, 0);
+  ret =
+      instance_->AddRoute(NETID, INTERFACENAME, "192.168.113.0/24", "0.0.0.0");
+  EXPECT_LE(ret, 0);
 }
 
 /**
@@ -314,12 +297,13 @@ HWTEST_F(ConnManagerTest, AddRouteTest001, TestSize.Level1)
  * @tc.desc: Test ConnManager AddRoute.
  * @tc.type: FUNC
  */
-HWTEST_F(ConnManagerTest, RemoveRouteTest001, TestSize.Level1)
-{
-    int32_t ret = instance_->RemoveRoute(NETID, INTERFACENAME, "0.0.0.0/0", "192.168.113.222");
-    EXPECT_LE(ret, 0);
-    ret = instance_->RemoveRoute(NETID, INTERFACENAME, "192.168.113.0/24", "0.0.0.0");
-    EXPECT_LE(ret, 0);
+HWTEST_F(ConnManagerTest, RemoveRouteTest001, TestSize.Level1) {
+  int32_t ret = instance_->RemoveRoute(NETID, INTERFACENAME, "0.0.0.0/0",
+                                       "192.168.113.222");
+  EXPECT_LE(ret, 0);
+  ret = instance_->RemoveRoute(NETID, INTERFACENAME, "192.168.113.0/24",
+                               "0.0.0.0");
+  EXPECT_LE(ret, 0);
 }
 
 /**
@@ -327,12 +311,13 @@ HWTEST_F(ConnManagerTest, RemoveRouteTest001, TestSize.Level1)
  * @tc.desc: Test ConnManager AddRoute.
  * @tc.type: FUNC
  */
-HWTEST_F(ConnManagerTest, UpdateRouteTest001, TestSize.Level1)
-{
-    int32_t ret = instance_->UpdateRoute(NETID, INTERFACENAME, "0.0.0.0/0", "192.168.113.222");
-    EXPECT_LE(ret, 0);
-    ret = instance_->UpdateRoute(NETID, INTERFACENAME, "192.168.113.0/24", "0.0.0.0");
-    EXPECT_LE(ret, 0);
+HWTEST_F(ConnManagerTest, UpdateRouteTest001, TestSize.Level1) {
+  int32_t ret = instance_->UpdateRoute(NETID, INTERFACENAME, "0.0.0.0/0",
+                                       "192.168.113.222");
+  EXPECT_LE(ret, 0);
+  ret = instance_->UpdateRoute(NETID, INTERFACENAME, "192.168.113.0/24",
+                               "0.0.0.0");
+  EXPECT_LE(ret, 0);
 }
 
 /**
@@ -340,11 +325,11 @@ HWTEST_F(ConnManagerTest, UpdateRouteTest001, TestSize.Level1)
  * @tc.desc: Test ConnManager AddRoute.
  * @tc.type: FUNC
  */
-HWTEST_F(ConnManagerTest, UpdateRouteTest002, TestSize.Level1)
-{
-    int32_t netId = 99;
-    int32_t ret = instance_->UpdateRoute(netId, INTERFACENAME, "0.0.0.0/0", "192.168.113.222");
-    EXPECT_EQ(ret, ERROR_CODE);
+HWTEST_F(ConnManagerTest, UpdateRouteTest002, TestSize.Level1) {
+  int32_t netId = 99;
+  int32_t ret = instance_->UpdateRoute(netId, INTERFACENAME, "0.0.0.0/0",
+                                       "192.168.113.222");
+  EXPECT_EQ(ret, ERROR_CODE);
 }
 
 /**
@@ -352,11 +337,11 @@ HWTEST_F(ConnManagerTest, UpdateRouteTest002, TestSize.Level1)
  * @tc.desc: Test ConnManager SetPermissionForNetwork.
  * @tc.type: FUNC
  */
-HWTEST_F(ConnManagerTest, SetPermissionForNetwork001, TestSize.Level1)
-{
-    int32_t netId = 99;
-    int32_t ret = instance_->SetPermissionForNetwork(netId, NetworkPermission::PERMISSION_NETWORK);
-    EXPECT_EQ(ret, NETMANAGER_ERROR);
+HWTEST_F(ConnManagerTest, SetPermissionForNetwork001, TestSize.Level1) {
+  int32_t netId = 99;
+  int32_t ret = instance_->SetPermissionForNetwork(
+      netId, NetworkPermission::PERMISSION_NETWORK);
+  EXPECT_EQ(ret, NETMANAGER_ERROR);
 }
 
 /**
@@ -364,16 +349,15 @@ HWTEST_F(ConnManagerTest, SetPermissionForNetwork001, TestSize.Level1)
  * @tc.desc: Test ConnManager AddUidsToNetwork.
  * @tc.type: FUNC
  */
-HWTEST_F(ConnManagerTest, AddUidsToNetwork001, TestSize.Level1)
-{
-    int32_t netId = 99;
-    const std::vector<NetManagerStandard::UidRange> uidRanges;
-    int32_t ret = instance_->AddUidsToNetwork(netId, uidRanges);
-    EXPECT_EQ(ret, NETMANAGER_ERROR);
+HWTEST_F(ConnManagerTest, AddUidsToNetwork001, TestSize.Level1) {
+  int32_t netId = 99;
+  const std::vector<NetManagerStandard::UidRange> uidRanges;
+  int32_t ret = instance_->AddUidsToNetwork(netId, uidRanges);
+  EXPECT_EQ(ret, NETMANAGER_ERROR);
 
-    netId = 1;
-    ret = instance_->AddUidsToNetwork(netId, uidRanges);
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+  netId = 1;
+  ret = instance_->AddUidsToNetwork(netId, uidRanges);
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
 /**
@@ -381,16 +365,15 @@ HWTEST_F(ConnManagerTest, AddUidsToNetwork001, TestSize.Level1)
  * @tc.desc: Test ConnManager RemoveUidsFromNetwork.
  * @tc.type: FUNC
  */
-HWTEST_F(ConnManagerTest, RemoveUidsFromNetwork001, TestSize.Level1)
-{
-    int32_t netId = 99;
-    const std::vector<NetManagerStandard::UidRange> uidRanges;
-    int32_t ret = instance_->RemoveUidsFromNetwork(netId, uidRanges);
-    EXPECT_EQ(ret, NETMANAGER_ERROR);
+HWTEST_F(ConnManagerTest, RemoveUidsFromNetwork001, TestSize.Level1) {
+  int32_t netId = 99;
+  const std::vector<NetManagerStandard::UidRange> uidRanges;
+  int32_t ret = instance_->RemoveUidsFromNetwork(netId, uidRanges);
+  EXPECT_EQ(ret, NETMANAGER_ERROR);
 
-    netId = 1;
-    ret = instance_->RemoveUidsFromNetwork(netId, uidRanges);
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+  netId = 1;
+  ret = instance_->RemoveUidsFromNetwork(netId, uidRanges);
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
 /**
@@ -398,13 +381,12 @@ HWTEST_F(ConnManagerTest, RemoveUidsFromNetwork001, TestSize.Level1)
  * @tc.desc: Test ConnManager GetFwmarkForNetwork.
  * @tc.type: FUNC
  */
-HWTEST_F(ConnManagerTest, GetFwmarkForNetworkTest001, TestSize.Level1)
-{
-    int32_t ret = instance_->GetFwmarkForNetwork(NETID);
-    EXPECT_LE(ret, 0);
-    std::string info;
-    instance_->GetDumpInfos(info);
-    ASSERT_FALSE(info.empty());
+HWTEST_F(ConnManagerTest, GetFwmarkForNetworkTest001, TestSize.Level1) {
+  int32_t ret = instance_->GetFwmarkForNetwork(NETID);
+  EXPECT_LE(ret, 0);
+  std::string info;
+  instance_->GetDumpInfos(info);
+  ASSERT_FALSE(info.empty());
 }
 
 /**
@@ -412,31 +394,30 @@ HWTEST_F(ConnManagerTest, GetFwmarkForNetworkTest001, TestSize.Level1)
  * @tc.desc: Test ConnManager Branch.
  * @tc.type: FUNC
  */
-HWTEST_F(ConnManagerTest, ConnManagerBranchTest001, TestSize.Level1)
-{
-    std::string testInterfaceName = "testName";
-    int32_t ret = instance_->GetNetworkForInterface(100, testInterfaceName);
-    EXPECT_EQ(ret, INVALID_VALUE);
+HWTEST_F(ConnManagerTest, ConnManagerBranchTest001, TestSize.Level1) {
+  std::string testInterfaceName = "testName";
+  int32_t ret = instance_->GetNetworkForInterface(100, testInterfaceName);
+  EXPECT_EQ(ret, INVALID_VALUE);
 
-    RouteManager::TableType type = instance_->GetTableType(LOCAL_NET_ID);
-    EXPECT_EQ(type, RouteManager::TableType::LOCAL_NETWORK);
+  RouteManager::TableType type = instance_->GetTableType(LOCAL_NET_ID);
+  EXPECT_EQ(type, RouteManager::TableType::LOCAL_NETWORK);
 
-    type = instance_->GetTableType(LOCAL_NET_ID);
-    EXPECT_EQ(type, RouteManager::TableType::LOCAL_NETWORK);
+  type = instance_->GetTableType(LOCAL_NET_ID);
+  EXPECT_EQ(type, RouteManager::TableType::LOCAL_NETWORK);
 
-    int32_t netId = 100;
-    type = instance_->GetTableType(netId);
-    EXPECT_EQ(type, RouteManager::TableType::INTERFACE);
+  int32_t netId = 100;
+  type = instance_->GetTableType(netId);
+  EXPECT_EQ(type, RouteManager::TableType::INTERFACE);
 
-    auto result = instance_->FindVirtualNetwork(NETID);
-    EXPECT_EQ(result, nullptr);
+  auto result = instance_->FindVirtualNetwork(NETID);
+  EXPECT_EQ(result, nullptr);
 
-    result = instance_->FindVirtualNetwork(netId);
-    EXPECT_EQ(result, nullptr);
+  result = instance_->FindVirtualNetwork(netId);
+  EXPECT_EQ(result, nullptr);
 
-    netId = 99;
-    result = instance_->FindVirtualNetwork(netId);
-    EXPECT_EQ(result, nullptr);
+  netId = 99;
+  result = instance_->FindVirtualNetwork(netId);
+  EXPECT_EQ(result, nullptr);
 }
 
 /**
@@ -444,16 +425,16 @@ HWTEST_F(ConnManagerTest, ConnManagerBranchTest001, TestSize.Level1)
  * @tc.desc: Test ConnManager SetNetworkAccessPolicy.
  * @tc.type: FUNC
  */
-HWTEST_F(ConnManagerTest, SetNetworkAccessPolicy001, TestSize.Level1)
-{
-    uint32_t uid = 0;
-    NetworkAccessPolicy netAccessPolicy;
-    netAccessPolicy.wifiAllow = false;
-    netAccessPolicy.cellularAllow = false;
-    bool reconfirmFlag = true;
-    bool isBroker = false;
-    int32_t ret = instance_->SetNetworkAccessPolicy(uid, netAccessPolicy, reconfirmFlag, isBroker);
-    EXPECT_EQ(ret, NETMANAGER_ERROR);
+HWTEST_F(ConnManagerTest, SetNetworkAccessPolicy001, TestSize.Level1) {
+  uint32_t uid = 0;
+  NetworkAccessPolicy netAccessPolicy;
+  netAccessPolicy.wifiAllow = false;
+  netAccessPolicy.cellularAllow = false;
+  bool reconfirmFlag = true;
+  bool isBroker = false;
+  int32_t ret = instance_->SetNetworkAccessPolicy(uid, netAccessPolicy,
+                                                  reconfirmFlag, isBroker);
+  EXPECT_EQ(ret, NETMANAGER_ERROR);
 }
 
 /**
@@ -461,11 +442,10 @@ HWTEST_F(ConnManagerTest, SetNetworkAccessPolicy001, TestSize.Level1)
  * @tc.desc: Test ConnManager DeleteNetworkAccessPolicy.
  * @tc.type: FUNC
  */
-HWTEST_F(ConnManagerTest, DeleteNetworkAccessPolicy001, TestSize.Level1)
-{
-    uint32_t uid = 0;
-    int32_t ret = instance_->DeleteNetworkAccessPolicy(uid);
-    EXPECT_EQ(ret, NETMANAGER_ERROR);
+HWTEST_F(ConnManagerTest, DeleteNetworkAccessPolicy001, TestSize.Level1) {
+  uint32_t uid = 0;
+  int32_t ret = instance_->DeleteNetworkAccessPolicy(uid);
+  EXPECT_EQ(ret, NETMANAGER_ERROR);
 }
 
 /**
@@ -473,12 +453,11 @@ HWTEST_F(ConnManagerTest, DeleteNetworkAccessPolicy001, TestSize.Level1)
  * @tc.desc: Test ConnManager NotifyNetBearerTypeChange.
  * @tc.type: FUNC
  */
-HWTEST_F(ConnManagerTest, NotifyNetBearerTypeChange001, TestSize.Level1)
-{
-    std::set<NetManagerStandard::NetBearType> bearTypes;
+HWTEST_F(ConnManagerTest, NotifyNetBearerTypeChange001, TestSize.Level1) {
+  std::set<NetManagerStandard::NetBearType> bearTypes;
 
-    int32_t ret = instance_->NotifyNetBearerTypeChange(bearTypes);
-    EXPECT_EQ(ret, NETMANAGER_ERROR);
+  int32_t ret = instance_->NotifyNetBearerTypeChange(bearTypes);
+  EXPECT_EQ(ret, NETMANAGER_ERROR);
 }
 } // namespace NetsysNative
 } // namespace OHOS

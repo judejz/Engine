@@ -16,28 +16,27 @@
 #include "base/ressched/ressched_report.h"
 
 namespace OHOS::Ace {
-ResSchedReport& ResSchedReport::GetInstance()
-{
-    static ResSchedReport instance;
-    return instance;
+ResSchedReport &ResSchedReport::GetInstance() {
+  static ResSchedReport instance;
+  return instance;
 }
 
 void ResSchedReport::ResSchedDataReport(
-    const char* /* name */, const std::unordered_map<std::string, std::string>& /* param */)
-{
-    reportDataFunc_ = nullptr;
+    const char * /* name */,
+    const std::unordered_map<std::string, std::string> & /* param */) {
+  reportDataFunc_ = nullptr;
 }
 
 void ResSchedReport::ResSchedDataReport(
-    uint32_t resType, int32_t value, const std::unordered_map<std::string, std::string>& payload)
-{}
+    uint32_t resType, int32_t value,
+    const std::unordered_map<std::string, std::string> &payload) {}
 
-void ResSchedReport::OnTouchEvent(const TouchType& touchType) {}
+void ResSchedReport::OnTouchEvent(const TouchType &touchType) {}
 
 ResSchedReportScope::ResSchedReportScope(
-    const std::string& name, const std::unordered_map<std::string, std::string>& param)
-    : name_(name), payload_(param)
-{}
+    const std::string &name,
+    const std::unordered_map<std::string, std::string> &param)
+    : name_(name), payload_(param) {}
 
 ResSchedReportScope::~ResSchedReportScope() = default;
 } // namespace OHOS::Ace

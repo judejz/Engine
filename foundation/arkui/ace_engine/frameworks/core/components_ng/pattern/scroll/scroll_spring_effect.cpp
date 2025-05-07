@@ -19,56 +19,52 @@
 
 namespace OHOS::Ace::NG {
 
-void ScrollSpringEffect::RegisterSpringCallback()
-{
-    CHECK_NULL_VOID(scrollable_);
-    scrollable_->SetOutBoundaryCallback(outBoundaryCallback_);
-    scrollable_->SetScrollOverCallBack([weakEffect = AceType::WeakClaim(this)](double velocity) {
+void ScrollSpringEffect::RegisterSpringCallback() {
+  CHECK_NULL_VOID(scrollable_);
+  scrollable_->SetOutBoundaryCallback(outBoundaryCallback_);
+  scrollable_->SetScrollOverCallBack(
+      [weakEffect = AceType::WeakClaim(this)](double velocity) {
         auto effect = weakEffect.Upgrade();
         CHECK_NULL_VOID(effect);
         effect->ProcessScrollOver(velocity);
-    });
-    scrollable_->SetCurrentPositionCallback(currentPositionCallback_);
+      });
+  scrollable_->SetCurrentPositionCallback(currentPositionCallback_);
 }
 
-void ScrollSpringEffect::InitialEdgeEffect()
-{
-    RegisterSpringCallback();
+void ScrollSpringEffect::InitialEdgeEffect() { RegisterSpringCallback(); }
+
+void ScrollSpringEffect::ProcessScrollOver(double velocity) {
+  if (!currentPositionCallback_ || !leadingCallback_ || !trailingCallback_ ||
+      !initLeadingCallback_ || !initTrailingCallback_ || !scrollable_) {
+    return;
+  }
+  double position = currentPositionCallback_();
+  double minExtent = leadingCallback_();
+  double maxExtent = trailingCallback_();
+  double initMinExtent = initLeadingCallback_();
+  double initMaxExtent = initTrailingCallback_();
+  if (!scrollable_->Available() && minExtent < 0.0) {
+    minExtent = 0.0;
+  }
+  scrollable_->StartSpringMotion(position, velocity,
+                                 ExtentPair(minExtent, maxExtent),
+                                 ExtentPair(initMinExtent, initMaxExtent));
 }
 
-void ScrollSpringEffect::ProcessScrollOver(double velocity)
-{
-    if (!currentPositionCallback_ || !leadingCallback_ || !trailingCallback_ || !initLeadingCallback_ ||
-        !initTrailingCallback_ || !scrollable_) {
-        return;
-    }
-    double position = currentPositionCallback_();
-    double minExtent = leadingCallback_();
-    double maxExtent = trailingCallback_();
-    double initMinExtent = initLeadingCallback_();
-    double initMaxExtent = initTrailingCallback_();
-    if (!scrollable_->Available() && minExtent < 0.0) {
-        minExtent = 0.0;
-    }
-    scrollable_->StartSpringMotion(
-        position, velocity, ExtentPair(minExtent, maxExtent), ExtentPair(initMinExtent, initMaxExtent));
-}
-
-void ScrollSpringEffect::ProcessSpringUpdate()
-{
-    if (!currentPositionCallback_ || !leadingCallback_ || !trailingCallback_ || !initLeadingCallback_ ||
-        !initTrailingCallback_ || !scrollable_) {
-        return;
-    }
-    double position = currentPositionCallback_();
-    double minExtent = leadingCallback_();
-    double maxExtent = trailingCallback_();
-    double initMinExtent = initLeadingCallback_();
-    double initMaxExtent = initTrailingCallback_();
-    if (!scrollable_->Available() && minExtent < 0.0) {
-        minExtent = 0.0;
-    }
-    scrollable_->UpdateSpringMotion(
-        position, ExtentPair(minExtent, maxExtent), ExtentPair(initMinExtent, initMaxExtent));
+void ScrollSpringEffect::ProcessSpringUpdate() {
+  if (!currentPositionCallback_ || !leadingCallback_ || !trailingCallback_ ||
+      !initLeadingCallback_ || !initTrailingCallback_ || !scrollable_) {
+    return;
+  }
+  double position = currentPositionCallback_();
+  double minExtent = leadingCallback_();
+  double maxExtent = trailingCallback_();
+  double initMinExtent = initLeadingCallback_();
+  double initMaxExtent = initTrailingCallback_();
+  if (!scrollable_->Available() && minExtent < 0.0) {
+    minExtent = 0.0;
+  }
+  scrollable_->UpdateSpringMotion(position, ExtentPair(minExtent, maxExtent),
+                                  ExtentPair(initMinExtent, initMaxExtent));
 }
 } // namespace OHOS::Ace::NG

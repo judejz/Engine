@@ -23,35 +23,35 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT ImageLayoutAlgorithm : public BoxLayoutAlgorithm {
-    DECLARE_ACE_TYPE(ImageLayoutAlgorithm, BoxLayoutAlgorithm);
+  DECLARE_ACE_TYPE(ImageLayoutAlgorithm, BoxLayoutAlgorithm);
 
 public:
-    ImageLayoutAlgorithm(
-        const WeakPtr<ImageLoadingContext>& loadingCtx, const WeakPtr<ImageLoadingContext>& altLoadingCtx = nullptr)
-        : loadingCtx_(loadingCtx), altLoadingCtx_(altLoadingCtx)
-    {}
-    ~ImageLayoutAlgorithm() override = default;
+  ImageLayoutAlgorithm(
+      const WeakPtr<ImageLoadingContext> &loadingCtx,
+      const WeakPtr<ImageLoadingContext> &altLoadingCtx = nullptr)
+      : loadingCtx_(loadingCtx), altLoadingCtx_(altLoadingCtx) {}
+  ~ImageLayoutAlgorithm() override = default;
 
-    void OnReset() override
-    {
-        loadingCtx_ = nullptr;
-        altLoadingCtx_ = nullptr;
-    }
+  void OnReset() override {
+    loadingCtx_ = nullptr;
+    altLoadingCtx_ = nullptr;
+  }
 
-    std::optional<SizeF> MeasureContent(
-        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper) override;
+  std::optional<SizeF>
+  MeasureContent(const LayoutConstraintF &contentConstraint,
+                 LayoutWrapper *layoutWrapper) override;
 
-    void Measure(LayoutWrapper* layoutWrapper) override;
+  void Measure(LayoutWrapper *layoutWrapper) override;
 
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
-    static void PerformImageAnimationLayout(LayoutWrapper* layoutWrapper);
-    static bool IsImageAnimationLayout(LayoutWrapper* layoutWrapper);
+  static void PerformImageAnimationLayout(LayoutWrapper *layoutWrapper);
+  static bool IsImageAnimationLayout(LayoutWrapper *layoutWrapper);
 
 private:
-    WeakPtr<ImageLoadingContext> loadingCtx_;
-    WeakPtr<ImageLoadingContext> altLoadingCtx_;
-    ACE_DISALLOW_COPY_AND_MOVE(ImageLayoutAlgorithm);
+  WeakPtr<ImageLoadingContext> loadingCtx_;
+  WeakPtr<ImageLoadingContext> altLoadingCtx_;
+  ACE_DISALLOW_COPY_AND_MOVE(ImageLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 

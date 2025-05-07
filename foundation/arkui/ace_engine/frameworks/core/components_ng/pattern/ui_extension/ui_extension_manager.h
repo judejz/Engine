@@ -27,8 +27,7 @@
 #include "core/components_ng/pattern/ui_extension/session_wrapper.h"
 
 namespace OHOS {
-template<typename T>
-class sptr;
+template <typename T> class sptr;
 namespace Rosen {
 class AvoidArea;
 enum class WSError;
@@ -51,84 +50,97 @@ constexpr int32_t UI_EXTENSION_ROOT_ID = -1;
 class UIExtensionPattern;
 class SecurityUIExtensionPattern;
 class UIExtensionManager : public AceType {
-    DECLARE_ACE_TYPE(UIExtensionManager, AceType);
+  DECLARE_ACE_TYPE(UIExtensionManager, AceType);
 
 public:
-    UIExtensionManager() = default;
-    ~UIExtensionManager() override = default;
+  UIExtensionManager() = default;
+  ~UIExtensionManager() override = default;
 
-    void RegisterUIExtensionInFocus(
-        const WeakPtr<UIExtensionPattern>& uiExtensionFocused, const WeakPtr<SessionWrapper>& sessionWrapper);
-    bool OnBackPressed();
-    const RefPtr<FrameNode> GetFocusUiExtensionNode();
-    bool IsWrapExtensionAbilityId(int64_t elementId);
-    bool SendAccessibilityEventInfo(const Accessibility::AccessibilityEventInfo& eventInfo, int64_t uiExtensionOffset,
-        const RefPtr<PipelineBase>& pipeline);
-    std::pair<int64_t, int64_t> UnWrapExtensionAbilityId(int64_t extensionOffset, int64_t elementId);
-    int32_t ApplyExtensionId();
-    void RecycleExtensionId(int32_t id);
-    void RegisterSecurityUIExtensionInFocus(
-        const WeakPtr<SecurityUIExtensionPattern>& uiExtensionFocused,
-        const WeakPtr<SessionWrapper>& sessionWrapper);
+  void RegisterUIExtensionInFocus(
+      const WeakPtr<UIExtensionPattern> &uiExtensionFocused,
+      const WeakPtr<SessionWrapper> &sessionWrapper);
+  bool OnBackPressed();
+  const RefPtr<FrameNode> GetFocusUiExtensionNode();
+  bool IsWrapExtensionAbilityId(int64_t elementId);
+  bool SendAccessibilityEventInfo(
+      const Accessibility::AccessibilityEventInfo &eventInfo,
+      int64_t uiExtensionOffset, const RefPtr<PipelineBase> &pipeline);
+  std::pair<int64_t, int64_t> UnWrapExtensionAbilityId(int64_t extensionOffset,
+                                                       int64_t elementId);
+  int32_t ApplyExtensionId();
+  void RecycleExtensionId(int32_t id);
+  void RegisterSecurityUIExtensionInFocus(
+      const WeakPtr<SecurityUIExtensionPattern> &uiExtensionFocused,
+      const WeakPtr<SessionWrapper> &sessionWrapper);
 
-    /**
-     * @brief Create a UIExtensionComponent object on the page and save it in the UIExtension management object
-     *
-     * @param uiExtension The UIExtensionComponent pattern object
-     */
-    void AddAliveUIExtension(int32_t nodeId, const WeakPtr<UIExtensionPattern>& uiExtension);
+  /**
+   * @brief Create a UIExtensionComponent object on the page and save it in the
+   * UIExtension management object
+   *
+   * @param uiExtension The UIExtensionComponent pattern object
+   */
+  void AddAliveUIExtension(int32_t nodeId,
+                           const WeakPtr<UIExtensionPattern> &uiExtension);
 
-    /**
-     * @brief Clear the UIExtensionComponent to be destroyed
-     *
-     * @param nodeId The UIExtensionComponent Id
-     */
-    void RemoveDestroyedUIExtension(int32_t nodeId);
+  /**
+   * @brief Clear the UIExtensionComponent to be destroyed
+   *
+   * @param nodeId The UIExtensionComponent Id
+   */
+  void RemoveDestroyedUIExtension(int32_t nodeId);
 
-    /**
-     * @brief Check whether UIExtensionComponent Node is showing placeholder
-     *
-     * @param nodeId The UIExtensionComponent Id
-     */
-    bool IsShowPlaceholder(int32_t nodeId);
+  /**
+   * @brief Check whether UIExtensionComponent Node is showing placeholder
+   *
+   * @param nodeId The UIExtensionComponent Id
+   */
+  bool IsShowPlaceholder(int32_t nodeId);
 
-    /**
-     * @brief Transfer the original avoid area and avoid area type to the UIExtensionAbility
-     *
-     * @param avoidArea The original avoid area
-     * @param type The original aovid areatype
-     */
-    void TransferOriginAvoidArea(const Rosen::AvoidArea& avoidArea, uint32_t type);
+  /**
+   * @brief Transfer the original avoid area and avoid area type to the
+   * UIExtensionAbility
+   *
+   * @param avoidArea The original avoid area
+   * @param type The original aovid areatype
+   */
+  void TransferOriginAvoidArea(const Rosen::AvoidArea &avoidArea,
+                               uint32_t type);
 
-    bool NotifyOccupiedAreaChangeInfo(const sptr<Rosen::OccupiedAreaChangeInfo>& info);
+  bool
+  NotifyOccupiedAreaChangeInfo(const sptr<Rosen::OccupiedAreaChangeInfo> &info);
 
-    void NotifySizeChangeReason(
-        WindowSizeChangeReason type, const std::shared_ptr<Rosen::RSTransaction>& rsTransaction);
+  void NotifySizeChangeReason(
+      WindowSizeChangeReason type,
+      const std::shared_ptr<Rosen::RSTransaction> &rsTransaction);
 
-    void AddAliveUIExtension(int32_t nodeId, const WeakPtr<SecurityUIExtensionPattern>& uiExtension);
+  void
+  AddAliveUIExtension(int32_t nodeId,
+                      const WeakPtr<SecurityUIExtensionPattern> &uiExtension);
 
 private:
-    class UIExtensionIdUtility {
-    public:
-        UIExtensionIdUtility() = default;
-        ~UIExtensionIdUtility() = default;
-        UIExtensionIdUtility(const UIExtensionIdUtility&) = delete;
-        UIExtensionIdUtility& operator=(const UIExtensionIdUtility&) = delete;
+  class UIExtensionIdUtility {
+  public:
+    UIExtensionIdUtility() = default;
+    ~UIExtensionIdUtility() = default;
+    UIExtensionIdUtility(const UIExtensionIdUtility &) = delete;
+    UIExtensionIdUtility &operator=(const UIExtensionIdUtility &) = delete;
 
-        int32_t ApplyExtensionId();
-        void RecycleExtensionId(int32_t id);
+    int32_t ApplyExtensionId();
+    void RecycleExtensionId(int32_t id);
 
-    private:
-        static std::bitset<UI_EXTENSION_ID_FIRST_MAX> idPool_;
-        static std::mutex poolMutex_;
-    };
+  private:
+    static std::bitset<UI_EXTENSION_ID_FIRST_MAX> idPool_;
+    static std::mutex poolMutex_;
+  };
 
-    WeakPtr<UIExtensionPattern> uiExtensionFocused_;
-    WeakPtr<SecurityUIExtensionPattern> securityUiExtensionFocused_;
-    WeakPtr<SessionWrapper> sessionWrapper_;
-    std::map<int32_t, OHOS::Ace::WeakPtr<UIExtensionPattern>> aliveUIExtensions_;
-    std::map<int32_t, OHOS::Ace::WeakPtr<SecurityUIExtensionPattern>> aliveSecurityUIExtensions_;
-    std::unique_ptr<UIExtensionIdUtility> extensionIdUtility_ = std::make_unique<UIExtensionIdUtility>();
+  WeakPtr<UIExtensionPattern> uiExtensionFocused_;
+  WeakPtr<SecurityUIExtensionPattern> securityUiExtensionFocused_;
+  WeakPtr<SessionWrapper> sessionWrapper_;
+  std::map<int32_t, OHOS::Ace::WeakPtr<UIExtensionPattern>> aliveUIExtensions_;
+  std::map<int32_t, OHOS::Ace::WeakPtr<SecurityUIExtensionPattern>>
+      aliveSecurityUIExtensions_;
+  std::unique_ptr<UIExtensionIdUtility> extensionIdUtility_ =
+      std::make_unique<UIExtensionIdUtility>();
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_UI_EXTENSION_UI_EXTENSION_MANAGER_H

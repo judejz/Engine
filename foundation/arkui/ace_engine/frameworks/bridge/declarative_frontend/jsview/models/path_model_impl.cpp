@@ -21,21 +21,21 @@
 
 namespace OHOS::Ace::Framework {
 
-void PathModelImpl::Create()
-{
-    RefPtr<Component> component = AceType::MakeRefPtr<OHOS::Ace::ShapeComponent>(ShapeType::PATH);
-    ViewStackProcessor::GetInstance()->ClaimElementId(component);
-    ViewStackProcessor::GetInstance()->Push(component);
+void PathModelImpl::Create() {
+  RefPtr<Component> component =
+      AceType::MakeRefPtr<OHOS::Ace::ShapeComponent>(ShapeType::PATH);
+  ViewStackProcessor::GetInstance()->ClaimElementId(component);
+  ViewStackProcessor::GetInstance()->Push(component);
 }
 
-void PathModelImpl::SetCommands(const std::string& pathCmd)
-{
-    auto stack = ViewStackProcessor::GetInstance();
-    auto component = AceType::DynamicCast<OHOS::Ace::ShapeComponent>(stack->GetMainComponent());
-    if (component) {
-        AnimationOption option = stack->GetImplicitAnimationOption();
-        component->SetPathCmd(pathCmd, option);
-    }
+void PathModelImpl::SetCommands(const std::string &pathCmd) {
+  auto stack = ViewStackProcessor::GetInstance();
+  auto component = AceType::DynamicCast<OHOS::Ace::ShapeComponent>(
+      stack->GetMainComponent());
+  if (component) {
+    AnimationOption option = stack->GetImplicitAnimationOption();
+    component->SetPathCmd(pathCmd, option);
+  }
 }
 
 } // namespace OHOS::Ace::Framework

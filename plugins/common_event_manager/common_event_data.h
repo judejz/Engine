@@ -22,23 +22,24 @@ namespace OHOS {
 namespace Plugin {
 class CommonEventData {
 public:
-    CommonEventData() = default;
-    CommonEventData(const std::string& event, const std::string& bunduleName, int code, const std::string& data);
-    virtual ~CommonEventData() = default;
-    std::string GetEvent() const;
-    void SetEvent(const std::string& event);
-    std::string GetBunduleName() const;
-    void SetBunduleName(const std::string& bundleName);
-    int GetCode() const;
-    void SetCode(int code);
-    std::string GetData() const;
-    void SetData(const std::string& data);
+  CommonEventData() = default;
+  CommonEventData(const std::string &event, const std::string &bunduleName,
+                  int code, const std::string &data);
+  virtual ~CommonEventData() = default;
+  std::string GetEvent() const;
+  void SetEvent(const std::string &event);
+  std::string GetBunduleName() const;
+  void SetBunduleName(const std::string &bundleName);
+  int GetCode() const;
+  void SetCode(int code);
+  std::string GetData() const;
+  void SetData(const std::string &data);
 
 private:
-    std::string event_;
-    std::string bunduleName_;
-    int code_;
-    std::string data_;
+  std::string event_;
+  std::string bunduleName_;
+  int code_;
+  std::string data_;
 };
 } // namespace Plugin
 } // namespace OHOS

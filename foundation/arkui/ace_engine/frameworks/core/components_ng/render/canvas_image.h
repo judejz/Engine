@@ -31,109 +31,93 @@
 namespace OHOS::Ace::NG {
 using BorderRadiusArray = std::array<PointF, 4>;
 struct ImageColorFilter {
-    std::shared_ptr<std::vector<float>> colorFilterMatrix_;
-    RefPtr<DrawingColorFilter> colorFilterDrawing_;
-    void Reset()
-    {
-        colorFilterMatrix_.reset();
-        colorFilterDrawing_.Reset();
-    }
+  std::shared_ptr<std::vector<float>> colorFilterMatrix_;
+  RefPtr<DrawingColorFilter> colorFilterDrawing_;
+  void Reset() {
+    colorFilterMatrix_.reset();
+    colorFilterDrawing_.Reset();
+  }
 };
 struct ImagePaintConfig {
-    RectF srcRect_;
-    RectF dstRect_;
-    ImageColorFilter colorFilter_;
-    std::shared_ptr<BorderRadiusArray> borderRadiusXY_ = nullptr;
-    float scaleX_ = 1.0f;
-    float scaleY_ = 1.0f;
-    ImageRenderMode renderMode_ = ImageRenderMode::ORIGINAL;
-    ImageInterpolation imageInterpolation_ = ImageInterpolation::NONE;
-    ImageRepeat imageRepeat_ = ImageRepeat::NO_REPEAT;
-    ImageFit imageFit_ = ImageFit::COVER;
-    float smoothEdge_ = 0.0f;
-    DynamicRangeMode dynamicMode = DynamicRangeMode::STANDARD;
-    bool flipHorizontally_ = false;
-    bool isSvg_ = false;
-    int32_t frameCount_ = 1;
-    std::vector<ObscuredReasons> obscuredReasons_;
-    ImageResizableSlice resizableSlice_;
-    RefPtr<DrawingLattice> resizableLattice_ = nullptr;
-    ImageSourceInfo sourceInfo_;
+  RectF srcRect_;
+  RectF dstRect_;
+  ImageColorFilter colorFilter_;
+  std::shared_ptr<BorderRadiusArray> borderRadiusXY_ = nullptr;
+  float scaleX_ = 1.0f;
+  float scaleY_ = 1.0f;
+  ImageRenderMode renderMode_ = ImageRenderMode::ORIGINAL;
+  ImageInterpolation imageInterpolation_ = ImageInterpolation::NONE;
+  ImageRepeat imageRepeat_ = ImageRepeat::NO_REPEAT;
+  ImageFit imageFit_ = ImageFit::COVER;
+  float smoothEdge_ = 0.0f;
+  DynamicRangeMode dynamicMode = DynamicRangeMode::STANDARD;
+  bool flipHorizontally_ = false;
+  bool isSvg_ = false;
+  int32_t frameCount_ = 1;
+  std::vector<ObscuredReasons> obscuredReasons_;
+  ImageResizableSlice resizableSlice_;
+  RefPtr<DrawingLattice> resizableLattice_ = nullptr;
+  ImageSourceInfo sourceInfo_;
 };
 
 // CanvasImage is interface for drawing image.
 class CanvasImage : public virtual AceType {
-    DECLARE_ACE_TYPE(CanvasImage, AceType)
+  DECLARE_ACE_TYPE(CanvasImage, AceType)
 
 public:
-    CanvasImage() = default;
-    ~CanvasImage() override = default;
-    virtual void DrawToRSCanvas(
-        RSCanvas& canvas, const RSRect& srcRect, const RSRect& dstRect, const BorderRadiusArray& radiusXY) = 0;
-    virtual void DrawRect(RSCanvas& canvas, const RSRect& srcRect, const RSRect& dstRect) {}
+  CanvasImage() = default;
+  ~CanvasImage() override = default;
+  virtual void DrawToRSCanvas(RSCanvas &canvas, const RSRect &srcRect,
+                              const RSRect &dstRect,
+                              const BorderRadiusArray &radiusXY) = 0;
+  virtual void DrawRect(RSCanvas &canvas, const RSRect &srcRect,
+                        const RSRect &dstRect) {}
 
-    static RefPtr<CanvasImage> Create(void* rawImage);
-    static RefPtr<CanvasImage> Create();
-    static RefPtr<CanvasImage> Create(const RefPtr<PixelMap>& pixelMap);
+  static RefPtr<CanvasImage> Create(void *rawImage);
+  static RefPtr<CanvasImage> Create();
+  static RefPtr<CanvasImage> Create(const RefPtr<PixelMap> &pixelMap);
 
-    virtual RefPtr<PixelMap> GetPixelMap() const
-    {
-        return nullptr;
+  virtual RefPtr<PixelMap> GetPixelMap() const { return nullptr; }
+
+  virtual int32_t GetWidth() const = 0;
+  virtual int32_t GetHeight() const = 0;
+
+  virtual RefPtr<CanvasImage> Clone() { return Claim(this); }
+
+  virtual bool HasData() const { return false; }
+
+  // cache this CanvasImage
+  virtual void Cache(const std::string &key) {}
+
+  void SetPaintConfig(const ImagePaintConfig &config) {
+    paintConfig_ = std::make_unique<ImagePaintConfig>(config);
+  }
+
+  void SetIsDrawAnimate(bool isDrawAnimate) { isDrawAnimate_ = isDrawAnimate; }
+
+  inline ImagePaintConfig &GetPaintConfig() {
+    if (!paintConfig_) {
+      paintConfig_ = std::make_unique<ImagePaintConfig>();
     }
+    return *paintConfig_;
+  }
 
-    virtual int32_t GetWidth() const = 0;
-    virtual int32_t GetHeight() const = 0;
+  virtual bool IsStatic() { return true; }
+  virtual void SetRedrawCallback(std::function<void()> &&callback) {}
 
-    virtual RefPtr<CanvasImage> Clone()
-    {
-        return Claim(this);
-    }
+  virtual void SetOnFinishCallback(std::function<void()> &&callback) {}
 
-    virtual bool HasData() const
-    {
-        return false;
-    }
+  virtual void ControlAnimation(bool play) {}
 
-    // cache this CanvasImage
-    virtual void Cache(const std::string& key) {}
-
-    void SetPaintConfig(const ImagePaintConfig& config)
-    {
-        paintConfig_ = std::make_unique<ImagePaintConfig>(config);
-    }
-
-    void SetIsDrawAnimate(bool isDrawAnimate)
-    {
-        isDrawAnimate_ = isDrawAnimate;
-    }
-
-    inline ImagePaintConfig& GetPaintConfig()
-    {
-        if (!paintConfig_) {
-            paintConfig_ = std::make_unique<ImagePaintConfig>();
-        }
-        return *paintConfig_;
-    }
-
-    virtual bool IsStatic()
-    {
-        return true;
-    }
-    virtual void SetRedrawCallback(std::function<void()>&& callback) {}
-
-    virtual void SetOnFinishCallback(std::function<void()>&& callback) {}
-
-    virtual void ControlAnimation(bool play) {}
-
-    virtual void SetRawCompressData(void* dataPtr, int32_t w, int32_t h) {}
+  virtual void SetRawCompressData(void *dataPtr, int32_t w, int32_t h) {}
 
 protected:
-    bool isDrawAnimate_ = false;
+  bool isDrawAnimate_ = false;
 
 private:
-    std::unique_ptr<ImagePaintConfig> paintConfig_;
+  std::unique_ptr<ImagePaintConfig> paintConfig_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(CanvasImage);
+  ACE_DISALLOW_COPY_AND_MOVE(CanvasImage);
 };
 } // namespace OHOS::Ace::NG
 

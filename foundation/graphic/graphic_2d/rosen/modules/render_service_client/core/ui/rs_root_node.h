@@ -22,30 +22,29 @@ namespace Rosen {
 class RSSurfaceNode;
 class RSC_EXPORT RSRootNode : public RSCanvasNode {
 public:
-    using WeakPtr = std::weak_ptr<RSRootNode>;
-    using SharedPtr = std::shared_ptr<RSRootNode>;
-    static inline constexpr RSUINodeType Type = RSUINodeType::ROOT_NODE;
-    RSUINodeType GetType() const override
-    {
-        return Type;
-    }
+  using WeakPtr = std::weak_ptr<RSRootNode>;
+  using SharedPtr = std::shared_ptr<RSRootNode>;
+  static inline constexpr RSUINodeType Type = RSUINodeType::ROOT_NODE;
+  RSUINodeType GetType() const override { return Type; }
 
-    ~RSRootNode() override = default;
+  ~RSRootNode() override = default;
 
-    static std::shared_ptr<RSNode> Create(bool isRenderServiceNode = false, bool isTextureExportNode = false);
+  static std::shared_ptr<RSNode> Create(bool isRenderServiceNode = false,
+                                        bool isTextureExportNode = false);
 
 protected:
-    void AttachRSSurfaceNode(std::shared_ptr<RSSurfaceNode> surfaceNode) const;
-    void SetEnableRender(bool flag) const;
-    void OnBoundsSizeChanged() const override;
+  void AttachRSSurfaceNode(std::shared_ptr<RSSurfaceNode> surfaceNode) const;
+  void SetEnableRender(bool flag) const;
+  void OnBoundsSizeChanged() const override;
 
-    explicit RSRootNode(bool isRenderServiceNode, bool isTextureExportNode = false);
-    RSRootNode(const RSRootNode&) = delete;
-    RSRootNode(const RSRootNode&&) = delete;
-    RSRootNode& operator=(const RSRootNode&) = delete;
-    RSRootNode& operator=(const RSRootNode&&) = delete;
+  explicit RSRootNode(bool isRenderServiceNode,
+                      bool isTextureExportNode = false);
+  RSRootNode(const RSRootNode &) = delete;
+  RSRootNode(const RSRootNode &&) = delete;
+  RSRootNode &operator=(const RSRootNode &) = delete;
+  RSRootNode &operator=(const RSRootNode &&) = delete;
 
-    friend class RSUIDirector;
+  friend class RSUIDirector;
 };
 } // namespace Rosen
 } // namespace OHOS

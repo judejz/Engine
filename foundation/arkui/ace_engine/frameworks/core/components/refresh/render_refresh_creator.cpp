@@ -16,16 +16,15 @@
 #include "rosen_render_refresh.h"
 
 namespace OHOS::Ace {
-RefPtr<RenderNode> RenderRefresh::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderRefresh::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderRefresh>();
+    return AceType::MakeRefPtr<RosenRenderRefresh>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 } // namespace OHOS::Ace

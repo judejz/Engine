@@ -30,21 +30,20 @@ using namespace testing::ext;
 namespace OHOS::Ace::NG {
 class ViewContextTestNG : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
 };
 
-void ViewContextTestNG::SetUpTestCase()
-{
-    MockContainer::SetUp();
-    MockPipelineContext::SetUp();
-    MockContainer::Current()->pipelineContext_ = MockPipelineContext::GetCurrentContext();
+void ViewContextTestNG::SetUpTestCase() {
+  MockContainer::SetUp();
+  MockPipelineContext::SetUp();
+  MockContainer::Current()->pipelineContext_ =
+      MockPipelineContext::GetCurrentContext();
 }
 
-void ViewContextTestNG::TearDownTestCase()
-{
-    MockContainer::TearDown();
-    MockPipelineContext::TearDown();
+void ViewContextTestNG::TearDownTestCase() {
+  MockContainer::TearDown();
+  MockPipelineContext::TearDown();
 }
 
 /**
@@ -52,29 +51,34 @@ void ViewContextTestNG::TearDownTestCase()
  * @tc.desc: Test function closeAnimation.
  * @tc.type: FUNC
  */
-HWTEST_F(ViewContextTestNG, closeAnimation001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create viewContext.
-     */
-    ViewContextModelNG viewContext;
-    RefPtr<FrameNode> node = FrameNode::CreateCommonNode("node", 1, true, AceType::MakeRefPtr<Pattern>());
-    auto funcVoid = []() -> void {};
-    auto funcFloat = [](const float) -> void {};
-    auto onWillDismiss = [](int32_t info) -> void {};
-    NG::SheetStyle sheetStyle;
-    sheetStyle.isTitleBuilder = false;
+HWTEST_F(ViewContextTestNG, closeAnimation001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create viewContext.
+   */
+  ViewContextModelNG viewContext;
+  RefPtr<FrameNode> node = FrameNode::CreateCommonNode(
+      "node", 1, true, AceType::MakeRefPtr<Pattern>());
+  auto funcVoid = []() -> void {};
+  auto funcFloat = [](const float) -> void {};
+  auto onWillDismiss = [](int32_t info) -> void {};
+  NG::SheetStyle sheetStyle;
+  sheetStyle.isTitleBuilder = false;
 
-    /**
-     * @tc.steps: step2. call the function closeAnimation.
-     */
-    int32_t ret = viewContext.OpenBindSheet(node, funcVoid, sheetStyle, funcVoid, funcVoid, funcVoid, onWillDismiss,
-        funcVoid, funcVoid, funcFloat, funcFloat, funcFloat, funcFloat, funcVoid, 1, 1);
-    EXPECT_EQ(ret, 0);
-    AnimationOption option = AnimationOption();
-    option.SetDuration(10); // 10 is ths duration of animation.
-    viewContext.closeAnimation(option, true);
-    EXPECT_EQ(NG::ViewStackProcessor::GetInstance()->GetImplicitAnimationOption().GetDuration(), 10);
+  /**
+   * @tc.steps: step2. call the function closeAnimation.
+   */
+  int32_t ret = viewContext.OpenBindSheet(
+      node, funcVoid, sheetStyle, funcVoid, funcVoid, funcVoid, onWillDismiss,
+      funcVoid, funcVoid, funcFloat, funcFloat, funcFloat, funcFloat, funcVoid,
+      1, 1);
+  EXPECT_EQ(ret, 0);
+  AnimationOption option = AnimationOption();
+  option.SetDuration(10); // 10 is ths duration of animation.
+  viewContext.closeAnimation(option, true);
+  EXPECT_EQ(NG::ViewStackProcessor::GetInstance()
+                ->GetImplicitAnimationOption()
+                .GetDuration(),
+            10);
 }
 
 /**
@@ -82,25 +86,28 @@ HWTEST_F(ViewContextTestNG, closeAnimation001, TestSize.Level1)
  * @tc.desc: Test function closeAnimation.
  * @tc.type: FUNC
  */
-HWTEST_F(ViewContextTestNG, closeAnimation002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create viewContext.
-     */
-    ViewContextModelNG viewContext;
-    RefPtr<FrameNode> node = FrameNode::CreateCommonNode("node", 1, true, AceType::MakeRefPtr<Pattern>());
-    NG::SheetStyle sheetStyle;
-    sheetStyle.isTitleBuilder = false;
+HWTEST_F(ViewContextTestNG, closeAnimation002, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create viewContext.
+   */
+  ViewContextModelNG viewContext;
+  RefPtr<FrameNode> node = FrameNode::CreateCommonNode(
+      "node", 1, true, AceType::MakeRefPtr<Pattern>());
+  NG::SheetStyle sheetStyle;
+  sheetStyle.isTitleBuilder = false;
 
-    /**
-     * @tc.steps: step2. call the function closeAnimation.
-     */
-    int32_t ret = viewContext.UpdateBindSheet(node, sheetStyle, true, 1);
-    EXPECT_EQ(ret, 0);
-    AnimationOption option = AnimationOption();
-    option.SetDuration(10); // 10 is ths duration of animation.
-    viewContext.closeAnimation(option, false);
-    EXPECT_EQ(NG::ViewStackProcessor::GetInstance()->GetImplicitAnimationOption().GetDuration(), 10);
+  /**
+   * @tc.steps: step2. call the function closeAnimation.
+   */
+  int32_t ret = viewContext.UpdateBindSheet(node, sheetStyle, true, 1);
+  EXPECT_EQ(ret, 0);
+  AnimationOption option = AnimationOption();
+  option.SetDuration(10); // 10 is ths duration of animation.
+  viewContext.closeAnimation(option, false);
+  EXPECT_EQ(NG::ViewStackProcessor::GetInstance()
+                ->GetImplicitAnimationOption()
+                .GetDuration(),
+            10);
 }
 
 /**
@@ -108,22 +115,25 @@ HWTEST_F(ViewContextTestNG, closeAnimation002, TestSize.Level1)
  * @tc.desc: Test function openAnimation.
  * @tc.type: FUNC
  */
-HWTEST_F(ViewContextTestNG, openAnimation001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create viewContext.
-     */
-    ViewContextModelNG viewContext;
-    RefPtr<FrameNode> node = FrameNode::CreateCommonNode("node", 1, true, AceType::MakeRefPtr<Pattern>());
+HWTEST_F(ViewContextTestNG, openAnimation001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create viewContext.
+   */
+  ViewContextModelNG viewContext;
+  RefPtr<FrameNode> node = FrameNode::CreateCommonNode(
+      "node", 1, true, AceType::MakeRefPtr<Pattern>());
 
-    /**
-     * @tc.steps: step2. call the function closeAnimation.
-     */
-    int32_t ret = viewContext.CloseBindSheet(node, 1);
-    EXPECT_EQ(ret, 0);
-    AnimationOption option = AnimationOption();
-    option.SetDuration(10); // 10 is ths duration of animation.
-    viewContext.openAnimation(option);
-    EXPECT_EQ(NG::ViewStackProcessor::GetInstance()->GetImplicitAnimationOption().GetDuration(), 10);
+  /**
+   * @tc.steps: step2. call the function closeAnimation.
+   */
+  int32_t ret = viewContext.CloseBindSheet(node, 1);
+  EXPECT_EQ(ret, 0);
+  AnimationOption option = AnimationOption();
+  option.SetDuration(10); // 10 is ths duration of animation.
+  viewContext.openAnimation(option);
+  EXPECT_EQ(NG::ViewStackProcessor::GetInstance()
+                ->GetImplicitAnimationOption()
+                .GetDuration(),
+            10);
 }
 } // namespace OHOS::Ace::NG

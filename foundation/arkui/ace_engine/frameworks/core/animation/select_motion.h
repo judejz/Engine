@@ -21,42 +21,31 @@ namespace OHOS::Ace {
 using CompleteCallbck = std::function<bool()>;
 // scroll by offset on each frame before complete
 class ACE_EXPORT SelectMotion : public Motion {
-    DECLARE_ACE_TYPE(SelectMotion, Motion);
+  DECLARE_ACE_TYPE(SelectMotion, Motion);
 
 public:
-    SelectMotion(float offset, CompleteCallbck&& complete) : offset_(offset), complete_(complete) {};
-    double GetCurrentPosition() override
-    {
-        return offset_;
-    };
-    double GetCurrentVelocity() override
-    {
-        return 0.0f;
-    };
-    bool IsCompleted() override
-    {
-        if (complete_) {
-            return complete_();
-        }
-        return true;
-    };
-
-    std::string GetMotionType() const override
-    {
-        return "select";
+  SelectMotion(float offset, CompleteCallbck &&complete)
+      : offset_(offset), complete_(complete){};
+  double GetCurrentPosition() override { return offset_; };
+  double GetCurrentVelocity() override { return 0.0f; };
+  bool IsCompleted() override {
+    if (complete_) {
+      return complete_();
     }
+    return true;
+  };
 
-    // Each subclass should override this method to perform motion in each timestamp.
-    void Move(float offsetTime) override {};
+  std::string GetMotionType() const override { return "select"; }
 
-    void Reset(float offset)
-    {
-        offset_ = offset;
-    }
+  // Each subclass should override this method to perform motion in each
+  // timestamp.
+  void Move(float offsetTime) override{};
+
+  void Reset(float offset) { offset_ = offset; }
 
 private:
-    float offset_ = 0.0f;
-    CompleteCallbck complete_;
+  float offset_ = 0.0f;
+  CompleteCallbck complete_;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_SELECT_MOTION_H

@@ -18,30 +18,28 @@
 #include "base/log/log.h"
 
 namespace OHOS::Ace {
-void FormWindow::RequestFrame()
-{
-    if (instanceId_ == -1) {
-        return;
-    }
-    auto context = outSidePipelineContext_.Upgrade();
-    if (!context) {
-        LOGE("form could not request frame due to null context");
-        return;
-    }
-    auto window = context->GetWindow();
-    if (!window) {
-        LOGE("form could not request frame due to null window");
-        return;
-    }
+void FormWindow::RequestFrame() {
+  if (instanceId_ == -1) {
+    return;
+  }
+  auto context = outSidePipelineContext_.Upgrade();
+  if (!context) {
+    LOGE("form could not request frame due to null context");
+    return;
+  }
+  auto window = context->GetWindow();
+  if (!window) {
+    LOGE("form could not request frame due to null window");
+    return;
+  }
 
-    auto vsyncCallback = callback_;
-    context->SetJsFormVsyncCallback(std::move(vsyncCallback), formWindowId_);
+  auto vsyncCallback = callback_;
+  context->SetJsFormVsyncCallback(std::move(vsyncCallback), formWindowId_);
 
-    window->RequestFrame();
+  window->RequestFrame();
 }
 
-void FormWindow::SetVsyncCallback(AceVsyncCallback&& callback)
-{
-    callback_ = std::move(callback);
+void FormWindow::SetVsyncCallback(AceVsyncCallback &&callback) {
+  callback_ = std::move(callback);
 }
 } // namespace OHOS::Ace

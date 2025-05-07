@@ -33,44 +33,42 @@ constexpr size_t MAX_ARRAY_SIZE = 5000;
 
 namespace Drawing {
 
-void NativeDrawingMemoryStreamTest(const uint8_t* data, size_t size)
-{
-    if (data == nullptr || size < DATA_MIN_SIZE) {
-        return;
-    }
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+void NativeDrawingMemoryStreamTest(const uint8_t *data, size_t size) {
+  if (data == nullptr || size < DATA_MIN_SIZE) {
+    return;
+  }
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    bool copyData = GetObject<bool>();
-    uint32_t str_size = GetObject<uint32_t>() % MAX_ARRAY_SIZE;
-    char* str = new char[str_size];
-    for (size_t i = 0; i < str_size; i++) {
-        str[i] = GetObject<char>();
-    }
+  bool copyData = GetObject<bool>();
+  uint32_t str_size = GetObject<uint32_t>() % MAX_ARRAY_SIZE;
+  char *str = new char[str_size];
+  for (size_t i = 0; i < str_size; i++) {
+    str[i] = GetObject<char>();
+  }
 
-    OH_Drawing_MemoryStream* memoryStream = OH_Drawing_MemoryStreamCreate(str, str_size, copyData);
-    OH_Drawing_MemoryStreamCreate(nullptr, 0, copyData);
+  OH_Drawing_MemoryStream *memoryStream =
+      OH_Drawing_MemoryStreamCreate(str, str_size, copyData);
+  OH_Drawing_MemoryStreamCreate(nullptr, 0, copyData);
 
-    if (str != nullptr) {
-        delete [] str;
-        str = nullptr;
-    }
+  if (str != nullptr) {
+    delete[] str;
+    str = nullptr;
+  }
 
-    OH_Drawing_MemoryStreamDestroy(memoryStream);
-    OH_Drawing_MemoryStreamDestroy(nullptr);
+  OH_Drawing_MemoryStreamDestroy(memoryStream);
+  OH_Drawing_MemoryStreamDestroy(nullptr);
 }
-
 
 } // namespace Drawing
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::Drawing::NativeDrawingMemoryStreamTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::Drawing::NativeDrawingMemoryStreamTest(data, size);
+  return 0;
 }

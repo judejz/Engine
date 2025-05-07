@@ -20,9 +20,9 @@
 
 namespace OHOS::Ace::Platform {
 
-RefPtr<Environment> EnvironmentProxyImpl::GetEnvironment(const RefPtr<TaskExecutor>& taskExecutor) const
-{
-    return AceType::MakeRefPtr<EnvironmentImpl>(taskExecutor);
+RefPtr<Environment> EnvironmentProxyImpl::GetEnvironment(
+    const RefPtr<TaskExecutor> &taskExecutor) const {
+  return AceType::MakeRefPtr<EnvironmentImpl>(taskExecutor);
 }
 
 } // namespace OHOS::Ace::Platform

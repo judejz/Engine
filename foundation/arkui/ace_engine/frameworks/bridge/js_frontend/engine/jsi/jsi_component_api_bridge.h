@@ -21,16 +21,20 @@
 namespace OHOS::Ace::Framework {
 
 class JsiComponentApiBridge : virtual public AceType {
-    DECLARE_ACE_TYPE(JsiComponentApiBridge, AceType)
+  DECLARE_ACE_TYPE(JsiComponentApiBridge, AceType)
 
 public:
-    static shared_ptr<JsValue> JsGetScrollOffset(const shared_ptr<JsRuntime>& runtime, NodeId nodeId);
+  static shared_ptr<JsValue>
+  JsGetScrollOffset(const shared_ptr<JsRuntime> &runtime, NodeId nodeId);
 
-    static shared_ptr<JsValue> JsGetBoundingRect(const shared_ptr<JsRuntime>& runtime, NodeId nodeId);
+  static shared_ptr<JsValue>
+  JsGetBoundingRect(const shared_ptr<JsRuntime> &runtime, NodeId nodeId);
 
-    static shared_ptr<JsValue> JsGetInspector(const shared_ptr<JsRuntime>& runtime, NodeId nodeId);
+  static shared_ptr<JsValue>
+  JsGetInspector(const shared_ptr<JsRuntime> &runtime, NodeId nodeId);
 
-    static void JsScrollTo(const shared_ptr<JsRuntime>& runtime, const std::string& arguments, NodeId nodeId);
+  static void JsScrollTo(const shared_ptr<JsRuntime> &runtime,
+                         const std::string &arguments, NodeId nodeId);
 };
 
 } // namespace OHOS::Ace::Framework

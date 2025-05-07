@@ -15,34 +15,35 @@
 #ifndef OHOS_ACE_FRAMEWORK_CJ_ANIMATE_PARAM_FFI_H
 #define OHOS_ACE_FRAMEWORK_CJ_ANIMATE_PARAM_FFI_H
 
+#include "bridge/cj_frontend/interfaces/cj_ffi/cj_common_ffi.h"
+#include "core/components/common/properties/animation_option.h"
 #include <cinttypes>
 #include <optional>
 #include <string>
-#include "core/components/common/properties/animation_option.h"
-#include "bridge/cj_frontend/interfaces/cj_ffi/cj_common_ffi.h"
 
 extern "C" {
 struct NativeAnimateParam {
-    NativeOptionInt32 duration;
-    NativeOptionFloat32 tempo;
-    NativeOptionCString curve;
-    NativeOptionInt32 delay;
-    NativeOptionInt32 iterations;
-    NativeOptionInt32 playMode;
-    NativeOptionCallBack onFinish;
-    NativeOptionInt32 finishCallbackType;
-    NativeOptionInt32 min;
-    NativeOptionInt32 max;
-    NativeOptionInt32 expected;
+  NativeOptionInt32 duration;
+  NativeOptionFloat32 tempo;
+  NativeOptionCString curve;
+  NativeOptionInt32 delay;
+  NativeOptionInt32 iterations;
+  NativeOptionInt32 playMode;
+  NativeOptionCallBack onFinish;
+  NativeOptionInt32 finishCallbackType;
+  NativeOptionInt32 min;
+  NativeOptionInt32 max;
+  NativeOptionInt32 expected;
 };
 
 struct NativeOptionAnimateParam {
-    bool hasValue;
-    NativeAnimateParam value;
+  bool hasValue;
+  NativeAnimateParam value;
 };
 
 namespace OHOS::Ace::Framework {
-void ParseCjAnimation(NativeAnimateParam animationValue, AnimationOption& result);
+void ParseCjAnimation(NativeAnimateParam animationValue,
+                      AnimationOption &result);
 }
 }
 

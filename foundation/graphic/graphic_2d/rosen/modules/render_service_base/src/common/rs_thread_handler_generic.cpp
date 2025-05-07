@@ -17,89 +17,85 @@
 
 namespace OHOS {
 namespace Rosen {
-std::unique_ptr<RSThreadHandler> RSThreadHandler::Create()
-{
-    return std::make_unique<RSThreadHandlerGeneric>();
+std::unique_ptr<RSThreadHandler> RSThreadHandler::Create() {
+  return std::make_unique<RSThreadHandlerGeneric>();
 }
 
-RSThreadHandlerGeneric::RSThreadHandlerGeneric()
-{
-    looper_ = ThreadLooperImpl::GetThreadInstance();
+RSThreadHandlerGeneric::RSThreadHandlerGeneric() {
+  looper_ = ThreadLooperImpl::GetThreadInstance();
 }
 
 class GenericMessageHandler final : public ThreadLooperMessage {
 public:
-    explicit GenericMessageHandler(const RSTaskMessage::RSTask task) : task_(task) {}
+  explicit GenericMessageHandler(const RSTaskMessage::RSTask task)
+      : task_(task) {}
 
-    ~GenericMessageHandler() override = default;
+  ~GenericMessageHandler() override = default;
 
-    void Process(int param) const override
-    {
-        if (task_) {
-            task_();
-        }
+  void Process(int param) const override {
+    if (task_) {
+      task_();
     }
+  }
 
 private:
-    RSTaskMessage::RSTask task_ = nullptr;
+  RSTaskMessage::RSTask task_ = nullptr;
 };
 
 class GenericThreadMessage final : public RSTaskMessage {
 public:
-    explicit GenericThreadMessage(const RSTaskMessage::RSTask task) : messageHandler_(new GenericMessageHandler(task))
-    {}
-    ~GenericThreadMessage() = default;
+  explicit GenericThreadMessage(const RSTaskMessage::RSTask task)
+      : messageHandler_(new GenericMessageHandler(task)) {}
+  ~GenericThreadMessage() = default;
 
-    const std::shared_ptr<GenericMessageHandler>& GetMessageHandler() const
-    {
-        return messageHandler_;
-    }
+  const std::shared_ptr<GenericMessageHandler> &GetMessageHandler() const {
+    return messageHandler_;
+  }
 
 private:
-    std::shared_ptr<GenericMessageHandler> messageHandler_;
+  std::shared_ptr<GenericMessageHandler> messageHandler_;
 };
 
-RSTaskHandle RSThreadHandlerGeneric::CreateTask(const RSTaskMessage::RSTask task) const
-{
-    return std::make_shared<GenericThreadMessage>(task);
+RSTaskHandle
+RSThreadHandlerGeneric::CreateTask(const RSTaskMessage::RSTask task) const {
+  return std::make_shared<GenericThreadMessage>(task);
 }
 
-void RSThreadHandlerGeneric::PostTask(const RSTaskHandle taskHandle, int param)
-{
-    if (!looper_) {
-        return;
-    }
-    auto* msg = static_cast<GenericThreadMessage*>(taskHandle.get());
-    if (msg != nullptr) {
-        looper_->PostMessage(msg->GetMessageHandler(), param);
-    }
+void RSThreadHandlerGeneric::PostTask(const RSTaskHandle taskHandle,
+                                      int param) {
+  if (!looper_) {
+    return;
+  }
+  auto *msg = static_cast<GenericThreadMessage *>(taskHandle.get());
+  if (msg != nullptr) {
+    looper_->PostMessage(msg->GetMessageHandler(), param);
+  }
 }
 
-void RSThreadHandlerGeneric::PostTaskDelay(const RSTaskHandle taskHandle, int64_t nsecs, int param)
-{
-    if (!looper_) {
-        return;
-    }
-    auto* msg = static_cast<GenericThreadMessage*>(taskHandle.get());
-    if (msg != nullptr) {
-        looper_->PostMessage(nsecs, msg->GetMessageHandler(), param);
-    }
+void RSThreadHandlerGeneric::PostTaskDelay(const RSTaskHandle taskHandle,
+                                           int64_t nsecs, int param) {
+  if (!looper_) {
+    return;
+  }
+  auto *msg = static_cast<GenericThreadMessage *>(taskHandle.get());
+  if (msg != nullptr) {
+    looper_->PostMessage(nsecs, msg->GetMessageHandler(), param);
+  }
 }
 
-void RSThreadHandlerGeneric::CancelTask(RSTaskHandle taskHandle)
-{
-    if (!looper_) {
-        return;
-    }
-    auto* msg = static_cast<GenericThreadMessage*>(taskHandle.get());
-    if (msg != nullptr) {
-        looper_->RemoveMessages(msg->GetMessageHandler());
-    }
+void RSThreadHandlerGeneric::CancelTask(RSTaskHandle taskHandle) {
+  if (!looper_) {
+    return;
+  }
+  auto *msg = static_cast<GenericThreadMessage *>(taskHandle.get());
+  if (msg != nullptr) {
+    looper_->RemoveMessages(msg->GetMessageHandler());
+  }
 }
 
-RSTaskHandle RSThreadHandler::StaticCreateTask(const RSTaskMessage::RSTask task)
-{
-    return std::make_shared<GenericThreadMessage>(task);
+RSTaskHandle
+RSThreadHandler::StaticCreateTask(const RSTaskMessage::RSTask task) {
+  return std::make_shared<GenericThreadMessage>(task);
 }
 } // namespace Rosen
 } // namespace OHOS

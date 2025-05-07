@@ -18,34 +18,33 @@
 #include "frameworks/bridge/common/utils/utils.h"
 
 namespace OHOS::Ace::Framework {
-InspectDivider::InspectDivider(NodeId nodeId, const std::string& nodeName) : InspectNode(nodeId, nodeName) {
-}
+InspectDivider::InspectDivider(NodeId nodeId, const std::string &nodeName)
+    : InspectNode(nodeId, nodeName) {}
 
-void InspectDivider::PackAttrAndStyle()
-{
-    // add for the attrs
-    attrs_.insert(std::make_pair("vertical", "false"));
+void InspectDivider::PackAttrAndStyle() {
+  // add for the attrs
+  attrs_.insert(std::make_pair("vertical", "false"));
 
-    // add for the styles
-    std::unordered_map<std::string, std::string>().swap(styles_);
-    styles_.clear();
-    DeviceType deviceType = SystemProperties::GetDeviceType();
-    if (deviceType == DeviceType::PHONE) {
-        styles_.insert(std::make_pair("color", "#08000000"));
-    } else if (deviceType == DeviceType::TV) {
-        styles_.insert(std::make_pair("color", "#33ffffff"));
-    } else if (deviceType == DeviceType::WATCH) {
-        styles_.insert(std::make_pair("color", "#33ffffff"));
-    }
-    styles_.insert(std::make_pair("stroke-width", "1"));
-    styles_.insert(std::make_pair("line-cap", "butt"));
-    styles_.insert(std::make_pair("margin-left", "0"));
-    styles_.insert(std::make_pair("margin-top", "0"));
-    styles_.insert(std::make_pair("margin-right", "0"));
-    styles_.insert(std::make_pair("margin-bottom", "0"));
-    styles_.insert(std::make_pair("display", "flex"));
-    styles_.insert(std::make_pair("visibility", "visible"));
-    styles_.insert(std::make_pair("flex-grow", "0"));
-    styles_.insert(std::make_pair("flex-shrink", "1"));
+  // add for the styles
+  std::unordered_map<std::string, std::string>().swap(styles_);
+  styles_.clear();
+  DeviceType deviceType = SystemProperties::GetDeviceType();
+  if (deviceType == DeviceType::PHONE) {
+    styles_.insert(std::make_pair("color", "#08000000"));
+  } else if (deviceType == DeviceType::TV) {
+    styles_.insert(std::make_pair("color", "#33ffffff"));
+  } else if (deviceType == DeviceType::WATCH) {
+    styles_.insert(std::make_pair("color", "#33ffffff"));
+  }
+  styles_.insert(std::make_pair("stroke-width", "1"));
+  styles_.insert(std::make_pair("line-cap", "butt"));
+  styles_.insert(std::make_pair("margin-left", "0"));
+  styles_.insert(std::make_pair("margin-top", "0"));
+  styles_.insert(std::make_pair("margin-right", "0"));
+  styles_.insert(std::make_pair("margin-bottom", "0"));
+  styles_.insert(std::make_pair("display", "flex"));
+  styles_.insert(std::make_pair("visibility", "visible"));
+  styles_.insert(std::make_pair("flex-grow", "0"));
+  styles_.insert(std::make_pair("flex-shrink", "1"));
 }
 } // namespace OHOS::Ace::Framework

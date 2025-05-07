@@ -24,10 +24,10 @@ namespace OHOS {
 namespace Rosen {
 class RSSurfaceFrameOhosVulkanTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSSurfaceFrameOhosVulkanTest::SetUpTestCase() {}
@@ -41,16 +41,16 @@ void RSSurfaceFrameOhosVulkanTest::TearDown() {}
  * @tc.type:FUNC
  * @tc.require: issueI9VVLE
  */
-HWTEST_F(RSSurfaceFrameOhosVulkanTest, SetDamageRegion001, TestSize.Level1)
-{
-    int32_t width = 1;
-    int32_t height = 1;
-    int32_t bufferAge = 1;
-    auto value = std::make_shared<Drawing::Surface>();
-    auto rsSurfaceFrameOhosVulkan = std::make_shared<RSSurfaceFrameOhosVulkan>(value, width, height, bufferAge);
+HWTEST_F(RSSurfaceFrameOhosVulkanTest, SetDamageRegion001, TestSize.Level1) {
+  int32_t width = 1;
+  int32_t height = 1;
+  int32_t bufferAge = 1;
+  auto value = std::make_shared<Drawing::Surface>();
+  auto rsSurfaceFrameOhosVulkan = std::make_shared<RSSurfaceFrameOhosVulkan>(
+      value, width, height, bufferAge);
 
-    rsSurfaceFrameOhosVulkan->SetDamageRegion(0, 0, 2, 1);
-    EXPECT_TRUE(true);
+  rsSurfaceFrameOhosVulkan->SetDamageRegion(0, 0, 2, 1);
+  EXPECT_TRUE(true);
 }
 
 /**
@@ -59,17 +59,17 @@ HWTEST_F(RSSurfaceFrameOhosVulkanTest, SetDamageRegion001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9VVLE
  */
-HWTEST_F(RSSurfaceFrameOhosVulkanTest, SetDamageRegion002, TestSize.Level1)
-{
-    int32_t width = 1;
-    int32_t height = 1;
-    int32_t bufferAge = 1;
-    auto value = std::make_shared<Drawing::Surface>();
-    auto rsSurfaceFrameOhosVulkan = std::make_shared<RSSurfaceFrameOhosVulkan>(value, width, height, bufferAge);
+HWTEST_F(RSSurfaceFrameOhosVulkanTest, SetDamageRegion002, TestSize.Level1) {
+  int32_t width = 1;
+  int32_t height = 1;
+  int32_t bufferAge = 1;
+  auto value = std::make_shared<Drawing::Surface>();
+  auto rsSurfaceFrameOhosVulkan = std::make_shared<RSSurfaceFrameOhosVulkan>(
+      value, width, height, bufferAge);
 
-    std::vector<OHOS::Rosen::RectI> rects;
-    rsSurfaceFrameOhosVulkan->SetDamageRegion(rects);
-    EXPECT_TRUE(true);
+  std::vector<OHOS::Rosen::RectI> rects;
+  rsSurfaceFrameOhosVulkan->SetDamageRegion(rects);
+  EXPECT_TRUE(true);
 }
 } // namespace Rosen
 } // namespace OHOS

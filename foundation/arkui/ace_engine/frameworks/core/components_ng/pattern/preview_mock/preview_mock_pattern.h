@@ -21,10 +21,7 @@
 namespace OHOS::Ace::NG {
 class PreviewMockPattern : public TextPattern {
 public:
-    bool IsAtomicNode() const override
-    {
-        return true;
-    }
+  bool IsAtomicNode() const override { return true; }
 };
 } // namespace OHOS::Ace::NG
 

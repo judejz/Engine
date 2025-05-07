@@ -16,16 +16,15 @@
 #include "rosen_render_marquee.h"
 
 namespace OHOS::Ace {
-RefPtr<RenderNode> RenderMarquee::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderMarquee::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderMarquee>();
+    return AceType::MakeRefPtr<RosenRenderMarquee>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 } // namespace OHOS::Ace

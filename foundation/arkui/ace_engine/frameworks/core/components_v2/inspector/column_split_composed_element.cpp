@@ -24,41 +24,43 @@
 namespace OHOS::Ace::V2 {
 namespace {
 
-const std::unordered_map<std::string, std::function<std::string(const ColumnSplitComposedElement&)>> CREATE_JSON_MAP {
-    { "resizeable", [](const ColumnSplitComposedElement& inspector) { return inspector.GetResizable(); } }
-};
+const std::unordered_map<
+    std::string, std::function<std::string(const ColumnSplitComposedElement &)>>
+    CREATE_JSON_MAP{
+        {"resizeable", [](const ColumnSplitComposedElement &inspector) {
+           return inspector.GetResizable();
+         }}};
 
 } // namespace
 
-void ColumnSplitComposedElement::Dump()
-{
-    InspectorComposedElement::Dump();
-    DumpLog::GetInstance().AddDesc(std::string("resizeable: ").append(GetResizable()));
+void ColumnSplitComposedElement::Dump() {
+  InspectorComposedElement::Dump();
+  DumpLog::GetInstance().AddDesc(
+      std::string("resizeable: ").append(GetResizable()));
 }
 
-std::unique_ptr<JsonValue> ColumnSplitComposedElement::ToJsonObject() const
-{
-    auto resultJson = InspectorComposedElement::ToJsonObject();
-    for (const auto& value : CREATE_JSON_MAP) {
-        resultJson->Put(value.first.c_str(), value.second(*this).c_str());
-    }
-    return resultJson;
+std::unique_ptr<JsonValue> ColumnSplitComposedElement::ToJsonObject() const {
+  auto resultJson = InspectorComposedElement::ToJsonObject();
+  for (const auto &value : CREATE_JSON_MAP) {
+    resultJson->Put(value.first.c_str(), value.second(*this).c_str());
+  }
+  return resultJson;
 }
 
-std::string ColumnSplitComposedElement::GetResizable() const
-{
-    auto renderColumnSplit = GetRenderColumnSplit();
-    auto resizable = renderColumnSplit ? renderColumnSplit->GetResizable() : false;
-    return ConvertBoolToString(resizable);
+std::string ColumnSplitComposedElement::GetResizable() const {
+  auto renderColumnSplit = GetRenderColumnSplit();
+  auto resizable =
+      renderColumnSplit ? renderColumnSplit->GetResizable() : false;
+  return ConvertBoolToString(resizable);
 }
 
-RefPtr<RenderColumnSplit> ColumnSplitComposedElement::GetRenderColumnSplit() const
-{
-    auto node = GetInspectorNode(ColumnSplitElement::TypeId());
-    if (node) {
-        return AceType::DynamicCast<RenderColumnSplit>(node);
-    }
-    return nullptr;
+RefPtr<RenderColumnSplit>
+ColumnSplitComposedElement::GetRenderColumnSplit() const {
+  auto node = GetInspectorNode(ColumnSplitElement::TypeId());
+  if (node) {
+    return AceType::DynamicCast<RenderColumnSplit>(node);
+  }
+  return nullptr;
 }
 
 } // namespace OHOS::Ace::V2

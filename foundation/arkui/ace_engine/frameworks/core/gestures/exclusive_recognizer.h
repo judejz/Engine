@@ -25,49 +25,51 @@ namespace OHOS::Ace {
 
 // ExclusiveRecognizer identifies gesture exclusive.
 class ACE_EXPORT ExclusiveRecognizer : public MultiFingersRecognizer {
-    DECLARE_ACE_TYPE(ExclusiveRecognizer, MultiFingersRecognizer);
+  DECLARE_ACE_TYPE(ExclusiveRecognizer, MultiFingersRecognizer);
 
 public:
-    explicit ExclusiveRecognizer(const std::vector<RefPtr<GestureRecognizer>>& recognizers)
-    {
-        for (auto& recognizer : recognizers) {
-            recognizer->SetGestureGroup(AceType::WeakClaim(this));
-            recognizers_.emplace_back(recognizer);
-        }
+  explicit ExclusiveRecognizer(
+      const std::vector<RefPtr<GestureRecognizer>> &recognizers) {
+    for (auto &recognizer : recognizers) {
+      recognizer->SetGestureGroup(AceType::WeakClaim(this));
+      recognizers_.emplace_back(recognizer);
     }
+  }
 
-    explicit ExclusiveRecognizer(std::list<RefPtr<GestureRecognizer>>&& recognizers)
-    {
-        recognizers_.swap(recognizers);
-        for (auto& recognizer : recognizers_) {
-            recognizer->SetGestureGroup(AceType::WeakClaim(this));
-        }
+  explicit ExclusiveRecognizer(
+      std::list<RefPtr<GestureRecognizer>> &&recognizers) {
+    recognizers_.swap(recognizers);
+    for (auto &recognizer : recognizers_) {
+      recognizer->SetGestureGroup(AceType::WeakClaim(this));
     }
+  }
 
-    ~ExclusiveRecognizer() override = default;
-    void OnAccepted(size_t touchId) override;
-    void OnRejected(size_t touchId) override;
-    void OnPending(size_t touchId) override;
-    bool HandleEvent(const TouchEvent& point) override;
-    void OnFlushTouchEventsBegin() override;
-    void OnFlushTouchEventsEnd() override;
+  ~ExclusiveRecognizer() override = default;
+  void OnAccepted(size_t touchId) override;
+  void OnRejected(size_t touchId) override;
+  void OnPending(size_t touchId) override;
+  bool HandleEvent(const TouchEvent &point) override;
+  void OnFlushTouchEventsBegin() override;
+  void OnFlushTouchEventsEnd() override;
 
 private:
-    void HandleTouchDownEvent(const TouchEvent& event) override {};
-    void HandleTouchUpEvent(const TouchEvent& event) override {};
-    void HandleTouchMoveEvent(const TouchEvent& event) override {};
-    void HandleTouchCancelEvent(const TouchEvent& event) override {};
-    void BatchAdjudicate(const std::set<size_t>& touchIds, const RefPtr<GestureRecognizer>& recognizer,
-        GestureDisposal disposal) override;
-    void AddToReferee(size_t touchId, const RefPtr<GestureRecognizer>& recognizer) override;
-    bool ReconcileFrom(const RefPtr<GestureRecognizer>& recognizer) override;
-    bool CheckNeedBlocked(const RefPtr<GestureRecognizer>& recognizer);
-    void AcceptSubGesture(const RefPtr<GestureRecognizer>& recognizer);
-    bool CheckAllFailed();
-    void Reset();
+  void HandleTouchDownEvent(const TouchEvent &event) override{};
+  void HandleTouchUpEvent(const TouchEvent &event) override{};
+  void HandleTouchMoveEvent(const TouchEvent &event) override{};
+  void HandleTouchCancelEvent(const TouchEvent &event) override{};
+  void BatchAdjudicate(const std::set<size_t> &touchIds,
+                       const RefPtr<GestureRecognizer> &recognizer,
+                       GestureDisposal disposal) override;
+  void AddToReferee(size_t touchId,
+                    const RefPtr<GestureRecognizer> &recognizer) override;
+  bool ReconcileFrom(const RefPtr<GestureRecognizer> &recognizer) override;
+  bool CheckNeedBlocked(const RefPtr<GestureRecognizer> &recognizer);
+  void AcceptSubGesture(const RefPtr<GestureRecognizer> &recognizer);
+  bool CheckAllFailed();
+  void Reset();
 
-    std::list<RefPtr<GestureRecognizer>> recognizers_;
-    RefPtr<GestureRecognizer> activeRecognizer_;
+  std::list<RefPtr<GestureRecognizer>> recognizers_;
+  RefPtr<GestureRecognizer> activeRecognizer_;
 };
 
 } // namespace OHOS::Ace

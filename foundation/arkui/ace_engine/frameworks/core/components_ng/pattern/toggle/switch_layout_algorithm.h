@@ -22,36 +22,32 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT SwitchLayoutAlgorithm : public BoxLayoutAlgorithm {
-    DECLARE_ACE_TYPE(SwitchLayoutAlgorithm, BoxLayoutAlgorithm);
+  DECLARE_ACE_TYPE(SwitchLayoutAlgorithm, BoxLayoutAlgorithm);
 
 public:
-    SwitchLayoutAlgorithm() = default;
+  SwitchLayoutAlgorithm() = default;
 
-    ~SwitchLayoutAlgorithm() override = default;
+  ~SwitchLayoutAlgorithm() override = default;
 
-    std::optional<SizeF> MeasureContent(
-        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper) override;
+  std::optional<SizeF>
+  MeasureContent(const LayoutConstraintF &contentConstraint,
+                 LayoutWrapper *layoutWrapper) override;
 
-    void Measure(LayoutWrapper* layoutWrapper) override;
+  void Measure(LayoutWrapper *layoutWrapper) override;
 
-    void CalcHeightAndWidth(float& height, float& width, float frameHeight, float frameWidth);
+  void CalcHeightAndWidth(float &height, float &width, float frameHeight,
+                          float frameWidth);
 
-    void OnReset() override {}
+  void OnReset() override {}
 
-    float GetHeight() const
-    {
-        return height_;
-    }
+  float GetHeight() const { return height_; }
 
-    float GetWidth() const
-    {
-        return width_;
-    }
+  float GetWidth() const { return width_; }
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(SwitchLayoutAlgorithm);
-    float width_ = 0.0f;
-    float height_ = 0.0f;
+  ACE_DISALLOW_COPY_AND_MOVE(SwitchLayoutAlgorithm);
+  float width_ = 0.0f;
+  float height_ = 0.0f;
 };
 } // namespace OHOS::Ace::NG
 

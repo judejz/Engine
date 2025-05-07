@@ -21,37 +21,38 @@ namespace OHOS::Ace {
 
 using namespace Framework;
 
-void SvgFeBlendDeclaration::InitSpecialized()
-{
-    AddSpecializedAttribute(DeclarationConstants::DEFAULT_SVG_FE_BLEND_ATTR);
+void SvgFeBlendDeclaration::InitSpecialized() {
+  AddSpecializedAttribute(DeclarationConstants::DEFAULT_SVG_FE_BLEND_ATTR);
 }
 
-void SvgFeBlendDeclaration::InitializeStyle()
-{
-    // self attribute must be initialized first. Otherwise, may be initialized as a base attribute.
-    MaybeResetAttribute<SvgFeBlendAttribute>(AttributeTag::SPECIALIZED_ATTR);
+void SvgFeBlendDeclaration::InitializeStyle() {
+  // self attribute must be initialized first. Otherwise, may be initialized as
+  // a base attribute.
+  MaybeResetAttribute<SvgFeBlendAttribute>(AttributeTag::SPECIALIZED_ATTR);
 }
 
-bool SvgFeBlendDeclaration::SetSpecializedValue(const std::pair<std::string, std::string>& attr)
-{
-    static const LinearMapNode<void (*)(const std::string&, SvgFeBlendDeclaration&)> attrs[] = {
-        { DOM_SVG_FE_IN2,
-            [](const std::string& val, SvgFeBlendDeclaration& declaration) {
-                declaration.SetIn2(val);
-            } },
-        { DOM_SVG_FE_MODE,
-            [](const std::string& val, SvgFeBlendDeclaration& declaration) {
-                declaration.SetBlendMode(val);
-            } },
-    };
-    std::string key = attr.first;
-    StringUtils::TransformStrCase(key, StringUtils::TEXT_CASE_LOWERCASE);
-    auto attrIter = BinarySearchFindIndex(attrs, ArraySize(attrs), key.c_str());
-    if (attrIter != -1) {
-        attrs[attrIter].value(attr.second, *this);
-        return true;
-    }
-    return SvgFeDeclaration::SetSpecializedValue(attr);
+bool SvgFeBlendDeclaration::SetSpecializedValue(
+    const std::pair<std::string, std::string> &attr) {
+  static const LinearMapNode<void (*)(const std::string &,
+                                      SvgFeBlendDeclaration &)>
+      attrs[] = {
+          {DOM_SVG_FE_IN2,
+           [](const std::string &val, SvgFeBlendDeclaration &declaration) {
+             declaration.SetIn2(val);
+           }},
+          {DOM_SVG_FE_MODE,
+           [](const std::string &val, SvgFeBlendDeclaration &declaration) {
+             declaration.SetBlendMode(val);
+           }},
+      };
+  std::string key = attr.first;
+  StringUtils::TransformStrCase(key, StringUtils::TEXT_CASE_LOWERCASE);
+  auto attrIter = BinarySearchFindIndex(attrs, ArraySize(attrs), key.c_str());
+  if (attrIter != -1) {
+    attrs[attrIter].value(attr.second, *this);
+    return true;
+  }
+  return SvgFeDeclaration::SetSpecializedValue(attr);
 }
 
 } // namespace OHOS::Ace

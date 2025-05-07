@@ -20,38 +20,36 @@
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
-TraceMemoryDump::TraceMemoryDump(const char* categoryKey, bool itemizeType)
+TraceMemoryDump::TraceMemoryDump(const char *categoryKey, bool itemizeType)
     : impl_(ImplFactory::CreateTraceMemoryDumpImpl(categoryKey, itemizeType)) {}
 
-void TraceMemoryDump::DumpNumericValue(const char* dumpName, const char* valueName, const char* units, uint64_t value)
-{
-    impl_->DumpNumericValue(dumpName, valueName, units, value);
+void TraceMemoryDump::DumpNumericValue(const char *dumpName,
+                                       const char *valueName, const char *units,
+                                       uint64_t value) {
+  impl_->DumpNumericValue(dumpName, valueName, units, value);
 }
 
-void TraceMemoryDump::DumpStringValue(const char* dumpName, const char* valueName, const char* value)
-{
-    impl_->DumpStringValue(dumpName, valueName, value);
+void TraceMemoryDump::DumpStringValue(const char *dumpName,
+                                      const char *valueName,
+                                      const char *value) {
+  impl_->DumpStringValue(dumpName, valueName, value);
 }
 
-void TraceMemoryDump::LogOutput(OHOS::Rosen::DfxString& log)
-{
-    impl_->LogOutput(log);
+void TraceMemoryDump::LogOutput(OHOS::Rosen::DfxString &log) {
+  impl_->LogOutput(log);
 }
 
-void TraceMemoryDump::LogTotals(OHOS::Rosen::DfxString& log)
-{
-    impl_->LogTotals(log);
+void TraceMemoryDump::LogTotals(OHOS::Rosen::DfxString &log) {
+  impl_->LogTotals(log);
 }
 
-float TraceMemoryDump::GetGpuMemorySizeInMB() const
-{
-    return impl_->GetGpuMemorySizeInMB();
+float TraceMemoryDump::GetGpuMemorySizeInMB() const {
+  return impl_->GetGpuMemorySizeInMB();
 }
 
-float TraceMemoryDump::GetGLMemorySize() const
-{
-    return impl_->GetGLMemorySize();
+float TraceMemoryDump::GetGLMemorySize() const {
+  return impl_->GetGLMemorySize();
 }
-}
-}
-}
+} // namespace Drawing
+} // namespace Rosen
+} // namespace OHOS

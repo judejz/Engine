@@ -22,9 +22,9 @@ namespace OHOS {
 namespace MMI {
 class VirtualTrackpadSysCtrl : public VirtualDevice {
 public:
-    VirtualTrackpadSysCtrl();
-    DISALLOW_COPY_AND_MOVE(VirtualTrackpadSysCtrl);
-    ~VirtualTrackpadSysCtrl() = default;
+  VirtualTrackpadSysCtrl();
+  DISALLOW_COPY_AND_MOVE(VirtualTrackpadSysCtrl);
+  ~VirtualTrackpadSysCtrl() = default;
 };
 } // namespace MMI
 } // namespace OHOS

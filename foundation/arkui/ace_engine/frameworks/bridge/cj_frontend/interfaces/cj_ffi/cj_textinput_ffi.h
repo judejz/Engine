@@ -18,33 +18,36 @@
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_view_abstract_ffi.h"
-#include "core/components_ng/pattern/text_field/text_field_model.h"
 #include "cj_lambda.h"
+#include "core/components_ng/pattern/text_field/text_field_model.h"
 #include "ffi_remote_data.h"
 
 namespace OHOS::Ace::Framework {
 
 class ACE_EXPORT NGNativeTextInputController : public OHOS::FFI::FFIData {
-    DECL_TYPE(NGNativeTextInputController, OHOS::FFI::FFIData)
+  DECL_TYPE(NGNativeTextInputController, OHOS::FFI::FFIData)
 public:
-    NGNativeTextInputController();
+  NGNativeTextInputController();
 
-    void CaretPosition(int32_t caretPosition);
-    void SetController(const RefPtr<TextFieldControllerBase>& controller)
-    {
-        controller_ = controller;
-    }
+  void CaretPosition(int32_t caretPosition);
+  void SetController(const RefPtr<TextFieldControllerBase> &controller) {
+    controller_ = controller;
+  }
 
 private:
-    RefPtr<TextFieldControllerBase> controller_;
+  RefPtr<TextFieldControllerBase> controller_;
 };
 
 } // namespace OHOS::Ace::Framework
 
 extern "C" {
-CJ_EXPORT void FfiOHOSAceFrameworkTextInputCreate(const char* placeholder, const char* text, int64_t controllerID);
+CJ_EXPORT void FfiOHOSAceFrameworkTextInputCreate(const char *placeholder,
+                                                  const char *text,
+                                                  int64_t controllerID);
 CJ_EXPORT int64_t FfiOHOSAceFrameworkTextInputControllerCtor();
-CJ_EXPORT void FfiOHOSAceFrameworkTextInputControllerCaretPosition(int64_t selfID, int32_t value);
+CJ_EXPORT void
+FfiOHOSAceFrameworkTextInputControllerCaretPosition(int64_t selfID,
+                                                    int32_t value);
 }
 
 #endif // OHOS_ACE_FRAMEWORK_CJ_TEXTINPUT_FFI_H

@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
-#include <cstddef>
-#include "gtest/gtest.h"
 #include "skia_adapter/skia_font_style_set.h"
+#include "gtest/gtest.h"
+#include <cstddef>
 
 using namespace testing;
 using namespace testing::ext;
@@ -25,10 +25,10 @@ namespace Rosen {
 namespace Drawing {
 class SkiaFontStyleSetTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void SkiaFontStyleSetTest::SetUpTestCase() {}
@@ -42,13 +42,12 @@ void SkiaFontStyleSetTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaFontStyleSetTest, GetStyle001, TestSize.Level1)
-{
-    std::shared_ptr<FontStyleSetImpl> fontStyleSetImpl = nullptr;
-    auto skiaFontStyleSet = std::make_shared<FontStyleSet>(fontStyleSetImpl);
-    FontStyle fontStyle;
-    std::string styleName = "style";
-    skiaFontStyleSet->GetStyle(0, &fontStyle, &styleName);
+HWTEST_F(SkiaFontStyleSetTest, GetStyle001, TestSize.Level1) {
+  std::shared_ptr<FontStyleSetImpl> fontStyleSetImpl = nullptr;
+  auto skiaFontStyleSet = std::make_shared<FontStyleSet>(fontStyleSetImpl);
+  FontStyle fontStyle;
+  std::string styleName = "style";
+  skiaFontStyleSet->GetStyle(0, &fontStyle, &styleName);
 }
 
 /**
@@ -57,13 +56,12 @@ HWTEST_F(SkiaFontStyleSetTest, GetStyle001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaFontStyleSetTest, MatchStyle001, TestSize.Level1)
-{
-    std::shared_ptr<FontStyleSetImpl> fontStyleSetImpl = nullptr;
-    auto skiaFontStyleSet = std::make_shared<FontStyleSet>(fontStyleSetImpl);
-    FontStyle fontStyle;
-    auto typeface = skiaFontStyleSet->MatchStyle(fontStyle);
-    ASSERT_TRUE(typeface == nullptr);
+HWTEST_F(SkiaFontStyleSetTest, MatchStyle001, TestSize.Level1) {
+  std::shared_ptr<FontStyleSetImpl> fontStyleSetImpl = nullptr;
+  auto skiaFontStyleSet = std::make_shared<FontStyleSet>(fontStyleSetImpl);
+  FontStyle fontStyle;
+  auto typeface = skiaFontStyleSet->MatchStyle(fontStyle);
+  ASSERT_TRUE(typeface == nullptr);
 }
 } // namespace Drawing
 } // namespace Rosen

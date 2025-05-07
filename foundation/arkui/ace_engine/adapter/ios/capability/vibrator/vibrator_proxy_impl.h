@@ -23,12 +23,13 @@ namespace OHOS::Ace::Platform {
 
 class VibratorProxyImpl final : public VibratorInterface {
 public:
-    VibratorProxyImpl() = default;
-    ~VibratorProxyImpl() = default;
+  VibratorProxyImpl() = default;
+  ~VibratorProxyImpl() = default;
 
-    RefPtr<Vibrator> GetVibrator(const RefPtr<TaskExecutor>& taskExecutor) override;
+  RefPtr<Vibrator>
+  GetVibrator(const RefPtr<TaskExecutor> &taskExecutor) override;
 
-    ACE_DISALLOW_COPY_AND_MOVE(VibratorProxyImpl);
+  ACE_DISALLOW_COPY_AND_MOVE(VibratorProxyImpl);
 };
 
 } // namespace OHOS::Ace::Platform

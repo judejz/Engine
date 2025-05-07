@@ -22,11 +22,12 @@
 namespace OHOS {
 namespace Rosen {
 
-void EffectNodeCommandHelper::Create(RSContext& context, NodeId id, bool isTextureExportNode)
-{
-    auto node = std::shared_ptr<RSEffectRenderNode>(new RSEffectRenderNode(id,
-        context.weak_from_this(), isTextureExportNode), RSRenderNodeGC::NodeDestructor);
-    context.GetMutableNodeMap().RegisterRenderNode(node);
+void EffectNodeCommandHelper::Create(RSContext &context, NodeId id,
+                                     bool isTextureExportNode) {
+  auto node = std::shared_ptr<RSEffectRenderNode>(
+      new RSEffectRenderNode(id, context.weak_from_this(), isTextureExportNode),
+      RSRenderNodeGC::NodeDestructor);
+  context.GetMutableNodeMap().RegisterRenderNode(node);
 }
 
 } // namespace Rosen

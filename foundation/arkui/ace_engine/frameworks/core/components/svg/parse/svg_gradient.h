@@ -22,29 +22,23 @@
 namespace OHOS::Ace {
 
 class SvgGradient : public SvgNode {
-    DECLARE_ACE_TYPE(SvgGradient, SvgNode);
+  DECLARE_ACE_TYPE(SvgGradient, SvgNode);
 
 public:
-    explicit SvgGradient(GradientType gradientType);
-    ~SvgGradient() override = default;
+  explicit SvgGradient(GradientType gradientType);
+  ~SvgGradient() override = default;
 
-    static RefPtr<SvgNode> CreateLinearGradient();
-    static RefPtr<SvgNode> CreateRadialGradient();
-    void SetAttr(const std::string& name, const std::string& value) override;
-    void AppendChild(const RefPtr<SvgNode>& child) override;
+  static RefPtr<SvgNode> CreateLinearGradient();
+  static RefPtr<SvgNode> CreateRadialGradient();
+  void SetAttr(const std::string &name, const std::string &value) override;
+  void AppendChild(const RefPtr<SvgNode> &child) override;
 
-    RefPtr<Component> GetComponent() const override
-    {
-        return component_;
-    }
+  RefPtr<Component> GetComponent() const override { return component_; }
 
-    const Gradient& GetGradient() const
-    {
-        return component_->GetGradient();
-    }
+  const Gradient &GetGradient() const { return component_->GetGradient(); }
 
 private:
-    RefPtr<SvgGradientComponent> component_;
+  RefPtr<SvgGradientComponent> component_;
 };
 
 } // namespace OHOS::Ace

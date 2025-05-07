@@ -20,14 +20,15 @@
 
 namespace OHOS::Ace {
 class RosenRenderRemoteWindow final : public RenderRemoteWindow {
-    DECLARE_ACE_TYPE(RosenRenderRemoteWindow, RenderRemoteWindow);
+  DECLARE_ACE_TYPE(RosenRenderRemoteWindow, RenderRemoteWindow);
 
 public:
-    RosenRenderRemoteWindow() = default;
-    ~RosenRenderRemoteWindow() override = default;
+  RosenRenderRemoteWindow() = default;
+  ~RosenRenderRemoteWindow() override = default;
 
-    void Update(const RefPtr<Component>& component) override;
-    static std::shared_ptr<Rosen::RSNode> ExtractRSNode(const RefPtr<Component>& component);
+  void Update(const RefPtr<Component> &component) override;
+  static std::shared_ptr<Rosen::RSNode>
+  ExtractRSNode(const RefPtr<Component> &component);
 };
 } // namespace OHOS::Ace
 

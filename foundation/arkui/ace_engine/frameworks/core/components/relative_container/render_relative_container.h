@@ -27,46 +27,47 @@ namespace OHOS::Ace {
 using AlignRules = std::map<AlignDirection, AlignRule>;
 using AlignRulesMap = std::map<std::string, AlignRules>;
 class ACE_EXPORT RenderRelativeContainer : public RenderNode {
-    DECLARE_ACE_TYPE(RenderRelativeContainer, RenderNode);
+  DECLARE_ACE_TYPE(RenderRelativeContainer, RenderNode);
 
 public:
-    static RefPtr<RenderNode> Create();
+  static RefPtr<RenderNode> Create();
 
-    void Update(const RefPtr<Component>& component) override;
+  void Update(const RefPtr<Component> &component) override;
 
-    void PerformLayout() override;
+  void PerformLayout() override;
 
-    AlignRulesMap GetAlignRulesMap() const
-    {
-        return alignRulesMap_;
-    }
+  AlignRulesMap GetAlignRulesMap() const { return alignRulesMap_; }
 
 private:
-    void CollectNodesById();
-    void GetDependencyRelationship();
-    bool PreTopologicalLoopDetection();
-    void TopologicalSort(std::list<std::string>& renderList);
+  void CollectNodesById();
+  void GetDependencyRelationship();
+  bool PreTopologicalLoopDetection();
+  void TopologicalSort(std::list<std::string> &renderList);
 
-    void CalcHorizontalLayoutParam(AlignDirection alignDirection, const AlignRule& alignRule,
-        const std::string& nodeName);
-    void CalcVerticalLayoutParam(AlignDirection alignDirection, const AlignRule& alignRule,
-        const std::string& nodeName);
-    void CalcLayoutParam(const std::map<AlignDirection, AlignRule> alignRules, LayoutParam& itemLayout,
-        const std::string& nodeName);
+  void CalcHorizontalLayoutParam(AlignDirection alignDirection,
+                                 const AlignRule &alignRule,
+                                 const std::string &nodeName);
+  void CalcVerticalLayoutParam(AlignDirection alignDirection,
+                               const AlignRule &alignRule,
+                               const std::string &nodeName);
+  void CalcLayoutParam(const std::map<AlignDirection, AlignRule> alignRules,
+                       LayoutParam &itemLayout, const std::string &nodeName);
 
-    double CalcHorizontalOffset(AlignDirection alignDirection, const AlignRule& alignRule,
-        double containerWidth, const std::string& nodeName);
-    double CalcVerticalOffset(AlignDirection alignDirection, const AlignRule& alignRule,
-        double containerHeight, const std::string& nodeName);
+  double CalcHorizontalOffset(AlignDirection alignDirection,
+                              const AlignRule &alignRule, double containerWidth,
+                              const std::string &nodeName);
+  double CalcVerticalOffset(AlignDirection alignDirection,
+                            const AlignRule &alignRule, double containerHeight,
+                            const std::string &nodeName);
 
-    std::list<std::string> renderList_;
-    std::map<std::string, RefPtr<RenderFlexItem>> idNodeMap_;
-    std::map<std::string, uint32_t> incomingDegreeMap_;
-    // list of nodes that relied on the key node represented by string
-    std::map<std::string, std::set<std::string>> reliedOnMap_;
-    std::list<std::string> orderedRenderList_;
+  std::list<std::string> renderList_;
+  std::map<std::string, RefPtr<RenderFlexItem>> idNodeMap_;
+  std::map<std::string, uint32_t> incomingDegreeMap_;
+  // list of nodes that relied on the key node represented by string
+  std::map<std::string, std::set<std::string>> reliedOnMap_;
+  std::list<std::string> orderedRenderList_;
 
-    AlignRulesMap alignRulesMap_;
+  AlignRulesMap alignRulesMap_;
 };
 
 } // namespace OHOS::Ace

@@ -21,17 +21,14 @@
 namespace OHOS::Ace {
 
 class RosenRenderStack : public RenderStack {
-    DECLARE_ACE_TYPE(RosenRenderStack, RenderStack);
+  DECLARE_ACE_TYPE(RosenRenderStack, RenderStack);
 
 public:
-    RosenRenderStack() = default;
-    ~RosenRenderStack() override = default;
+  RosenRenderStack() = default;
+  ~RosenRenderStack() override = default;
 
-    void PerformLayout() override;
-    void SetBoundary()
-    {
-        TakeBoundary();
-    }
+  void PerformLayout() override;
+  void SetBoundary() { TakeBoundary(); }
 
 private:
 };

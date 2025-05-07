@@ -21,248 +21,249 @@
 #include "base/memory/ace_type.h"
 #include "core/components/common/layout/constants.h"
 #include "core/components/common/properties/alignment.h"
+#include "core/components/common/properties/text_layout_info.h"
 #include "core/components/common/properties/text_style.h"
 #include "core/components_ng/render/drawing_forward.h"
 #include "core/components_ng/render/font_collection.h"
 #include "core/components_v2/inspector/utils.h"
 #include "core/pipeline_ng/pipeline_context.h"
-#include "core/components/common/properties/text_layout_info.h"
 
 namespace OHOS::Ace::NG {
 
-enum RectHeightPolicy {
-    COVER_TEXT,
-    COVER_LINE
-};
+enum RectHeightPolicy { COVER_TEXT, COVER_LINE };
 
 class LeadingMarginSize {
 public:
-    LeadingMarginSize() = default;
-    ~LeadingMarginSize() = default;
+  LeadingMarginSize() = default;
+  ~LeadingMarginSize() = default;
 
-    LeadingMarginSize(Dimension width, Dimension height) : width_(width), height_(height) {}
+  LeadingMarginSize(Dimension width, Dimension height)
+      : width_(width), height_(height) {}
 
-    std::string ToString() const
-    {
-        static const int32_t precision = 2;
-        std::stringstream ss;
-        ss << std::fixed << std::setprecision(precision);
-        ss << "width: " << width_.ToString();
-        ss << " height: " << height_.ToString();
-        return ss.str();
-    }
+  std::string ToString() const {
+    static const int32_t precision = 2;
+    std::stringstream ss;
+    ss << std::fixed << std::setprecision(precision);
+    ss << "width: " << width_.ToString();
+    ss << " height: " << height_.ToString();
+    return ss.str();
+  }
 
-    bool operator==(const LeadingMarginSize& size) const
-    {
-        return NearEqual(width_, size.width_) && NearEqual(height_, size.height_);
-    }
+  bool operator==(const LeadingMarginSize &size) const {
+    return NearEqual(width_, size.width_) && NearEqual(height_, size.height_);
+  }
 
-    Dimension Width() const
-    {
-        return width_;
-    }
+  Dimension Width() const { return width_; }
 
-    Dimension Height() const
-    {
-        return height_;
-    }
+  Dimension Height() const { return height_; }
 
 private:
-    Dimension width_;
-    Dimension height_;
+  Dimension width_;
+  Dimension height_;
 };
 
 struct LineMetrics {
-    float ascender = 0.0f;
-    float descender = 0.0f;
-    float capHeight = 0.0f;
-    float xHeight = 0.0f;
-    float width = 0.0f;
-    float height = 0.0f;
-    float x = 0.0f;
-    float y = 0.0f;
+  float ascender = 0.0f;
+  float descender = 0.0f;
+  float capHeight = 0.0f;
+  float xHeight = 0.0f;
+  float width = 0.0f;
+  float height = 0.0f;
+  float x = 0.0f;
+  float y = 0.0f;
 };
 
 struct LeadingMargin {
-    LeadingMarginSize size;
-    RefPtr<PixelMap> pixmap;
+  LeadingMarginSize size;
+  RefPtr<PixelMap> pixmap;
 
-    bool operator==(const LeadingMargin& other) const
-    {
-        return size == other.size && pixmap == other.pixmap;
-    }
+  bool operator==(const LeadingMargin &other) const {
+    return size == other.size && pixmap == other.pixmap;
+  }
 
-    std::string ToString() const
-    {
-        auto jsonValue = JsonUtil::Create(true);
-        JSON_STRING_PUT_STRINGABLE(jsonValue, size);
-        jsonValue->Put("pixmap",
-            pixmap ? ("size=" + std::to_string(pixmap->GetWidth()) + "," + std::to_string(pixmap->GetHeight())).c_str()
-                   : "nullptr");
-        return jsonValue->ToString();
-    }
+  std::string ToString() const {
+    auto jsonValue = JsonUtil::Create(true);
+    JSON_STRING_PUT_STRINGABLE(jsonValue, size);
+    jsonValue->Put("pixmap",
+                   pixmap ? ("size=" + std::to_string(pixmap->GetWidth()) +
+                             "," + std::to_string(pixmap->GetHeight()))
+                                .c_str()
+                          : "nullptr");
+    return jsonValue->ToString();
+  }
 
-    bool CheckLeadingMargin(const LeadingMargin& other) const
-    {
-        auto flag = size == other.size;
-        if (pixmap && other.pixmap) {
-            flag &= pixmap->GetRawPixelMapPtr() == other.pixmap->GetRawPixelMapPtr();
-        } else if (!other.pixmap && !pixmap) {
-            flag &= true;
-        } else {
-            flag &= false;
-        }
-        return flag;
+  bool CheckLeadingMargin(const LeadingMargin &other) const {
+    auto flag = size == other.size;
+    if (pixmap && other.pixmap) {
+      flag &= pixmap->GetRawPixelMapPtr() == other.pixmap->GetRawPixelMapPtr();
+    } else if (!other.pixmap && !pixmap) {
+      flag &= true;
+    } else {
+      flag &= false;
     }
+    return flag;
+  }
 };
 
 struct ParagraphStyle {
-    TextDirection direction = TextDirection::AUTO;
-    TextAlign align = TextAlign::LEFT;
-    uint32_t maxLines = UINT32_MAX;
-    std::string fontLocale;
-    WordBreak wordBreak = WordBreak::NORMAL;
-    EllipsisMode ellipsisMode = EllipsisMode::TAIL;
-    LineBreakStrategy lineBreakStrategy = LineBreakStrategy::GREEDY;
-    TextOverflow textOverflow = TextOverflow::CLIP;
-    std::optional<LeadingMargin> leadingMargin;
-    double fontSize = 14.0;
-    Dimension lineHeight;
-    Dimension indent;
-    Alignment leadingMarginAlign = Alignment::TOP_CENTER;
+  TextDirection direction = TextDirection::AUTO;
+  TextAlign align = TextAlign::LEFT;
+  uint32_t maxLines = UINT32_MAX;
+  std::string fontLocale;
+  WordBreak wordBreak = WordBreak::NORMAL;
+  EllipsisMode ellipsisMode = EllipsisMode::TAIL;
+  LineBreakStrategy lineBreakStrategy = LineBreakStrategy::GREEDY;
+  TextOverflow textOverflow = TextOverflow::CLIP;
+  std::optional<LeadingMargin> leadingMargin;
+  double fontSize = 14.0;
+  Dimension lineHeight;
+  Dimension indent;
+  Alignment leadingMarginAlign = Alignment::TOP_CENTER;
 
-    bool operator==(const ParagraphStyle others) const
-    {
-        return direction == others.direction && align == others.align && maxLines == others.maxLines &&
-               fontLocale == others.fontLocale && wordBreak == others.wordBreak &&
-               ellipsisMode == others.ellipsisMode && textOverflow == others.textOverflow &&
-               leadingMargin == others.leadingMargin && fontSize == others.fontSize && indent == others.indent;
-    }
+  bool operator==(const ParagraphStyle others) const {
+    return direction == others.direction && align == others.align &&
+           maxLines == others.maxLines && fontLocale == others.fontLocale &&
+           wordBreak == others.wordBreak &&
+           ellipsisMode == others.ellipsisMode &&
+           textOverflow == others.textOverflow &&
+           leadingMargin == others.leadingMargin &&
+           fontSize == others.fontSize && indent == others.indent;
+  }
 
-    bool operator!=(const ParagraphStyle others) const
-    {
-        return !(*this == others);
-    }
+  bool operator!=(const ParagraphStyle others) const {
+    return !(*this == others);
+  }
 
-    std::string ToString() const
-    {
-        std::string result = "TextAlign: ";
-        result += V2::ConvertWrapTextAlignToString(align);
-        result += ", maxLines: ";
-        result += std::to_string(maxLines);
-        result += ", wordBreak: ";
-        result += V2::ConvertWrapWordBreakToString(wordBreak);
-        result += ", textOverflow: ";
-        result += V2::ConvertWrapTextOverflowToString(textOverflow);
-        result += ", leadingMargin: ";
-        result += leadingMargin.has_value() ? leadingMargin.value().ToString().c_str() : "nullptr";
-        result += ", fontSize: ";
-        result += std::to_string(fontSize);
-        result += ", indent: ";
-        result += indent.ToString();
-        return result;
-    }
+  std::string ToString() const {
+    std::string result = "TextAlign: ";
+    result += V2::ConvertWrapTextAlignToString(align);
+    result += ", maxLines: ";
+    result += std::to_string(maxLines);
+    result += ", wordBreak: ";
+    result += V2::ConvertWrapWordBreakToString(wordBreak);
+    result += ", textOverflow: ";
+    result += V2::ConvertWrapTextOverflowToString(textOverflow);
+    result += ", leadingMargin: ";
+    result += leadingMargin.has_value()
+                  ? leadingMargin.value().ToString().c_str()
+                  : "nullptr";
+    result += ", fontSize: ";
+    result += std::to_string(fontSize);
+    result += ", indent: ";
+    result += indent.ToString();
+    return result;
+  }
 };
 
 struct CaretMetricsF {
-    CaretMetricsF() = default;
-    CaretMetricsF(const OffsetF& position, float h)
-    {
-        offset = position;
-        height = h;
-    }
-    void Reset()
-    {
-        offset.Reset();
-        height = 0.0;
-    }
+  CaretMetricsF() = default;
+  CaretMetricsF(const OffsetF &position, float h) {
+    offset = position;
+    height = h;
+  }
+  void Reset() {
+    offset.Reset();
+    height = 0.0;
+  }
 
-    OffsetF offset;
-    // When caret is close to different glyphs, the height will be different.
-    float height = 0.0f;
-    std::string ToString() const
-    {
-        std::string result = "Offset: ";
-        result += offset.ToString();
-        result += ", height: ";
-        result += std::to_string(height);
-        return result;
-    }
+  OffsetF offset;
+  // When caret is close to different glyphs, the height will be different.
+  float height = 0.0f;
+  std::string ToString() const {
+    std::string result = "Offset: ";
+    result += offset.ToString();
+    result += ", height: ";
+    result += std::to_string(height);
+    return result;
+  }
 };
 
 struct PositionWithAffinity {
-    PositionWithAffinity(size_t pos, TextAffinity affinity)
-    {
-        position_ = pos;
-        affinity_ = affinity;
-    }
-    size_t position_;
-    TextAffinity affinity_;
+  PositionWithAffinity(size_t pos, TextAffinity affinity) {
+    position_ = pos;
+    affinity_ = affinity;
+  }
+  size_t position_;
+  TextAffinity affinity_;
 };
 
 // Paragraph is interface for drawing text and text paragraph.
 class Paragraph : public virtual AceType {
-    DECLARE_ACE_TYPE(NG::Paragraph, AceType)
+  DECLARE_ACE_TYPE(NG::Paragraph, AceType)
 
 public:
-    static RefPtr<Paragraph> Create(const ParagraphStyle& paraStyle, const RefPtr<FontCollection>& fontCollection);
+  static RefPtr<Paragraph> Create(const ParagraphStyle &paraStyle,
+                                  const RefPtr<FontCollection> &fontCollection);
 
-    static RefPtr<Paragraph> Create(void* paragraph);
-    // whether the paragraph has been build
-    virtual bool IsValid() = 0;
+  static RefPtr<Paragraph> Create(void *paragraph);
+  // whether the paragraph has been build
+  virtual bool IsValid() = 0;
 
-    // interfaces for build text paragraph
-    virtual void PushStyle(const TextStyle& style) = 0;
-    virtual void PopStyle() = 0;
-    virtual void AddText(const std::u16string& text) = 0;
-    virtual void AddSymbol(const std::uint32_t& symbolId) = 0;
-    virtual int32_t AddPlaceholder(const PlaceholderRun& span) = 0;
-    virtual void Build() = 0;
-    virtual void Reset() = 0;
+  // interfaces for build text paragraph
+  virtual void PushStyle(const TextStyle &style) = 0;
+  virtual void PopStyle() = 0;
+  virtual void AddText(const std::u16string &text) = 0;
+  virtual void AddSymbol(const std::uint32_t &symbolId) = 0;
+  virtual int32_t AddPlaceholder(const PlaceholderRun &span) = 0;
+  virtual void Build() = 0;
+  virtual void Reset() = 0;
 
-    // interfaces for layout
-    virtual void Layout(float width) = 0;
-    virtual float GetHeight() = 0;
-    virtual float GetTextWidth() = 0;
-    virtual size_t GetLineCount() = 0;
-    virtual float GetMaxIntrinsicWidth() = 0;
-    virtual bool DidExceedMaxLines() = 0;
-    virtual float GetLongestLine() = 0;
-    virtual float GetLongestLineWithIndent() = 0;
-    virtual float GetMaxWidth() = 0;
-    virtual float GetAlphabeticBaseline() = 0;
-    virtual float GetCharacterWidth(int32_t index) = 0;
-    virtual int32_t GetGlyphIndexByCoordinate(const Offset& offset, bool isSelectionPos = false) = 0;
-    virtual PositionWithAffinity GetGlyphPositionAtCoordinate(const Offset& offset)
-    {
-        PositionWithAffinity finalResult(0, TextAffinity::UPSTREAM);
-        return finalResult;
-    }
-    virtual void GetRectsForRange(int32_t start, int32_t end, std::vector<RectF>& selectedRects) = 0;
-    virtual void GetTightRectsForRange(int32_t start, int32_t end, std::vector<RectF>& selectedRects) = 0;
-    virtual void GetRectsForPlaceholders(std::vector<RectF>& selectedRects) = 0;
-    virtual bool ComputeOffsetForCaretDownstream(
-        int32_t extent, CaretMetricsF& result, bool needLineHighest = true) = 0;
-    virtual bool ComputeOffsetForCaretUpstream(int32_t extent, CaretMetricsF& result, bool needLineHighest = true) = 0;
-    virtual bool CalcCaretMetricsByPosition(
-        int32_t extent, CaretMetricsF& caretCaretMetric, TextAffinity textAffinity, bool needLineHighest = true) = 0;
-    virtual bool CalcCaretMetricsByPosition(int32_t extent, CaretMetricsF& caretCaretMetric,
-        const OffsetF& lastTouchOffset, TextAffinity& textAffinity) = 0;
-    virtual void SetIndents(const std::vector<float>& indents) = 0;
-    virtual bool GetWordBoundary(int32_t offset, int32_t& start, int32_t& end) = 0;
-    virtual std::u16string GetParagraphText() = 0;
-    virtual const ParagraphStyle& GetParagraphStyle() const = 0;
-    // interfaces for pass on Symbol Animation interface
-    virtual void SetParagraphSymbolAnimation(const RefPtr<FrameNode>& frameNode) = 0;
-    // interfaces for painting
-    virtual void Paint(RSCanvas& canvas, float x, float y) = 0;
+  // interfaces for layout
+  virtual void Layout(float width) = 0;
+  virtual float GetHeight() = 0;
+  virtual float GetTextWidth() = 0;
+  virtual size_t GetLineCount() = 0;
+  virtual float GetMaxIntrinsicWidth() = 0;
+  virtual bool DidExceedMaxLines() = 0;
+  virtual float GetLongestLine() = 0;
+  virtual float GetLongestLineWithIndent() = 0;
+  virtual float GetMaxWidth() = 0;
+  virtual float GetAlphabeticBaseline() = 0;
+  virtual float GetCharacterWidth(int32_t index) = 0;
+  virtual int32_t GetGlyphIndexByCoordinate(const Offset &offset,
+                                            bool isSelectionPos = false) = 0;
+  virtual PositionWithAffinity
+  GetGlyphPositionAtCoordinate(const Offset &offset) {
+    PositionWithAffinity finalResult(0, TextAffinity::UPSTREAM);
+    return finalResult;
+  }
+  virtual void GetRectsForRange(int32_t start, int32_t end,
+                                std::vector<RectF> &selectedRects) = 0;
+  virtual void GetTightRectsForRange(int32_t start, int32_t end,
+                                     std::vector<RectF> &selectedRects) = 0;
+  virtual void GetRectsForPlaceholders(std::vector<RectF> &selectedRects) = 0;
+  virtual bool ComputeOffsetForCaretDownstream(int32_t extent,
+                                               CaretMetricsF &result,
+                                               bool needLineHighest = true) = 0;
+  virtual bool ComputeOffsetForCaretUpstream(int32_t extent,
+                                             CaretMetricsF &result,
+                                             bool needLineHighest = true) = 0;
+  virtual bool CalcCaretMetricsByPosition(int32_t extent,
+                                          CaretMetricsF &caretCaretMetric,
+                                          TextAffinity textAffinity,
+                                          bool needLineHighest = true) = 0;
+  virtual bool CalcCaretMetricsByPosition(int32_t extent,
+                                          CaretMetricsF &caretCaretMetric,
+                                          const OffsetF &lastTouchOffset,
+                                          TextAffinity &textAffinity) = 0;
+  virtual void SetIndents(const std::vector<float> &indents) = 0;
+  virtual bool GetWordBoundary(int32_t offset, int32_t &start,
+                               int32_t &end) = 0;
+  virtual std::u16string GetParagraphText() = 0;
+  virtual const ParagraphStyle &GetParagraphStyle() const = 0;
+  // interfaces for pass on Symbol Animation interface
+  virtual void
+  SetParagraphSymbolAnimation(const RefPtr<FrameNode> &frameNode) = 0;
+  // interfaces for painting
+  virtual void Paint(RSCanvas &canvas, float x, float y) = 0;
 #ifndef USE_ROSEN_DRAWING
-    virtual void Paint(SkCanvas* skCanvas, float x, float y) = 0;
+  virtual void Paint(SkCanvas *skCanvas, float x, float y) = 0;
 #endif
-    virtual LineMetrics GetLineMetricsByRectF(RectF& rect) = 0;
-    virtual TextLineMetrics GetLineMetrics(size_t lineNumber) = 0;
-    virtual bool GetLineMetricsByCoordinate(const Offset& offset, LineMetrics& lineMetrics) = 0;
-    virtual void UpdateColor(size_t from, size_t to, const Color& color) = 0;
+  virtual LineMetrics GetLineMetricsByRectF(RectF &rect) = 0;
+  virtual TextLineMetrics GetLineMetrics(size_t lineNumber) = 0;
+  virtual bool GetLineMetricsByCoordinate(const Offset &offset,
+                                          LineMetrics &lineMetrics) = 0;
+  virtual void UpdateColor(size_t from, size_t to, const Color &color) = 0;
 };
 } // namespace OHOS::Ace::NG
 

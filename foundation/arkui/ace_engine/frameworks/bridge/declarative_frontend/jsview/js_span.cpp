@@ -33,9 +33,9 @@
 #include "bridge/declarative_frontend/jsview/js_interactable_view.h"
 #include "bridge/declarative_frontend/jsview/js_utils.h"
 #include "bridge/declarative_frontend/jsview/js_view_abstract.h"
+#include "bridge/declarative_frontend/jsview/js_view_common_def.h"
 #include "bridge/declarative_frontend/jsview/models/span_model_impl.h"
 #include "bridge/declarative_frontend/jsview/models/text_model_impl.h"
-#include "bridge/declarative_frontend/jsview/js_view_common_def.h"
 #ifndef NG_BUILD
 #include "bridge/declarative_frontend/view_stack_processor.h"
 #endif
@@ -50,23 +50,22 @@ namespace OHOS::Ace {
 std::unique_ptr<SpanModel> SpanModel::instance_ = nullptr;
 std::mutex SpanModel::mutex_;
 
-SpanModel* SpanModel::GetInstance()
-{
+SpanModel *SpanModel::GetInstance() {
+  if (!instance_) {
+    std::lock_guard<std::mutex> lock(mutex_);
     if (!instance_) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (!instance_) {
 #ifdef NG_BUILD
-            instance_.reset(new NG::SpanModelNG());
+      instance_.reset(new NG::SpanModelNG());
 #else
-            if (Container::IsCurrentUseNewPipeline()) {
-                instance_.reset(new NG::SpanModelNG());
-            } else {
-                instance_.reset(new Framework::SpanModelImpl());
-            }
+      if (Container::IsCurrentUseNewPipeline()) {
+        instance_.reset(new NG::SpanModelNG());
+      } else {
+        instance_.reset(new Framework::SpanModelImpl());
+      }
 #endif
-        }
     }
-    return instance_.get();
+  }
+  return instance_.get();
 }
 
 } // namespace OHOS::Ace
@@ -74,281 +73,285 @@ SpanModel* SpanModel::GetInstance()
 namespace OHOS::Ace::Framework {
 namespace {
 
-const std::vector<FontStyle> FONT_STYLES = { FontStyle::NORMAL, FontStyle::ITALIC };
-const std::vector<TextCase> TEXT_CASES = { TextCase::NORMAL, TextCase::LOWERCASE, TextCase::UPPERCASE };
-constexpr TextDecorationStyle DEFAULT_TEXT_DECORATION_STYLE = TextDecorationStyle::SOLID;
+const std::vector<FontStyle> FONT_STYLES = {FontStyle::NORMAL,
+                                            FontStyle::ITALIC};
+const std::vector<TextCase> TEXT_CASES = {TextCase::NORMAL, TextCase::LOWERCASE,
+                                          TextCase::UPPERCASE};
+constexpr TextDecorationStyle DEFAULT_TEXT_DECORATION_STYLE =
+    TextDecorationStyle::SOLID;
 
 } // namespace
 
-void JSSpan::SetFont(const JSCallbackInfo& info)
-{
-    Font font;
-    JSText::GetFontInfo(info, font);
-    SpanModel::GetInstance()->SetFont(font);
+void JSSpan::SetFont(const JSCallbackInfo &info) {
+  Font font;
+  JSText::GetFontInfo(info, font);
+  SpanModel::GetInstance()->SetFont(font);
 }
 
-void JSSpan::SetFontSize(const JSCallbackInfo& info)
-{
-    if (info.Length() < 1) {
-        return;
-    }
-    CalcDimension fontSize;
-    if (!ParseJsDimensionFpNG(info[0], fontSize, false) || fontSize.IsNegative()) {
-        auto pipelineContext = PipelineBase::GetCurrentContext();
-        CHECK_NULL_VOID(pipelineContext);
-        auto theme = pipelineContext->GetTheme<TextTheme>();
-        CHECK_NULL_VOID(theme);
-        fontSize = theme->GetTextStyle().GetFontSize();
-        SpanModel::GetInstance()->SetFontSize(fontSize);
-        return;
-    }
-
+void JSSpan::SetFontSize(const JSCallbackInfo &info) {
+  if (info.Length() < 1) {
+    return;
+  }
+  CalcDimension fontSize;
+  if (!ParseJsDimensionFpNG(info[0], fontSize, false) ||
+      fontSize.IsNegative()) {
+    auto pipelineContext = PipelineBase::GetCurrentContext();
+    CHECK_NULL_VOID(pipelineContext);
+    auto theme = pipelineContext->GetTheme<TextTheme>();
+    CHECK_NULL_VOID(theme);
+    fontSize = theme->GetTextStyle().GetFontSize();
     SpanModel::GetInstance()->SetFontSize(fontSize);
+    return;
+  }
+
+  SpanModel::GetInstance()->SetFontSize(fontSize);
 }
 
-void JSSpan::SetFontWeight(const std::string& value)
-{
-    SpanModel::GetInstance()->SetFontWeight(ConvertStrToFontWeight(value));
+void JSSpan::SetFontWeight(const std::string &value) {
+  SpanModel::GetInstance()->SetFontWeight(ConvertStrToFontWeight(value));
 }
 
-void JSSpan::SetTextColor(const JSCallbackInfo& info)
-{
-    Color textColor;
-    if (!ParseJsColor(info[0], textColor)) {
-        auto pipelineContext = PipelineBase::GetCurrentContext();
-        CHECK_NULL_VOID(pipelineContext);
-        auto theme = pipelineContext->GetTheme<TextTheme>();
-        CHECK_NULL_VOID(theme);
-        textColor = theme->GetTextStyle().GetTextColor();
-    }
-    SpanModel::GetInstance()->SetTextColor(textColor);
+void JSSpan::SetTextColor(const JSCallbackInfo &info) {
+  Color textColor;
+  if (!ParseJsColor(info[0], textColor)) {
+    auto pipelineContext = PipelineBase::GetCurrentContext();
+    CHECK_NULL_VOID(pipelineContext);
+    auto theme = pipelineContext->GetTheme<TextTheme>();
+    CHECK_NULL_VOID(theme);
+    textColor = theme->GetTextStyle().GetTextColor();
+  }
+  SpanModel::GetInstance()->SetTextColor(textColor);
 }
 
-void JSSpan::SetFontStyle(int32_t value)
-{
-    if (value >= 0 && value < static_cast<int32_t>(FONT_STYLES.size())) {
-        auto style = FONT_STYLES[value];
-        SpanModel::GetInstance()->SetItalicFontStyle(style);
-    }
+void JSSpan::SetFontStyle(int32_t value) {
+  if (value >= 0 && value < static_cast<int32_t>(FONT_STYLES.size())) {
+    auto style = FONT_STYLES[value];
+    SpanModel::GetInstance()->SetItalicFontStyle(style);
+  }
 }
 
-void JSSpan::SetFontFamily(const JSCallbackInfo& info)
-{
-    if (info.Length() < 1) {
-        return;
-    }
-    std::vector<std::string> fontFamilies;
-    if (!ParseJsFontFamilies(info[0], fontFamilies)) {
-        return;
-    }
-    SpanModel::GetInstance()->SetFontFamily(fontFamilies);
+void JSSpan::SetFontFamily(const JSCallbackInfo &info) {
+  if (info.Length() < 1) {
+    return;
+  }
+  std::vector<std::string> fontFamilies;
+  if (!ParseJsFontFamilies(info[0], fontFamilies)) {
+    return;
+  }
+  SpanModel::GetInstance()->SetFontFamily(fontFamilies);
 }
 
-void JSSpan::SetLetterSpacing(const JSCallbackInfo& info)
-{
-    if (info.Length() < 1) {
-        return;
-    }
-    CalcDimension value;
-    if (!ParseJsDimensionFpNG(info[0], value, false)) {
-        value.Reset();
-        SpanModel::GetInstance()->SetLetterSpacing(value);
-        return;
-    }
-    SpanModel::GetInstance()->SetLetterSpacing(value);
-}
-
-void JSSpan::SetBaselineOffset(const JSCallbackInfo& info)
-{
-    if (info.Length() < 1) {
-        return;
-    }
-    NG::CalcLength value;
-    if (ConvertFromJSValueNG(info[0], value) &&
-        value.GetDimensionContainsNegative().Unit() != DimensionUnit::PERCENT) {
-        SpanModel::GetInstance()->SetBaselineOffset(value.GetDimensionContainsNegative());
-        return;
-    }
+void JSSpan::SetLetterSpacing(const JSCallbackInfo &info) {
+  if (info.Length() < 1) {
+    return;
+  }
+  CalcDimension value;
+  if (!ParseJsDimensionFpNG(info[0], value, false)) {
     value.Reset();
-    SpanModel::GetInstance()->SetBaselineOffset(value.GetDimensionContainsNegative());
+    SpanModel::GetInstance()->SetLetterSpacing(value);
+    return;
+  }
+  SpanModel::GetInstance()->SetLetterSpacing(value);
 }
 
-void JSSpan::SetTextCase(int32_t value)
-{
-    if (value >= 0 && value < static_cast<int32_t>(TEXT_CASES.size())) {
-        auto textCase = TEXT_CASES[value];
-        SpanModel::GetInstance()->SetTextCase(textCase);
-    }
+void JSSpan::SetBaselineOffset(const JSCallbackInfo &info) {
+  if (info.Length() < 1) {
+    return;
+  }
+  NG::CalcLength value;
+  if (ConvertFromJSValueNG(info[0], value) &&
+      value.GetDimensionContainsNegative().Unit() != DimensionUnit::PERCENT) {
+    SpanModel::GetInstance()->SetBaselineOffset(
+        value.GetDimensionContainsNegative());
+    return;
+  }
+  value.Reset();
+  SpanModel::GetInstance()->SetBaselineOffset(
+      value.GetDimensionContainsNegative());
 }
 
-void JSSpan::SetDecoration(const JSCallbackInfo& info)
-{
-    if (info[0]->IsUndefined()) {
-        SpanModel::GetInstance()->SetTextDecoration(TextDecoration::NONE);
-        return;
-    }
-    if (!info[0]->IsObject()) {
-        return;
-    }
-    JSRef<JSObject> obj = JSRef<JSObject>::Cast(info[0]);
-    JSRef<JSVal> typeValue = obj->GetProperty("type");
-    JSRef<JSVal> colorValue = obj->GetProperty("color");
-    JSRef<JSVal> styleValue = obj->GetProperty("style");
-
-    std::optional<TextDecoration> textDecoration;
-    if (typeValue->IsNumber()) {
-        textDecoration = static_cast<TextDecoration>(typeValue->ToNumber<int32_t>());
-    } else {
-        auto theme = GetTheme<TextTheme>();
-        CHECK_NULL_VOID(theme);
-        textDecoration = theme->GetTextStyle().GetTextDecoration();
-    }
-    std::optional<TextDecorationStyle> textDecorationStyle;
-    if (styleValue->IsNumber()) {
-        textDecorationStyle = static_cast<TextDecorationStyle>(styleValue->ToNumber<int32_t>());
-    } else {
-        textDecorationStyle = DEFAULT_TEXT_DECORATION_STYLE;
-    }
-    std::optional<Color> colorVal;
-    Color result;
-    if (ParseJsColor(colorValue, result)) {
-        colorVal = result;
-    } else {
-        auto theme = GetTheme<TextTheme>();
-        CHECK_NULL_VOID(theme);
-        if (SystemProperties::GetColorMode() == ColorMode::DARK) {
-            colorVal = theme->GetTextStyle().GetTextColor();
-        } else {
-            colorVal = Color::BLACK;
-        }
-    }
-    SpanModel::GetInstance()->SetTextDecoration(textDecoration.value());
-    SpanModel::GetInstance()->SetTextDecorationColor(colorVal.value());
-    if (textDecorationStyle) {
-        SpanModel::GetInstance()->SetTextDecorationStyle(textDecorationStyle.value());
-    }
+void JSSpan::SetTextCase(int32_t value) {
+  if (value >= 0 && value < static_cast<int32_t>(TEXT_CASES.size())) {
+    auto textCase = TEXT_CASES[value];
+    SpanModel::GetInstance()->SetTextCase(textCase);
+  }
 }
 
-void JSSpan::JsOnClick(const JSCallbackInfo& info)
-{
-    if (Container::IsCurrentUseNewPipeline()) {
-        if (info[0]->IsUndefined() && IsDisableEventVersion()) {
-            SpanModel::GetInstance()->ClearOnClick();
-            return;
-        }
-        if (!info[0]->IsFunction()) {
-            return;
-        }
-        auto jsOnClickFunc = AceType::MakeRefPtr<JsClickFunction>(JSRef<JSFunc>::Cast(info[0]));
-        auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
-        auto onClick = [execCtx = info.GetExecutionContext(), func = jsOnClickFunc, node = targetNode](
-                           BaseEventInfo* info) {
-            auto* clickInfo = TypeInfoHelper::DynamicCast<GestureEvent>(info);
-            JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
-            ACE_SCORING_EVENT("onClick");
-            PipelineContext::SetCallBackNode(node);
-            func->Execute(*clickInfo);
+void JSSpan::SetDecoration(const JSCallbackInfo &info) {
+  if (info[0]->IsUndefined()) {
+    SpanModel::GetInstance()->SetTextDecoration(TextDecoration::NONE);
+    return;
+  }
+  if (!info[0]->IsObject()) {
+    return;
+  }
+  JSRef<JSObject> obj = JSRef<JSObject>::Cast(info[0]);
+  JSRef<JSVal> typeValue = obj->GetProperty("type");
+  JSRef<JSVal> colorValue = obj->GetProperty("color");
+  JSRef<JSVal> styleValue = obj->GetProperty("style");
+
+  std::optional<TextDecoration> textDecoration;
+  if (typeValue->IsNumber()) {
+    textDecoration =
+        static_cast<TextDecoration>(typeValue->ToNumber<int32_t>());
+  } else {
+    auto theme = GetTheme<TextTheme>();
+    CHECK_NULL_VOID(theme);
+    textDecoration = theme->GetTextStyle().GetTextDecoration();
+  }
+  std::optional<TextDecorationStyle> textDecorationStyle;
+  if (styleValue->IsNumber()) {
+    textDecorationStyle =
+        static_cast<TextDecorationStyle>(styleValue->ToNumber<int32_t>());
+  } else {
+    textDecorationStyle = DEFAULT_TEXT_DECORATION_STYLE;
+  }
+  std::optional<Color> colorVal;
+  Color result;
+  if (ParseJsColor(colorValue, result)) {
+    colorVal = result;
+  } else {
+    auto theme = GetTheme<TextTheme>();
+    CHECK_NULL_VOID(theme);
+    if (SystemProperties::GetColorMode() == ColorMode::DARK) {
+      colorVal = theme->GetTextStyle().GetTextColor();
+    } else {
+      colorVal = Color::BLACK;
+    }
+  }
+  SpanModel::GetInstance()->SetTextDecoration(textDecoration.value());
+  SpanModel::GetInstance()->SetTextDecorationColor(colorVal.value());
+  if (textDecorationStyle) {
+    SpanModel::GetInstance()->SetTextDecorationStyle(
+        textDecorationStyle.value());
+  }
+}
+
+void JSSpan::JsOnClick(const JSCallbackInfo &info) {
+  if (Container::IsCurrentUseNewPipeline()) {
+    if (info[0]->IsUndefined() && IsDisableEventVersion()) {
+      SpanModel::GetInstance()->ClearOnClick();
+      return;
+    }
+    if (!info[0]->IsFunction()) {
+      return;
+    }
+    auto jsOnClickFunc =
+        AceType::MakeRefPtr<JsClickFunction>(JSRef<JSFunc>::Cast(info[0]));
+    auto targetNode = AceType::WeakClaim(
+        NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
+    auto onClick = [execCtx = info.GetExecutionContext(), func = jsOnClickFunc,
+                    node = targetNode](BaseEventInfo *info) {
+      auto *clickInfo = TypeInfoHelper::DynamicCast<GestureEvent>(info);
+      JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
+      ACE_SCORING_EVENT("onClick");
+      PipelineContext::SetCallBackNode(node);
+      func->Execute(*clickInfo);
 #if !defined(PREVIEW) && defined(OHOS_PLATFORM)
-            JSInteractableView::ReportClickEvent(node);
+      JSInteractableView::ReportClickEvent(node);
 #endif
-        };
-        SpanModel::GetInstance()->SetOnClick(std::move(onClick));
-        return;
-    }
+    };
+    SpanModel::GetInstance()->SetOnClick(std::move(onClick));
+    return;
+  }
 #ifndef NG_BUILD
-    if (info[0]->IsFunction()) {
-        auto inspector = ViewStackProcessor::GetInstance()->GetInspectorComposedComponent();
-        CHECK_NULL_VOID(inspector);
-        auto impl = inspector->GetInspectorFunctionImpl();
-        RefPtr<JsClickFunction> jsOnClickFunc = AceType::MakeRefPtr<JsClickFunction>(JSRef<JSFunc>::Cast(info[0]));
-        auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
-        auto clickFunc = [execCtx = info.GetExecutionContext(), func = std::move(jsOnClickFunc), impl,
-                             node = targetNode](const BaseEventInfo* info) {
-            JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
-            const auto* clickInfo = TypeInfoHelper::DynamicCast<ClickInfo>(info);
-            auto newInfo = *clickInfo;
-            if (impl) {
-                impl->UpdateEventInfo(newInfo);
-            }
-            ACE_SCORING_EVENT("Span.onClick");
-            PipelineContext::SetCallBackNode(node);
-            func->Execute(newInfo);
-        };
-        SpanModel::GetInstance()->SetOnClick(std::move(clickFunc));
-    }
+  if (info[0]->IsFunction()) {
+    auto inspector =
+        ViewStackProcessor::GetInstance()->GetInspectorComposedComponent();
+    CHECK_NULL_VOID(inspector);
+    auto impl = inspector->GetInspectorFunctionImpl();
+    RefPtr<JsClickFunction> jsOnClickFunc =
+        AceType::MakeRefPtr<JsClickFunction>(JSRef<JSFunc>::Cast(info[0]));
+    auto targetNode = AceType::WeakClaim(
+        NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
+    auto clickFunc = [execCtx = info.GetExecutionContext(),
+                      func = std::move(jsOnClickFunc), impl,
+                      node = targetNode](const BaseEventInfo *info) {
+      JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
+      const auto *clickInfo = TypeInfoHelper::DynamicCast<ClickInfo>(info);
+      auto newInfo = *clickInfo;
+      if (impl) {
+        impl->UpdateEventInfo(newInfo);
+      }
+      ACE_SCORING_EVENT("Span.onClick");
+      PipelineContext::SetCallBackNode(node);
+      func->Execute(newInfo);
+    };
+    SpanModel::GetInstance()->SetOnClick(std::move(clickFunc));
+  }
 #endif
 }
 
-void JSSpan::JsRemoteMessage(const JSCallbackInfo& info)
-{
+void JSSpan::JsRemoteMessage(const JSCallbackInfo &info) {
 #ifndef NG_BUILD
-    RemoteCallback remoteCallback;
-    JSInteractableView::JsRemoteMessage(info, remoteCallback);
-    EventMarker remoteMessageEventId(std::move(remoteCallback));
-    auto* stack = ViewStackProcessor::GetInstance();
-    auto textSpanComponent = AceType::DynamicCast<TextSpanComponent>(stack->GetMainComponent());
-    textSpanComponent->SetRemoteMessageEventId(remoteMessageEventId);
+  RemoteCallback remoteCallback;
+  JSInteractableView::JsRemoteMessage(info, remoteCallback);
+  EventMarker remoteMessageEventId(std::move(remoteCallback));
+  auto *stack = ViewStackProcessor::GetInstance();
+  auto textSpanComponent =
+      AceType::DynamicCast<TextSpanComponent>(stack->GetMainComponent());
+  textSpanComponent->SetRemoteMessageEventId(remoteMessageEventId);
 #endif
 }
 
-void JSSpan::SetLineHeight(const JSCallbackInfo& info)
-{
-    CalcDimension value;
-    if (!ParseJsDimensionFpNG(info[0], value)) {
-        value.Reset();
-        SpanModel::GetInstance()->SetLineHeight(value);
-        return;
-    }
-    if (value.IsNegative()) {
-        value.Reset();
-    }
+void JSSpan::SetLineHeight(const JSCallbackInfo &info) {
+  CalcDimension value;
+  if (!ParseJsDimensionFpNG(info[0], value)) {
+    value.Reset();
     SpanModel::GetInstance()->SetLineHeight(value);
+    return;
+  }
+  if (value.IsNegative()) {
+    value.Reset();
+  }
+  SpanModel::GetInstance()->SetLineHeight(value);
 }
 
-void JSSpan::SetTextShadow(const JSCallbackInfo& info)
-{
-    if (info.Length() < 1) {
-        return;
-    }
-    std::vector<Shadow> shadows;
-    ParseTextShadowFromShadowObject(info[0], shadows);
-    SpanModel::GetInstance()->SetTextShadow(shadows);
+void JSSpan::SetTextShadow(const JSCallbackInfo &info) {
+  if (info.Length() < 1) {
+    return;
+  }
+  std::vector<Shadow> shadows;
+  ParseTextShadowFromShadowObject(info[0], shadows);
+  SpanModel::GetInstance()->SetTextShadow(shadows);
 }
 
-void JSSpan::JSBind(BindingTarget globalObj)
-{
-    JSClass<JSSpan>::Declare("Span");
-    MethodOptions opt = MethodOptions::NONE;
-    JSClass<JSSpan>::StaticMethod("create", &JSSpan::Create, opt);
-    JSClass<JSSpan>::StaticMethod("font", &JSSpan::SetFont, opt);
-    JSClass<JSSpan>::StaticMethod("fontColor", &JSSpan::SetTextColor, opt);
-    JSClass<JSSpan>::StaticMethod("fontSize", &JSSpan::SetFontSize, opt);
-    JSClass<JSSpan>::StaticMethod("fontWeight", &JSSpan::SetFontWeight, opt);
-    JSClass<JSSpan>::StaticMethod("fontStyle", &JSSpan::SetFontStyle, opt);
-    JSClass<JSSpan>::StaticMethod("fontFamily", &JSSpan::SetFontFamily, opt);
-    JSClass<JSSpan>::StaticMethod("letterSpacing", &JSSpan::SetLetterSpacing, opt);
-    JSClass<JSSpan>::StaticMethod("baselineOffset", &JSSpan::SetBaselineOffset, opt);
-    JSClass<JSSpan>::StaticMethod("textCase", &JSSpan::SetTextCase, opt);
-    JSClass<JSSpan>::StaticMethod("textShadow", &JSSpan::SetTextShadow, opt);
-    JSClass<JSSpan>::StaticMethod("decoration", &JSSpan::SetDecoration);
-    JSClass<JSSpan>::StaticMethod("onTouch", &JSInteractableView::JsOnTouch);
-    JSClass<JSSpan>::StaticMethod("onHover", &JSInteractableView::JsOnHover);
-    JSClass<JSSpan>::StaticMethod("onKeyEvent", &JSInteractableView::JsOnKey);
-    JSClass<JSSpan>::StaticMethod("onDeleteEvent", &JSInteractableView::JsOnDelete);
-    JSClass<JSSpan>::StaticMethod("remoteMessage", &JSSpan::JsRemoteMessage);
-    JSClass<JSSpan>::StaticMethod("onClick", &JSSpan::JsOnClick);
-    JSClass<JSSpan>::StaticMethod("lineHeight", &JSSpan::SetLineHeight, opt);
-    JSClass<JSSpan>::StaticMethod("textBackgroundStyle", &JSContainerSpan::SetTextBackgroundStyle, opt);
-    JSClass<JSSpan>::InheritAndBind<JSContainerBase>(globalObj);
+void JSSpan::JSBind(BindingTarget globalObj) {
+  JSClass<JSSpan>::Declare("Span");
+  MethodOptions opt = MethodOptions::NONE;
+  JSClass<JSSpan>::StaticMethod("create", &JSSpan::Create, opt);
+  JSClass<JSSpan>::StaticMethod("font", &JSSpan::SetFont, opt);
+  JSClass<JSSpan>::StaticMethod("fontColor", &JSSpan::SetTextColor, opt);
+  JSClass<JSSpan>::StaticMethod("fontSize", &JSSpan::SetFontSize, opt);
+  JSClass<JSSpan>::StaticMethod("fontWeight", &JSSpan::SetFontWeight, opt);
+  JSClass<JSSpan>::StaticMethod("fontStyle", &JSSpan::SetFontStyle, opt);
+  JSClass<JSSpan>::StaticMethod("fontFamily", &JSSpan::SetFontFamily, opt);
+  JSClass<JSSpan>::StaticMethod("letterSpacing", &JSSpan::SetLetterSpacing,
+                                opt);
+  JSClass<JSSpan>::StaticMethod("baselineOffset", &JSSpan::SetBaselineOffset,
+                                opt);
+  JSClass<JSSpan>::StaticMethod("textCase", &JSSpan::SetTextCase, opt);
+  JSClass<JSSpan>::StaticMethod("textShadow", &JSSpan::SetTextShadow, opt);
+  JSClass<JSSpan>::StaticMethod("decoration", &JSSpan::SetDecoration);
+  JSClass<JSSpan>::StaticMethod("onTouch", &JSInteractableView::JsOnTouch);
+  JSClass<JSSpan>::StaticMethod("onHover", &JSInteractableView::JsOnHover);
+  JSClass<JSSpan>::StaticMethod("onKeyEvent", &JSInteractableView::JsOnKey);
+  JSClass<JSSpan>::StaticMethod("onDeleteEvent",
+                                &JSInteractableView::JsOnDelete);
+  JSClass<JSSpan>::StaticMethod("remoteMessage", &JSSpan::JsRemoteMessage);
+  JSClass<JSSpan>::StaticMethod("onClick", &JSSpan::JsOnClick);
+  JSClass<JSSpan>::StaticMethod("lineHeight", &JSSpan::SetLineHeight, opt);
+  JSClass<JSSpan>::StaticMethod("textBackgroundStyle",
+                                &JSContainerSpan::SetTextBackgroundStyle, opt);
+  JSClass<JSSpan>::InheritAndBind<JSContainerBase>(globalObj);
 }
 
-void JSSpan::Create(const JSCallbackInfo& info)
-{
-    std::string label;
-    if (info.Length() > 0) {
-        ParseJsString(info[0], label);
-    }
-    SpanModel::GetInstance()->Create(label);
+void JSSpan::Create(const JSCallbackInfo &info) {
+  std::string label;
+  if (info.Length() > 0) {
+    ParseJsString(info[0], label);
+  }
+  SpanModel::GetInstance()->Create(label);
 }
 
 } // namespace OHOS::Ace::Framework

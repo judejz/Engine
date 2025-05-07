@@ -16,104 +16,95 @@
 #ifndef RENDER_SERVICE_BASE_COMMON_RS_DETECTOR_H
 #define RENDER_SERVICE_BASE_COMMON_RS_DETECTOR_H
 
+#include "base/hiviewdfx/hisysevent/interfaces/native/innerkits/hisysevent/include/hisysevent.h"
+#include "rs_log.h"
+#include <atomic>
 #include <map>
 #include <memory>
-#include <atomic>
-#include "rs_log.h"
-#include "base/hiviewdfx/hisysevent/interfaces/native/innerkits/hisysevent/include/hisysevent.h"
 
 namespace OHOS {
 namespace Rosen {
 struct RSSysEventMsg final {
-    std::string stringId;
-    std::string msg;
-    OHOS::HiviewDFX::HiSysEvent::EventType eventType;
-    int32_t pid;
-    int32_t uid;
-    std::string bundleName;
-    std::string abilityName;
+  std::string stringId;
+  std::string msg;
+  OHOS::HiviewDFX::HiSysEvent::EventType eventType;
+  int32_t pid;
+  int32_t uid;
+  std::string bundleName;
+  std::string abilityName;
 };
 
 class RSEventTimer final {
 public:
-    ~RSEventTimer() = default;
-    static uint64_t GetSysTimeMs();
+  ~RSEventTimer() = default;
+  static uint64_t GetSysTimeMs();
+
 private:
-    RSEventTimer() = default;
+  RSEventTimer() = default;
 };
 
 class RSBaseEventDetector {
 public:
-    using EventReportCallback = std::function<void(const RSSysEventMsg&)>;
-    static std::shared_ptr<RSBaseEventDetector> CreateRSTimeOutDetector(int timeOutThresholdMs,
-    std::string detectorStringId);
-    virtual ~RSBaseEventDetector()
-    {
-        ClearParamList();
-        RS_LOGD("RSBaseEventDetector::~RSBaseEventDetector finish");
-    }
+  using EventReportCallback = std::function<void(const RSSysEventMsg &)>;
+  static std::shared_ptr<RSBaseEventDetector>
+  CreateRSTimeOutDetector(int timeOutThresholdMs, std::string detectorStringId);
+  virtual ~RSBaseEventDetector() {
+    ClearParamList();
+    RS_LOGD("RSBaseEventDetector::~RSBaseEventDetector finish");
+  }
 
-    std::string GetStringId()
-    {
-        return stringId_;
-    }
+  std::string GetStringId() { return stringId_; }
 
-    const std::map<std::string, std::string>& GetParamList()
-    {
-        return paramList_;
-    }
-	
-    void AddEventReportCallback(const EventReportCallback& callback)
-    {
-        eventCallback_ = callback;
-    }
+  const std::map<std::string, std::string> &GetParamList() {
+    return paramList_;
+  }
 
-    virtual void SetParam(const std::string& key, const std::string& value) = 0;
-    virtual void SetLoopStartTag() = 0;
-    virtual void SetLoopFinishTag(
-        int32_t focusAppPid, int32_t focusAppUid,
-        std::string& focusAppBundleName, std::string& focusAppAbilityName) = 0;
+  void AddEventReportCallback(const EventReportCallback &callback) {
+    eventCallback_ = callback;
+  }
+
+  virtual void SetParam(const std::string &key, const std::string &value) = 0;
+  virtual void SetLoopStartTag() = 0;
+  virtual void SetLoopFinishTag(int32_t focusAppPid, int32_t focusAppUid,
+                                std::string &focusAppBundleName,
+                                std::string &focusAppAbilityName) = 0;
 
 protected:
-    RSBaseEventDetector() = default;
-    RSBaseEventDetector(std::string stringId)
-    {
-        stringId_ = stringId;
-    }
-    
-    void ClearParamList()
-    {
-        paramList_.clear();
-        std::map<std::string, std::string> tempParamList;
-        paramList_.swap(tempParamList);
-        RS_LOGD("RSBaseEventDetector::ClearParamList finish");
-    }
+  RSBaseEventDetector() = default;
+  RSBaseEventDetector(std::string stringId) { stringId_ = stringId; }
 
-    std::map<std::string, std::string> paramList_; // key: paramName
-    std::string stringId_;
-    EventReportCallback eventCallback_;
-    int32_t focusAppPid_ = -1;
-    int32_t focusAppUid_ = -1;
-    std::string focusAppBundleName_ = "";
-    std::string focusAppAbilityName_ = "";
+  void ClearParamList() {
+    paramList_.clear();
+    std::map<std::string, std::string> tempParamList;
+    paramList_.swap(tempParamList);
+    RS_LOGD("RSBaseEventDetector::ClearParamList finish");
+  }
+
+  std::map<std::string, std::string> paramList_; // key: paramName
+  std::string stringId_;
+  EventReportCallback eventCallback_;
+  int32_t focusAppPid_ = -1;
+  int32_t focusAppUid_ = -1;
+  std::string focusAppBundleName_ = "";
+  std::string focusAppAbilityName_ = "";
 };
-
 
 class RSTimeOutDetector : public RSBaseEventDetector {
 public:
-    RSTimeOutDetector(int timeOutThresholdMs, std::string detectorStringId);
-    ~RSTimeOutDetector() = default;
-    void SetParam(const std::string& key, const std::string& value) override;
-    void SetLoopStartTag() override;
-    void SetLoopFinishTag(
-        int32_t focusAppPid, int32_t focusAppUid,
-        std::string& focusAppBundleName, std::string& focusAppAbilityName) override;
+  RSTimeOutDetector(int timeOutThresholdMs, std::string detectorStringId);
+  ~RSTimeOutDetector() = default;
+  void SetParam(const std::string &key, const std::string &value) override;
+  void SetLoopStartTag() override;
+  void SetLoopFinishTag(int32_t focusAppPid, int32_t focusAppUid,
+                        std::string &focusAppBundleName,
+                        std::string &focusAppAbilityName) override;
+
 private:
-    void EventReport(uint64_t costTimeMs);
-    int timeOutThresholdMs_ = INT_MAX; // default: No Detector
-    std::atomic_uint64_t startTimeStampMs_ = 0;
+  void EventReport(uint64_t costTimeMs);
+  int timeOutThresholdMs_ = INT_MAX; // default: No Detector
+  std::atomic_uint64_t startTimeStampMs_ = 0;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 
 #endif // RENDER_SERVICE_BASE_COMMON_RS_DETECTOR_H

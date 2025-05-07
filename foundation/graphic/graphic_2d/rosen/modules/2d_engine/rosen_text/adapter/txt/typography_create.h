@@ -25,16 +25,17 @@ namespace Rosen {
 namespace AdapterTxt {
 class TypographyCreate : public ::OHOS::Rosen::TypographyCreate {
 public:
-    TypographyCreate(const TypographyStyle& style, std::shared_ptr<FontCollection> collection);
-    void PushStyle(const TextStyle& style) override;
-    void PopStyle() override;
-    void AppendText(const std::u16string& text) override;
-    void AppendPlaceholder(const PlaceholderSpan& span) override;
-    std::unique_ptr<Typography> CreateTypography() override;
-    void AppendSymbol(const uint32_t& symbolId) override;
+  TypographyCreate(const TypographyStyle &style,
+                   std::shared_ptr<FontCollection> collection);
+  void PushStyle(const TextStyle &style) override;
+  void PopStyle() override;
+  void AppendText(const std::u16string &text) override;
+  void AppendPlaceholder(const PlaceholderSpan &span) override;
+  std::unique_ptr<Typography> CreateTypography() override;
+  void AppendSymbol(const uint32_t &symbolId) override;
 
 private:
-    std::unique_ptr<txt::ParagraphBuilder> builder_ = nullptr;
+  std::unique_ptr<txt::ParagraphBuilder> builder_ = nullptr;
 };
 } // namespace AdapterTxt
 } // namespace Rosen

@@ -19,9 +19,9 @@
 #include "include/core/SkColorSpace.h"
 #include "include/core/SkImageInfo.h"
 #include "include/core/SkSurface.h"
-#include "include/gpu/gl/GrGLInterface.h"
 #include "include/gpu/GrBackendSurface.h"
 #include "include/gpu/GrContextOptions.h"
+#include "include/gpu/gl/GrGLInterface.h"
 
 #if defined(USE_CANVASKIT0310_SKIA) || defined(NEW_SKIA)
 #include "include/gpu/GrDirectContext.h"
@@ -29,52 +29,49 @@
 #include "include/gpu/GrContext.h"
 #endif
 
-#include "interface_render_backend.h"
-#include "egl_manager.h"
 #include "draw/surface.h"
+#include "egl_manager.h"
 #include "image/gpu_context.h"
+#include "interface_render_backend.h"
 
 namespace OHOS {
 namespace Rosen {
 class GLESRenderBackend : public IRenderBackend {
 public:
-    GLESRenderBackend() noexcept;
-    ~GLESRenderBackend() override;
-    void InitDrawContext() override;
-    void MakeCurrent() override;
-    void SwapBuffers() override;
-    void* CreateSurface(void* window) override;
-    void SetDamageRegion(int32_t left, int32_t top, int32_t width, int32_t height) override;
+  GLESRenderBackend() noexcept;
+  ~GLESRenderBackend() override;
+  void InitDrawContext() override;
+  void MakeCurrent() override;
+  void SwapBuffers() override;
+  void *CreateSurface(void *window) override;
+  void SetDamageRegion(int32_t left, int32_t top, int32_t width,
+                       int32_t height) override;
 #if defined(USE_CANVASKIT0310_SKIA) || defined(NEW_SKIA)
-    GrDirectContext* GetGrContext() const
-    {
-        return grContext_.get();
-    }
+  GrDirectContext *GetGrContext() const { return grContext_.get(); }
 #else
-    GrContext* GetGrContext() const
-    {
-        return grContext_.get();
-    }
+  GrContext *GetGrContext() const { return grContext_.get(); }
 #endif
-    bool SetUpGrContext();
-    bool SetUpDrContext();
-    void Destroy() override;
-    void RenderFrame() override;
-    SkCanvas* AcquireSkCanvas(std::unique_ptr<SurfaceFrame>& frame) override;
-    Drawing::Canvas* AcquireDrCanvas(std::unique_ptr<SurfaceFrame>& frame) override;
-private:
-    EGLManager* eglManager_ = nullptr;
-#if defined(USE_CANVASKIT0310_SKIA) || defined(NEW_SKIA)
-    sk_sp<GrDirectContext> grContext_ = nullptr;
-#else
-    sk_sp<GrContext> grContext_ = nullptr;
-#endif
-    sk_sp<SkSurface> skSurface_ = nullptr;
-    SkSurface* pSkSurface_ = nullptr;
+  bool SetUpGrContext();
+  bool SetUpDrContext();
+  void Destroy() override;
+  void RenderFrame() override;
+  SkCanvas *AcquireSkCanvas(std::unique_ptr<SurfaceFrame> &frame) override;
+  Drawing::Canvas *
+  AcquireDrCanvas(std::unique_ptr<SurfaceFrame> &frame) override;
 
-    std::shared_ptr<Drawing::GPUContext> drGPUContext_ = nullptr;
-    std::shared_ptr<Drawing::Surface> drSurface_ = nullptr;
+private:
+  EGLManager *eglManager_ = nullptr;
+#if defined(USE_CANVASKIT0310_SKIA) || defined(NEW_SKIA)
+  sk_sp<GrDirectContext> grContext_ = nullptr;
+#else
+  sk_sp<GrContext> grContext_ = nullptr;
+#endif
+  sk_sp<SkSurface> skSurface_ = nullptr;
+  SkSurface *pSkSurface_ = nullptr;
+
+  std::shared_ptr<Drawing::GPUContext> drGPUContext_ = nullptr;
+  std::shared_ptr<Drawing::Surface> drSurface_ = nullptr;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif

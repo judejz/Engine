@@ -24,20 +24,30 @@ namespace OHOS::Plugin {
 using namespace OHOS::AudioStandard;
 class AudioCommonJni final {
 public:
-    AudioCommonJni() = delete;
-    ~AudioCommonJni() = delete;
-    static DeviceInfo GetDeviceInfo(jobject jDeviceInfo);
+  AudioCommonJni() = delete;
+  ~AudioCommonJni() = delete;
+  static DeviceInfo GetDeviceInfo(jobject jDeviceInfo);
 
 private:
-    static DeviceRole GetDeviceRole(JNIEnv* env, jclass jDeviceInfoCls, jobject jDeviceInfo);
-    static DeviceType GetDeviceType(JNIEnv* env, jclass jDeviceInfoCls, jobject jDeviceInfo);
-    static int32_t GetDeviceId(JNIEnv* env, jclass jDeviceInfoCls, jobject jDeviceInfo);
-    static std::string GetDeviceName(JNIEnv* env, jclass jDeviceInfoCls, jobject jDeviceInfo);
-    static std::string GetDeviceAddress(JNIEnv* env, jclass jDeviceInfoCls, jobject jDeviceInfo);
-    static std::set<AudioSamplingRate> GetDeviceSampleRates(JNIEnv* env, jclass jDeviceInfoCls, jobject jDeviceInfo);
-    static std::set<AudioChannel> GetDeviceAudioChannels(JNIEnv* env, jclass jDeviceInfoCls, jobject jDeviceInfo);
-    static int32_t GetDeviceChannelMask(JNIEnv* env, jclass jDeviceInfoCls, jobject jDeviceInfo);
-    static AudioEncodingType GetDeviceEncoding(JNIEnv* env, jclass jDeviceInfoCls, jobject jDeviceInfo);
+  static DeviceRole GetDeviceRole(JNIEnv *env, jclass jDeviceInfoCls,
+                                  jobject jDeviceInfo);
+  static DeviceType GetDeviceType(JNIEnv *env, jclass jDeviceInfoCls,
+                                  jobject jDeviceInfo);
+  static int32_t GetDeviceId(JNIEnv *env, jclass jDeviceInfoCls,
+                             jobject jDeviceInfo);
+  static std::string GetDeviceName(JNIEnv *env, jclass jDeviceInfoCls,
+                                   jobject jDeviceInfo);
+  static std::string GetDeviceAddress(JNIEnv *env, jclass jDeviceInfoCls,
+                                      jobject jDeviceInfo);
+  static std::set<AudioSamplingRate>
+  GetDeviceSampleRates(JNIEnv *env, jclass jDeviceInfoCls, jobject jDeviceInfo);
+  static std::set<AudioChannel> GetDeviceAudioChannels(JNIEnv *env,
+                                                       jclass jDeviceInfoCls,
+                                                       jobject jDeviceInfo);
+  static int32_t GetDeviceChannelMask(JNIEnv *env, jclass jDeviceInfoCls,
+                                      jobject jDeviceInfo);
+  static AudioEncodingType GetDeviceEncoding(JNIEnv *env, jclass jDeviceInfoCls,
+                                             jobject jDeviceInfo);
 };
 } // namespace OHOS::Plugin
 #endif // PLUGINS_MULTIMEDIA_AUDIO_ANDROID_AUDIO_COMMON_JNI_H

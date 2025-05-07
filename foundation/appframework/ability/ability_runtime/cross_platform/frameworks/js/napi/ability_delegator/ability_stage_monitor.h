@@ -24,20 +24,22 @@ namespace AbilityDelegatorJs {
 using namespace OHOS::AppExecFwk;
 class AbilityStageMonitor : public IAbilityStageMonitor {
 public:
-    /**
-     * A constructor used to create a AbilityStageMonitor instance with the input parameter passed.
-     *
-     * @param moduleName Indicates the specified module name.
-     * @param srcEntrance Indicates the abilityStage source path.
-     */
-    AbilityStageMonitor(const std::string &moduleName, const std::string &srcEntrance)
-        : IAbilityStageMonitor(moduleName, srcEntrance) {}
+  /**
+   * A constructor used to create a AbilityStageMonitor instance with the input
+   * parameter passed.
+   *
+   * @param moduleName Indicates the specified module name.
+   * @param srcEntrance Indicates the abilityStage source path.
+   */
+  AbilityStageMonitor(const std::string &moduleName,
+                      const std::string &srcEntrance)
+      : IAbilityStageMonitor(moduleName, srcEntrance) {}
 
-    /**
-     * Default deconstructor used to deconstruct.
-     */
-    ~AbilityStageMonitor() = default;
+  /**
+   * Default deconstructor used to deconstruct.
+   */
+  ~AbilityStageMonitor() = default;
 };
-}  // namespace AbilityDelegatorJs
-}  // namespace OHOS
-#endif  // OHOS_ABILITY_RUNTIME_ABILITY_STAGE_MONITOR_H
+} // namespace AbilityDelegatorJs
+} // namespace OHOS
+#endif // OHOS_ABILITY_RUNTIME_ABILITY_STAGE_MONITOR_H

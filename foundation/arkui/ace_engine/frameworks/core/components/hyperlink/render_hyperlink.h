@@ -27,44 +27,41 @@
 namespace OHOS::Ace {
 
 class RenderHyperlink : public RenderNode {
-    DECLARE_ACE_TYPE(RenderHyperlink, RenderNode);
+  DECLARE_ACE_TYPE(RenderHyperlink, RenderNode);
 
 public:
-    RenderHyperlink();
-    ~RenderHyperlink() override = default;
+  RenderHyperlink();
+  ~RenderHyperlink() override = default;
 
-    static RefPtr<RenderNode> Create();
+  static RefPtr<RenderNode> Create();
 
-    void Update(const RefPtr<Component>& component) override;
+  void Update(const RefPtr<Component> &component) override;
 
-    void PerformLayout() override;
+  void PerformLayout() override;
 
-    RefPtr<HyperlinkComponent> GetHyperlinkComponent() const
-    {
-        return hyperlinkComponent_;
-    }
-    const Color& GetColor() const
-    {
-        return color_;
-    }
+  RefPtr<HyperlinkComponent> GetHyperlinkComponent() const {
+    return hyperlinkComponent_;
+  }
+  const Color &GetColor() const { return color_; }
 
-    bool HandleMouseEvent(const MouseEvent& event) override;
-    void HandleMouseHoverEvent(MouseState mouseState) override;
+  bool HandleMouseEvent(const MouseEvent &event) override;
+  void HandleMouseHoverEvent(MouseState mouseState) override;
 
 private:
-    void OnTouchTestHit(
-        const Offset& coordinateOffset, const TouchRestrict& touchRestrict, TouchTestResult& result) override;
-    void Initialize();
-    void JumpToAddress();
-    void PerformAddress();
-    void SetChildMainColor(Color color);
-    void SetImageChildColor(const RefPtr<Component> node);
+  void OnTouchTestHit(const Offset &coordinateOffset,
+                      const TouchRestrict &touchRestrict,
+                      TouchTestResult &result) override;
+  void Initialize();
+  void JumpToAddress();
+  void PerformAddress();
+  void SetChildMainColor(Color color);
+  void SetImageChildColor(const RefPtr<Component> node);
 
-    RefPtr<ClickRecognizer> clickRecognizer_;
-    RefPtr<HyperlinkResources> hyperlinkResources_;
-    RefPtr<HyperlinkComponent> hyperlinkComponent_;
-    std::string address_;
-    Color color_ = Color::TRANSPARENT;
+  RefPtr<ClickRecognizer> clickRecognizer_;
+  RefPtr<HyperlinkResources> hyperlinkResources_;
+  RefPtr<HyperlinkComponent> hyperlinkComponent_;
+  std::string address_;
+  Color color_ = Color::TRANSPARENT;
 };
 
 } // namespace OHOS::Ace

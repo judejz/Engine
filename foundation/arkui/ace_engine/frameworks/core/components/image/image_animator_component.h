@@ -22,149 +22,119 @@
 
 namespace OHOS::Ace {
 
-using AnimatorFunc = std::function<void(const std::string& method)>;
+using AnimatorFunc = std::function<void(const std::string &method)>;
 using AnimatorGetStatusFunc = std::function<Animator::Status()>;
 
 class ImageAnimatorController : public virtual AceType {
-    DECLARE_ACE_TYPE(ImageAnimatorController, AceType);
+  DECLARE_ACE_TYPE(ImageAnimatorController, AceType);
 
 public:
-    void CallAnimationFunc(const std::string& method)
-    {
-        if (animatorFunc_) {
-            animatorFunc_(method);
-        }
+  void CallAnimationFunc(const std::string &method) {
+    if (animatorFunc_) {
+      animatorFunc_(method);
     }
+  }
 
-    void SetAnimationFunc(const AnimatorFunc& animatorFunc)
-    {
-        animatorFunc_ = animatorFunc;
-    }
+  void SetAnimationFunc(const AnimatorFunc &animatorFunc) {
+    animatorFunc_ = animatorFunc;
+  }
 
-    void SetAnimatorGetStatusFunc(const AnimatorGetStatusFunc& animatorGetStatusFunc)
-    {
-        animatorGetStatusFunc_ = animatorGetStatusFunc;
-    }
+  void
+  SetAnimatorGetStatusFunc(const AnimatorGetStatusFunc &animatorGetStatusFunc) {
+    animatorGetStatusFunc_ = animatorGetStatusFunc;
+  }
 
-    Animator::Status CallAnimatorGetStatusFunc()
-    {
-        if (animatorGetStatusFunc_) {
-            return animatorGetStatusFunc_();
-        }
-        return Animator::Status::IDLE;
+  Animator::Status CallAnimatorGetStatusFunc() {
+    if (animatorGetStatusFunc_) {
+      return animatorGetStatusFunc_();
     }
+    return Animator::Status::IDLE;
+  }
 
-    void SetStartEvent(const EventMarker& startEvent)
-    {
-        startEvent_ = startEvent;
-    }
+  void SetStartEvent(const EventMarker &startEvent) {
+    startEvent_ = startEvent;
+  }
 
-    const EventMarker& GetStartEvent() const
-    {
-        return startEvent_;
-    }
+  const EventMarker &GetStartEvent() const { return startEvent_; }
 
-    void SetStopEvent(const EventMarker& stopEvent)
-    {
-        stopEvent_ = stopEvent;
-    }
+  void SetStopEvent(const EventMarker &stopEvent) { stopEvent_ = stopEvent; }
 
-    const EventMarker& GetStopEvent() const
-    {
-        return stopEvent_;
-    }
+  const EventMarker &GetStopEvent() const { return stopEvent_; }
 
-    void SetPauseEvent(const EventMarker& pauseEvent)
-    {
-        pauseEvent_ = pauseEvent;
-    }
+  void SetPauseEvent(const EventMarker &pauseEvent) {
+    pauseEvent_ = pauseEvent;
+  }
 
-    const EventMarker& GetPauseEvent() const
-    {
-        return pauseEvent_;
-    }
+  const EventMarker &GetPauseEvent() const { return pauseEvent_; }
 
-    void SetResumeEvent(const EventMarker& resumeEvent)
-    {
-        resumeEvent_ = resumeEvent;
-    }
+  void SetResumeEvent(const EventMarker &resumeEvent) {
+    resumeEvent_ = resumeEvent;
+  }
 
-    const EventMarker& GetResumeEvent() const
-    {
-        return resumeEvent_;
-    }
+  const EventMarker &GetResumeEvent() const { return resumeEvent_; }
 
-    void SetRepeatEvent(const EventMarker& repeatEvent)
-    {
-        repeatEvent_ = repeatEvent;
-    }
+  void SetRepeatEvent(const EventMarker &repeatEvent) {
+    repeatEvent_ = repeatEvent;
+  }
 
-    const EventMarker& GetRepeatEvent() const
-    {
-        return repeatEvent_;
-    }
+  const EventMarker &GetRepeatEvent() const { return repeatEvent_; }
 
-    void SetCancelEvent(const EventMarker& cancelEvent)
-    {
-        cancelEvent_ = cancelEvent;
-    }
+  void SetCancelEvent(const EventMarker &cancelEvent) {
+    cancelEvent_ = cancelEvent;
+  }
 
-    const EventMarker& GetCancelEvent() const
-    {
-        return cancelEvent_;
-    }
+  const EventMarker &GetCancelEvent() const { return cancelEvent_; }
 
 private:
-    AnimatorFunc animatorFunc_;
-    AnimatorGetStatusFunc animatorGetStatusFunc_;
+  AnimatorFunc animatorFunc_;
+  AnimatorGetStatusFunc animatorGetStatusFunc_;
 
-    EventMarker startEvent_;
-    EventMarker stopEvent_;
-    EventMarker pauseEvent_;
-    EventMarker resumeEvent_;
-    EventMarker repeatEvent_;
-    EventMarker cancelEvent_;
+  EventMarker startEvent_;
+  EventMarker stopEvent_;
+  EventMarker pauseEvent_;
+  EventMarker resumeEvent_;
+  EventMarker repeatEvent_;
+  EventMarker cancelEvent_;
 };
 
 class ACE_EXPORT ImageAnimatorComponent : public ComposedComponent {
-    DECLARE_ACE_TYPE(ImageAnimatorComponent, ComposedComponent);
+  DECLARE_ACE_TYPE(ImageAnimatorComponent, ComposedComponent);
 
 public:
-    explicit ImageAnimatorComponent(const std::string& name);
-    ~ImageAnimatorComponent() override = default;
+  explicit ImageAnimatorComponent(const std::string &name);
+  ~ImageAnimatorComponent() override = default;
 
-    RefPtr<Element> CreateElement() override;
+  RefPtr<Element> CreateElement() override;
 
-    static ComposeId GenerateComponentId();
+  static ComposeId GenerateComponentId();
 
-    void SetFillMode(FillMode fillMode);
-    void SetIteration(int32_t iteration);
-    void SetDuration(int32_t duration);
-    void SetIsReverse(bool isReverse);
-    void SetIsFixedSize(bool isFixedSize);
-    void SetBorder(const Border& border);
-    void SetImageProperties(const std::vector<ImageProperties>& images);
-    void SetPreDecode(int32_t preDecode);
-    void SetStatus(Animator::Status status);
+  void SetFillMode(FillMode fillMode);
+  void SetIteration(int32_t iteration);
+  void SetDuration(int32_t duration);
+  void SetIsReverse(bool isReverse);
+  void SetIsFixedSize(bool isFixedSize);
+  void SetBorder(const Border &border);
+  void SetImageProperties(const std::vector<ImageProperties> &images);
+  void SetPreDecode(int32_t preDecode);
+  void SetStatus(Animator::Status status);
 
-    FillMode GetFillMode() const;
-    int32_t GetIteration() const;
-    int32_t GetDuration() const;
-    int32_t GetPreDecode() const;
-    bool GetIsReverse() const;
-    bool GetIsFixedSize() const;
-    const Border& GetBorder() const;
-    const std::vector<ImageProperties>& GetImageProperties() const;
-    Animator::Status GetStatus() const;
+  FillMode GetFillMode() const;
+  int32_t GetIteration() const;
+  int32_t GetDuration() const;
+  int32_t GetPreDecode() const;
+  bool GetIsReverse() const;
+  bool GetIsFixedSize() const;
+  const Border &GetBorder() const;
+  const std::vector<ImageProperties> &GetImageProperties() const;
+  Animator::Status GetStatus() const;
 
-    const RefPtr<ImageAnimatorController>& GetImageAnimatorController() const
-    {
-        return imageAnimatorController_;
-    }
+  const RefPtr<ImageAnimatorController> &GetImageAnimatorController() const {
+    return imageAnimatorController_;
+  }
 
 private:
-    RefPtr<ImageAnimatorDeclaration> declaration_;
-    RefPtr<ImageAnimatorController> imageAnimatorController_;
+  RefPtr<ImageAnimatorDeclaration> declaration_;
+  RefPtr<ImageAnimatorController> imageAnimatorController_;
 };
 
 } // namespace OHOS::Ace

@@ -27,10 +27,10 @@ namespace Rosen {
 namespace Drawing {
 class NativeDrawingTypefaceTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void NativeDrawingTypefaceTest::SetUpTestCase() {}
@@ -43,12 +43,12 @@ void NativeDrawingTypefaceTest::TearDown() {}
  * @tc.desc: Test OH_Drawing_TypefaceCreateFromFile
  * @tc.type: FUNC
  */
-HWTEST_F(NativeDrawingTypefaceTest, OH_Drawing_TypefaceCreateFromFile, TestSize.Level1)
-{
-    const char* path = "oom_score_adj";
-    ASSERT_TRUE(path != nullptr);
-    OH_Drawing_Typeface* typeface = OH_Drawing_TypefaceCreateFromFile(path, 0);
-    ASSERT_TRUE(typeface == nullptr);
+HWTEST_F(NativeDrawingTypefaceTest, OH_Drawing_TypefaceCreateFromFile,
+         TestSize.Level1) {
+  const char *path = "oom_score_adj";
+  ASSERT_TRUE(path != nullptr);
+  OH_Drawing_Typeface *typeface = OH_Drawing_TypefaceCreateFromFile(path, 0);
+  ASSERT_TRUE(typeface == nullptr);
 }
 
 /*
@@ -56,16 +56,18 @@ HWTEST_F(NativeDrawingTypefaceTest, OH_Drawing_TypefaceCreateFromFile, TestSize.
  * @tc.desc: Test OH_Drawing_TypefaceCreateFromFile
  * @tc.type: FUNC
  */
-HWTEST_F(NativeDrawingTypefaceTest, OH_Drawing_TypefaceCreateFromStream, TestSize.Level1)
-{
-    char testData[] = "Hello";
-    size_t length = sizeof(testData) - 1;
-    OH_Drawing_MemoryStream* memoryStream = OH_Drawing_MemoryStreamCreate(testData, length, false);
-    ASSERT_TRUE(memoryStream != nullptr);
-    OH_Drawing_Typeface* typeface = OH_Drawing_TypefaceCreateFromStream(memoryStream, 1);
-    OH_Drawing_TypefaceCreateFromStream(nullptr, 1);
-    EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
-    ASSERT_TRUE(typeface == nullptr);
+HWTEST_F(NativeDrawingTypefaceTest, OH_Drawing_TypefaceCreateFromStream,
+         TestSize.Level1) {
+  char testData[] = "Hello";
+  size_t length = sizeof(testData) - 1;
+  OH_Drawing_MemoryStream *memoryStream =
+      OH_Drawing_MemoryStreamCreate(testData, length, false);
+  ASSERT_TRUE(memoryStream != nullptr);
+  OH_Drawing_Typeface *typeface =
+      OH_Drawing_TypefaceCreateFromStream(memoryStream, 1);
+  OH_Drawing_TypefaceCreateFromStream(nullptr, 1);
+  EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
+  ASSERT_TRUE(typeface == nullptr);
 }
 
 /*
@@ -73,12 +75,12 @@ HWTEST_F(NativeDrawingTypefaceTest, OH_Drawing_TypefaceCreateFromStream, TestSiz
  * @tc.desc: Test OH_Drawing_TypefaceDestroy
  * @tc.type: FUNC
  */
-HWTEST_F(NativeDrawingTypefaceTest, OH_Drawing_TypefaceDestroy, TestSize.Level1)
-{
-    OH_Drawing_Typeface* typeface = OH_Drawing_TypefaceCreateDefault();
-    ASSERT_TRUE(typeface != nullptr);
-    OH_Drawing_TypefaceDestroy(typeface);
-    ASSERT_TRUE(typeface != nullptr);
+HWTEST_F(NativeDrawingTypefaceTest, OH_Drawing_TypefaceDestroy,
+         TestSize.Level1) {
+  OH_Drawing_Typeface *typeface = OH_Drawing_TypefaceCreateDefault();
+  ASSERT_TRUE(typeface != nullptr);
+  OH_Drawing_TypefaceDestroy(typeface);
+  ASSERT_TRUE(typeface != nullptr);
 }
 } // namespace Drawing
 } // namespace Rosen

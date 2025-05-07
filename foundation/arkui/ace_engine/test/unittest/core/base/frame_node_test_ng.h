@@ -27,14 +27,16 @@
 
 namespace OHOS::Ace::NG {
 namespace {
-const RefPtr<FrameNode> FRAME_NODE_PARENT =
-    FrameNode::CreateFrameNode("parent", 0, AceType::MakeRefPtr<Pattern>(), true);
-const RefPtr<FrameNode> FRAME_NODE = FrameNode::CreateFrameNode("one", 1, AceType::MakeRefPtr<Pattern>());
-const RefPtr<FrameNode> FRAME_NODE2 = FrameNode::CreateFrameNode("two", 2, AceType::MakeRefPtr<Pattern>());
-const RefPtr<FrameNode> FRAME_NODE3 =
-    FrameNode::CreateFrameNode("three", 3, AceType::MakeRefPtr<LinearLayoutPattern>(false));
-const RefPtr<FrameNode> FRAME_NODE_WEB_ETS_TAG =
-    FrameNode::CreateFrameNode(V2::WEB_ETS_TAG, 5, AceType::MakeRefPtr<LinearLayoutPattern>(false));
+const RefPtr<FrameNode> FRAME_NODE_PARENT = FrameNode::CreateFrameNode(
+    "parent", 0, AceType::MakeRefPtr<Pattern>(), true);
+const RefPtr<FrameNode> FRAME_NODE =
+    FrameNode::CreateFrameNode("one", 1, AceType::MakeRefPtr<Pattern>());
+const RefPtr<FrameNode> FRAME_NODE2 =
+    FrameNode::CreateFrameNode("two", 2, AceType::MakeRefPtr<Pattern>());
+const RefPtr<FrameNode> FRAME_NODE3 = FrameNode::CreateFrameNode(
+    "three", 3, AceType::MakeRefPtr<LinearLayoutPattern>(false));
+const RefPtr<FrameNode> FRAME_NODE_WEB_ETS_TAG = FrameNode::CreateFrameNode(
+    V2::WEB_ETS_TAG, 5, AceType::MakeRefPtr<LinearLayoutPattern>(false));
 std::string srcimages = "";
 
 const std::string NAME = "propertyName";
@@ -54,7 +56,7 @@ const SizeF CONTAINER_SIZE_SMALL(CONTAINER_WIDTH_SMALL, CONTAINER_HEIGHT);
 const float CONTAINER_WIDTH_ZERO = 0.0f;
 const SizeF CONTAINER_SIZE_ZERO(CONTAINER_WIDTH_ZERO, CONTAINER_WIDTH_ZERO);
 
-const OffsetF OFFSETF { 1.0, 1.0 };
+const OffsetF OFFSETF{1.0, 1.0};
 const float DEFAULT_X = 10;
 const float DEFAULT_Y = 10;
 
@@ -67,27 +69,23 @@ const InspectorFilter filter;
 } // namespace
 class FrameNodeTestNg : public testing::Test {
 public:
-    static void SetUpTestSuite();
-    static void TearDownTestSuite();
+  static void SetUpTestSuite();
+  static void TearDownTestSuite();
 };
 
 class TestNode : public UINode {
-    DECLARE_ACE_TYPE(TestNode, UINode);
+  DECLARE_ACE_TYPE(TestNode, UINode);
 
 public:
-    static RefPtr<TestNode> CreateTestNode(int32_t nodeId)
-    {
-        auto node = MakeRefPtr<TestNode>(nodeId);
-        return node;
-    }
+  static RefPtr<TestNode> CreateTestNode(int32_t nodeId) {
+    auto node = MakeRefPtr<TestNode>(nodeId);
+    return node;
+  }
 
-    bool IsAtomicNode() const override
-    {
-        return true;
-    }
+  bool IsAtomicNode() const override { return true; }
 
-    explicit TestNode(int32_t nodeId) : UINode("TestNode", nodeId) {}
-    ~TestNode() override = default;
+  explicit TestNode(int32_t nodeId) : UINode("TestNode", nodeId) {}
+  ~TestNode() override = default;
 };
 } // namespace OHOS::Ace::NG
 

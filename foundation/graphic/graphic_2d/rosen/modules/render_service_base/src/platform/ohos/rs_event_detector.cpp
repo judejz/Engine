@@ -17,79 +17,78 @@
 
 namespace OHOS {
 namespace Rosen {
-uint64_t RSEventTimer::GetSysTimeMs()
-{
-    auto now = std::chrono::steady_clock::now().time_since_epoch();
-    return std::chrono::duration_cast<std::chrono::milliseconds>(now).count();
+uint64_t RSEventTimer::GetSysTimeMs() {
+  auto now = std::chrono::steady_clock::now().time_since_epoch();
+  return std::chrono::duration_cast<std::chrono::milliseconds>(now).count();
 }
 
-std::shared_ptr<RSBaseEventDetector> RSBaseEventDetector::CreateRSTimeOutDetector(int timeOutThresholdMs,
-    std::string detectorStringId)
-{
-    std::shared_ptr<RSTimeOutDetector> eventPtr = std::make_shared<RSTimeOutDetector>(timeOutThresholdMs,
-    detectorStringId);
-    return  eventPtr;
+std::shared_ptr<RSBaseEventDetector>
+RSBaseEventDetector::CreateRSTimeOutDetector(int timeOutThresholdMs,
+                                             std::string detectorStringId) {
+  std::shared_ptr<RSTimeOutDetector> eventPtr =
+      std::make_shared<RSTimeOutDetector>(timeOutThresholdMs, detectorStringId);
+  return eventPtr;
 }
 
 RSTimeOutDetector::RSTimeOutDetector(int timeOutThresholdMs,
-    std::string detectorStringId) :RSBaseEventDetector(detectorStringId)
-{
-    RS_LOGD("RSTimeOutDetector ::RSTimeOutDetector timeOutThresholdMs is %{public}d ", timeOutThresholdMs);
-    timeOutThresholdMs_ = timeOutThresholdMs;
-    paramList_["timeOutThresholdMs"] = std::to_string(timeOutThresholdMs_);
+                                     std::string detectorStringId)
+    : RSBaseEventDetector(detectorStringId) {
+  RS_LOGD(
+      "RSTimeOutDetector ::RSTimeOutDetector timeOutThresholdMs is %{public}d ",
+      timeOutThresholdMs);
+  timeOutThresholdMs_ = timeOutThresholdMs;
+  paramList_["timeOutThresholdMs"] = std::to_string(timeOutThresholdMs_);
 }
 
-void RSTimeOutDetector::SetParam(const std::string& key, const std::string& value)
-{
-    if (paramList_.count(key) == 0) {
-        RS_LOGD("RSTimeOutDetector :: SetParam Invalid Key ");
-        return;
-    }
-    int valueInt = atoi(value.c_str());
-    if (valueInt <= 0 || valueInt > 1000000) { // 1000000Ms->1000s
-        RS_LOGD("RSTimeOutDetector :: SetParam Invalid Value ");
-        return;
-    }
-    timeOutThresholdMs_ = valueInt;
-    paramList_[key] = value;
+void RSTimeOutDetector::SetParam(const std::string &key,
+                                 const std::string &value) {
+  if (paramList_.count(key) == 0) {
+    RS_LOGD("RSTimeOutDetector :: SetParam Invalid Key ");
+    return;
+  }
+  int valueInt = atoi(value.c_str());
+  if (valueInt <= 0 || valueInt > 1000000) { // 1000000Ms->1000s
+    RS_LOGD("RSTimeOutDetector :: SetParam Invalid Value ");
+    return;
+  }
+  timeOutThresholdMs_ = valueInt;
+  paramList_[key] = value;
 }
 
-void RSTimeOutDetector::SetLoopStartTag()
-{
-    startTimeStampMs_ = RSEventTimer::GetSysTimeMs();
+void RSTimeOutDetector::SetLoopStartTag() {
+  startTimeStampMs_ = RSEventTimer::GetSysTimeMs();
 }
 
-void RSTimeOutDetector::SetLoopFinishTag(
-    int32_t focusAppPid, int32_t focusAppUid, std::string& focusAppBundleName, std::string& focusAppAbilityName)
-{
-    uint64_t finishTimeStampMs = RSEventTimer::GetSysTimeMs();
-    if (finishTimeStampMs > startTimeStampMs_) {
-        auto durationStampMs = finishTimeStampMs - startTimeStampMs_;
-        if (durationStampMs > static_cast<uint64_t>(timeOutThresholdMs_)) {
-            focusAppPid_ = focusAppPid;
-            focusAppUid_ = focusAppUid;
-            focusAppBundleName_ = focusAppBundleName;
-            focusAppAbilityName_ = focusAppAbilityName;
-            EventReport(durationStampMs);
-        }
+void RSTimeOutDetector::SetLoopFinishTag(int32_t focusAppPid,
+                                         int32_t focusAppUid,
+                                         std::string &focusAppBundleName,
+                                         std::string &focusAppAbilityName) {
+  uint64_t finishTimeStampMs = RSEventTimer::GetSysTimeMs();
+  if (finishTimeStampMs > startTimeStampMs_) {
+    auto durationStampMs = finishTimeStampMs - startTimeStampMs_;
+    if (durationStampMs > static_cast<uint64_t>(timeOutThresholdMs_)) {
+      focusAppPid_ = focusAppPid;
+      focusAppUid_ = focusAppUid;
+      focusAppBundleName_ = focusAppBundleName;
+      focusAppAbilityName_ = focusAppAbilityName;
+      EventReport(durationStampMs);
     }
+  }
 }
 
-void RSTimeOutDetector::EventReport(uint64_t costTimeMs)
-{
-    std::string msg = "RS TimeOut: one loop cost " + std::to_string(costTimeMs) + "ms";
-    RSSysEventMsg eventMsg = {
-        stringId_,
-        msg,
-        OHOS::HiviewDFX::HiSysEvent::EventType::STATISTIC,
-        focusAppPid_,
-        focusAppUid_,
-        focusAppBundleName_,
-        focusAppAbilityName_
-    };
-    if (eventCallback_ != nullptr) {
-        eventCallback_(eventMsg);
-    }
+void RSTimeOutDetector::EventReport(uint64_t costTimeMs) {
+  std::string msg =
+      "RS TimeOut: one loop cost " + std::to_string(costTimeMs) + "ms";
+  RSSysEventMsg eventMsg = {stringId_,
+                            msg,
+                            OHOS::HiviewDFX::HiSysEvent::EventType::STATISTIC,
+                            focusAppPid_,
+                            focusAppUid_,
+                            focusAppBundleName_,
+                            focusAppAbilityName_};
+  if (eventCallback_ != nullptr) {
+    eventCallback_(eventMsg);
+  }
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

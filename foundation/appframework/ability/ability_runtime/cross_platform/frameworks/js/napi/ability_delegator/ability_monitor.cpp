@@ -22,99 +22,100 @@
 namespace OHOS {
 namespace AbilityDelegatorJs {
 using namespace OHOS::AbilityRuntime;
-AbilityMonitor::AbilityMonitor(const std::string &name, const std::shared_ptr<JSAbilityMonitor> &jsAbilityMonitor)
-    : IAbilityMonitor(name), jsMonitor_(jsAbilityMonitor)
-{}
+AbilityMonitor::AbilityMonitor(
+    const std::string &name,
+    const std::shared_ptr<JSAbilityMonitor> &jsAbilityMonitor)
+    : IAbilityMonitor(name), jsMonitor_(jsAbilityMonitor) {}
 
-void AbilityMonitor::OnAbilityStart(const std::weak_ptr<NativeReference> &abilityObj)
-{
-    RESMGR_HILOGI(RESMGR_TAG, "enter");
+void AbilityMonitor::OnAbilityStart(
+    const std::weak_ptr<NativeReference> &abilityObj) {
+  RESMGR_HILOGI(RESMGR_TAG, "enter");
 
-    if (jsMonitor_ == nullptr) {
-        return;
-    }
+  if (jsMonitor_ == nullptr) {
+    return;
+  }
 
-    jsMonitor_->OnAbilityCreate(abilityObj);
+  jsMonitor_->OnAbilityCreate(abilityObj);
 
-    RESMGR_HILOGI(RESMGR_TAG, "exit");
+  RESMGR_HILOGI(RESMGR_TAG, "exit");
 }
 
-void AbilityMonitor::OnAbilityForeground(const std::weak_ptr<NativeReference> &abilityObj)
-{
-    RESMGR_HILOGI(RESMGR_TAG, "enter");
+void AbilityMonitor::OnAbilityForeground(
+    const std::weak_ptr<NativeReference> &abilityObj) {
+  RESMGR_HILOGI(RESMGR_TAG, "enter");
 
-    if (jsMonitor_ == nullptr) {
-        return;
-    }
+  if (jsMonitor_ == nullptr) {
+    return;
+  }
 
-    jsMonitor_->OnAbilityForeground(abilityObj);
+  jsMonitor_->OnAbilityForeground(abilityObj);
 
-    RESMGR_HILOGI(RESMGR_TAG, "exit");
+  RESMGR_HILOGI(RESMGR_TAG, "exit");
 }
 
-void AbilityMonitor::OnAbilityBackground(const std::weak_ptr<NativeReference> &abilityObj)
-{
-    RESMGR_HILOGI(RESMGR_TAG, "enter");
+void AbilityMonitor::OnAbilityBackground(
+    const std::weak_ptr<NativeReference> &abilityObj) {
+  RESMGR_HILOGI(RESMGR_TAG, "enter");
 
-    if (jsMonitor_ == nullptr) {
-        return;
-    }
+  if (jsMonitor_ == nullptr) {
+    return;
+  }
 
-    jsMonitor_->OnAbilityBackground(abilityObj);
+  jsMonitor_->OnAbilityBackground(abilityObj);
 
-    RESMGR_HILOGI(RESMGR_TAG, "exit");
+  RESMGR_HILOGI(RESMGR_TAG, "exit");
 }
 
-void AbilityMonitor::OnAbilityStop(const std::weak_ptr<NativeReference> &abilityObj)
-{
-    RESMGR_HILOGI(RESMGR_TAG, "enter");
+void AbilityMonitor::OnAbilityStop(
+    const std::weak_ptr<NativeReference> &abilityObj) {
+  RESMGR_HILOGI(RESMGR_TAG, "enter");
 
-    if (jsMonitor_ == nullptr) {
-        return;
-    }
+  if (jsMonitor_ == nullptr) {
+    return;
+  }
 
-    jsMonitor_->OnAbilityDestroy(abilityObj);
+  jsMonitor_->OnAbilityDestroy(abilityObj);
 
-    RESMGR_HILOGI(RESMGR_TAG, "exit");
+  RESMGR_HILOGI(RESMGR_TAG, "exit");
 }
 
-void AbilityMonitor::OnWindowStageCreate(const std::weak_ptr<NativeReference> &abilityObj)
-{
-    RESMGR_HILOGI(RESMGR_TAG, "enter");
+void AbilityMonitor::OnWindowStageCreate(
+    const std::weak_ptr<NativeReference> &abilityObj) {
+  RESMGR_HILOGI(RESMGR_TAG, "enter");
 
-    if (jsMonitor_ == nullptr) {
-        return;
-    }
+  if (jsMonitor_ == nullptr) {
+    return;
+  }
 
-    jsMonitor_->OnWindowStageCreate(abilityObj);
+  jsMonitor_->OnWindowStageCreate(abilityObj);
 
-    RESMGR_HILOGI(RESMGR_TAG, "exit");
+  RESMGR_HILOGI(RESMGR_TAG, "exit");
 }
 
-void AbilityMonitor::OnWindowStageRestore(const std::weak_ptr<NativeReference> &abilityObj)
-{
-    RESMGR_HILOGI(RESMGR_TAG, "enter");
+void AbilityMonitor::OnWindowStageRestore(
+    const std::weak_ptr<NativeReference> &abilityObj) {
+  RESMGR_HILOGI(RESMGR_TAG, "enter");
 
-    if (jsMonitor_ == nullptr) {
-        return;
-    }
+  if (jsMonitor_ == nullptr) {
+    return;
+  }
 
-    jsMonitor_->OnWindowStageRestore(abilityObj);
+  jsMonitor_->OnWindowStageRestore(abilityObj);
 
-    RESMGR_HILOGI(RESMGR_TAG, "exit");
+  RESMGR_HILOGI(RESMGR_TAG, "exit");
 }
 
-void AbilityMonitor::OnWindowStageDestroy(const std::weak_ptr<NativeReference> &abilityObj)
-{
-    RESMGR_HILOGI(RESMGR_TAG, "enter");
+void AbilityMonitor::OnWindowStageDestroy(
+    const std::weak_ptr<NativeReference> &abilityObj) {
+  RESMGR_HILOGI(RESMGR_TAG, "enter");
 
-    if (jsMonitor_ == nullptr) {
-        return;
-    }
+  if (jsMonitor_ == nullptr) {
+    return;
+  }
 
-    jsMonitor_->OnWindowStageDestroy(abilityObj);
+  jsMonitor_->OnWindowStageDestroy(abilityObj);
 
-    RESMGR_HILOGI(RESMGR_TAG, "exit");
+  RESMGR_HILOGI(RESMGR_TAG, "exit");
 }
-}  // namespace AbilityDelegatorJs
-}  // namespace OHOS
+} // namespace AbilityDelegatorJs
+} // namespace OHOS

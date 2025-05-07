@@ -27,31 +27,33 @@ namespace ColorManager {
 napi_status BindFunctions(napi_env env, napi_value object);
 class JsColorSpace final {
 public:
-    explicit JsColorSpace(const std::shared_ptr<ColorSpace>& colorSpace) : colorSpaceToken_(colorSpace) {};
-    ~JsColorSpace() {};
-    static void Finalizer(napi_env env, void* data, void* hint);
-    static napi_value GetColorSpaceName(napi_env env, napi_callback_info info);
-    static napi_value GetWhitePoint(napi_env env, napi_callback_info info);
-    static napi_value GetGamma(napi_env env, napi_callback_info info);
-    static napi_value GetSendableColorSpaceName(napi_env env, napi_callback_info info);
-    static napi_value GetSendableWhitePoint(napi_env env, napi_callback_info info);
-    static napi_value GetSendableGamma(napi_env env, napi_callback_info info);
-    inline const std::shared_ptr<ColorSpace>& GetColorSpaceToken() const
-    {
-        return colorSpaceToken_;
-    }
+  explicit JsColorSpace(const std::shared_ptr<ColorSpace> &colorSpace)
+      : colorSpaceToken_(colorSpace){};
+  ~JsColorSpace(){};
+  static void Finalizer(napi_env env, void *data, void *hint);
+  static napi_value GetColorSpaceName(napi_env env, napi_callback_info info);
+  static napi_value GetWhitePoint(napi_env env, napi_callback_info info);
+  static napi_value GetGamma(napi_env env, napi_callback_info info);
+  static napi_value GetSendableColorSpaceName(napi_env env,
+                                              napi_callback_info info);
+  static napi_value GetSendableWhitePoint(napi_env env,
+                                          napi_callback_info info);
+  static napi_value GetSendableGamma(napi_env env, napi_callback_info info);
+  inline const std::shared_ptr<ColorSpace> &GetColorSpaceToken() const {
+    return colorSpaceToken_;
+  }
 
 private:
-    napi_value OnGetColorSpaceName(napi_env env, napi_callback_info info);
-    napi_value OnGetWhitePoint(napi_env env, napi_callback_info info);
-    napi_value OnGetGamma(napi_env env, napi_callback_info info);
-    napi_value OnGetSendableColorSpaceName(napi_env env, napi_callback_info info);
-    napi_value OnGetSendableWhitePoint(napi_env env, napi_callback_info info);
-    napi_value OnGetSendableGamma(napi_env env, napi_callback_info info);
+  napi_value OnGetColorSpaceName(napi_env env, napi_callback_info info);
+  napi_value OnGetWhitePoint(napi_env env, napi_callback_info info);
+  napi_value OnGetGamma(napi_env env, napi_callback_info info);
+  napi_value OnGetSendableColorSpaceName(napi_env env, napi_callback_info info);
+  napi_value OnGetSendableWhitePoint(napi_env env, napi_callback_info info);
+  napi_value OnGetSendableGamma(napi_env env, napi_callback_info info);
 
-    std::shared_ptr<ColorSpace> colorSpaceToken_;
+  std::shared_ptr<ColorSpace> colorSpaceToken_;
 };
-}  // namespace ColorManager
-}  // namespace OHOS
+} // namespace ColorManager
+} // namespace OHOS
 
 #endif // OHOS_JS_COLOR_SPACE_H

@@ -32,404 +32,323 @@ namespace OHOS::Ace::NG {
 class InspectorFilter;
 
 class ScrollPattern : public ScrollablePattern {
-    DECLARE_ACE_TYPE(ScrollPattern, ScrollablePattern);
+  DECLARE_ACE_TYPE(ScrollPattern, ScrollablePattern);
 
 public:
-    ScrollPattern() : ScrollablePattern(EdgeEffect::NONE, true) {}
+  ScrollPattern() : ScrollablePattern(EdgeEffect::NONE, true) {}
 
-    ~ScrollPattern() override = default;
+  ~ScrollPattern() override = default;
 
-    bool UsResRegion() override
-    {
-        return false;
+  bool UsResRegion() override { return false; }
+
+  RefPtr<LayoutProperty> CreateLayoutProperty() override {
+    return MakeRefPtr<ScrollLayoutProperty>();
+  }
+
+  RefPtr<AccessibilityProperty> CreateAccessibilityProperty() override {
+    return MakeRefPtr<ScrollAccessibilityProperty>();
+  }
+
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    auto layoutAlgorithm = MakeRefPtr<ScrollLayoutAlgorithm>(currentOffset_);
+    return layoutAlgorithm;
+  }
+
+  RefPtr<NodePaintMethod> CreateNodePaintMethod() override {
+    auto paint = MakeRefPtr<ScrollPaintMethod>();
+    paint->SetScrollBar(GetScrollBar());
+    CreateScrollBarOverlayModifier();
+    paint->SetScrollBarOverlayModifier(GetScrollBarOverlayModifier());
+    auto scrollEffect = GetScrollEdgeEffect();
+    if (scrollEffect && scrollEffect->IsFadeEffect()) {
+      paint->SetEdgeEffect(scrollEffect);
     }
+    return paint;
+  }
 
-    RefPtr<LayoutProperty> CreateLayoutProperty() override
-    {
-        return MakeRefPtr<ScrollLayoutProperty>();
+  OPINC_TYPE_E OpIncType() override { return OPINC_PARENT_POSSIBLE; }
+
+  RefPtr<EventHub> CreateEventHub() override {
+    return MakeRefPtr<ScrollEventHub>();
+  }
+
+  bool IsScrollable() const override { return GetAxis() != Axis::NONE; }
+
+  bool IsPositiveScrollableDistance() { return Positive(scrollableDistance_); }
+
+  bool OnScrollCallback(float offset, int32_t source) override;
+
+  void OnScrollEndCallback() override;
+
+  double GetCurrentPosition() const { return currentOffset_; }
+
+  float GetTotalOffset() const override { return -currentOffset_; }
+
+  void ResetPosition();
+
+  Offset GetCurrentOffset() const {
+    if (GetAxis() == Axis::HORIZONTAL) {
+      return Offset{currentOffset_, 0};
     }
+    return Offset{0, currentOffset_};
+  }
 
-    RefPtr<AccessibilityProperty> CreateAccessibilityProperty() override
-    {
-        return MakeRefPtr<ScrollAccessibilityProperty>();
+  float GetScrollableDistance() const { return scrollableDistance_; }
+
+  bool IsRowReverse() const { return direction_ == FlexDirection::ROW_REVERSE; }
+
+  bool IsColReverse() const {
+    return direction_ == FlexDirection::COLUMN_REVERSE;
+  }
+
+  RefPtr<ScrollableController> GetScrollPositionController() const {
+    return positionController_;
+  }
+
+  void SetDirection(FlexDirection direction) { direction_ = direction; }
+
+  FocusPattern GetFocusPattern() const override {
+    return {FocusType::SCOPE, true};
+  }
+
+  bool ScrollToNode(const RefPtr<FrameNode> &focusFrameNode) override;
+  std::pair<std::function<bool(float)>, Axis> GetScrollOffsetAbility() override;
+
+  bool IsAtTop() const override;
+  bool IsAtBottom() const override;
+  bool IsOutOfBoundary(bool useCurrentDelta = true) override;
+  OverScrollOffset GetOverScrollOffset(double delta) const override;
+
+  void OnAnimateStop() override;
+  bool UpdateCurrentOffset(float offset, int32_t source) override;
+  void ScrollToEdge(ScrollEdgeType scrollEdgeType, bool smooth) override;
+
+  void CheckScrollToEdge();
+
+  ScrollEdgeType GetScrollEdgeType() const override { return scrollEdgeType_; }
+
+  void SetScrollEdgeType(ScrollEdgeType scrollEdgeType) override {
+    scrollEdgeType_ = scrollEdgeType;
+  }
+
+  void ScrollBy(float pixelX, float pixelY, bool smooth,
+                const std::function<void()> &onFinish = nullptr);
+  bool ScrollPage(
+      bool reverse, bool smooth,
+      AccessibilityScrollType scrollType = AccessibilityScrollType::SCROLL_FULL,
+      const std::function<void()> &onFinish = nullptr);
+  void ScrollTo(float position) override;
+  void JumpToPosition(float position, int32_t source = SCROLL_FROM_JUMP);
+  float GetMainContentSize() const override { return viewPortLength_; }
+  bool SupportScrollToIndex() const override { return false; }
+  bool ScrollPageCheck(float delta, int32_t source);
+  void AdjustOffset(float &delta, int32_t source);
+  Rect GetItemRect(int32_t index) const override;
+
+  // scrollSnap
+  std::optional<float> CalePredictSnapOffset(float delta,
+                                             float dragDistance = 0.f,
+                                             float velocity = 0.f) override;
+  bool NeedScrollSnapToSide(float delta) override;
+  void CaleSnapOffsets();
+  void CaleSnapOffsetsByInterval(ScrollSnapAlign scrollSnapAlign);
+  void CaleSnapOffsetsByPaginations(ScrollSnapAlign scrollSnapAlign);
+
+  float GetSelectScrollWidth();
+
+  bool IsSnapToInterval() const { return snapPaginations_.empty(); }
+
+  std::vector<float> GetSnapOffsets() const { return snapOffsets_; }
+
+  void SetSnapOffsets(const std::vector<float> &snapOffset) {
+    snapOffsets_ = snapOffset;
+  }
+
+  void SetIntervalSize(const Dimension &intervalSize) {
+    if (intervalSize_ != intervalSize) {
+      intervalSize_ = intervalSize;
+      scrollSnapUpdate_ = true;
     }
+  }
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        auto layoutAlgorithm = MakeRefPtr<ScrollLayoutAlgorithm>(currentOffset_);
-        return layoutAlgorithm;
+  Dimension GetIntervalSize() const { return intervalSize_; }
+
+  void SetSnapPaginations(const std::vector<Dimension> &snapPaginations) {
+    if (snapPaginations_ != snapPaginations) {
+      snapPaginations_ = snapPaginations;
+      scrollSnapUpdate_ = true;
     }
+  }
 
-    RefPtr<NodePaintMethod> CreateNodePaintMethod() override
-    {
-        auto paint = MakeRefPtr<ScrollPaintMethod>();
-        paint->SetScrollBar(GetScrollBar());
-        CreateScrollBarOverlayModifier();
-        paint->SetScrollBarOverlayModifier(GetScrollBarOverlayModifier());
-        auto scrollEffect = GetScrollEdgeEffect();
-        if (scrollEffect && scrollEffect->IsFadeEffect()) {
-            paint->SetEdgeEffect(scrollEffect);
-        }
-        return paint;
-    }
+  std::vector<Dimension> GetSnapPaginations() const { return snapPaginations_; }
 
-    OPINC_TYPE_E OpIncType() override
-    {
-        return OPINC_PARENT_POSSIBLE;
-    }
+  void SetEnableSnapToSide(const std::pair<bool, bool> &enableSnapToSide) {
+    enableSnapToSide_ = enableSnapToSide;
+  }
 
-    RefPtr<EventHub> CreateEventHub() override
-    {
-        return MakeRefPtr<ScrollEventHub>();
-    }
+  std::pair<bool, bool> GetEnableSnapToSide() const {
+    return enableSnapToSide_;
+  }
 
-    bool IsScrollable() const override
-    {
-        return GetAxis() != Axis::NONE;
-    }
+  void SetScrollSnapUpdate(bool scrollSnapUpdate) {
+    scrollSnapUpdate_ = scrollSnapUpdate;
+  }
 
-    bool IsPositiveScrollableDistance()
-    {
-        return Positive(scrollableDistance_);
-    }
+  bool GetScrollSnapUpdate() const { return scrollSnapUpdate_; }
 
-    bool OnScrollCallback(float offset, int32_t source) override;
+  ScrollSnapAlign GetScrollSnapAlign() const {
+    auto host = GetHost();
+    CHECK_NULL_RETURN(host, ScrollSnapAlign::NONE);
+    auto scrollLayoutProperty = host->GetLayoutProperty<ScrollLayoutProperty>();
+    CHECK_NULL_RETURN(scrollLayoutProperty, ScrollSnapAlign::NONE);
+    return scrollLayoutProperty->GetScrollSnapAlign().value_or(
+        ScrollSnapAlign::NONE);
+  }
 
-    void OnScrollEndCallback() override;
+  std::string ProvideRestoreInfo() override;
+  void OnRestoreInfo(const std::string &restoreInfo) override;
 
-    double GetCurrentPosition() const
-    {
-        return currentOffset_;
-    }
+  void SetIsWidthModifiedBySelect(bool isModified) {
+    isWidthModifiedBySelect_ = isModified;
+  }
 
-    float GetTotalOffset() const override
-    {
-        return -currentOffset_;
-    }
+  bool IsWidthModifiedBySelect() const { return isWidthModifiedBySelect_; }
 
-    void ResetPosition();
+  void SetIsSelectScroll(bool isSelect) { isSelectScroll_ = isSelect; }
 
-    Offset GetCurrentOffset() const
-    {
-        if (GetAxis() == Axis::HORIZONTAL) {
-            return Offset{currentOffset_, 0};
-        }
-        return Offset{0, currentOffset_};
-    }
+  bool IsSelectScroll() const { return isSelectScroll_; }
 
-    float GetScrollableDistance() const
-    {
-        return scrollableDistance_;
-    }
+  void SetHasOptionWidth(bool hasOptionWidth) {
+    hasOptionWidth_ = hasOptionWidth;
+  }
 
-    bool IsRowReverse() const
-    {
-        return direction_ == FlexDirection::ROW_REVERSE;
-    }
+  bool GetHasOptionWidth() { return hasOptionWidth_; }
 
-    bool IsColReverse() const
-    {
-        return  direction_ == FlexDirection::COLUMN_REVERSE;
-    }
+  void SetEnablePaging(ScrollPagingStatus status) {
+    enablePagingStatus_ = status;
+  }
 
-    RefPtr<ScrollableController> GetScrollPositionController() const
-    {
-        return positionController_;
-    }
+  ScrollPagingStatus GetEnablePaging() { return enablePagingStatus_; }
 
-    void SetDirection(FlexDirection direction)
-    {
-        direction_ = direction;
-    }
+  bool IsScrollSnap() override {
+    return !snapOffsets_.empty() &&
+           (GetScrollSnapAlign() != ScrollSnapAlign::NONE ||
+            enablePagingStatus_ == ScrollPagingStatus::VALID);
+  }
 
-    FocusPattern GetFocusPattern() const override
-    {
-        return { FocusType::SCOPE, true };
-    }
+  void TriggerModifyDone();
 
-    bool ScrollToNode(const RefPtr<FrameNode>& focusFrameNode) override;
-    std::pair<std::function<bool(float)>, Axis> GetScrollOffsetAbility() override;
+  void SetInitialOffset(const OffsetT<CalcDimension> &offset) {
+    initialOffset_ = offset;
+  }
 
-    bool IsAtTop() const override;
-    bool IsAtBottom() const override;
-    bool IsOutOfBoundary(bool useCurrentDelta = true) override;
-    OverScrollOffset GetOverScrollOffset(double delta) const override;
+  OffsetT<CalcDimension> GetInitialOffset() const {
+    return initialOffset_.has_value()
+               ? initialOffset_.value()
+               : OffsetT(CalcDimension(), CalcDimension());
+  }
 
-    void OnAnimateStop() override;
-    bool UpdateCurrentOffset(float offset, int32_t source) override;
-    void ScrollToEdge(ScrollEdgeType scrollEdgeType, bool smooth) override;
+  bool NeedSetInitialOffset() {
+    return !isInitialized_ && initialOffset_.has_value();
+  }
 
-    void CheckScrollToEdge();
+  void
+  AddScrollMeasureInfo(const std::optional<LayoutConstraintF> &parentConstraint,
+                       const std::optional<LayoutConstraintF> &childConstraint,
+                       const SizeF &selfSize, const SizeF &childSize);
 
-    ScrollEdgeType GetScrollEdgeType() const override
-    {
-        return scrollEdgeType_;
-    }
+  void AddScrollLayoutInfo();
 
-    void SetScrollEdgeType(ScrollEdgeType scrollEdgeType) override
-    {
-        scrollEdgeType_ = scrollEdgeType;
-    }
+  void GetScrollSnapAlignDumpInfo();
 
-    void ScrollBy(float pixelX, float pixelY, bool smooth, const std::function<void()>& onFinish = nullptr);
-    bool ScrollPage(bool reverse, bool smooth,
-        AccessibilityScrollType scrollType = AccessibilityScrollType::SCROLL_FULL,
-        const std::function<void()>& onFinish = nullptr);
-    void ScrollTo(float position) override;
-    void JumpToPosition(float position, int32_t source = SCROLL_FROM_JUMP);
-    float GetMainContentSize() const override
-    {
-        return viewPortLength_;
-    }
-    bool SupportScrollToIndex() const override
-    {
-        return false;
-    }
-    bool ScrollPageCheck(float delta, int32_t source);
-    void AdjustOffset(float& delta, int32_t source);
-    Rect GetItemRect(int32_t index) const override;
+  void GetScrollPagingStatusDumpInfo();
 
-    // scrollSnap
-    std::optional<float> CalePredictSnapOffset(float delta, float dragDistance = 0.f, float velocity = 0.f) override;
-    bool NeedScrollSnapToSide(float delta) override;
-    void CaleSnapOffsets();
-    void CaleSnapOffsetsByInterval(ScrollSnapAlign scrollSnapAlign);
-    void CaleSnapOffsetsByPaginations(ScrollSnapAlign scrollSnapAlign);
+  void DumpAdvanceInfo() override;
 
-    float GetSelectScrollWidth();
+  SizeF GetViewSize() const { return viewSize_; }
 
-    bool IsSnapToInterval() const
-    {
-        return snapPaginations_.empty();
-    }
+  SizeF GetViewPortExtent() const { return viewPortExtent_; }
 
-    std::vector<float> GetSnapOffsets() const
-    {
-        return snapOffsets_;
-    }
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override;
 
-    void SetSnapOffsets(const std::vector<float>& snapOffset)
-    {
-        snapOffsets_ = snapOffset;
-    }
-
-    void SetIntervalSize(const Dimension& intervalSize)
-    {
-        if (intervalSize_ != intervalSize) {
-            intervalSize_ = intervalSize;
-            scrollSnapUpdate_ = true;
-        }
-    }
-
-    Dimension GetIntervalSize() const
-    {
-        return intervalSize_;
-    }
-
-    void SetSnapPaginations(const std::vector<Dimension>& snapPaginations)
-    {
-        if (snapPaginations_ != snapPaginations) {
-            snapPaginations_ = snapPaginations;
-            scrollSnapUpdate_ = true;
-        }
-    }
-
-    std::vector<Dimension> GetSnapPaginations() const
-    {
-        return snapPaginations_;
-    }
-
-    void SetEnableSnapToSide(const std::pair<bool, bool>& enableSnapToSide)
-    {
-        enableSnapToSide_ = enableSnapToSide;
-    }
-
-    std::pair<bool, bool> GetEnableSnapToSide() const
-    {
-        return enableSnapToSide_;
-    }
-
-    void SetScrollSnapUpdate(bool scrollSnapUpdate)
-    {
-        scrollSnapUpdate_ = scrollSnapUpdate;
-    }
-
-    bool GetScrollSnapUpdate() const
-    {
-        return scrollSnapUpdate_;
-    }
-
-    ScrollSnapAlign GetScrollSnapAlign() const
-    {
-        auto host = GetHost();
-        CHECK_NULL_RETURN(host, ScrollSnapAlign::NONE);
-        auto scrollLayoutProperty = host->GetLayoutProperty<ScrollLayoutProperty>();
-        CHECK_NULL_RETURN(scrollLayoutProperty, ScrollSnapAlign::NONE);
-        return scrollLayoutProperty->GetScrollSnapAlign().value_or(ScrollSnapAlign::NONE);
-    }
-
-    std::string ProvideRestoreInfo() override;
-    void OnRestoreInfo(const std::string& restoreInfo) override;
-
-    void SetIsWidthModifiedBySelect(bool isModified)
-    {
-        isWidthModifiedBySelect_ = isModified;
-    }
-
-    bool IsWidthModifiedBySelect() const
-    {
-        return isWidthModifiedBySelect_;
-    }
-
-    void SetIsSelectScroll(bool isSelect)
-    {
-        isSelectScroll_ = isSelect;
-    }
-
-    bool IsSelectScroll() const
-    {
-        return isSelectScroll_;
-    }
-
-    void SetHasOptionWidth(bool hasOptionWidth)
-    {
-        hasOptionWidth_ = hasOptionWidth;
-    }
-
-    bool GetHasOptionWidth()
-    {
-        return hasOptionWidth_;
-    }
-
-    void SetEnablePaging(ScrollPagingStatus status)
-    {
-        enablePagingStatus_ =  status;
-    }
-
-    ScrollPagingStatus GetEnablePaging()
-    {
-        return enablePagingStatus_;
-    }
-
-    bool IsScrollSnap() override
-    {
-        return !snapOffsets_.empty() &&
-               (GetScrollSnapAlign() != ScrollSnapAlign::NONE || enablePagingStatus_ == ScrollPagingStatus::VALID);
-    }
-
-    void TriggerModifyDone();
-
-    void SetInitialOffset(const OffsetT<CalcDimension>& offset)
-    {
-        initialOffset_ = offset;
-    }
-
-    OffsetT<CalcDimension> GetInitialOffset() const
-    {
-        return initialOffset_.has_value() ? initialOffset_.value() : OffsetT(CalcDimension(), CalcDimension());
-    }
-
-    bool NeedSetInitialOffset()
-    {
-        return !isInitialized_ && initialOffset_.has_value();
-    }
-
-    void AddScrollMeasureInfo(const std::optional<LayoutConstraintF>& parentConstraint,
-        const std::optional<LayoutConstraintF>& childConstraint, const SizeF& selfSize, const SizeF& childSize);
-
-    void AddScrollLayoutInfo();
-
-    void GetScrollSnapAlignDumpInfo();
-
-    void GetScrollPagingStatusDumpInfo();
-
-    void DumpAdvanceInfo() override;
-
-    SizeF GetViewSize() const
-    {
-        return viewSize_;
-    }
-
-    SizeF GetViewPortExtent() const
-    {
-        return viewPortExtent_;
-    }
-
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override;
-
-    bool OnScrollSnapCallback(double targetOffset, double velocity) override;
+  bool OnScrollSnapCallback(double targetOffset, double velocity) override;
 
 protected:
-    void DoJump(float position, int32_t source = SCROLL_FROM_JUMP);
+  void DoJump(float position, int32_t source = SCROLL_FROM_JUMP);
 
 private:
-    void OnModifyDone() override;
-    bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& config) override;
+  void OnModifyDone() override;
+  bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper> &dirty,
+                                const DirtySwapConfig &config) override;
 
-    bool IsCrashTop() const;
-    bool IsCrashBottom() const;
-    bool ReachStart() const;
-    bool ReachEnd() const;
-    bool IsScrollOutOnEdge(float delta) const;
-    void HandleCrashTop();
-    void HandleCrashBottom();
-    bool IsEnablePagingValid()
-    {
-        return enablePagingStatus_ == ScrollPagingStatus::VALID && GetScrollSnapAlign() == ScrollSnapAlign::NONE;
-    }
+  bool IsCrashTop() const;
+  bool IsCrashBottom() const;
+  bool ReachStart() const;
+  bool ReachEnd() const;
+  bool IsScrollOutOnEdge(float delta) const;
+  void HandleCrashTop();
+  void HandleCrashBottom();
+  bool IsEnablePagingValid() {
+    return enablePagingStatus_ == ScrollPagingStatus::VALID &&
+           GetScrollSnapAlign() == ScrollSnapAlign::NONE;
+  }
 
-    void RegisterScrollBarEventTask();
-    void HandleScrollEffect();
-    void ValidateOffset(int32_t source);
-    float ValidateOffset(int32_t source, float willScrollOffset);
-    void HandleScrollPosition(float scroll);
-    float FireTwoDimensionOnWillScroll(float scroll);
-    void FireOnDidScroll(float scroll);
-    void SetEdgeEffectCallback(const RefPtr<ScrollEdgeEffect>& scrollEffect) override;
-    void UpdateScrollBarOffset() override;
-    void SetAccessibilityAction() override;
-    bool ScrollSnapTrigger();
-    void CheckScrollable();
-    OffsetF GetOffsetToScroll(const RefPtr<FrameNode>& childFrame) const;
-    bool SetScrollProperties(const RefPtr<LayoutWrapper>& dirty);
+  void RegisterScrollBarEventTask();
+  void HandleScrollEffect();
+  void ValidateOffset(int32_t source);
+  float ValidateOffset(int32_t source, float willScrollOffset);
+  void HandleScrollPosition(float scroll);
+  float FireTwoDimensionOnWillScroll(float scroll);
+  void FireOnDidScroll(float scroll);
+  void
+  SetEdgeEffectCallback(const RefPtr<ScrollEdgeEffect> &scrollEffect) override;
+  void UpdateScrollBarOffset() override;
+  void SetAccessibilityAction() override;
+  bool ScrollSnapTrigger();
+  void CheckScrollable();
+  OffsetF GetOffsetToScroll(const RefPtr<FrameNode> &childFrame) const;
+  bool SetScrollProperties(const RefPtr<LayoutWrapper> &dirty);
 
-    float currentOffset_ = 0.0f;
-    float lastOffset_ = 0.0f;
-    // keep lastOffset_ for compatibility, use prevOffset_ for onReachStart/onReachEnd
-    float prevOffset_ = 0.0f;
-    float scrollableDistance_ = 0.0f;
-    float viewPortLength_ = 0.0f;
-    SizeF viewPort_;
-    SizeF viewSize_;
-    SizeF viewPortExtent_;
-    FlexDirection direction_ { FlexDirection::COLUMN };
+  float currentOffset_ = 0.0f;
+  float lastOffset_ = 0.0f;
+  // keep lastOffset_ for compatibility, use prevOffset_ for
+  // onReachStart/onReachEnd
+  float prevOffset_ = 0.0f;
+  float scrollableDistance_ = 0.0f;
+  float viewPortLength_ = 0.0f;
+  SizeF viewPort_;
+  SizeF viewSize_;
+  SizeF viewPortExtent_;
+  FlexDirection direction_{FlexDirection::COLUMN};
 
-    // scrollSnap
-    std::vector<float> snapOffsets_;
-    std::vector<Dimension> snapPaginations_;
-    std::pair<bool, bool> enableSnapToSide_ = { true, true };
-    Dimension intervalSize_;
-    bool scrollSnapUpdate_ = false;
+  // scrollSnap
+  std::vector<float> snapOffsets_;
+  std::vector<Dimension> snapPaginations_;
+  std::pair<bool, bool> enableSnapToSide_ = {true, true};
+  Dimension intervalSize_;
+  bool scrollSnapUpdate_ = false;
 
-    bool isWidthModifiedBySelect_ = false;
-    bool isSelectScroll_ = false;
-    bool hasOptionWidth_ = false;
+  bool isWidthModifiedBySelect_ = false;
+  bool isSelectScroll_ = false;
+  bool hasOptionWidth_ = false;
 
-    // enablePaging
-    ScrollPagingStatus enablePagingStatus_ = ScrollPagingStatus::NONE;
-    float lastPageLength_ = 0.0f;
-    float GetPagingOffset(float delta, float dragDistance, float velocity)  const;
-    float GetPagingDelta(float dragDistance, float velocity, float pageLength) const;
+  // enablePaging
+  ScrollPagingStatus enablePagingStatus_ = ScrollPagingStatus::NONE;
+  float lastPageLength_ = 0.0f;
+  float GetPagingOffset(float delta, float dragDistance, float velocity) const;
+  float GetPagingDelta(float dragDistance, float velocity,
+                       float pageLength) const;
 
-    //initialOffset
-    std::optional<OffsetT<CalcDimension>> initialOffset_;
+  // initialOffset
+  std::optional<OffsetT<CalcDimension>> initialOffset_;
 
-    //scrollToEdge
-    ScrollEdgeType scrollEdgeType_ = ScrollEdgeType::SCROLL_NONE;
+  // scrollToEdge
+  ScrollEdgeType scrollEdgeType_ = ScrollEdgeType::SCROLL_NONE;
 
-    // dump info
-    std::list<ScrollLayoutInfo> scrollLayoutInfos_;
-    std::list<ScrollMeasureInfo> scrollMeasureInfos_;
+  // dump info
+  std::list<ScrollLayoutInfo> scrollLayoutInfos_;
+  std::list<ScrollMeasureInfo> scrollMeasureInfos_;
 };
 
 } // namespace OHOS::Ace::NG

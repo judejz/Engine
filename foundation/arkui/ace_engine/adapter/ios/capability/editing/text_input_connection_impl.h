@@ -21,34 +21,38 @@
 #include "core/common/ime/text_input_connection.h"
 
 #ifndef dispatch_main_async_safe
-#define dispatch_main_async_safe(block) \
-if (dispatch_queue_get_label(DISPATCH_CURRENT_QUEUE_LABEL) == dispatch_queue_get_label(dispatch_get_main_queue())) { \
-    block(); \
-} else { \
-    dispatch_async(dispatch_get_main_queue(), block); \
-}
+#define dispatch_main_async_safe(block)                                        \
+  if (dispatch_queue_get_label(DISPATCH_CURRENT_QUEUE_LABEL) ==                \
+      dispatch_queue_get_label(dispatch_get_main_queue())) {                   \
+    block();                                                                   \
+  } else {                                                                     \
+    dispatch_async(dispatch_get_main_queue(), block);                          \
+  }
 #endif
-typedef void(^TextInputNoParamsBlock)(void);
+typedef void (^TextInputNoParamsBlock)(void);
 
 namespace OHOS::Ace::Platform {
 
 class TextInputConnectionImpl : public TextInputConnection {
 public:
-    explicit TextInputConnectionImpl(const WeakPtr<TextInputClient>& client, const RefPtr<TaskExecutor>& taskExecutor);
-    TextInputConnectionImpl(const WeakPtr<TextInputClient>& client, const RefPtr<TaskExecutor>& taskExecutor,
-        const TextInputConfiguration& config);
-    ~TextInputConnectionImpl() override = default;
+  explicit TextInputConnectionImpl(const WeakPtr<TextInputClient> &client,
+                                   const RefPtr<TaskExecutor> &taskExecutor);
+  TextInputConnectionImpl(const WeakPtr<TextInputClient> &client,
+                          const RefPtr<TaskExecutor> &taskExecutor,
+                          const TextInputConfiguration &config);
+  ~TextInputConnectionImpl() override = default;
 
-    // Implement TextInputConnection
-    void Show(bool isFocusViewChanged, int32_t instanceId) override;
-    void SetEditingState(const TextEditingValue& value, int32_t instanceId, bool needFireChangeEvent) override;
-    void Close(int32_t instanceId) override;
+  // Implement TextInputConnection
+  void Show(bool isFocusViewChanged, int32_t instanceId) override;
+  void SetEditingState(const TextEditingValue &value, int32_t instanceId,
+                       bool needFireChangeEvent) override;
+  void Close(int32_t instanceId) override;
 
 private:
-    TextInputConnectionImpl() = delete;
-    bool Attached();
-    TextInputConfiguration config_;
-    bool needFireChangeEvent_ = true;
+  TextInputConnectionImpl() = delete;
+  bool Attached();
+  TextInputConfiguration config_;
+  bool needFireChangeEvent_ = true;
 };
 
 } // namespace OHOS::Ace::Platform

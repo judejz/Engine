@@ -19,40 +19,40 @@
 
 namespace OHOS::Ace {
 
-RefPtr<SvgNode> SvgFeGaussianBlur::Create()
-{
-    return AceType::MakeRefPtr<SvgFeGaussianBlur>();
+RefPtr<SvgNode> SvgFeGaussianBlur::Create() {
+  return AceType::MakeRefPtr<SvgFeGaussianBlur>();
 }
 
-SvgFeGaussianBlur::SvgFeGaussianBlur() : SvgNode()
-{
-    component_ = AceType::MakeRefPtr<SvgFeGaussianBlurComponent>();
+SvgFeGaussianBlur::SvgFeGaussianBlur() : SvgNode() {
+  component_ = AceType::MakeRefPtr<SvgFeGaussianBlurComponent>();
 }
 
-void SvgFeGaussianBlur::SetAttr(const std::string& name, const std::string& value)
-{
-    if (!component_->GetDeclaration()->SetSpecializedAttr(std::make_pair(name, value))) {
-        component_->GetDeclaration()->SetAttr({ std::make_pair(name, value) });
-    }
+void SvgFeGaussianBlur::SetAttr(const std::string &name,
+                                const std::string &value) {
+  if (!component_->GetDeclaration()->SetSpecializedAttr(
+          std::make_pair(name, value))) {
+    component_->GetDeclaration()->SetAttr({std::make_pair(name, value)});
+  }
 }
 
-void SvgFeGaussianBlur::AppendChild(const RefPtr<SvgNode>& child)
-{
-    component_->AppendChild(child->GetComponent());
+void SvgFeGaussianBlur::AppendChild(const RefPtr<SvgNode> &child) {
+  component_->AppendChild(child->GetComponent());
 }
 
-RefPtr<RenderNode> SvgFeGaussianBlur::CreateRender(
-    const LayoutParam& layoutParam, const RefPtr<SvgBaseDeclaration>& parent, bool useBox)
-{
-    component_->Inherit(parent);
-    auto renderNode = AceType::DynamicCast<RenderSvgFeGaussianBlur>(component_->CreateRenderNode());
-    if (!renderNode) {
-        LOGE("create renderNode failed");
-        return nullptr;
-    }
-    renderNode->Attach(context_);
-    renderNode->Update(component_);
-    return renderNode;
+RefPtr<RenderNode>
+SvgFeGaussianBlur::CreateRender(const LayoutParam &layoutParam,
+                                const RefPtr<SvgBaseDeclaration> &parent,
+                                bool useBox) {
+  component_->Inherit(parent);
+  auto renderNode = AceType::DynamicCast<RenderSvgFeGaussianBlur>(
+      component_->CreateRenderNode());
+  if (!renderNode) {
+    LOGE("create renderNode failed");
+    return nullptr;
+  }
+  renderNode->Attach(context_);
+  renderNode->Update(component_);
+  return renderNode;
 }
 
 } // namespace OHOS::Ace

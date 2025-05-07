@@ -21,117 +21,114 @@
 
 namespace OHOS::Ace {
 
-void RenderSvgMask::Update(const RefPtr<Component> &component)
-{
-    const RefPtr<SvgMaskComponent> maskComponent = AceType::DynamicCast<SvgMaskComponent>(component);
-    if (!maskComponent) {
-        LOGW("svg mask component is null");
-        return;
-    }
-    auto& declaration = maskComponent->GetDeclaration();
+void RenderSvgMask::Update(const RefPtr<Component> &component) {
+  const RefPtr<SvgMaskComponent> maskComponent =
+      AceType::DynamicCast<SvgMaskComponent>(component);
+  if (!maskComponent) {
+    LOGW("svg mask component is null");
+    return;
+  }
+  auto &declaration = maskComponent->GetDeclaration();
 
-    x_ = declaration->GetX();
-    y_ = declaration->GetY();
-    height_ = declaration->GetHeight();
-    width_ = declaration->GetWidth();
-    maskUnits_ = declaration->GetMaskUnits();
-    maskContentUnits_ = declaration->GetMaskContentUnits();
-    RenderSvgBase::SetPresentationAttrs(maskComponent->GetDeclaration());
-    PrepareAnimations(component);
-    AddMaskToRoot(id_, AceType::Claim(this));
+  x_ = declaration->GetX();
+  y_ = declaration->GetY();
+  height_ = declaration->GetHeight();
+  width_ = declaration->GetWidth();
+  maskUnits_ = declaration->GetMaskUnits();
+  maskContentUnits_ = declaration->GetMaskContentUnits();
+  RenderSvgBase::SetPresentationAttrs(maskComponent->GetDeclaration());
+  PrepareAnimations(component);
+  AddMaskToRoot(id_, AceType::Claim(this));
 
-    MarkNeedLayout();
+  MarkNeedLayout();
 }
 
-double RenderSvgMask::ParseUnitsAttr(const Dimension& attr, double value)
-{
-    if (IsDefaultMaskUnits()) {
-        // only support decimal or percent
-        if (attr.Unit() == DimensionUnit::PERCENT) {
-            return value * attr.Value();
-        }
-        return attr.Value() * value;
-    }
-    // percent and px
+double RenderSvgMask::ParseUnitsAttr(const Dimension &attr, double value) {
+  if (IsDefaultMaskUnits()) {
+    // only support decimal or percent
     if (attr.Unit() == DimensionUnit::PERCENT) {
-        return value * attr.Value();
+      return value * attr.Value();
     }
-    return attr.Value();
+    return attr.Value() * value;
+  }
+  // percent and px
+  if (attr.Unit() == DimensionUnit::PERCENT) {
+    return value * attr.Value();
+  }
+  return attr.Value();
 }
 
-void RenderSvgMask::PrepareAnimations(const RefPtr<Component> &component)
-{
-    const RefPtr<SvgMaskComponent> maskComponent = AceType::DynamicCast<SvgMaskComponent>(component);
-    if (!maskComponent) {
-        LOGW("svg mask component is null");
-        return;
-    }
-    const auto& componentChildren = maskComponent->GetChildren();
-    RenderSvgBase::PrepareAnimation(componentChildren);
+void RenderSvgMask::PrepareAnimations(const RefPtr<Component> &component) {
+  const RefPtr<SvgMaskComponent> maskComponent =
+      AceType::DynamicCast<SvgMaskComponent>(component);
+  if (!maskComponent) {
+    LOGW("svg mask component is null");
+    return;
+  }
+  const auto &componentChildren = maskComponent->GetChildren();
+  RenderSvgBase::PrepareAnimation(componentChildren);
 }
 
-bool RenderSvgMask::PrepareSelfAnimation(const RefPtr<SvgAnimate>& svgAnimate)
-{
-    double originalValue;
-    if (!GetProperty(svgAnimate->GetAttributeName(), originalValue)) {
-        return false;
-    }
-    std::function<void(double)> callback = [weak = AceType::WeakClaim(this),
-                                               attributeName = svgAnimate->GetAttributeName()](double value) {
+bool RenderSvgMask::PrepareSelfAnimation(const RefPtr<SvgAnimate> &svgAnimate) {
+  double originalValue;
+  if (!GetProperty(svgAnimate->GetAttributeName(), originalValue)) {
+    return false;
+  }
+  std::function<void(double)> callback =
+      [weak = AceType::WeakClaim(this),
+       attributeName = svgAnimate->GetAttributeName()](double value) {
         auto mask = weak.Upgrade();
         if (!mask) {
-            LOGE("svg mask is null");
-            return;
+          LOGE("svg mask is null");
+          return;
         }
         bool ret = mask->SetProperty(attributeName, value);
         if (ret) {
-            mask->OnNotifyRender();
+          mask->OnNotifyRender();
         }
-    };
-    CreatePropertyAnimation(svgAnimate, originalValue, std::move(callback));
-    return true;
+      };
+  CreatePropertyAnimation(svgAnimate, originalValue, std::move(callback));
+  return true;
 }
 
-bool RenderSvgMask::SetProperty(const std::string& attrName, double value)
-{
-    if (attrName == ATTR_NAME_X) {
-        x_.SetValue(value);
-    } else if (attrName == ATTR_NAME_Y) {
-        y_.SetValue(value);
-    } else if (attrName == ATTR_NAME_WIDTH) {
-        width_.SetValue(value);
-    } else if (attrName == ATTR_NAME_HEIGHT) {
-        height_.SetValue(value);
-    } else {
-        return false;
-    }
-    return true;
+bool RenderSvgMask::SetProperty(const std::string &attrName, double value) {
+  if (attrName == ATTR_NAME_X) {
+    x_.SetValue(value);
+  } else if (attrName == ATTR_NAME_Y) {
+    y_.SetValue(value);
+  } else if (attrName == ATTR_NAME_WIDTH) {
+    width_.SetValue(value);
+  } else if (attrName == ATTR_NAME_HEIGHT) {
+    height_.SetValue(value);
+  } else {
+    return false;
+  }
+  return true;
 }
 
-bool RenderSvgMask::GetProperty(const std::string& attrName, double& value) const
-{
-    if (attrName == ATTR_NAME_X) {
-        value = x_.Value();
-    } else if (attrName == ATTR_NAME_Y) {
-        value = y_.Value();
-    } else if (attrName == ATTR_NAME_WIDTH) {
-        value = width_.Value();
-    } else if (attrName == ATTR_NAME_HEIGHT) {
-        value = height_.Value();
-    } else {
-        return false;
-    }
-    return true;
+bool RenderSvgMask::GetProperty(const std::string &attrName,
+                                double &value) const {
+  if (attrName == ATTR_NAME_X) {
+    value = x_.Value();
+  } else if (attrName == ATTR_NAME_Y) {
+    value = y_.Value();
+  } else if (attrName == ATTR_NAME_WIDTH) {
+    value = width_.Value();
+  } else if (attrName == ATTR_NAME_HEIGHT) {
+    value = height_.Value();
+  } else {
+    return false;
+  }
+  return true;
 }
 
-void RenderSvgMask::PerformLayout()
-{
-    LayoutParam layoutParam = GetLayoutParam();
-    SetLayoutSize(layoutParam.GetMaxSize());
-    const auto& children = GetChildren();
-    for (const auto& child : children) {
-        child->Layout(GetLayoutParam());
-    }
+void RenderSvgMask::PerformLayout() {
+  LayoutParam layoutParam = GetLayoutParam();
+  SetLayoutSize(layoutParam.GetMaxSize());
+  const auto &children = GetChildren();
+  for (const auto &child : children) {
+    child->Layout(GetLayoutParam());
+  }
 }
 
 } // namespace OHOS::Ace

@@ -21,40 +21,36 @@
 namespace OHOS::Ace {
 
 class TossAnimationController : public virtual AceType {
-    DECLARE_ACE_TYPE(TossAnimationController, AceType);
+  DECLARE_ACE_TYPE(TossAnimationController, AceType);
 
 public:
-    TossAnimationController() = default;
-    ~TossAnimationController() = default;
+  TossAnimationController() = default;
+  ~TossAnimationController() = default;
 
-    void SetColumn(const WeakPtr<RenderNode>& value)
-    {
-        column_ = value;
-    }
+  void SetColumn(const WeakPtr<RenderNode> &value) { column_ = value; }
 
-    void SetPipelineContext(const WeakPtr<PipelineContext>& value)
-    {
-        pipe_ = value;
-    }
+  void SetPipelineContext(const WeakPtr<PipelineContext> &value) {
+    pipe_ = value;
+  }
 
-    void SetStart(double y);
+  void SetStart(double y);
 
-    void SetEnd(double y);
+  void SetEnd(double y);
 
-    bool Play();
+  bool Play();
 
 private:
-    double GetCurrentTime() const;
+  double GetCurrentTime() const;
 
-    double yStart_ = 0.0;
-    double yEnd_ = 0.0;
-    double timeStart_ = 0.0;
-    double timeEnd_ = 0.0;
-    double speed_ = 0.0;
+  double yStart_ = 0.0;
+  double yEnd_ = 0.0;
+  double timeStart_ = 0.0;
+  double timeEnd_ = 0.0;
+  double speed_ = 0.0;
 
-    RefPtr<PickerAnimation> toss_;
-    WeakPtr<RenderNode> column_;
-    WeakPtr<PipelineContext> pipe_;
+  RefPtr<PickerAnimation> toss_;
+  WeakPtr<RenderNode> column_;
+  WeakPtr<PipelineContext> pipe_;
 };
 
 } // namespace OHOS::Ace

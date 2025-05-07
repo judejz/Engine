@@ -20,100 +20,73 @@
 
 namespace OHOS::Ace {
 
-SvgComponent::SvgComponent()
-{
-    InitDeclaration();
+SvgComponent::SvgComponent() { InitDeclaration(); }
+
+SvgComponent::SvgComponent(const std::list<RefPtr<Component>> &children)
+    : ComponentGroup(children) {
+  InitDeclaration();
 }
 
-SvgComponent::SvgComponent(const std::list<RefPtr<Component>>& children) : ComponentGroup(children)
-{
-    InitDeclaration();
+void SvgComponent::InitDeclaration() {
+  if (!declaration_) {
+    declaration_ = AceType::MakeRefPtr<SvgDeclaration>();
+    declaration_->Init();
+    declaration_->InitializeStyle();
+  }
 }
 
-void SvgComponent::InitDeclaration()
-{
-    if (!declaration_) {
-        declaration_ = AceType::MakeRefPtr<SvgDeclaration>();
-        declaration_->Init();
-        declaration_->InitializeStyle();
-    }
+RefPtr<Element> SvgComponent::CreateElement() {
+  return AceType::MakeRefPtr<SvgElement>();
 }
 
-RefPtr<Element> SvgComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<SvgElement>();
+RefPtr<RenderNode> SvgComponent::CreateRenderNode() {
+  return RenderSvg::Create();
 }
 
-RefPtr<RenderNode> SvgComponent::CreateRenderNode()
-{
-    return RenderSvg::Create();
+void SvgComponent::SetX(const Dimension &x) { declaration_->SetX(x); }
+
+const Dimension &SvgComponent::GetX() const { return declaration_->GetX(); }
+
+void SvgComponent::SetY(const Dimension &y) { declaration_->SetY(y); }
+
+const Dimension &SvgComponent::GetY() const { return declaration_->GetY(); }
+
+void SvgComponent::SetWidth(const Dimension &width) {
+  declaration_->SetWidth(width);
 }
 
-void SvgComponent::SetX(const Dimension& x)
-{
-    declaration_->SetX(x);
+const Dimension &SvgComponent::GetWidth() const {
+  return declaration_->GetWidth();
 }
 
-const Dimension& SvgComponent::GetX() const
-{
-    return declaration_->GetX();
+void SvgComponent::SetHeight(const Dimension &height) {
+  declaration_->SetHeight(height);
 }
 
-void SvgComponent::SetY(const Dimension& y)
-{
-    declaration_->SetY(y);
+const Dimension &SvgComponent::GetHeight() const {
+  return declaration_->GetHeight();
 }
 
-const Dimension& SvgComponent::GetY() const
-{
-    return declaration_->GetY();
+void SvgComponent::SetViewBox(const Rect &viewBox) {
+  declaration_->SetViewBox(viewBox);
 }
 
-void SvgComponent::SetWidth(const Dimension& width)
-{
-    declaration_->SetWidth(width);
+const Rect &SvgComponent::GetViewBox() const {
+  return declaration_->GetViewBox();
 }
 
-const Dimension& SvgComponent::GetWidth() const
-{
-    return declaration_->GetWidth();
+void SvgComponent::SetAutoMirror(bool autoMirror) {
+  declaration_->SetAutoMirror(autoMirror);
 }
 
-void SvgComponent::SetHeight(const Dimension& height)
-{
-    declaration_->SetHeight(height);
+bool SvgComponent::GetAutoMirror() const {
+  return declaration_->GetAutoMirror();
 }
 
-const Dimension& SvgComponent::GetHeight() const
-{
-    return declaration_->GetHeight();
-}
-
-void SvgComponent::SetViewBox(const Rect& viewBox)
-{
-    declaration_->SetViewBox(viewBox);
-}
-
-const Rect& SvgComponent::GetViewBox() const
-{
-    return declaration_->GetViewBox();
-}
-
-void SvgComponent::SetAutoMirror(bool autoMirror)
-{
-    declaration_->SetAutoMirror(autoMirror);
-}
-
-bool SvgComponent::GetAutoMirror() const
-{
-    return declaration_->GetAutoMirror();
-}
-
-void SvgComponent::SetDeclaration(const RefPtr<SvgDeclaration>& declaration)
-{
-    if (declaration) {
-        declaration_ = declaration;
-    }
+void SvgComponent::SetDeclaration(const RefPtr<SvgDeclaration> &declaration) {
+  if (declaration) {
+    declaration_ = declaration;
+  }
 }
 
 } // namespace OHOS::Ace

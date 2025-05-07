@@ -31,242 +31,174 @@ class XComponentDelegate;
 class RenderXComponent;
 class XComponentComponent;
 
-using TaskFunction = std::function<void(RenderXComponent&, const Offset&)>;
-using PushTaskFunction = std::function<void(const TaskFunction&)>;
+using TaskFunction = std::function<void(RenderXComponent &, const Offset &)>;
+using PushTaskFunction = std::function<void(const TaskFunction &)>;
 
 class ACE_EXPORT XComponentTaskPool : virtual public AceType {
-    DECLARE_ACE_TYPE(XComponentTaskPool, AceType);
+  DECLARE_ACE_TYPE(XComponentTaskPool, AceType);
 
 public:
-    void PushTask(const TaskFunction& task)
-    {
-        if (pushToRenderNodeFunc_) {
-            pushToRenderNodeFunc_(task);
-        } else {
-            tasks_.emplace_back(task);
-        }
+  void PushTask(const TaskFunction &task) {
+    if (pushToRenderNodeFunc_) {
+      pushToRenderNodeFunc_(task);
+    } else {
+      tasks_.emplace_back(task);
     }
+  }
 
-    void SetPushToRenderNodeFunc(const PushTaskFunction& pushTaskFunc)
-    {
-        pushToRenderNodeFunc_ = pushTaskFunc;
-    }
+  void SetPushToRenderNodeFunc(const PushTaskFunction &pushTaskFunc) {
+    pushToRenderNodeFunc_ = pushTaskFunc;
+  }
 
-    const std::list<TaskFunction>& GetTasks() const
-    {
-        return tasks_;
-    }
+  const std::list<TaskFunction> &GetTasks() const { return tasks_; }
 
-    void ClearTasks()
-    {
-        tasks_.clear();
-    }
+  void ClearTasks() { tasks_.clear(); }
 
-    void SetRenderNode(const WeakPtr<RenderXComponent>& renderNode);
-    void NativeXComponentInit(
-        OH_NativeXComponent* nativeXComponent, WeakPtr<NativeXComponentImpl> nativeXComponentImpl);
+  void SetRenderNode(const WeakPtr<RenderXComponent> &renderNode);
+  void NativeXComponentInit(OH_NativeXComponent *nativeXComponent,
+                            WeakPtr<NativeXComponentImpl> nativeXComponentImpl);
 
-    WeakPtr<XComponentComponent> component_;
+  WeakPtr<XComponentComponent> component_;
 
 private:
-    PushTaskFunction pushToRenderNodeFunc_;
-    std::list<TaskFunction> tasks_;
-    WeakPtr<RenderXComponent> renderNode_;
+  PushTaskFunction pushToRenderNodeFunc_;
+  std::list<TaskFunction> tasks_;
+  WeakPtr<RenderXComponent> renderNode_;
 };
 
 // A component can show different native view.
 class ACE_EXPORT XComponentComponent : public RenderComponent {
-    DECLARE_ACE_TYPE(XComponentComponent, RenderComponent);
+  DECLARE_ACE_TYPE(XComponentComponent, RenderComponent);
 
 public:
-    using CreatedCallback = std::function<void()>;
-    using ReleasedCallback = std::function<void(bool)>;
-    using DeleteCallback = std::function<void()>;
-    using ErrorCallback = std::function<void(const std::string&, const std::string&)>;
-    using MethodCall = std::function<void(const std::string&)>;
-    using Method = std::string;
+  using CreatedCallback = std::function<void()>;
+  using ReleasedCallback = std::function<void(bool)>;
+  using DeleteCallback = std::function<void()>;
+  using ErrorCallback =
+      std::function<void(const std::string &, const std::string &)>;
+  using MethodCall = std::function<void(const std::string &)>;
+  using Method = std::string;
 
-    XComponentComponent() = default;
-    explicit XComponentComponent(const std::string& type);
-    ~XComponentComponent() override
-    {
-        if (deleteCallback_) {
-            deleteCallback_();
-        }
+  XComponentComponent() = default;
+  explicit XComponentComponent(const std::string &type);
+  ~XComponentComponent() override {
+    if (deleteCallback_) {
+      deleteCallback_();
     }
+  }
 
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
 
-    void SetType(const std::string& type)
-    {
-        type_ = type;
+  void SetType(const std::string &type) { type_ = type; }
+
+  const std::string &GetType() const { return type_; }
+
+  void SetName(const std::string &name) {
+    declaration_->SetXComponentName(name);
+  }
+
+  const std::string &GetName() const {
+    return declaration_->GetXComponentName();
+  }
+
+  void SetId(const std::string &id) { declaration_->SetXComponentId(id); }
+
+  const std::string &GetId() const { return declaration_->GetXComponentId(); }
+
+  void SetXComponentType(const std::string &type) {
+    declaration_->SetXComponentType(type);
+  }
+
+  const std::string &GetXComponentType() const {
+    return declaration_->GetXComponentType();
+  }
+
+  void SetLibraryName(const std::string &libraryName) {
+    declaration_->SetXComponentLibraryName(libraryName);
+  }
+
+  const std::string &GetLibraryName() const {
+    return declaration_->GetXComponentLibraryName();
+  }
+
+  void SetXComponentInitEventId(const EventMarker &xComponentInitEventId) {
+    declaration_->SetXComponentInitEventId(xComponentInitEventId);
+  }
+
+  const EventMarker &GetXComponentInitEventId() const {
+    return declaration_->GetXComponentInitEventId();
+  }
+
+  void
+  SetXComponentDestroyEventId(const EventMarker &xComponentDestroyEventId) {
+    declaration_->SetXComponentDestroyEventId(xComponentDestroyEventId);
+  }
+
+  const EventMarker &GetXComponentDestroyEventId() const {
+    return declaration_->GetXComponentDestroyEventId();
+  }
+
+  void SetDeclaration(const RefPtr<XComponentDeclaration> &declaration) {
+    if (declaration) {
+      declaration_ = declaration;
     }
+  }
 
-    const std::string& GetType() const
-    {
-        return type_;
-    }
+  const RefPtr<XComponentTaskPool> &GetTaskPool() const { return pool_; }
 
-    void SetName(const std::string& name)
-    {
-        declaration_->SetXComponentName(name);
-    }
+  int64_t GetTextureId() const { return textureId_; }
 
-    const std::string& GetName() const
-    {
-        return declaration_->GetXComponentName();
-    }
+  void SetTextureId(int64_t textureId) { textureId_ = textureId; }
 
-    void SetId(const std::string& id)
-    {
-        declaration_->SetXComponentId(id);
-    }
+  int32_t GetNodeId() const { return nodeId_; }
 
-    const std::string& GetId() const
-    {
-        return declaration_->GetXComponentId();
-    }
+  void SetNodeId(int32_t nodeId) { nodeId_ = nodeId; }
 
-    void SetXComponentType(const std::string& type)
-    {
-        declaration_->SetXComponentType(type);
-    }
+  RefPtr<NativeTexture> GetTexture() const { return texture_; }
 
-    const std::string& GetXComponentType() const
-    {
-        return declaration_->GetXComponentType();
-    }
+  void SetTexture(RefPtr<NativeTexture> texture) { texture_ = texture; }
 
-    void SetLibraryName(const std::string& libraryName)
-    {
-        declaration_->SetXComponentLibraryName(libraryName);
-    }
+  std::shared_ptr<InnerXComponentController> GetXComponentController() const {
+    return xcomponentController_;
+  }
 
-    const std::string& GetLibraryName() const
-    {
-        return declaration_->GetXComponentLibraryName();
-    }
+  void SetXComponentController(
+      const std::shared_ptr<InnerXComponentController> &xcomponentController) {
+    xcomponentController_ = xcomponentController;
+  }
 
-    void SetXComponentInitEventId(const EventMarker& xComponentInitEventId)
-    {
-        declaration_->SetXComponentInitEventId(xComponentInitEventId);
-    }
+  void RegisterDeleteCallback(DeleteCallback &&callback) {
+    deleteCallback_ = std::move(callback);
+  }
 
-    const EventMarker& GetXComponentInitEventId() const
-    {
-        return declaration_->GetXComponentInitEventId();
-    }
+  void SetDeleteCallbackToNull() { deleteCallback_ = nullptr; }
 
-    void SetXComponentDestroyEventId(const EventMarker& xComponentDestroyEventId)
-    {
-        declaration_->SetXComponentDestroyEventId(xComponentDestroyEventId);
-    }
+  const std::optional<std::string> &GetSoPath() const { return soPath_; }
 
-    const EventMarker& GetXComponentDestroyEventId() const
-    {
-        return declaration_->GetXComponentDestroyEventId();
-    }
-
-    void SetDeclaration(const RefPtr<XComponentDeclaration>& declaration)
-    {
-        if (declaration) {
-            declaration_ = declaration;
-        }
-    }
-
-    const RefPtr<XComponentTaskPool>& GetTaskPool() const
-    {
-        return pool_;
-    }
-
-    int64_t GetTextureId() const
-    {
-        return textureId_;
-    }
-
-    void SetTextureId(int64_t textureId)
-    {
-        textureId_ = textureId;
-    }
-
-    int32_t GetNodeId() const
-    {
-        return nodeId_;
-    }
-
-    void SetNodeId(int32_t nodeId)
-    {
-        nodeId_ = nodeId;
-    }
-
-    RefPtr<NativeTexture> GetTexture() const
-    {
-        return texture_;
-    }
-
-    void SetTexture(RefPtr<NativeTexture> texture)
-    {
-        texture_ = texture;
-    }
-
-    std::shared_ptr<InnerXComponentController> GetXComponentController() const
-    {
-        return xcomponentController_;
-    }
-
-    void SetXComponentController(const std::shared_ptr<InnerXComponentController>& xcomponentController)
-    {
-        xcomponentController_ = xcomponentController;
-    }
-
-    void RegisterDeleteCallback(DeleteCallback&& callback)
-    {
-        deleteCallback_ = std::move(callback);
-    }
-
-    void SetDeleteCallbackToNull()
-    {
-        deleteCallback_ = nullptr;
-    }
-
-    const std::optional<std::string>& GetSoPath() const
-    {
-        return soPath_;
-    }
-
-    void SetSoPath(const std::string& soPath)
-    {
-        soPath_ = soPath;
-    }
+  void SetSoPath(const std::string &soPath) { soPath_ = soPath; }
 
 #ifdef OHOS_STANDARD_SYSTEM
-    void SetNativeWindow(void* nativeWindow)
-    {
-        nativeWindow_ = nativeWindow;
-    }
+  void SetNativeWindow(void *nativeWindow) { nativeWindow_ = nativeWindow; }
 
-    void* GetNativeWindow()
-    {
-        return nativeWindow_;
-    }
+  void *GetNativeWindow() { return nativeWindow_; }
 #endif
 
 private:
-    RefPtr<XComponentDeclaration> declaration_;
-    CreatedCallback createdCallback_ = nullptr;
-    ReleasedCallback releasedCallback_ = nullptr;
-    DeleteCallback deleteCallback_ = nullptr;
-    ErrorCallback errorCallback_ = nullptr;
-    RefPtr<XComponentTaskPool> pool_;
-    std::shared_ptr<InnerXComponentController> xcomponentController_;
-    std::string type_;
-    std::optional<std::string> soPath_;
-    int64_t textureId_ = -1;
-    int32_t nodeId_ = -1;
-    RefPtr<NativeTexture> texture_;
+  RefPtr<XComponentDeclaration> declaration_;
+  CreatedCallback createdCallback_ = nullptr;
+  ReleasedCallback releasedCallback_ = nullptr;
+  DeleteCallback deleteCallback_ = nullptr;
+  ErrorCallback errorCallback_ = nullptr;
+  RefPtr<XComponentTaskPool> pool_;
+  std::shared_ptr<InnerXComponentController> xcomponentController_;
+  std::string type_;
+  std::optional<std::string> soPath_;
+  int64_t textureId_ = -1;
+  int32_t nodeId_ = -1;
+  RefPtr<NativeTexture> texture_;
 #ifdef OHOS_STANDARD_SYSTEM
-    void* nativeWindow_ = nullptr;
+  void *nativeWindow_ = nullptr;
 #endif
 };
 } // namespace OHOS::Ace

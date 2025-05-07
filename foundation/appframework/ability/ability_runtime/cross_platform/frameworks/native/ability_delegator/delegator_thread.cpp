@@ -18,35 +18,30 @@
 
 namespace OHOS {
 namespace AppExecFwk {
-DelegatorThread::DelegatorThread(bool isMain)
-{
-    if (isMain) {
-        runner_ = EventRunner::Current();
-    } else {
-        runner_ = EventRunner::Create();
-    }
+DelegatorThread::DelegatorThread(bool isMain) {
+  if (isMain) {
+    runner_ = EventRunner::Current();
+  } else {
+    runner_ = EventRunner::Create();
+  }
 
-    handler_ = std::make_shared<EventHandler>(runner_);
+  handler_ = std::make_shared<EventHandler>(runner_);
 }
 
-bool DelegatorThread::Run(const DTask &task)
-{
-    if (!task) {
-        RESMGR_HILOGW(RESMGR_TAG, "Invalid input parameter");
-        return false;
-    }
+bool DelegatorThread::Run(const DTask &task) {
+  if (!task) {
+    RESMGR_HILOGW(RESMGR_TAG, "Invalid input parameter");
+    return false;
+  }
 
-    if (!handler_) {
-        RESMGR_HILOGW(RESMGR_TAG, "Invalid EventHandler");
-        return false;
-    }
+  if (!handler_) {
+    RESMGR_HILOGW(RESMGR_TAG, "Invalid EventHandler");
+    return false;
+  }
 
-    return handler_->PostTask(task);
+  return handler_->PostTask(task);
 }
 
-std::string DelegatorThread::GetThreadName() const
-{
-    return threadName_;
-}
-}  // namespace AppExecFwk
-}  // namespace OHOS
+std::string DelegatorThread::GetThreadName() const { return threadName_; }
+} // namespace AppExecFwk
+} // namespace OHOS

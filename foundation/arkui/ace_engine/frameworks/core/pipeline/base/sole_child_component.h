@@ -23,44 +23,41 @@
 namespace OHOS::Ace {
 
 class SoleChildComponent : public RenderComponent, public SingleChild {
-    DECLARE_ACE_TYPE(SoleChildComponent, RenderComponent, SingleChild);
+  DECLARE_ACE_TYPE(SoleChildComponent, RenderComponent, SingleChild);
 
 public:
-    SoleChildComponent() = default;
-    explicit SoleChildComponent(const RefPtr<Component>& child) : SingleChild(child) {}
-    ~SoleChildComponent() override = default;
+  SoleChildComponent() = default;
+  explicit SoleChildComponent(const RefPtr<Component> &child)
+      : SingleChild(child) {}
+  ~SoleChildComponent() override = default;
 
-    RefPtr<Element> CreateElement() override
-    {
-        return AceType::MakeRefPtr<SoleChildElement>();
-    }
+  RefPtr<Element> CreateElement() override {
+    return AceType::MakeRefPtr<SoleChildElement>();
+  }
 
-    void SetUpdateType(UpdateType updateType) override
-    {
-        RenderComponent::SetUpdateType(updateType);
-        auto child = GetChild();
-        if (child) {
-            child->SetUpdateType(updateType);
-        }
+  void SetUpdateType(UpdateType updateType) override {
+    RenderComponent::SetUpdateType(updateType);
+    auto child = GetChild();
+    if (child) {
+      child->SetUpdateType(updateType);
     }
+  }
 
-    void SetDisabledStatus(bool disabledStatus) override
-    {
-        RenderComponent::SetDisabledStatus(disabledStatus);
-        auto child = GetChild();
-        if (child) {
-            child->SetDisabledStatus(disabledStatus);
-        }
+  void SetDisabledStatus(bool disabledStatus) override {
+    RenderComponent::SetDisabledStatus(disabledStatus);
+    auto child = GetChild();
+    if (child) {
+      child->SetDisabledStatus(disabledStatus);
     }
+  }
 
-    void SetTextDirection(TextDirection direction) override
-    {
-        RenderComponent::SetTextDirection(direction);
-        auto child = GetChild();
-        if (child) {
-            child->SetTextDirection(direction);
-        }
+  void SetTextDirection(TextDirection direction) override {
+    RenderComponent::SetTextDirection(direction);
+    auto child = GetChild();
+    if (child) {
+      child->SetTextDirection(direction);
     }
+  }
 };
 
 } // namespace OHOS::Ace

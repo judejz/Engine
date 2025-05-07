@@ -27,7 +27,7 @@ RefPtr<CanvasImage> SkiaImage::Clone()
 RefPtr<CanvasImage> DrawingImage::Clone()
 #endif
 {
-    return Claim(this);
+  return Claim(this);
 }
 
 #ifndef USE_ROSEN_DRAWING
@@ -36,35 +36,39 @@ RefPtr<PixelMap> SkiaImage::GetPixelMap() const
 RefPtr<PixelMap> DrawingImage::GetPixelMap() const
 #endif
 {
-    return nullptr;
+  return nullptr;
 }
 
 #ifndef USE_ROSEN_DRAWING
-void SkiaImage::Cache(const std::string& key) {}
+void SkiaImage::Cache(const std::string &key) {}
 #else
-void DrawingImage::Cache(const std::string& key) {}
+void DrawingImage::Cache(const std::string &key) {}
 #endif
 
 #ifndef USE_ROSEN_DRAWING
-RefPtr<CanvasImage> SkiaImage::QueryFromCache(const std::string& key)
+RefPtr<CanvasImage> SkiaImage::QueryFromCache(const std::string &key)
 #else
-RefPtr<CanvasImage> DrawingImage::QueryFromCache(const std::string& key)
+RefPtr<CanvasImage> DrawingImage::QueryFromCache(const std::string &key)
 #endif
 {
-    return nullptr;
+  return nullptr;
 }
 
 #ifndef USE_ROSEN_DRAWING
-void SkiaImage::DrawToRSCanvas(
-    RSCanvas& canvas, const RSRect& srcRect, const RSRect& dstRect, const BorderRadiusArray& radiusXY)
+void SkiaImage::DrawToRSCanvas(RSCanvas &canvas, const RSRect &srcRect,
+                               const RSRect &dstRect,
+                               const BorderRadiusArray &radiusXY)
 #else
-void DrawingImage::DrawToRSCanvas(
-    RSCanvas& canvas, const RSRect& srcRect, const RSRect& dstRect, const BorderRadiusArray& radiusXY)
+void DrawingImage::DrawToRSCanvas(RSCanvas &canvas, const RSRect &srcRect,
+                                  const RSRect &dstRect,
+                                  const BorderRadiusArray &radiusXY)
 #endif
-{}
+{
+}
 
 #ifdef USE_ROSEN_DRAWING
-void DrawingImage::DrawRect(RSCanvas& canvas, const RSRect& srcRect, const RSRect& dstRect) {}
+void DrawingImage::DrawRect(RSCanvas &canvas, const RSRect &srcRect,
+                            const RSRect &dstRect) {}
 #endif
 
 #ifndef USE_ROSEN_DRAWING
@@ -73,7 +77,7 @@ int32_t SkiaImage::GetWidth() const
 int32_t DrawingImage::GetWidth() const
 #endif
 {
-    return {};
+  return {};
 }
 
 #ifndef USE_ROSEN_DRAWING
@@ -82,7 +86,7 @@ int32_t SkiaImage::GetHeight() const
 int32_t DrawingImage::GetHeight() const
 #endif
 {
-    return {};
+  return {};
 }
 
 } // namespace OHOS::Ace::NG

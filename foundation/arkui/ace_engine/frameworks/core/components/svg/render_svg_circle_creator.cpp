@@ -16,16 +16,15 @@
 #include "rosen_render_svg_circle.h"
 
 namespace OHOS::Ace {
-RefPtr<RenderNode> RenderSvgCircle::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderSvgCircle::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderSvgCircle>();
+    return AceType::MakeRefPtr<RosenRenderSvgCircle>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 } // namespace OHOS::Ace

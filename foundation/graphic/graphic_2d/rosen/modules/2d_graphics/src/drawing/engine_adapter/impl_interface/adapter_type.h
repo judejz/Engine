@@ -21,18 +21,12 @@ namespace OHOS {
 namespace Rosen {
 namespace Drawing {
 enum class AdapterType {
-    SKIA_ADAPTER,
-    DDGR_ADAPTER,
-    OTHER_ADAPTER,
+  SKIA_ADAPTER,
+  DDGR_ADAPTER,
+  OTHER_ADAPTER,
 };
 
-enum class DrawingType {
-    COMMON,
-    RECORDING,
-    OVER_DRAW,
-    NO_DRAW,
-    PAINT_FILTER
-};
+enum class DrawingType { COMMON, RECORDING, OVER_DRAW, NO_DRAW, PAINT_FILTER };
 } // namespace Drawing
 } // namespace Rosen
 } // namespace OHOS

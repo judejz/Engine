@@ -18,9 +18,8 @@
 #include "base/memory/ace_type.h"
 
 namespace OHOS::Ace {
-RefPtr<MouseStyle> MouseStyle::CreateMouseStyle()
-{
-    static RefPtr<MouseStyle> mouseStyle = AceType::MakeRefPtr<MockMouseStyle>();
-    return mouseStyle;
+RefPtr<MouseStyle> MouseStyle::CreateMouseStyle() {
+  static RefPtr<MouseStyle> mouseStyle = AceType::MakeRefPtr<MockMouseStyle>();
+  return mouseStyle;
 }
 } // namespace OHOS::Ace

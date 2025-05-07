@@ -24,45 +24,52 @@
 namespace OHOS::Ace::Framework {
 class JSSecurityUIExtension {
 public:
-    static void JSBind(BindingTarget globalObj);
-    static void Create(const JSCallbackInfo& info);
-    static void OnRemoteReady(const JSCallbackInfo& info);
-    static void OnReceive(const JSCallbackInfo& info);
-    static void OnError(const JSCallbackInfo& info);
-    static void OnTerminated(const JSCallbackInfo& info);
+  static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
+  static void OnRemoteReady(const JSCallbackInfo &info);
+  static void OnReceive(const JSCallbackInfo &info);
+  static void OnError(const JSCallbackInfo &info);
+  static void OnTerminated(const JSCallbackInfo &info);
 };
 
-using SecurityCallbackFuncPairList =
-    std::list<std::pair<napi_ref, std::function<void(const RefPtr<NG::SecurityUIExtensionProxy>&)>>>;
+using SecurityCallbackFuncPairList = std::list<std::pair<
+    napi_ref,
+    std::function<void(const RefPtr<NG::SecurityUIExtensionProxy> &)>>>;
 
 class JSSecurityUIExtensionProxy : public Referenced {
 public:
-    JSSecurityUIExtensionProxy() = default;
-    ~JSSecurityUIExtensionProxy() override = default;
-    static void JSBind(BindingTarget globalObj);
-    void Send(const JSCallbackInfo& info);
-    void SendSync(const JSCallbackInfo& info);
-    void On(const JSCallbackInfo& info);
-    void Off(const JSCallbackInfo& info);
-    void SetProxy(const RefPtr<NG::SecurityUIExtensionProxy>& proxy);
-    void SetInstanceId(int32_t instanceId);
+  JSSecurityUIExtensionProxy() = default;
+  ~JSSecurityUIExtensionProxy() override = default;
+  static void JSBind(BindingTarget globalObj);
+  void Send(const JSCallbackInfo &info);
+  void SendSync(const JSCallbackInfo &info);
+  void On(const JSCallbackInfo &info);
+  void Off(const JSCallbackInfo &info);
+  void SetProxy(const RefPtr<NG::SecurityUIExtensionProxy> &proxy);
+  void SetInstanceId(int32_t instanceId);
+
 private:
-    static void Constructor(const JSCallbackInfo& info);
-    static void Destructor(JSSecurityUIExtensionProxy* uiExtensionProxy);
+  static void Constructor(const JSCallbackInfo &info);
+  static void Destructor(JSSecurityUIExtensionProxy *uiExtensionProxy);
 
-    SecurityCallbackFuncPairList::const_iterator FindCbList(napi_env env, napi_value cb,
-        SecurityCallbackFuncPairList& callbackFuncPairList);
-    void AddCallbackToList(napi_env env, napi_value cb, napi_handle_scope scope, RegisterType type,
-        const std::function<void(const RefPtr<NG::SecurityUIExtensionProxy>&)>&& onFunc);
-    void DeleteCallbackFromList(int argc, napi_env env, napi_value cb, RegisterType type);
-    std::list<std::function<void(const RefPtr<NG::SecurityUIExtensionProxy>&)>> GetOnFuncList(RegisterType type);
-    RegisterType GetRegisterType(const std::string& strType);
+  SecurityCallbackFuncPairList::const_iterator
+  FindCbList(napi_env env, napi_value cb,
+             SecurityCallbackFuncPairList &callbackFuncPairList);
+  void AddCallbackToList(
+      napi_env env, napi_value cb, napi_handle_scope scope, RegisterType type,
+      const std::function<void(const RefPtr<NG::SecurityUIExtensionProxy> &)>
+          &&onFunc);
+  void DeleteCallbackFromList(int argc, napi_env env, napi_value cb,
+                              RegisterType type);
+  std::list<std::function<void(const RefPtr<NG::SecurityUIExtensionProxy> &)>>
+  GetOnFuncList(RegisterType type);
+  RegisterType GetRegisterType(const std::string &strType);
 
-    RefPtr<NG::SecurityUIExtensionProxy> proxy_;
-    int32_t instanceId_ = INSTANCE_ID_UNDEFINED;
-    SecurityCallbackFuncPairList onSyncOnCallbackList_;
-    SecurityCallbackFuncPairList onAsyncOnCallbackList_;
-    std::mutex callbackLisLock_;
+  RefPtr<NG::SecurityUIExtensionProxy> proxy_;
+  int32_t instanceId_ = INSTANCE_ID_UNDEFINED;
+  SecurityCallbackFuncPairList onSyncOnCallbackList_;
+  SecurityCallbackFuncPairList onAsyncOnCallbackList_;
+  std::mutex callbackLisLock_;
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_SECURITY_UI_EXTENSION_H

@@ -27,9 +27,13 @@ extern "C" {
 CJ_EXPORT void FfiOHOSAceFrameworkToggleCreate(int type, bool isOn);
 CJ_EXPORT void FfiOHOSAceFrameworkToggleWidth(double width, int32_t unit);
 CJ_EXPORT void FfiOHOSAceFrameworkToggleHeight(double height, int32_t unit);
-CJ_EXPORT void FfiOHOSAceFrameworkToggleSize(double width, int32_t widthUnit, double height, int32_t heightUnit);
-CJ_EXPORT void FfiOHOSAceFrameworkTogglePadding(double left, int32_t leftUnit, double top, int32_t topUnit,
-    double right, int32_t rightUnit, double bottom, int32_t bottomUnit);
+CJ_EXPORT void FfiOHOSAceFrameworkToggleSize(double width, int32_t widthUnit,
+                                             double height, int32_t heightUnit);
+CJ_EXPORT void FfiOHOSAceFrameworkTogglePadding(double left, int32_t leftUnit,
+                                                double top, int32_t topUnit,
+                                                double right, int32_t rightUnit,
+                                                double bottom,
+                                                int32_t bottomUnit);
 CJ_EXPORT void FfiOHOSAceFrameworkToggleSelectedColor(uint32_t color);
 CJ_EXPORT void FfiOHOSAceFrameworkToggleSwitchPointColor(uint32_t color);
 CJ_EXPORT void FfiOHOSAceFrameworkToggleOnChange(void (*callback)(bool isOn));

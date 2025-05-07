@@ -8,8 +8,8 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
 #include <gmock/gmock.h>
+#include <gtest/gtest.h>
 
 #include "texgine_mask_filter.h"
 
@@ -19,20 +19,18 @@ using namespace testing::ext;
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-class TexgineMaskFilterTest : public testing::Test {
-};
+class TexgineMaskFilterTest : public testing::Test {};
 
 /**
  * @tc.name:MakeBlur
  * @tc.desc: Verify the MakeBlur
  * @tc.type:FUNC
  */
-HWTEST_F(TexgineMaskFilterTest, MakeBlur, TestSize.Level1)
-{
-    EXPECT_NO_THROW({
-        std::shared_ptr<TexgineMaskFilter> tmf = TexgineMaskFilter::MakeBlur(
-            TexgineMaskFilter::TexgineBlurStyle::K_NORMAL_SK_BLUR_STYLE, 1.0, true);
-    });
+HWTEST_F(TexgineMaskFilterTest, MakeBlur, TestSize.Level1) {
+  EXPECT_NO_THROW({
+    std::shared_ptr<TexgineMaskFilter> tmf = TexgineMaskFilter::MakeBlur(
+        TexgineMaskFilter::TexgineBlurStyle::K_NORMAL_SK_BLUR_STYLE, 1.0, true);
+  });
 }
 } // namespace TextEngine
 } // namespace Rosen

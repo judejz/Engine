@@ -28,142 +28,122 @@ namespace OHOS::Ace {
 constexpr uint32_t FREAUENCY_GET_CURRENT_TIME = 250; // Millisecond
 
 class ACE_EXPORT Player : public Resource {
-    DECLARE_ACE_TYPE(Player, Resource);
+  DECLARE_ACE_TYPE(Player, Resource);
 
 public:
-    using PreparedListener = std::function<void(uint32_t, uint32_t, bool, uint32_t, uint32_t, bool)>;
-    using PlayStatusListener = std::function<void(bool)>;
-    using CurrentPosListener = std::function<void(uint32_t)>;
-    using CompletionListener = std::function<void()>;
-    using RefreshRenderListener = std::function<void()>;
+  using PreparedListener =
+      std::function<void(uint32_t, uint32_t, bool, uint32_t, uint32_t, bool)>;
+  using PlayStatusListener = std::function<void(bool)>;
+  using CurrentPosListener = std::function<void(uint32_t)>;
+  using CompletionListener = std::function<void()>;
+  using RefreshRenderListener = std::function<void()>;
 
-    Player(int64_t textureId, const std::string& src, const WeakPtr<PipelineBase>& context, ErrorCallback&& onError)
-        : Resource("video", context, std::move(onError)), textureId_(textureId), src_(src)
-    {}
-    Player(const WeakPtr<PipelineBase>& context, ErrorCallback&& onError)
-        : Resource("video", context, std::move(onError))
-    {}
-    ~Player() override = default;
+  Player(int64_t textureId, const std::string &src,
+         const WeakPtr<PipelineBase> &context, ErrorCallback &&onError)
+      : Resource("video", context, std::move(onError)), textureId_(textureId),
+        src_(src) {}
+  Player(const WeakPtr<PipelineBase> &context, ErrorCallback &&onError)
+      : Resource("video", context, std::move(onError)) {}
+  ~Player() override = default;
 
-    void Create(const std::function<void(int64_t)>& onCreate);
-    void CreatePlayer(const std::function<void(int64_t)>& onCreate);
+  void Create(const std::function<void(int64_t)> &onCreate);
+  void CreatePlayer(const std::function<void(int64_t)> &onCreate);
 
-    void SetSource(const std::string& src);
+  void SetSource(const std::string &src);
 
-    void SetSurfaceId(int64_t id, bool isTexture);
+  void SetSurfaceId(int64_t id, bool isTexture);
 
-    uint32_t GetWidth() const
-    {
-        return width_;
-    }
+  uint32_t GetWidth() const { return width_; }
 
-    uint32_t GetHeight() const
-    {
-        return height_;
-    }
+  uint32_t GetHeight() const { return height_; }
 
-    uint32_t GetDuration() const
-    {
-        return duration_;
-    }
+  uint32_t GetDuration() const { return duration_; }
 
-    uint32_t GetCurrent() const
-    {
-        return currentPos_;
-    }
+  uint32_t GetCurrent() const { return currentPos_; }
 
-    bool IsPlaying() const
-    {
-        return isPlaying_;
-    }
+  bool IsPlaying() const { return isPlaying_; }
 
-    void SetMute(bool isMute)
-    {
-        isMute_ = isMute;
-    }
+  void SetMute(bool isMute) { isMute_ = isMute; }
 
-    void SetAutoPlay(bool isAutoPlay)
-    {
-        isAutoPlay_ = isAutoPlay;
-    }
+  void SetAutoPlay(bool isAutoPlay) { isAutoPlay_ = isAutoPlay; }
 
-    void AddPreparedListener(PreparedListener&& listener);
-    void AddPlayStatusListener(PlayStatusListener&& listener);
-    void AddCurrentPosListener(CurrentPosListener&& listener);
-    void AddCompletionListener(CompletionListener&& listener);
-    void AddRefreshRenderListener(RefreshRenderListener&& listener);
+  void AddPreparedListener(PreparedListener &&listener);
+  void AddPlayStatusListener(PlayStatusListener &&listener);
+  void AddCurrentPosListener(CurrentPosListener &&listener);
+  void AddCompletionListener(CompletionListener &&listener);
+  void AddRefreshRenderListener(RefreshRenderListener &&listener);
 
-    void PopListener();
-    void OnPopListener();
-    void UnregisterEvent();
+  void PopListener();
+  void OnPopListener();
+  void UnregisterEvent();
 
-    // The following public functions should be called in UI thread.
-    void Start();
-    void Pause();
-    void Stop();
-    void SeekTo(uint32_t pos);
-    void SeekTo(uint32_t pos, uint32_t mode);
-    void SetVolume(float volume);
-    void EnterFullScreen();
-    void EnableLooping(bool loop);
-    void SetSpeed(float speed);
-    void SetDirection(std::string& direction);
-    void SetLandscape();
-    void SetFullScreenChange(bool isFullScreen);
-    void Release(const std::function<void(bool)>& onRelease = nullptr) override;
+  // The following public functions should be called in UI thread.
+  void Start();
+  void Pause();
+  void Stop();
+  void SeekTo(uint32_t pos);
+  void SeekTo(uint32_t pos, uint32_t mode);
+  void SetVolume(float volume);
+  void EnterFullScreen();
+  void EnableLooping(bool loop);
+  void SetSpeed(float speed);
+  void SetDirection(std::string &direction);
+  void SetLandscape();
+  void SetFullScreenChange(bool isFullScreen);
+  void Release(const std::function<void(bool)> &onRelease = nullptr) override;
 
 private:
-    void OnAddPreparedListener(PreparedListener&& listener);
-    void OnAddPlayStatusListener(PlayStatusListener&& listener);
-    void OnAddCurrentPosListener(CurrentPosListener&& listener);
-    void OnAddCompletionListener(CompletionListener&& listener);
+  void OnAddPreparedListener(PreparedListener &&listener);
+  void OnAddPlayStatusListener(PlayStatusListener &&listener);
+  void OnAddCurrentPosListener(CurrentPosListener &&listener);
+  void OnAddCompletionListener(CompletionListener &&listener);
 
-    void OnStarted();
-    void OnPaused();
-    void OnTimeGetted(const std::string& result);
-    void OnStop();
+  void OnStarted();
+  void OnPaused();
+  void OnTimeGetted(const std::string &result);
+  void OnStop();
 
-    void InitPlay();
-    void OnPrepared(const std::string& param);
-    void OnCompletion(const std::string& param);
-    void OnSeekComplete(const std::string& param);
-    void OnPlayStatus(const std::string& param);
-    void GetCurrentTime();
-    void OnTick(uint64_t timeStamp);
-    void SetTickActive(bool isActive);
+  void InitPlay();
+  void OnPrepared(const std::string &param);
+  void OnCompletion(const std::string &param);
+  void OnSeekComplete(const std::string &param);
+  void OnPlayStatus(const std::string &param);
+  void GetCurrentTime();
+  void OnTick(uint64_t timeStamp);
+  void SetTickActive(bool isActive);
 
-    int64_t textureId_ = INVALID_ID;
-    std::string src_;
-    uint32_t duration_ = 0;
-    uint32_t width_ = 0;
-    uint32_t height_ = 0;
-    uint32_t currentPos_ = 0;
-    bool isPlaying_ = false;
-    bool isMute_ = false;
-    bool isAutoPlay_ = false;
-    bool isPrepared_ = false;
-    bool isNeedFreshForce_ = false;
-    bool isInit_ = false;
-    Method getCurrentPosMethod_;
-    Method playMethod_;
-    Method pauseMethod_;
-    Method stopMethod_;
-    Method seekMethod_;
-    Method setVolumeMethod_;
-    Method fullscreenMethod_;
-    Method enableloopingMethod_;
-    Method setSpeedMethod_;
-    Method setDirectionMethod_;
-    Method setLandsacpeMethod_;
+  int64_t textureId_ = INVALID_ID;
+  std::string src_;
+  uint32_t duration_ = 0;
+  uint32_t width_ = 0;
+  uint32_t height_ = 0;
+  uint32_t currentPos_ = 0;
+  bool isPlaying_ = false;
+  bool isMute_ = false;
+  bool isAutoPlay_ = false;
+  bool isPrepared_ = false;
+  bool isNeedFreshForce_ = false;
+  bool isInit_ = false;
+  Method getCurrentPosMethod_;
+  Method playMethod_;
+  Method pauseMethod_;
+  Method stopMethod_;
+  Method seekMethod_;
+  Method setVolumeMethod_;
+  Method fullscreenMethod_;
+  Method enableloopingMethod_;
+  Method setSpeedMethod_;
+  Method setDirectionMethod_;
+  Method setLandsacpeMethod_;
 
-    std::list<PreparedListener> onPreparedListener_;
-    std::list<PlayStatusListener> onPlayStatusListener_;
-    std::list<CurrentPosListener> onCurrentPosListener_;
-    std::list<CompletionListener> onCompletionListener_;
-    std::list<RefreshRenderListener> onRefreshRenderListener_;
+  std::list<PreparedListener> onPreparedListener_;
+  std::list<PlayStatusListener> onPlayStatusListener_;
+  std::list<CurrentPosListener> onCurrentPosListener_;
+  std::list<CompletionListener> onCompletionListener_;
+  std::list<RefreshRenderListener> onRefreshRenderListener_;
 
-    RefPtr<Scheduler> scheduler_;
-    uint64_t timeStamp_ = 0;
+  RefPtr<Scheduler> scheduler_;
+  uint64_t timeStamp_ = 0;
 };
 
 } // namespace OHOS::Ace

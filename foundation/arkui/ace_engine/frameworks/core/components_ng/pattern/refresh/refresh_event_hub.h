@@ -27,70 +27,59 @@ using RefreshingEvent = std::function<void()>;
 using OffsetChangeEvent = std::function<void(const float)>;
 
 class RefreshEventHub : public EventHub {
-    DECLARE_ACE_TYPE(RefreshEventHub, EventHub)
+  DECLARE_ACE_TYPE(RefreshEventHub, EventHub)
 
 public:
-    RefreshEventHub() = default;
-    ~RefreshEventHub() override = default;
+  RefreshEventHub() = default;
+  ~RefreshEventHub() override = default;
 
-    void SetOnStateChange(StateChangeEvent&& stateChange)
-    {
-        stateChange_ = std::move(stateChange);
-    }
+  void SetOnStateChange(StateChangeEvent &&stateChange) {
+    stateChange_ = std::move(stateChange);
+  }
 
-    void FireOnStateChange(const int32_t value) const
-    {
-        if (stateChange_) {
-            stateChange_(value);
-        }
+  void FireOnStateChange(const int32_t value) const {
+    if (stateChange_) {
+      stateChange_(value);
     }
-    void SetOnRefreshing(RefreshingEvent&& refreshing)
-    {
-        refreshing_ = std::move(refreshing);
-    }
+  }
+  void SetOnRefreshing(RefreshingEvent &&refreshing) {
+    refreshing_ = std::move(refreshing);
+  }
 
-    void FireOnRefreshing() const
-    {
-        if (refreshing_) {
-            refreshing_();
-        }
+  void FireOnRefreshing() const {
+    if (refreshing_) {
+      refreshing_();
     }
+  }
 
-    void SetChangeEvent(RefreshChangeEvent&& changeEvent)
-    {
-        changeEvent_ = std::move(changeEvent);
-    }
+  void SetChangeEvent(RefreshChangeEvent &&changeEvent) {
+    changeEvent_ = std::move(changeEvent);
+  }
 
-    void FireChangeEvent(const std::string& value) const
-    {
-        if (changeEvent_) {
-            changeEvent_(value);
-        }
+  void FireChangeEvent(const std::string &value) const {
+    if (changeEvent_) {
+      changeEvent_(value);
     }
+  }
 
-    void SetOnOffsetChange(OffsetChangeEvent&& dragOffset)
-    {
-        offsetChange_ = std::move(dragOffset);
-    }
+  void SetOnOffsetChange(OffsetChangeEvent &&dragOffset) {
+    offsetChange_ = std::move(dragOffset);
+  }
 
-    void ResetOnOffsetChange()
-    {
-        offsetChange_ = nullptr;
-    }
+  void ResetOnOffsetChange() { offsetChange_ = nullptr; }
 
-    void FireOnOffsetChange(const float value) const
-    {
-        if (offsetChange_) {
-            offsetChange_(value);
-        }
+  void FireOnOffsetChange(const float value) const {
+    if (offsetChange_) {
+      offsetChange_(value);
     }
+  }
 
 private:
-    StateChangeEvent stateChange_;
-    RefreshingEvent refreshing_;
-    OffsetChangeEvent offsetChange_;
-    RefreshChangeEvent changeEvent_;
-    ACE_DISALLOW_COPY_AND_MOVE(RefreshEventHub);
+  StateChangeEvent stateChange_;
+  RefreshingEvent refreshing_;
+  OffsetChangeEvent offsetChange_;
+  RefreshChangeEvent changeEvent_;
+  ACE_DISALLOW_COPY_AND_MOVE(RefreshEventHub);
 };
 } // namespace OHOS::Ace::NG
 

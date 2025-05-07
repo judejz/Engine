@@ -23,68 +23,68 @@ namespace OHOS {
 namespace Rosen {
 /**
  * @tc.name: GetFilterTypeTest001
- * @tc.desc: Obtain the type of filter according to different implementations of the interface
+ * @tc.desc: Obtain the type of filter according to different implementations of
+ * the interface
  * @tc.type: FUNC
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(AlgoFilterUnittest, GetFilterTypeTest001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "AlgoFilterUnittest GetFilterTypeTest001 start";
-    /**
-     * @tc.steps: step1. Create a Filter pointer
-     */
-    FilterFactory filterFactory;
-    auto gaussian = filterFactory.GetFilter("GaussianBlur");
-    /**
-     * @tc.steps: step2. Call GetFilterType to get the type of Filter
-     */
-    auto type = gaussian->GetFilterType();
-    EXPECT_EQ(type, FILTER_TYPE::ALGOFILTER);
+HWTEST_F(AlgoFilterUnittest, GetFilterTypeTest001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "AlgoFilterUnittest GetFilterTypeTest001 start";
+  /**
+   * @tc.steps: step1. Create a Filter pointer
+   */
+  FilterFactory filterFactory;
+  auto gaussian = filterFactory.GetFilter("GaussianBlur");
+  /**
+   * @tc.steps: step2. Call GetFilterType to get the type of Filter
+   */
+  auto type = gaussian->GetFilterType();
+  EXPECT_EQ(type, FILTER_TYPE::ALGOFILTER);
 }
 
 /**
  * @tc.name: GetFilterTypeTest002
- * @tc.desc: Obtain the type of filter according to different implementations of the interface
+ * @tc.desc: Obtain the type of filter according to different implementations of
+ * the interface
  * @tc.type: FUNC
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(AlgoFilterUnittest, GetFilterTypeTest002, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "AlgoFilterUnittest GetFilterTypeTest002 start";
-    /**
-     * @tc.steps: step1. Create a Filter pointer
-     */
-    FilterFactory filterFactory;
-    auto horizon = filterFactory.GetFilter("HorizontalBlur");
-    /**
-     * @tc.steps: step2. Call GetFilterType to get the type of Filter
-     */
-    auto type = horizon->GetFilterType();
-    EXPECT_EQ(type, FILTER_TYPE::ALGOFILTER);
+HWTEST_F(AlgoFilterUnittest, GetFilterTypeTest002, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "AlgoFilterUnittest GetFilterTypeTest002 start";
+  /**
+   * @tc.steps: step1. Create a Filter pointer
+   */
+  FilterFactory filterFactory;
+  auto horizon = filterFactory.GetFilter("HorizontalBlur");
+  /**
+   * @tc.steps: step2. Call GetFilterType to get the type of Filter
+   */
+  auto type = horizon->GetFilterType();
+  EXPECT_EQ(type, FILTER_TYPE::ALGOFILTER);
 }
 
 /**
  * @tc.name: GetFilterTypeTest003
- * @tc.desc: Obtain the type of filter according to different implementations of the interface
+ * @tc.desc: Obtain the type of filter according to different implementations of
+ * the interface
  * @tc.type: FUNC
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(AlgoFilterUnittest, GetFilterTypeTest003, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "AlgoFilterUnittest GetFilterTypeTest003 start";
-    /**
-     * @tc.steps: step1. Create a Filter pointer
-     */
-    FilterFactory filterFactory;
-    auto brightness = filterFactory.GetFilter("Brightness");
-    /**
-     * @tc.steps: step2. Call GetFilterType to get the type of Filter
-     */
-    auto type = brightness->GetFilterType();
-    EXPECT_EQ(type, FILTER_TYPE::ALGOFILTER);
+HWTEST_F(AlgoFilterUnittest, GetFilterTypeTest003, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "AlgoFilterUnittest GetFilterTypeTest003 start";
+  /**
+   * @tc.steps: step1. Create a Filter pointer
+   */
+  FilterFactory filterFactory;
+  auto brightness = filterFactory.GetFilter("Brightness");
+  /**
+   * @tc.steps: step2. Call GetFilterType to get the type of Filter
+   */
+  auto type = brightness->GetFilterType();
+  EXPECT_EQ(type, FILTER_TYPE::ALGOFILTER);
 }
 
 /**
@@ -94,22 +94,21 @@ HWTEST_F(AlgoFilterUnittest, GetFilterTypeTest003, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(AlgoFilterUnittest, SetValue001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "AlgoFilterUnittest SetValue001 start";
-    /**
-     * @tc.steps: step1. Create a Filter pointer
-     */
-    FilterFactory filterFactory;
-    auto brightness = filterFactory.GetFilter("Brightness");
-    bool testResult = brightness != nullptr;
-    EXPECT_TRUE(testResult);
-    /**
-     * @tc.steps: step2. Call SetValue to set the necessary values
-     */
-    std::shared_ptr<float> sBright = std::make_shared<float>(0.5f);
-    std::weak_ptr<void> vBright = sBright;
-    brightness->SetValue("brightness", vBright.lock(), 1);
+HWTEST_F(AlgoFilterUnittest, SetValue001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "AlgoFilterUnittest SetValue001 start";
+  /**
+   * @tc.steps: step1. Create a Filter pointer
+   */
+  FilterFactory filterFactory;
+  auto brightness = filterFactory.GetFilter("Brightness");
+  bool testResult = brightness != nullptr;
+  EXPECT_TRUE(testResult);
+  /**
+   * @tc.steps: step2. Call SetValue to set the necessary values
+   */
+  std::shared_ptr<float> sBright = std::make_shared<float>(0.5f);
+  std::weak_ptr<void> vBright = sBright;
+  brightness->SetValue("brightness", vBright.lock(), 1);
 }
 
 /**
@@ -119,22 +118,21 @@ HWTEST_F(AlgoFilterUnittest, SetValue001, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(AlgoFilterUnittest, SetValue002, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "AlgoFilterUnittest SetValue002 start";
-    /**
-     * @tc.steps: step1. Create a Filter pointer
-     */
-    FilterFactory filterFactory;
-    auto saturation = filterFactory.GetFilter("Saturation");
-    bool testResult = saturation != nullptr;
-    EXPECT_TRUE(testResult);
-    /**
-     * @tc.steps: step2. Call SetValue to set the necessary values
-     */
-    std::shared_ptr<float> sSaturation = std::make_shared<float>(0.5f);
-    std::weak_ptr<void> vSaturation = sSaturation;
-    saturation->SetValue("saturation", vSaturation.lock(), 1);
+HWTEST_F(AlgoFilterUnittest, SetValue002, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "AlgoFilterUnittest SetValue002 start";
+  /**
+   * @tc.steps: step1. Create a Filter pointer
+   */
+  FilterFactory filterFactory;
+  auto saturation = filterFactory.GetFilter("Saturation");
+  bool testResult = saturation != nullptr;
+  EXPECT_TRUE(testResult);
+  /**
+   * @tc.steps: step2. Call SetValue to set the necessary values
+   */
+  std::shared_ptr<float> sSaturation = std::make_shared<float>(0.5f);
+  std::weak_ptr<void> vSaturation = sSaturation;
+  saturation->SetValue("saturation", vSaturation.lock(), 1);
 }
 
 /**
@@ -144,22 +142,21 @@ HWTEST_F(AlgoFilterUnittest, SetValue002, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(AlgoFilterUnittest, SetValue003, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "AlgoFilterUnittest SetValue003 start";
-    /**
-     * @tc.steps: step1. Create a Filter pointer
-     */
-    FilterFactory filterFactory;
-    auto contrast = filterFactory.GetFilter("Contrast");
-    bool testResult = contrast != nullptr;
-    EXPECT_TRUE(testResult);
-    /**
-     * @tc.steps: step2. Call SetValue to set the necessary values
-     */
-    std::shared_ptr<float> sContrast = std::make_shared<float>(0.6f);
-    std::weak_ptr<void> vContrast = sContrast;
-    contrast->SetValue("contrast", vContrast.lock(), 1);
+HWTEST_F(AlgoFilterUnittest, SetValue003, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "AlgoFilterUnittest SetValue003 start";
+  /**
+   * @tc.steps: step1. Create a Filter pointer
+   */
+  FilterFactory filterFactory;
+  auto contrast = filterFactory.GetFilter("Contrast");
+  bool testResult = contrast != nullptr;
+  EXPECT_TRUE(testResult);
+  /**
+   * @tc.steps: step2. Call SetValue to set the necessary values
+   */
+  std::shared_ptr<float> sContrast = std::make_shared<float>(0.6f);
+  std::weak_ptr<void> vContrast = sContrast;
+  contrast->SetValue("contrast", vContrast.lock(), 1);
 }
 } // namespace Rosen
 } // namespace OHOS

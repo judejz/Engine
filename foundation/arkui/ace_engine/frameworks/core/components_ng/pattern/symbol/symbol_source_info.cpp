@@ -17,19 +17,14 @@
 
 namespace OHOS::Ace::NG {
 
-SymbolSourceInfo::SymbolSourceInfo(std::uint32_t codeId)
-{
-    unicode = codeId;
+SymbolSourceInfo::SymbolSourceInfo(std::uint32_t codeId) { unicode = codeId; }
+
+bool SymbolSourceInfo::operator==(const SymbolSourceInfo &info) const {
+  return unicode == info.GetUnicode();
 }
 
-bool SymbolSourceInfo::operator==(const SymbolSourceInfo& info) const
-{
-    return unicode == info.GetUnicode();
-}
-
-bool SymbolSourceInfo::operator!=(const SymbolSourceInfo& info) const
-{
-    return !(operator==(info));
+bool SymbolSourceInfo::operator!=(const SymbolSourceInfo &info) const {
+  return !(operator==(info));
 }
 
 } // namespace OHOS::Ace::NG

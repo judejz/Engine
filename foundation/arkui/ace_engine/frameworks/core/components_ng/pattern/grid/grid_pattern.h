@@ -27,307 +27,289 @@ namespace OHOS::Ace::NG {
 class InspectorFilter;
 
 struct GridItemIndexInfo {
-    int32_t mainIndex = -1;
-    int32_t crossIndex = -1;
-    int32_t mainSpan = -1;
-    int32_t crossSpan = -1;
-    int32_t mainStart = -1;
-    int32_t mainEnd = -1;
-    int32_t crossStart = -1;
-    int32_t crossEnd = -1;
+  int32_t mainIndex = -1;
+  int32_t crossIndex = -1;
+  int32_t mainSpan = -1;
+  int32_t crossSpan = -1;
+  int32_t mainStart = -1;
+  int32_t mainEnd = -1;
+  int32_t crossStart = -1;
+  int32_t crossEnd = -1;
 };
 
 class ACE_EXPORT GridPattern : public ScrollablePattern {
-    DECLARE_ACE_TYPE(GridPattern, ScrollablePattern);
+  DECLARE_ACE_TYPE(GridPattern, ScrollablePattern);
 
 public:
-    GridPattern() = default;
+  GridPattern() = default;
 
-    RefPtr<LayoutProperty> CreateLayoutProperty() override
-    {
-        return MakeRefPtr<GridLayoutProperty>();
+  RefPtr<LayoutProperty> CreateLayoutProperty() override {
+    return MakeRefPtr<GridLayoutProperty>();
+  }
+
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override;
+
+  void BeforeCreateLayoutWrapper() override;
+
+  RefPtr<NodePaintMethod> CreateNodePaintMethod() override;
+
+  RefPtr<AccessibilityProperty> CreateAccessibilityProperty() override {
+    return MakeRefPtr<GridAccessibilityProperty>();
+  }
+
+  bool IsScrollable() const override { return isConfigScrollable_; }
+
+  DisplayMode GetDefaultScrollBarDisplayMode() const override;
+
+  void SetMultiSelectable(bool multiSelectable) {
+    multiSelectable_ = multiSelectable;
+  }
+
+  bool MultiSelectable() const { return multiSelectable_; }
+
+  void SetSupportAnimation(bool supportAnimation) {
+    supportAnimation_ = supportAnimation;
+  }
+
+  bool SupportAnimation() const { return supportAnimation_; }
+
+  FocusPattern GetFocusPattern() const override {
+    return {FocusType::SCOPE, true};
+  }
+
+  ScopeFocusAlgorithm GetScopeFocusAlgorithm() override {
+    auto property = GetLayoutProperty<GridLayoutProperty>();
+    if (!property) {
+      return ScopeFocusAlgorithm();
     }
+    return ScopeFocusAlgorithm(
+        property->IsVertical(), true, ScopeType::OTHERS,
+        [wp = WeakClaim(this)](FocusStep step,
+                               const WeakPtr<FocusHub> &currFocusNode,
+                               WeakPtr<FocusHub> &nextFocusNode) {
+          auto grid = wp.Upgrade();
+          if (grid) {
+            nextFocusNode = grid->GetNextFocusNode(step, currFocusNode);
+          }
+        });
+  }
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override;
+  int32_t GetFocusNodeIndex(const RefPtr<FocusHub> &focusNode) override;
 
-    void BeforeCreateLayoutWrapper() override;
+  void ScrollToFocusNodeIndex(int32_t index) override;
 
-    RefPtr<NodePaintMethod> CreateNodePaintMethod() override;
+  std::pair<std::function<bool(float)>, Axis> GetScrollOffsetAbility() override;
 
-    RefPtr<AccessibilityProperty> CreateAccessibilityProperty() override
-    {
-        return MakeRefPtr<GridAccessibilityProperty>();
-    }
+  std::function<bool(int32_t)> GetScrollIndexAbility() override;
 
-    bool IsScrollable() const override
-    {
-        return isConfigScrollable_;
-    }
+  bool ScrollToNode(const RefPtr<FrameNode> &focusFrameNode) override;
 
-    DisplayMode GetDefaultScrollBarDisplayMode() const override;
+  RefPtr<EventHub> CreateEventHub() override {
+    return MakeRefPtr<GridEventHub>();
+  }
 
-    void SetMultiSelectable(bool multiSelectable)
-    {
-        multiSelectable_ = multiSelectable;
-    }
+  bool UsResRegion() override { return false; }
 
-    bool MultiSelectable() const
-    {
-        return multiSelectable_;
-    }
+  GridLayoutInfo GetGridLayoutInfo() const { return gridLayoutInfo_; }
 
-    void SetSupportAnimation(bool supportAnimation)
-    {
-        supportAnimation_ = supportAnimation;
-    }
+  void ResetGridLayoutInfo() {
+    gridLayoutInfo_.lineHeightMap_.clear();
+    gridLayoutInfo_.gridMatrix_.clear();
+    gridLayoutInfo_.endIndex_ = gridLayoutInfo_.startIndex_ - 1;
+    gridLayoutInfo_.endMainLineIndex_ = 0;
+    gridLayoutInfo_.ResetPositionFlags();
+    gridLayoutInfo_.irregularItemsPosition_.clear();
+    gridLayoutInfo_.clearStretch_ = true;
+  }
 
-    bool SupportAnimation() const
-    {
-        return supportAnimation_;
-    }
+  void SetIrregular(bool value) { irregular_ = value; }
 
-    FocusPattern GetFocusPattern() const override
-    {
-        return { FocusType::SCOPE, true };
-    }
+  void ResetPositionFlags() { gridLayoutInfo_.ResetPositionFlags(); }
 
-    ScopeFocusAlgorithm GetScopeFocusAlgorithm() override
-    {
-        auto property = GetLayoutProperty<GridLayoutProperty>();
-        if (!property) {
-            return ScopeFocusAlgorithm();
-        }
-        return ScopeFocusAlgorithm(property->IsVertical(), true, ScopeType::OTHERS,
-            [wp = WeakClaim(this)](
-                FocusStep step, const WeakPtr<FocusHub>& currFocusNode, WeakPtr<FocusHub>& nextFocusNode) {
-                auto grid = wp.Upgrade();
-                if (grid) {
-                    nextFocusNode = grid->GetNextFocusNode(step, currFocusNode);
-                }
-            });
-    }
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override;
 
-    int32_t GetFocusNodeIndex(const RefPtr<FocusHub>& focusNode) override;
+  bool UpdateCurrentOffset(float offset, int32_t source) override;
 
-    void ScrollToFocusNodeIndex(int32_t index) override;
+  bool IsAtTop() const override { return gridLayoutInfo_.reachStart_; }
 
-    std::pair<std::function<bool(float)>, Axis> GetScrollOffsetAbility() override;
+  bool IsAtBottom() const override { return gridLayoutInfo_.offsetEnd_; }
 
-    std::function<bool(int32_t)> GetScrollIndexAbility() override;
+  OverScrollOffset GetOverScrollOffset(double delta) const override;
+  void GetEndOverScrollIrregular(OverScrollOffset &offset, float delta) const;
 
-    bool ScrollToNode(const RefPtr<FrameNode>& focusFrameNode) override;
+  void ScrollPage(bool reverse, AccessibilityScrollType scrollType =
+                                    AccessibilityScrollType::SCROLL_FULL);
 
-    RefPtr<EventHub> CreateEventHub() override
-    {
-        return MakeRefPtr<GridEventHub>();
-    }
+  bool UpdateStartIndex(int32_t index);
 
-    bool UsResRegion() override
-    {
-        return false;
-    }
+  bool UpdateStartIndex(int32_t index, ScrollAlign align);
 
-    GridLayoutInfo GetGridLayoutInfo() const
-    {
-        return gridLayoutInfo_;
-    }
+  float GetTotalOffset() const override { return EstimateHeight(); }
 
-    void ResetGridLayoutInfo()
-    {
-        gridLayoutInfo_.lineHeightMap_.clear();
-        gridLayoutInfo_.gridMatrix_.clear();
-        gridLayoutInfo_.endIndex_ = gridLayoutInfo_.startIndex_ - 1;
-        gridLayoutInfo_.endMainLineIndex_ = 0;
-        gridLayoutInfo_.ResetPositionFlags();
-        gridLayoutInfo_.irregularItemsPosition_.clear();
-        gridLayoutInfo_.clearStretch_ = true;
-    }
+  float GetTotalHeight() const override;
 
-    void SetIrregular(bool value)
-    {
-        irregular_ = value;
-    }
+  void OnAnimateStop() override;
 
-    void ResetPositionFlags()
-    {
-        gridLayoutInfo_.ResetPositionFlags();
-    }
+  void AnimateTo(float position, float duration, const RefPtr<Curve> &curve,
+                 bool smooth, bool canOverScroll = false,
+                 bool useTotalOffset = true) override;
+  void ScrollTo(float position) override;
 
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override;
+  void ScrollBy(float offset);
 
-    bool UpdateCurrentOffset(float offset, int32_t source) override;
+  ScrollAlign GetDefaultScrollAlign() const override {
+    return ScrollAlign::AUTO;
+  }
 
-    bool IsAtTop() const override
-    {
-        return gridLayoutInfo_.reachStart_;
-    }
+  void ScrollToEdge(ScrollEdgeType scrollEdgeType, bool smooth) override;
 
-    bool IsAtBottom() const override
-    {
-        return gridLayoutInfo_.offsetEnd_;
-    }
+  void ScrollToIndex(int32_t index, bool smooth = false,
+                     ScrollAlign align = ScrollAlign::AUTO,
+                     std::optional<float> extraOffset = std::nullopt) override;
+  void AnimateToTarget(ScrollAlign align,
+                       RefPtr<LayoutAlgorithmWrapper> &layoutAlgorithmWrapper);
+  bool
+  AnimateToTargetImp(ScrollAlign align,
+                     RefPtr<LayoutAlgorithmWrapper> &layoutAlgorithmWrapper);
 
-    OverScrollOffset GetOverScrollOffset(double delta) const override;
-    void GetEndOverScrollIrregular(OverScrollOffset& offset, float delta) const;
+  int32_t GetOriginalIndex() const;
+  int32_t GetCrossCount() const;
+  int32_t GetChildrenCount() const;
+  void MoveItems(int32_t itemIndex, int32_t insertIndex);
+  void ClearDragState();
+  float EstimateHeight() const;
+  float GetAverageHeight() const;
 
-    void ScrollPage(bool reverse, AccessibilityScrollType scrollType = AccessibilityScrollType::SCROLL_FULL);
+  void DumpAdvanceInfo() override;
 
-    bool UpdateStartIndex(int32_t index);
+  std::string ProvideRestoreInfo() override;
+  void OnRestoreInfo(const std::string &restoreInfo) override;
+  Rect GetItemRect(int32_t index) const override;
 
-    bool UpdateStartIndex(int32_t index, ScrollAlign align);
+  bool IsNeedInitClickEventRecorder() const override { return true; }
 
-    float GetTotalOffset() const override
-    {
-        return EstimateHeight();
-    }
+  const std::list<int32_t> &GetPreloadItemList() const {
+    return preloadItemList_;
+  }
 
-    float GetTotalHeight() const override;
+  void SetPreloadItemList(std::list<int32_t> &&list) {
+    preloadItemList_ = std::move(list);
+  }
 
-    void OnAnimateStop() override;
+  std::vector<RefPtr<FrameNode>> GetVisibleSelectedItems() override;
 
-    void AnimateTo(
-        float position, float duration, const RefPtr<Curve>& curve, bool smooth, bool canOverScroll = false,
-        bool useTotalOffset = true) override;
-    void ScrollTo(float position) override;
+  void StopAnimate() override;
 
-    void ScrollBy(float offset);
+  bool IsPredictOutOfRange(int32_t index) const;
 
-    ScrollAlign GetDefaultScrollAlign() const override
-    {
-        return ScrollAlign::AUTO;
-    }
+  bool IsReverse() const override;
 
-    void ScrollToEdge(ScrollEdgeType scrollEdgeType, bool smooth) override;
-
-    void ScrollToIndex(int32_t index, bool smooth = false, ScrollAlign align = ScrollAlign::AUTO,
-        std::optional<float> extraOffset = std::nullopt) override;
-    void AnimateToTarget(ScrollAlign align, RefPtr<LayoutAlgorithmWrapper>& layoutAlgorithmWrapper);
-    bool AnimateToTargetImp(ScrollAlign align, RefPtr<LayoutAlgorithmWrapper>& layoutAlgorithmWrapper);
-
-    int32_t GetOriginalIndex() const;
-    int32_t GetCrossCount() const;
-    int32_t GetChildrenCount() const;
-    void MoveItems(int32_t itemIndex, int32_t insertIndex);
-    void ClearDragState();
-    float EstimateHeight() const;
-    float GetAverageHeight() const;
-
-    void DumpAdvanceInfo() override;
-
-    std::string ProvideRestoreInfo() override;
-    void OnRestoreInfo(const std::string& restoreInfo) override;
-    Rect GetItemRect(int32_t index) const override;
-
-    bool IsNeedInitClickEventRecorder() const override
-    {
-        return true;
-    }
-
-    const std::list<int32_t>& GetPreloadItemList() const
-    {
-        return preloadItemList_;
-    }
-
-    void SetPreloadItemList(std::list<int32_t>&& list)
-    {
-        preloadItemList_ = std::move(list);
-    }
-
-    std::vector<RefPtr<FrameNode>> GetVisibleSelectedItems() override;
-
-    void StopAnimate() override;
-
-    bool IsPredictOutOfRange(int32_t index) const;
-
-    bool IsReverse() const override;
-
-    Axis GetAxis() const override
-    {
-        return gridLayoutInfo_.axis_;
-    }
+  Axis GetAxis() const override { return gridLayoutInfo_.axis_; }
 
 private:
-    /**
-     * @brief calculate where startMainLine_ should be after spring animation.
-     * @return main axis position relative to viewport, positive when below viewport.
-     */
-    float GetEndOffset();
-    float GetMainGap() const;
-    float GetAllDelta();
-    void CheckScrollable();
-    bool IsOutOfBoundary(bool useCurrentDelta) override;
-    void SetEdgeEffectCallback(const RefPtr<ScrollEdgeEffect>& scrollEffect) override;
-    SizeF GetContentSize() const;
-    void OnModifyDone() override;
-    bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& config) override;
-    WeakPtr<FocusHub> GetNextFocusNode(FocusStep step, const WeakPtr<FocusHub>& currentFocusNode);
-    std::pair<int32_t, int32_t> GetNextIndexByStep(
-        int32_t curMainIndex, int32_t curCrossIndex, int32_t curMainSpan, int32_t curCrossSpan, FocusStep step);
-    WeakPtr<FocusHub> SearchFocusableChildInCross(int32_t tarMainIndex, int32_t tarCrossIndex, int32_t maxCrossCount,
-        int32_t curMainIndex = -1, int32_t curCrossIndex = -1);
-    WeakPtr<FocusHub> SearchIrregularFocusableChild(int32_t tarMainIndex, int32_t tarCrossIndex);
-    WeakPtr<FocusHub> GetChildFocusNodeByIndex(int32_t tarMainIndex, int32_t tarCrossIndex, int32_t tarIndex = -1);
-    std::unordered_set<int32_t> GetFocusableChildCrossIndexesAt(int32_t tarMainIndex);
-    void ScrollToFocusNode(const WeakPtr<FocusHub>& focusNode);
-    void FlushFocusOnScroll(const GridLayoutInfo& gridLayoutInfo);
-    std::pair<bool, bool> IsFirstOrLastFocusableChild(int32_t curMainIndex, int32_t curCrossIndex);
-    std::pair<FocusStep, FocusStep> GetFocusSteps(int32_t curMainIndex, int32_t curCrossIndex, FocusStep step);
-    void InitOnKeyEvent(const RefPtr<FocusHub>& focusHub);
-    bool OnKeyEvent(const KeyEvent& event);
-    bool HandleDirectionKey(KeyCode code);
+  /**
+   * @brief calculate where startMainLine_ should be after spring animation.
+   * @return main axis position relative to viewport, positive when below
+   * viewport.
+   */
+  float GetEndOffset();
+  float GetMainGap() const;
+  float GetAllDelta();
+  void CheckScrollable();
+  bool IsOutOfBoundary(bool useCurrentDelta) override;
+  void
+  SetEdgeEffectCallback(const RefPtr<ScrollEdgeEffect> &scrollEffect) override;
+  SizeF GetContentSize() const;
+  void OnModifyDone() override;
+  bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper> &dirty,
+                                const DirtySwapConfig &config) override;
+  WeakPtr<FocusHub> GetNextFocusNode(FocusStep step,
+                                     const WeakPtr<FocusHub> &currentFocusNode);
+  std::pair<int32_t, int32_t>
+  GetNextIndexByStep(int32_t curMainIndex, int32_t curCrossIndex,
+                     int32_t curMainSpan, int32_t curCrossSpan, FocusStep step);
+  WeakPtr<FocusHub> SearchFocusableChildInCross(int32_t tarMainIndex,
+                                                int32_t tarCrossIndex,
+                                                int32_t maxCrossCount,
+                                                int32_t curMainIndex = -1,
+                                                int32_t curCrossIndex = -1);
+  WeakPtr<FocusHub> SearchIrregularFocusableChild(int32_t tarMainIndex,
+                                                  int32_t tarCrossIndex);
+  WeakPtr<FocusHub> GetChildFocusNodeByIndex(int32_t tarMainIndex,
+                                             int32_t tarCrossIndex,
+                                             int32_t tarIndex = -1);
+  std::unordered_set<int32_t>
+  GetFocusableChildCrossIndexesAt(int32_t tarMainIndex);
+  void ScrollToFocusNode(const WeakPtr<FocusHub> &focusNode);
+  void FlushFocusOnScroll(const GridLayoutInfo &gridLayoutInfo);
+  std::pair<bool, bool> IsFirstOrLastFocusableChild(int32_t curMainIndex,
+                                                    int32_t curCrossIndex);
+  std::pair<FocusStep, FocusStep>
+  GetFocusSteps(int32_t curMainIndex, int32_t curCrossIndex, FocusStep step);
+  void InitOnKeyEvent(const RefPtr<FocusHub> &focusHub);
+  bool OnKeyEvent(const KeyEvent &event);
+  bool HandleDirectionKey(KeyCode code);
 
-    void ClearMultiSelect() override;
-    bool IsItemSelected(const GestureEvent& info) override;
-    void MultiSelectWithoutKeyboard(const RectF& selectedZone) override;
-    void UpdateScrollBarOffset() override;
-    void UpdateRectOfDraggedInItem(int32_t insertIndex);
+  void ClearMultiSelect() override;
+  bool IsItemSelected(const GestureEvent &info) override;
+  void MultiSelectWithoutKeyboard(const RectF &selectedZone) override;
+  void UpdateScrollBarOffset() override;
+  void UpdateRectOfDraggedInItem(int32_t insertIndex);
 
-    void ProcessEvent(bool indexChanged, float finalOffset);
-    void MarkDirtyNodeSelf();
-    void OnScrollEndCallback() override;
+  void ProcessEvent(bool indexChanged, float finalOffset);
+  void MarkDirtyNodeSelf();
+  void OnScrollEndCallback() override;
 
-    /**
-     * @brief preform a layout if LayoutInfo is out of sync before calculating spring positions.
-     * INVARIANT: overScroll always enabled in the scope of this function. Because this function only runs in the
-     * context of spring animation.
-     */
-    void SyncLayoutBeforeSpring();
+  /**
+   * @brief preform a layout if LayoutInfo is out of sync before calculating
+   * spring positions. INVARIANT: overScroll always enabled in the scope of this
+   * function. Because this function only runs in the context of spring
+   * animation.
+   */
+  void SyncLayoutBeforeSpring();
 
-    void FireOnScrollStart() override;
+  void FireOnScrollStart() override;
 
-    inline bool UseIrregularLayout() const;
+  inline bool UseIrregularLayout() const;
 
-    int32_t CalcIntersectAreaInTargetDirectionShadow(GridItemIndexInfo itemIndexInfo, bool isFindInMainAxis);
-    double GetNearestDistanceFromChildToCurFocusItemInMainAxis(int32_t targetIndex, GridItemIndexInfo itemIndexInfo);
-    double GetNearestDistanceFromChildToCurFocusItemInCrossAxis(int32_t targetIndex, GridItemIndexInfo itemIndexInfo);
-    void ResetAllDirectionsStep();
+  int32_t
+  CalcIntersectAreaInTargetDirectionShadow(GridItemIndexInfo itemIndexInfo,
+                                           bool isFindInMainAxis);
+  double GetNearestDistanceFromChildToCurFocusItemInMainAxis(
+      int32_t targetIndex, GridItemIndexInfo itemIndexInfo);
+  double GetNearestDistanceFromChildToCurFocusItemInCrossAxis(
+      int32_t targetIndex, GridItemIndexInfo itemIndexInfo);
+  void ResetAllDirectionsStep();
 
-    std::string GetIrregularIndexesString() const;
+  std::string GetIrregularIndexesString() const;
 
-    bool supportAnimation_ = false;
-    bool isConfigScrollable_ = false;
+  bool supportAnimation_ = false;
+  bool isConfigScrollable_ = false;
 
-    bool scrollable_ = true;
-    bool forceOverScroll_ = false;
+  bool scrollable_ = true;
+  bool forceOverScroll_ = false;
 
-    float endHeight_ = 0.0f;
-    bool isLeftStep_ = false;
-    bool isRightStep_ = false;
-    bool isUpStep_ = false;
-    bool isDownStep_ = false;
-    bool isLeftEndStep_ = false;
-    bool isRightEndStep_ = false;
-    bool isSmoothScrolling_ = false;
-    bool irregular_ = false; // true if LayoutOptions require running IrregularLayout
+  float endHeight_ = 0.0f;
+  bool isLeftStep_ = false;
+  bool isRightStep_ = false;
+  bool isUpStep_ = false;
+  bool isDownStep_ = false;
+  bool isLeftEndStep_ = false;
+  bool isRightEndStep_ = false;
+  bool isSmoothScrolling_ = false;
+  bool irregular_ =
+      false; // true if LayoutOptions require running IrregularLayout
 
-    ScrollAlign scrollAlign_ = ScrollAlign::AUTO;
-    std::optional<int32_t> targetIndex_;
-    std::pair<std::optional<float>, std::optional<float>> scrollbarInfo_;
-    GridItemIndexInfo curFocusIndexInfo_;
-    GridLayoutInfo scrollGridLayoutInfo_;
-    GridLayoutInfo gridLayoutInfo_;
-    std::list<int32_t> preloadItemList_; // list of GridItems to build preemptively in IdleTask
-    ACE_DISALLOW_COPY_AND_MOVE(GridPattern);
+  ScrollAlign scrollAlign_ = ScrollAlign::AUTO;
+  std::optional<int32_t> targetIndex_;
+  std::pair<std::optional<float>, std::optional<float>> scrollbarInfo_;
+  GridItemIndexInfo curFocusIndexInfo_;
+  GridLayoutInfo scrollGridLayoutInfo_;
+  GridLayoutInfo gridLayoutInfo_;
+  std::list<int32_t>
+      preloadItemList_; // list of GridItems to build preemptively in IdleTask
+  ACE_DISALLOW_COPY_AND_MOVE(GridPattern);
 };
 
 } // namespace OHOS::Ace::NG

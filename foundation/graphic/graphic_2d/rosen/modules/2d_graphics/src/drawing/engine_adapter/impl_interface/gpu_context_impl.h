@@ -16,12 +16,12 @@
 #ifndef GPU_CONTEXT_IMPL_H
 #define GPU_CONTEXT_IMPL_H
 
-#include <chrono>
-#include <set>
-#include <functional>
-#include <unordered_map>
 #include "base_impl.h"
 #include "image/trace_memory_dump.h"
+#include <chrono>
+#include <functional>
+#include <set>
+#include <unordered_map>
 #ifdef RS_ENABLE_VK
 #include "include/gpu/vk/GrVkBackendContext.h"
 #endif
@@ -37,62 +37,74 @@ class GPUContext;
 class GPUContextOptions;
 class GPUContextImpl : public BaseImpl {
 public:
-    GPUContextImpl() {};
-    ~GPUContextImpl() override {};
+  GPUContextImpl(){};
+  ~GPUContextImpl() override{};
 
-    virtual bool BuildFromGL(const GPUContextOptions& options) = 0;
+  virtual bool BuildFromGL(const GPUContextOptions &options) = 0;
 #ifdef RS_ENABLE_VK
-    virtual bool BuildFromVK(const GrVkBackendContext& context) = 0;
-    virtual bool BuildFromVK(const GrVkBackendContext& context, const GPUContextOptions& options) = 0;
+  virtual bool BuildFromVK(const GrVkBackendContext &context) = 0;
+  virtual bool BuildFromVK(const GrVkBackendContext &context,
+                           const GPUContextOptions &options) = 0;
 #endif
-    virtual void Flush() = 0;
-    virtual void FlushAndSubmit(bool syncCpu) = 0;
-    virtual void Submit() = 0;
-    virtual void PerformDeferredCleanup(std::chrono::milliseconds msNotUsed) = 0;
+  virtual void Flush() = 0;
+  virtual void FlushAndSubmit(bool syncCpu) = 0;
+  virtual void Submit() = 0;
+  virtual void PerformDeferredCleanup(std::chrono::milliseconds msNotUsed) = 0;
 
-    virtual void GetResourceCacheLimits(int* maxResource, size_t* maxResourceBytes) const = 0;
-    virtual void SetResourceCacheLimits(int maxResource, size_t maxResourceBytes) = 0;
+  virtual void GetResourceCacheLimits(int *maxResource,
+                                      size_t *maxResourceBytes) const = 0;
+  virtual void SetResourceCacheLimits(int maxResource,
+                                      size_t maxResourceBytes) = 0;
 
-    virtual void GetResourceCacheUsage(int* resourceCount, size_t* resourceBytes) const = 0;
+  virtual void GetResourceCacheUsage(int *resourceCount,
+                                     size_t *resourceBytes) const = 0;
 
-    virtual void FreeGpuResources() = 0;
+  virtual void FreeGpuResources() = 0;
 
-    virtual void DumpGpuStats(std::string& out) = 0;
+  virtual void DumpGpuStats(std::string &out) = 0;
 
-    virtual void ReleaseResourcesAndAbandonContext() = 0;
+  virtual void ReleaseResourcesAndAbandonContext() = 0;
 
-    virtual void PurgeUnlockedResources(bool scratchResourcesOnly) = 0;
+  virtual void PurgeUnlockedResources(bool scratchResourcesOnly) = 0;
 
-    virtual void PurgeUnlockedResourcesByTag(bool scratchResourcesOnly, const GPUResourceTag &tag) = 0;
+  virtual void PurgeUnlockedResourcesByTag(bool scratchResourcesOnly,
+                                           const GPUResourceTag &tag) = 0;
 
-    virtual void PurgeUnlockedResourcesByPid(bool scratchResourcesOnly, const std::set<pid_t>& exitedPidSet) = 0;
+  virtual void
+  PurgeUnlockedResourcesByPid(bool scratchResourcesOnly,
+                              const std::set<pid_t> &exitedPidSet) = 0;
 
-    virtual void PurgeCacheBetweenFrames(bool scratchResourcesOnly, const std::set<pid_t>& exitedPidSet,
-        const std::set<pid_t>& protectedPidSet) = 0;
-    
-    virtual void PurgeUnlockAndSafeCacheGpuResources() = 0;
+  virtual void
+  PurgeCacheBetweenFrames(bool scratchResourcesOnly,
+                          const std::set<pid_t> &exitedPidSet,
+                          const std::set<pid_t> &protectedPidSet) = 0;
 
-    virtual void ReleaseByTag(const GPUResourceTag &tag) = 0;
+  virtual void PurgeUnlockAndSafeCacheGpuResources() = 0;
 
-    virtual void ResetContext() = 0;
+  virtual void ReleaseByTag(const GPUResourceTag &tag) = 0;
 
-    virtual void DumpMemoryStatisticsByTag(TraceMemoryDump* traceMemoryDump, GPUResourceTag &tag) = 0;
+  virtual void ResetContext() = 0;
 
-    virtual void DumpMemoryStatistics(TraceMemoryDump* traceMemoryDump) = 0;
+  virtual void DumpMemoryStatisticsByTag(TraceMemoryDump *traceMemoryDump,
+                                         GPUResourceTag &tag) = 0;
 
-    virtual void SetCurrentGpuResourceTag(const GPUResourceTag &tag) = 0;
+  virtual void DumpMemoryStatistics(TraceMemoryDump *traceMemoryDump) = 0;
 
-    virtual void GetUpdatedMemoryMap(std::unordered_map<pid_t, size_t> &out) = 0;
+  virtual void SetCurrentGpuResourceTag(const GPUResourceTag &tag) = 0;
 
-    virtual void InitGpuMemoryLimit(MemoryOverflowCalllback callback, uint64_t size) = 0;
+  virtual void GetUpdatedMemoryMap(std::unordered_map<pid_t, size_t> &out) = 0;
+
+  virtual void InitGpuMemoryLimit(MemoryOverflowCalllback callback,
+                                  uint64_t size) = 0;
 
 #ifdef RS_ENABLE_VK
-    virtual void StoreVkPipelineCacheData() = 0;
+  virtual void StoreVkPipelineCacheData() = 0;
 #endif
 
-    virtual void RegisterPostFunc(const std::function<void(const std::function<void()>& task)>& func) = 0;
+  virtual void RegisterPostFunc(
+      const std::function<void(const std::function<void()> &task)> &func) = 0;
 
-    virtual void VmaDefragment() = 0;
+  virtual void VmaDefragment() = 0;
 };
 } // namespace Drawing
 } // namespace Rosen

@@ -21,121 +21,123 @@
 namespace OHOS::Ace {
 
 struct SvgGradientAttribute : Attribute {
-    Gradient gradient = Gradient();
+  Gradient gradient = Gradient();
 };
 
 class SvgGradientDeclaration : public Declaration {
-    DECLARE_ACE_TYPE(SvgGradientDeclaration, Declaration);
+  DECLARE_ACE_TYPE(SvgGradientDeclaration, Declaration);
 
 public:
-    SvgGradientDeclaration() = default;
-    ~SvgGradientDeclaration() override = default;
-    void InitializeStyle() override;
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    bool SetSpecializedStyle(const std::pair<std::string, std::string>& style) override;
+  SvgGradientDeclaration() = default;
+  ~SvgGradientDeclaration() override = default;
+  void InitializeStyle() override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  bool SetSpecializedStyle(
+      const std::pair<std::string, std::string> &style) override;
 
-    void SetTransform(const std::string& gradientTransform)
-    {
-        auto& attribute = MaybeResetAttribute<SvgGradientAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.gradient.SetGradientTransform(gradientTransform);
-    }
+  void SetTransform(const std::string &gradientTransform) {
+    auto &attribute = MaybeResetAttribute<SvgGradientAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.gradient.SetGradientTransform(gradientTransform);
+  }
 
-    void SetSpreadMethod(SpreadMethod spreadMethod)
-    {
-        auto& attribute = MaybeResetAttribute<SvgGradientAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.gradient.SetSpreadMethod(spreadMethod);
-    }
+  void SetSpreadMethod(SpreadMethod spreadMethod) {
+    auto &attribute = MaybeResetAttribute<SvgGradientAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.gradient.SetSpreadMethod(spreadMethod);
+  }
 
-    void SetX1(const Dimension& x1)
-    {
-        auto& attribute = MaybeResetAttribute<SvgGradientAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.gradient.GetLinearGradient().x1 = x1;
-    }
+  void SetX1(const Dimension &x1) {
+    auto &attribute = MaybeResetAttribute<SvgGradientAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.gradient.GetLinearGradient().x1 = x1;
+  }
 
-    void SetY1(const Dimension& y1)
-    {
-        auto& attribute = MaybeResetAttribute<SvgGradientAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.gradient.GetLinearGradient().y1 = y1;
-    }
+  void SetY1(const Dimension &y1) {
+    auto &attribute = MaybeResetAttribute<SvgGradientAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.gradient.GetLinearGradient().y1 = y1;
+  }
 
-    void SetX2(const Dimension& x2)
-    {
-        auto& attribute = MaybeResetAttribute<SvgGradientAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.gradient.GetLinearGradient().x2 = x2;
-    }
+  void SetX2(const Dimension &x2) {
+    auto &attribute = MaybeResetAttribute<SvgGradientAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.gradient.GetLinearGradient().x2 = x2;
+  }
 
-    void SetY2(const Dimension& y2)
-    {
-        auto& attribute = MaybeResetAttribute<SvgGradientAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.gradient.GetLinearGradient().y2 = y2;
-    }
+  void SetY2(const Dimension &y2) {
+    auto &attribute = MaybeResetAttribute<SvgGradientAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.gradient.GetLinearGradient().y2 = y2;
+  }
 
-    void SetR(const Dimension& r)
-    {
-        auto& attribute = MaybeResetAttribute<SvgGradientAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.gradient.GetRadialGradient().radialHorizontalSize = r;
-        attribute.gradient.GetRadialGradient().radialVerticalSize = r;
-    }
+  void SetR(const Dimension &r) {
+    auto &attribute = MaybeResetAttribute<SvgGradientAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.gradient.GetRadialGradient().radialHorizontalSize = r;
+    attribute.gradient.GetRadialGradient().radialVerticalSize = r;
+  }
 
-    void SetCx(const Dimension& cx)
-    {
-        auto& attribute = MaybeResetAttribute<SvgGradientAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.gradient.GetRadialGradient().radialCenterX = cx;
-    }
+  void SetCx(const Dimension &cx) {
+    auto &attribute = MaybeResetAttribute<SvgGradientAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.gradient.GetRadialGradient().radialCenterX = cx;
+  }
 
-    void SetCy(const Dimension& cy)
-    {
-        auto& attribute = MaybeResetAttribute<SvgGradientAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.gradient.GetRadialGradient().radialCenterY = cy;
-    }
+  void SetCy(const Dimension &cy) {
+    auto &attribute = MaybeResetAttribute<SvgGradientAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.gradient.GetRadialGradient().radialCenterY = cy;
+  }
 
-    void SetFx(const Dimension& fx)
-    {
-        auto& attribute = MaybeResetAttribute<SvgGradientAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.gradient.GetRadialGradient().fRadialCenterX = fx;
-    }
+  void SetFx(const Dimension &fx) {
+    auto &attribute = MaybeResetAttribute<SvgGradientAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.gradient.GetRadialGradient().fRadialCenterX = fx;
+  }
 
-    void SetFy(const Dimension& fy)
-    {
-        auto& attribute = MaybeResetAttribute<SvgGradientAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.gradient.GetRadialGradient().fRadialCenterY = fy;
-    }
+  void SetFy(const Dimension &fy) {
+    auto &attribute = MaybeResetAttribute<SvgGradientAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.gradient.GetRadialGradient().fRadialCenterY = fy;
+  }
 
-    const std::string& GetTransform() const
-    {
-        auto& attribute = static_cast<SvgGradientAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.gradient.GetGradientTransform();
-    }
+  const std::string &GetTransform() const {
+    auto &attribute = static_cast<SvgGradientAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.gradient.GetGradientTransform();
+  }
 
-    SpreadMethod GetSpreadMethod() const
-    {
-        auto& attribute = static_cast<SvgGradientAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.gradient.GetSpreadMethod();
-    }
+  SpreadMethod GetSpreadMethod() const {
+    auto &attribute = static_cast<SvgGradientAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.gradient.GetSpreadMethod();
+  }
 
-    const Gradient& GetGradient() const
-    {
-        auto& attribute = static_cast<SvgGradientAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.gradient;
-    }
+  const Gradient &GetGradient() const {
+    auto &attribute = static_cast<SvgGradientAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.gradient;
+  }
 
-    void SetGradientType(GradientType gradientType)
-    {
-        auto& attribute = static_cast<SvgGradientAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.gradient.SetType(gradientType);
-    }
+  void SetGradientType(GradientType gradientType) {
+    auto &attribute = static_cast<SvgGradientAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.gradient.SetType(gradientType);
+  }
 
-    void AddGradientColor(const GradientColor& gradientColor)
-    {
-        auto& attribute = static_cast<SvgGradientAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        attribute.gradient.AddColor(gradientColor);
-    }
+  void AddGradientColor(const GradientColor &gradientColor) {
+    auto &attribute = static_cast<SvgGradientAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    attribute.gradient.AddColor(gradientColor);
+  }
 
 protected:
-    void InitSpecialized() override;
+  void InitSpecialized() override;
 
 private:
-    bool SetSpecializedValue(const std::pair<std::string, std::string>& attr);
+  bool SetSpecializedValue(const std::pair<std::string, std::string> &attr);
 };
 
 } // namespace OHOS::Ace

@@ -25,117 +25,117 @@
 namespace OHOS::Ace::Framework {
 namespace {
 
-const std::vector<SeekMode> SEEK_MODE = { SeekMode::SEEK_PREVIOUS_SYNC, SeekMode::SEEK_NEXT_SYNC,
-    SeekMode::SEEK_CLOSEST_SYNC, SeekMode::SEEK_CLOSEST };
+const std::vector<SeekMode> SEEK_MODE = {
+    SeekMode::SEEK_PREVIOUS_SYNC, SeekMode::SEEK_NEXT_SYNC,
+    SeekMode::SEEK_CLOSEST_SYNC, SeekMode::SEEK_CLOSEST};
 
 } // namespace
 
-void JSVideoController::JSBind(BindingTarget globalObj)
-{
-    JSClass<JSVideoController>::Declare("VideoController");
-    JSClass<JSVideoController>::CustomMethod("start", &JSVideoController::Start);
-    JSClass<JSVideoController>::CustomMethod("pause", &JSVideoController::Pause);
-    JSClass<JSVideoController>::CustomMethod("stop", &JSVideoController::Stop);
-    JSClass<JSVideoController>::CustomMethod("setCurrentTime", &JSVideoController::SetCurrentTime);
-    JSClass<JSVideoController>::CustomMethod("requestFullscreen", &JSVideoController::RequestFullscreen);
-    JSClass<JSVideoController>::CustomMethod("exitFullscreen", &JSVideoController::ExitFullscreen);
-    JSClass<JSVideoController>::CustomMethod("reset", &JSVideoController::Reset);
-    JSClass<JSVideoController>::Bind(globalObj, JSVideoController::Constructor, JSVideoController::Destructor);
+void JSVideoController::JSBind(BindingTarget globalObj) {
+  JSClass<JSVideoController>::Declare("VideoController");
+  JSClass<JSVideoController>::CustomMethod("start", &JSVideoController::Start);
+  JSClass<JSVideoController>::CustomMethod("pause", &JSVideoController::Pause);
+  JSClass<JSVideoController>::CustomMethod("stop", &JSVideoController::Stop);
+  JSClass<JSVideoController>::CustomMethod("setCurrentTime",
+                                           &JSVideoController::SetCurrentTime);
+  JSClass<JSVideoController>::CustomMethod(
+      "requestFullscreen", &JSVideoController::RequestFullscreen);
+  JSClass<JSVideoController>::CustomMethod("exitFullscreen",
+                                           &JSVideoController::ExitFullscreen);
+  JSClass<JSVideoController>::CustomMethod("reset", &JSVideoController::Reset);
+  JSClass<JSVideoController>::Bind(globalObj, JSVideoController::Constructor,
+                                   JSVideoController::Destructor);
 }
 
-void JSVideoController::Constructor(const JSCallbackInfo& args)
-{
-    auto videoController = Referenced::MakeRefPtr<JSVideoController>();
-    videoController->IncRefCount();
-    RefPtr<VideoControllerV2> controller = AceType::MakeRefPtr<VideoControllerV2>();
-    videoController->SetController(controller);
-    args.SetReturnValue(Referenced::RawPtr(videoController));
+void JSVideoController::Constructor(const JSCallbackInfo &args) {
+  auto videoController = Referenced::MakeRefPtr<JSVideoController>();
+  videoController->IncRefCount();
+  RefPtr<VideoControllerV2> controller =
+      AceType::MakeRefPtr<VideoControllerV2>();
+  videoController->SetController(controller);
+  args.SetReturnValue(Referenced::RawPtr(videoController));
 }
 
-void JSVideoController::Destructor(JSVideoController* videoController)
-{
-    if (videoController) {
-        const auto& controller = videoController->GetController();
-        videoController->DecRefCount();
-        if (controller) {
-            controller->Clear();
-        }
+void JSVideoController::Destructor(JSVideoController *videoController) {
+  if (videoController) {
+    const auto &controller = videoController->GetController();
+    videoController->DecRefCount();
+    if (controller) {
+      controller->Clear();
     }
+  }
 }
 
-void JSVideoController::Reset(const JSCallbackInfo& args)
-{
-    if (videoController_) {
-        videoController_->Reset();
-    }
+void JSVideoController::Reset(const JSCallbackInfo &args) {
+  if (videoController_) {
+    videoController_->Reset();
+  }
 }
 
-void JSVideoController::Start(const JSCallbackInfo& args)
-{
-    ContainerScope scope(instanceId_);
-    if (videoController_) {
+void JSVideoController::Start(const JSCallbackInfo &args) {
+  ContainerScope scope(instanceId_);
+  if (videoController_) {
 #ifdef SUPPORT_JSSTACK
-        HiviewDFX::ReportXPowerJsStackSysEvent(args.GetVm(), "STREAM_CHANGE", "SRC=Video");
+    HiviewDFX::ReportXPowerJsStackSysEvent(args.GetVm(), "STREAM_CHANGE",
+                                           "SRC=Video");
 #endif
-        videoController_->Start();
-    }
+    videoController_->Start();
+  }
 }
 
-void JSVideoController::Pause(const JSCallbackInfo& args)
-{
-    ContainerScope scope(instanceId_);
-    if (videoController_) {
-        videoController_->Pause();
-    }
+void JSVideoController::Pause(const JSCallbackInfo &args) {
+  ContainerScope scope(instanceId_);
+  if (videoController_) {
+    videoController_->Pause();
+  }
 }
 
-void JSVideoController::Stop(const JSCallbackInfo& args)
-{
-    ContainerScope scope(instanceId_);
-    if (videoController_) {
-        videoController_->Stop();
-    }
+void JSVideoController::Stop(const JSCallbackInfo &args) {
+  ContainerScope scope(instanceId_);
+  if (videoController_) {
+    videoController_->Stop();
+  }
 }
 
-void JSVideoController::SetCurrentTime(const JSCallbackInfo& args)
-{
-    ContainerScope scope(instanceId_);
-    float value = 0;
-    if (args.Length() < 1 || !ConvertFromJSValue(args[0], value)) {
-        TAG_LOGW(AceLogTag::ACE_VIDEO, "JSVideoController set current time with invalid params");
-        return;
-    }
+void JSVideoController::SetCurrentTime(const JSCallbackInfo &args) {
+  ContainerScope scope(instanceId_);
+  float value = 0;
+  if (args.Length() < 1 || !ConvertFromJSValue(args[0], value)) {
+    TAG_LOGW(AceLogTag::ACE_VIDEO,
+             "JSVideoController set current time with invalid params");
+    return;
+  }
 
-    SeekMode seekMode = SeekMode::SEEK_PREVIOUS_SYNC;
-    if (args.Length() > 1 && args[1]->IsNumber() && args[1]->ToNumber<uint32_t>() < SEEK_MODE.size()) {
-        seekMode = SEEK_MODE[args[1]->ToNumber<int32_t>()];
-    }
+  SeekMode seekMode = SeekMode::SEEK_PREVIOUS_SYNC;
+  if (args.Length() > 1 && args[1]->IsNumber() &&
+      args[1]->ToNumber<uint32_t>() < SEEK_MODE.size()) {
+    seekMode = SEEK_MODE[args[1]->ToNumber<int32_t>()];
+  }
 
-    if (videoController_) {
-        videoController_->SeekTo(value, seekMode);
-    }
+  if (videoController_) {
+    videoController_->SeekTo(value, seekMode);
+  }
 }
 
-void JSVideoController::RequestFullscreen(const JSCallbackInfo& args)
-{
-    ContainerScope scope(instanceId_);
-    bool landscape = true;
-    if (args.Length() < 1 || !ConvertFromJSValue(args[0], landscape)) {
-        TAG_LOGW(AceLogTag::ACE_VIDEO, "JSVideoController request full screen with invalid params");
-        return;
-    }
+void JSVideoController::RequestFullscreen(const JSCallbackInfo &args) {
+  ContainerScope scope(instanceId_);
+  bool landscape = true;
+  if (args.Length() < 1 || !ConvertFromJSValue(args[0], landscape)) {
+    TAG_LOGW(AceLogTag::ACE_VIDEO,
+             "JSVideoController request full screen with invalid params");
+    return;
+  }
 
-    if (videoController_) {
-        videoController_->RequestFullscreen(landscape);
-    }
+  if (videoController_) {
+    videoController_->RequestFullscreen(landscape);
+  }
 }
 
-void JSVideoController::ExitFullscreen(const JSCallbackInfo& args)
-{
-    ContainerScope scope(instanceId_);
-    if (videoController_) {
-        videoController_->ExitFullscreen(false);
-    }
+void JSVideoController::ExitFullscreen(const JSCallbackInfo &args) {
+  ContainerScope scope(instanceId_);
+  if (videoController_) {
+    videoController_->ExitFullscreen(false);
+  }
 }
 
 } // namespace OHOS::Ace::Framework

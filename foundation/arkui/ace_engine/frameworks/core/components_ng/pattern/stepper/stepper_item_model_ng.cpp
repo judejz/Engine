@@ -21,68 +21,69 @@
 
 namespace OHOS::Ace::NG {
 
-void StepperItemModelNG::Create()
-{
-    auto* stack = ViewStackProcessor::GetInstance();
-    auto nodeId = stack->ClaimNodeId();
-    ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::STEPPER_ITEM_ETS_TAG, nodeId);
-    auto frameNode = FrameNode::GetOrCreateFrameNode(
-        V2::STEPPER_ITEM_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<StepperItemPattern>(); });
-    stack->Push(frameNode);
+void StepperItemModelNG::Create() {
+  auto *stack = ViewStackProcessor::GetInstance();
+  auto nodeId = stack->ClaimNodeId();
+  ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::STEPPER_ITEM_ETS_TAG,
+                          nodeId);
+  auto frameNode =
+      FrameNode::GetOrCreateFrameNode(V2::STEPPER_ITEM_ETS_TAG, nodeId, []() {
+        return AceType::MakeRefPtr<StepperItemPattern>();
+      });
+  stack->Push(frameNode);
 }
 
-void StepperItemModelNG::SetPrevLabel(const std::string& leftLabel)
-{
-    ACE_UPDATE_LAYOUT_PROPERTY(StepperItemLayoutProperty, LeftLabel, leftLabel);
+void StepperItemModelNG::SetPrevLabel(const std::string &leftLabel) {
+  ACE_UPDATE_LAYOUT_PROPERTY(StepperItemLayoutProperty, LeftLabel, leftLabel);
 }
 
-void StepperItemModelNG::SetNextLabel(const std::string& rightLabel)
-{
-    ACE_UPDATE_LAYOUT_PROPERTY(StepperItemLayoutProperty, RightLabel, rightLabel);
+void StepperItemModelNG::SetNextLabel(const std::string &rightLabel) {
+  ACE_UPDATE_LAYOUT_PROPERTY(StepperItemLayoutProperty, RightLabel, rightLabel);
 }
 
-void StepperItemModelNG::SetStatus(const std::string& labelStatus)
-{
-    ACE_UPDATE_LAYOUT_PROPERTY(StepperItemLayoutProperty, LabelStatus, labelStatus);
+void StepperItemModelNG::SetStatus(const std::string &labelStatus) {
+  ACE_UPDATE_LAYOUT_PROPERTY(StepperItemLayoutProperty, LabelStatus,
+                             labelStatus);
 }
 
-void StepperItemModelNG::ResetPrevLabel()
-{
-    ACE_RESET_LAYOUT_PROPERTY(StepperItemLayoutProperty, LeftLabel);
+void StepperItemModelNG::ResetPrevLabel() {
+  ACE_RESET_LAYOUT_PROPERTY(StepperItemLayoutProperty, LeftLabel);
 }
 
-void StepperItemModelNG::ResetNextLabel()
-{
-    ACE_RESET_LAYOUT_PROPERTY(StepperItemLayoutProperty, RightLabel);
+void StepperItemModelNG::ResetNextLabel() {
+  ACE_RESET_LAYOUT_PROPERTY(StepperItemLayoutProperty, RightLabel);
 }
 
-void StepperItemModelNG::SetNextLabel(FrameNode* frameNode, const std::string& rightLabel)
-{
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(StepperItemLayoutProperty, RightLabel, rightLabel, frameNode);
+void StepperItemModelNG::SetNextLabel(FrameNode *frameNode,
+                                      const std::string &rightLabel) {
+  ACE_UPDATE_NODE_LAYOUT_PROPERTY(StepperItemLayoutProperty, RightLabel,
+                                  rightLabel, frameNode);
 }
 
-void StepperItemModelNG::ResetNextLabel(FrameNode* frameNode)
-{
-    ACE_RESET_NODE_LAYOUT_PROPERTY(StepperItemLayoutProperty, RightLabel, frameNode);
+void StepperItemModelNG::ResetNextLabel(FrameNode *frameNode) {
+  ACE_RESET_NODE_LAYOUT_PROPERTY(StepperItemLayoutProperty, RightLabel,
+                                 frameNode);
 }
 
-void StepperItemModelNG::SetPrevLabel(FrameNode* frameNode, const std::string& leftLabel)
-{
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(StepperItemLayoutProperty, LeftLabel, leftLabel, frameNode);
+void StepperItemModelNG::SetPrevLabel(FrameNode *frameNode,
+                                      const std::string &leftLabel) {
+  ACE_UPDATE_NODE_LAYOUT_PROPERTY(StepperItemLayoutProperty, LeftLabel,
+                                  leftLabel, frameNode);
 }
 
-void StepperItemModelNG::ResetPrevLabel(FrameNode* frameNode)
-{
-    ACE_RESET_NODE_LAYOUT_PROPERTY(StepperItemLayoutProperty, LeftLabel, frameNode);
+void StepperItemModelNG::ResetPrevLabel(FrameNode *frameNode) {
+  ACE_RESET_NODE_LAYOUT_PROPERTY(StepperItemLayoutProperty, LeftLabel,
+                                 frameNode);
 }
 
-void StepperItemModelNG::SetStatus(FrameNode* frameNode, const std::string& labelStatus)
-{
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(StepperItemLayoutProperty, LabelStatus, labelStatus, frameNode);
+void StepperItemModelNG::SetStatus(FrameNode *frameNode,
+                                   const std::string &labelStatus) {
+  ACE_UPDATE_NODE_LAYOUT_PROPERTY(StepperItemLayoutProperty, LabelStatus,
+                                  labelStatus, frameNode);
 }
 
-void StepperItemModelNG::ResetStatus(FrameNode* frameNode)
-{
-    ACE_RESET_NODE_LAYOUT_PROPERTY(StepperItemLayoutProperty, LabelStatus, frameNode);
+void StepperItemModelNG::ResetStatus(FrameNode *frameNode) {
+  ACE_RESET_NODE_LAYOUT_PROPERTY(StepperItemLayoutProperty, LabelStatus,
+                                 frameNode);
 }
 } // namespace OHOS::Ace::NG

@@ -20,30 +20,29 @@
 
 namespace OHOS::Ace {
 
-EnvironmentProxy* EnvironmentProxy::inst_ = nullptr;
+EnvironmentProxy *EnvironmentProxy::inst_ = nullptr;
 
 std::mutex EnvironmentProxy::mutex_;
 
-EnvironmentProxy* EnvironmentProxy::GetInstance()
-{
+EnvironmentProxy *EnvironmentProxy::GetInstance() {
+  if (inst_ == nullptr) {
+    std::lock_guard<std::mutex> lock(mutex_);
     if (inst_ == nullptr) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (inst_ == nullptr) {
-            inst_ = new EnvironmentProxy();
-        }
+      inst_ = new EnvironmentProxy();
     }
-    return (inst_);
+  }
+  return (inst_);
 }
 
-void EnvironmentProxy::SetDelegate(std::unique_ptr<EnvironmentInterface>&& delegate)
-{
-    delegate_ = std::move(delegate);
+void EnvironmentProxy::SetDelegate(
+    std::unique_ptr<EnvironmentInterface> &&delegate) {
+  delegate_ = std::move(delegate);
 }
 
-RefPtr<Environment> EnvironmentProxy::GetEnvironment(const RefPtr<TaskExecutor>& taskExecutor) const
-{
-    CHECK_NULL_RETURN(delegate_, nullptr);
-    return delegate_->GetEnvironment(taskExecutor);
+RefPtr<Environment> EnvironmentProxy::GetEnvironment(
+    const RefPtr<TaskExecutor> &taskExecutor) const {
+  CHECK_NULL_RETURN(delegate_, nullptr);
+  return delegate_->GetEnvironment(taskExecutor);
 }
 
 } // namespace OHOS::Ace

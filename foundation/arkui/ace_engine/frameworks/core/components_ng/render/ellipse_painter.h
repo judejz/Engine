@@ -25,9 +25,10 @@ namespace OHOS::Ace::NG {
 
 class EllipsePainter {
 public:
-    EllipsePainter() = default;
-    ~EllipsePainter() = default;
-    static void DrawEllipse(RSCanvas& canvas, const RectF& rect, const ShapePaintProperty& shapePaintProperty);
+  EllipsePainter() = default;
+  ~EllipsePainter() = default;
+  static void DrawEllipse(RSCanvas &canvas, const RectF &rect,
+                          const ShapePaintProperty &shapePaintProperty);
 };
 
 } // namespace OHOS::Ace::NG

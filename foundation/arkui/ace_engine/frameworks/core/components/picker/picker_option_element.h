@@ -21,10 +21,10 @@
 namespace OHOS::Ace {
 
 class PickerOptionElement : public SoleChildElement {
-    DECLARE_ACE_TYPE(PickerOptionElement, SoleChildElement);
+  DECLARE_ACE_TYPE(PickerOptionElement, SoleChildElement);
 
 public:
-    void PerformBuild() override;
+  void PerformBuild() override;
 };
 
 } // namespace OHOS::Ace

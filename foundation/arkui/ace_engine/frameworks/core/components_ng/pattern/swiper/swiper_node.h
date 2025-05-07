@@ -21,32 +21,34 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT SwiperNode : public FrameNode {
-    DECLARE_ACE_TYPE(SwiperNode, FrameNode);
+  DECLARE_ACE_TYPE(SwiperNode, FrameNode);
 
 public:
-    SwiperNode(const std::string& tag, int32_t nodeId, const RefPtr<Pattern>& pattern) : FrameNode(tag, nodeId, pattern)
-    {}
-    ~SwiperNode() override = default;
+  SwiperNode(const std::string &tag, int32_t nodeId,
+             const RefPtr<Pattern> &pattern)
+      : FrameNode(tag, nodeId, pattern) {}
+  ~SwiperNode() override = default;
 
-    void SetSpecialItemCount(int32_t specialItemCount)
-    {
-        specialItemCount_ = specialItemCount;
-    }
+  void SetSpecialItemCount(int32_t specialItemCount) {
+    specialItemCount_ = specialItemCount;
+  }
 
-    void AddChild(const RefPtr<UINode>& child, int32_t slot = DEFAULT_NODE_SLOT, bool silently = false,
-        bool addDefaultTransition = false, bool addModalUiextension = false) override
-    {
-        if (slot == DEFAULT_NODE_SLOT) {
-            UINode::AddChild(child, slot - specialItemCount_, silently, addDefaultTransition, addModalUiextension);
-        } else {
-            UINode::AddChild(child, slot, silently, addDefaultTransition, addModalUiextension);
-        }
+  void AddChild(const RefPtr<UINode> &child, int32_t slot = DEFAULT_NODE_SLOT,
+                bool silently = false, bool addDefaultTransition = false,
+                bool addModalUiextension = false) override {
+    if (slot == DEFAULT_NODE_SLOT) {
+      UINode::AddChild(child, slot - specialItemCount_, silently,
+                       addDefaultTransition, addModalUiextension);
+    } else {
+      UINode::AddChild(child, slot, silently, addDefaultTransition,
+                       addModalUiextension);
     }
+  }
 
 private:
-    int32_t specialItemCount_ = 0;
+  int32_t specialItemCount_ = 0;
 
-    ACE_DISALLOW_COPY_AND_MOVE(SwiperNode);
+  ACE_DISALLOW_COPY_AND_MOVE(SwiperNode);
 };
 
 } // namespace OHOS::Ace::NG

@@ -19,10 +19,9 @@
 #include "core/components_ng/pattern/recycle_view/recycle_dummy_node.h"
 
 namespace OHOS::Ace::NG {
-void RecycleViewModelNG::Create()
-{
-    auto* stack = ViewStackProcessor::GetInstance();
-    int32_t nodeId = stack->ClaimNodeId();
-    stack->SetRecycleNodeId(nodeId);
+void RecycleViewModelNG::Create() {
+  auto *stack = ViewStackProcessor::GetInstance();
+  int32_t nodeId = stack->ClaimNodeId();
+  stack->SetRecycleNodeId(nodeId);
 }
 } // namespace OHOS::Ace::NG

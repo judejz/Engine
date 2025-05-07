@@ -25,109 +25,101 @@ namespace Rosen {
 namespace Drawing {
 SkiaColorSpace::SkiaColorSpace() noexcept : colorSpace_(nullptr) {}
 
-void SkiaColorSpace::InitWithSRGB()
-{
-    colorSpace_ = SkColorSpace::MakeSRGB();
+void SkiaColorSpace::InitWithSRGB() { colorSpace_ = SkColorSpace::MakeSRGB(); }
+
+void SkiaColorSpace::InitWithSRGBLinear() {
+  colorSpace_ = SkColorSpace::MakeSRGBLinear();
 }
 
-void SkiaColorSpace::InitWithSRGBLinear()
-{
-    colorSpace_ = SkColorSpace::MakeSRGBLinear();
+void SkiaColorSpace::InitWithImage(const Image &image) {
+  auto i = image.GetImpl<SkiaImage>();
+  if (i != nullptr) {
+    const sk_sp<SkImage> skiaImage = i->GetImage();
+    colorSpace_ = skiaImage->refColorSpace();
+  }
 }
 
-void SkiaColorSpace::InitWithImage(const Image& image)
-{
-    auto i = image.GetImpl<SkiaImage>();
-    if (i != nullptr) {
-        const sk_sp<SkImage> skiaImage = i->GetImage();
-        colorSpace_ = skiaImage->refColorSpace();
+static inline skcms_TransferFunction
+ConvertToSkCMSTransferFunction(const CMSTransferFuncType &func) {
+  switch (func) {
+  case CMSTransferFuncType::SRGB:
+    return SkNamedTransferFn::kSRGB;
+  case CMSTransferFuncType::DOT2:
+    return SkNamedTransferFn::k2Dot2;
+  case CMSTransferFuncType::LINEAR:
+    return SkNamedTransferFn::kLinear;
+  case CMSTransferFuncType::REC2020:
+    return SkNamedTransferFn::kRec2020;
+  }
+}
+
+static inline skcms_Matrix3x3
+ConvertToSkCMSMatrix3x3(const CMSMatrixType &matrix) {
+  switch (matrix) {
+  case CMSMatrixType::SRGB:
+    return SkNamedGamut::kSRGB;
+  case CMSMatrixType::ADOBE_RGB:
+    return SkNamedGamut::kAdobeRGB;
+  case CMSMatrixType::DCIP3:
+    return SkNamedGamut::kDisplayP3;
+  case CMSMatrixType::REC2020:
+    return SkNamedGamut::kRec2020;
+  case CMSMatrixType::XYZ:
+    return SkNamedGamut::kXYZ;
+  }
+}
+
+void SkiaColorSpace::InitWithRGB(const CMSTransferFuncType &func,
+                                 const CMSMatrixType &matrix) {
+  colorSpace_ = SkColorSpace::MakeRGB(ConvertToSkCMSTransferFunction(func),
+                                      ConvertToSkCMSMatrix3x3(matrix));
+}
+
+void SkiaColorSpace::InitWithCustomRGB(const CMSTransferFunction &func,
+                                       const CMSMatrix3x3 &matrix) {
+  skcms_Matrix3x3 skMatrix3x3;
+  for (int i = 0; i < MATRIX3_SIZE; i++) {
+    for (int j = 0; j < MATRIX3_SIZE; j++) {
+      skMatrix3x3.vals[i][j] = matrix.vals[i][j];
     }
+  }
+  skcms_TransferFunction skTransferFunc = {func.g, func.a, func.b,
+                                           func.d, func.e, func.f};
+  colorSpace_ = SkColorSpace::MakeRGB(skTransferFunc, skMatrix3x3);
 }
 
-static inline skcms_TransferFunction ConvertToSkCMSTransferFunction(const CMSTransferFuncType& func)
-{
-    switch (func) {
-        case CMSTransferFuncType::SRGB:
-            return SkNamedTransferFn::kSRGB;
-        case CMSTransferFuncType::DOT2:
-            return SkNamedTransferFn::k2Dot2;
-        case CMSTransferFuncType::LINEAR:
-            return SkNamedTransferFn::kLinear;
-        case CMSTransferFuncType::REC2020:
-            return SkNamedTransferFn::kRec2020;
-    }
+void SkiaColorSpace::SetColorSpace(sk_sp<SkColorSpace> skColorSpace) {
+  colorSpace_ = skColorSpace;
 }
 
-static inline skcms_Matrix3x3 ConvertToSkCMSMatrix3x3(const CMSMatrixType& matrix)
-{
-    switch (matrix) {
-        case CMSMatrixType::SRGB:
-            return SkNamedGamut::kSRGB;
-        case CMSMatrixType::ADOBE_RGB:
-            return SkNamedGamut::kAdobeRGB;
-        case CMSMatrixType::DCIP3:
-            return SkNamedGamut::kDisplayP3;
-        case CMSMatrixType::REC2020:
-            return SkNamedGamut::kRec2020;
-        case CMSMatrixType::XYZ:
-            return SkNamedGamut::kXYZ;
-    }
+sk_sp<SkColorSpace> SkiaColorSpace::GetColorSpace() const {
+  return colorSpace_;
 }
 
-void SkiaColorSpace::InitWithRGB(const CMSTransferFuncType& func, const CMSMatrixType& matrix)
-{
-    colorSpace_ = SkColorSpace::MakeRGB(ConvertToSkCMSTransferFunction(func), ConvertToSkCMSMatrix3x3(matrix));
+sk_sp<SkColorSpace> SkiaColorSpace::GetSkColorSpace() const {
+  return colorSpace_;
 }
 
-void SkiaColorSpace::InitWithCustomRGB(const CMSTransferFunction& func, const CMSMatrix3x3& matrix)
-{
-    skcms_Matrix3x3 skMatrix3x3;
-    for (int i = 0; i < MATRIX3_SIZE; i++) {
-        for (int j = 0; j < MATRIX3_SIZE; j++) {
-            skMatrix3x3.vals[i][j] = matrix.vals[i][j];
-        }
-    }
-    skcms_TransferFunction skTransferFunc = { func.g, func.a, func.b, func.d, func.e, func.f };
-    colorSpace_ = SkColorSpace::MakeRGB(skTransferFunc, skMatrix3x3);
+std::shared_ptr<Data> SkiaColorSpace::Serialize() const {
+  if (colorSpace_ == nullptr) {
+    LOGD("SkiaColorSpace::Serialize, colorSpace_ is nullptr!");
+    return nullptr;
+  }
+
+  auto skData = colorSpace_->serialize();
+  std::shared_ptr<Data> data = std::make_shared<Data>();
+  data->GetImpl<SkiaData>()->SetSkData(skData);
+  return data;
 }
 
-void SkiaColorSpace::SetColorSpace(sk_sp<SkColorSpace> skColorSpace)
-{
-    colorSpace_ = skColorSpace;
-}
+bool SkiaColorSpace::Deserialize(std::shared_ptr<Data> data) {
+  if (data == nullptr) {
+    LOGD("SkiaColorSpace::Deserialize, data is invalid!");
+    return false;
+  }
 
-sk_sp<SkColorSpace> SkiaColorSpace::GetColorSpace() const
-{
-    return colorSpace_;
-}
-
-sk_sp<SkColorSpace> SkiaColorSpace::GetSkColorSpace() const
-{
-    return colorSpace_;
-}
-
-std::shared_ptr<Data> SkiaColorSpace::Serialize() const
-{
-    if (colorSpace_ == nullptr) {
-        LOGD("SkiaColorSpace::Serialize, colorSpace_ is nullptr!");
-        return nullptr;
-    }
-
-    auto skData = colorSpace_->serialize();
-    std::shared_ptr<Data> data = std::make_shared<Data>();
-    data->GetImpl<SkiaData>()->SetSkData(skData);
-    return data;
-}
-
-bool SkiaColorSpace::Deserialize(std::shared_ptr<Data> data)
-{
-    if (data == nullptr) {
-        LOGD("SkiaColorSpace::Deserialize, data is invalid!");
-        return false;
-    }
-
-    colorSpace_ = SkColorSpace::Deserialize(data->GetData(), data->GetSize());
-    return true;
+  colorSpace_ = SkColorSpace::Deserialize(data->GetData(), data->GetSize());
+  return true;
 }
 
 } // namespace Drawing

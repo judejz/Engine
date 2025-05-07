@@ -25,12 +25,13 @@ namespace Rosen {
 class RSTransactionData;
 class IApplicationAgent : public IRemoteBroker {
 public:
-    DECLARE_INTERFACE_DESCRIPTOR(u"ohos.rosen.RSIApplicationAgent");
+  DECLARE_INTERFACE_DESCRIPTOR(u"ohos.rosen.RSIApplicationAgent");
 
-    IApplicationAgent() = default;
-    virtual ~IApplicationAgent() noexcept = default;
+  IApplicationAgent() = default;
+  virtual ~IApplicationAgent() noexcept = default;
 
-    virtual void OnTransaction(std::shared_ptr<RSTransactionData> transactionData) = 0;
+  virtual void
+  OnTransaction(std::shared_ptr<RSTransactionData> transactionData) = 0;
 };
 } // namespace Rosen
 } // namespace OHOS
