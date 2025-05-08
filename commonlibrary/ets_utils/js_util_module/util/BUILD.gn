@@ -11,7 +11,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import("//arkcompiler/ets_frontend/es2panda/es2abc_config.gni")
+# import("//arkcompiler/ets_frontend/es2panda/es2abc_config.gni")
 import("//build/ohos.gni")
 import("//build/ohos/ace/ace.gni")
 import("//commonlibrary/ets_utils/ets_utils_config.gni")
@@ -37,40 +37,40 @@ action("build_ts_js") {
   outputs = [ target_out_dir + "/util_js.js" ]
 }
 
-# compile .js to .abc.
-es2abc_gen_abc("gen_util_abc") {
-  extra_visibility = [ ":*" ]
-  src_js = rebase_path(target_out_dir + "/util_js.js")
-  dst_file = rebase_path(target_out_dir + "/util.abc")
-  in_puts = [ target_out_dir + "/util_js.js" ]
-  out_puts = [ target_out_dir + "/util.abc" ]
-  extra_args = [ "--module" ]
-  extra_dependencies = [ ":build_ts_js" ]
-}
-
-abc_output_path = get_label_info(":util_abc", "target_out_dir")
-
-gen_obj("util_js") {
-  input = "$target_out_dir/util_js.js"
-  if (use_mac || use_mingw_win || use_ios || use_linux) {
-    util_obj_path = abc_output_path + "/util.c"
-  } else {
-    util_obj_path = abc_output_path + "/util.o"
-  }
-  output = util_obj_path
-  snapshot_dep = [ ":build_ts_js" ]
-}
-
-gen_obj("util_abc") {
-  input = "$target_out_dir/util.abc"
-  if (use_mac || use_mingw_win || use_ios || use_linux) {
-    util_obj_path = abc_output_path + "/util_abc.c"
-  } else {
-    util_obj_path = abc_output_path + "/util_abc.o"
-  }
-  output = util_obj_path
-  snapshot_dep = [ ":gen_util_abc" ]
-}
+# # compile .js to .abc.
+# es2abc_gen_abc("gen_util_abc") {
+#   extra_visibility = [ ":*" ]
+#   src_js = rebase_path(target_out_dir + "/util_js.js")
+#   dst_file = rebase_path(target_out_dir + "/util.abc")
+#   in_puts = [ target_out_dir + "/util_js.js" ]
+#   out_puts = [ target_out_dir + "/util.abc" ]
+#   extra_args = [ "--module" ]
+#   extra_dependencies = [ ":build_ts_js" ]
+# }
+# 
+# abc_output_path = get_label_info(":util_abc", "target_out_dir")
+# 
+# gen_obj("util_js") {
+#   input = "$target_out_dir/util_js.js"
+#   if (use_mac || use_mingw_win || use_ios || use_linux) {
+#     util_obj_path = abc_output_path + "/util.c"
+#   } else {
+#     util_obj_path = abc_output_path + "/util.o"
+#   }
+#   output = util_obj_path
+#   snapshot_dep = [ ":build_ts_js" ]
+# }
+# 
+# gen_obj("util_abc") {
+#   input = "$target_out_dir/util.abc"
+#   if (use_mac || use_mingw_win || use_ios || use_linux) {
+#     util_obj_path = abc_output_path + "/util_abc.c"
+#   } else {
+#     util_obj_path = abc_output_path + "/util_abc.o"
+#   }
+#   output = util_obj_path
+#   snapshot_dep = [ ":gen_util_abc" ]
+# }
 
 util_sources = [
 ]
@@ -109,6 +109,7 @@ ohos_source_set("util_static") {
     debug = false
   }
   include_dirs = [
+    "//arkcompiler/runtime_core",
     "//third_party/icu/icu4c/source/common",
     "//third_party/icu/icu4c/source",
     "//third_party/node/src",
@@ -124,8 +125,8 @@ ohos_source_set("util_static") {
   sources = util_sources
 
   deps = [
-    ":gen_obj_src_util_abc",
-    ":gen_obj_src_util_js",
+    # ":gen_obj_src_util_abc",
+    # ":gen_obj_src_util_js",
     "//third_party/icu/icu4c:shared_icuuc",
     "//third_party/openssl:libcrypto_shared",
   ]

@@ -54,6 +54,7 @@ ohos_shared_library("taskpool") {
   }
   include_dirs = [
     "include",
+    "//arkcompiler/runtime_core",
     js_concurrent_module_common,
     platform_root,
     ets_util_path,
@@ -133,6 +134,7 @@ ohos_source_set("taskpool_static") {
   }
   include_dirs = [
     "include",
+    "//arkcompiler/runtime_core",
     js_concurrent_module_common,
     platform_root,
     ets_util_path,

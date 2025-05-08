@@ -11,7 +11,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import("//arkcompiler/ets_frontend/es2panda/es2abc_config.gni")
+# import("//arkcompiler/ets_frontend/es2panda/es2abc_config.gni")
 import("//foundation/arkui/ace_engine/ace_config.gni")
 import("//foundation/arkui/ace_engine/build/ace_gen_obj.gni")
 
@@ -31,34 +31,34 @@ template("build_component_plugin") {
 
     platform = target_name
 
-    es2abc_gen_abc("gen_${js_source}_abc_$platform") {
-      src_js = rebase_path("${js_source}.js")
-      dst_file = rebase_path(target_out_dir + "/${platform}/${js_source}.abc")
-      in_puts = [ "${js_source}.js" ]
-      out_puts = [ target_out_dir + "/${platform}/${js_source}.abc" ]
-      extra_args = [ "--module" ]
-    }
+    # es2abc_gen_abc("gen_${js_source}_abc_$platform") {
+    #   src_js = rebase_path("${js_source}.js")
+    #   dst_file = rebase_path(target_out_dir + "/${platform}/${js_source}.abc")
+    #   in_puts = [ "${js_source}.js" ]
+    #   out_puts = [ target_out_dir + "/${platform}/${js_source}.abc" ]
+    #   extra_args = [ "--module" ]
+    # }
 
-    gen_obj("${js_source}_js_$platform") {
-      input = "${js_source}.js"
-      if (target_os == "ios") {
-        output = target_out_dir + "/${platform}/${js_source}.c"
-      } else {
-        output = target_out_dir + "/${platform}/${js_source}.o"
-      }
-      snapshot_dep = []
-    }
+    # gen_obj("${js_source}_js_$platform") {
+    #   input = "${js_source}.js"
+    #   if (target_os == "ios") {
+    #     output = target_out_dir + "/${platform}/${js_source}.c"
+    #   } else {
+    #     output = target_out_dir + "/${platform}/${js_source}.o"
+    #   }
+    #   snapshot_dep = []
+    # }
 
-    gen_obj("${js_source}_abc_$platform") {
-      input = get_label_info(":gen_${js_source}_abc", "target_out_dir") +
-              "/${platform}/${js_source}.abc"
-      if (target_os == "ios") {
-        output = target_out_dir + "/${platform}/${js_source}_abc.c"
-      } else {
-        output = target_out_dir + "/${platform}/${js_source}_abc.o"
-      }
-      snapshot_dep = [ ":gen_${js_source}_abc_$platform" ]
-    }
+    # gen_obj("${js_source}_abc_$platform") {
+    #   input = get_label_info(":gen_${js_source}_abc", "target_out_dir") +
+    #           "/${platform}/${js_source}.abc"
+    #   if (target_os == "ios") {
+    #     output = target_out_dir + "/${platform}/${js_source}_abc.c"
+    #   } else {
+    #     output = target_out_dir + "/${platform}/${js_source}_abc.o"
+    #   }
+    #   snapshot_dep = [ ":gen_${js_source}_abc_$platform" ]
+    # }
 
     ohos_source_set("components_plugins_${component_name}_${platform}") {
       defines += invoker.defines
@@ -106,8 +106,8 @@ template("build_component_plugin") {
       }
 
       deps += [
-        ":gen_obj_src_${js_source}_abc_$platform",
-        ":gen_obj_src_${js_source}_js_$platform",
+        # ":gen_obj_src_${js_source}_abc_$platform",
+        # ":gen_obj_src_${js_source}_js_$platform",
       ]
 
       if (defined(config.libace_target)) {

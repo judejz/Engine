@@ -11,42 +11,42 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import("//arkcompiler/ets_frontend/es2panda/es2abc_config.gni")
+# import("//arkcompiler/ets_frontend/es2panda/es2abc_config.gni")
 import("//build/ohos.gni")
 import("//foundation/arkui/ace_engine/ace_config.gni")
 import("//foundation/arkui/ace_engine/adapter/preview/build/config.gni")
 import("//foundation/arkui/ace_engine/build/ace_gen_obj.gni")
 
-es2abc_gen_abc("gen_atomicservicenavigation_abc") {
-  src_js = rebase_path("atomicservicenavigation.js")
-  dst_file = rebase_path(target_out_dir + "/atomicservicenavigation.abc")
-  in_puts = [ "atomicservicenavigation.js" ]
-  out_puts = [ target_out_dir + "/atomicservicenavigation.abc" ]
-  extra_args = [ "--module" ]
-}
-
-gen_js_obj("atomicservicenavigation_abc") {
-  input = get_label_info(":gen_atomicservicenavigation_abc", "target_out_dir") +
-          "/atomicservicenavigation.abc"
-  output = target_out_dir + "/atomicservicenavigation_abc.o"
-  dep = ":gen_atomicservicenavigation_abc"
-}
-
-gen_obj("atomicservicenavigation_abc_preview") {
-  input = get_label_info(":gen_atomicservicenavigation_abc", "target_out_dir") +
-          "/atomicservicenavigation.abc"
-  output = target_out_dir + "/atomicservicenavigation_abc.c"
-  snapshot_dep = [ ":gen_atomicservicenavigation_abc" ]
-}
+# es2abc_gen_abc("gen_atomicservicenavigation_abc") {
+#   src_js = rebase_path("atomicservicenavigation.js")
+#   dst_file = rebase_path(target_out_dir + "/atomicservicenavigation.abc")
+#   in_puts = [ "atomicservicenavigation.js" ]
+#   out_puts = [ target_out_dir + "/atomicservicenavigation.abc" ]
+#   extra_args = [ "--module" ]
+# }
+# 
+# gen_js_obj("atomicservicenavigation_abc") {
+#   input = get_label_info(":gen_atomicservicenavigation_abc", "target_out_dir") +
+#           "/atomicservicenavigation.abc"
+#   output = target_out_dir + "/atomicservicenavigation_abc.o"
+#   dep = ":gen_atomicservicenavigation_abc"
+# }
+# 
+# gen_obj("atomicservicenavigation_abc_preview") {
+#   input = get_label_info(":gen_atomicservicenavigation_abc", "target_out_dir") +
+#           "/atomicservicenavigation.abc"
+#   output = target_out_dir + "/atomicservicenavigation_abc.c"
+#   snapshot_dep = [ ":gen_atomicservicenavigation_abc" ]
+# }
 
 ohos_shared_library("atomicservicenavigation") {
   sources = [ "atomicservicenavigation.cpp" ]
 
-  if (use_mingw_win || use_mac || use_linux) {
-    deps = [ ":gen_obj_src_atomicservicenavigation_abc_preview" ]
-  } else {
-    deps = [ ":atomicservicenavigation_abc" ]
-  }
+  # if (use_mingw_win || use_mac || use_linux) {
+  #   deps = [ ":gen_obj_src_atomicservicenavigation_abc_preview" ]
+  # } else {
+  #   deps = [ ":atomicservicenavigation_abc" ]
+  # }
 
   external_deps = [
     "hilog:libhilog",

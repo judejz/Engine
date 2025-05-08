@@ -11,7 +11,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import("//arkcompiler/ets_frontend/es2panda/es2abc_config.gni")
+# import("//arkcompiler/ets_frontend/es2panda/es2abc_config.gni")
 import("//build/ohos.gni")
 import("//commonlibrary/ets_utils/ets_utils_config.gni")
 import("//foundation/arkui/ace_engine/ace_config.gni")
@@ -36,40 +36,40 @@ action("build_ts_js") {
   outputs = [ target_out_dir + "/json_js.js" ]
 }
 
-# compile .js to .abc.
-es2abc_gen_abc("gen_json_abc") {
-  extra_visibility = [ ":*" ]
-  src_js = rebase_path(target_out_dir + "/json_js.js")
-  dst_file = rebase_path(target_out_dir + "/json.abc")
-  in_puts = [ target_out_dir + "/json_js.js" ]
-  out_puts = [ target_out_dir + "/json.abc" ]
-  extra_args = [ "--module" ]
-  extra_dependencies = [ ":build_ts_js" ]
-}
-
-abc_output_path = get_label_info(":json_abc", "target_out_dir")
-
-gen_obj("json_js") {
-  input = "$target_out_dir/json_js.js"
-  if (use_mac || use_mingw_win || use_ios || use_linux) {
-    json_js_obj_path = abc_output_path + "/json.c"
-  } else {
-    json_js_obj_path = abc_output_path + "/json.o"
-  }
-  output = json_js_obj_path
-  snapshot_dep = [ ":build_ts_js" ]
-}
-
-gen_obj("json_abc") {
-  input = "$target_out_dir/json.abc"
-  if (use_mac || use_mingw_win || use_ios || use_linux) {
-    json_js_obj_path = abc_output_path + "/json_abc.c"
-  } else {
-    json_js_obj_path = abc_output_path + "/json_abc.o"
-  }
-  output = json_js_obj_path
-  snapshot_dep = [ ":gen_json_abc" ]
-}
+# # compile .js to .abc.
+# es2abc_gen_abc("gen_json_abc") {
+#   extra_visibility = [ ":*" ]
+#   src_js = rebase_path(target_out_dir + "/json_js.js")
+#   dst_file = rebase_path(target_out_dir + "/json.abc")
+#   in_puts = [ target_out_dir + "/json_js.js" ]
+#   out_puts = [ target_out_dir + "/json.abc" ]
+#   extra_args = [ "--module" ]
+#   extra_dependencies = [ ":build_ts_js" ]
+# }
+# 
+# abc_output_path = get_label_info(":json_abc", "target_out_dir")
+# 
+# gen_obj("json_js") {
+#   input = "$target_out_dir/json_js.js"
+#   if (use_mac || use_mingw_win || use_ios || use_linux) {
+#     json_js_obj_path = abc_output_path + "/json.c"
+#   } else {
+#     json_js_obj_path = abc_output_path + "/json.o"
+#   }
+#   output = json_js_obj_path
+#   snapshot_dep = [ ":build_ts_js" ]
+# }
+# 
+# gen_obj("json_abc") {
+#   input = "$target_out_dir/json.abc"
+#   if (use_mac || use_mingw_win || use_ios || use_linux) {
+#     json_js_obj_path = abc_output_path + "/json_abc.c"
+#   } else {
+#     json_js_obj_path = abc_output_path + "/json_abc.o"
+#   }
+#   output = json_js_obj_path
+#   snapshot_dep = [ ":gen_json_abc" ]
+# }
 
 json_sources = [ ]
 
@@ -107,8 +107,8 @@ ohos_source_set("json_static") {
   sources = json_sources
 
   deps = [
-    ":gen_obj_src_json_abc",
-    ":gen_obj_src_json_js",
+    # ":gen_obj_src_json_abc",
+    # ":gen_obj_src_json_js",
   ]
 
   if (is_arkui_x) {

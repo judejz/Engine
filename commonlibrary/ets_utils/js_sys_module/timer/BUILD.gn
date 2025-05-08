@@ -22,6 +22,7 @@ ohos_shared_library("timer") {
     debug = false
   }
   include_dirs = [
+    "//arkcompiler/runtime_core",
     "../../js_concurrent_module/common",
     "../timer",
     ets_util_path,
@@ -78,6 +79,7 @@ ohos_source_set("timer_static") {
     debug = false
   }
   include_dirs = [
+    "//arkcompiler/runtime_core",
     js_concurrent_module_common,
     "../timer",
     ets_util_path,

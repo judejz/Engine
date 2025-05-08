@@ -11,7 +11,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import("//arkcompiler/ets_frontend/es2panda/es2abc_config.gni")
+# import("//arkcompiler/ets_frontend/es2panda/es2abc_config.gni")
 import("//build/ohos.gni")
 import("//commonlibrary/ets_utils/ets_utils_config.gni")
 import("//foundation/arkui/ace_engine/ace_config.gni")
@@ -37,40 +37,40 @@ action("build_ts_js") {
   outputs = [ target_out_dir + "/js_url.js" ]
 }
 
-# compile .js to .abc.
-es2abc_gen_abc("gen_url_abc") {
-  extra_visibility = [ ":*" ]
-  src_js = rebase_path(target_out_dir + "/js_url.js")
-  dst_file = rebase_path(target_out_dir + "/url.abc")
-  in_puts = [ target_out_dir + "/js_url.js" ]
-  out_puts = [ target_out_dir + "/url.abc" ]
-  extra_args = [ "--module" ]
-  extra_dependencies = [ ":build_ts_js" ]
-}
-
-abc_output_path = get_label_info(":url_abc", "target_out_dir")
-
-gen_obj("url_js") {
-  input = "$target_out_dir/js_url.js"
-  if (use_mac || use_mingw_win || use_ios || use_linux) {
-    url_obj_path = abc_output_path + "/url.c"
-  } else {
-    url_obj_path = abc_output_path + "/url.o"
-  }
-  output = url_obj_path
-  snapshot_dep = [ ":build_ts_js" ]
-}
-
-gen_obj("url_abc") {
-  input = "$target_out_dir/url.abc"
-  if (use_mac || use_mingw_win || use_ios || use_linux) {
-    url_obj_path = abc_output_path + "/url_abc.c"
-  } else {
-    url_obj_path = abc_output_path + "/url_abc.o"
-  }
-  output = url_obj_path
-  snapshot_dep = [ ":gen_url_abc" ]
-}
+# # compile .js to .abc.
+# es2abc_gen_abc("gen_url_abc") {
+#   extra_visibility = [ ":*" ]
+#   src_js = rebase_path(target_out_dir + "/js_url.js")
+#   dst_file = rebase_path(target_out_dir + "/url.abc")
+#   in_puts = [ target_out_dir + "/js_url.js" ]
+#   out_puts = [ target_out_dir + "/url.abc" ]
+#   extra_args = [ "--module" ]
+#   extra_dependencies = [ ":build_ts_js" ]
+# }
+# 
+# abc_output_path = get_label_info(":url_abc", "target_out_dir")
+# 
+# gen_obj("url_js") {
+#   input = "$target_out_dir/js_url.js"
+#   if (use_mac || use_mingw_win || use_ios || use_linux) {
+#     url_obj_path = abc_output_path + "/url.c"
+#   } else {
+#     url_obj_path = abc_output_path + "/url.o"
+#   }
+#   output = url_obj_path
+#   snapshot_dep = [ ":build_ts_js" ]
+# }
+# 
+# gen_obj("url_abc") {
+#   input = "$target_out_dir/url.abc"
+#   if (use_mac || use_mingw_win || use_ios || use_linux) {
+#     url_obj_path = abc_output_path + "/url_abc.c"
+#   } else {
+#     url_obj_path = abc_output_path + "/url_abc.o"
+#   }
+#   output = url_obj_path
+#   snapshot_dep = [ ":gen_url_abc" ]
+# }
 
 url_sources = [
 ]
@@ -106,8 +106,8 @@ ohos_source_set("url_static") {
   sources = url_sources
 
   deps = [
-    ":gen_obj_src_url_abc",
-    ":gen_obj_src_url_js",
+    # ":gen_obj_src_url_abc",
+    # ":gen_obj_src_url_js",
   ]
 
   if (is_arkui_x) {

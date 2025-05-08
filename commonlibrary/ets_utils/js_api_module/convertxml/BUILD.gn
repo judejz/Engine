@@ -11,7 +11,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import("//arkcompiler/ets_frontend/es2panda/es2abc_config.gni")
+# import("//arkcompiler/ets_frontend/es2panda/es2abc_config.gni")
 import("//build/ohos.gni")
 import("//build/ohos/ace/ace.gni")
 import("//commonlibrary/ets_utils/ets_utils_config.gni")
@@ -51,28 +51,28 @@ gen_obj("js_convertxml") {
   snapshot_dep = [ ":build_ts_js" ]
 }
 
-# compile .js to .abc.
-es2abc_gen_abc("gen_convertxml_abc") {
-  extra_visibility = [ ":*" ]
-  src_js = rebase_path(target_out_dir + "/js_convertxml.js")
-  dst_file = rebase_path(target_out_dir + "/convertxml.abc")
-  in_puts = [ target_out_dir + "/js_convertxml.js" ]
-  out_puts = [ target_out_dir + "/convertxml.abc" ]
-  extra_args = [ "--module" ]
-  extra_dependencies = [ ":build_ts_js" ]
-}
-
-abc_output_path = get_label_info(":convertxml_abc", "target_out_dir")
-if (use_ios || use_mac || use_mingw_win || use_linux) {
-  convertxml_abc_obj_path = abc_output_path + "/convertxml_abc.c"
-} else {
-  convertxml_abc_obj_path = abc_output_path + "/convertxml_abc.o"
-}
-gen_obj("convertxml_abc") {
-  input = "$target_out_dir/convertxml.abc"
-  output = convertxml_abc_obj_path
-  snapshot_dep = [ ":gen_convertxml_abc" ]
-}
+# # compile .js to .abc.
+# es2abc_gen_abc("gen_convertxml_abc") {
+#   extra_visibility = [ ":*" ]
+#   src_js = rebase_path(target_out_dir + "/js_convertxml.js")
+#   dst_file = rebase_path(target_out_dir + "/convertxml.abc")
+#   in_puts = [ target_out_dir + "/js_convertxml.js" ]
+#   out_puts = [ target_out_dir + "/convertxml.abc" ]
+#   extra_args = [ "--module" ]
+#   extra_dependencies = [ ":build_ts_js" ]
+# }
+# 
+# abc_output_path = get_label_info(":convertxml_abc", "target_out_dir")
+# if (use_ios || use_mac || use_mingw_win || use_linux) {
+#   convertxml_abc_obj_path = abc_output_path + "/convertxml_abc.c"
+# } else {
+#   convertxml_abc_obj_path = abc_output_path + "/convertxml_abc.o"
+# }
+# gen_obj("convertxml_abc") {
+#   input = "$target_out_dir/convertxml.abc"
+#   output = convertxml_abc_obj_path
+#   snapshot_dep = [ ":gen_convertxml_abc" ]
+# }
 
 ohos_shared_library("convertxml") {
   branch_protector_ret = "pac_ret"
@@ -107,8 +107,8 @@ ohos_source_set("convertxml_static") {
   ]
 
   deps = [
-    ":gen_obj_src_convertxml_abc",
-    ":gen_obj_src_js_convertxml",
+    # ":gen_obj_src_convertxml_abc",
+    # ":gen_obj_src_js_convertxml",
   ]
 
   if (defined(is_arkui_x) && is_arkui_x) {

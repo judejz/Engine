@@ -11,47 +11,47 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import("//arkcompiler/ets_frontend/es2panda/es2abc_config.gni")
+# import("//arkcompiler/ets_frontend/es2panda/es2abc_config.gni")
 import("//build/ohos.gni")
 import("//foundation/arkui/ace_engine/build/ace_gen_obj.gni")
 import("//foundation/appframework/ability/ability_runtime/ability_runtime.gni")
 
-es2abc_gen_abc("gen_ability_abc") {
-  extra_visibility = [ ":*" ]  # Only targets in this file can depend on this.
-  src_js = rebase_path("ability.js")
-  dst_file = rebase_path(target_out_dir + "/ability.abc")
-
-  in_puts = [ "ability.js" ]
-  out_puts = [ target_out_dir + "/ability.abc" ]
-  extra_args = [ "--module" ]
-}
-
-gen_obj("ability_js") {
-  input = "ability.js"
-  if (target_os == "ios") {
-    output = target_out_dir + "/ability.c"
-  } else {
-    output = target_out_dir + "/ability.o"
-  }
-  snapshot_dep = []
-}
-
-gen_obj("ability_abc") {
-  input = get_label_info(":gen_ability_abc", "target_out_dir") + "/ability.abc"
-  if (target_os == "ios") {
-    output = target_out_dir + "/ability_abc.c"
-  } else {
-    output = target_out_dir + "/ability_abc.o"
-  }
-  snapshot_dep = [ ":gen_ability_abc" ]
-}
+# es2abc_gen_abc("gen_ability_abc") {
+#   extra_visibility = [ ":*" ]  # Only targets in this file can depend on this.
+#   src_js = rebase_path("ability.js")
+#   dst_file = rebase_path(target_out_dir + "/ability.abc")
+# 
+#   in_puts = [ "ability.js" ]
+#   out_puts = [ target_out_dir + "/ability.abc" ]
+#   extra_args = [ "--module" ]
+# }
+# 
+# gen_obj("ability_js") {
+#   input = "ability.js"
+#   if (target_os == "ios") {
+#     output = target_out_dir + "/ability.c"
+#   } else {
+#     output = target_out_dir + "/ability.o"
+#   }
+#   snapshot_dep = []
+# }
+# 
+# gen_obj("ability_abc") {
+#   input = get_label_info(":gen_ability_abc", "target_out_dir") + "/ability.abc"
+#   if (target_os == "ios") {
+#     output = target_out_dir + "/ability_abc.c"
+#   } else {
+#     output = target_out_dir + "/ability_abc.o"
+#   }
+#   snapshot_dep = [ ":gen_ability_abc" ]
+# }
 
 ohos_source_set("app_ability_uiability_source_set") {
   sources = [ "ability_module.cpp" ]
 
   deps = [
-    ":gen_obj_src_ability_abc",
-    ":gen_obj_src_ability_js",
+    # ":gen_obj_src_ability_abc",
+    # ":gen_obj_src_ability_js",
   ]
   if (use_static_napi_libs) {
     deps += [ "//foundation/arkui/napi:ace_napi" ]

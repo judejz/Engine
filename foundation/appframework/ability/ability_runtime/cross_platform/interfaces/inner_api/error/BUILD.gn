@@ -28,7 +28,8 @@ ohos_source_set("ability_runtime_error_util") {
     defines = [ "_ARM64_" ]
   }
 
-  sources = [ "${ability_runtime_cross_platform_path}/frameworks/native/base/error/ability_runtime_error_util.cpp" ]
+  sources = [ ]
+  # sources = [ "${ability_runtime_cross_platform_path}/frameworks/native/base/error/ability_runtime_error_util.cpp" ]
 
   configs = [
     ":error_utils_private_config",

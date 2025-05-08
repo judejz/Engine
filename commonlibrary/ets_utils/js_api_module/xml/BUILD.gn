@@ -11,7 +11,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import("//arkcompiler/ets_frontend/es2panda/es2abc_config.gni")
+# import("//arkcompiler/ets_frontend/es2panda/es2abc_config.gni")
 import("//build/ohos.gni")
 import("//commonlibrary/ets_utils/ets_utils_config.gni")
 import("//foundation/arkui/ace_engine/ace_config.gni")
@@ -37,40 +37,40 @@ action("build_ts_js") {
   outputs = [ target_out_dir + "/js_xml.js" ]
 }
 
-# compile .js to .abc.
-es2abc_gen_abc("gen_xml_abc") {
-  extra_visibility = [ ":*" ]
-  src_js = rebase_path(target_out_dir + "/js_xml.js")
-  dst_file = rebase_path(target_out_dir + "/xml.abc")
-  in_puts = [ target_out_dir + "/js_xml.js" ]
-  out_puts = [ target_out_dir + "/xml.abc" ]
-  extra_args = [ "--module" ]
-  extra_dependencies = [ ":build_ts_js" ]
-}
-
-abc_output_path = get_label_info(":xml_abc", "target_out_dir")
-
-gen_obj("xml_js") {
-  input = "$target_out_dir/js_xml.js"
-  if (use_mac || use_mingw_win || use_ios || use_linux) {
-    xml_obj_path = abc_output_path + "/xml.c"
-  } else {
-    xml_obj_path = abc_output_path + "/xml.o"
-  }
-  output = xml_obj_path
-  snapshot_dep = [ ":build_ts_js" ]
-}
-
-gen_obj("xml_abc") {
-  input = "$target_out_dir/xml.abc"
-  if (use_mac || use_mingw_win || use_ios || use_linux) {
-    xml_obj_path = abc_output_path + "/xml_abc.c"
-  } else {
-    xml_obj_path = abc_output_path + "/xml_abc.o"
-  }
-  output = xml_obj_path
-  snapshot_dep = [ ":gen_xml_abc" ]
-}
+# # compile .js to .abc.
+# es2abc_gen_abc("gen_xml_abc") {
+#   extra_visibility = [ ":*" ]
+#   src_js = rebase_path(target_out_dir + "/js_xml.js")
+#   dst_file = rebase_path(target_out_dir + "/xml.abc")
+#   in_puts = [ target_out_dir + "/js_xml.js" ]
+#   out_puts = [ target_out_dir + "/xml.abc" ]
+#   extra_args = [ "--module" ]
+#   extra_dependencies = [ ":build_ts_js" ]
+# }
+# 
+# abc_output_path = get_label_info(":xml_abc", "target_out_dir")
+# 
+# gen_obj("xml_js") {
+#   input = "$target_out_dir/js_xml.js"
+#   if (use_mac || use_mingw_win || use_ios || use_linux) {
+#     xml_obj_path = abc_output_path + "/xml.c"
+#   } else {
+#     xml_obj_path = abc_output_path + "/xml.o"
+#   }
+#   output = xml_obj_path
+#   snapshot_dep = [ ":build_ts_js" ]
+# }
+# 
+# gen_obj("xml_abc") {
+#   input = "$target_out_dir/xml.abc"
+#   if (use_mac || use_mingw_win || use_ios || use_linux) {
+#     xml_obj_path = abc_output_path + "/xml_abc.c"
+#   } else {
+#     xml_obj_path = abc_output_path + "/xml_abc.o"
+#   }
+#   output = xml_obj_path
+#   snapshot_dep = [ ":gen_xml_abc" ]
+# }
 
 xml_sources = [
 ]
@@ -106,8 +106,8 @@ ohos_source_set("xml_static") {
   sources = xml_sources
 
   deps = [
-    ":gen_obj_src_xml_abc",
-    ":gen_obj_src_xml_js",
+    # ":gen_obj_src_xml_abc",
+    # ":gen_obj_src_xml_js",
   ]
 
   if (is_arkui_x) {

@@ -33,6 +33,7 @@ config("jsruntime_config") {
     "${ability_runtime_cross_platform_path}/frameworks/native/jsruntime/include",
   ]
   include_dirs += [
+    "//arkcompiler/runtime_core",
     "$ark_toolchain_path",
     "$ark_toolchain_path/inspector",
     "$ark_toolchain_path/websocket",

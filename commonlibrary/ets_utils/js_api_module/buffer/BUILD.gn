@@ -11,7 +11,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import("//arkcompiler/ets_frontend/es2panda/es2abc_config.gni")
+# import("//arkcompiler/ets_frontend/es2panda/es2abc_config.gni")
 import("//build/ohos.gni")
 import("//commonlibrary/ets_utils/ets_utils_config.gni")
 import("//foundation/arkui/ace_engine/ace_config.gni")
@@ -56,28 +56,28 @@ gen_obj("js_buffer") {
   snapshot_dep = [ ":build_ts_js" ]
 }
 
-# compile .js to .abc.
-es2abc_gen_abc("gen_buffer_abc") {
-  extra_visibility = [ ":*" ]
-  src_js = rebase_path(target_out_dir + "/js_buffer.js")
-  dst_file = rebase_path(target_out_dir + "/buffer.abc")
-  in_puts = [ target_out_dir + "/js_buffer.js" ]
-  out_puts = [ target_out_dir + "/buffer.abc" ]
-  extra_args = [ "--module" ]
-  extra_dependencies = [ ":build_ts_js" ]
-}
+# # compile .js to .abc.
+# es2abc_gen_abc("gen_buffer_abc") {
+#   extra_visibility = [ ":*" ]
+#   src_js = rebase_path(target_out_dir + "/js_buffer.js")
+#   dst_file = rebase_path(target_out_dir + "/buffer.abc")
+#   in_puts = [ target_out_dir + "/js_buffer.js" ]
+#   out_puts = [ target_out_dir + "/buffer.abc" ]
+#   extra_args = [ "--module" ]
+#   extra_dependencies = [ ":build_ts_js" ]
+# }
 
-abc_output_path = get_label_info(":buffer_abc", "target_out_dir")
-gen_obj("buffer_abc") {
-  input = "$target_out_dir/buffer.abc"
-  if (use_mac || use_mingw_win || use_ios || use_linux) {
-    buffer_abc_obj_path = abc_output_path + "/buffer_abc.c"
-  } else {
-    buffer_abc_obj_path = abc_output_path + "/buffer_abc.o"
-  }
-  output = buffer_abc_obj_path
-  snapshot_dep = [ ":gen_buffer_abc" ]
-}
+# abc_output_path = get_label_info(":buffer_abc", "target_out_dir")
+# gen_obj("buffer_abc") {
+#   input = "$target_out_dir/buffer.abc"
+#   if (use_mac || use_mingw_win || use_ios || use_linux) {
+#     buffer_abc_obj_path = abc_output_path + "/buffer_abc.c"
+#   } else {
+#     buffer_abc_obj_path = abc_output_path + "/buffer_abc.o"
+#   }
+#   output = buffer_abc_obj_path
+#   snapshot_dep = [ ":gen_buffer_abc" ]
+# }
 
 buffer_sources = [
   "converter.cpp",
@@ -115,8 +115,8 @@ ohos_source_set("buffer_static") {
   sources = buffer_sources
 
   deps = [
-    ":gen_obj_src_buffer_abc",
-    ":gen_obj_src_js_buffer",
+    # ":gen_obj_src_buffer_abc",
+    # ":gen_obj_src_js_buffer",
   ]
 
   configs = [ ":buffer_config" ]

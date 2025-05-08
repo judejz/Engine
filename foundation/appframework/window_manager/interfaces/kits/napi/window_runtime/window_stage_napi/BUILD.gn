@@ -11,7 +11,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import("//arkcompiler/ets_frontend/es2panda/es2abc_config.gni")
+# import("//arkcompiler/ets_frontend/es2panda/es2abc_config.gni")
 import("//build/ohos.gni")
 import("//foundation/appframework/ability/ability_runtime/ability_runtime.gni")
 import("//foundation/appframework/window_manager/window_manager.gni")
@@ -25,34 +25,34 @@ config("window_manager_napi_config") {
   ]
 }
 
-es2abc_gen_abc("gen_window_stage_abc") {
-  src_js = rebase_path("window_stage.js")
-  dst_file = rebase_path(target_out_dir + "/window_stage.abc")
-  in_puts = [ "window_stage.js" ]
-  out_puts = [ target_out_dir + "/window_stage.abc" ]
-  extra_args = [ "--module" ]
-}
-
-gen_obj("window_stage_js") {
-  input = "window_stage.js"
-  if (target_os == "ios") {
-    output = target_out_dir + "/window_stage.c"
-  } else {
-    output = target_out_dir + "/window_stage.o"
-  }
-  snapshot_dep = []
-}
-
-gen_obj("window_stage_abc") {
-  input = get_label_info(":gen_window_stage_abc", "target_out_dir") +
-          "/window_stage.abc"
-  if (target_os == "ios") {
-    output = target_out_dir + "/window_stage_abc.c"
-  } else {
-    output = target_out_dir + "/window_stage_abc.o"
-  }
-  snapshot_dep = [ ":gen_window_stage_abc" ]
-}
+# es2abc_gen_abc("gen_window_stage_abc") {
+#   src_js = rebase_path("window_stage.js")
+#   dst_file = rebase_path(target_out_dir + "/window_stage.abc")
+#   in_puts = [ "window_stage.js" ]
+#   out_puts = [ target_out_dir + "/window_stage.abc" ]
+#   extra_args = [ "--module" ]
+# }
+# 
+# gen_obj("window_stage_js") {
+#   input = "window_stage.js"
+#   if (target_os == "ios") {
+#     output = target_out_dir + "/window_stage.c"
+#   } else {
+#     output = target_out_dir + "/window_stage.o"
+#   }
+#   snapshot_dep = []
+# }
+# 
+# gen_obj("window_stage_abc") {
+#   input = get_label_info(":gen_window_stage_abc", "target_out_dir") +
+#           "/window_stage.abc"
+#   if (target_os == "ios") {
+#     output = target_out_dir + "/window_stage_abc.c"
+#   } else {
+#     output = target_out_dir + "/window_stage_abc.o"
+#   }
+#   snapshot_dep = [ ":gen_window_stage_abc" ]
+# }
 
 #libapplication_windowstage
 ohos_source_set("application_windowstage_source_set") {
@@ -62,8 +62,8 @@ ohos_source_set("application_windowstage_source_set") {
   configs += [ "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/inner_api/jsruntime:jsruntime_config" ]
 
   deps = [
-    ":gen_obj_src_window_stage_abc",
-    ":gen_obj_src_window_stage_js",
+    # ":gen_obj_src_window_stage_abc",
+    # ":gen_obj_src_window_stage_js",
   ]
 
   if (use_static_napi_libs) {

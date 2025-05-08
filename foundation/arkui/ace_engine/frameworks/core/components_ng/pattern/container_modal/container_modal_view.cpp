@@ -29,7 +29,6 @@
 #include "core/components_ng/pattern/button/button_pattern.h"
 #include "core/components_ng/pattern/container_modal/container_modal_pattern.h"
 #include "core/components_ng/pattern/container_modal/container_modal_theme.h"
-#include "core/components_ng/pattern/container_modal/container_modal_utils.h"
 #include "core/components_ng/pattern/image/image_layout_property.h"
 #include "core/components_ng/pattern/image/image_pattern.h"
 #include "core/components_ng/pattern/image/image_render_property.h"
@@ -113,10 +112,10 @@ RefPtr<FrameNode> ContainerModalView::BuildTitleContainer(RefPtr<FrameNode>& con
     auto containerTitleRow = BuildTitleRow(isFloatingTitle);
     CHECK_NULL_RETURN(containerTitleRow, nullptr);
 
-    auto isSucc = ExecuteCustomTitleAbc();
-    if (!isSucc) {
-        return nullptr;
-    }
+    // auto isSucc = ExecuteCustomTitleAbc();
+    // if (!isSucc) {
+    //     return nullptr;
+    // }
 
     // get custom node
     auto customTitleBarNode = NG::ViewStackProcessor::GetInstance()->GetCustomTitleNode();

@@ -11,7 +11,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import("//arkcompiler/ets_frontend/es2panda/es2abc_config.gni")
+# import("//arkcompiler/ets_frontend/es2panda/es2abc_config.gni")
 import("//build/ohos.gni")
 import("//build/ohos/ace/ace.gni")
 import("//commonlibrary/ets_utils/ets_utils_config.gni")
@@ -80,28 +80,28 @@ template("container_lib") {
     snapshot_dep = [ ":build_js_ts" ]
   }
 
-  # compile .js to .abc.
-  es2abc_gen_abc("gen_" + name + "_abc") {
-    extra_visibility = [ ":*" ]
-    src_js = rebase_path(target_out_dir + "/js_" + name + ".js")
-    dst_file = rebase_path(target_out_dir + "/" + name + ".abc")
-    in_puts = [ target_out_dir + "/js_" + name + ".js" ]
-    out_puts = [ target_out_dir + "/" + name + ".abc" ]
-    extra_args = [ "--module" ]
-    extra_dependencies = [ ":build_js_ts" ]
-  }
+  # # compile .js to .abc.
+  # es2abc_gen_abc("gen_" + name + "_abc") {
+  #   extra_visibility = [ ":*" ]
+  #   src_js = rebase_path(target_out_dir + "/js_" + name + ".js")
+  #   dst_file = rebase_path(target_out_dir + "/" + name + ".abc")
+  #   in_puts = [ target_out_dir + "/js_" + name + ".js" ]
+  #   out_puts = [ target_out_dir + "/" + name + ".abc" ]
+  #   extra_args = [ "--module" ]
+  #   extra_dependencies = [ ":build_js_ts" ]
+  # }
 
-  abc_output_path = get_label_info(":" + name + "_abc", "target_out_dir")
-  gen_obj(name + "_abc") {
-    input = "$target_out_dir/" + name + ".abc"
-    if (use_mac || use_mingw_win || use_ios || use_linux) {
-      arraylist_abc_obj_path = abc_output_path + "/" + name + "_abc.c"
-    } else {
-      arraylist_abc_obj_path = abc_output_path + "/" + name + "_abc.o"
-    }
-    output = arraylist_abc_obj_path
-    snapshot_dep = [ ":gen_" + target_name ]
-  }
+  # abc_output_path = get_label_info(":" + name + "_abc", "target_out_dir")
+  # gen_obj(name + "_abc") {
+  #   input = "$target_out_dir/" + name + ".abc"
+  #   if (use_mac || use_mingw_win || use_ios || use_linux) {
+  #     arraylist_abc_obj_path = abc_output_path + "/" + name + "_abc.c"
+  #   } else {
+  #     arraylist_abc_obj_path = abc_output_path + "/" + name + "_abc.o"
+  #   }
+  #   output = arraylist_abc_obj_path
+  #   snapshot_dep = [ ":gen_" + target_name ]
+  # }
 
   ohos_source_set(name + "_static") {
     branch_protector_ret = "pac_ret"
@@ -118,11 +118,11 @@ template("container_lib") {
 
     sources = [ ]
 
-    dep_abc = ":gen_obj_src_" + name + "_abc"
-    dep_js = ":gen_obj_src_js_" + name
+    # dep_abc = ":gen_obj_src_" + name + "_abc"
+    # dep_js = ":gen_obj_src_js_" + name
     deps = [ "$container_root:gen_obj_src_js_" + name ]
-    deps += [ dep_abc ]
-    deps += [ dep_js ]
+    # deps += [ dep_abc ]
+    # deps += [ dep_js ]
 
     if (is_arkui_x) {
       include_dirs += [
