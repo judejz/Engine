@@ -112,7 +112,7 @@ template("cj_frontend_source_set") {
       # "interfaces/cj_ffi/cj_hyperlink_ffi.cpp",
       # "interfaces/cj_ffi/cj_if_else_ffi.cpp",
       # "interfaces/cj_ffi/cj_image_animator_ffi.cpp",
-      # "interfaces/cj_ffi/cj_image_ffi.cpp",
+      "interfaces/cj_ffi/cj_image_ffi.cpp",   # [TODO] support pixelMap
       # "interfaces/cj_ffi/cj_image_span_ffi.cpp",
       "interfaces/cj_ffi/cj_interactable_view_ffi.cpp", # [TODO] support pixelMap
       "interfaces/cj_ffi/cj_lazy_foreach_ffi.cpp",
@@ -219,16 +219,16 @@ template("cj_frontend_source_set") {
     #   sources += [ "interfaces/cj_ffi/mock/cj_web_mock.cpp" ]
     # }
 
-    # if (defined(config.video_components_support) &&
-    #     config.video_components_support) {
-    #   sources += [ "interfaces/cj_ffi/cj_video_ffi.cpp" ]
-    #   if (defined(config.video_support_jsstack) &&
-    #       config.video_support_jsstack) {
-    #     external_deps += [ "hiview:libxpower_event_js" ]
-    #   }
-    # } else {
-    #   sources += [ "interfaces/cj_ffi/mock/cj_video_mock.cpp" ]
-    # }
+    if (defined(config.video_components_support) &&
+        config.video_components_support) {
+      sources += [ "interfaces/cj_ffi/cj_video_ffi.cpp" ]
+      if (defined(config.video_support_jsstack) &&
+          config.video_support_jsstack) {
+        external_deps += [ "hiview:libxpower_event_js" ]
+      }
+    } else {
+      sources += [ "interfaces/cj_ffi/mock/cj_video_mock.cpp" ]
+    }
   }
 }
 
