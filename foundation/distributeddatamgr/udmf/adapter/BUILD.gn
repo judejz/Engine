@@ -173,12 +173,6 @@ ohos_source_set("arkui_x_uniformtypedescriptor") {
   ]
 
   sources = [
-    "${udmf_framework_path}/jskitsimpl/common/napi_data_utils.cpp",
-    "${udmf_framework_path}/jskitsimpl/common/napi_error_utils.cpp",
-    "${udmf_framework_path}/jskitsimpl/common/napi_queue.cpp",
-    "${udmf_framework_path}/jskitsimpl/data/type_descriptor_napi.cpp",
-    "${udmf_framework_path}/jskitsimpl/data/uniform_type_descriptor_napi.cpp",
-    "${udmf_interfaces_path}/jskits/module/uniform_type_descriptor_napi_module.cpp",
     "${udmf_root_path}/adapter/framework/innerkitsimpl/client/udmf_client.cpp",
     "${udmf_root_path}/adapter/framework/innerkitsimpl/client/utd_client.cpp",
   ]
@@ -209,29 +203,6 @@ ohos_source_set("arkui_x_unifieddatachannel") {
   ]
 
   sources = [
-    "${udmf_framework_path}/jskitsimpl/common/napi_data_utils.cpp",
-    "${udmf_framework_path}/jskitsimpl/common/napi_error_utils.cpp",
-    "${udmf_framework_path}/jskitsimpl/common/napi_queue.cpp",
-    "${udmf_framework_path}/jskitsimpl/data/application_defined_record_napi.cpp",
-    "${udmf_framework_path}/jskitsimpl/data/audio_napi.cpp",
-    "${udmf_framework_path}/jskitsimpl/data/file_napi.cpp",
-    "${udmf_framework_path}/jskitsimpl/data/folder_napi.cpp",
-    "${udmf_framework_path}/jskitsimpl/data/html_napi.cpp",
-    "${udmf_framework_path}/jskitsimpl/data/image_napi.cpp",
-    "${udmf_framework_path}/jskitsimpl/data/link_napi.cpp",
-    "${udmf_framework_path}/jskitsimpl/data/plain_text_napi.cpp",
-    "${udmf_framework_path}/jskitsimpl/data/summary_napi.cpp",
-    "${udmf_framework_path}/jskitsimpl/data/system_defined_appitem_napi.cpp",
-    "${udmf_framework_path}/jskitsimpl/data/system_defined_form_napi.cpp",
-    "${udmf_framework_path}/jskitsimpl/data/system_defined_pixelmap_napi.cpp",
-    "${udmf_framework_path}/jskitsimpl/data/system_defined_record_napi.cpp",
-    "${udmf_framework_path}/jskitsimpl/data/text_napi.cpp",
-    "${udmf_framework_path}/jskitsimpl/data/unified_data_channel_napi.cpp",
-    "${udmf_framework_path}/jskitsimpl/data/unified_data_napi.cpp",
-    "${udmf_framework_path}/jskitsimpl/data/unified_data_properties_napi.cpp",
-    "${udmf_framework_path}/jskitsimpl/data/unified_record_napi.cpp",
-    "${udmf_framework_path}/jskitsimpl/data/video_napi.cpp",
-    "${udmf_interfaces_path}/jskits/module/unified_data_channel_napi_module.cpp",
     "${udmf_root_path}/adapter/framework/innerkitsimpl/client/udmf_client.cpp",
   ]
 
@@ -264,27 +235,6 @@ ohos_source_set("arkui_x_udmf_data_napi") {
   ]
 
   sources = [
-    "${udmf_framework_path}/jskitsimpl/common/napi_data_utils.cpp",
-    "${udmf_framework_path}/jskitsimpl/common/napi_error_utils.cpp",
-    "${udmf_framework_path}/jskitsimpl/common/napi_queue.cpp",
-    "${udmf_framework_path}/jskitsimpl/data/application_defined_record_napi.cpp",
-    "${udmf_framework_path}/jskitsimpl/data/audio_napi.cpp",
-    "${udmf_framework_path}/jskitsimpl/data/file_napi.cpp",
-    "${udmf_framework_path}/jskitsimpl/data/folder_napi.cpp",
-    "${udmf_framework_path}/jskitsimpl/data/html_napi.cpp",
-    "${udmf_framework_path}/jskitsimpl/data/image_napi.cpp",
-    "${udmf_framework_path}/jskitsimpl/data/link_napi.cpp",
-    "${udmf_framework_path}/jskitsimpl/data/plain_text_napi.cpp",
-    "${udmf_framework_path}/jskitsimpl/data/summary_napi.cpp",
-    "${udmf_framework_path}/jskitsimpl/data/system_defined_appitem_napi.cpp",
-    "${udmf_framework_path}/jskitsimpl/data/system_defined_form_napi.cpp",
-    "${udmf_framework_path}/jskitsimpl/data/system_defined_pixelmap_napi.cpp",
-    "${udmf_framework_path}/jskitsimpl/data/system_defined_record_napi.cpp",
-    "${udmf_framework_path}/jskitsimpl/data/text_napi.cpp",
-    "${udmf_framework_path}/jskitsimpl/data/unified_data_napi.cpp",
-    "${udmf_framework_path}/jskitsimpl/data/unified_data_properties_napi.cpp",
-    "${udmf_framework_path}/jskitsimpl/data/unified_record_napi.cpp",
-    "${udmf_framework_path}/jskitsimpl/data/video_napi.cpp",
   ]
 
   public_configs = [

@@ -81,9 +81,6 @@ gen_obj("buffer_abc") {
 
 buffer_sources = [
   "converter.cpp",
-  "js_blob.cpp",
-  "js_buffer.cpp",
-  "native_module_buffer.cpp",
 ]
 
 ohos_shared_library("buffer") {

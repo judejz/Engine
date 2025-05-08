@@ -22,8 +22,6 @@ template("plugin_ability_access_ctrl_static") {
     cflags_cc += invoker.cflags_cc
 
     sources = [
-      "js_ability_access_ctrl.cpp",
-      "napi_common.cpp",
     ]
 
     deps = [

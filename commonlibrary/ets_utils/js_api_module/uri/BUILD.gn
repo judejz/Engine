@@ -73,8 +73,6 @@ gen_obj("uri_abc") {
 }
 
 uri_sources = [
-  "js_uri.cpp",
-  "native_module_uri.cpp",
 ]
 
 ohos_shared_library("uri") {

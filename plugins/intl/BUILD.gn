@@ -45,7 +45,6 @@ template("plugin_intl_static") {
       "framework/plural_rules.cpp",
       "framework/relative_time_format.cpp",
       "framework/utils.cpp",
-      "intl_addon.cpp",
     ]
 
     deps = [

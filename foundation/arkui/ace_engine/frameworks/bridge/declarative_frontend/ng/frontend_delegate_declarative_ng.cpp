@@ -481,20 +481,14 @@ void FrontendDelegateDeclarativeNG::GetState(int32_t& index, std::string& name, 
 void FrontendDelegateDeclarativeNG::GetRouterStateByIndex(int32_t& index, std::string& name,
     std::string& path, std::string& params)
 {
-    CHECK_NULL_VOID(pageRouterManager_);
-    pageRouterManager_->GetStateByIndex(index, name, path, params);
 }
 
 void FrontendDelegateDeclarativeNG::GetRouterStateByUrl(std::string& url, std::vector<StateInfo>& stateArray)
 {
-    CHECK_NULL_VOID(pageRouterManager_);
-    pageRouterManager_->GetStateByUrl(url, stateArray);
 }
 
 std::string FrontendDelegateDeclarativeNG::GetParams()
 {
-    CHECK_NULL_RETURN(pageRouterManager_, "");
-    return pageRouterManager_->GetParams();
 }
 
 void FrontendDelegateDeclarativeNG::NavigatePage(uint8_t type, const PageTarget& target, const std::string& params)

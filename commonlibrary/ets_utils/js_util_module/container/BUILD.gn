@@ -116,7 +116,7 @@ template("container_lib") {
       ets_util_path,
     ]
 
-    sources = [ name + "/native_module_" + name + ".cpp" ]
+    sources = [ ]
 
     dep_abc = ":gen_obj_src_" + name + "_abc"
     dep_js = ":gen_obj_src_js_" + name

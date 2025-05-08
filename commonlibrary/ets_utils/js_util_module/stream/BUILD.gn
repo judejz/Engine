@@ -70,7 +70,7 @@ gen_obj("stream_abc") {
   snapshot_dep = [ ":gen_stream_abc" ]
 }
 
-stream_sources = [ "native_module_stream.cpp" ]
+stream_sources = [ ]
 
 ohos_shared_library("stream") {
   deps = [ ":stream_static" ]

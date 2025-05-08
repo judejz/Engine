@@ -73,8 +73,6 @@ template("ability_runtime_abilitykit_native") {
       "${ability_runtime_cross_platform_path}/frameworks/native/ability/ability.cpp",
       "${ability_runtime_cross_platform_path}/frameworks/native/ability/ability_context_impl.cpp",
       "${ability_runtime_cross_platform_path}/frameworks/native/ability/ability_lifecycle_executor.cpp",
-      "${ability_runtime_cross_platform_path}/frameworks/native/ability/js_ability.cpp",
-      "${ability_runtime_cross_platform_path}/frameworks/native/ability/js_ability_context.cpp",
       "${ability_runtime_cross_platform_path}/frameworks/native/ability/cj_ability.cpp",
       "${ability_runtime_cross_platform_path}/frameworks/native/ability/cj_ability_context.cpp",
       "${ability_runtime_cross_platform_path}/frameworks/native/ability/cj_ability_object.cpp",

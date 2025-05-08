@@ -200,7 +200,6 @@ template("bridge_common_ng") {
       # utils
       "../js_frontend/engine/common/js_constants.cpp",
       "../js_frontend/frontend_delegate.cpp",
-      "../js_frontend/js_ace_page.cpp",
       "utils/engine_helper.cpp",
       "utils/source_map.cpp",
       "utils/utils.cpp",

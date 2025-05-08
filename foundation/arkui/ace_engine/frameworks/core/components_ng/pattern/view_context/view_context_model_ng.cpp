@@ -22,6 +22,32 @@
 #include "core/components_ng/pattern/overlay/sheet_manager.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
+namespace OHOS::Ace {
+
+std::unique_ptr<ViewContextModel> ViewContextModel::instance_ = nullptr;
+std::mutex ViewContextModel::mutex_;
+
+ViewContextModel* ViewContextModel::GetInstance()
+{
+    if (!instance_) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (!instance_) {
+#ifdef NG_BUILD
+            instance_.reset(new NG::ViewContextModelNG());
+#else
+            if (Container::IsCurrentUseNewPipeline()) {
+                instance_.reset(new NG::ViewContextModelNG());
+            } else {
+                instance_.reset(new Framework::ViewContextModelImpl());
+            }
+#endif
+        }
+    }
+    return instance_.get();
+}
+
+} // namespace OHOS::Ace
+
 namespace OHOS::Ace::NG {
 void ViewContextModelNG::closeAnimation(const AnimationOption& option, bool needFlush)
 {

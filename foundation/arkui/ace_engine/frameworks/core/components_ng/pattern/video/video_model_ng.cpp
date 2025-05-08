@@ -23,6 +23,32 @@
 #include "core/components_ng/pattern/video/video_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
+namespace OHOS::Ace {
+
+std::unique_ptr<VideoModel> VideoModel::instance_ = nullptr;
+std::mutex VideoModel::mutex_;
+
+VideoModel* VideoModel::GetInstance()
+{
+    if (!instance_) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (!instance_) {
+#ifdef NG_BUILD
+            instance_.reset(new NG::VideoModelNG());
+#else
+            if (Container::IsCurrentUseNewPipeline()) {
+                instance_.reset(new NG::VideoModelNG());
+            } else {
+                instance_.reset(new Framework::VideoModelImpl());
+            }
+#endif
+        }
+    }
+    return instance_.get();
+}
+
+} // namespace OHOS::Ace
+
 namespace OHOS::Ace::NG {
 
 void VideoModelNG::Create(const RefPtr<VideoControllerV2>& videoController)

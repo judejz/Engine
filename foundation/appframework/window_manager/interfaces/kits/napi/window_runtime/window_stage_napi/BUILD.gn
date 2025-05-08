@@ -56,8 +56,7 @@ gen_obj("window_stage_abc") {
 
 #libapplication_windowstage
 ohos_source_set("application_windowstage_source_set") {
-  sources = [ "${window_manager_napi_path}/kits/napi/window_runtime/window_stage_napi/window_stage_module.cpp" ]
-  sources += [ "${window_manager_napi_path}/kits/napi/window_runtime/window_manager_napi/window_manager_module.cpp" ]
+  sources = [ ]
 
   configs = [ ":window_manager_napi_config" ]
   configs += [ "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/inner_api/jsruntime:jsruntime_config" ]

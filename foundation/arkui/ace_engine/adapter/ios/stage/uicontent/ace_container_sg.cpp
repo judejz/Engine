@@ -57,8 +57,6 @@
 #include "native_engine/impl/ark/ark_native_engine.h"
 
 #include "frameworks/bridge/common/utils/engine_helper.h"
-#include "frameworks/bridge/js_frontend/engine/common/js_engine_loader.h"
-#include "frameworks/bridge/js_frontend/js_frontend.h"
 
 namespace OHOS::Ace::Platform {
 namespace {
@@ -161,51 +159,6 @@ void AceContainerSG::Destroy()
     assetManager_.Reset();
     pipelineContext_.Reset();
     LOGI("AceContainerSG: destroy end");
-}
-
-void AceContainerSG::InitializeFrontend()
-{
-    if (type_ == FrontendType::DECLARATIVE_JS) {
-        if (isSubContainer_) {
-            auto container = GetContainer(parentId_);
-            CHECK_NULL_VOID(container);
-            frontend_ = container->GetFrontend();
-            return;
-        }
-#ifdef NG_BUILD
-        frontend_ = AceType::MakeRefPtr<DeclarativeFrontendNG>();
-        auto declarativeFrontend = AceType::DynamicCast<DeclarativeFrontendNG>(frontend_);
-#else
-        frontend_ = AceType::MakeRefPtr<DeclarativeFrontend>();
-        auto declarativeFrontend = AceType::DynamicCast<DeclarativeFrontend>(frontend_);
-#endif
-        auto& loader = Framework::JsEngineLoader::GetDeclarative(nullptr);
-        RefPtr<Framework::JsEngine> jsEngine;
-        if (GetSettings().usingSharedRuntime) {
-            jsEngine = loader.CreateJsEngineUsingSharedRuntime(instanceId_, sharedRuntime_);
-            LOGI("Create engine using sharedruntime, engine %{public}p", RawPtr(jsEngine));
-        } else {
-            jsEngine = loader.CreateJsEngine(instanceId_);
-            LOGI("Create engine using own runtime, engine %{public}p", RawPtr(jsEngine));
-        }
-        declarativeFrontend->SetJsEngine(jsEngine);
-        EngineHelper::AddEngine(instanceId_, jsEngine);
-        declarativeFrontend->SetPageProfile(pageProfile_);
-        declarativeFrontend->SetNeedDebugBreakPoint(AceApplicationInfo::GetInstance().IsNeedDebugBreakPoint());
-        declarativeFrontend->SetDebugVersion(AceApplicationInfo::GetInstance().IsDebugVersion());
-    } else {
-        LOGE("Frontend Type not supported");
-        EventReport::SendAppStartException(AppStartExcepType::FRONTEND_TYPE_ERR);
-        return;
-    }
-
-    ACE_DCHECK(frontend_);
-    frontend_->Initialize(type_, taskExecutor_);
-    if (assetManager_) {
-        frontend_->SetAssetManager(assetManager_);
-    }
-
-    LOGI("InitializeFrontend finished.");
 }
 
 void AceContainerSG::InitPiplineContext(std::unique_ptr<Window> window, double density, int32_t width, int32_t height)
@@ -583,25 +536,6 @@ void AceContainerSG::AttachView(
     }
 #endif
     ContainerScope scope(instanceId);
-    if (type_ == FrontendType::DECLARATIVE_JS) {
-        // for declarative js frontend display ui in js thread
-#ifdef ENABLE_ROSEN_BACKEND
-        taskExecutorImpl->InitJsThread(false);
-#endif
-        InitializeFrontend();
-        auto front = GetFrontend();
-        if (front) {
-#ifdef NG_BUILD
-            auto jsFront = AceType::DynamicCast<DeclarativeFrontendNG>(front);
-#else
-            auto jsFront = AceType::DynamicCast<DeclarativeFrontend>(front);
-#endif
-            jsFront->SetInstanceName(GetInstanceName());
-            front->UpdateState(Frontend::State::ON_CREATE);
-            front->SetJsMessageDispatcher(AceType::Claim(this));
-        }
-    }
-
     auto resResgister = AcePlatformPlugin::GetResRegister(instanceId);
     if (resResgister == nullptr) {
         LOGW("AcePlatformPlugin::GetResRegister fail.");
@@ -788,31 +722,6 @@ void AceContainerSG::NotifyAppStorage(const std::string& key, const std::string&
     if (frontend_) {
         frontend_->NotifyAppStorage(key, value);
     }
-}
-
-void AceContainerSG::SetLocalStorage(NativeReference* storage, NativeReference* context)
-{
-    ContainerScope scope(instanceId_);
-    taskExecutor_->PostTask(
-        [frontend = WeakPtr<Frontend>(frontend_), storage, context, id = instanceId_] {
-            auto sp = frontend.Upgrade();
-            CHECK_NULL_VOID(sp);
-#ifdef NG_BUILD
-            auto declarativeFrontend = AceType::DynamicCast<DeclarativeFrontendNG>(sp);
-#else
-            auto declarativeFrontend = AceType::DynamicCast<DeclarativeFrontend>(sp);
-#endif
-            CHECK_NULL_VOID(declarativeFrontend);
-            auto jsEngine = declarativeFrontend->GetJsEngine();
-            CHECK_NULL_VOID(jsEngine);
-            if (context) {
-                jsEngine->SetContext(id, context);
-            }
-            if (storage) {
-                jsEngine->SetLocalStorage(id, storage);
-            }
-        },
-        TaskExecutor::TaskType::JS, "ArkUI-XAceContainerSGSetLocalStorage");
 }
 
 bool AceContainerSG::MaybeRelease()

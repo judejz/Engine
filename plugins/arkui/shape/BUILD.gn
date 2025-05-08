@@ -44,7 +44,7 @@ template("arkui_shape_static") {
   forward_variables_from(invoker, "*")
 
   ohos_source_set(target_name) {
-    sources = [ "./napi_shape.cpp" ]
+    sources = [ ]
 
     if (!defined(deps)) {
       deps = []

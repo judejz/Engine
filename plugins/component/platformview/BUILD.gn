@@ -20,7 +20,6 @@ build_arkui_x_component("platformview_source") {
     "platform_view_impl.cpp",
     "platformview_layout_algorithm.cpp",
     "platformview_model_ng.cpp",
-    "platformview_napi.cpp",
     "platformview_pattern.cpp",
     "resource/platform_view_delegate.cpp",
     "resource/platform_view_resource.cpp",

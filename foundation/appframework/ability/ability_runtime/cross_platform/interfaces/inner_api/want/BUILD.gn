@@ -84,7 +84,6 @@ template("ability_runtime_want_params") {
     }
 
     sources = [
-      "${ability_runtime_cross_platform_path}/frameworks/js/napi/napi_common/napi_common_want_params.cpp",
       "${ability_runtime_cross_platform_path}/frameworks/native/base/base/src/array_wrapper.cpp",
       "${ability_runtime_cross_platform_path}/frameworks/native/base/base/src/base.cpp",
       "${ability_runtime_cross_platform_path}/frameworks/native/base/base/src/base_object.cpp",

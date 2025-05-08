@@ -70,7 +70,7 @@ ohos_source_set("ace_napi_static") {
   external_deps = []
   configs = []
 
-  sources = napi_sources
+  sources = [ ]
 
   if (current_cpu == "arm64") {
     defines += [ "_ARM64_" ]
@@ -80,21 +80,12 @@ ohos_source_set("ace_napi_static") {
   }
   if (is_arkui_x) {
     if (napi_enable_container_scope) {
-      deps += [ ":ace_container_scope_static" ]
       defines += [ "ENABLE_CONTAINER_SCOPE" ]
     }
     if (target_os == "android") {
       libs = [ "log" ]
     }
   } else if (!is_mingw && !is_mac && !is_linux && is_ohos_standard_system) {
-    external_deps += [
-      "eventhandler:libeventhandler",
-      "ffrt:libffrt",
-      "hilog:libhilog",
-      "hitrace:hitrace_meter",
-      "hitrace:libhitracechain",
-      "init:libbegetutil",
-    ]
     defines += [
       "ENABLE_HITRACE",
       "ENABLE_EVENT_HANDLER",
@@ -108,13 +99,6 @@ ohos_source_set("ace_napi_static") {
 
   # Use static libuv and icu for cross build
   if (is_arkui_x) {
-    deps += [
-      "${ets_runtime_path}:libark_jsruntime_static",
-      "//third_party/bounds_checking_function:libsec_static",
-      "//third_party/icu/icu4c:static_icui18n",
-      "//third_party/icu/icu4c:static_icuuc",
-      "//third_party/libuv:uv_static",
-    ]
     configs += [ "${ets_runtime_path}:ark_jsruntime_public_config" ]
   } else {
     external_deps += [
@@ -147,7 +131,6 @@ ohos_source_set("ace_napi_static") {
 
 if (is_arkui_x) {
   ohos_static_library("ace_napi") {
-    deps = [ ":ace_napi_static" ]
     public_configs = [ ":ace_napi_config" ]
     subsystem_name = "arkui"
     part_name = "napi"
@@ -308,12 +291,7 @@ ohos_source_set("ace_container_scope_static") {
 
 group("napi_packages") {
   deps = [
-    ":ace_napi",
-    "interfaces/inner_api/cjffi/ark_interop:ark_interop",
   ]
-  if (target_cpu == "arm64") {
-    deps += [ "jsvm:libjsvm" ]
-  }
 }
 
 if (!build_ohos_ndk && !is_arkui_x) {

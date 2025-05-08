@@ -35,11 +35,6 @@ template("plugin_zlib_static") {
 
     sources = [
       "//plugins/zlib/common/business_error.cpp",
-      "//plugins/zlib/common/napi_arg.cpp",
-      "//plugins/zlib/napi/napi_zlib.cpp",
-      "//plugins/zlib/napi/napi_zlib_common.cpp",
-      "//plugins/zlib/napi/native_module.cpp",
-      "//plugins/zlib/napi/zlib_callback_info.cpp",
       "//plugins/zlib/src/file_path.cpp",
       "//plugins/zlib/src/zip.cpp",
       "//plugins/zlib/src/zip_internal.cpp",

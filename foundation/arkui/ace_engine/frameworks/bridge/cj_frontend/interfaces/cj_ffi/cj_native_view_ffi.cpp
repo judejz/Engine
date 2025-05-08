@@ -15,7 +15,6 @@
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_native_view_ffi.h"
 
-#include <securec.h>
 #include <cinttypes>
 
 #include "bridge/cj_frontend/cppview/native_view.h"

@@ -20,9 +20,27 @@
 
 #include "base/log/ace_trace.h"
 #include "bridge/cj_frontend/runtime/cj_runtime_delegate.h"
-#include "core/components_ng/base/view_partial_update_model.h"
-#include "core/components_ng/base/view_stack_model.h"
+#include "core/components_ng/base/view_partial_update_model_ng.h"
+#include "core/components_ng/base/view_stack_model_ng.h"
 #include "core/components_ng/pattern/custom/custom_measure_layout_node.h"
+
+namespace OHOS::Ace {
+
+ViewPartialUpdateModel* ViewPartialUpdateModel::GetInstance()
+{
+#ifdef NG_BUILD
+    static NG::ViewPartialUpdateModelNG instance;
+    return &instance;
+#else
+  if (Container::IsCurrentUseNewPipeline()) {
+      static NG::ViewPartialUpdateModelNG instance;
+      return &instance;
+  } else {
+      return nullptr;
+  }
+#endif
+}
+} // namespace OHOS::Ace
 
 namespace OHOS::Ace::Framework {
 

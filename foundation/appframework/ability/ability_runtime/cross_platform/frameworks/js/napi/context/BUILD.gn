@@ -45,7 +45,7 @@ gen_obj("context_abc") {
 }
 
 ohos_source_set("application_context_source_set") {
-  sources = [ "context_module.cpp" ]
+  sources = [ ]
 
   deps = [
     ":gen_obj_src_context_abc",

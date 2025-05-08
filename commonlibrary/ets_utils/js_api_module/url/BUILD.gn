@@ -73,8 +73,6 @@ gen_obj("url_abc") {
 }
 
 url_sources = [
-  "js_url.cpp",
-  "native_module_url.cpp",
 ]
 
 ohos_shared_library("url") {

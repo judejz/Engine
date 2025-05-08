@@ -684,30 +684,6 @@ void StageAssetProvider::CopyNativeLibToAppDataModuleDir(const std::string& bund
 void StageAssetProvider::SetNativeLibPaths(
     const std::string& bundleName, const std::vector<std::string>& moduleNames)
 {
-    std::map<std::string, std::vector<std::string>> nativeLibPaths;
-    for (const auto& moduleName : moduleNames) {
-        auto path = GetAppDataModuleDir() + SEPARATOR + moduleName;
-        if (!ExistDir(path)) {
-            continue;
-        }
-        std::vector<std::string> fileFullPaths;
-        GetAppDataModuleAssetList(path, fileFullPaths, false);
-        for (auto& path : fileFullPaths) {
-            if (path.find(architecture_) != std::string::npos && path.find(SO_SUFFIX) != std::string::npos) {
-                auto lastPos = path.find_last_of(SEPARATOR);
-                std::string filePath = path.substr(0, lastPos);
-                auto key = bundleName + SEPARATOR + moduleName;
-                if (nativeLibPaths.find(key) == nativeLibPaths.end()) {
-                    std::vector<std::string> tempPaths { filePath };
-                    nativeLibPaths[key] = tempPaths;
-                }
-            }
-        }
-    }
-
-    for (auto& nativeLibPath : nativeLibPaths) {
-        NativeModuleManager::GetInstance()->SetAppLibPath(nativeLibPath.first, nativeLibPath.second);
-    }
 }
 
 bool StageAssetProvider::IsDirectoryEmpty(const std::string& path) const

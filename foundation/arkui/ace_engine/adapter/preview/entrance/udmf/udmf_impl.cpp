@@ -44,16 +44,6 @@ RefPtr<UnifiedData> UdmfClientImpl::TransformUnifiedData(napi_value napiValue)
     return nullptr;
 }
 
-napi_value UdmfClientImpl::TransformUdmfUnifiedData(RefPtr<UnifiedData>& UnifiedData)
-{
-    return nullptr;
-}
-
-napi_value UdmfClientImpl::TransformSummary(std::map<std::string, int64_t>& summary)
-{
-    return nullptr;
-}
-
 RefPtr<UnifiedData> UdmfClientImpl::CreateUnifiedData()
 {
     return nullptr;

@@ -21,6 +21,24 @@
 #include "core/components_ng/syntax/for_each_node.h"
 #include "core/components_ng/syntax/syntax_item.h"
 
+namespace OHOS::Ace {
+ForEachModel* ForEachModel::GetInstance()
+{
+#ifdef NG_BUILD
+    static NG::ForEachModelNG instance;
+    return &instance;
+#else
+    if (Container::IsCurrentUseNewPipeline()) {
+        static NG::ForEachModelNG instance;
+        return &instance;
+    } else {
+        static Framework::ForEachModelImpl instance;
+        return &instance;
+    }
+#endif
+}
+} // namespace OHOS::Ace
+
 namespace OHOS::Ace::NG {
 
 void ForEachModelNG::Pop()

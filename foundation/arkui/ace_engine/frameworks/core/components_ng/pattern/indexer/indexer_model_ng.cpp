@@ -25,6 +25,29 @@
 #include "core/components_ng/pattern/text/text_styles.h"
 #include "core/components_ng/property/property.h"
 
+namespace OHOS::Ace {
+std::unique_ptr<IndexerModel> IndexerModel::instance_ = nullptr;
+std::mutex IndexerModel::mutex_;
+IndexerModel* IndexerModel::GetInstance()
+{
+    if (!instance_) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (!instance_) {
+#ifdef NG_BUILD
+            instance_.reset(new NG::IndexerModelNG());
+#else
+            if (Container::IsCurrentUseNewPipeline()) {
+                instance_.reset(new NG::IndexerModelNG());
+            } else {
+                instance_.reset(new Framework::IndexerModelImpl());
+            }
+#endif
+        }
+    }
+    return instance_.get();
+}
+} // namespace OHOS::Ace
+
 namespace OHOS::Ace::NG {
 void IndexerModelNG::Create(std::vector<std::string>& arrayValue, int32_t selected)
 {

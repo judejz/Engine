@@ -26,7 +26,6 @@ template("plugin_net_http_static") {
     sources = [
       "//plugins/net/http/cache/base64_utils.cpp",
       "//plugins/net/http/cache/cache_proxy.cpp",
-      "//plugins/net/http/http_module.cpp",
     ]
 
     deps = [

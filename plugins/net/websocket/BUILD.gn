@@ -40,13 +40,6 @@ websocket_include = [
 ]
 
 websocket_sources = [
-  "$NETSTACK_NAPI_ROOT/websocket/async_context/src/close_context.cpp",
-  "$NETSTACK_NAPI_ROOT/websocket/async_context/src/connect_context.cpp",
-  "$NETSTACK_NAPI_ROOT/websocket/async_context/src/send_context.cpp",
-  "$NETSTACK_NAPI_ROOT/websocket/async_work/src/websocket_async_work.cpp",
-  "$NETSTACK_NAPI_ROOT/websocket/constant/src/constant.cpp",
-  "$NETSTACK_NAPI_ROOT/websocket/websocket_exec/src/websocket_exec.cpp",
-  "$NETSTACK_NAPI_ROOT/websocket/websocket_module/src/websocket_module.cpp",
 ]
 
 template("plugin_net_websocket_static") {

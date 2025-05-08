@@ -462,24 +462,6 @@
             ]
         },
         {
-            "install_dir": "keels/plugins/api/lib/i18n/arch_type",
-            "module_label": "//foundation/arkui/ace_engine/adapter/android/build:i18n",
-            "target_os": [
-                "linux",
-                "windows",
-                "darwin"
-            ]
-        },
-        {
-            "install_dir": "keels/plugins/api/lib/i18n",
-            "module_label": "//plugins/i18n/android/java:i18n_plugin_java",
-            "target_os": [
-                "linux",
-                "windows",
-                "darwin"
-            ]
-        },
-        {
             "install_dir": "keels/plugins/api/lib/intl/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:intl",
             "target_os": [
@@ -840,15 +822,6 @@
              ]
         },
         {
-            "install_dir": "keels/plugins/api/lib/file",
-            "module_label": "//plugins/file/photo_access_helper/android:photo_access_helper_java",
-            "target_os": [
-                "linux",
-                "windows",
-                "darwin"
-            ]
-        },
-        {
             "install_dir": "keels/engine/lib/third_party/arch_type",
             "module_label": "//third_party/openssl:libcrypto_shared",
             "target_os": [
@@ -860,24 +833,6 @@
         {
             "install_dir": "keels/engine/lib/third_party/arch_type",
             "module_label": "//third_party/nghttp2/lib:libnghttp2_shared",
-            "target_os": [
-                "linux",
-                "windows",
-                "darwin"
-            ]
-        },
-        {
-            "install_dir": "keels/plugins/api/lib/uitest/arch_type",
-            "module_label": "//foundation/arkui/ace_engine/adapter/android/build:uitest",
-            "target_os": [
-                "linux",
-                "windows",
-                "darwin"
-            ]
-        },
-        {
-            "install_dir": "keels/plugins/api/lib/web/arch_type",
-            "module_label": "//foundation/arkui/ace_engine/adapter/android/build:web_webview",
             "target_os": [
                 "linux",
                 "windows",
@@ -1270,13 +1225,6 @@
              ]
         },
         {
-            "install_dir": "keels/plugins/api/framework/arch_type/libi18n.framework",
-            "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libi18n",
-            "target_os": [
-                "darwin"
-             ]
-        },
-        {
             "install_dir": "keels/plugins/api/framework/arch_type/libintl.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libintl",
             "target_os": [
@@ -1304,7 +1252,7 @@
                 "darwin"
              ]
         },
-	{
+	    {
             "install_dir": "keels/plugins/api/framework/arch_type/libfile_photoaccesshelper.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libfile_photoaccesshelper",
             "target_os": [
@@ -1494,13 +1442,6 @@
              ]
         },
         {
-            "install_dir": "keels/plugins/api/framework/arch_type/libuitest.framework",
-            "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libuitest",
-            "target_os": [
-                "darwin"
-             ]
-        },
-        {
             "install_dir": "keels/plugins/api/framework/arch_type/libweb_webview.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libweb_webview",
             "target_os": [
@@ -1633,7 +1574,7 @@
                 "darwin"
             ]
         },
-	{
+	    {
             "install_dir": "keels/plugins/api/framework/arch_type/libmultimedia_audio.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libmultimedia_audio",
             "target_os": [

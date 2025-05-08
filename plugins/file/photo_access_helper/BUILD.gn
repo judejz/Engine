@@ -21,22 +21,8 @@ template("plugin_photo_access_helper_static") {
     cflags_cc += invoker.cflags_cc
 
     sources = [
-      "napi/album/src/photo_album.cpp",
       "napi/album/src/photo_album_column.cpp",
-      "napi/album/src/photo_album_napi.cpp",
-      "napi/base/src/napi_error.cpp",
-      "napi/base/src/rdb_utils.cpp",
-      "napi/base/src/userfile_client.cpp",
-      "napi/photo/photopicker/src/photo_picker_napi.cpp",
-      "napi/photo/src/fetch_file_result_napi.cpp",
-      "napi/photo/src/fetch_result.cpp",
-      "napi/photo/src/file_asset.cpp",
-      "napi/photo/src/file_asset_napi.cpp",
       "napi/photo/src/media_column.cpp",
-      "napi/photo/src/media_file_utils.cpp",
-      "napi/photo/src/media_library_napi.cpp",
-      "napi/photo/src/medialibrary_napi_utils.cpp",
-      "native_module_ohos_photoaccess_helper.cpp",
     ]
     include_dirs = [
       "napi/base/include/",

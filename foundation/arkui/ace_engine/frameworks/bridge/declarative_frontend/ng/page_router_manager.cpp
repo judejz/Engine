@@ -29,7 +29,6 @@
 #include "bridge/common/utils/utils.h"
 #include "bridge/declarative_frontend/ng/entry_page_info.h"
 #include "bridge/js_frontend/frontend_delegate.h"
-#include "bridge/js_frontend/engine/jsi/ark_js_runtime.h"
 #include "core/common/container.h"
 #include "core/common/recorder/node_data_cache.h"
 #include "core/common/thread_checker.h"
@@ -40,7 +39,6 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline/base/element_register.h"
 #include "core/pipeline_ng/pipeline_context.h"
-#include "frameworks/bridge/declarative_frontend/engine/jsi/jsi_declarative_engine.h"
 
 namespace OHOS::Ace::NG {
 
@@ -223,21 +221,6 @@ void PageRouterManager::PushNamedRoute(const RouterPageInfo& target)
         return;
     }
     CleanPageOverlay();
-    if (target.routerMode == RouterMode::SINGLE) {
-        auto PageInfoByUrl = FindPageInStack(target.url);
-        auto pagePath = Framework::JsiDeclarativeEngine::GetPagePath(target.url);
-        if (PageInfoByUrl.second) {
-            // get pageInfo by url, find page in stack, move postion and update params.
-            MovePageToFront(PageInfoByUrl.first, PageInfoByUrl.second, target, true);
-            return;
-        }
-        auto PageInfoByPagePath = FindPageInStack(pagePath);
-        if (PageInfoByPagePath.second) {
-            // get pageInfo by pagePath, find page in stack, move postion and update params.
-            MovePageToFront(PageInfoByPagePath.first, PageInfoByPagePath.second, target, true);
-            return;
-        }
-    }
     RouterPageInfo info = target;
     info.isNamedRouterMode = true;
     LoadPage(GenerateNextPageId(), info, true, true, true);
@@ -564,10 +547,6 @@ void PageRouterManager::GetState(int32_t& index, std::string& name, std::string&
     auto pageInfo = pagePattern->GetPageInfo();
     CHECK_NULL_VOID(pageInfo);
     auto url = pageInfo->GetPageUrl();
-    auto pagePath = Framework::JsiDeclarativeEngine::GetPagePath(url);
-    if (!pagePath.empty()) {
-        url = pagePath;
-    }
     auto pos = url.rfind(".js");
     if (pos == url.length() - JS_FILE_EXTENSION_LENGTH) {
         url = url.substr(0, pos);
@@ -583,134 +562,6 @@ void PageRouterManager::GetState(int32_t& index, std::string& name, std::string&
     if (path.size() == 0) {
         path = "/" + url;
     }
-}
-
-void PageRouterManager::GetStateByIndex(int32_t index, std::string& name, std::string& path, std::string& params)
-{
-    CHECK_RUN_ON(JS);
-    if (!CheckIndexValid(index) &&
-        index != static_cast<int32_t>(pageRouterStack_.size() + 1) /* in case the page is on popping */) {
-        return;
-    }
-
-    int32_t counter = 1;
-    for (const auto& iter : pageRouterStack_) {
-        if (counter == index) {
-            auto pageNode = iter.Upgrade();
-            CHECK_NULL_VOID(pageNode);
-            GetPageNameAndPath(pageNode, name, path);
-            auto pagePattern = pageNode->GetPattern<NG::PagePattern>();
-            CHECK_NULL_VOID(pagePattern);
-            auto pageInfo = DynamicCast<NG::EntryPageInfo>(pagePattern->GetPageInfo());
-            CHECK_NULL_VOID(pageInfo);
-            params = pageInfo->GetPageParams();
-            return;
-        }
-        counter++;
-    }
-
-    // in case the page is on popping
-    auto pipelineContext = PipelineContext::GetCurrentContext();
-    CHECK_NULL_VOID(pipelineContext);
-    auto stageManager = pipelineContext->GetStageManager();
-    CHECK_NULL_VOID(stageManager);
-    auto popPage = stageManager->GetLastPage();
-    CHECK_NULL_VOID(popPage);
-    auto pagePattern = popPage->GetPattern<NG::PagePattern>();
-    CHECK_NULL_VOID(pagePattern);
-    auto pageInfo = pagePattern->GetPageInfo();
-    // make sure the last page is the one with 'index'
-    if (pageInfo && pageInfo->GetPageIndex() == index) {
-        GetPageNameAndPath(popPage, name, path);
-        auto entryPageInfo = DynamicCast<NG::EntryPageInfo>(pageInfo);
-        CHECK_NULL_VOID(entryPageInfo);
-        params = entryPageInfo->GetPageParams();
-    }
-}
-
-void PageRouterManager::GetStateByUrl(std::string& url, std::vector<Framework::StateInfo>& stateArray)
-{
-    CHECK_RUN_ON(JS);
-    int32_t counter = 1;
-    Framework::StateInfo stateInfo;
-    for (auto& iter : pageRouterStack_) {
-        auto pageNode = iter.Upgrade();
-        CHECK_NULL_VOID(pageNode);
-        auto pagePattern = pageNode->GetPattern<PagePattern>();
-        CHECK_NULL_VOID(pagePattern);
-        auto pageInfo = DynamicCast<EntryPageInfo>(pagePattern->GetPageInfo());
-        CHECK_NULL_VOID(pageInfo);
-        std::string tempUrl;
-        if (pageInfo->GetPageUrl() == url) {
-            stateInfo.params = pageInfo->GetPageParams();
-            stateInfo.index = counter;
-            auto pos = url.rfind(".js");
-            if (pos == url.length() - JS_FILE_EXTENSION_LENGTH) {
-                tempUrl = url.substr(0, pos);
-            }
-            tempUrl = url;
-            auto pagePath = Framework::JsiDeclarativeEngine::GetPagePath(url);
-            if (!pagePath.empty()) {
-                tempUrl = pagePath;
-            }
-            pos = tempUrl.rfind("/");
-            if (pos != std::string::npos) {
-                stateInfo.name = tempUrl.substr(pos + 1);
-                stateInfo.path = tempUrl.substr(0, pos + 1);
-            }
-            if (stateInfo.name.size() == 0) {
-                stateInfo.name = "index";
-            }
-            if (stateInfo.path.size() == 0) {
-                stateInfo.path = "/" + tempUrl;
-            }
-            stateArray.emplace_back(stateInfo);
-        }
-        counter++;
-    }
-}
-
-void PageRouterManager::GetPageNameAndPath(const RefPtr<FrameNode>& pageNode, std::string& name, std::string& path)
-{
-    auto pagePattern = pageNode->GetPattern<NG::PagePattern>();
-    CHECK_NULL_VOID(pagePattern);
-    auto pageInfo = pagePattern->GetPageInfo();
-    CHECK_NULL_VOID(pageInfo);
-    auto url = pageInfo->GetPageUrl();
-    auto pagePath = Framework::JsiDeclarativeEngine::GetPagePath(url);
-    if (!pagePath.empty()) {
-        url = pagePath;
-    }
-    auto pos = url.rfind(".js");
-    if (pos == url.length() - JS_FILE_EXTENSION_LENGTH) {
-        url = url.substr(0, pos);
-    }
-    pos = url.rfind("/");
-    if (pos != std::string::npos) {
-        name = url.substr(pos + 1);
-        path = url.substr(0, pos + 1);
-    }
-    if (name.size() == 0) {
-        name = "index";
-    }
-    if (path.size() == 0) {
-        path = "/" + url;
-    }
-}
-
-std::string PageRouterManager::GetParams() const
-{
-    CHECK_RUN_ON(JS);
-    if (pageRouterStack_.empty()) {
-        return "";
-    }
-    auto pageNode = pageRouterStack_.back().Upgrade();
-    CHECK_NULL_RETURN(pageNode, "");
-    auto pagePattern = pageNode->GetPattern<NG::PagePattern>();
-    CHECK_NULL_RETURN(pagePattern, "");
-    auto pageInfo = DynamicCast<EntryPageInfo>(pagePattern->GetPageInfo());
-    CHECK_NULL_RETURN(pageInfo, "");
-    return pageInfo->GetPageParams();
 }
 
 int32_t PageRouterManager::GetIndexByUrl(const std::string& url) const
@@ -1177,119 +1028,6 @@ void PageRouterManager::BackToIndexCheckAlert(int32_t index, const std::string& 
 void PageRouterManager::LoadPage(int32_t pageId, const RouterPageInfo& target, bool needHideLast, bool needTransition,
     bool  /*isPush*/)
 {
-    ACE_SCOPED_TRACE_COMMERCIAL("load page: %s(id:%d)", target.url.c_str(), pageId);
-    CHECK_RUN_ON(JS);
-    auto pageNode = CreatePage(pageId, target);
-    if (!pageNode) {
-        return;
-    }
-
-    pageRouterStack_.emplace_back(pageNode);
-    if (!OnPageReady(pageNode, needHideLast, needTransition)) {
-        pageRouterStack_.pop_back();
-        LOGW("LoadPage OnPageReady Failed");
-        return;
-    }
-    AccessibilityEventType type = AccessibilityEventType::CHANGE;
-    pageNode->OnAccessibilityEvent(type);
-}
-
-RefPtr<FrameNode> PageRouterManager::CreatePage(int32_t pageId, const RouterPageInfo& target)
-{
-    ACE_SCOPED_TRACE("PageRouterManager::CreatePage");
-    CHECK_RUN_ON(JS);
-    LOGI("Page router manager is loading page[%{public}d]: %{public}s.", pageId, target.url.c_str());
-    auto entryPageInfo = AceType::MakeRefPtr<EntryPageInfo>(pageId, target.url, target.path, target.params);
-    auto pagePattern = ViewAdvancedRegister::GetInstance()->CreatePagePattern(entryPageInfo);
-    std::unordered_map<std::string, std::string> reportData { { "pageUrl", target.url } };
-    ResSchedReportScope reportScope("push_page", reportData);
-    auto pageNode =
-        FrameNode::CreateFrameNode(V2::PAGE_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), pagePattern);
-    pageNode->SetHostPageId(pageId);
-    pageRouterStack_.emplace_back(pageNode);
-
-    if (target.content && !target.content->empty()) {
-        loadJsByBuffer_(target.content, target.errorCallback);
-    } else {
-        loadJs_(target.path, target.errorCallback);
-    }
-    // record full path info of every pageNode
-    auto pageInfo = pagePattern->GetPageInfo();
-    if (!pageInfo) {
-        pageRouterStack_.pop_back();
-        return nullptr;
-    }
-    auto keyInfo = target.url;
-    if (keyInfo.empty() && manifestParser_) {
-        auto router = manifestParser_->GetRouter();
-        if (router) {
-            keyInfo = router->GetEntry("");
-        }
-    }
-#if !defined(PREVIEW)
-    if (keyInfo.substr(0, strlen(BUNDLE_TAG)) == BUNDLE_TAG) {
-        // deal with @bundle url
-        // @bundle format: @bundle:bundleName/moduleName/pagePath/fileName(without file extension)
-        // @bundle example: @bundle:com.example.applicationHsp/hsp/ets/pages/Index
-        // only moduleName and lastPagePath/fileName is needed: hsppages/Index
-        size_t bundleEndPos = keyInfo.find('/');
-        size_t moduleStartPos = bundleEndPos + 1;
-        size_t moduleEndPos = keyInfo.find('/', moduleStartPos);
-        std::string moduleName = keyInfo.substr(moduleStartPos, moduleEndPos - moduleStartPos);
-        size_t fileNameStartPos = keyInfo.rfind('/');
-        size_t pageInfoStartPos = keyInfo.rfind('/', fileNameStartPos - 1);
-        keyInfo = keyInfo.substr(pageInfoStartPos + 1);
-        keyInfo = moduleName + keyInfo;
-    }
-#endif
-    auto pagePath = Framework::JsiDeclarativeEngine::GetFullPathInfo(keyInfo);
-    if (pagePath.empty()) {
-        auto container = Container::Current();
-        if (!container) {
-            pageRouterStack_.pop_back();
-            return nullptr;
-        }
-        auto moduleName = container->GetModuleName();
-        keyInfo = moduleName + keyInfo;
-        pagePath = Framework::JsiDeclarativeEngine::GetFullPathInfo(keyInfo);
-    }
-    pageInfo->SetFullPath(pagePath);
-
-#if defined(PREVIEW)
-    if (!isComponentPreview_()) {
-#endif
-    auto result = loadNamedRouter_(target.url, target.isNamedRouterMode);
-    if (!result) {
-        if (!target.isNamedRouterMode) {
-            result = updateRootComponent_();
-        } else if (target.errorCallback) {
-            target.errorCallback("The named route is not exist.", ERROR_CODE_NAMED_ROUTE_ERROR);
-        }
-    }
-
-    if (!result) {
-#if !defined(PREVIEW)
-        if (!target.isNamedRouterMode && target.url.substr(0, strlen(BUNDLE_TAG)) != BUNDLE_TAG) {
-            ThrowError("Load Page Failed: " + target.url, ERROR_CODE_LOAD_PAGE_ERROR);
-        }
-#endif
-        pageRouterStack_.pop_back();
-        return nullptr;
-    }
-
-    if (target.isNamedRouterMode) {
-        manifestParser_->SetPagePath(target.url);
-    }
-
-    if (target.errorCallback != nullptr) {
-        target.errorCallback("", ERROR_CODE_NO_ERROR);
-    }
-#if defined(PREVIEW)
-    }
-#endif
-
-    pageRouterStack_.pop_back();
-    return pageNode;
 }
 
 UIContentErrorCode PageRouterManager::LoadCard(int32_t pageId, const RouterPageInfo& target, const std::string& params,
@@ -1556,7 +1294,6 @@ bool PageRouterManager::CheckIndexValid(int32_t index) const
 void PageRouterManager::DealReplacePage(const RouterPageInfo& info)
 {
     if (AceApplicationInfo::GetInstance().GreatOrEqualTargetAPIVersion(PlatformVersion::VERSION_TWELVE)) {
-        ReplacePageInNewLifecycle(info);
         return;
     }
     PopPage("", false, false);
@@ -1573,21 +1310,11 @@ void PageRouterManager::DealReplacePage(const RouterPageInfo& info)
 
 bool PageRouterManager::CheckOhmUrlValid(const std::string& ohmUrl)
 {
-    size_t bundleEndPos = ohmUrl.find('/');
-    std::string bundleName = ohmUrl.substr(BUNDLE_START_POS, bundleEndPos - BUNDLE_START_POS);
-    size_t moduleStartPos = bundleEndPos + 1;
-    size_t moduleEndPos = ohmUrl.find('/', moduleStartPos);
-    std::string moduleName = ohmUrl.substr(moduleStartPos, moduleEndPos - moduleStartPos);
-    auto runtime = std::static_pointer_cast<Framework::ArkJSRuntime>(
-        Framework::JsiDeclarativeEngineInstance::GetCurrentRuntime());
-    return runtime->IsExecuteModuleInAbcFile(bundleName, moduleName, ohmUrl);
+    return false;
 }
 
 void PageRouterManager::ThrowError(const std::string& msg, int32_t code)
 {
-    auto runtime = std::static_pointer_cast<Framework::ArkJSRuntime>(
-        Framework::JsiDeclarativeEngineInstance::GetCurrentRuntime());
-    runtime->ThrowError(msg, code);
 }
 
 int32_t PageRouterManager::GetPageIndex(const WeakPtr<FrameNode>& page)
@@ -1601,81 +1328,4 @@ int32_t PageRouterManager::GetPageIndex(const WeakPtr<FrameNode>& page)
     return ret == INVALID_PAGE_INDEX ? INVALID_PAGE_INDEX : ret - 1;
 }
 
-void PageRouterManager::ReplacePageInNewLifecycle(const RouterPageInfo& info)
-{
-    auto pipelineContext = PipelineContext::GetCurrentContext();
-    CHECK_NULL_VOID(pipelineContext);
-#if defined(ENABLE_SPLIT_MODE)
-    auto stageManager = pipelineContext->GetStageManager();
-    CHECK_NULL_VOID(stageManager);
-#endif
-    TAG_LOGI(AceLogTag::ACE_ROUTER,
-        "router replace in new lifecycle(API version > 11), replace mode: %{public}d, url: %{public}s",
-        static_cast<int32_t>(info.routerMode), info.url.c_str());
-    auto popNode = GetCurrentPageNode();
-    int32_t popIndex = static_cast<int32_t>(pageRouterStack_.size() - 1);
-    bool findPage = false;
-    if (info.routerMode == RouterMode::SINGLE) {
-        auto pageInfo = FindPageInStack(info.url);
-        // haven't find page by named route's name. Try again with its page path.
-        if (pageInfo.second == nullptr && info.isNamedRouterMode) {
-            std::string pagePath = Framework::JsiDeclarativeEngine::GetPagePath(info.url);
-            pageInfo = FindPageInStack(pagePath);
-        }
-        if (pageInfo.first == popIndex) {
-            // replace top self in SINGLE mode, do nothing.
-            return;
-        }
-        if (pageInfo.second) {
-            // find page in stack, move position and update params.
-#if defined(ENABLE_SPLIT_MODE)
-            stageManager->SetIsNewPageReplacing(true);
-#endif
-            MovePageToFront(pageInfo.first, pageInfo.second, info, false, true, false);
-#if defined(ENABLE_SPLIT_MODE)
-            stageManager->SetIsNewPageReplacing(false);
-#endif
-            popIndex = popIndex - 1;
-            findPage = true;
-        }
-    }
-    if (!findPage) {
-        isNewPageReplacing_ = true;
-#if defined(ENABLE_SPLIT_MODE)
-        stageManager->SetIsNewPageReplacing(true);
-#endif
-        LoadPage(GenerateNextPageId(), info, true, false);
-#if defined(ENABLE_SPLIT_MODE)
-        stageManager->SetIsNewPageReplacing(false);
-#endif
-        isNewPageReplacing_ = false;
-    }
-    if (popIndex < 0 || popNode == GetCurrentPageNode() || GetPageIndex(popNode) != popIndex) {
-        return;
-    }
-    auto iter = pageRouterStack_.begin();
-    std::advance(iter, popIndex);
-    auto lastIter = pageRouterStack_.erase(iter);
-    pageRouterStack_.emplace_back(WeakPtr<FrameNode>(AceType::DynamicCast<FrameNode>(popNode)));
-    popNode->MovePosition(GetLastPageIndex());
-    for (auto iter = lastIter; iter != pageRouterStack_.end(); ++iter, ++popIndex) {
-        auto page = iter->Upgrade();
-        if (!page) {
-            continue;
-        }
-        if (page == popNode) {
-            // do not change index of page that will be replaced.
-            continue;
-        }
-        auto pagePattern = page->GetPattern<NG::PagePattern>();
-        pagePattern->GetPageInfo()->SetPageIndex(popIndex + 1);
-    }
-#if defined(ENABLE_SPLIT_MODE)
-    stageManager->SetIsNewPageReplacing(true);
-#endif
-    PopPage("", false, false);
-#if defined(ENABLE_SPLIT_MODE)
-    stageManager->SetIsNewPageReplacing(false);
-#endif
-}
 } // namespace OHOS::Ace::NG

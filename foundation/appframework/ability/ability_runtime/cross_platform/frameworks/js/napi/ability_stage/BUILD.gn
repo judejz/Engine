@@ -46,7 +46,7 @@ gen_obj("ability_stage_abc") {
 }
 
 ohos_source_set("app_ability_abilitystage_source_set") {
-  sources = [ "ability_stage_module.cpp" ]
+  sources = [ ]
 
   deps = [
     ":gen_obj_src_ability_stage_abc",

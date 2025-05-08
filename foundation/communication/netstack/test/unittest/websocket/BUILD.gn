@@ -43,13 +43,6 @@ ohos_unittest("websocket_unittest") {
   include_dirs += utils_include
 
   sources = [
-    "$WEBSOCKET_NAPI/async_context/src/close_context.cpp",
-    "$WEBSOCKET_NAPI/async_context/src/connect_context.cpp",
-    "$WEBSOCKET_NAPI/async_context/src/send_context.cpp",
-    "$WEBSOCKET_NAPI/async_work/src/websocket_async_work.cpp",
-    "$WEBSOCKET_NAPI/constant/src/constant.cpp",
-    "$WEBSOCKET_NAPI/websocket_exec/src/websocket_exec.cpp",
-    "$WEBSOCKET_NAPI/websocket_module/src/websocket_module.cpp",
     "WebSocketTest.cpp",
   ]
 

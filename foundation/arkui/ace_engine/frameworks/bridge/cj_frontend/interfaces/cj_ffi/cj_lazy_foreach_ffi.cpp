@@ -21,12 +21,30 @@
 #include "bridge/cj_frontend/cppview/lazy_foreach_func.h"
 #include "ffi_remote_data.h"
 #include "core/common/container.h"
-#include "core/components_ng/base/view_stack_model.h"
-#include "core/components_ng/syntax/lazy_for_each_model.h"
+#include "core/components_ng/base/view_stack_model_ng.h"
+#include "core/components_ng/syntax/lazy_for_each_model_ng.h"
 
 using namespace OHOS::Ace::Framework;
 using namespace OHOS::Ace;
 using namespace OHOS::FFI;
+
+namespace OHOS::Ace {
+LazyForEachModel* LazyForEachModel::GetInstance()
+{
+#ifdef NG_BUILD
+    static NG::LazyForEachModelNG instance;
+    return &instance;
+#else
+    if (Container::IsCurrentUseNewPipeline()) {
+        static NG::LazyForEachModelNG instance;
+        return &instance;
+    } else {
+        static Framework::LazyForEachModelImpl instance;
+        return &instance;
+    }
+#endif
+}
+} // namespace OHOS::Ace
 
 extern "C" {
 void FfiOHOSAceFrameworkLazyForEachCreate(int64_t viewID, int64_t parentViewID, int64_t lazyForEachFuncsID)

@@ -21,7 +21,7 @@ template("plugin_hitrace_meter_static") {
     defines += invoker.defines
     cflags_cc += invoker.cflags_cc
 
-    sources = [ "js_hitrace_meter.cpp" ]
+    sources = [ ]
 
     deps = [
       "//plugins/interfaces/native:ace_plugin_util_${platform}",

@@ -41,9 +41,6 @@ std::shared_ptr<AbilityStage> AbilityStage::Create(
 
     HILOG_INFO("AbilityStage::Create runtime->GetLanguage():%{public}d", runtime->GetLanguage());
     switch (runtime->GetLanguage()) {
-        case Runtime::Language::JS:
-            return JsAbilityStage::Create(runtime, hapModuleInfo);
-        
         case Runtime::Language::CJ:
             return CJAbilityStage::Create(runtime, hapModuleInfo);
 

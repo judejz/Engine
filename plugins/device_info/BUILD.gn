@@ -22,7 +22,6 @@ template("plugin_device_info_static") {
     cflags_cc += invoker.cflags_cc
 
     sources = [
-      "device_info.cpp",
       "device_info_sdk.cpp",
     ]
     deps = [

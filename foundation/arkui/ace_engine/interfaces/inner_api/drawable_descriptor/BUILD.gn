@@ -52,7 +52,6 @@ if (is_arkui_x) {
     sources = [
       "drawable_descriptor.cpp",
       "image_converter.cpp",
-      "js_drawable_descriptor.cpp",
     ]
     if (use_clang_android) {
       defines = image_decode_android_defines

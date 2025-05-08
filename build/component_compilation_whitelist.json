@@ -6323,12 +6323,6 @@
             "//foundation/window/window_manager/interfaces/innerkits/",
             "//commonlibrary/ets_utils/js_concurrent_module/common/"
         ],
-        "//foundation/arkui/ace_engine/frameworks/bridge/declarative_frontend:declarative_js_engine_ng_ark_ohos": [
-            "//commonlibrary/ets_utils/js_concurrent_module/common/"
-        ],
-        "//foundation/arkui/ace_engine/frameworks/bridge/declarative_frontend:declarative_js_engine_ng_ark_ohos_ng": [
-            "//commonlibrary/ets_utils/js_concurrent_module/common/"
-        ],
         "//foundation/arkui/ace_engine/frameworks/bridge/js_frontend/engine/jsi:js_engine_bridge_ark_ohos": [
             "//third_party/flutter/engine/",
             "//commonlibrary/c_utils/base/include/"
@@ -18587,12 +18581,6 @@
             "//foundation/graphic/graphic_3d/3d_widget_adapter:3dWidgetAdapterInterface"
         ],
         "//foundation/arkui/ace_engine/frameworks/bridge/declarative_frontend:declarative_js_engine_ark_ohos_ng": [
-            "//foundation/graphic/graphic_3d/3d_widget_adapter:3dWidgetAdapterInterface"
-        ],
-        "//foundation/arkui/ace_engine/frameworks/bridge/declarative_frontend:declarative_js_engine_ng_ark_ohos": [
-            "//foundation/graphic/graphic_3d/3d_widget_adapter:3dWidgetAdapterInterface"
-        ],
-        "//foundation/arkui/ace_engine/frameworks/bridge/declarative_frontend:declarative_js_engine_ng_ark_ohos_ng": [
             "//foundation/graphic/graphic_3d/3d_widget_adapter:3dWidgetAdapterInterface"
         ],
         "//foundation/arkui/ace_engine/frameworks/bridge/declarative_frontend:gen_obj_js_mock_system_plugin": [

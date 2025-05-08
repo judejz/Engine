@@ -24,8 +24,6 @@ template("napi_promptaction_static") {
     configs = [ "$ace_root/interfaces/napi/kits:ace_napi_config" ]
 
     sources = [
-      "../promptaction/prompt_action.cpp",
-      "js_prompt_action.cpp",
     ]
     deps = []
     external_deps = []

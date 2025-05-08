@@ -85,14 +85,6 @@ template("libace_static") {
     # build-in ark js engine for preview
     if (defined(config.use_build_in_js_engine) &&
         config.use_build_in_js_engine && defined(config.ark_engine)) {
-      if (platform == "ohos_ng" || is_arkui_x) {
-        deps += [ "$ace_root/frameworks/bridge/declarative_frontend:declarative_js_engine_ng_ark_$platform" ]
-      } else {
-        deps += [
-          "$ace_root/frameworks/bridge/declarative_frontend:declarative_js_engine_ark_$platform",
-          "$ace_root/frameworks/bridge/js_frontend/engine:js_engine_ark_$platform",
-        ]
-      }
     }
     configs = [ "$ace_root:ace_coverage_config" ]
     if (use_hilog) {

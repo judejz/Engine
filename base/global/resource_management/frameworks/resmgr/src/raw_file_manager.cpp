@@ -92,25 +92,7 @@ struct RawFile {
 
 NativeResourceManager *OH_ResourceManager_InitNativeResourceManager(napi_env env, napi_value jsResMgr)
 {
-    napi_valuetype valueType;
-    napi_typeof(env, jsResMgr, &valueType);
-    if (valueType != napi_object) {
-        RESMGR_HILOGE(RESMGR_RAWFILE_TAG, "jsResMgr is not an object");
-        return nullptr;
-    }
-    std::shared_ptr<ResourceManagerAddon> *addonPtr = nullptr;
-    napi_status status = napi_unwrap(env, jsResMgr, reinterpret_cast<void **>(&addonPtr));
-    if (status != napi_ok) {
-        RESMGR_HILOGE(RESMGR_RAWFILE_TAG, "Failed to get native resourcemanager");
-        return nullptr;
-    }
-    if (addonPtr == nullptr) {
-        RESMGR_HILOGE(RESMGR_RAWFILE_TAG, "Failed to unwrap, addonPtr is null");
-        return nullptr;
-    }
-    std::unique_ptr<NativeResourceManager> result = std::make_unique<NativeResourceManager>();
-    result->resManager = (*addonPtr)->GetResMgr();
-    return result.release();
+    return nullptr;
 }
 
 void OH_ResourceManager_ReleaseNativeResourceManager(NativeResourceManager *resMgr)

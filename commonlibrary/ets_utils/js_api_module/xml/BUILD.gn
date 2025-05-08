@@ -73,8 +73,6 @@ gen_obj("xml_abc") {
 }
 
 xml_sources = [
-  "js_xml.cpp",
-  "native_module_xml.cpp",
 ]
 
 ohos_shared_library("xml") {

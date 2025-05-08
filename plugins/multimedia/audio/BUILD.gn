@@ -29,7 +29,6 @@ template("plugin_audio_static") {
     sources = audio_sources
     sources += [
       "audio_utils.cpp",
-      "napi_audio_entry.cpp",
     ]
 
     deps = [

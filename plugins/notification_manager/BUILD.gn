@@ -30,16 +30,6 @@ template("plugin_notification_manager_static") {
 
     sources = [
       "ans_convert_enum.cpp",
-      "common.cpp",
-      "common_convert_content.cpp",
-      "common_convert_request.cpp",
-      "common_utils.cpp",
-      "constant.cpp",
-      "init_module.cpp",
-      "napi_cancel.cpp",
-      "napi_display_badge.cpp",
-      "napi_enable_notification.cpp",
-      "napi_publish.cpp",
       "notification_basic_content.cpp",
       "notification_content.cpp",
       "notification_helper.cpp",

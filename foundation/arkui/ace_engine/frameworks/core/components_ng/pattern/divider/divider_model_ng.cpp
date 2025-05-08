@@ -21,6 +21,32 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
+namespace OHOS::Ace {
+
+std::unique_ptr<DividerModel> DividerModel::instance_ = nullptr;
+std::mutex DividerModel::mutex_;
+
+DividerModel* DividerModel::GetInstance()
+{
+    if (!instance_) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (!instance_) {
+#ifdef NG_BUILD
+            instance_.reset(new NG::DividerModelNG());
+#else
+            if (Container::IsCurrentUseNewPipeline()) {
+                instance_.reset(new NG::DividerModelNG());
+            } else {
+                instance_.reset(new Framework::DividerModelImpl());
+            }
+#endif
+        }
+    }
+    return instance_.get();
+}
+
+} // namespace OHOS::Ace
+    
 namespace OHOS::Ace::NG {
 
 void DividerModelNG::Create()
