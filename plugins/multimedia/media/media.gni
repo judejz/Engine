@@ -99,16 +99,4 @@ media_include = [
 ]
 
 media_source = [
-  "$PLAYER_FRAMEWORK_DIR/frameworks/js/media/media_enum_napi.cpp",
-  "$PLAYER_FRAMEWORK_DIR/frameworks/js/avplayer/media_data_source_callback.cpp",
-  "$PLAYER_FRAMEWORK_DIR/frameworks/js/avplayer/avplayer_callback.cpp",
-  "$PLAYER_FRAMEWORK_DIR/frameworks/js/avplayer/avplayer_napi.cpp",
-  "$PLAYER_FRAMEWORK_DIR/frameworks/js/avrecorder/avrecorder_callback.cpp",
-  "$PLAYER_FRAMEWORK_DIR/frameworks/js/avrecorder/avrecorder_napi.cpp",
-  "$PLAYER_FRAMEWORK_DIR/frameworks/js/mediasource/media_source_napi.cpp",
-  "$PLAYER_FRAMEWORK_DIR/frameworks/js/metadatahelper/avmetadataextractor_napi.cpp",
-  "$PLAYER_FRAMEWORK_DIR/frameworks/js/metadatahelper/avmetadatahelper_callback.cpp",
-  "$PLAYER_FRAMEWORK_DIR/frameworks/js/metadatahelper/helper_data_source_callback.cpp",
-  "$PLAYER_FRAMEWORK_DIR/frameworks/js/common/common_napi.cpp",
-  "native_module_ohos_media.cpp",
 ]

@@ -20,6 +20,33 @@
 #include "core/components_ng/pattern/relative_container/relative_container_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
+namespace OHOS::Ace {
+
+std::unique_ptr<RelativeContainerModel> RelativeContainerModel::instance_ = nullptr;
+std::mutex RelativeContainerModel::mutex_;
+constexpr int32_t LOCALIZED_BARRIER_DIRECTION_START = 4;
+
+RelativeContainerModel* RelativeContainerModel::GetInstance()
+{
+    if (!instance_) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (!instance_) {
+#ifdef NG_BUILD
+            instance_.reset(new NG::RelativeContainerModelNG());
+#else
+            if (Container::IsCurrentUseNewPipeline()) {
+                instance_.reset(new NG::RelativeContainerModelNG());
+            } else {
+                instance_.reset(new Framework::RelativeContainerModelImpl());
+            }
+#endif
+        }
+    }
+    return instance_.get();
+}
+
+} // namespace OHOS::Ace
+
 namespace OHOS::Ace::NG {
 void RelativeContainerModelNG::Create()
 {

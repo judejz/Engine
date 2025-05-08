@@ -34,20 +34,10 @@ if (!is_ohos) {
     "${preferences_base_path}/frameworks/common/include",
   ]
   common_sources = [
-    "${preferences_napi_path}/common/src/js_common_utils.cpp",
-    "${preferences_napi_path}/common/src/js_observer.cpp",
-    "${preferences_napi_path}/common/src/js_sendable_utils.cpp",
-    "${preferences_napi_path}/common/src/napi_async_call.cpp",
-    "${preferences_napi_path}/common/src/napi_preferences_error.cpp",
-    "${preferences_napi_path}/common/src/napi_preferences_observer.cpp",
-    "${preferences_napi_path}/common/src/uv_queue.cpp",
   ]
 }
 
 base_sources = [
-  "${preferences_napi_path}/preferences/src/entry_point.cpp",
-  "${preferences_napi_path}/preferences/src/napi_preferences.cpp",
-  "${preferences_napi_path}/preferences/src/napi_preferences_helper.cpp",
 ]
 
 if (is_ohos) {

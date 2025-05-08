@@ -124,10 +124,7 @@ public:
     RouterPageInfo GetPageInfoByIndex(int32_t index, const std::string& params);
 
     void GetState(int32_t& index, std::string& name, std::string& path);
-    void GetStateByIndex(int32_t index, std::string& name, std::string& path, std::string& params);
-    void GetStateByUrl(std::string& url, std::vector<Framework::StateInfo>& stateArray);
 
-    void GetPageNameAndPath(const RefPtr<FrameNode>& pageNode, std::string& name, std::string& path);
     int32_t GetPageIndex(const WeakPtr<FrameNode>& page);
 
     std::string GetParams() const;
@@ -206,7 +203,6 @@ protected:
     void PopPage(const std::string& params, bool needShowNext, bool needTransition);
     void PopPageToIndex(int32_t index, const std::string& params, bool needShowNext, bool needTransition);
     void DealReplacePage(const RouterPageInfo& target);
-    virtual void ReplacePageInNewLifecycle(const RouterPageInfo& info);
 
     static bool OnPageReady(const RefPtr<FrameNode>& pageNode, bool needHideLast, bool needTransition,
         bool isCardRouter = false, int64_t cardId = 0);
@@ -221,7 +217,6 @@ protected:
     bool CheckOhmUrlValid(const std::string& ohmUrl);
     void ThrowError(const std::string& msg, int32_t code);
 
-    RefPtr<FrameNode> CreatePage(int32_t pageId, const RouterPageInfo& target);
     RefPtr<Framework::ManifestParser> manifestParser_;
 
     bool inRouterOpt_ = false;

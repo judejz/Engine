@@ -14,7 +14,7 @@
 import("//build/ohos.gni")
 import("//commonlibrary/ets_utils/ets_utils_config.gni")
 
-collections_sources = [ "native_module_collections.cpp" ]
+collections_sources = [ ]
 
 ohos_shared_library("collections") {
   branch_protector_ret = "pac_ret"

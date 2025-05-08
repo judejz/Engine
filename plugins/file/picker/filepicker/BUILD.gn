@@ -55,10 +55,6 @@ gen_obj("picker_abc") {
 
 ohos_source_set("file_picker_static") {
   sources = [
-    "module_ohos_picker.cpp",
-    "napi_common.cpp",
-    "napi_document_view_picker.cpp",
-    "native_document_view_picker.cpp",
   ]
 
   include_dirs = [

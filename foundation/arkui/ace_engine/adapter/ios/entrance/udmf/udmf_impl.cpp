@@ -73,39 +73,6 @@ void* UdmfClientImpl::TransformUnifiedDataPtr(RefPtr<UnifiedData>& unifiedData)
     return nullptr;
 }
 
-napi_value UdmfClientImpl::TransformUdmfUnifiedData(RefPtr<UnifiedData>& UnifiedData)
-{
-    auto engine = EngineHelper::GetCurrentEngine();
-    CHECK_NULL_RETURN(engine, nullptr);
-    NativeEngine* nativeEngine = engine->GetNativeEngine();
-    napi_env env = reinterpret_cast<napi_env>(nativeEngine);
-    auto unifiedData = AceType::DynamicCast<UnifiedDataImpl>(UnifiedData)->GetUnifiedData();
-    CHECK_NULL_RETURN(unifiedData, nullptr);
-    napi_value dataVal = nullptr;
-    UDMF::UnifiedDataNapi::NewInstance(env, unifiedData, dataVal);
-    CHECK_NULL_RETURN(dataVal, nullptr);
-    return dataVal;
-}
-
-napi_value UdmfClientImpl::TransformSummary(std::map<std::string, int64_t>& summary)
-{
-    auto engine = EngineHelper::GetCurrentEngine();
-    CHECK_NULL_RETURN(engine, nullptr);
-    NativeEngine* nativeEngine = engine->GetNativeEngine();
-    napi_env env = reinterpret_cast<napi_env>(nativeEngine);
-    std::shared_ptr<UDMF::Summary> udmfSummary = std::make_shared<UDMF::Summary>();
-    CHECK_NULL_RETURN(udmfSummary, nullptr);
-    udmfSummary->totalSize = 0;
-    for (auto element : summary) {
-        udmfSummary->totalSize += element.second;
-    }
-    udmfSummary->summary = std::move(summary);
-    napi_value dataVal = nullptr;
-    UDMF::SummaryNapi::NewInstance(env, udmfSummary, dataVal);
-    CHECK_NULL_RETURN(dataVal, nullptr);
-    return dataVal;
-}
-
 RefPtr<UnifiedData> UdmfClientImpl::CreateUnifiedData()
 {
     return AceType::DynamicCast<UnifiedData>(AceType::MakeRefPtr<UnifiedDataImpl>());

@@ -23,7 +23,7 @@ config("resourcemanager_config") {
 }
 
 ohos_source_set("resourcemanager") {
-  sources = [ "src/resource_manager_napi.cpp" ]
+  sources = [ ]
 
   configs = [ ":resourcemanager_config" ]
 

@@ -24,6 +24,32 @@
 #include "core/components_ng/pattern/linear_split/linear_split_layout_property.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
+namespace OHOS::Ace {
+
+std::unique_ptr<LinearSplitModel> LinearSplitModel::instance_ = nullptr;
+std::mutex LinearSplitModel::mutex_;
+
+LinearSplitModel* LinearSplitModel::GetInstance()
+{
+    if (!instance_) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (!instance_) {
+#ifdef NG_BUILD
+            instance_.reset(new NG::LinearSplitModelNG());
+#else
+            if (Container::IsCurrentUseNewPipeline()) {
+                instance_.reset(new NG::LinearSplitModelNG());
+            } else {
+                instance_.reset(new Framework::LinearSplitModelImpl());
+            }
+#endif
+        }
+    }
+    return instance_.get();
+}
+
+} // namespace OHOS::Ace
+
 namespace OHOS::Ace::NG {
 void LinearSplitModelNG::Create(SplitType splitType)
 {

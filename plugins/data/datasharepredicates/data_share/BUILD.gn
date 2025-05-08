@@ -19,10 +19,7 @@ import("//foundation/arkui/ace_engine/build/ace_gen_obj.gni")
 
 ohos_source_set("datasharepredicates_static") {
   sources = [
-    "datashare_js_utils.cpp",
     "datashare_predicates.cpp",
-    "datashare_predicates_proxy.cpp",
-    "native_datashare_predicates_module.cpp",
   ]
 
   include_dirs = [

@@ -35,11 +35,6 @@ ohos_static_library("napi_utils") {
   branch_protector_ret = "pac_ret"
 
   sources = [
-    "src/base_context.cpp",
-    "src/event_listener.cpp",
-    "src/event_manager.cpp",
-    "src/module_template.cpp",
-    "src/napi_utils.cpp",
     "src/secure_char.cpp",
     "src/timing.cpp",
   ]
@@ -77,13 +72,6 @@ ohos_static_library("napi_utils_static") {
   branch_protector_ret = "pac_ret"
 
   sources = [
-    "src/base_context.cpp",
-    "src/event_listener.cpp",
-    "src/event_manager.cpp",
-    "src/module_template.cpp",
-    "src/napi_utils.cpp",
-    "src/secure_char.cpp",
-    "src/timing.cpp",
   ]
 
   public_configs = [ ":napi_utils_public_config" ]

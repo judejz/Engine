@@ -69,15 +69,6 @@ template("ability_runtime_jsruntime") {
 
     sources = [
       "${ability_runtime_cross_platform_path}/frameworks/native/base/error/ability_business_error.cpp",
-      "${ability_runtime_cross_platform_path}/frameworks/native/jsruntime/src/js_aot_reader.cpp",
-      "${ability_runtime_cross_platform_path}/frameworks/native/jsruntime/src/js_console_log.cpp",
-      "${ability_runtime_cross_platform_path}/frameworks/native/jsruntime/src/js_data_struct_converter.cpp",
-      "${ability_runtime_cross_platform_path}/frameworks/native/jsruntime/src/js_error_utils.cpp",
-      "${ability_runtime_cross_platform_path}/frameworks/native/jsruntime/src/js_module_reader.cpp",
-      "${ability_runtime_cross_platform_path}/frameworks/native/jsruntime/src/js_runtime.cpp",
-      "${ability_runtime_cross_platform_path}/frameworks/native/jsruntime/src/js_runtime_utils.cpp",
-      "${ability_runtime_cross_platform_path}/frameworks/native/jsruntime/src/js_timer.cpp",
-      "${ability_runtime_cross_platform_path}/frameworks/native/jsruntime/src/js_worker.cpp",
       "${ability_runtime_cross_platform_path}/frameworks/native/jsruntime/src/runtime.cpp",
       "${ability_runtime_cross_platform_path}/frameworks/native/jsruntime/src/cj_runtime.cpp",
     ]

@@ -41,10 +41,6 @@ ohos_shared_library("webview_napi") {
   sources = [
     "$target_gen_dir/protos/web_download.pb.cc",
     "$target_gen_dir/protos/web_download.pb.h",
-    "common/business_error.cpp",
-    "common/napi_parse_utils.cpp",
-    "common/napi_webview_native_module.cpp",
-    "common/web_errors.cpp",
     "webadsblockmanager/napi_web_adsblock_manager.cpp",
     "webasynccontroller/napi_web_async_controller.cpp",
     "webcookiemanager/napi_web_cookie_manager.cpp",

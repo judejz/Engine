@@ -26,7 +26,7 @@ if (is_arkui_x) {
       public_configs = [ "$ace_root:ace_config" ]
       include_dirs = drawable_napi_include
 
-      sources = [ "drawable_register.cpp" ]
+      sources = [ ]
       if (platform != "" && is_arkui_x) {
         deps = [ "//plugins/libs/napi:napi_$platform" ]
       }
@@ -60,7 +60,7 @@ if (is_arkui_x) {
   ohos_shared_library("drawabledescriptor") {
     configs = [ "$ace_root:ace_config" ]
 
-    sources = [ "drawable_register.cpp" ]
+    sources = [ ]
 
     deps = [
       "$ace_root/interfaces/inner_api/drawable_descriptor:drawable_descriptor",

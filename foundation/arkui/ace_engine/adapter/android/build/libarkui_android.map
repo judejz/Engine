@@ -19,7 +19,6 @@
 
       non-virtual?thunk?to?OHOS::Ace::Animator::~Animator*;
 
-
       OHOS::Ace::AceApplicationInfo::*;
       OHOS::Ace::AceEngine::*;
       OHOS::Ace::AceScopedTrace::*;
@@ -27,7 +26,6 @@
       OHOS::Ace::Animator::*;
       "OHOS::Ace::BaseId::BaseId()";
       OHOS::Ace::Color::*;
-      OHOS::Ace::CommonNapiUtils::*;
       OHOS::Ace::Container::*;
       OHOS::Ace::Curves::*;
       OHOS::Ace::Dimension::*;
@@ -38,7 +36,6 @@
       OHOS::Ace::JsonValue::*;
       OHOS::Ace::Localization::*;
       OHOS::Ace::LogWrapper::*;
-      OHOS::Ace::NapiAsyncEvnet::*;
       "OHOS::Ace::NG::AddPaddingToSize(OHOS::Ace::NG::PaddingPropertyT<float> const&, OHOS::Ace::NG::SizeT<float>&)";
       OHOS::Ace::NG::BoxLayoutAlgorithm::*;
       "OHOS::Ace::NG::CreateIdealSize(OHOS::Ace::NG::LayoutConstraintT<float> const&, OHOS::Ace::Axis, OHOS::Ace::NG::MeasureType)";
@@ -69,7 +66,6 @@
       OHOS::Ace::V2::QRCODE_ETS_TAG;
       OHOS::Ace::V2::RELATIVE_CONTAINER_ETS_TAG;
       OHOS::Ace::ViewAbstractModel::*;
-      OHOS::Media::PixelMapNapi::*;
       OHOS::Rosen::Drawing::Bitmap::*;
       OHOS::Rosen::Drawing::CoreCanvas::*;
       OHOS::Rosen::Drawing::Pen::*;
@@ -111,10 +107,6 @@
 
       JNI_OnLoad;
 
-      napi_*;
-      uv_*;
-
-
       "PrintLog(LogLevel, char const*, ...)";
 
       OHOS::Ace::Platform::JniEnvironment::*;
@@ -145,8 +137,6 @@
       cJSON_IsObject;
       cJSON_GetStringValue;
       cJSON_Print;
-      NativeModuleManager::*;
-      NativeEngine::*;
       SkBitmap::*;
       SkRGBA4f??SkAlphaType?3?::*;
       SkPaint::*;
@@ -158,26 +148,7 @@
       SkSVGDOM::*;
       SkDynamicMemoryWStream::*;
       SkMemoryStream::*;
-      WebPInitDecoderConfigInternal;
-      WebPINewDecoder;
-      WebPIUpdate;
-      WebPIDelete;
-      WebPFreeDecBuffer;
-      WebPIDecGetRGB;
-      WebPGetInfo;
       vtable?for?SkDynamicMemoryWStream;
-      WebPPictureInitInternal;
-      WebPPictureFree;
-      WebPConfigInitInternal;
-      WebPPictureImportRGB;
-      WebPPictureImportRGBA;
-      WebPPictureImportRGBX;
-      WebPEncode;
-      WebPNewInternal;
-      WebPMuxSetImage;
-      WebPMuxSetChunk;
-      WebPMuxAssemble;
-      WebPMuxDelete;
       SkData::*;
 
       OH_NativeXComponent_GetXComponentId;
@@ -423,7 +394,6 @@
       "LogPrint(LogLevel, char const*, __va_list_tag*)";
       ARKUI_X_Plugin_*;
       OHOS::Plugin::PluginUtilsInner::*;
-      OHOS::Plugin::PluginUtilsNApi::*;
 
       "OHOS::Ace::ToRSColor(OHOS::Ace::Color const&)";
       OHOS::Rosen::Drawing::Filter::*;
@@ -456,10 +426,6 @@
       "OHOS::IncludeTrailingPathDelimiter(std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char>> const&)";
       OHOS::Rosen::RSRenderServiceClient::*;
       OHOS::Rosen::DisplayInfo::*;
-      "OHOS::AbilityRuntime::GetNativePointerFromCallbackInfo(napi_env__*, napi_callback_info__*, char const*)";
-      "OHOS::AbilityRuntime::CreateJsError(napi_env__*, int, std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char>> const&)";
-      "OHOS::AbilityRuntime::CreateJsError(napi_env__*, int, std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> > const&)";
-      "OHOS::AbilityRuntime::BindNativeFunction(napi_env__*, napi_value__*, char const*, char const*, napi_value__* (*)(napi_env__*, napi_callback_info__*))";
       HiLogIsLoggable;
       OHOS::HiviewDFX::HiLog::*;
       OHOS::Media::ImageSource::*;
@@ -476,18 +442,8 @@
       "OHOS::Global::Resource::ResourceManagerImpl::GetResourcePaths()";
       "OHOS::Global::Resource::CreateResConfig()";
       "OHOS::Global::Resource::CreateResourceManager()";
-      OHOS::Ace::Napi::LayeredDrawableDescriptor::GetPixelMapFromJsonBuf;
       "GrAHardwareBufferImageGenerator::GrAHardwareBufferImageGenerator(SkImageInfo const&, AHardwareBuffer*, SkAlphaType, bool, unsigned int, GrSurfaceOrigin)";
-      vtable?for?OHOS::Ace::Napi::DrawableDescriptor;
-      "OHOS::Ace::Napi::LayeredDrawableDescriptor::GetForeground()";
-      "OHOS::Ace::Napi::LayeredDrawableDescriptor::GetBackground()";
-      "OHOS::Ace::Napi::LayeredDrawableDescriptor::getPixelMap()";
-      "OHOS::Ace::Napi::DrawableDescriptor::GetPixelMap()";
-      "OHOS::Ace::Napi::LayeredDrawableDescriptor::GetMask()";
-      "OHOS::Ace::Napi::LayeredDrawableDescriptor::GetStaticMaskClipPath()";
-      "OHOS::Ace::Napi::JsDrawableDescriptor::Export(napi_env__*, napi_value__*)";
       "OHOS::Ace::ResourceAdapterImpl::GetPixelMap(unsigned int)";
-      "OHOS::Ace::Napi::LayeredDrawableDescriptor::CreatePixelMap()";
       OHOS::Ace::InteractionImpl::*;
       OHOS::Ace::SystemProperties::extSurfaceEnabled_;
       OHOS::Ace::SystemProperties::layoutTraceEnable_;

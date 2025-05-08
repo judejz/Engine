@@ -36,19 +36,6 @@ config("task_interfaces_public_config") {
 
 ohos_source_set("task_napi") {
   sources = [
-    "src/async_call.cpp",
-    "src/complete_notify.cpp",
-    "src/fail_notify.cpp",
-    "src/header_notify.cpp",
-    "src/js_initialize.cpp",
-    "src/js_notify.cpp",
-    "src/js_ref_holder.cpp",
-    "src/js_task.cpp",
-    "src/napi_task.cpp",
-    "src/napi_utils.cpp",
-    "src/pause_notify.cpp",
-    "src/progress_notify.cpp",
-    "src/remove_notify.cpp",
   ]
 
   configs = [ ":task_interfaces_config" ]

@@ -38,26 +38,6 @@ ohos_shared_library("cert") {
   ]
 
   sources = [
-    "src/napi_cert_chain_validator.cpp",
-    "src/napi_cert_crl_collection.cpp",
-    "src/napi_cert_crl_common.cpp",
-    "src/napi_cert_extension.cpp",
-    "src/napi_cert_utils.cpp",
-    "src/napi_certificate_init.cpp",
-    "src/napi_common.cpp",
-    "src/napi_key.cpp",
-    "src/napi_object.cpp",
-    "src/napi_pub_key.cpp",
-    "src/napi_x509_cert_chain.cpp",
-    "src/napi_x509_cert_chain_validate_params.cpp",
-    "src/napi_x509_cert_chain_validate_result.cpp",
-    "src/napi_x509_cert_match_parameters.cpp",
-    "src/napi_x509_certificate.cpp",
-    "src/napi_x509_crl.cpp",
-    "src/napi_x509_crl_entry.cpp",
-    "src/napi_x509_crl_match_parameters.cpp",
-    "src/napi_x509_distinguished_name.cpp",
-    "src/napi_x509_trust_anchor.cpp",
   ]
 
   deps = [ "../../../core:certificate_framework_core" ]

@@ -23,7 +23,7 @@ template("napi_utils_static") {
 
     configs = [ "$ace_root/interfaces/napi/kits:ace_napi_config" ]
 
-    sources = [ "napi_utils.cpp" ]
+    sources = [ ]
     deps = []
     external_deps = []
     if (platform != "" && is_arkui_x) {

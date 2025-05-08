@@ -35,12 +35,6 @@ ohos_source_set("netstack_utils") {
 
   sources = [
     "$SUBSYSTEM_DIR/netstack/utils/common_utils/src/netstack_common_utils.cpp",
-    "$SUBSYSTEM_DIR/netstack/utils/napi_utils/src/base_context.cpp",
-    "$SUBSYSTEM_DIR/netstack/utils/napi_utils/src/event_listener.cpp",
-    "$SUBSYSTEM_DIR/netstack/utils/napi_utils/src/event_manager.cpp",
-    "$SUBSYSTEM_DIR/netstack/utils/napi_utils/src/module_template.cpp",
-    "$SUBSYSTEM_DIR/netstack/utils/napi_utils/src/secure_char.cpp",
-    "$SUBSYSTEM_DIR/netstack/utils/napi_utils/src/timing.cpp",
   ]
 
   if (current_os == "ios") {
@@ -48,7 +42,6 @@ ohos_source_set("netstack_utils") {
     frameworks = [ "Foundation.framework" ]
   } else {
     include_dirs += [ "//third_party/cJSON" ]
-    sources += [ "$SUBSYSTEM_DIR/netstack/utils/napi_utils/src/napi_utils.cpp" ]
   }
 
   deps = [

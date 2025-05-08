@@ -23,12 +23,6 @@ ohos_source_set("libhilognapi_src") {
     "//base/hiviewdfx/hilog/interfaces/js/kits/napi/src/hilog/include/context",
   ]
   sources = [
-    "src/common/napi/n_class.cpp",
-    "src/common/napi/n_func_arg.cpp",
-    "src/common/napi/n_val.cpp",
-    "src/hilog/module.cpp",
-    "src/hilog/src/hilog_napi.cpp",
-    "src/hilog/src/hilog_napi_base.cpp",
   ]
 
   external_deps = [
@@ -36,10 +30,8 @@ ohos_source_set("libhilognapi_src") {
     "node:node_header_notice",
   ]
   if (is_mingw || is_mac || is_linux) {
-    deps = [ "//foundation/arkui/napi:ace_napi" ]
   } else {
     deps = [ "../../../../interfaces/native/innerkits:libhilog" ]
-    external_deps += [ "napi:ace_napi" ]
   }
 
   cflags_cc = []

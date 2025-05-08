@@ -26,11 +26,6 @@ ohos_shared_library("ability_delegator") {
 
   sources = [
     "ability_monitor.cpp",
-    "js_ability_delegator.cpp",
-    "js_ability_delegator_registry.cpp",
-    "js_ability_delegator_utils.cpp",
-    "js_ability_monitor.cpp",
-    "native_module.cpp",
   ]
 
   configs = [
@@ -77,11 +72,6 @@ ohos_source_set("ability_delegator_source_set") {
 
   sources = [
     "ability_monitor.cpp",
-    "js_ability_delegator.cpp",
-    "js_ability_delegator_registry.cpp",
-    "js_ability_delegator_utils.cpp",
-    "js_ability_monitor.cpp",
-    "native_module.cpp",
   ]
 
   configs = [

@@ -36,8 +36,6 @@ std::unique_ptr<TestRunner> TestRunner::Create(const std::unique_ptr<AbilityRunt
     }
 
     switch (runtime->GetLanguage()) {
-        case AbilityRuntime::Runtime::Language::JS:
-            return RunnerRuntime::JsTestRunner::Create(runtime, args, bundleInfo, isFaJsModel);
         default:
             return std::make_unique<TestRunner>();
     }

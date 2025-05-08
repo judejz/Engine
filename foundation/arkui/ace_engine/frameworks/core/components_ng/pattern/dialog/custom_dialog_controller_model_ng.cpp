@@ -19,6 +19,29 @@
 #include "base/thread/task_executor.h"
 #include "core/common/container_scope.h"
 
+namespace OHOS::Ace {
+std::unique_ptr<CustomDialogControllerModel> CustomDialogControllerModel::instance_ = nullptr;
+std::mutex CustomDialogControllerModel::mutex_;
+CustomDialogControllerModel* CustomDialogControllerModel::GetInstance()
+{
+    if (!instance_) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (!instance_) {
+#ifdef NG_BUILD
+            instance_.reset(new NG::CustomDialogControllerModelNG());
+#else
+            if (Container::IsCurrentUseNewPipeline()) {
+                instance_.reset(new NG::CustomDialogControllerModelNG());
+            } else {
+                instance_.reset(new Framework::CustomDialogControllerModelImpl());
+            }
+#endif
+        }
+    }
+    return instance_.get();
+}
+} // namespace OHOS::Ace
+    
 namespace OHOS::Ace::NG {
 void CustomDialogControllerModelNG::SetOpenDialog(DialogProperties& dialogProperties,
     const WeakPtr<AceType>& controller, std::vector<WeakPtr<AceType>>& dialogs,

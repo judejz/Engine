@@ -16,9 +16,6 @@ import("//commonlibrary/ets_utils/ets_utils_config.gni")
 import("//foundation/arkui/ace_engine/ace_config.gni")
 
 process_sources = [
-  "js_childprocess.cpp",
-  "js_process.cpp",
-  "native_module_process.cpp",
 ]
 
 if (target_os == "ios" || (!is_arkui_x && host_os == "mac")) {

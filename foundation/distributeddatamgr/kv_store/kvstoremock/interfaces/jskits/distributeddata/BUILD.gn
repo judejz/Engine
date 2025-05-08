@@ -49,21 +49,7 @@ if (use_platform_win || use_platforn_mac) {
     cflags_cc = [ "-std=c++17" ]
     sources = [
       "../../../frameworks/innerkitsimpl/distributeddatafwk/src/kv_utils.cpp",
-      "../../../frameworks/jskitsimpl/distributeddata/src/js_util.cpp",
       "../../../interfaces/mock/log_print.cpp",
-      "//foundation/distributeddatamgr/kv_store/frameworks/jskitsimpl/distributeddata/src/entry_point.cpp",
-      "//foundation/distributeddatamgr/kv_store/frameworks/jskitsimpl/distributeddata/src/js_const_properties.cpp",
-      "//foundation/distributeddatamgr/kv_store/frameworks/jskitsimpl/distributeddata/src/js_device_kv_store.cpp",
-      "//foundation/distributeddatamgr/kv_store/frameworks/jskitsimpl/distributeddata/src/js_field_node.cpp",
-      "//foundation/distributeddatamgr/kv_store/frameworks/jskitsimpl/distributeddata/src/js_kv_manager.cpp",
-      "//foundation/distributeddatamgr/kv_store/frameworks/jskitsimpl/distributeddata/src/js_kv_store.cpp",
-      "//foundation/distributeddatamgr/kv_store/frameworks/jskitsimpl/distributeddata/src/js_kv_store_resultset.cpp",
-      "//foundation/distributeddatamgr/kv_store/frameworks/jskitsimpl/distributeddata/src/js_observer.cpp",
-      "//foundation/distributeddatamgr/kv_store/frameworks/jskitsimpl/distributeddata/src/js_query.cpp",
-      "//foundation/distributeddatamgr/kv_store/frameworks/jskitsimpl/distributeddata/src/js_schema.cpp",
-      "//foundation/distributeddatamgr/kv_store/frameworks/jskitsimpl/distributeddata/src/js_single_kv_store.cpp",
-      "//foundation/distributeddatamgr/kv_store/frameworks/jskitsimpl/distributeddata/src/napi_queue.cpp",
-      "//foundation/distributeddatamgr/kv_store/frameworks/jskitsimpl/distributeddata/src/uv_queue.cpp",
     ]
 
     deps = [

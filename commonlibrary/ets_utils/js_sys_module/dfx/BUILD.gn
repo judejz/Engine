@@ -25,7 +25,7 @@ ohos_shared_library("dfx") {
     "//third_party/icu/icu4c/source/common",
     "//third_party/node/src",
   ]
-  sources = [ "native_module_dfx.cpp" ]
+  sources = [ ]
   deps = [ "//third_party/icu/icu4c:shared_icuuc" ]
   external_deps = [ "napi:ace_napi" ]
   if (is_standard_system) {

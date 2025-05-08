@@ -27,7 +27,6 @@ namespace OHOS::Ace::Platform {
 
 void InitAceModule(void *runtime)
 {
-    Framework::JsiDeclarativeEngineInstance::PreloadAceModule(runtime);
 }
 
 void DeclarativeModulePreloader::Preload(NativeEngine &runtime)

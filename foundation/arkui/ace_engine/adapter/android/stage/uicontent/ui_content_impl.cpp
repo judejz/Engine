@@ -20,7 +20,6 @@
 #include "ability.h"
 #include "ability_context.h"
 #include "ability_info.h"
-#include "js_runtime_utils.h"
 #include "res_config.h"
 #include "resource_manager.h"
 #include "stage_asset_provider.h"
@@ -180,13 +179,6 @@ UIContentImpl::UIContentImpl(OHOS::AbilityRuntime::Platform::Context* context, N
         context_ = context->weak_from_this();
         return;
     }
-    const auto& obj = context->GetBindingObject();
-    auto ref = obj->Get<NativeReference>();
-    void* result = nullptr;
-    napi_unwrap(reinterpret_cast<napi_env>(runtime), ref->GetNapiValue(), &result);
-    auto weak = static_cast<std::weak_ptr<AbilityRuntime::Platform::Context>*>(result);
-    context_ = *weak;
-    LOGI("Create UIContentImpl successfully.");
 }
 
 void UIContentImpl::DestroyCallback() const
@@ -362,11 +354,7 @@ void UIContentImpl::CommonInitialize(OHOS::Rosen::Window* window, const std::str
     container->SetWindowId(window_->GetWindowId());
     container->SetInstanceName(info->name);
     container->SetHostClassName(info->name);
-    if (runtime_) {
-        LOGI("settings:setUsingSharedRuntime.");
-        container->GetSettings().SetUsingSharedRuntime(true);
-        container->SetSharedRuntime(runtime_);
-    } else if (isCJFrontend) {
+    if (isCJFrontend) {
         LOGI("settings:cj frontend set UsingSharedRuntime.");
         container->GetSettings().SetUsingSharedRuntime(true);
     } else {
@@ -429,19 +417,6 @@ void UIContentImpl::CommonInitialize(OHOS::Rosen::Window* window, const std::str
         if (pipeline && appInfo) {
             LOGI("SetMinPlatformVersion code is %{public}d", appInfo->apiCompatibleVersion);
             pipeline->SetMinPlatformVersion(appInfo->apiCompatibleVersion);
-        }
-    }
-
-    if (runtime_) {
-        auto nativeEngine = reinterpret_cast<NativeEngine*>(runtime_);
-        if (!storage) {
-            container->SetLocalStorage(nullptr, context->GetBindingObject()->Get<NativeReference>());
-        } else {
-            auto env = reinterpret_cast<napi_env>(nativeEngine);
-            napi_ref ref = nullptr;
-            napi_create_reference(env, storage, 1, &ref);
-            container->SetLocalStorage(
-                reinterpret_cast<NativeReference*>(ref), context->GetBindingObject()->Get<NativeReference>());
         }
     }
 }

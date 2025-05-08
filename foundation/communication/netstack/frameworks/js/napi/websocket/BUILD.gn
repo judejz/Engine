@@ -33,13 +33,6 @@ ohos_shared_library("websocket") {
   ]
 
   sources = [
-    "async_context/src/close_context.cpp",
-    "async_context/src/connect_context.cpp",
-    "async_context/src/send_context.cpp",
-    "async_work/src/websocket_async_work.cpp",
-    "constant/src/constant.cpp",
-    "websocket_exec/src/websocket_exec.cpp",
-    "websocket_module/src/websocket_module.cpp",
   ]
 
   defines = [ "OHOS_LIBWEBSOCKETS=1" ]

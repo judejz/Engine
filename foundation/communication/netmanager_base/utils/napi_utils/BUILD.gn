@@ -46,11 +46,6 @@ config("napi_utils_public_config") {
 
 ohos_shared_library("napi_utils") {
   sources = [
-    "src/base_context.cpp",
-    "src/event_listener.cpp",
-    "src/event_manager.cpp",
-    "src/module_template.cpp",
-    "src/napi_utils.cpp",
   ]
 
   configs = [ ":napi_utils_config" ]

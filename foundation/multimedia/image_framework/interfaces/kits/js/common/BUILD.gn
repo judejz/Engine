@@ -93,12 +93,6 @@ if (use_clang_ios) {
   ohos_source_set("image") {
     public_configs = [ ":image_external_config" ]
     sources = [
-      "$image_subsystem/frameworks/kits/js/common/image_pixel_map_napi_kits.cpp",
-      "//foundation/multimedia/image_framework/frameworks/kits/js/common/image_napi_utils.cpp",
-      "//foundation/multimedia/image_framework/frameworks/kits/js/common/image_packer_napi.cpp",
-      "//foundation/multimedia/image_framework/frameworks/kits/js/common/image_source_napi.cpp",
-      "//foundation/multimedia/image_framework/frameworks/kits/js/common/native_module_ohos_image.cpp",
-      "//foundation/multimedia/image_framework/frameworks/kits/js/common/pixel_map_napi.cpp",
     ]
 
     cflags = [ "-DIMAGE_DEBUG_FLAG" ]
@@ -209,23 +203,6 @@ if (use_clang_ios) {
     sources = [
       "$image_subsystem/frameworks/innerkitsimpl/accessor/src/buffer_metadata_stream.cpp",
       "$image_subsystem/frameworks/innerkitsimpl/accessor/src/exif_metadata_formatter.cpp",
-      "$image_subsystem/frameworks/kits/js/common/image_format_convert_mdk_kits.cpp",
-      "$image_subsystem/frameworks/kits/js/common/image_mdk_kits.cpp",
-      "$image_subsystem/frameworks/kits/js/common/image_packer_mdk_kits.cpp",
-      "$image_subsystem/frameworks/kits/js/common/image_pixel_map_napi_kits.cpp",
-      "$image_subsystem/frameworks/kits/js/common/image_receiver_mdk_kits.cpp",
-      "$image_subsystem/frameworks/kits/js/common/image_source_mdk_kits.cpp",
-      "${image_subsystem}/frameworks/kits/js/common/sendable/sendable_image_napi.cpp",
-      "${image_subsystem}/frameworks/kits/js/common/sendable/sendable_image_receiver_napi.cpp",
-      "${image_subsystem}/frameworks/kits/js/common/sendable/sendable_image_source_napi.cpp",
-      "${image_subsystem}/frameworks/kits/js/common/sendable/sendable_pixel_map_napi.cpp",
-      "//foundation/multimedia/image_framework/frameworks/kits/js/common/image_creator_napi.cpp",
-      "//foundation/multimedia/image_framework/frameworks/kits/js/common/image_napi.cpp",
-      "//foundation/multimedia/image_framework/frameworks/kits/js/common/image_napi_utils.cpp",
-      "//foundation/multimedia/image_framework/frameworks/kits/js/common/image_packer_napi.cpp",
-      "//foundation/multimedia/image_framework/frameworks/kits/js/common/image_receiver_napi.cpp",
-      "//foundation/multimedia/image_framework/frameworks/kits/js/common/image_source_napi.cpp",
-      "//foundation/multimedia/image_framework/frameworks/kits/js/common/pixel_map_napi.cpp",
     ]
 
     cflags = [
@@ -305,11 +282,6 @@ if (use_clang_ios) {
     ohos_shared_library("multimedia_image") {
       public_configs = [ ":image_external_config" ]
       sources = [
-        "$image_subsystem/frameworks/kits/js/common/image_packer_napi.cpp",
-        "$image_subsystem/frameworks/kits/js/common/image_source_napi.cpp",
-        "$image_subsystem/frameworks/kits/js/common/native_module_ohos_image.cpp",
-        "$image_subsystem/frameworks/kits/js/common/pixel_map_napi.cpp",
-        "$image_subsystem/kits/js/common/image_napi_utils.cpp",
       ]
 
       cflags = [ "-DIMAGE_DEBUG_FLAG" ]

@@ -51,11 +51,6 @@ ohos_source_set("resmgr_napi_core") {
   ]
 
   sources = [
-    "src/resource_manager_addon.cpp",
-    "src/resource_manager_napi_async_impl.cpp",
-    "src/resource_manager_napi_context.cpp",
-    "src/resource_manager_napi_sync_impl.cpp",
-    "src/resource_manager_napi_utils.cpp",
   ]
 
   configs = [ ":resmgr_napi_core_public_config" ]

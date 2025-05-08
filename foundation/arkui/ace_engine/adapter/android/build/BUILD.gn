@@ -32,16 +32,6 @@ ohos_shared_library("libarkui_android") {
     "//foundation/appframework/icu_data:static_icudata",
     "//plugins/interfaces/native:ace_plugin_util_inner_android",
   ]
-  if (defined(ark_engine)) {
-    deps += [
-      "//arkcompiler/runtime_core/libpandabase:libarkbase_static",
-      "//arkcompiler/runtime_core/libpandafile:libarkfile_static",
-
-      # for enable debugger
-      # "//arkcompiler/toolchain/inspector:ark_debugger_static",
-      # "//arkcompiler/toolchain/tooling:libark_ecma_debugger_set",
-    ]
-  }
   public_configs = [ "//foundation/arkui/napi:ace_napi_config" ]
 
   version_script = "libarkui_android.map"

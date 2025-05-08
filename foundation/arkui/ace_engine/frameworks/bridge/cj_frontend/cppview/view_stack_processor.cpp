@@ -17,7 +17,33 @@
 
 #include "base/geometry/dimension.h"
 #include "bridge/common/utils/utils.h"
-#include "core/components_ng/base/view_stack_model.h"
+#include "core/components_ng/base/view_stack_model_ng.h"
+
+namespace OHOS::Ace {
+
+std::unique_ptr<ViewStackModel> ViewStackModel::instance_ = nullptr;
+std::mutex ViewStackModel::mutex_;
+
+ViewStackModel* ViewStackModel::GetInstance()
+{
+    if (!instance_) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (!instance_) {
+#ifdef NG_BUILD
+            instance_.reset(new NG::ViewStackModelNG());
+#else
+            if (Container::IsCurrentUseNewPipeline()) {
+                instance_.reset(new NG::ViewStackModelNG());
+            } else {
+                instance_.reset(new Framework::ViewStackModelImpl());
+            }
+#endif
+        }
+    }
+    return instance_.get();
+}
+
+} // namespace OHOS::Ace
 
 namespace OHOS::Ace::Framework {
 void CJViewStackProcessor::StartGetAccessRecordingFor(int32_t elmtId)

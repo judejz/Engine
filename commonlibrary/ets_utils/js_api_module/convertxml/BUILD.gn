@@ -104,8 +104,6 @@ ohos_source_set("convertxml_static") {
   ]
 
   sources = [
-    "js_convertxml.cpp",
-    "native_module_convertxml.cpp",
   ]
 
   deps = [

@@ -20,9 +20,6 @@ base_include = [
 ]
 
 base_sources = [
-  "${preferences_napi_path}/sendable_preferences/src/entry_point.cpp",
-  "${preferences_napi_path}/sendable_preferences/src/napi_preferences.cpp",
-  "${preferences_napi_path}/sendable_preferences/src/napi_preferences_helper.cpp",
 ]
 
 if (is_ohos) {

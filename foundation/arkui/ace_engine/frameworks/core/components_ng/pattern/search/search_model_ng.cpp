@@ -35,6 +35,32 @@
 #include "core/components_ng/pattern/divider/divider_layout_property.h"
 #include "core/components_ng/pattern/divider/divider_render_property.h"
 
+namespace OHOS::Ace {
+
+std::unique_ptr<SearchModel> SearchModel::instance_ = nullptr;
+std::mutex SearchModel::mutex_;
+
+SearchModel* SearchModel::GetInstance()
+{
+    if (!instance_) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (!instance_) {
+#ifdef NG_BUILD
+            instance_.reset(new NG::SearchModelNG());
+#else
+            if (Container::IsCurrentUseNewPipeline()) {
+                instance_.reset(new NG::SearchModelNG());
+            } else {
+                instance_.reset(new Framework::SearchModelImpl());
+            }
+#endif
+        }
+    }
+    return instance_.get();
+}
+
+} // namespace OHOS::Ace
+    
 namespace OHOS::Ace::NG {
 namespace {
 constexpr int32_t TEXTFIELD_INDEX = 0;

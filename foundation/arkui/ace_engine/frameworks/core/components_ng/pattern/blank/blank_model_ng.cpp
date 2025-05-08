@@ -28,6 +28,30 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline/base/element_register.h"
 
+namespace OHOS::Ace {
+std::unique_ptr<BlankModel> BlankModel::instance_ = nullptr;
+std::mutex BlankModel::mutex_;
+
+BlankModel* BlankModel::GetInstance()
+{
+    if (!instance_) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (!instance_) {
+#ifdef NG_BUILD
+            instance_.reset(new NG::BlankModelNG());
+#else
+            if (Container::IsCurrentUseNewPipeline()) {
+                instance_.reset(new NG::BlankModelNG());
+            } else {
+                instance_.reset(new Framework::BlankModelImpl());
+            }
+#endif
+        }
+    }
+    return instance_.get();
+}
+} // namespace OHOS::Ace
+    
 namespace OHOS::Ace::NG {
 void BlankModelNG::Create()
 {

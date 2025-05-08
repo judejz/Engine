@@ -70,20 +70,11 @@ template("window_manager_napi") {
     }
 
     sources = [
-      "${window_manager_napi_path}/kits/napi/window_runtime/window_manager_napi/js_window_manager.cpp",
-      "${window_manager_napi_path}/kits/napi/window_runtime/window_napi/color_parser.cpp",
-      "${window_manager_napi_path}/kits/napi/window_runtime/window_napi/js_window.cpp",
-      "${window_manager_napi_path}/kits/napi/window_runtime/window_napi/js_window_listener.cpp",
-      "${window_manager_napi_path}/kits/napi/window_runtime/window_napi/js_window_register_manager.cpp",
-      "${window_manager_napi_path}/kits/napi/window_runtime/window_napi/js_window_utils.cpp",
-      "${window_manager_napi_path}/kits/napi/window_runtime/window_stage_napi/js_window_stage.cpp",
       "${window_manager_napi_path}/kits/cj/window_runtime/window_ffi.cpp",
       "${window_manager_napi_path}/kits/cj/window_runtime/window_stage_impl.cpp",
     ]
 
-    deps = [ "//foundation/arkui/napi:ace_napi" ]
-    deps += [ "//foundation/arkui/napi:cj_bind_native" ]
-    deps += [ "//foundation/graphic/graphic_2d/rosen/modules/render_service_client:librender_service_client_static" ]
+    deps = [ "//foundation/graphic/graphic_2d/rosen/modules/render_service_client:librender_service_client_static" ]
   }
 }
 

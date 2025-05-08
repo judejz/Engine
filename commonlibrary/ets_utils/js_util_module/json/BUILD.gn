@@ -71,7 +71,7 @@ gen_obj("json_abc") {
   snapshot_dep = [ ":gen_json_abc" ]
 }
 
-json_sources = [ "native_module_json.cpp" ]
+json_sources = [ ]
 
 ohos_shared_library("json") {
   branch_protector_ret = "pac_ret"

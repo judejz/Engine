@@ -24,8 +24,6 @@ if (is_arkui_x) {
     ]
     include_dirs += emitter_include
     sources = [
-      "src/events_emitter.cpp",
-      "src/init.cpp",
     ]
   }
 } else {

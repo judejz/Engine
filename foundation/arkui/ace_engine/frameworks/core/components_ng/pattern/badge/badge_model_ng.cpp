@@ -25,6 +25,30 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline/pipeline_base.h"
 
+namespace OHOS::Ace {
+std::unique_ptr<BadgeModel> BadgeModel::instance_ = nullptr;
+std::mutex BadgeModel::mutex_;
+
+BadgeModel* BadgeModel::GetInstance()
+{
+    if (!instance_) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (!instance_) {
+#ifdef NG_BUILD
+            instance_.reset(new NG::BadgeModelNG());
+#else
+            if (Container::IsCurrentUseNewPipeline()) {
+                instance_.reset(new NG::BadgeModelNG());
+            } else {
+                instance_.reset(new Framework::BadgeModelImpl());
+            }
+#endif
+        }
+    }
+    return instance_.get();
+}
+} // namespace OHOS::Ace
+    
 namespace OHOS::Ace::NG {
 void BadgeModelNG::Create(BadgeParameters& badgeParameters)
 {

@@ -204,9 +204,6 @@ ohos_static_library("udmf_js_common") {
     debug = false
   }
   sources = [
-    "${udmf_framework_path}/jskitsimpl/common/napi_data_utils.cpp",
-    "${udmf_framework_path}/jskitsimpl/common/napi_error_utils.cpp",
-    "${udmf_framework_path}/jskitsimpl/common/napi_queue.cpp",
   ]
 
   ldflags = [ "-Wl,--exclude-libs=ALL" ]

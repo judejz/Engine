@@ -37,9 +37,6 @@ if (current_os == "ohos") {
   ohos_shared_library("color_space_object_convertor") {
     public_configs = [ ":color_space_object_convertor_public_config" ]
     sources = [
-      "color_space_object_convertor/color_space_object_convertor.cpp",
-      "color_space_object_convertor/js_color_space.cpp",
-      "color_space_object_convertor/js_color_space_utils.cpp",
     ]
 
     configs = [
@@ -64,9 +61,6 @@ if (current_os == "ohos") {
 } else {
   ohos_source_set("color_space_object_convertor") {
     sources = [
-      "color_space_object_convertor/color_space_object_convertor.cpp",
-      "color_space_object_convertor/js_color_space.cpp",
-      "color_space_object_convertor/js_color_space_utils.cpp",
     ]
 
     include_dirs = [ "$hilog_root/interfaces/native/innerkits/include" ]
@@ -99,8 +93,6 @@ template("colorspacemanager_napi_source_set") {
 
   ohos_source_set(target_name) {
     sources = [
-      "colorspacemanager_napi/color_space_manager_module.cpp",
-      "colorspacemanager_napi/js_color_space_manager.cpp",
     ]
 
     configs = [

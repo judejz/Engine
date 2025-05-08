@@ -43,14 +43,6 @@ if (is_ohos) {
     ]
 
     sources = [
-      "${preferences_napi_path}/common/src/js_ability.cpp",
-      "${preferences_napi_path}/common/src/js_common_utils.cpp",
-      "${preferences_napi_path}/common/src/js_observer.cpp",
-      "${preferences_napi_path}/common/src/js_sendable_utils.cpp",
-      "${preferences_napi_path}/common/src/napi_async_call.cpp",
-      "${preferences_napi_path}/common/src/napi_preferences_error.cpp",
-      "${preferences_napi_path}/common/src/napi_preferences_observer.cpp",
-      "${preferences_napi_path}/common/src/uv_queue.cpp",
     ]
     configs = [ ":common_config" ]
     public_configs = [ ":common_public_config" ]

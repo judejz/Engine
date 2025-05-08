@@ -202,35 +202,6 @@ void JsDragEvent::SetData(const JSCallbackInfo& args)
 
 void JsDragEvent::GetData(const JSCallbackInfo& args)
 {
-    auto dragData = dragEvent_->GetData();
-    if (!dragEvent_->IsGetDataSuccess()) {
-        TAG_LOGI(AceLogTag::ACE_DRAG, "UDMF GetData failed in first attempt");
-        std::string udKey = dragEvent_->GetUdKey();
-        if (udKey.empty()) {
-            args.SetReturnValue(JSVal::Undefined());
-            return;
-        }
-        int ret = UdmfClient::GetInstance()->GetData(dragData, udKey);
-        if (ret != 0) {
-            TAG_LOGW(AceLogTag::ACE_DRAG, "UDMF GetData failed: %{public}d", ret);
-            auto engine = EngineHelper::GetCurrentEngine();
-            if (!engine) {
-                args.SetReturnValue(JSVal::Undefined());
-                return;
-            }
-            auto errorInfo = UdmfClient::GetInstance()->GetErrorInfo(ret);
-            NapiThrow(engine, errorInfo.first, errorInfo.second);
-            return;
-        } else {
-            dragEvent_->SetData(dragData);
-            dragEvent_->SetIsGetDataSuccess(true);
-        }
-    }
-    CHECK_NULL_VOID(dragData);
-    napi_value nativeValue = UdmfClient::GetInstance()->TransformUdmfUnifiedData(dragData);
-    CHECK_NULL_VOID(nativeValue);
-    auto jsValue = JsConverter::ConvertNapiValueToJsVal(nativeValue);
-    args.SetReturnValue(jsValue);
 }
 
 void JsDragEvent::GetSummary(const JSCallbackInfo& args)
@@ -300,12 +271,6 @@ void JsDragEvent::SetDragInfo(const JSCallbackInfo& args)
 
 void JsDragEvent::GetDragInfo(const JSCallbackInfo& args)
 {
-    auto dragData = dragEvent_->GetDragInfo();
-    CHECK_NULL_VOID(dragData);
-    napi_value nativeValue = UdmfClient::GetInstance()->TransformUdmfUnifiedData(dragData);
-    CHECK_NULL_VOID(nativeValue);
-    auto jsValue = JsConverter::ConvertNapiValueToJsVal(nativeValue);
-    args.SetReturnValue(jsValue);
 }
 
 OHOS::Ace::DragBehavior convertDragBehavior(int32_t dragBehavior)
