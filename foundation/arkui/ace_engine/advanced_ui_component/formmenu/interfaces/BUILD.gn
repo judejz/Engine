@@ -11,48 +11,48 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import("//arkcompiler/ets_frontend/es2panda/es2abc_config.gni")
+# import("//arkcompiler/ets_frontend/es2panda/es2abc_config.gni")
 import("//build/ohos.gni")
 import("//foundation/arkui/ace_engine/ace_config.gni")
 import("//foundation/arkui/ace_engine/adapter/preview/build/config.gni")
 import("//foundation/arkui/ace_engine/build/ace_gen_obj.gni")
 
-es2abc_gen_abc("gen_formmenu_abc") {
-  src_js = rebase_path("formmenu.js")
-  dst_file = rebase_path(target_out_dir + "/formmenu.abc")
-  in_puts = [ "formmenu.js" ]
-  out_puts = [ target_out_dir + "/formmenu.abc" ]
-  extra_args = [ "--module" ]
-}
-
-gen_js_obj("formmenu_abc") {
-  input =
-      get_label_info(":gen_formmenu_abc", "target_out_dir") + "/formmenu.abc"
-  output = target_out_dir + "/formmenu_abc.o"
-  dep = ":gen_formmenu_abc"
-}
-
-es2abc_gen_abc("gen_formmenu_abc_preview") {
-  src_js = rebase_path("formmenu_preview.js")
-  dst_file = rebase_path(target_out_dir + "/formmenu_preview.abc")
-  in_puts = [ "formmenu_preview.js" ]
-  out_puts = [ target_out_dir + "/formmenu_preview.abc" ]
-  extra_args = [ "--module" ]
-}
-
-gen_obj("formmenu_abc_preview") {
-  input = get_label_info(":gen_formmenu_abc_preview", "target_out_dir") +
-          "/formmenu_preview.abc"
-  output = target_out_dir + "/formmenu_abc_preview.c"
-  snapshot_dep = [ ":gen_formmenu_abc_preview" ]
-}
+# es2abc_gen_abc("gen_formmenu_abc") {
+#   src_js = rebase_path("formmenu.js")
+#   dst_file = rebase_path(target_out_dir + "/formmenu.abc")
+#   in_puts = [ "formmenu.js" ]
+#   out_puts = [ target_out_dir + "/formmenu.abc" ]
+#   extra_args = [ "--module" ]
+# }
+# 
+# gen_js_obj("formmenu_abc") {
+#   input =
+#       get_label_info(":gen_formmenu_abc", "target_out_dir") + "/formmenu.abc"
+#   output = target_out_dir + "/formmenu_abc.o"
+#   dep = ":gen_formmenu_abc"
+# }
+# 
+# es2abc_gen_abc("gen_formmenu_abc_preview") {
+#   src_js = rebase_path("formmenu_preview.js")
+#   dst_file = rebase_path(target_out_dir + "/formmenu_preview.abc")
+#   in_puts = [ "formmenu_preview.js" ]
+#   out_puts = [ target_out_dir + "/formmenu_preview.abc" ]
+#   extra_args = [ "--module" ]
+# }
+# 
+# gen_obj("formmenu_abc_preview") {
+#   input = get_label_info(":gen_formmenu_abc_preview", "target_out_dir") +
+#           "/formmenu_preview.abc"
+#   output = target_out_dir + "/formmenu_abc_preview.c"
+#   snapshot_dep = [ ":gen_formmenu_abc_preview" ]
+# }
 
 ohos_shared_library("formmenu") {
   if (use_mingw_win || use_mac || use_linux) {
-    deps = [ ":gen_obj_src_formmenu_abc_preview" ]
+    # deps = [ ":gen_obj_src_formmenu_abc_preview" ]
     sources = [ "formmenu_preview.cpp" ]
   } else {
-    deps = [ ":formmenu_abc" ]
+    # deps = [ ":formmenu_abc" ]
     sources = [ "formmenu.cpp" ]
   }
 

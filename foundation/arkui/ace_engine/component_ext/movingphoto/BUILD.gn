@@ -11,7 +11,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import("//arkcompiler/ets_frontend/es2panda/es2abc_config.gni")
+# import("//arkcompiler/ets_frontend/es2panda/es2abc_config.gni")
 import("//build/ohos.gni")
 import("//foundation/arkui/ace_engine/ace_config.gni")
 import("//foundation/arkui/ace_engine/build/ace_gen_obj.gni")
@@ -20,26 +20,26 @@ component_ext_path = "${ace_root}/component_ext"
 
 additional_include_dirs = [ "${ace_root}" ]
 
-es2abc_gen_abc("gen_multimedia_movingphotoview_abc") {
-  src_js = rebase_path("multimedia_movingphotoview.js")
-  dst_file = rebase_path(target_out_dir + "/multimedia_movingphotoview.abc")
-  in_puts = [ "multimedia_movingphotoview.js" ]
-  out_puts = [ target_out_dir + "/multimedia_movingphotoview.abc" ]
-  extra_args = [ "--module" ]
-}
-
-gen_obj("multimedia_movingphotoview_js") {
-  input = "multimedia_movingphotoview.js"
-  output = target_out_dir + "/multimedia_movingphotoview.o"
-  snapshot_dep = []
-}
-
-gen_obj("multimedia_movingphotoview_abc") {
-  input = get_label_info(":gen_multimedia_movingphotoview_abc",
-                         "target_out_dir") + "/multimedia_movingphotoview.abc"
-  output = target_out_dir + "multimedia_movingphotoview_abc.o"
-  snapshot_dep = [ ":gen_multimedia_movingphotoview_abc" ]
-}
+# es2abc_gen_abc("gen_multimedia_movingphotoview_abc") {
+#   src_js = rebase_path("multimedia_movingphotoview.js")
+#   dst_file = rebase_path(target_out_dir + "/multimedia_movingphotoview.abc")
+#   in_puts = [ "multimedia_movingphotoview.js" ]
+#   out_puts = [ target_out_dir + "/multimedia_movingphotoview.abc" ]
+#   extra_args = [ "--module" ]
+# }
+# 
+# gen_obj("multimedia_movingphotoview_js") {
+#   input = "multimedia_movingphotoview.js"
+#   output = target_out_dir + "/multimedia_movingphotoview.o"
+#   snapshot_dep = []
+# }
+# 
+# gen_obj("multimedia_movingphotoview_abc") {
+#   input = get_label_info(":gen_multimedia_movingphotoview_abc",
+#                          "target_out_dir") + "/multimedia_movingphotoview.abc"
+#   output = target_out_dir + "multimedia_movingphotoview_abc.o"
+#   snapshot_dep = [ ":gen_multimedia_movingphotoview_abc" ]
+# }
 
 ohos_shared_library("movingphotoview") {
   defines = [ "USE_ARK_ENGINE" ]
@@ -60,8 +60,8 @@ ohos_shared_library("movingphotoview") {
   include_dirs += additional_include_dirs
 
   deps = [
-    ":gen_obj_src_multimedia_movingphotoview_abc",
-    ":gen_obj_src_multimedia_movingphotoview_js",
+    # ":gen_obj_src_multimedia_movingphotoview_abc",
+    # ":gen_obj_src_multimedia_movingphotoview_js",
     "$ace_root/build:libace_compatible",
     "$ace_root/interfaces/inner_api/ace:ace_uicontent",
     "$ace_root/interfaces/napi/kits/plugincomponent:plugincomponent",

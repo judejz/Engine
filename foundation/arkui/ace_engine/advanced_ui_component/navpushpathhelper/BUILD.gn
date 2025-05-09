@@ -11,33 +11,33 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import("//arkcompiler/ets_frontend/es2panda/es2abc_config.gni")
+# import("//arkcompiler/ets_frontend/es2panda/es2abc_config.gni")
 import("//build/ohos.gni")
 import("//foundation/arkui/ace_engine/ace_config.gni")
 import("//foundation/arkui/ace_engine/adapter/preview/build/config.gni")
 import("//foundation/arkui/ace_engine/build/ace_gen_obj.gni")
 
-es2abc_gen_abc("gen_navpushpathhelper_abc") {
-  src_js = rebase_path("navpushpathhelper.js")
-  dst_file = rebase_path(target_out_dir + "/navpushpathhelper.abc")
-  in_puts = [ "navpushpathhelper.js" ]
-  out_puts = [ target_out_dir + "/navpushpathhelper.abc" ]
-  extra_args = [ "--module" ]
-}
-
-gen_js_obj("navpushpathhelper_abc") {
-  input = get_label_info(":gen_navpushpathhelper_abc", "target_out_dir") +
-          "/navpushpathhelper.abc"
-  output = target_out_dir + "/navpushpathhelper_abc.o"
-  dep = ":gen_navpushpathhelper_abc"
-}
-
-gen_obj("navpushpathhelper_abc_preview") {
-  input = get_label_info(":gen_navpushpathhelper_abc", "target_out_dir") +
-          "/navpushpathhelper.abc"
-  output = target_out_dir + "/navpushpathhelper_abc.c"
-  snapshot_dep = [ ":gen_navpushpathhelper_abc" ]
-}
+# es2abc_gen_abc("gen_navpushpathhelper_abc") {
+#   src_js = rebase_path("navpushpathhelper.js")
+#   dst_file = rebase_path(target_out_dir + "/navpushpathhelper.abc")
+#   in_puts = [ "navpushpathhelper.js" ]
+#   out_puts = [ target_out_dir + "/navpushpathhelper.abc" ]
+#   extra_args = [ "--module" ]
+# }
+# 
+# gen_js_obj("navpushpathhelper_abc") {
+#   input = get_label_info(":gen_navpushpathhelper_abc", "target_out_dir") +
+#           "/navpushpathhelper.abc"
+#   output = target_out_dir + "/navpushpathhelper_abc.o"
+#   dep = ":gen_navpushpathhelper_abc"
+# }
+# 
+# gen_obj("navpushpathhelper_abc_preview") {
+#   input = get_label_info(":gen_navpushpathhelper_abc", "target_out_dir") +
+#           "/navpushpathhelper.abc"
+#   output = target_out_dir + "/navpushpathhelper_abc.c"
+#   snapshot_dep = [ ":gen_navpushpathhelper_abc" ]
+# }
 
 additional_include_dirs = [ "${ace_root}" ]
 
@@ -48,15 +48,15 @@ ohos_shared_library("navpushpathhelper") {
     "src/navpushpathhelper.cpp",
   ]
 
-  if (use_mingw_win || use_mac || use_linux) {
-    deps = [ ":gen_obj_src_navpushpathhelper_abc_preview" ]
-  } else {
-    deps = [ ":navpushpathhelper_abc" ]
-  }
+  # if (use_mingw_win || use_mac || use_linux) {
+  #   deps = [ ":gen_obj_src_navpushpathhelper_abc_preview" ]
+  # } else {
+  #   deps = [ ":navpushpathhelper_abc" ]
+  # }
 
   include_dirs = additional_include_dirs
   include_dirs += [ "${ace_root}/frameworks" ]
-  deps += [ "$ace_root/build:libace_compatible" ]
+  deps = [ "$ace_root/build:libace_compatible" ]
 
   external_deps = [
     "ability_base:want",

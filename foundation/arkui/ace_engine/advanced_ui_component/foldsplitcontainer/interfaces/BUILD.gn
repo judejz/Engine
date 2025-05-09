@@ -11,41 +11,41 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import("//arkcompiler/ets_frontend/es2panda/es2abc_config.gni")
+# import("//arkcompiler/ets_frontend/es2panda/es2abc_config.gni")
 import("//build/ohos.gni")
 import("//foundation/arkui/ace_engine/ace_config.gni")
 import("//foundation/arkui/ace_engine/adapter/preview/build/config.gni")
 import("//foundation/arkui/ace_engine/build/ace_gen_obj.gni")
 
-es2abc_gen_abc("gen_foldsplitcontainer_abc") {
-  src_js = rebase_path("foldsplitcontainer.js")
-  dst_file = rebase_path(target_out_dir + "/foldsplitcontainer.abc")
-  in_puts = [ "foldsplitcontainer.js" ]
-  out_puts = [ target_out_dir + "/foldsplitcontainer.abc" ]
-  extra_args = [ "--module" ]
-}
-
-gen_js_obj("foldsplitcontainer_abc") {
-  input = get_label_info(":gen_foldsplitcontainer_abc", "target_out_dir") +
-          "/foldsplitcontainer.abc"
-  output = target_out_dir + "/foldsplitcontainer_abc.o"
-  dep = ":gen_foldsplitcontainer_abc"
-}
-
-gen_obj("foldsplitcontainer_abc_preview") {
-  input = get_label_info(":gen_foldsplitcontainer_abc", "target_out_dir") +
-          "/foldsplitcontainer.abc"
-  output = target_out_dir + "/foldsplitcontainer_abc.c"
-  snapshot_dep = [ ":gen_foldsplitcontainer_abc" ]
-}
+# es2abc_gen_abc("gen_foldsplitcontainer_abc") {
+#   src_js = rebase_path("foldsplitcontainer.js")
+#   dst_file = rebase_path(target_out_dir + "/foldsplitcontainer.abc")
+#   in_puts = [ "foldsplitcontainer.js" ]
+#   out_puts = [ target_out_dir + "/foldsplitcontainer.abc" ]
+#   extra_args = [ "--module" ]
+# }
+# 
+# gen_js_obj("foldsplitcontainer_abc") {
+#   input = get_label_info(":gen_foldsplitcontainer_abc", "target_out_dir") +
+#           "/foldsplitcontainer.abc"
+#   output = target_out_dir + "/foldsplitcontainer_abc.o"
+#   dep = ":gen_foldsplitcontainer_abc"
+# }
+# 
+# gen_obj("foldsplitcontainer_abc_preview") {
+#   input = get_label_info(":gen_foldsplitcontainer_abc", "target_out_dir") +
+#           "/foldsplitcontainer.abc"
+#   output = target_out_dir + "/foldsplitcontainer_abc.c"
+#   snapshot_dep = [ ":gen_foldsplitcontainer_abc" ]
+# }
 
 ohos_shared_library("foldsplitcontainer") {
   sources = [ "foldsplitcontainer.cpp" ]
-  if (use_mingw_win || use_mac || use_linux) {
-    deps = [ ":gen_obj_src_foldsplitcontainer_abc_preview" ]
-  } else {
-    deps = [ ":foldsplitcontainer_abc" ]
-  }
+  # if (use_mingw_win || use_mac || use_linux) {
+  #   deps = [ ":gen_obj_src_foldsplitcontainer_abc_preview" ]
+  # } else {
+  #   deps = [ ":foldsplitcontainer_abc" ]
+  # }
 
   external_deps = [
     "hilog:libhilog",

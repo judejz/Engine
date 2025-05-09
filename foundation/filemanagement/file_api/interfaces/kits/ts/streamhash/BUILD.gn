@@ -11,7 +11,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import("//arkcompiler/ets_frontend/es2panda/es2abc_config.gni")
+# import("//arkcompiler/ets_frontend/es2panda/es2abc_config.gni")
 import("//foundation/filemanagement/file_api/file_api.gni")
 import("//foundation/filemanagement/file_api/interfaces/kits/ts/gen_obj.gni")
 
@@ -37,39 +37,39 @@ action("build_streamhash_js") {
 }
 
 # compile .js to .abc.
-es2abc_gen_abc("gen_streamhash_abc") {
-  extra_visibility = [ ":*" ]
-  src_js = rebase_path(target_out_dir + "/streamhash.js")
-  dst_file = rebase_path(target_out_dir + "/streamhash.abc")
-  in_puts = [ target_out_dir + "/streamhash.js" ]
-  out_puts = [ target_out_dir + "/streamhash.abc" ]
-  extra_args = [ "--module" ]
-  extra_dependencies = [ ":build_streamhash_js" ]
-}
-
-abc_output_path = get_label_info(":streamhash_abc", "target_out_dir")
-
-gen_obj("streamhash_js") {
-  input = "$target_out_dir/streamhash.js"
-  if (use_mac || use_mingw_win || use_ios || use_linux) {
-    stream_js_obj_path = abc_output_path + "/streamhash.c"
-  } else {
-    stream_js_obj_path = abc_output_path + "/streamhash.o"
-  }
-  output = stream_js_obj_path
-  snapshot_dep = [ ":build_streamhash_js" ]
-}
-
-gen_obj("streamhash_abc") {
-  input = "$target_out_dir/streamhash.abc"
-  if (use_mac || use_mingw_win || use_ios || use_linux) {
-    stream_js_obj_path = abc_output_path + "/streamhash_abc.c"
-  } else {
-    stream_js_obj_path = abc_output_path + "/streamhash_abc.o"
-  }
-  output = stream_js_obj_path
-  snapshot_dep = [ ":gen_streamhash_abc" ]
-}
+# es2abc_gen_abc("gen_streamhash_abc") {
+#   extra_visibility = [ ":*" ]
+#   src_js = rebase_path(target_out_dir + "/streamhash.js")
+#   dst_file = rebase_path(target_out_dir + "/streamhash.abc")
+#   in_puts = [ target_out_dir + "/streamhash.js" ]
+#   out_puts = [ target_out_dir + "/streamhash.abc" ]
+#   extra_args = [ "--module" ]
+#   extra_dependencies = [ ":build_streamhash_js" ]
+# }
+# 
+# abc_output_path = get_label_info(":streamhash_abc", "target_out_dir")
+# 
+# gen_obj("streamhash_js") {
+#   input = "$target_out_dir/streamhash.js"
+#   if (use_mac || use_mingw_win || use_ios || use_linux) {
+#     stream_js_obj_path = abc_output_path + "/streamhash.c"
+#   } else {
+#     stream_js_obj_path = abc_output_path + "/streamhash.o"
+#   }
+#   output = stream_js_obj_path
+#   snapshot_dep = [ ":build_streamhash_js" ]
+# }
+# 
+# gen_obj("streamhash_abc") {
+#   input = "$target_out_dir/streamhash.abc"
+#   if (use_mac || use_mingw_win || use_ios || use_linux) {
+#     stream_js_obj_path = abc_output_path + "/streamhash_abc.c"
+#   } else {
+#     stream_js_obj_path = abc_output_path + "/streamhash_abc.o"
+#   }
+#   output = stream_js_obj_path
+#   snapshot_dep = [ ":gen_streamhash_abc" ]
+# }
 
 streamhash_sources = [ "native_module_streamhash.cpp" ]
 
@@ -119,8 +119,8 @@ ohos_source_set("streamhash_static") {
   }
 
   deps = [
-    ":gen_obj_src_streamhash_abc",
-    ":gen_obj_src_streamhash_js",
+    # ":gen_obj_src_streamhash_abc",
+    # ":gen_obj_src_streamhash_js",
   ]
   external_deps = [
     "hilog:libhilog",

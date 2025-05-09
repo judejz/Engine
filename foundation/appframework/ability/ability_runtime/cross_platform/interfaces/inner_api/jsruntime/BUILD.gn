@@ -33,6 +33,7 @@ config("jsruntime_config") {
     "${ability_runtime_cross_platform_path}/frameworks/native/jsruntime/include",
   ]
   include_dirs += [
+    "//arkcompiler/runtime_core",
     "$ark_toolchain_path",
     "$ark_toolchain_path/inspector",
     "$ark_toolchain_path/websocket",
@@ -94,7 +95,8 @@ template("ability_runtime_jsruntime") {
     } else if (target_os == "ios") {
       defines += [ "IOS_PLATFORM" ]
     }
-    deps += [ "//arkcompiler/ets_runtime:libark_jsruntime_static" ]
+    all_dependent_configs = [ "//arkcompiler/ets_runtime:ark_jsruntime_public_config" ]
+    public_configs = [ "//arkcompiler/ets_runtime:ark_jsruntime_public_config" ]
 
     deps +=
         [ "//foundation/appframework/arkui/uicontent:ace_uicontent_interface" ]

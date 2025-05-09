@@ -11,46 +11,46 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import("//arkcompiler/ets_frontend/es2panda/es2abc_config.gni")
+# import("//arkcompiler/ets_frontend/es2panda/es2abc_config.gni")
 import("//build/ohos.gni")
 import("//foundation/arkui/ace_engine/build/ace_gen_obj.gni")
 import("//foundation/appframework/ability/ability_runtime/ability_runtime.gni")
 
-es2abc_gen_abc("gen_ability_stage_abc") {
-  src_js = rebase_path("ability_stage.js")
-  dst_file = rebase_path(target_out_dir + "/ability_stage.abc")
-  in_puts = [ "ability_stage.js" ]
-  out_puts = [ target_out_dir + "/ability_stage.abc" ]
-  extra_args = [ "--module" ]
-}
-
-gen_obj("ability_stage_js") {
-  input = "ability_stage.js"
-  if (target_os == "ios") {
-    output = target_out_dir + "/ability_stage.c"
-  } else {
-    output = target_out_dir + "/ability_stage.o"
-  }
-  snapshot_dep = []
-}
-
-gen_obj("ability_stage_abc") {
-  input = get_label_info(":gen_ability_stage_abc", "target_out_dir") +
-          "/ability_stage.abc"
-  if (target_os == "ios") {
-    output = target_out_dir + "/ability_stage_abc.c"
-  } else {
-    output = target_out_dir + "/ability_stage_abc.o"
-  }
-  snapshot_dep = [ ":gen_ability_stage_abc" ]
-}
+# es2abc_gen_abc("gen_ability_stage_abc") {
+#   src_js = rebase_path("ability_stage.js")
+#   dst_file = rebase_path(target_out_dir + "/ability_stage.abc")
+#   in_puts = [ "ability_stage.js" ]
+#   out_puts = [ target_out_dir + "/ability_stage.abc" ]
+#   extra_args = [ "--module" ]
+# }
+# 
+# gen_obj("ability_stage_js") {
+#   input = "ability_stage.js"
+#   if (target_os == "ios") {
+#     output = target_out_dir + "/ability_stage.c"
+#   } else {
+#     output = target_out_dir + "/ability_stage.o"
+#   }
+#   snapshot_dep = []
+# }
+# 
+# gen_obj("ability_stage_abc") {
+#   input = get_label_info(":gen_ability_stage_abc", "target_out_dir") +
+#           "/ability_stage.abc"
+#   if (target_os == "ios") {
+#     output = target_out_dir + "/ability_stage_abc.c"
+#   } else {
+#     output = target_out_dir + "/ability_stage_abc.o"
+#   }
+#   snapshot_dep = [ ":gen_ability_stage_abc" ]
+# }
 
 ohos_source_set("app_ability_abilitystage_source_set") {
   sources = [ ]
 
   deps = [
-    ":gen_obj_src_ability_stage_abc",
-    ":gen_obj_src_ability_stage_js",
+    # ":gen_obj_src_ability_stage_abc",
+    # ":gen_obj_src_ability_stage_js",
   ]
 
   if (use_static_napi_libs) {

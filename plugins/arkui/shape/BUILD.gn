@@ -11,34 +11,34 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import("//build/config/components/ets_frontend/es2abc_config.gni")
+# import("//build/config/components/ets_frontend/es2abc_config.gni")
 import("//build/ohos.gni")
 import("//foundation/arkui/ace_engine/ace_config.gni")
 import("//foundation/arkui/ace_engine/build/ace_gen_obj.gni")
 
-es2abc_gen_abc("gen_shape_abc") {
-  src_js = rebase_path(
-          "$ace_root/frameworks/bridge/declarative_frontend/engine/jsShape.js")
-  dst_file = rebase_path(target_out_dir + "/shape.abc")
-  in_puts =
-      [ "$ace_root/frameworks/bridge/declarative_frontend/engine/jsShape.js" ]
-  out_puts = [ target_out_dir + "/shape.abc" ]
-  extra_args = [ "--module" ]
-}
-
-if (target_os == "ios") {
-  gen_obj("shape_abc") {
-    input = get_label_info(":gen_shape_abc", "target_out_dir") + "/shape.abc"
-    output = target_out_dir + "/shape_abc.c"
-    snapshot_dep = [ ":gen_shape_abc" ]
-  }
-} else if (target_os == "android") {
-  gen_js_obj("shape_abc") {
-    input = get_label_info(":gen_shape_abc", "target_out_dir") + "/shape.abc"
-    output = target_out_dir + "/shape_abc.o"
-    dep = ":gen_shape_abc"
-  }
-}
+# es2abc_gen_abc("gen_shape_abc") {
+#   src_js = rebase_path(
+#           "$ace_root/frameworks/bridge/declarative_frontend/engine/jsShape.js")
+#   dst_file = rebase_path(target_out_dir + "/shape.abc")
+#   in_puts =
+#       [ "$ace_root/frameworks/bridge/declarative_frontend/engine/jsShape.js" ]
+#   out_puts = [ target_out_dir + "/shape.abc" ]
+#   extra_args = [ "--module" ]
+# }
+# 
+# if (target_os == "ios") {
+#   gen_obj("shape_abc") {
+#     input = get_label_info(":gen_shape_abc", "target_out_dir") + "/shape.abc"
+#     output = target_out_dir + "/shape_abc.c"
+#     snapshot_dep = [ ":gen_shape_abc" ]
+#   }
+# } else if (target_os == "android") {
+#   gen_js_obj("shape_abc") {
+#     input = get_label_info(":gen_shape_abc", "target_out_dir") + "/shape.abc"
+#     output = target_out_dir + "/shape_abc.o"
+#     dep = ":gen_shape_abc"
+#   }
+# }
 
 template("arkui_shape_static") {
   forward_variables_from(invoker, "*")
@@ -52,11 +52,11 @@ template("arkui_shape_static") {
 
     deps += [ "//plugins/libs/napi:napi_${target_os}" ]
 
-    if (target_os == "ios") {
-      deps += [ ":gen_obj_src_shape_abc" ]
-    } else if (target_os == "android") {
-      deps += [ ":shape_abc" ]
-    }
+    # if (target_os == "ios") {
+    #   deps += [ ":gen_obj_src_shape_abc" ]
+    # } else if (target_os == "android") {
+    #   deps += [ ":shape_abc" ]
+    # }
 
     subsystem_name = "plugins"
     part_name = "shape"

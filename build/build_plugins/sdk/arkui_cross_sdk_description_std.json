@@ -335,36 +335,9 @@
                 "darwin"
             ]
         },
-	    {
-            "install_dir": "keels/plugins/api/lib/buffer/arch_type",
-            "module_label": "//foundation/arkui/ace_engine/adapter/android/build:buffer",
-            "target_os": [
-                "linux",
-                "windows",
-                "darwin"
-            ]
-        },
-        {
-            "install_dir": "keels/plugins/api/lib/convertxml/arch_type",
-            "module_label": "//foundation/arkui/ace_engine/adapter/android/build:convertxml",
-            "target_os": [
-                "linux",
-                "windows",
-                "darwin"
-            ]
-        },
         {
             "install_dir": "keels/plugins/api/lib/data/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:data_relationalstore",
-            "target_os": [
-                "linux",
-                "windows",
-                "darwin"
-            ]
-        },
-        {
-            "install_dir": "keels/plugins/api/lib/data/arch_type",
-            "module_label": "//foundation/arkui/ace_engine/adapter/android/build:data_datasharepredicates",
             "target_os": [
                 "linux",
                 "windows",
@@ -551,15 +524,6 @@
                 "darwin"
             ]
         },
-	    {
-            "install_dir": "keels/plugins/api/lib/process/arch_type",
-            "module_label": "//foundation/arkui/ace_engine/adapter/android/build:process",
-            "target_os": [
-                "linux",
-                "windows",
-                "darwin"
-            ]
-        },
         {
             "install_dir": "keels/plugins/api/lib/util/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:util",
@@ -572,132 +536,6 @@
         {
             "install_dir": "keels/plugins/api/lib/util",
             "module_label": "//plugins/util/plugin/android/java:util_plugin_java",
-            "target_os": [
-                "linux",
-                "windows",
-                "darwin"
-            ]
-        },
-        {
-            "install_dir": "keels/plugins/api/lib/util/arch_type",
-            "module_label": "//foundation/arkui/ace_engine/adapter/android/build:util_arraylist",
-            "target_os": [
-                "linux",
-                "windows",
-                "darwin"
-            ]
-        },
-        {
-            "install_dir": "keels/plugins/api/lib/util/arch_type",
-            "module_label": "//foundation/arkui/ace_engine/adapter/android/build:util_deque",
-            "target_os": [
-                "linux",
-                "windows",
-                "darwin"
-            ]
-        },
-        {
-            "install_dir": "keels/plugins/api/lib/util/arch_type",
-            "module_label": "//foundation/arkui/ace_engine/adapter/android/build:util_hashmap",
-            "target_os": [
-                "linux",
-                "windows",
-                "darwin"
-            ]
-        },
-        {
-            "install_dir": "keels/plugins/api/lib/util/arch_type",
-            "module_label": "//foundation/arkui/ace_engine/adapter/android/build:util_hashset",
-            "target_os": [
-                "linux",
-                "windows",
-                "darwin"
-            ]
-        },
-        {
-            "install_dir": "keels/plugins/api/lib/util/arch_type",
-            "module_label": "//foundation/arkui/ace_engine/adapter/android/build:util_lightweightmap",
-            "target_os": [
-                "linux",
-                "windows",
-                "darwin"
-            ]
-        },
-        {
-            "install_dir": "keels/plugins/api/lib/util/arch_type",
-            "module_label": "//foundation/arkui/ace_engine/adapter/android/build:util_lightweightset",
-            "target_os": [
-                "linux",
-                "windows",
-                "darwin"
-            ]
-        },
-        {
-            "install_dir": "keels/plugins/api/lib/util/arch_type",
-            "module_label": "//foundation/arkui/ace_engine/adapter/android/build:util_linkedlist",
-            "target_os": [
-                "linux",
-                "windows",
-                "darwin"
-            ]
-        },
-        {
-            "install_dir": "keels/plugins/api/lib/util/arch_type",
-            "module_label": "//foundation/arkui/ace_engine/adapter/android/build:util_list",
-            "target_os": [
-                "linux",
-                "windows",
-                "darwin"
-            ]
-        },
-        {
-            "install_dir": "keels/plugins/api/lib/util/arch_type",
-            "module_label": "//foundation/arkui/ace_engine/adapter/android/build:util_plainarray",
-            "target_os": [
-                "linux",
-                "windows",
-                "darwin"
-            ]
-        },
-        {
-            "install_dir": "keels/plugins/api/lib/util/arch_type",
-            "module_label": "//foundation/arkui/ace_engine/adapter/android/build:util_queue",
-            "target_os": [
-                "linux",
-                "windows",
-                "darwin"
-            ]
-        },
-        {
-            "install_dir": "keels/plugins/api/lib/util/arch_type",
-            "module_label": "//foundation/arkui/ace_engine/adapter/android/build:util_stack",
-            "target_os": [
-                "linux",
-                "windows",
-                "darwin"
-            ]
-        },
-        {
-            "install_dir": "keels/plugins/api/lib/util/arch_type",
-            "module_label": "//foundation/arkui/ace_engine/adapter/android/build:util_treeset",
-            "target_os": [
-                "linux",
-                "windows",
-                "darwin"
-            ]
-        },
-        {
-            "install_dir": "keels/plugins/api/lib/util/arch_type",
-            "module_label": "//foundation/arkui/ace_engine/adapter/android/build:util_treemap",
-            "target_os": [
-                "linux",
-                "windows",
-                "darwin"
-            ]
-        },
-        {
-            "install_dir": "keels/plugins/api/lib/worker/arch_type",
-            "module_label": "//foundation/arkui/ace_engine/adapter/android/build:worker",
             "target_os": [
                 "linux",
                 "windows",
@@ -725,33 +563,6 @@
         {
             "install_dir": "keels/plugins/api/lib/request",
             "module_label": "//plugins/request/core/task/frameworks/android:task_java",
-            "target_os": [
-                "linux",
-                "windows",
-                "darwin"
-            ]
-        },
-        {
-            "install_dir": "keels/plugins/api/lib/uri/arch_type",
-            "module_label": "//foundation/arkui/ace_engine/adapter/android/build:uri",
-            "target_os": [
-                "linux",
-                "windows",
-                "darwin"
-            ]
-        },
-        {
-            "install_dir": "keels/plugins/api/lib/url/arch_type",
-            "module_label": "//foundation/arkui/ace_engine/adapter/android/build:url",
-            "target_os": [
-                "linux",
-                "windows",
-                "darwin"
-            ]
-        },
-	    {
-            "install_dir": "keels/plugins/api/lib/xml/arch_type",
-            "module_label": "//foundation/arkui/ace_engine/adapter/android/build:xml",
             "target_os": [
                 "linux",
                 "windows",
@@ -1155,22 +966,8 @@
              ]
         },
         {
-            "install_dir": "keels/plugins/api/framework/arch_type/libworker.framework",
-            "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libworker",
-            "target_os": [
-                "darwin"
-             ]
-        },
-        {
             "install_dir": "keels/plugins/api/framework/arch_type/libdata_relationalstore.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libdata_relationalstore",
-            "target_os": [
-                "darwin"
-            ]
-        },
-        {
-            "install_dir": "keels/plugins/api/framework/arch_type/libdata_datasharepredicates.framework",
-            "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libdata_datasharepredicates",
             "target_os": [
                 "darwin"
             ]
@@ -1232,13 +1029,6 @@
              ]
         },
         {
-            "install_dir": "keels/plugins/api/framework/arch_type/liburi.framework",
-            "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:liburi",
-            "target_os": [
-                "darwin"
-             ]
-        },
-        {
             "install_dir": "keels/plugins/api/framework/arch_type/libfile_fs.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libfile_fs",
             "target_os": [
@@ -1260,134 +1050,8 @@
              ]
         },
         {
-            "install_dir": "keels/plugins/api/framework/arch_type/liburl.framework",
-            "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:liburl",
-            "target_os": [
-                "darwin"
-             ]
-        },
-        {
-            "install_dir": "keels/plugins/api/framework/arch_type/libbuffer.framework",
-            "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libbuffer",
-            "target_os": [
-                "darwin"
-             ]
-        },
-        {
-            "install_dir": "keels/plugins/api/framework/arch_type/libconvertxml.framework",
-            "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libconvertxml",
-            "target_os": [
-                "darwin"
-             ]
-        },
-        {
-            "install_dir": "keels/plugins/api/framework/arch_type/libprocess.framework",
-            "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libprocess",
-            "target_os": [
-                "darwin"
-             ]
-        },
-        {
             "install_dir": "keels/plugins/api/framework/arch_type/libutil.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libutil",
-            "target_os": [
-                "darwin"
-             ]
-        },
-        {
-            "install_dir": "keels/plugins/api/framework/arch_type/libutil_arraylist.framework",
-            "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libutil_arraylist",
-            "target_os": [
-                "darwin"
-             ]
-        },
-        {
-            "install_dir": "keels/plugins/api/framework/arch_type/libutil_deque.framework",
-            "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libutil_deque",
-            "target_os": [
-                "darwin"
-             ]
-        },
-        {
-            "install_dir": "keels/plugins/api/framework/arch_type/libutil_hashmap.framework",
-            "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libutil_hashmap",
-            "target_os": [
-                "darwin"
-             ]
-        },
-        {
-            "install_dir": "keels/plugins/api/framework/arch_type/libutil_hashset.framework",
-            "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libutil_hashset",
-            "target_os": [
-                "darwin"
-             ]
-        },
-        {
-            "install_dir": "keels/plugins/api/framework/arch_type/libutil_linkedlist.framework",
-            "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libutil_linkedlist",
-            "target_os": [
-                "darwin"
-             ]
-        },
-        {
-            "install_dir": "keels/plugins/api/framework/arch_type/libutil_list.framework",
-            "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libutil_list",
-            "target_os": [
-                "darwin"
-             ]
-        },
-        {
-            "install_dir": "keels/plugins/api/framework/arch_type/libutil_plainarray.framework",
-            "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libutil_plainarray",
-            "target_os": [
-                "darwin"
-             ]
-        },
-        {
-            "install_dir": "keels/plugins/api/framework/arch_type/libutil_queue.framework",
-            "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libutil_queue",
-            "target_os": [
-                "darwin"
-             ]
-        },
-        {
-            "install_dir": "keels/plugins/api/framework/arch_type/libutil_stack.framework",
-            "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libutil_stack",
-            "target_os": [
-                "darwin"
-             ]
-        },
-        {
-            "install_dir": "keels/plugins/api/framework/arch_type/libutil_treemap.framework",
-            "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libutil_treemap",
-            "target_os": [
-                "darwin"
-             ]
-        },
-        {
-            "install_dir": "keels/plugins/api/framework/arch_type/libutil_treeset.framework",
-            "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libutil_treeset",
-            "target_os": [
-                "darwin"
-             ]
-        },
-        {
-            "install_dir": "keels/plugins/api/framework/arch_type/libutil_lightweightmap.framework",
-            "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libutil_lightweightmap",
-            "target_os": [
-                "darwin"
-             ]
-        },
-        {
-            "install_dir": "keels/plugins/api/framework/arch_type/libutil_lightweightset.framework",
-            "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libutil_lightweightset",
-            "target_os": [
-                "darwin"
-             ]
-        },
-        {
-            "install_dir": "keels/plugins/api/framework/arch_type/libxml.framework",
-            "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libxml",
             "target_os": [
                 "darwin"
              ]

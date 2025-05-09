@@ -22,7 +22,6 @@ template("plugin_worker_static") {
     cflags_cc += invoker.cflags_cc
 
     deps = [
-      "//commonlibrary/ets_utils/js_concurrent_module/worker:worker_static",
       "//plugins/libs/uv:uv_${target_os}",
     ]
 
