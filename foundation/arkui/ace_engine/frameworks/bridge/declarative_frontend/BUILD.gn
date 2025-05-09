@@ -59,13 +59,13 @@ template("declarative_frontend") {
 
     deps = [ "$ace_root/frameworks/core/components/theme:build_theme_code" ]
     if (is_arkui_x) {
+      all_dependent_configs = [ "//arkcompiler/ets_runtime:ark_jsruntime_public_config" ]
+      public_configs = [ "//arkcompiler/ets_runtime:ark_jsruntime_public_config" ]
       deps += [
-        "//arkcompiler/ets_runtime:libark_jsruntime_static",
         "//foundation/arkui/napi:ace_napi",
       ]
     }
     external_deps = [
-      # "ets_runtime:libark_jsruntime",
       "napi:ace_napi",
     ]
     if (use_hilog) {
@@ -251,7 +251,6 @@ template("declarative_js_engine") {
     # add for cross_platfrom_build temporarily, shall be removed after external_deps is supported
     if (is_arkui_x) {
       configs += [ "$ark_ets_path:ark_jsruntime_public_config" ]
-      deps += [ "$ark_ets_path:libark_jsruntime_static" ]
       if (defined(config.pixel_map_support) && config.pixel_map_support) {
         configs += [ "//foundation/multimedia/image_framework/interfaces/innerkits:image_external_config" ]
       }

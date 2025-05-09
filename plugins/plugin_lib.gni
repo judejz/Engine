@@ -12,7 +12,7 @@
 # limitations under the License.
 
 import("//build/ohos.gni")
-
+ 
 common_plugin_libs = [
   "ability_access_ctrl",
   "bridge",
@@ -36,34 +36,11 @@ common_plugin_libs = [
   "net/http",
   "net/socket",
   "net/websocket",
-  "worker",
   "request",
-  "buffer",
-  "convertxml",
-  "process",
-  "uitest",
-  "uri",
-  "url",
-  "xml",
   "util",
-  "util/arraylist",
-  "util/deque",
-  "util/hashmap",
-  "util/hashset",
-  "util/lightweightmap",
-  "util/lightweightset",
-  "util/linkedlist",
-  "util/list",
-  "util/plainarray",
-  "util/queue",
-  "util/stack",
-  "util/treemap",
-  "util/treeset",
   "hilog",
   "taskpool",
   "test_plugin",
-  "timer",
-  "console",
   "web/webview",
   "zlib",
   "security/cryptoframework",
