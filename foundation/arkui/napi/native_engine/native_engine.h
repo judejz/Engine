@@ -27,7 +27,6 @@
 #endif
 
 #include "callback_scope_manager/native_callback_scope_manager.h"
-#include "ecmascript/napi/include/jsnapi.h"
 #include "module_manager/native_module_manager.h"
 #include "native_engine/native_async_work.h"
 #include "native_engine/native_deferred.h"
@@ -37,11 +36,6 @@
 #include "native_property.h"
 #include "reference_manager/native_reference_manager.h"
 #include "utils/macros.h"
-#include "libpandafile/data_protect.h"
-
-namespace panda::ecmascript {
-    class EcmaVM;
-}
 
 typedef int32_t (*GetContainerScopeIdCallback)(void);
 typedef void (*ContainerScopeCallback)(int32_t);
@@ -82,8 +76,6 @@ using NapiConcurrentCallback = void (*)(napi_env env, napi_value result, bool su
 using SourceMapCallback = std::function<std::string(const std::string& rawStack)>;
 using SourceMapTranslateCallback = std::function<bool(std::string& url, int& line, int& column)>;
 using AppFreezeFilterCallback = std::function<bool(const int32_t pid)>;
-using EcmaVM = panda::ecmascript::EcmaVM;
-using JsFrameInfo = panda::ecmascript::JsFrameInfo;
 
 class NAPI_EXPORT NativeEngine {
 public:
@@ -108,15 +100,6 @@ public:
 #endif
     virtual void* GetJsEngine();
 
-    virtual const EcmaVM* GetEcmaVm() const = 0;
-    virtual bool NapiNewTypedArray(const EcmaVM* vm, NativeTypedArrayType typedArrayType,
-                                   panda::Local<panda::ArrayBufferRef> arrayBuf, size_t byte_offset,
-                                   size_t length, napi_value* result) = 0;
-    virtual bool NapiNewSendableTypedArray(const EcmaVM* vm, NativeTypedArrayType typedArrayType,
-                                           panda::Local<panda::SendableArrayBufferRef> arrayBuf, size_t byte_offset,
-                                           size_t length, napi_value* result) = 0;
-    virtual NativeTypedArrayType GetTypedArrayType(panda::Local<panda::TypedArrayRef> typedArray) = 0;
-    virtual NativeTypedArrayType GetSendableTypedArrayType(panda::Local<panda::SendableTypedArrayRef> typedArray) = 0;
     virtual void SetPromiseRejectCallback(NativeReference* rejectCallbackRef, NativeReference* checkCallbackRef) = 0;
 
     virtual bool InitTaskPoolThread(NativeEngine* engine, NapiConcurrentCallback callback) = 0;
@@ -188,8 +171,6 @@ public:
         bool isPrivate = false, bool isFullGC = true) = 0;
     virtual bool BuildNativeAndJsStackTrace(std::string &stackTraceStr) = 0;
     virtual bool BuildJsStackTrace(std::string &stackTraceStr) = 0;
-    virtual bool BuildJsStackInfoListWithCustomDepth(std::vector<JsFrameInfo>& jsFrames)
-        = 0;
     virtual bool DeleteWorker(NativeEngine* workerEngine) = 0;
     virtual bool StartHeapTracking(double timeInterval, bool isVmMode = true) = 0;
     virtual bool StopHeapTracking(const std::string &filePath) = 0;
@@ -213,44 +194,34 @@ public:
     virtual napi_value ValueToNapiValue(JSValueWrapper& value) = 0;
     virtual std::string GetSourceCodeInfo(napi_value value, ErrorPos pos) = 0;
 
-    virtual void TriggerFatalException(panda::Local<panda::JSValueRef> exceptionValue) = 0;
     virtual bool AdjustExternalMemory(int64_t ChangeInBytes, int64_t* AdjustedValue) = 0;
 
     void MarkWorkerThread()
     {
-        jsThreadType_.Update(static_cast<uintptr_t>(JSThreadType::WORKER_THREAD));
     }
     void MarkRestrictedWorkerThread()
     {
-        jsThreadType_.Update(static_cast<uintptr_t>(JSThreadType::RESTRICTEDWORKER_THREAD));
     }
     void MarkTaskPoolThread()
     {
-        jsThreadType_.Update(static_cast<uintptr_t>(JSThreadType::TASKPOOL_THREAD));
     }
     void MarkNativeThread()
     {
-        jsThreadType_.Update(static_cast<uintptr_t>(JSThreadType::NATIVE_THREAD));
     }
     bool IsWorkerThread() const
     {
-        return static_cast<JSThreadType>(jsThreadType_.GetOriginPointer()) == JSThreadType::WORKER_THREAD;
     }
     bool IsRestrictedWorkerThread() const
     {
-        return static_cast<JSThreadType>(jsThreadType_.GetOriginPointer()) == JSThreadType::RESTRICTEDWORKER_THREAD;
     }
     bool IsTaskPoolThread() const
     {
-        return static_cast<JSThreadType>(jsThreadType_.GetOriginPointer()) == JSThreadType::TASKPOOL_THREAD;
     }
     bool IsMainThread() const
     {
-        return static_cast<JSThreadType>(jsThreadType_.GetOriginPointer()) == JSThreadType::MAIN_THREAD;
     }
     bool IsNativeThread() const
     {
-        return static_cast<JSThreadType>(jsThreadType_.GetOriginPointer()) == JSThreadType::NATIVE_THREAD;
     }
 
     bool CheckAndSetWorkerVersion(WorkerVersion expected, WorkerVersion desired)
@@ -510,7 +481,6 @@ protected:
 
 public:
     uint64_t openHandleScopes_ = 0;
-    panda::Local<panda::ObjectRef> lastException_;
 
 private:
     std::string moduleName_;
@@ -526,7 +496,6 @@ private:
 
     // the old worker api use before api9, the new worker api start with api9
     enum JSThreadType { MAIN_THREAD, WORKER_THREAD, TASKPOOL_THREAD, RESTRICTEDWORKER_THREAD, NATIVE_THREAD };
-    panda::panda_file::DataProtect jsThreadType_ {panda::panda_file::DataProtect(uintptr_t(JSThreadType::MAIN_THREAD))};
     // current is hostengine, can create old worker, new worker, or no workers on hostengine
     std::atomic<WorkerVersion> workerVersion_ { WorkerVersion::NONE };
 
@@ -557,19 +526,4 @@ private:
     static std::unordered_set<NativeEngine*> g_alivedEngine_;
 };
 
-class TryCatch : public panda::TryCatch {
-public:
-    explicit TryCatch(napi_env env)
-        : panda::TryCatch(reinterpret_cast<NativeEngine*>(env)->GetEcmaVm()),
-          engine_(reinterpret_cast<NativeEngine*>(env)) {}
-
-    ~TryCatch()
-    {
-        if (HasCaught()) {
-            engine_->lastException_ = GetException();
-        }
-    }
-private:
-   NativeEngine* engine_ = nullptr;
-};
 #endif /* FOUNDATION_ACE_NAPI_NATIVE_ENGINE_NATIVE_ENGINE_H */

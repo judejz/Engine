@@ -26,7 +26,6 @@
 #include "base/log/event_report.h"
 #include "base/thread/task_executor.h"
 #include "base/utils/time_util.h"
-#include "bridge/js_frontend/engine/jsi/ark_js_runtime.h"
 #include "bridge/js_frontend/engine/jsi/ark_js_value.h"
 #include "bridge/js_frontend/engine/jsi/jsi_base_utils.h"
 #include "core/common/ace_application_info.h"

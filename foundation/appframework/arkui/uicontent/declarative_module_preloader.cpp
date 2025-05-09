@@ -20,7 +20,6 @@
 #include "core/components/common/properties/text_style.h"
 #include "core/components_ng/render/font_collection.h"
 #include "core/components_ng/render/paragraph.h"
-#include "frameworks/bridge/declarative_frontend/engine/jsi/jsi_declarative_engine.h"
 #include "stage_application_info_adapter.h"
 
 namespace OHOS::Ace::Platform {

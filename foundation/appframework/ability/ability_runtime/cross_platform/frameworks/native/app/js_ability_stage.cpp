@@ -22,8 +22,8 @@
 #include "hilog.h"
 #include "js_ability_stage_context.h"
 #include "js_data_struct_converter.h"
-#include "js_runtime.h"
-#include "js_runtime_utils.h"
+// #include "js_runtime.h"
+// #include "js_runtime_utils.h"
 #include "runtime.h"
 
 namespace OHOS {

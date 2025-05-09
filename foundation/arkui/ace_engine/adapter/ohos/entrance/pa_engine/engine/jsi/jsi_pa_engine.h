@@ -34,9 +34,9 @@
 #include "base/memory/ace_type.h"
 #include "base/utils/noncopyable.h"
 #include "core/common/js_message_dispatcher.h"
-#include "frameworks/bridge/js_frontend/engine/jsi/js_runtime.h"
+// #include "frameworks/bridge/js_frontend/engine/jsi/js_runtime.h"
 #include "js_backend_asset_manager.h"
-#include "js_runtime.h"
+// #include "js_runtime.h"
 
 namespace OHOS::Ace {
 using namespace OHOS::Ace::Framework;

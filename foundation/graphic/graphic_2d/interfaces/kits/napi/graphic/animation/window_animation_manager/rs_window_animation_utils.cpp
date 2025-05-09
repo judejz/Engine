@@ -15,8 +15,6 @@
 
 #include "rs_window_animation_utils.h"
 
-#include <js_runtime_utils.h>
-
 #include "rs_window_animation_log.h"
 
 #include "ui/rs_proxy_node.h"

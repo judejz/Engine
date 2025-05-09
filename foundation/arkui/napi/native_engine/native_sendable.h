@@ -36,12 +36,6 @@ public:
                                            FunctionRef::SendablePropertiesInfo& info,
                                            NapiPropertyDescriptor propertyDescriptor,
                                            FunctionRef::SendableType type = FunctionRef::SendableType::NONE);
-
-private:
-    static Local<panda::JSValueRef> NapiNativeCreateSendableFunction(napi_env env,
-                                                                     const char* name,
-                                                                     NapiNativeCallback cb,
-                                                                     void* value);
 };
 
 #endif

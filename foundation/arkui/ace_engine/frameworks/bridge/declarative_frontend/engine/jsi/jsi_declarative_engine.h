@@ -34,7 +34,7 @@
 #include "core/components/xcomponent/native_interface_xcomponent_impl.h"
 #include "core/components_ng/base/ui_node.h"
 #include "frameworks/bridge/js_frontend/engine/common/js_engine.h"
-#include "frameworks/bridge/js_frontend/engine/jsi/js_runtime.h"
+// #include "frameworks/bridge/js_frontend/engine/jsi/js_runtime.h"
 #include "frameworks/bridge/js_frontend/js_ace_page.h"
 
 namespace OHOS::Ace::Framework {

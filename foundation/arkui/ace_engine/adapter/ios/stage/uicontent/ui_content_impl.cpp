@@ -18,7 +18,7 @@
 #include "ability.h"
 #include "ability_context.h"
 #include "ability_info.h"
-#include "js_runtime_utils.h"
+// #include "js_runtime_utils.h"
 #include "res_config.h"
 #include "resource_manager.h"
 #include "stage_asset_manager.h"

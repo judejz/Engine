@@ -19,7 +19,7 @@
 #include "hilog.h"
 #include "js_application_context_utils.h"
 #include "js_data_struct_converter.h"
-#include "js_runtime_utils.h"
+// #include "js_runtime_utils.h"
 
 namespace OHOS {
 namespace AbilityRuntime {

@@ -450,14 +450,12 @@ NAPI_EXTERN napi_status napi_create_function(napi_env env,
     auto vm = const_cast<EcmaVM*>(reinterpret_cast<NativeEngine*>(env)->GetEcmaVm());
     panda::JsiFastNativeScope fastNativeScope(vm);
     EscapeLocalScope scope(vm);
-    auto callback = reinterpret_cast<NapiNativeCallback>(cb);
     const char* name = "defaultName";
     NapiFunctionInfo* funcInfo = NapiFunctionInfo::CreateNewInstance();
     if (funcInfo == nullptr) {
         HILOG_ERROR("funcInfo is nullptr");
         return napi_set_last_error(env, napi_invalid_arg);
     }
-    funcInfo->callback = callback;
     funcInfo->data = data;
 #ifdef ENABLE_CONTAINER_SCOPE
     funcInfo->scopeId = OHOS::Ace::ContainerScope::CurrentId();
@@ -1398,7 +1396,6 @@ NAPI_EXTERN napi_status napi_define_class(napi_env env,
     }
     CHECK_ARG(env, result);
 
-    auto callback = reinterpret_cast<NapiNativeCallback>(constructor);
     auto nativeProperties = reinterpret_cast<const NapiPropertyDescriptor*>(properties);
 
     size_t nameLength = std::min(length, strlen(utf8name));
@@ -1406,12 +1403,6 @@ NAPI_EXTERN napi_status napi_define_class(napi_env env,
     if (strncpy_s(newName, nameLength + 1, utf8name, nameLength) != EOK) {
         HILOG_ERROR("napi_define_class strncpy_s failed");
         *result = nullptr;
-    } else {
-        auto vm = reinterpret_cast<NativeEngine*>(env)->GetEcmaVm();
-        panda::JsiFastNativeScope fastNativeScope(vm);
-        EscapeLocalScope scope(reinterpret_cast<NativeEngine*>(env)->GetEcmaVm());
-        auto resultValue = NapiDefineClass(env, newName, callback, data, nativeProperties, property_count);
-        *result = JsValueFromLocalValue(scope.Escape(resultValue));
     }
 
     return GET_RETURN_STATUS(env);
@@ -1437,7 +1428,6 @@ NAPI_EXTERN napi_status napi_define_sendable_class(napi_env env,
     }
     CHECK_ARG(env, result);
 
-    auto callback = reinterpret_cast<NapiNativeCallback>(constructor);
     auto nativeProperties = reinterpret_cast<const NapiPropertyDescriptor*>(properties);
 
     size_t nameLength = std::min(length, strlen(utf8name));
@@ -1445,11 +1435,6 @@ NAPI_EXTERN napi_status napi_define_sendable_class(napi_env env,
     if (strncpy_s(newName, nameLength + 1, utf8name, nameLength) != EOK) {
         HILOG_ERROR("napi_define_sendable_class strncpy_s failed");
         *result = nullptr;
-    } else {
-        EscapeLocalScope scope(reinterpret_cast<NativeEngine*>(env)->GetEcmaVm());
-        auto resultValue =
-            NapiDefineSendableClass(env, newName, callback, data, nativeProperties, property_count, parent);
-        *result = JsValueFromLocalValue(scope.Escape(resultValue));
     }
 
     return GET_RETURN_STATUS(env);

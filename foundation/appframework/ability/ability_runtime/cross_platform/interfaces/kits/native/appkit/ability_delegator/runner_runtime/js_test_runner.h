@@ -17,7 +17,7 @@
 #define OHOS_ABILITY_RUNTIME_JS_TEST_RUNNER_H
 
 #include "bundle_info.h"
-#include "js_runtime.h"
+// #include "js_runtime.h"
 #include "test_runner.h"
 
 class NativeReference;

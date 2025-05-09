@@ -19,7 +19,7 @@
 
 #include "hilog.h"
 #include "napi/native_common.h"
-#include "js_runtime_utils.h"
+// #include "js_runtime_utils.h"
 
 namespace OHOS {
 namespace AbilityRuntime {

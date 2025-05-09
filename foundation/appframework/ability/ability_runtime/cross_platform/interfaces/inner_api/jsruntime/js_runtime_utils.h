@@ -21,7 +21,7 @@
 #include <sstream>
 #include <type_traits>
 
-#include "js_runtime.h"
+// #include "js_runtime.h"
 #include "native_engine/native_engine.h"
 
 namespace OHOS {

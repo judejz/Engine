@@ -18,7 +18,7 @@
 #if !defined(__ARKUI_CROSS__)
 #include "ability.h"
 #include "foundation/ability/ability_runtime/interfaces/kits/native/appkit/ability_runtime/context/context.h"
-#include "js_runtime_utils.h"
+// #include "js_runtime_utils.h"
 #include "hisysevent_adapter.h"
 #include "hitrace_meter.h"
 #endif
