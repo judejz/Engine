@@ -21,7 +21,25 @@
 #include "core/components_ng/syntax/if_else_node.h"
 #include "core/components_ng/syntax/syntax_item.h"
 
-namespace OHOS::Ace::NG {
+namespace OHOS::Ace {
+
+IfElseModel* IfElseModel::GetInstance()
+{
+#ifdef NG_BUILD
+    static NG::IfElseModelNG instance;
+    return &instance;
+#else
+    if (Container::IsCurrentUseNewPipeline()) {
+        static NG::IfElseModelNG instance;
+        return &instance;
+    } else {
+        static Framework::IfElseModelImpl instance;
+        return &instance;
+    }
+#endif
+}
+
+namespace NG {
 
 void IfElseModelNG::Create()
 {
@@ -60,4 +78,6 @@ bool IfElseModelNG::CanRetake(const std::string& id)
     return node->TryRetake(id);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace NG
+
+} // namespace OHOS::Ace
