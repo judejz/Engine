@@ -16,7 +16,7 @@
 #ifndef OHOS_ABILITY_RUNTIME_NAPI_COMMON_WANT_H
 #define OHOS_ABILITY_RUNTIME_NAPI_COMMON_WANT_H
 
-#include "js_runtime_utils.h"
+// #include "js_runtime_utils.h"
 #include "napi/native_api.h"
 #include "native_engine/native_engine.h"
 #include "want.h"

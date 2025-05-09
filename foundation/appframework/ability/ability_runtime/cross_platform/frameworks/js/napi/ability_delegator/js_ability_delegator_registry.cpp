@@ -21,7 +21,7 @@
 #include "hilog_wrapper.h"
 #include "js_ability_delegator.h"
 #include "js_ability_delegator_utils.h"
-#include "js_runtime_utils.h"
+// #include "js_runtime_utils.h"
 
 namespace OHOS {
 namespace AbilityDelegatorJs {

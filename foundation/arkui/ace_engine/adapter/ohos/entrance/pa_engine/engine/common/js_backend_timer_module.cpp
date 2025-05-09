@@ -20,8 +20,8 @@
 #include <vector>
 
 #include "base/log/log.h"
-#include "js_runtime.h"
-#include "js_runtime_utils.h"
+// #include "js_runtime.h"
+// #include "js_runtime_utils.h"
 
 #ifdef SUPPORT_GRAPHICS
 #include "core/common/container_scope.h"

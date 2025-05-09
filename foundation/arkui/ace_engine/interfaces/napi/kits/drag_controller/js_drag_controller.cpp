@@ -39,7 +39,6 @@
 #include "bridge/common/utils/utils.h"
 #include "bridge/declarative_frontend/engine/functions/js_drag_function.h"
 #include "bridge/declarative_frontend/engine/jsi/jsi_declarative_engine.h"
-#include "bridge/js_frontend/engine/jsi/ark_js_runtime.h"
 #include "core/common/ace_engine.h"
 #include "core/common/container_scope.h"
 #include "core/common/udmf/udmf_client.h"

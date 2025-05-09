@@ -17,7 +17,6 @@
 
 #include <memory>
 
-#include <js_runtime_utils.h>
 #include <rs_window_animation_log.h>
 #include <singleton_container.h>
 #include <window_adapter.h>

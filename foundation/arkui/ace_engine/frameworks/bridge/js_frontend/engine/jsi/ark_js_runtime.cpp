@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-#include "frameworks/bridge/js_frontend/engine/jsi/ark_js_runtime.h"
+// #include "frameworks/bridge/js_frontend/engine/jsi/ark_js_runtime.h"
 
 #include <unistd.h>
 

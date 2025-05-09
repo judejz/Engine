@@ -18,7 +18,7 @@
 #include "hilog.h"
 #include "js_ability_context.h"
 #include "js_data_struct_converter.h"
-#include "js_runtime.h"
+// #include "js_runtime.h"
 #include "js_window_stage.h"
 #include "napi_common_want.h"
 #include "window_view_adapter.h"

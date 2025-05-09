@@ -68,7 +68,6 @@ template("ability_runtime_appkit_native") {
     }
 
     sources = [
-      "${ability_runtime_cross_platform_path}/frameworks/native/app/ability_lifecycle_callback.cpp",
       "${ability_runtime_cross_platform_path}/frameworks/native/app/ability_stage.cpp",
       "${ability_runtime_cross_platform_path}/frameworks/native/app/ability_stage_context.cpp",
       "${ability_runtime_cross_platform_path}/frameworks/native/app/app_main.cpp",
@@ -133,7 +132,6 @@ template("appkit_delegator_appkit_native") {
       "${ability_runtime_cross_platform_path}/frameworks/native/ability_delegator/delegator_thread.cpp",
       "${ability_runtime_cross_platform_path}/frameworks/native/ability_delegator/iability_monitor.cpp",
       "${ability_runtime_cross_platform_path}/frameworks/native/ability_delegator/iability_stage_monitor.cpp",
-      "${ability_runtime_cross_platform_path}/frameworks/native/ability_delegator/runner_runtime/js_test_runner.cpp",
       "${ability_runtime_cross_platform_path}/frameworks/native/ability_delegator/test_runner.cpp",
     ]
 

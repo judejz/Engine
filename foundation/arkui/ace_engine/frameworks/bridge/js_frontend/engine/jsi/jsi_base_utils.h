@@ -20,7 +20,6 @@
 #include "base/log/event_report.h"
 #include "base/log/exception_handler.h"
 #include "bridge/js_frontend/engine/common/runtime_constants.h"
-#include "bridge/js_frontend/engine/jsi/js_runtime.h"
 #include "bridge/js_frontend/engine/jsi/js_value.h"
 #include "bridge/js_frontend/engine/jsi/jsi_engine.h"
 

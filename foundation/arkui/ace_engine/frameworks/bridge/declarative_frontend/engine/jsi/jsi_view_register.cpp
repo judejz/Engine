@@ -33,7 +33,7 @@
 #include "bridge/declarative_frontend/frontend_delegate_declarative.h"
 #include "bridge/declarative_frontend/interfaces/profiler/js_profiler.h"
 #include "bridge/declarative_frontend/jsview/canvas/js_canvas_image_data.h"
-#include "bridge/js_frontend/engine/jsi/ark_js_runtime.h"
+// #include "bridge/js_frontend/engine/jsi/ark_js_runtime.h"
 #include "core/common/card_scope.h"
 #include "core/common/container.h"
 #include "core/components/container_modal/container_modal_constants.h"

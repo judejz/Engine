@@ -16,7 +16,7 @@
 #include "runtime.h"
 
 #include "cj_runtime.h"
-#include "js_runtime.h"
+// #include "js_runtime.h"
 
 namespace OHOS {
 namespace AbilityRuntime {

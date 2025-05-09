@@ -20,7 +20,7 @@
 #include <string>
 #include "hilog_wrapper.h"
 #include "native_engine/native_reference.h"
-#include "js_runtime_utils.h"
+// #include "js_runtime_utils.h"
 
 namespace OHOS {
 namespace AbilityDelegatorJs {

@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "js_runtime.h"
-#include "ark_hz/ark_js_runtime.h"
+// #include "js_runtime.h"
+// #include "ark_hz/ark_js_runtime.h"
 
 #include "utils/utils.h"
 

@@ -17,7 +17,7 @@
 #include <csignal>  // NOLINTNEXTLINE(modernize-deprecated-headers)
 #include <vector>
 
-#include "js_runtime.h"
+// #include "js_runtime.h"
 
 namespace panda::ecmascript {
 int Main(const int argc, const char **argv)

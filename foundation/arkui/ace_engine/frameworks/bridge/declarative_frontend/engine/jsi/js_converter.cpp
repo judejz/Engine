@@ -19,7 +19,7 @@
 #include "native_engine/native_value.h"
 
 #include "frameworks/bridge/declarative_frontend/engine/jsi/jsi_declarative_engine.h"
-#include "frameworks/bridge/js_frontend/engine/jsi/ark_js_runtime.h"
+// #include "frameworks/bridge/js_frontend/engine/jsi/ark_js_runtime.h"
 
 namespace OHOS::Ace::Framework {
 

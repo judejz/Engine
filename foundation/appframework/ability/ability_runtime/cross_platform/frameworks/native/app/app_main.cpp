@@ -25,8 +25,6 @@
 #include "ability_context_adapter.h"
 #include "cj_runtime.h"
 #include "hilog.h"
-#include "js_runtime.h"
-#include "js_runtime_utils.h"
 #include "runtime.h"
 
 #include "base/log/ace_trace.h"

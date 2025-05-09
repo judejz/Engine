@@ -19,7 +19,7 @@
 #include "display.h"
 #include "napi/native_api.h"
 #include "napi/native_node_api.h"
-#include "js_runtime_utils.h"
+// #include "js_runtime_utils.h"
 
 namespace OHOS {
 namespace Rosen {

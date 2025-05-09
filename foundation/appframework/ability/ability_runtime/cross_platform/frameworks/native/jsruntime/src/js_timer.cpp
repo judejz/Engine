@@ -20,8 +20,8 @@
 #include <vector>
 
 #include "hilog.h"
-#include "js_runtime.h"
-#include "js_runtime_utils.h"
+// #include "js_runtime.h"
+// #include "js_runtime_utils.h"
 #include "napi/native_common.h"
 
 #ifdef SUPPORT_GRAPHICS

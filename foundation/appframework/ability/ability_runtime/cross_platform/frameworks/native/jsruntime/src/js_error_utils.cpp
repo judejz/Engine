@@ -14,7 +14,7 @@
  */
 #include "js_error_utils.h"
 
-#include "js_runtime_utils.h"
+// #include "js_runtime_utils.h"
 
 namespace OHOS {
 namespace AbilityRuntime {

@@ -17,13 +17,10 @@
 #include "native_engine/native_engine.h"
 
 NativeCallbackScope::NativeCallbackScope(NativeEngine* env,
-                                         panda::Local<panda::ObjectRef> object,
                                          const AsyncIdInfo& asyncIdInfo,
                                          int flags) : env_(env), asyncIdInfo_(asyncIdInfo),
-    object_(object), skipHooks_(flags & SKIP_ASYNC_HOOKS), skipTaskQueues_(flags & SKIP_TASK_QUEUES)
+    skipHooks_(flags & SKIP_ASYNC_HOOKS), skipTaskQueues_(flags & SKIP_TASK_QUEUES)
 {
-    [[maybe_unused]] panda::LocalScope scope(env_->GetEcmaVm());
-
     // not support async_hook yet, and push_async_context actions need to be improved in the future
 
     pushedIds_ = true;
@@ -78,20 +75,6 @@ void NativeCallbackScope::Close()
 NativeCallbackScopeManager::NativeCallbackScopeManager() {}
 
 NativeCallbackScopeManager::~NativeCallbackScopeManager() {}
-
-NativeCallbackScope* NativeCallbackScopeManager::Open(NativeEngine* env,
-                                                      panda::Local<panda::ObjectRef> object,
-                                                      AsyncIdInfo asyncIdInfo)
-{
-    NativeCallbackScope* scope = new (std::nothrow)NativeCallbackScope(env, object, asyncIdInfo);
-
-    if (scope) {
-        asyncCallbackScopeDepth_++;
-        return scope;
-    } else {
-        return nullptr;
-    }
-}
 
 void NativeCallbackScopeManager::Close(NativeCallbackScope* scope)
 {

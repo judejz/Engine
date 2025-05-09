@@ -16,7 +16,7 @@
 #ifndef ARK_JS_NAPI_CLI_ARK_HZ_JS_RUNTIME_H
 #define ARK_JS_NAPI_CLI_ARK_HZ_JS_RUNTIME_H
 
-#include "js_runtime.h"
+// #include "js_runtime.h"
 
 #include "ecmascript/js_runtime_options.h"
 #include "native_engine/impl/ark/ark_native_engine.h"

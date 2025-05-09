@@ -22,18 +22,10 @@
 
 #include "interfaces/inner_api/napi/native_node_api.h"
 
-namespace panda {
-class JsiRuntimeCallInfo;
-namespace ecmascript {
-struct JsFrameInfo;
-}
-}
-
 class NativeEngine;
 class NativeReference;
 
 // To be refactor
-typedef napi_value (*NapiNativeCallback)(napi_env env, panda::JsiRuntimeCallInfo*);
 typedef void (*NativeFinalize)(NativeEngine* engine, void* data, void* hint);
 typedef void (*NativeAsyncExecuteCallback)(NativeEngine* engine, void* data);
 typedef void (*NativeAsyncCompleteCallback)(NativeEngine* engine, int status, void* data);
@@ -53,7 +45,6 @@ struct NativeObjectInfo {
 
 struct NapiFunctionInfo {
     static NapiFunctionInfo* CreateNewInstance() { return new(std::nothrow) NapiFunctionInfo(); }
-    NapiNativeCallback callback = nullptr;
     void* data = nullptr;
 #ifdef ENABLE_CONTAINER_SCOPE
     int32_t scopeId = -1;
