@@ -2234,11 +2234,11 @@ HWTEST_F(NativeNodeTest, NativeNodeTest019, TestSize.Level1)
     auto rootNode = nodeAPI->createNode(ARKUI_NODE_XCOMPONENT);
     ASSERT_NE(rootNode, nullptr);
 
-    ArkUI_NumberValue value[] = {{.i32 = ARKUI_XCOMPONENT_TYPE_SURFACE}, {.f32 = 10.0f}};
+    ArkUI_NumberValue value[] = {{.i32 = KEELSCOMPONENT_TYPE_SURFACE}, {.f32 = 10.0f}};
     ArkUI_AttributeItem item = {value, sizeof(value) / sizeof(ArkUI_NumberValue), "test"};
     nodeAPI->setAttribute(rootNode, NODE_XCOMPONENT_ID, &item);
     nodeAPI->setAttribute(rootNode, NODE_XCOMPONENT_TYPE, &item);
-    value[0].i32 = ARKUI_XCOMPONENT_TYPE_TEXTURE;
+    value[0].i32 = KEELSCOMPONENT_TYPE_TEXTURE;
     nodeAPI->setAttribute(rootNode, NODE_XCOMPONENT_TYPE, &item);
     value[0].f32 = 10.0f;
     nodeAPI->setAttribute(rootNode, NODE_XCOMPONENT_SURFACE_SIZE, &item);

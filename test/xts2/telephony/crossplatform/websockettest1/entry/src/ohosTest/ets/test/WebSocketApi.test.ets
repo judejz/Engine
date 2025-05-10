@@ -52,7 +52,7 @@ let resourcePath = context.resourceDir
 let filesPath = context.filesDir
 
 if (platform == "Android") {
-  platformpath = filesPath.substring(0, filesPath.length - 5) + 'arkui-x/entry_test/resources/rawfile/cer/';
+  platformpath = filesPath.substring(0, filesPath.length - 5) + 'keels/entry_test/resources/rawfile/cer/';
 } else if (platform == "iOS"){
   platformpath = context.bundleCodeDir + '/entry_test/resources/rawfile/cer/';
 } else {

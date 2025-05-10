@@ -232,7 +232,7 @@ int32_t AudioRendererJni::CreateAudioTrack(
     long rendererPtr, const AudioRendererOptions& rendererOptions, float maxSpeed)
 {
     LOGD("AudioRendererJni::CreateAudioTrack rendererPtr:%{public}ld", rendererPtr);
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, ERROR);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.globalRef, ERROR);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.createAudioTrack, ERROR);
@@ -272,7 +272,7 @@ int32_t AudioRendererJni::CreateAudioTrack(
 bool AudioRendererJni::Start(long rendererPtr)
 {
     LOGD("AudioRendererJni::Start rendererPtr:%{public}ld", rendererPtr);
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, false);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.globalRef, false);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.play, false);
@@ -290,7 +290,7 @@ bool AudioRendererJni::Start(long rendererPtr)
 bool AudioRendererJni::Pause(long rendererPtr)
 {
     LOGD("AudioRendererJni::Pause rendererPtr:%{public}ld", rendererPtr);
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, false);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.globalRef, false);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.pause, false);
@@ -308,7 +308,7 @@ bool AudioRendererJni::Pause(long rendererPtr)
 bool AudioRendererJni::Stop(long rendererPtr)
 {
     LOGD("AudioRendererJni::Stop rendererPtr:%{public}ld", rendererPtr);
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, false);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.globalRef, false);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.stop, false);
@@ -326,7 +326,7 @@ bool AudioRendererJni::Stop(long rendererPtr)
 bool AudioRendererJni::Release(long rendererPtr)
 {
     LOGD("AudioRendererJni::Release rendererPtr:%{public}ld", rendererPtr);
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, false);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.globalRef, false);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.release, false);
@@ -344,7 +344,7 @@ bool AudioRendererJni::Release(long rendererPtr)
 bool AudioRendererJni::Flush(long rendererPtr)
 {
     LOGD("AudioRendererJni::Flush rendererPtr:%{public}ld", rendererPtr);
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, false);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.globalRef, false);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.flush, false);
@@ -362,7 +362,7 @@ bool AudioRendererJni::Flush(long rendererPtr)
 int32_t AudioRendererJni::GetBufferSize(long rendererPtr, const AudioStreamInfo& formatInfo, size_t& bufferSize)
 {
     LOGD("AudioRendererJni::GetBufferSize rendererPtr:%{public}ld", rendererPtr);
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, ERROR);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.globalRef, ERROR);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.getMinBufferSize, ERROR);
@@ -395,7 +395,7 @@ int32_t AudioRendererJni::GetBufferSize(long rendererPtr, const AudioStreamInfo&
 
 int32_t AudioRendererJni::Write(long rendererPtr, uint8_t* buffer, size_t bufferSize)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, 0);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.globalRef, 0);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.write, 0);
@@ -418,7 +418,7 @@ int32_t AudioRendererJni::Write(long rendererPtr, uint8_t* buffer, size_t buffer
 int32_t AudioRendererJni::SetSpeed(long rendererPtr, float speed)
 {
     LOGD("AudioRendererJni::SetSpeed rendererPtr:%{public}ld, speed:%{public}f", rendererPtr, speed);
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, ERROR);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.globalRef, ERROR);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.setSpeed, ERROR);
@@ -436,7 +436,7 @@ int32_t AudioRendererJni::SetSpeed(long rendererPtr, float speed)
 float AudioRendererJni::GetSpeed(long rendererPtr)
 {
     LOGD("AudioRendererJni::GetSpeed rendererPtr:%{public}ld", rendererPtr);
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, 0.0f);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.globalRef, 0.0f);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.getSpeed, 0.0f);
@@ -456,7 +456,7 @@ float AudioRendererJni::GetSpeed(long rendererPtr)
 int32_t AudioRendererJni::SetVolume(long rendererPtr, float volume)
 {
     LOGD("AudioRendererJni::SetVolume rendererPtr:%{public}ld, volume:%{public}f", rendererPtr, volume);
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, ERROR);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.globalRef, ERROR);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.setVolume, ERROR);
@@ -476,7 +476,7 @@ int32_t AudioRendererJni::SetVolume(long rendererPtr, float volume)
 float AudioRendererJni::GetMinVolume(long rendererPtr)
 {
     LOGD("AudioRendererJni::GetMinVolume rendererPtr:%{public}ld", rendererPtr);
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, 0.0f);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.globalRef, 0.0f);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.getMinVolume, 0.0f);
@@ -496,7 +496,7 @@ float AudioRendererJni::GetMinVolume(long rendererPtr)
 float AudioRendererJni::GetMaxVolume(long rendererPtr)
 {
     LOGD("AudioRendererJni::GetMaxVolume rendererPtr:%{public}ld", rendererPtr);
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, 1.0f);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.globalRef, 1.0f);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.getMaxVolume, 1.0f);
@@ -516,7 +516,7 @@ float AudioRendererJni::GetMaxVolume(long rendererPtr)
 uint32_t AudioRendererJni::GetUnderrunCount(long rendererPtr)
 {
     LOGD("AudioRendererJni::GetUnderrunCount rendererPtr:%{public}ld", rendererPtr);
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, 0);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.globalRef, 0);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.getUnderrunCount, 0);
@@ -536,7 +536,7 @@ uint32_t AudioRendererJni::GetUnderrunCount(long rendererPtr)
 int32_t AudioRendererJni::GetCurrentOutputDevices(long rendererPtr, DeviceInfo& deviceInfo)
 {
     LOGD("AudioRendererJni::GetCurrentOutputDevices rendererPtr:%{public}ld", rendererPtr);
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, ERROR);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.globalRef, ERROR);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.getCurrentOutputDevices, ERROR);
@@ -560,7 +560,7 @@ int32_t AudioRendererJni::GetCurrentOutputDevices(long rendererPtr, DeviceInfo& 
 int32_t AudioRendererJni::GetAudioSessionId(long rendererPtr, uint32_t& sessionID)
 {
     LOGD("AudioRendererJni::GetAudioSessionId rendererPtr:%{public}ld", rendererPtr);
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, ERROR);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.globalRef, ERROR);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.getAudioSessionId, ERROR);
@@ -585,7 +585,7 @@ int32_t AudioRendererJni::GetAudioSessionId(long rendererPtr, uint32_t& sessionI
 int32_t AudioRendererJni::GetRendererInfo(long rendererPtr, AudioRendererInfo& rendererInfo)
 {
     LOGD("AudioRendererJni::GetRendererInfo rendererPtr:%{public}ld", rendererPtr);
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, ERROR);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.globalRef, ERROR);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.getAudioAttributes, ERROR);
@@ -620,7 +620,7 @@ int32_t AudioRendererJni::GetRendererInfo(long rendererPtr, AudioRendererInfo& r
 int32_t AudioRendererJni::GetStreamInfo(long rendererPtr, AudioStreamInfo& streamInfo)
 {
     LOGD("AudioRendererJni::GetStreamInfo rendererPtr:%{public}ld", rendererPtr);
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, ERROR);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.globalRef, ERROR);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.getFormat, ERROR);
@@ -666,7 +666,7 @@ int32_t AudioRendererJni::GetStreamInfo(long rendererPtr, AudioStreamInfo& strea
 bool AudioRendererJni::GetTimestamp(long rendererPtr, Timestamp& timestamp)
 {
     LOGD("AudioRendererJni::GetTimestamp rendererPtr:%{public}ld", rendererPtr);
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, false);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.globalRef, false);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.getTimestamp, false);
@@ -698,7 +698,7 @@ bool AudioRendererJni::GetTimestamp(long rendererPtr, Timestamp& timestamp)
 int32_t AudioRendererJni::SetDualMonoMode(long rendererPtr, ChannelBlendMode blendMode)
 {
     LOGD("AudioRendererJni::SetDualMonoMode rendererPtr:%{public}ld, blendMode:%{public}d", rendererPtr, blendMode);
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, ERROR);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.globalRef, ERROR);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.setDualMonoMode, ERROR);
@@ -722,7 +722,7 @@ int32_t AudioRendererJni::SetNotificationMarkerPosition(long rendererPtr, int64_
 {
     LOGD("AudioRendererJni::SetNotificationMarkerPosition rendererPtr:%{public}ld, markPosition:%{public}d",
         rendererPtr, markPosition);
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, ERROR);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.globalRef, ERROR);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.setNotificationMarkerPosition, ERROR);
@@ -742,7 +742,7 @@ int32_t AudioRendererJni::SetRendererPositionUpdateListener(
     long rendererPtr, const std::shared_ptr<RendererPositionCallback>& callback)
 {
     LOGD("AudioRendererJni::SetRendererPositionUpdateListener rendererPtr:%{public}ld", rendererPtr);
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, ERROR);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.globalRef, ERROR);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.setPlaybackPositionUpdateListener, ERROR);
@@ -779,7 +779,7 @@ int32_t AudioRendererJni::SetPositionNotificationPeriod(long rendererPtr, int64_
 {
     LOGD("AudioRendererJni::SetPositionNotificationPeriod rendererPtr:%{public}ld, frameNumber:%{public}d", rendererPtr,
         frameNumber);
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, ERROR);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.globalRef, ERROR);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.setPositionNotificationPeriod, ERROR);
@@ -799,7 +799,7 @@ int32_t AudioRendererJni::SetPeriodPositionUpdateListener(
     long rendererPtr, const std::shared_ptr<RendererPeriodPositionCallback>& callback)
 {
     LOGD("AudioRendererJni::SetRendererPositionUpdateListener rendererPtr:%{public}ld", rendererPtr);
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, ERROR);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.globalRef, ERROR);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.setPlaybackPositionUpdateListener, ERROR);
@@ -841,7 +841,7 @@ void AudioRendererJni::UnsetPlaybackPositionUpdateListener(long rendererPtr)
         return;
     }
 
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_VOID(env);
     CHECK_NULL_VOID(g_audioRendererPluginClass.globalRef);
     CHECK_NULL_VOID(g_audioRendererPluginClass.unsetPlaybackPositionUpdateListener);
@@ -859,7 +859,7 @@ int32_t AudioRendererJni::RegisterRendererDeviceChangeListener(
     long rendererPtr, const std::shared_ptr<AudioRendererOutputDeviceChangeCallback>& callback)
 {
     LOGD("AudioRendererJni::RegisterRendererDeviceChangeListener rendererPtr:%{public}ld", rendererPtr);
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, ERROR);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.globalRef, ERROR);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.addOnRoutingChangedListener, ERROR);
@@ -890,7 +890,7 @@ int32_t AudioRendererJni::UnregisterRendererDeviceChangeListener(long rendererPt
 {
     UnregisterDeviceChangeCallback(rendererPtr);
 
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, ERROR);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.globalRef, ERROR);
     CHECK_NULL_RETURN(g_audioRendererPluginClass.removeOnRoutingChangedListener, ERROR);
@@ -912,7 +912,7 @@ void AudioRendererJni::Finalize(long rendererPtr)
     UnregisterPeriodPositionCallback(rendererPtr);
     UnregisterDeviceChangeCallback(rendererPtr);
 
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_VOID(env);
     CHECK_NULL_VOID(g_audioRendererPluginClass.globalRef);
     CHECK_NULL_VOID(g_audioRendererPluginClass.finalize);

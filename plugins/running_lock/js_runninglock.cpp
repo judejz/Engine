@@ -304,7 +304,7 @@ static napi_module g_module = {.nm_version = 1,
 static void RunningLockJniRegister()
 {
     const char className[] = "ohos.ace.plugin.runninglockplugin.RunningLockPlugin";
-    ARKUI_X_Plugin_RegisterJavaPlugin(&RunningLockJni::Register, className);
+    KEELS_Plugin_RegisterJavaPlugin(&RunningLockJni::Register, className);
 }
 #endif
 

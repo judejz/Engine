@@ -167,7 +167,7 @@ AlbumResultSet::~AlbumResultSet()
 int AlbumResultSet::GetAllColumnNames(std::vector<std::string> &columnNames)
 {
     jint result = INVILID_CODE;
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.getColumns)) {
         LOGW("Jni get none ptr error");
         return result;
@@ -187,7 +187,7 @@ int AlbumResultSet::GetAllColumnNames(std::vector<std::string> &columnNames)
 int AlbumResultSet::GetRowCount(int &count)
 {
     jint result = INVILID_CODE;
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.size)) {
         LOGW("PhotoCursorJni get none ptr error");
         return result;
@@ -205,7 +205,7 @@ int AlbumResultSet::GetRowCount(int &count)
 int AlbumResultSet::GoToRow(int position)
 {
     jint result = INVILID_CODE;
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.gotoRow)) {
         LOGW("Jni get none ptr error");
         return result;
@@ -222,7 +222,7 @@ int AlbumResultSet::GoToRow(int position)
 int AlbumResultSet::GetBlob(int columnIndex, std::vector<uint8_t> &value)
 {
     jint result = INVILID_CODE;
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.getAsBoolean)) {
         LOGW("PhotoCursorJni Jni get none ptr error");
         return result;
@@ -247,7 +247,7 @@ int AlbumResultSet::GetBlob(int columnIndex, std::vector<uint8_t> &value)
 int AlbumResultSet::GetString(int columnIndex, std::string &value)
 {
     jint result = INVILID_CODE;
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.currentValue) || !(g_pluginClass.getAsString)) {
         LOGW(" Jni get none ptr error");
         return result;
@@ -268,7 +268,7 @@ int AlbumResultSet::GetString(int columnIndex, std::string &value)
 int AlbumResultSet::GetInt(int columnIndex, int &value)
 {
     jint result = INVILID_CODE;
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.currentValue) || !(g_pluginClass.getAsInteger)) {
         LOGW(" Jni get none ptr error");
         return result;
@@ -291,7 +291,7 @@ int AlbumResultSet::GetInt(int columnIndex, int &value)
 int AlbumResultSet::GetLong(int columnIndex, int64_t &value)
 {
     jint result = INVILID_CODE;
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.currentValue) || !(g_pluginClass.getAsLong)) {
         LOGW(" Jni get none ptr error");
         return result;
@@ -314,7 +314,7 @@ int AlbumResultSet::GetLong(int columnIndex, int64_t &value)
 int AlbumResultSet::GetDouble(int columnIndex, double &value)
 {
     jint result = INVILID_CODE;
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.currentValue) || !(g_pluginClass.getAsDouble)) {
         LOGW(" Jni get none ptr error");
         return result;
@@ -342,7 +342,7 @@ int AlbumResultSet::Close()
 int AlbumResultSet::GoTo(int offset)
 {
     jint result = INVILID_CODE;
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.move)) {
         LOGW("Jni get none ptr error");
         return result;
@@ -360,7 +360,7 @@ int AlbumResultSet::GoTo(int offset)
 int AlbumResultSet::GoToFirstRow()
 {
     jint result = INVILID_CODE;
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.getFirstValue)) {
         LOGW("Jni get none ptr error");
         return result;
@@ -379,7 +379,7 @@ int AlbumResultSet::GoToFirstRow()
 int AlbumResultSet::GoToLastRow()
 {
     jint result = INVILID_CODE;
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.getLastValue)) {
         LOGW("Jni get none ptr error");
         return result;
@@ -397,7 +397,7 @@ int AlbumResultSet::GoToLastRow()
 int AlbumResultSet::GoToNextRow()
 {
     jint result = INVILID_CODE;
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.getNextValue)) {
         LOGW("Jni get none ptr error");
         return result;
@@ -414,7 +414,7 @@ int AlbumResultSet::GoToNextRow()
 
 int AlbumResultSet::IsAtLastRow(bool &result)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.IsAtLastRow)) {
         LOGW("Jni get none ptr error");
         return INVILID_CODE;
@@ -432,7 +432,7 @@ int AlbumResultSet::GetColumnCount(int &count)
 {
     jint result = INVILID_CODE;
     if (columnNames_.empty()) {
-        auto env = ARKUI_X_Plugin_GetJniEnv();
+        auto env = KEELS_Plugin_GetJniEnv();
         if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.getColumns)) {
             LOGW("Jni get none ptr error");
             return result;

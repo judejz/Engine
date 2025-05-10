@@ -10,10 +10,10 @@ Pod::Spec.new do |s|
   The ArkUI-X project extends the ArkUI framework to multiple OS platforms.
   This enables developers to use one main set of code to develop applications for multiple OS platforms.
                        DESC
-  s.homepage         = 'https://arkui-x.cn'
+  s.homepage         = 'https://keels.cn'
   s.license          = { :type => 'Apache' }
-  s.author           = { 'ArkUI Dev Team' => 'contact@mail.arkui-x.cn' }
-  s.source           = { :git => 'https://gitee.com/arkui-x', :tag => s.version.to_s }
+  s.author           = { 'ArkUI Dev Team' => 'contact@mail.keels.cn' }
+  s.source           = { :git => 'https://gitee.com/keels', :tag => s.version.to_s }
   s.ios.deployment_target = '8.0'
   s.vendored_frameworks = 'libarkui_ios.framework'
 end

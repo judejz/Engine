@@ -153,7 +153,7 @@ template("ace_common_jni_source_set") {
 
     if (defined(config.enable_drag_framework) && config.enable_drag_framework) {
       deps += [ "//base/msdp/device_status/services/interaction/drag:interaction_client_crossplatform" ]
-      defines += [ "OHOS_BUILD_ENABLE_ARKUI_X" ]
+      defines += [ "OHOS_BUILD_ENABLE_KEELS" ]
     }
   }
 }

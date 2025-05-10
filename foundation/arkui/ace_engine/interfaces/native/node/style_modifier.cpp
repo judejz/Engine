@@ -6201,8 +6201,8 @@ const ArkUI_AttributeItem* GetXComponentId(ArkUI_NodeHandle node)
 int32_t SetXComponentType(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)
 {
     auto actualSize = CheckAttributeItemArray(item, REQUIRED_ONE_PARAM);
-    if (actualSize < 0 || (item->value[NUM_0].i32 != static_cast<int32_t>(ARKUI_XCOMPONENT_TYPE_SURFACE) && 
-        item->value[NUM_0].i32 != static_cast<int32_t>(ARKUI_XCOMPONENT_TYPE_TEXTURE))) {
+    if (actualSize < 0 || (item->value[NUM_0].i32 != static_cast<int32_t>(KEELSCOMPONENT_TYPE_SURFACE) && 
+        item->value[NUM_0].i32 != static_cast<int32_t>(KEELSCOMPONENT_TYPE_TEXTURE))) {
         return ERROR_CODE_PARAM_INVALID;
     }
     // already check in entry point.
@@ -6224,7 +6224,7 @@ void ResetXComponentType(ArkUI_NodeHandle node)
 {
     auto* fullImpl = GetFullImpl();
     fullImpl->getNodeModifiers()->getXComponentModifier()->setXComponentType(
-        node->uiNodeHandle, ARKUI_XCOMPONENT_TYPE_SURFACE);
+        node->uiNodeHandle, KEELSCOMPONENT_TYPE_SURFACE);
 }
 
 int32_t SetXComponentSurfaceSize(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)

@@ -103,17 +103,17 @@ def build_arkuix_sdk():
 
 def merge_sdk(sdk_home):
     host_os = sys.platform
-    arkuix_sdk_save_path = os.path.join(sdk_home, 'arkuix-sdk')
+    arkuix_sdk_save_path = os.path.join(sdk_home, 'keels-sdk')
     arkuix_sdk_path = os.path.join(find_top(), 'out/keels/packages/keels')
     if os.path.exists(arkuix_sdk_path):
         shutil.copytree(arkuix_sdk_path, arkuix_sdk_save_path, dirs_exist_ok=True)
     sdk_dirs = []
     if host_os == 'linux':
         sdk_dirs.append(os.path.join(sdk_home, "ohos-sdk/linux"))
-        sdk_dirs.append(os.path.join(sdk_home, "arkuix-sdk/linux"))
+        sdk_dirs.append(os.path.join(sdk_home, "keels-sdk/linux"))
     elif host_os == 'darwin':
         sdk_dirs.append(os.path.join(sdk_home, "sdk/packages/ohos-sdk/darwin"))
-        sdk_dirs.append(os.path.join(sdk_home, "arkuix-sdk/darwin"))
+        sdk_dirs.append(os.path.join(sdk_home, "keels-sdk/darwin"))
     for sdk_path in sdk_dirs:
         os.chdir(sdk_path)
         os.system("ls -d */ | xargs rm -rf")

@@ -73,7 +73,7 @@ void TestPluginJni::NativeInit(JNIEnv* env, jobject jobj)
 void TestPluginJni::Hello()
 {
     LOGI("TestPlugin JNI: Hello");
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_VOID(env);
     CHECK_NULL_VOID(g_pluginClass.globalRef);
     CHECK_NULL_VOID(g_pluginClass.hello);

@@ -364,7 +364,7 @@ static napi_module g_connectionModule = {
 static void NetConnClientJniRegister()
 {
     const char className[] = "ohos.ace.plugin.netconnclientplugin.NetConnClientPlugin";
-    ARKUI_X_Plugin_RegisterJavaPlugin(&Plugin::NetConnClientJni::Register, className);
+    KEELS_Plugin_RegisterJavaPlugin(&Plugin::NetConnClientJni::Register, className);
 }
 #endif
 

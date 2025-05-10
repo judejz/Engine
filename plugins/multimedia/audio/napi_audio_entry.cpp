@@ -64,11 +64,11 @@ static napi_module g_module = {
 static void AudioJniRegister()
 {
     const char className[] = "ohos.ace.plugin.audiorenderer.AudioRendererPlugin";
-    ARKUI_X_Plugin_RegisterJavaPlugin(&Plugin::AudioRendererJni::Register, className);
+    KEELS_Plugin_RegisterJavaPlugin(&Plugin::AudioRendererJni::Register, className);
     const char className2[] = "ohos.ace.plugin.audiocapturer.AudioCapturerPlugin";
-    ARKUI_X_Plugin_RegisterJavaPlugin(&Plugin::AudioCapturerJni::Register, className2);
+    KEELS_Plugin_RegisterJavaPlugin(&Plugin::AudioCapturerJni::Register, className2);
     const char className3[] = "ohos.ace.plugin.audiomanager.AudioManagerPlugin";
-    ARKUI_X_Plugin_RegisterJavaPlugin(&Plugin::AudioManagerJni::Register, className3);
+    KEELS_Plugin_RegisterJavaPlugin(&Plugin::AudioManagerJni::Register, className3);
 }
 #endif
 

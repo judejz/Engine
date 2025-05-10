@@ -66,7 +66,7 @@ static napi_module i18nPluginModule = {
 static void I18NPluginJniRegister()
 {
     const char className[] = "ohos.ace.plugin.i18nplugin.I18NPlugin";
-    ARKUI_X_Plugin_RegisterJavaPlugin(&I18NPluginJni::Register, className);
+    KEELS_Plugin_RegisterJavaPlugin(&I18NPluginJni::Register, className);
 }
 #endif
 

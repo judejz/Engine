@@ -120,7 +120,7 @@ void RSImageBase::SetImage(const std::shared_ptr<Drawing::Image> image)
     isDrawn_ = false;
     image_ = image;
     if (image_) {
-#ifndef ROSEN_ARKUI_X
+#ifndef ROSEN_KEELS
         SKResourceManager::Instance().HoldResource(image);
 #endif
         srcRect_.SetAll(0.0, 0.0, image_->GetWidth(), image_->GetHeight());
@@ -176,12 +176,12 @@ void RSImageBase::UpdateNodeIdToPicture(NodeId nodeId)
         return;
     }
     if (pixelMap_) {
-#ifndef ROSEN_ARKUI_X
+#ifndef ROSEN_KEELS
         MemoryTrack::Instance().UpdatePictureInfo(pixelMap_->GetPixels(), nodeId, ExtractPid(nodeId));
 #endif
     }
     if (image_ || imagePixelAddr_) {
-#ifndef ROSEN_ARKUI_X
+#ifndef ROSEN_KEELS
         MemoryTrack::Instance().UpdatePictureInfo(imagePixelAddr_, nodeId, ExtractPid(nodeId));
 #endif
     }

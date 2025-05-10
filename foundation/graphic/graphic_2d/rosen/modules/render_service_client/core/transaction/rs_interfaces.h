@@ -89,18 +89,18 @@ public:
 
     bool RegisterTypeface(std::shared_ptr<Drawing::Typeface>& typeface);
     bool UnRegisterTypeface(std::shared_ptr<Drawing::Typeface>& typeface);
-#ifndef ROSEN_ARKUI_X
+#ifndef ROSEN_KEELS
     void SetScreenActiveMode(ScreenId id, uint32_t modeId);
 
     MemoryGraphic GetMemoryGraphic(int pid);
 
     std::vector<MemoryGraphic> GetMemoryGraphics();
-#endif // !ROSEN_ARKUI_X
+#endif // !ROSEN_KEELS
     bool GetTotalAppMemSize(float& cpuMemSize, float& gpuMemSize);
 
-#ifndef ROSEN_ARKUI_X
+#ifndef ROSEN_KEELS
     int32_t SetVirtualScreenResolution(ScreenId id, uint32_t width, uint32_t height);
-#endif // !ROSEN_ARKUI_X
+#endif // !ROSEN_KEELS
 
     bool SetVirtualMirrorScreenCanvasRotation(ScreenId id, bool canvasRotation);
 
@@ -110,7 +110,7 @@ public:
     // WMS set dark color display mode to RS
     bool SetGlobalDarkColorMode(bool isDark);
 
-#ifndef ROSEN_ARKUI_X
+#ifndef ROSEN_KEELS
     RSVirtualScreenResolution GetVirtualScreenResolution(ScreenId id);
 
     void MarkPowerOffNeedProcessOneFrame();
@@ -120,7 +120,7 @@ public:
     void SetScreenPowerStatus(ScreenId id, ScreenPowerStatus status);
 
     RSScreenModeInfo GetScreenActiveMode(ScreenId id);
-#endif // !ROSEN_ARKUI_X
+#endif // !ROSEN_KEELS
 
     void SetScreenRefreshRate(ScreenId id, int32_t sceneId, int32_t rate);
 
@@ -140,7 +140,7 @@ public:
 
     std::string GetRefreshInfo(pid_t pid);
 
-#ifndef ROSEN_ARKUI_X
+#ifndef ROSEN_KEELS
     std::vector<RSScreenModeInfo> GetScreenSupportedModes(ScreenId id);
 
     RSScreenCapability GetScreenCapability(ScreenId id);
@@ -148,7 +148,7 @@ public:
     ScreenPowerStatus GetScreenPowerStatus(ScreenId id);
 
     RSScreenData GetScreenData(ScreenId id);
-#endif // !ROSEN_ARKUI_X
+#endif // !ROSEN_KEELS
     int32_t GetScreenBacklight(ScreenId id);
 
     void SetScreenBacklight(ScreenId id, uint32_t level);

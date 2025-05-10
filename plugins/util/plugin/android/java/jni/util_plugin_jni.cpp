@@ -111,7 +111,7 @@ std::string hexTostring(const std::string& str)
 std::string UtilPluginJni::EncodeIntoChinese(std::string input, std::string encoding)
 {
     jstring result;
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.encodeIntoChinese)) {
         LOGW("UtilPluginJni get none ptr error");
         return "";
@@ -136,7 +136,7 @@ std::string UtilPluginJni::EncodeIntoChinese(std::string input, std::string enco
 std::string UtilPluginJni::Decode(std::string input, std::string encoding)
 {
     jstring jresult;
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.decode)) {
         LOGW("UtilPluginJni get none ptr error");
         return "";

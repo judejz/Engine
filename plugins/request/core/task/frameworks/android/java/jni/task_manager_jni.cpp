@@ -222,7 +222,7 @@ void TaskManagerJni::OnRequestCallback(JNIEnv *env, jobject obj, jlong taskId, j
 int64_t TaskManagerJni::Create(const Config &config)
 {
     REQUEST_HILOGI("TaskManagerJni JNI: Create Task");
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, E_SERVICE_ERROR);
     CHECK_NULL_RETURN(g_pluginClass.globalRef, E_SERVICE_ERROR);
     CHECK_NULL_RETURN(g_pluginClass.createTask, E_SERVICE_ERROR);
@@ -256,7 +256,7 @@ int64_t TaskManagerJni::Create(const Config &config)
 int32_t TaskManagerJni::Start(int64_t taskId)
 {
     REQUEST_HILOGI("TaskManagerJni JNI: start to execute Task");
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, E_SERVICE_ERROR);
     CHECK_NULL_RETURN(g_pluginClass.globalRef, E_SERVICE_ERROR);
     CHECK_NULL_RETURN(g_pluginClass.startTask, E_SERVICE_ERROR);
@@ -280,7 +280,7 @@ int32_t TaskManagerJni::Start(int64_t taskId)
 int32_t TaskManagerJni::Pause(int64_t taskId)
 {
     REQUEST_HILOGI("TaskManagerJni JNI: Pause Task");
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, E_SERVICE_ERROR);
     CHECK_NULL_RETURN(g_pluginClass.globalRef, E_SERVICE_ERROR);
     CHECK_NULL_RETURN(g_pluginClass.pauseTask, E_SERVICE_ERROR);
@@ -299,7 +299,7 @@ int32_t TaskManagerJni::Pause(int64_t taskId)
 int32_t TaskManagerJni::Resume(int64_t taskId)
 {
     REQUEST_HILOGI("TaskManagerJni JNI: Resume Task");
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, E_SERVICE_ERROR);
     CHECK_NULL_RETURN(g_pluginClass.globalRef, E_SERVICE_ERROR);
     CHECK_NULL_RETURN(g_pluginClass.resumeTask, E_SERVICE_ERROR);
@@ -318,7 +318,7 @@ int32_t TaskManagerJni::Resume(int64_t taskId)
 int32_t TaskManagerJni::Stop(int64_t taskId)
 {
     REQUEST_HILOGI("TaskManagerJni JNI: Stop Task");
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, E_SERVICE_ERROR);
     CHECK_NULL_RETURN(g_pluginClass.globalRef, E_SERVICE_ERROR);
     CHECK_NULL_RETURN(g_pluginClass.stopTask, E_SERVICE_ERROR);
@@ -344,7 +344,7 @@ int32_t TaskManagerJni::Stop(int64_t taskId)
 int32_t TaskManagerJni::Remove(int64_t taskId)
 {
     REQUEST_HILOGI("TaskManagerJni JNI: Remove Task");
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, E_SERVICE_ERROR);
     CHECK_NULL_RETURN(g_pluginClass.globalRef, E_SERVICE_ERROR);
     CHECK_NULL_RETURN(g_pluginClass.removeTask, E_SERVICE_ERROR);
@@ -373,7 +373,7 @@ int32_t TaskManagerJni::Remove(int64_t taskId)
 int32_t TaskManagerJni::GetMimeType(int64_t taskId, std::string &mimeType)
 {
     REQUEST_HILOGI("TaskManagerJni JNI: Get Mime");
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, E_SERVICE_ERROR);
     CHECK_NULL_RETURN(g_pluginClass.globalRef, E_SERVICE_ERROR);
     CHECK_NULL_RETURN(g_pluginClass.getMime, E_SERVICE_ERROR);
@@ -393,7 +393,7 @@ int32_t TaskManagerJni::GetMimeType(int64_t taskId, std::string &mimeType)
 int32_t TaskManagerJni::Show(int64_t taskId, TaskInfo &info)
 {
     REQUEST_HILOGI("TaskManagerJni JNI: Show Task");
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, E_SERVICE_ERROR);
     CHECK_NULL_RETURN(g_pluginClass.globalRef, E_SERVICE_ERROR);
     CHECK_NULL_RETURN(g_pluginClass.showTask, E_SERVICE_ERROR);
@@ -419,7 +419,7 @@ int32_t TaskManagerJni::Show(int64_t taskId, TaskInfo &info)
 int32_t TaskManagerJni::Touch(int64_t taskId, const std::string &token, TaskInfo &info)
 {
     REQUEST_HILOGI("TaskManagerJni JNI: Touch Task");
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, E_SERVICE_ERROR);
     CHECK_NULL_RETURN(g_pluginClass.globalRef, E_SERVICE_ERROR);
     CHECK_NULL_RETURN(g_pluginClass.touchTask, E_SERVICE_ERROR);
@@ -446,7 +446,7 @@ int32_t TaskManagerJni::Touch(int64_t taskId, const std::string &token, TaskInfo
 int32_t TaskManagerJni::Search(const Filter &filter, std::vector<std::string> &taskList)
 {
     REQUEST_HILOGI("TaskManagerJni JNI: Search Task");
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, E_SERVICE_ERROR);
     CHECK_NULL_RETURN(g_pluginClass.globalRef, E_SERVICE_ERROR);
     CHECK_NULL_RETURN(g_pluginClass.searchTask, E_SERVICE_ERROR);
@@ -474,7 +474,7 @@ int32_t TaskManagerJni::Search(const Filter &filter, std::vector<std::string> &t
 int32_t TaskManagerJni::ReportTaskInfo(const TaskInfo &info)
 {
     REQUEST_HILOGI("TaskManagerJni JNI: Report Task Info");
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, E_SERVICE_ERROR);
     CHECK_NULL_RETURN(g_pluginClass.globalRef, E_SERVICE_ERROR);
     CHECK_NULL_RETURN(g_pluginClass.reportTaskInfo, E_SERVICE_ERROR);
@@ -495,7 +495,7 @@ int32_t TaskManagerJni::ReportTaskInfo(const TaskInfo &info)
 int32_t TaskManagerJni::GetDefaultStoragePath(std::string& path)
 {
     REQUEST_HILOGI("TaskManagerJni JNI: Report default storage path start");
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, E_SERVICE_ERROR);
     CHECK_NULL_RETURN(g_pluginClass.globalRef, E_SERVICE_ERROR);
     CHECK_NULL_RETURN(g_pluginClass.getDefaultStoragePath, E_SERVICE_ERROR);

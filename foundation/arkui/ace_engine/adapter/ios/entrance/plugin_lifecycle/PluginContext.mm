@@ -45,7 +45,7 @@
     if (flag) {
         return path;
     }
-    path = [NSString stringWithFormat:@"%@/Documents/files/arkui-x/%@/resources/rawfile/%@",
+    path = [NSString stringWithFormat:@"%@/Documents/files/keels/%@/resources/rawfile/%@",
             NSHomeDirectory(), name, filePath];
     flag = [manager fileExistsAtPath:path];
     if (!flag) {
