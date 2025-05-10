@@ -39,7 +39,7 @@ import java.util.Map;
 public class NotificationPlugin {
     private static final String TAG = NotificationPlugin.class.getSimpleName();
     private static final String PERMISSION = "android.permission.POST_NOTIFICATIONS";
-    private static final String CHANNER_ID = "arkuix";
+    private static final String CHANNER_ID = "keels";
     private NotificationManager mManager;
     Notification.Builder mBuilder;
     private NotificationChannel mNotificationChannel;

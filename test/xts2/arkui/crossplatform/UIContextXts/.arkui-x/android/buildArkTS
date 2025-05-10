@@ -18,13 +18,13 @@ arkuiXSdkPath="E:\ArkUI-X-SDK\11\arkui-x"
 # You can change the module name you want to compile.
 moduleLists=entry
 
-# You can change the android arkuix path to the specified path.
+# You can change the android keels path to the specified path.
 android_arkuix_path="$project_path/.arkui-x/android/app/src/main/assets/arkui-x"
 
 # You can change the android systemRes path to the specified path.
 android_systemRes_path="$project_path/.arkui-x/android/app/src/main/assets/arkui-x/systemres"
 
-# You can change the ios arkuix path to the specified path.
+# You can change the ios keels path to the specified path.
 ios_arkuix_path="$project_path/.arkui-x/ios/arkui-x"
 
 # You can change the ios systemRes path to the specified path.

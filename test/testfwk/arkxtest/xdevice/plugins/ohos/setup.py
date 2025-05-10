@@ -47,7 +47,7 @@ def main():
                   'drivers=ohos.drivers.drivers',
                   'drivers_lite=ohos.drivers.drivers_lite',
                   'openharmony=ohos.drivers.openharmony',
-                  'arkuix=ohos.drivers.arkuix'
+                  'keels=ohos.drivers.keels'
               ],
               'listener': [
                   'listener=ohos.executor.listener',

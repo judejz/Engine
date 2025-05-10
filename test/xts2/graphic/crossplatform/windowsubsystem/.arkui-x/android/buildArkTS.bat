@@ -13,18 +13,18 @@ if "%scriptBuildFlag%" == "false" goto :eof
 
 set project_path=C:/Users/86135/AppData/Local/Temp/aceProject/windowsubsystem
 set ohpm_path=C:\Users\86135\AppData\Local\Huawei\ohpm\bin\ohpm
-set arkuiXSdkPath=D:\zwx1107485\arkuix\10\arkui-x
+set arkuiXSdkPath=D:\zwx1107485\keels\10\arkui-x
 
 @REM You can change the module name you want to compile.
 set moduleLists=entry
 
-@REM You can change the android arkuix path to the specified path.
+@REM You can change the android keels path to the specified path.
 set android_arkuix_path=%project_path%\.arkui-x\android\app\src\main\assets\arkui-x
 
 @REM You can change the android systemRes path to the specified path.
 set android_systemRes_path=%project_path%\.arkui-x\android\app\src\main\assets\arkui-x\systemres
 
-@REM You can change the ios arkuix path to the specified path.
+@REM You can change the ios keels path to the specified path.
 set ios_arkuix_path=%project_path%\.arkui-x\ios\arkui-x
 
 @REM You can change the ios systemRes path to the specified path.
