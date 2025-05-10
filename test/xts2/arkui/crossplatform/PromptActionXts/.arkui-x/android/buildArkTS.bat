@@ -13,22 +13,22 @@ if "%scriptBuildFlag%" == "false" goto :eof
 
 set project_path=/var/folders/9z/4z7gnkb53r95h8s8rcmhj62c0000gn/T/aceProject/PromptActionXts
 set ohpm_path=/Users/softneu20240529/ohpm/ohpm-1.4.0/bin/ohpm
-set arkuiXSdkPath=/Users/softneu20240529/Desktop/jiayi-liu/ArkUI-X/Sdk/11/arkui-x
+set arkuiXSdkPath=/Users/softneu20240529/Desktop/jiayi-liu/ArkUI-X/Sdk/11/keels
 
 @REM You can change the module name you want to compile.
 set moduleLists=entry
 
 @REM You can change the android keels path to the specified path.
-set android_arkuix_path=%project_path%\.arkui-x\android\app\src\main\assets\arkui-x
+set android_arkuix_path=%project_path%\.keels\android\app\src\main\assets\keels
 
 @REM You can change the android systemRes path to the specified path.
-set android_systemRes_path=%project_path%\.arkui-x\android\app\src\main\assets\arkui-x\systemres
+set android_systemRes_path=%project_path%\.keels\android\app\src\main\assets\keels\systemres
 
 @REM You can change the ios keels path to the specified path.
-set ios_arkuix_path=%project_path%\.arkui-x\ios\arkui-x
+set ios_arkuix_path=%project_path%\.keels\ios\keels
 
 @REM You can change the ios systemRes path to the specified path.
-set ios_systemRes_path=%project_path%\.arkui-x\ios\arkui-x\systemres
+set ios_systemRes_path=%project_path%\.keels\ios\keels\systemres
 
 cd /d %project_path%
 call %ohpm_path% update

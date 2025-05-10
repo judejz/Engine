@@ -19,7 +19,7 @@
 namespace OHOS::Ace {
 std::string ResourcePathUtil::GetBundlePath()
 {
-    NSString* bundlePath = [NSString stringWithFormat:@"%@/%@", [NSBundle mainBundle].bundlePath, @"arkui-x"];
+    NSString* bundlePath = [NSString stringWithFormat:@"%@/%@", [NSBundle mainBundle].bundlePath, @"keels"];
     return [bundlePath UTF8String];
 }
 
@@ -27,7 +27,7 @@ std::string ResourcePathUtil::GetSandboxPath()
 {
     NSArray* paths = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES);
     NSString* documentsDirectory = [paths objectAtIndex:0];
-    NSString* bundlePath = [NSString stringWithFormat:@"%@/%@/%@", documentsDirectory, @"files", @"arkui-x"];
+    NSString* bundlePath = [NSString stringWithFormat:@"%@/%@/%@", documentsDirectory, @"files", @"keels"];
     return [bundlePath UTF8String];
 }
 } // namespace OHOS::Ace

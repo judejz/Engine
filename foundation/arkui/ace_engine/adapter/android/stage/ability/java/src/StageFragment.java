@@ -339,7 +339,7 @@ public class StageFragment extends Fragment {
     }
 
     /**
-     * Initialize arkui-x plugins and arkui-x plugins registry.
+     * Initialize keels plugins and keels plugins registry.
      */
     private void initArkUIXPluginRegistry() {
         Trace.beginSection("StageFragment::intitArkUIXPlugins");

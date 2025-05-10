@@ -96,7 +96,7 @@ export function apiTransform() {
 
 
 function processSystemApi(content: string, sourcePath: string): string {
-  // 'arkui-x' represents cross platform related APIs, processed as 'ohos'
+  // 'keels' represents cross platform related APIs, processed as 'ohos'
   const REG_SYSTEM: RegExp =
     new RegExp(`import\\s+(.+)\\s+from\\s+['"]@(${sdkConfigPrefix})\\.(\\S+)['"]|import\\s+(.+)\\s*=\\s*require\\(\\s*['"]@(${sdkConfigPrefix})\\.(\\S+)['"]\\s*\\)`, 'g');
   appImportModuleCollection.set(path.join(sourcePath), new Set());
@@ -168,12 +168,12 @@ function processLibso(content: string, sourcePath: string, useOSFiles: Set<strin
 // It is rare to use `import xxx = require('module')` for system module and user native library,
 // Here keep tackling with this for compatibility concern.
 function processSystemApiAndLibso(content: string, sourcePath: string, useOSFiles: Set<string>): string {
-  // 'arkui-x' represents cross platform related APIs, processed as 'ohos'
+  // 'keels' represents cross platform related APIs, processed as 'ohos'
   const REG_REQUIRE_SYSTEM: RegExp = new RegExp(`import\\s+(.+)\\s*=\\s*require\\(\\s*['"]@(${sdkConfigPrefix})\\.(\\S+)['"]\\s*\\)`, 'g');
   // Import libso should be recored in useOSFiles.
   const REG_LIB_SO: RegExp =
     /import\s+(.+)\s+from\s+['"]lib(\S+)\.so['"]|import\s+(.+)\s*=\s*require\(\s*['"]lib(\S+)\.so['"]\s*\)/g;
-  // 'arkui-x' represents cross platform related APIs, processed as 'ohos'
+  // 'keels' represents cross platform related APIs, processed as 'ohos'
   const REG_IMPORT_SYSTEM = new RegExp(`import\\s+(.+)\\s+from\\s+['"]@(${sdkConfigPrefix})\\.(\\S+)['"]`, 'g');
   appImportModuleCollection.set(path.join(sourcePath), new Set());
   content.replace(REG_IMPORT_SYSTEM, (_, item1, item2, item3, item4, item5, item6) => {
