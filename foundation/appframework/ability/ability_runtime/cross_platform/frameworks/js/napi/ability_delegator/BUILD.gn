@@ -94,18 +94,17 @@ ohos_source_set("ability_delegator_source_set") {
     deps += [ "//plugins/libs/napi:napi_${target_os}" ]
   }
 
-  if (is_arkui_x) {
-    include_dirs += [
-      "//plugins/hilog/include",
-      "//plugins/interfaces",
-    ]
-    if (target_os == "android") {
-      defines = [ "ANDROID_PLATFORM" ]
-    }
-    if (target_os == "ios") {
-      defines = [ "IOS_PLATFORM" ]
-    }
+  include_dirs += [
+    "//plugins/hilog/include",
+    "//plugins/interfaces",
+  ]
+  if (target_os == "android") {
+    defines = [ "ANDROID_PLATFORM" ]
   }
+  if (target_os == "ios") {
+    defines = [ "IOS_PLATFORM" ]
+  }
+
   subsystem_name = "ability"
   part_name = "ability_runtime"
 }

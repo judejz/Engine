@@ -981,7 +981,7 @@ config("chromium_code") {
     }
   } else {
     cflags = [ "-Wall" ]
-    if (treat_warnings_as_errors && !is_arkui_x) {
+    if (treat_warnings_as_errors && !is_keels) {
       cflags += [ "-Werror" ]
 
       # The compiler driver can sometimes (rarely) emit warnings before calling
@@ -1036,9 +1036,7 @@ config("chromium_code") {
   }
 
   configs = [ ":default_warnings" ]
-  if (is_arkui_x) {
-    configs += [ "//build/build_plugins/config:arkui_x_warning" ]
-  }
+  configs += [ "//build/build_plugins/config:arkui_x_warning" ]
 }
 
 # rtti ------------------------------------------------------------------------

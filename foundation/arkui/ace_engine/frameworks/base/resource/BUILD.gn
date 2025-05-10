@@ -25,11 +25,7 @@ ohos_source_set("ace_resource") {
   part_name = ace_engine_part
   deps = []
   external_deps = []
-  if (is_arkui_x) {
-    deps += [ "//third_party/bounds_checking_function:libsec_static" ]
-  } else {
-    external_deps += [ "bounds_checking_function:libsec_shared" ]
-  }
+  deps += [ "//third_party/bounds_checking_function:libsec_static" ]
 
   # add resource file here
   sources = [
