@@ -191,39 +191,3 @@ ohos_shared_library("utils") {
     ]
   }
 }
-
-########## modules for `c_utils` in rust ##########
-# rust compiler is not supportted on mac
-if (host_os == "linux" && !is_arkui_x) {
-  import("//build/templates/rust/rust_cxx.gni")  # used for templates rust_cxx()
-  rust_cxx("cxx_rust_gen") {
-    sources = [
-      "src/rust/ashmem.rs",
-      "src/rust/directory_ex.rs",
-      "src/rust/file_ex.rs",
-    ]
-  }
-
-  ohos_static_library("utils_static_cxx_rust") {
-    sources = [
-      "src/ashmem.cpp",
-      "src/directory_ex.cpp",
-      "src/file_ex.cpp",
-      "src/refbase.cpp",
-    ]
-    sources += get_target_outputs(":cxx_rust_gen")
-    defines = [ "UTILS_CXX_RUST" ]
-    include_dirs = [
-      "include",
-      "${target_gen_dir}",
-    ]
-    deps = [
-      ":cxx_rust_gen",
-      "//third_party/rust/crates/cxx:cxx_cppdeps",
-    ]
-    public_external_deps = [ "bounds_checking_function:libsec_shared" ]
-    subsystem_name = "commonlibrary"
-    part_name = "c_utils"
-  }
-}
-###############################################################################

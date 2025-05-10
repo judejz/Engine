@@ -135,11 +135,7 @@ if (is_ohos_standard_system) {
   hilog_deps = [ "hilog:libhilog" ]
   ark_runtime_path = "//arkcompiler/runtime_core"
 } else {
-  if (is_arkui_x) {
-    ace_engine_part = "ace_engine_cross"
-  } else {
-    ace_engine_part = "ace_engine_full"
-  }
+  ace_engine_part = "ace_engine_cross"
   hilog_deps = [ "hilog:libhilog" ]
   ark_runtime_path = "//arkcompiler/runtime_core"
 }

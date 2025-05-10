@@ -18,10 +18,5 @@ group("unittest") {
   deps = []
 
   deps += [ "unittest/common:unittest" ]
-
-  # rust compiler is not supportted on mac
-  if (host_os == "linux" && !is_asan && !is_arkui_x) {
-    deps += [ "unittest/rust:unittest" ]
-  }
 }
 ###############################################################################
