@@ -5,10 +5,6 @@
 import("//build/config/sysroot.gni")
 import("//build/toolchain/gcc_toolchain.gni")
 
-if (!is_arkui_x) {
-  import("//build/rust/rustc_toolchain.gni")
-}
-
 clang_toolchain("clang_arm") {
   toolprefix = "arm-linux-gnueabihf-"
   toolchain_args = {
@@ -126,9 +122,6 @@ clang_toolchain("clang_x64") {
     current_os = "linux"
   }
   shlib_extension = ".so"
-  if (!is_arkui_x) {
-    rust_abi_target = "x86_64-unknown-linux-gnu"
-  }
 }
 
 gcc_toolchain("x64") {

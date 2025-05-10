@@ -25,7 +25,7 @@ template("napi_atomic_service_bar_static") {
     sources = [ "js_atomic_service_bar.cpp" ]
     deps = []
     external_deps = []
-    if (platform != "" && is_arkui_x) {
+    if (platform != "") {
       deps += [ "$crossplatform_plugin_root/libs/napi:napi_$platform" ]
     } else {
       external_deps += [ "napi:ace_napi" ]

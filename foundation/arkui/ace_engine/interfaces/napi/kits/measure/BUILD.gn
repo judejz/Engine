@@ -61,7 +61,7 @@ template("napi_measure_static") {
       # ":gen_obj_src_measure_js",
     ]
     external_deps = []
-    if (platform != "" && is_arkui_x) {
+    if (platform != "") {
       deps += [ "//plugins/libs/napi:napi_$platform" ]
     } else {
       external_deps += [ "napi:ace_napi" ]

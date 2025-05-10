@@ -147,23 +147,6 @@ template("bridge_common") {
       sources += [ "dom/dom_xcomponent.cpp" ]
     }
 
-    # advance components using web or native plugins
-    if (defined(config.advance_components_support) &&
-        config.advance_components_support && !is_arkui_x) {
-      sources += [
-        "dom/dom_rich_text.cpp",
-        "dom/dom_web.cpp",
-      ]
-    }
-
-    if (defined(config.web_components_support) &&
-        config.web_components_support && !is_arkui_x) {
-      sources += [
-        "dom/dom_rich_text.cpp",
-        "dom/dom_web.cpp",
-      ]
-    }
-
     deps = [ "$ace_root/frameworks/core/components/theme:build_theme_code" ]
     if (use_hilog) {
       external_deps = [ "hilog:libhilog" ]

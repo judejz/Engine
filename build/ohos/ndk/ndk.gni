@@ -172,11 +172,6 @@ template("ohos_ndk_library") {
       "//build/toolchain/ohos:ohos_clang_arm64",
       "//build/toolchain/ohos:ohos_clang_x86_64",
     ]
-  } else if (!is_arkui_x) {
-    # Don't enable cross compile if build_ohos_ndk is false.
-    # Cross compiling in this case may cause build failure in some scenario,
-    # such as build for ASAN.
-    ndk_toolchains = [ "//build/toolchain/ohos:ohos_clang_${target_cpu}" ]
   }
 
   if (ndk_toolchains == []) {

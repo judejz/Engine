@@ -55,7 +55,7 @@ ohos_shared_library("cj_file_fs_ffi") {
   } else if (is_linux) {
     defines += [ "LINUX_PLATFORM" ]
     cflags_cc += [ "-std=c++17" ]
-  } else if (is_arkui_x && target_os == "ios") {
+  } else if (target_os == "ios") {
     defines += [ "IOS_PLATFORM" ]
   }
 

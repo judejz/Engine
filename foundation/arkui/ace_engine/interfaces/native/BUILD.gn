@@ -14,22 +14,6 @@
 import("//build/ohos.gni")
 import("//foundation/arkui/ace_engine/ace_config.gni")
 
-if (!is_arkui_x) {
-  ohos_ndk_headers("ace_header") {
-    dest_dir = "$ndk_headers_out_dir/ace/xcomponent/"
-    sources = [
-      "native_interface_xcomponent.h",
-      "native_xcomponent_key_event.h",
-    ]
-  }
-
-  ohos_ndk_library("libace_ndk_rom") {
-    ndk_description_file = "./libace.ndk.json"
-    min_compact_version = "7"
-    output_name = "ace_ndk"
-  }
-}
-
 config("ace_ndk_public_configs") {
   include_dirs = [ "$ace_root/interfaces" ]
 }
@@ -111,27 +95,25 @@ ohos_shared_library("ace_ndk") {
   part_name = ace_engine_part
 }
 
-if (is_arkui_x) {
-  ohos_source_set("ace_static_ndk") {
-    include_dirs = [
-      "$ace_root",
-      "$ace_root/frameworks",
-      "$ace_root/interfaces/native",
-    ]
+ohos_source_set("ace_static_ndk") {
+  include_dirs = [
+    "$ace_root",
+    "$ace_root/frameworks",
+    "$ace_root/interfaces/native",
+  ]
 
-    sources = [
-      "$ace_root/frameworks/core/components/xcomponent/native_interface_xcomponent_impl.cpp",
-      "native_interface_xcomponent.cpp",
-    ]
+  sources = [
+    "$ace_root/frameworks/core/components/xcomponent/native_interface_xcomponent_impl.cpp",
+    "native_interface_xcomponent.cpp",
+  ]
 
-    deps = [ "//third_party/bounds_checking_function:libsec_static" ]
+  deps = [ "//third_party/bounds_checking_function:libsec_static" ]
 
-    cflags_cc = [ "-Wno-missing-braces" ]
+  cflags_cc = [ "-Wno-missing-braces" ]
 
-    print("ace_static_ndk build.")
-    subsystem_name = ace_engine_subsystem
-    part_name = ace_engine_part
-  }
+  print("ace_static_ndk build.")
+  subsystem_name = ace_engine_subsystem
+  part_name = ace_engine_part
 }
 
 group("ace_packages_ndk") {

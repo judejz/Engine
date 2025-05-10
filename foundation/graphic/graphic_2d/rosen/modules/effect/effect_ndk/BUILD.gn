@@ -54,9 +54,7 @@ template("effect_ndk_source_set") {
       "$effect_ndk_src_dir/filter/filter.cpp",
     ]
 
-    if (is_arkui_x) {
-      defines += [ "CROSS_PLATFORM" ]
-    }
+    defines += [ "CROSS_PLATFORM" ]
     if (ace_enable_gpu) {
       defines += [ "ACE_ENABLE_GPU" ]
     }
@@ -82,10 +80,6 @@ template("effect_ndk_source_set") {
     } else {
       deps = []
       cflags = [ "-std=c++17" ]
-
-      if (!is_arkui_x) {
-        deps += [ "$rosen_root/modules/platform:hilog" ]
-      }
     }
     part_name = "graphic_2d"
     subsystem_name = "graphic"

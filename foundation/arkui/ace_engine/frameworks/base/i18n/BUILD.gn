@@ -39,17 +39,10 @@ template("ace_base_i18n") {
 
     if (defined(config.use_external_icu) &&
         config.use_external_icu == "static") {
-      if (is_arkui_x) {
-        deps += [
-          "//third_party/icu/icu4c:static_icui18n",
-          "//third_party/icu/icu4c:static_icuuc",
-        ]
-      } else {
-        external_deps += [
-          "icu:static_icui18n",
-          "icu:static_icuuc",
-        ]
-      }
+      deps += [
+        "//third_party/icu/icu4c:static_icui18n",
+        "//third_party/icu/icu4c:static_icuuc",
+      ]
     } else {
       external_deps += [
         "icu:shared_icui18n",

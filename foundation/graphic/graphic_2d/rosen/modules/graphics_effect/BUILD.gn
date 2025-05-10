@@ -63,21 +63,12 @@ ohos_source_set("graphics_effect_src") {
   ]
 
   deps = [ "$graphic_2d_root/rosen/modules/2d_graphics:2d_graphics" ]
-  if (is_arkui_x) {
-    deps += [
-      "//base/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_${target_os}",
-      "//third_party/bounds_checking_function:libsec_static",
-      "//third_party/skia:skia_$target_os",
-    ]
-    external_deps = [ "hilog:libhilog" ]
-  } else {
-    external_deps = [
-      "bounds_checking_function:libsec_static",
-      "hilog:libhilog",
-      "skia:skia_canvaskit",
-    ]
-  }
-
+  deps += [
+    "//base/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_${target_os}",
+    "//third_party/bounds_checking_function:libsec_static",
+    "//third_party/skia:skia_$target_os",
+  ]
+  external_deps = [ "hilog:libhilog" ]
   if (current_os == "ohos") {
     defines = [ "GE_OHOS" ]
     external_deps += [ "init:libbegetutil" ]
@@ -87,42 +78,21 @@ ohos_source_set("graphics_effect_src") {
   subsystem_name = "graphic"
 }
 
-if (is_arkui_x) {
-  ohos_source_set("libgraphics_effect") {
-    branch_protector_ret = "pac_ret"
-    sanitize = {
-      cfi = true
-      cfi_cross_dso = true
-      debug = false
-    }
-
-    public_deps = [ ":graphics_effect_src" ]
-    deps = [
-      "//base/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_${target_os}",
-      "//third_party/bounds_checking_function:libsec_static",
-      "//third_party/skia:skia_$target_os",
-    ]
-
-    part_name = "graphic_2d"
-    subsystem_name = "graphic"
+ohos_source_set("libgraphics_effect") {
+  branch_protector_ret = "pac_ret"
+  sanitize = {
+    cfi = true
+    cfi_cross_dso = true
+    debug = false
   }
-} else {
-  ohos_shared_library("libgraphics_effect") {
-    branch_protector_ret = "pac_ret"
-    sanitize = {
-      cfi = true
-      cfi_cross_dso = true
-      debug = false
-    }
 
-    public_deps = [ ":graphics_effect_src" ]
-    external_deps = [
-      "bounds_checking_function:libsec_static",
-      "hilog:libhilog",
-      "skia:skia_canvaskit",
-    ]
+  public_deps = [ ":graphics_effect_src" ]
+  deps = [
+    "//base/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_${target_os}",
+    "//third_party/bounds_checking_function:libsec_static",
+    "//third_party/skia:skia_$target_os",
+  ]
 
-    part_name = "graphic_2d"
-    subsystem_name = "graphic"
-  }
+  part_name = "graphic_2d"
+  subsystem_name = "graphic"
 }
