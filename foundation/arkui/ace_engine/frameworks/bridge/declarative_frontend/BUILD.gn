@@ -31,20 +31,11 @@ template("declarative_frontend") {
 
     include_dirs =
         [ "$ace_napi_frameworks/bridge/declarative_frontend/engine/jsi" ]
-    if (platform == "ohos_ng" || is_arkui_x) {
-      sources = [
-        "ng/declarative_frontend_ng.cpp",
-        "ng/frontend_delegate_declarative_ng.cpp",
-        "ng/page_router_manager.cpp",
-      ]
-    } else {
-      sources = [
-        "declarative_frontend.cpp",
-        "frontend_delegate_declarative.cpp",
-        "ng/page_router_manager.cpp",
-      ]
-    }
-
+    sources = [
+      "ng/declarative_frontend_ng.cpp",
+      "ng/frontend_delegate_declarative_ng.cpp",
+      "ng/page_router_manager.cpp",
+    ]
     if (ace_engine_feature_enable_split_mode &&
         defined(vendor_configs.ace_engine_advanced_split_mode_dirs)) {
       include_dirs += vendor_configs.ace_engine_advanced_split_mode_dirs
@@ -58,17 +49,15 @@ template("declarative_frontend") {
     }
 
     deps = [ "$ace_root/frameworks/core/components/theme:build_theme_code" ]
-    if (is_arkui_x) {
-      all_dependent_configs = [
-        "//build/common/secure:secure_public_config"
-      ]
-      public_configs = [
-        "//build/common/secure:secure_public_config"
-      ]
-      deps += [
-        "//foundation/arkui/napi:ace_napi",
-      ]
-    }
+    all_dependent_configs = [
+      "//build/common/secure:secure_public_config"
+    ]
+    public_configs = [
+      "//build/common/secure:secure_public_config"
+    ]
+    deps += [
+      "//foundation/arkui/napi:ace_napi",
+    ]
     external_deps = [
       "napi:ace_napi",
     ]
@@ -140,18 +129,6 @@ gen_obj("ark_component") {
   snapshot_dep = []
 }
 
-if (!is_arkui_x) {
-  gen_obj("js_mock_system_plugin") {
-    input = "$root_out_dir/obj/ide/tools/previewer/automock/dist/jsMockSystemPlugin.js"
-    if (use_mac || use_mingw_win || use_linux || target_os == "ios") {
-      jsmocksystemplugin_obj_path =
-          base_output_path + "/js_mock_system_plugin.c"
-    }
-    output = jsmocksystemplugin_obj_path
-    snapshot_dep = [ "//ide/tools/previewer/automock:gen_snapshot_jsmock" ]
-  }
-}
-
 gen_obj("js_uicontext") {
   input = "engine/jsUIContext.js"
   if (use_mac || use_mingw_win || use_linux || target_os == "ios") {
@@ -191,11 +168,7 @@ template("declarative_js_engine") {
       # ":x_node",
     ]
 
-    if (!is_arkui_x) {
-      deps += [ ":uicontext" ]
-    } else {
-      deps += [ ":gen_obj_src_js_uicontext" ]
-    }
+    deps += [ ":gen_obj_src_js_uicontext" ]
 
     configs = [ "$ace_root:ace_config" ]
     if (ace_engine_feature_enable_point_light) {
@@ -242,26 +215,16 @@ template("declarative_js_engine") {
       deps += [ "$ace_root/build:libace_compatible" ]
       if (defined(config.build_container_scope_lib) &&
           config.build_container_scope_lib) {
-        if (is_arkui_x) {
-          deps += [ "$ace_napi:ace_container_scope_static" ]
-        } else {
-          external_deps += [ "napi:ace_container_scope" ]
-        }
+        deps += [ "$ace_napi:ace_container_scope_static" ]
       }
     }
 
     deps += [ ":shape" ]
 
     # add for cross_platfrom_build temporarily, shall be removed after external_deps is supported
-    if (is_arkui_x) {
-      configs += [ "//build/common/secure:secure_public_config" ]
-      if (defined(config.pixel_map_support) && config.pixel_map_support) {
-        configs += [ "//foundation/multimedia/image_framework/interfaces/innerkits:image_external_config" ]
-      }
-    } else {
-      external_deps += [
-        "napi:ace_napi",
-      ]
+    configs += [ "//build/common/secure:secure_public_config" ]
+    if (defined(config.pixel_map_support) && config.pixel_map_support) {
+      configs += [ "//foundation/multimedia/image_framework/interfaces/innerkits:image_external_config" ]
     }
 
     if (platform == "windows" || platform == "mac" || platform == "linux") {

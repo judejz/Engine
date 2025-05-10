@@ -98,13 +98,7 @@ template("build_component_plugin") {
       }
 
       # TODO: new skia configs
-
-      if (is_arkui_x) {
-        deps += [ "//plugins/libs/napi:napi_$platform" ]
-      } else {
-        external_deps += [ "napi:ace_napi" ]
-      }
-
+      deps += [ "//plugins/libs/napi:napi_$platform" ]
       deps += [
         # ":gen_obj_src_${js_source}_abc_$platform",
         # ":gen_obj_src_${js_source}_js_$platform",

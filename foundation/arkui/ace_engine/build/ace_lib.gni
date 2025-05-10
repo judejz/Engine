@@ -37,46 +37,10 @@ template("libace_static") {
         "icu:shared_icuuc",
       ]
     }
-
-    if (platform == "ohos_ng" || is_arkui_x) {
-      deps += [
-        "$ace_root/frameworks/bridge:framework_bridge_ng_$platform",
-        "$ace_root/frameworks/core:ace_core_ng_$platform",
-      ]
-    } else if (platform == "ohos" && !is_asan &&
-               ace_engine_feature_enable_libace) {
-      deps += [
-        "$ace_root/frameworks/bridge:framework_bridge_$platform",
-        "$ace_root/frameworks/core:ace_core_$platform",
-      ]
-
-      # add napi lib to libace.z.so for auto load in old generation mode
-      foreach(module, common_napi_libs) {
-        target_names = []
-        prefix_dir = []
-        module_path = []
-        module_name = []
-
-        target_names = string_split(module, "/")
-        prefix_dir = target_names[0]
-        if (prefix_dir != module) {
-          module_path = target_names[1]
-        } else {
-          module_path = prefix_dir
-        }
-        module_name = string_replace(module_path, "_", "")
-
-        # prompt and promptaction uses same sourcefile, remove it in static compile
-        if (module_name != "prompt") {
-          deps += [ "$ace_root/interfaces/napi/kits/${module_path}:${module_name}_static_${platform}" ]
-        }
-      }
-    } else {
-      deps += [
-        "$ace_root/frameworks/bridge:framework_bridge_$platform",
-        "$ace_root/frameworks/core:ace_core_$platform",
-      ]
-    }
+    deps += [
+      "$ace_root/frameworks/bridge:framework_bridge_ng_$platform",
+      "$ace_root/frameworks/core:ace_core_ng_$platform",
+    ]
 
     if (defined(config.platform_deps)) {
       deps += config.platform_deps

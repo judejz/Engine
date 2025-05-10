@@ -95,38 +95,32 @@ template("build_component_ng") {
         cflags_cc += invoker.cflags_cc
       }
       include_dirs = []
-      if (is_arkui_x) {
-        include_dirs += [
-          "//foundation/graphic/graphic_2d/interfaces/inner_api/common",
-          "//foundation/graphic/graphic_2d/interfaces/inner_api/surface",
-          "//foundation/graphic/graphic_2d/rosen/modules",
-          "//foundation/graphic/graphic_2d/rosen/modules/platform/utils",
-          "//foundation/graphic/graphic_2d/rosen/modules/render_service_base",
-          "//foundation/graphic/graphic_2d/rosen/modules/render_service_client/core",
-          "//foundation/graphic/graphic_2d/rosen/modules/2d_engine/rosen_text/export/rosen_text",
-          "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics",
-          "//foundation/graphic/graphic_2d/utils/color_manager/export",
-          "//foundation/multimedia/image_framework/interfaces/innerkits/include",
-          "//base/hiviewdfx/hilog/interfaces/native/innerkits/include",
-          "//foundation/graphic/graphic_2d/rosen/modules/2d_engine",
-          "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/include",
-          "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/src",
-          "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/src/drawing/engine_adapter",
-          "//foundation/graphic/graphic_2d/rosen/modules/render_service_base/include/",
-          "//foundation/graphic/graphic_2d/rosen/modules/2d_engine/rosen_text/export",
-          "//third_party/bounds_checking_function/include",
-          "//foundation/graphic/graphic_surface/interfaces/inner_api/surface",
-        ]
-        deps += [
-          "//foundation/graphic/graphic_2d/rosen/modules/render_service_client:librender_service_client_static",
-          "//third_party/skia:skia_canvaskit_static",
-        ]
-        defines += [ "CROSS_PLATFORM" ]
-      }
-      if (!is_arkui_x && defined(config.enable_drag_framework) &&
-          config.enable_drag_framework) {
-        external_deps += [ "device_status:devicestatus_client" ]
-      }
+      include_dirs += [
+        "//foundation/graphic/graphic_2d/interfaces/inner_api/common",
+        "//foundation/graphic/graphic_2d/interfaces/inner_api/surface",
+        "//foundation/graphic/graphic_2d/rosen/modules",
+        "//foundation/graphic/graphic_2d/rosen/modules/platform/utils",
+        "//foundation/graphic/graphic_2d/rosen/modules/render_service_base",
+        "//foundation/graphic/graphic_2d/rosen/modules/render_service_client/core",
+        "//foundation/graphic/graphic_2d/rosen/modules/2d_engine/rosen_text/export/rosen_text",
+        "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics",
+        "//foundation/graphic/graphic_2d/utils/color_manager/export",
+        "//foundation/multimedia/image_framework/interfaces/innerkits/include",
+        "//base/hiviewdfx/hilog/interfaces/native/innerkits/include",
+        "//foundation/graphic/graphic_2d/rosen/modules/2d_engine",
+        "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/include",
+        "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/src",
+        "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/src/drawing/engine_adapter",
+        "//foundation/graphic/graphic_2d/rosen/modules/render_service_base/include/",
+        "//foundation/graphic/graphic_2d/rosen/modules/2d_engine/rosen_text/export",
+        "//third_party/bounds_checking_function/include",
+        "//foundation/graphic/graphic_surface/interfaces/inner_api/surface",
+      ]
+      deps += [
+        "//foundation/graphic/graphic_2d/rosen/modules/render_service_client:librender_service_client_static",
+        "//third_party/skia:skia_canvaskit_static",
+      ]
+      defines += [ "CROSS_PLATFORM" ]
       external_deps += [ "graphic_2d:librender_service_client" ]
       if (platform == "ohos" || platform == "ohos_ng") {
         external_deps += [
@@ -153,11 +147,7 @@ template("build_component_ng") {
       if (defined(config.enable_rosen_backend) && config.enable_rosen_backend &&
           defined(invoker.rosen_sources)) {
         sources += invoker.rosen_sources
-        if (is_arkui_x) {
-          deps += [ "//foundation/graphic/graphic_2d/rosen/modules/render_service_client:librender_service_client_static" ]
-        } else {
-          external_deps += [ "graphic_2d:librender_service_client" ]
-        }
+        deps += [ "//foundation/graphic/graphic_2d/rosen/modules/render_service_client:librender_service_client_static" ]
         if (use_mingw_win || use_mac || use_linux) {
           include_dirs += [
             "//foundation/window/window_manager",
