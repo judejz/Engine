@@ -36,7 +36,6 @@
 #include "native_engine/native_engine.h"
 #include "frameworks/bridge/common/utils/engine_helper.h"
 #include "frameworks/bridge/common/utils/utils.h"
-#include "frameworks/bridge/js_frontend/engine/common/js_engine.h"
 #include "js_native_api_types.h"
 
 #include "base/image/file_uri_helper.h"

@@ -50,7 +50,6 @@
 #include "core/pipeline/base/element.h"
 #include "core/pipeline_ng/pipeline_context.h"
 #ifdef NG_BUILD
-#include "frameworks/bridge/declarative_frontend/ng/declarative_frontend_ng.h"
 #else
 #include "frameworks/bridge/declarative_frontend/declarative_frontend.h"
 #endif
@@ -557,11 +556,6 @@ void AceContainerSG::AttachView(
     aceView_->Launch();
     if (!isSubContainer_) {
         frontend_->AttachPipelineContext(pipelineContext_);
-    } else {
-        auto declarativeFrontend = AceType::DynamicCast<DeclarativeFrontendNG>(frontend_);
-        if (declarativeFrontend) {
-            declarativeFrontend->AttachSubPipelineContext(pipelineContext_);
-        }
     }
 }
 

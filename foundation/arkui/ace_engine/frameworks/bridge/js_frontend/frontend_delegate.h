@@ -30,8 +30,6 @@
 #include "core/pipeline/pipeline_base.h"
 #include "frameworks/bridge/common/media_query/media_query_info.h"
 #include "frameworks/bridge/common/utils/componentInfo.h"
-#include "frameworks/bridge/js_frontend/engine/common/group_js_bridge.h"
-#include "frameworks/bridge/js_frontend/engine/common/js_constants.h"
 #include "interfaces/inner_api/ace/constants.h"
 
 namespace OHOS::Ace::Framework {
@@ -43,8 +41,6 @@ typedef struct RouterStateInfo {
     std::string path;
     std::string params;
 } StateInfo;
-
-class JsAcePage;
 
 // A virtual interface which must be implemented as a backing for
 // FrontendDelegateImpl instances.
@@ -281,10 +277,6 @@ public:
     virtual SingleTaskExecutor GetUiTask() = 0;
 
     virtual RefPtr<PipelineBase> GetPipelineContext() = 0;
-
-    virtual const RefPtr<GroupJsBridge>& GetGroupJsBridge() = 0;
-
-    virtual RefPtr<JsAcePage> GetPage(int32_t pageId) const = 0;
 
     virtual int32_t GetMinPlatformVersion() = 0;
 

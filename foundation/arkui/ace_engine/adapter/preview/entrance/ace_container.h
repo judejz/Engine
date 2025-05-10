@@ -32,7 +32,6 @@
 #include "core/common/container.h"
 #include "core/common/js_message_dispatcher.h"
 #include "core/common/platform_bridge.h"
-#include "frameworks/bridge/js_frontend/engine/common/js_engine.h"
 
 
 #include <refbase.h>

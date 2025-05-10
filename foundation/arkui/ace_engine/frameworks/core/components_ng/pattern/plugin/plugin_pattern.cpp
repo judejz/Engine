@@ -236,10 +236,6 @@ void PluginPattern::CreatePluginSubContainer()
                 pluginPattern->FireOnErrorEvent("1", "package path is empty.");
                 return;
             }
-            if (!info.bundleName.empty() && !info.moduleName.empty()) {
-                pluginPattern->pluginSubContainer_->SetPluginBundleName(info.bundleName);
-                pluginPattern->pluginSubContainer_->SetPluginModuleName(info.moduleName);
-            }
             if (packagePathStr.rfind(".hap") != std::string::npos) {
                 std::string sub = packagePathStr.substr(1, packagePathStr.size() - 5) + "/";
                 pluginPattern->ReplaceAll(info.source, sub, "");

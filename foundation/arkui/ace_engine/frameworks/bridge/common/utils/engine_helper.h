@@ -23,7 +23,6 @@
 #include "base/memory/referenced.h"
 #include "base/utils/macros.h"
 #include "base/utils/noncopyable.h"
-#include "bridge/js_frontend/engine/common/js_engine.h"
 #include "bridge/js_frontend/frontend_delegate.h"
 
 namespace OHOS::Ace {
@@ -56,16 +55,6 @@ private:
 
 class ACE_FORCE_EXPORT EngineHelper final {
 public:
-    static void AddEngine(int32_t id, WeakPtr<Framework::JsEngine> engine);
-
-    static RefPtr<Framework::JsEngine> GetEngine(int32_t id);
-
-    static void RemoveEngine(int32_t id);
-
-    static RefPtr<Framework::JsEngine> GetCurrentEngine();
-
-    static RefPtr<Framework::JsEngine> GetCurrentEngineSafely();
-
     static ScopedDelegate GetCurrentDelegate();
 
     static ScopedDelegate GetCurrentDelegateSafely();
@@ -80,10 +69,6 @@ public:
 
 private:
     static std::pair<int32_t, int32_t> StringToPair(const std::string& match);
-
-    static std::unordered_map<int32_t, WeakPtr<Framework::JsEngine>> engineWeakMap_;
-    static std::shared_mutex mutex_;
-
     static std::function<void(int32_t)> removeUIContextFunc_;
 
     ACE_DISALLOW_COPY_AND_MOVE(EngineHelper);

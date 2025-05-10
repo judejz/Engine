@@ -298,54 +298,12 @@ bool JsInspectorManager::OperateGeneralUINode(RefPtr<NG::UINode> parent, int32_t
 
 RefPtr<Component> JsInspectorManager::GetNewComponentWithJsCode(const std::unique_ptr<JsonValue>& root)
 {
-    std::string jsCode = root->GetString("jsCode", "");
-    std::string viewID = root->GetString("viewID", "");
-    if (jsCode.length() == 0) {
-        LOGW("Get jsCode Failed");
-        return nullptr;
-    }
-    auto context = context_.Upgrade();
-    if (!context) {
-        return nullptr;
-    }
-    auto frontend = context->GetFrontend();
-    if (!frontend) {
-        return nullptr;
-    }
-#ifdef NG_BUILD
-    auto declarativeFrontend = AceType::DynamicCast<DeclarativeFrontendNG>(frontend);
-#else
-    auto declarativeFrontend = AceType::DynamicCast<DeclarativeFrontend>(frontend);
-#endif
-    if (!declarativeFrontend) {
-        return nullptr;
-    }
-    auto component = declarativeFrontend->GetNewComponentWithJsCode(jsCode, viewID);
-    return component;
+    return nullptr;
 }
 
 RefPtr<NG::UINode> JsInspectorManager::GetNewFrameNodeWithJsCode(const std::unique_ptr<JsonValue>& root)
 {
-    std::string jsCode = root->GetString("jsCode", "");
-    std::string viewID = root->GetString("viewID", "");
-    if (jsCode.empty() || viewID.empty()) {
-        return nullptr;
-    }
-    auto pipeline = context_.Upgrade();
-    CHECK_NULL_RETURN(pipeline, nullptr);
-#ifdef NG_BUILD
-    auto declarativeFrontend = AceType::DynamicCast<DeclarativeFrontendNG>(pipeline->GetFrontend());
-#else
-    auto declarativeFrontend = AceType::DynamicCast<DeclarativeFrontend>(pipeline->GetFrontend());
-#endif
-
-    CHECK_NULL_RETURN(declarativeFrontend, nullptr);
-    auto jsEngine = declarativeFrontend->GetJsEngine();
-    CHECK_NULL_RETURN(jsEngine, nullptr);
-    if (!jsEngine->ExecuteJsForFastPreview(jsCode, viewID)) {
-        return nullptr;
-    }
-    return NG::ViewStackProcessor::GetInstance()->GetNewUINode();
+    return nullptr;
 }
 
 RefPtr<V2::InspectorComposedElement> JsInspectorManager::GetInspectorElementById(NodeId nodeId)

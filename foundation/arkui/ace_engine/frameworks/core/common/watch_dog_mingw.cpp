@@ -303,11 +303,6 @@ void ThreadWatcher::HiviewReport() const
 void ThreadWatcher::RawReport(RawEventType type) const
 {
     std::string message;
-    if (type == RawEventType::FREEZE &&
-        (type_ == TaskExecutor::TaskType::JS || (useUIAsJSThread_ && (type_ == TaskExecutor::TaskType::UI)))) {
-        auto engine = EngineHelper::GetEngine(instanceId_);
-        message = engine ? engine->GetStacktraceMessage() : "";
-    }
     int32_t tid = 0;
     auto taskExecutor = taskExecutor_.Upgrade();
     if (taskExecutor) {

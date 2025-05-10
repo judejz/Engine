@@ -38,7 +38,6 @@
 #include "core/components_ng/pattern/xcomponent/xcomponent_controller_ng.h"
 #include "core/event/axis_event.h"
 #ifdef NG_BUILD
-#include "bridge/declarative_frontend/ng/declarative_frontend_ng.h"
 #else
 #include "bridge/declarative_frontend/declarative_frontend.h"
 #endif
@@ -1177,15 +1176,6 @@ std::vector<OH_NativeXComponent_HistoricalPoint> XComponentPattern::SetHistoryPo
 void XComponentPattern::FireExternalEvent(
     RefPtr<NG::PipelineContext> context, const std::string& componentId, const uint32_t nodeId, const bool isDestroy)
 {
-    CHECK_NULL_VOID(context);
-#ifdef NG_BUILD
-    auto frontEnd = AceType::DynamicCast<DeclarativeFrontendNG>(context->GetFrontend());
-#else
-    auto frontEnd = AceType::DynamicCast<DeclarativeFrontend>(context->GetFrontend());
-#endif
-    CHECK_NULL_VOID(frontEnd);
-    auto jsEngine = frontEnd->GetJsEngine();
-    jsEngine->FireExternalEvent(componentId, nodeId, isDestroy);
 }
 
 ExternalEvent XComponentPattern::CreateExternalEvent()

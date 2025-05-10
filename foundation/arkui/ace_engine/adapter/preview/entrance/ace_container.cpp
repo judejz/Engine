@@ -45,8 +45,6 @@
 #include "bridge/common/utils/engine_helper.h"
 #include "bridge/declarative_frontend/declarative_frontend.h"
 #include "bridge/declarative_frontend/engine/jsi/jsi_declarative_engine.h"
-#include "bridge/js_frontend/engine/common/js_engine_loader.h"
-#include "bridge/js_frontend/js_frontend.h"
 #include "core/common/ace_engine.h"
 #include "core/common/ace_view.h"
 #include "core/common/container_scope.h"
@@ -165,64 +163,10 @@ void AceContainer::DestroyView()
 
 void AceContainer::InitializeFrontend()
 {
-    if (type_ == FrontendType::JS) {
-        frontend_ = Frontend::Create();
-        auto jsFrontend = AceType::DynamicCast<JsFrontend>(frontend_);
-        auto jsEngine = Framework::JsEngineLoader::Get().CreateJsEngine(GetInstanceId());
-        EngineHelper::AddEngine(instanceId_, jsEngine);
-        jsFrontend->SetJsEngine(jsEngine);
-        jsFrontend->SetNeedDebugBreakPoint(AceApplicationInfo::GetInstance().IsNeedDebugBreakPoint());
-        jsFrontend->SetDebugVersion(AceApplicationInfo::GetInstance().IsDebugVersion());
-    } else if (type_ == FrontendType::DECLARATIVE_JS) {
-        frontend_ = AceType::MakeRefPtr<DeclarativeFrontend>();
-        auto declarativeFrontend = AceType::DynamicCast<DeclarativeFrontend>(frontend_);
-        auto& loader = Framework::JsEngineLoader::GetDeclarative();
-        RefPtr<Framework::JsEngine> jsEngine;
-        if (GetSettings().usingSharedRuntime) {
-            jsEngine = loader.CreateJsEngineUsingSharedRuntime(instanceId_, sharedRuntime_);
-        } else {
-            jsEngine = loader.CreateJsEngine(instanceId_);
-        }
-        EngineHelper::AddEngine(instanceId_, jsEngine);
-        declarativeFrontend->SetJsEngine(jsEngine);
-        declarativeFrontend->SetPageProfile(pageProfile_);
-        if (PkgContextInfo_) {
-            declarativeFrontend->SetPkgNameList(PkgContextInfo_->GetPkgNameMap());
-            declarativeFrontend->SetPkgAliasList(PkgContextInfo_->GetPkgAliasMap());
-            declarativeFrontend->SetpkgContextInfoList(PkgContextInfo_->GetPkgContextInfoMap());
-        }
-    } else if (type_ == FrontendType::JS_CARD) {
-        AceApplicationInfo::GetInstance().SetCardType();
-        frontend_ = AceType::MakeRefPtr<CardFrontend>();
-    } else if (type_ == FrontendType::ETS_CARD) {
-        frontend_ = AceType::MakeRefPtr<FormFrontendDeclarative>();
-        auto cardFrontend = AceType::DynamicCast<FormFrontendDeclarative>(frontend_);
-        auto jsEngine = Framework::JsEngineLoader::GetDeclarative().CreateJsEngine(instanceId_);
-        EngineHelper::AddEngine(instanceId_, jsEngine);
-        cardFrontend->SetJsEngine(jsEngine);
-        cardFrontend->SetPageProfile(pageProfile_);
-        cardFrontend->SetRunningCardId(0);
-        cardFrontend->SetIsFormRender(true);
-        cardFrontend->SetTaskExecutor(taskExecutor_);
-        if (PkgContextInfo_) {
-            cardFrontend->SetPkgNameList(PkgContextInfo_->GetPkgNameMap());
-            cardFrontend->SetPkgAliasList(PkgContextInfo_->GetPkgAliasMap());
-            cardFrontend->SetpkgContextInfoList(PkgContextInfo_->GetPkgContextInfoMap());
-        }
-        SetIsFRSCardContainer(true);
-    }
-    ACE_DCHECK(frontend_);
-    frontend_->DisallowPopLastPage();
-    frontend_->Initialize(type_, taskExecutor_);
-    if (assetManager_) {
-        frontend_->SetAssetManager(assetManager_);
-    }
 }
 
 void AceContainer::RunNativeEngineLoop()
 {
-    taskExecutor_->PostTask([frontend = frontend_]() { frontend->RunNativeEngineLoop(); }, TaskExecutor::TaskType::JS,
-        "ArkUIRunNativeEngineLoop");
     // After the JS thread executes frontend ->RunNativeEngineLoop(),
     // it is thrown back into the Platform thread queue to form a loop.
     taskExecutor_->PostTask([this]() { RunNativeEngineLoop(); },

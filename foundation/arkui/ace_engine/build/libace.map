@@ -178,7 +178,6 @@
       OHOS::Ace::WebModel::*;
       OHOS::Ace::ImageInfoConfig::*;
 
-      OHOS::Ace::Framework::JsAcePage::*;
       OHOS::Ace::TextPickerModel::*;
       "OHOS::Ace::GetMicroTickCount()";
       OHOS::Ace::FrameReport::*;

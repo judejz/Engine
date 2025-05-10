@@ -631,13 +631,6 @@ void SubwindowIos::ShowToast(const NG::ToastInfo& toastInfo)
     SubwindowManager::GetInstance()->SetCurrentSubwindow(AceType::Claim(this));
     SetIsToastWindow(toastInfo.showMode == NG::ToastShowMode::TOP_MOST);
 
-    auto aceContainer = Platform::AceContainerSG::GetContainer(parentContainerId_);
-    CHECK_NULL_VOID(aceContainer);
-    auto engine = EngineHelper::GetEngine(aceContainer->GetInstanceId());
-    CHECK_NULL_VOID(engine);
-    auto delegate = engine->GetFrontend();
-    CHECK_NULL_VOID(delegate);
-
     ContainerScope scope(childContainerId_);
     auto parentContainer = Platform::AceContainerSG::GetContainer(parentContainerId_);
     CHECK_NULL_VOID(parentContainer);
@@ -647,7 +640,6 @@ void SubwindowIos::ShowToast(const NG::ToastInfo& toastInfo)
         ResizeWindow();
         window_->SetTouchable(false);
     }
-    delegate->ShowToast(toastInfo);
 }
 
 void SubwindowIos::ClearToast()

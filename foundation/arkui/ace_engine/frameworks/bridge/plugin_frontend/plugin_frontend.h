@@ -25,8 +25,6 @@
 #include "core/common/container.h"
 #include "core/common/frontend.h"
 #include "core/common/js_message_dispatcher.h"
-#include "frameworks/bridge/js_frontend/engine/common/js_engine.h"
-#include "frameworks/bridge/plugin_frontend/plugin_frontend_delegate.h"
 
 namespace OHOS::Ace {
 // PluginFrontend is the unique entrance from ACE backend to frontend.
@@ -135,46 +133,6 @@ public:
 
     void OnWindowDisplayModeChanged(bool isShownInMultiWindow, const std::string& data);
 
-    void SetJsEngine(const RefPtr<Framework::JsEngine>& jsEngine)
-    {
-        jsEngine_ = jsEngine;
-    }
-
-    void SetNeedDebugBreakPoint(bool value)
-    {
-        if (jsEngine_) {
-            jsEngine_->SetNeedDebugBreakPoint(value);
-        }
-    }
-
-    void SetDebugVersion(bool value)
-    {
-        if (jsEngine_) {
-            jsEngine_->SetDebugVersion(value);
-        }
-    }
-
-    void SetInstanceName(const std::string& name)
-    {
-        if (jsEngine_) {
-            jsEngine_->SetInstanceName(name);
-        }
-    }
-
-    void SetPluginBundleName(const std::string& pluginBundleName)
-    {
-        if (jsEngine_) {
-            jsEngine_->SetPluginBundleName(pluginBundleName);
-        }
-    }
-
-    void SetPluginModuleName(const std::string& pluginModuleName)
-    {
-        if (jsEngine_) {
-            jsEngine_->SetPluginModuleName(pluginModuleName);
-        }
-    }
-
     void MarkIsSubWindow(bool isSubWindow)
     {
         isSubWindow_ = isSubWindow;
@@ -194,26 +152,10 @@ public:
 
     void UpdatePlugin(const std::string& content);
 
-    void SetDeclarativeOnUpdateWithValueParamsCallback(onPluginUpdateWithValueParams&& callback)
-    {
-        if (delegate_) {
-            delegate_->SetDeclarativeOnUpdateWithValueParamsCallback(std::move(callback));
-        }
-    }
-
-    void FireDeclarativeOnUpdateWithValueParamsCallback(const std::string& params) const
-    {
-        if (delegate_) {
-            delegate_->FireDeclarativeOnUpdateWithValueParamsCallback(params);
-        }
-    }
-
 private:
     void InitializeFrontendDelegate(const RefPtr<TaskExecutor>& taskExecutor);
 
-    RefPtr<Framework::PluginFrontendDelegate> delegate_;
     RefPtr<AceEventHandler> handler_;
-    RefPtr<Framework::JsEngine> jsEngine_;
     RefPtr<AccessibilityManager> accessibilityManager_;
     bool foregroundFrontend_ = false;
     bool isSubWindow_ = false;
@@ -223,10 +165,6 @@ private:
 
 class PluginEventHandler : public AceEventHandler {
 public:
-    explicit PluginEventHandler(const RefPtr<Framework::PluginFrontendDelegate>& delegate) : delegate_(delegate)
-    {
-        ACE_DCHECK(delegate_);
-    }
     PluginEventHandler() {}
 
     ~PluginEventHandler() override = default;
@@ -255,9 +193,6 @@ public:
 
     void HandleSyncEvent(const EventMarker& eventMarker, const std::string& componentId, const int32_t nodeId,
         const bool isDestroy) override;
-
-private:
-    RefPtr<Framework::PluginFrontendDelegate> delegate_;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_PLUGIN_FRONTEND_PLUGIN_FRONTEND_H

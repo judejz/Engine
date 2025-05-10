@@ -40,7 +40,6 @@
 #include "frameworks/bridge/declarative_frontend/engine/js_ref_ptr.h"
 #include "frameworks/bridge/declarative_frontend/jsview/js_view_abstract.h"
 #include "frameworks/bridge/declarative_frontend/view_stack_processor.h"
-#include "frameworks/bridge/js_frontend/engine/common/js_engine.h"
 
 namespace OHOS::Ace::Framework {
 namespace {
@@ -109,24 +108,7 @@ RefPtr<PixelMap> CreatePixelMapFromNapiValue(const JSRef<JSVal>& obj, NativeEngi
     if (nativeEngine == nullptr) {
         return nullptr;
     }
-#ifdef USE_ARK_ENGINE
-    panda::Local<JsiValue> value = obj.Get().GetLocalHandle();
-#endif
-    JSValueWrapper valueWrapper = value;
-
-    ScopeRAII scope(reinterpret_cast<napi_env>(nativeEngine));
-    napi_value napiValue = nativeEngine->ValueToNapiValue(valueWrapper);
-
-    PixelMapNapiEntry pixelMapNapiEntry = JsEngine::GetPixelMapNapiEntry();
-    if (!pixelMapNapiEntry) {
-        return nullptr;
-    }
-
-    void* pixmapPtrAddr = pixelMapNapiEntry(reinterpret_cast<napi_env>(nativeEngine), napiValue);
-    if (pixmapPtrAddr == nullptr) {
-        return nullptr;
-    }
-    return PixelMap::CreatePixelMap(pixmapPtrAddr);
+    return nullptr;
 }
 
 bool GetPixelMapListFromAnimatedDrawable(JSRef<JSVal> obj, std::vector<RefPtr<PixelMap>>& pixelMaps,
