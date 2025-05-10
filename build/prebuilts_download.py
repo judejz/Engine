@@ -345,7 +345,7 @@ def main():
     parser.add_argument('--unsafe-perm', action='store_true', help='add "--unsafe-perm" for npm install')
     parser.add_argument('--disable-rich', action='store_true', help='disable the rich module')
     parser.add_argument('--enable-symlink', action='store_true', help='enable symlink while copying node_modules')
-    parser.add_argument('--build-arkuix', action='store_true', help='build ArkUI-X SDK')
+    parser.add_argument('--build-keels', action='store_true', help='build ArkUI-X SDK')
     parser.add_argument('--tool-repo', default='https://repo.huaweicloud.com', help='prebuilt file download source')
     parser.add_argument('--npm-registry', default='https://repo.huaweicloud.com/repository/npm/',
                         help='npm download source')
