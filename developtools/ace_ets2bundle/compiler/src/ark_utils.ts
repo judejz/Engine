@@ -234,7 +234,7 @@ function processPackageDir(params: Object): string {
 
 export function getOhmUrlBySystemApiOrLibRequest(moduleRequest: string, config?: Object, logger?: Object,
   importerFile?: string, useNormalizedOHMUrl: boolean = false): string {
-  // 'arkui-x' represents cross platform related APIs, processed as 'ohos'
+  // 'keels' represents cross platform related APIs, processed as 'ohos'
   const REG_SYSTEM_MODULE: RegExp = new RegExp(`@(${sdkConfigPrefix})\\.(\\S+)`);
   const REG_LIB_SO: RegExp = /lib(\S+)\.so/;
 

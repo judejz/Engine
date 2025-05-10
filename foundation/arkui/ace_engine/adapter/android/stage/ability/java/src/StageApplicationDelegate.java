@@ -67,7 +67,7 @@ import org.json.JSONObject;
 public class StageApplicationDelegate {
     private static final String LOG_TAG = "StageApplicationDelegate";
 
-    private static final String ASSETS_SUB_PATH = "arkui-x";
+    private static final String ASSETS_SUB_PATH = "keels";
 
     private static final String TEMP_DIR = "/temp";
 
@@ -89,7 +89,7 @@ public class StageApplicationDelegate {
 
     private static final String WANT_PARAMS = "params";
 
-    private static final String ARKUIX_LIBS = "/arkui-x/libs/";
+    private static final String ARKUIX_LIBS = "/keels/libs/";
 
     private static final String ARKUIX_LIB_NAME = "/libarkui_android.so";
 

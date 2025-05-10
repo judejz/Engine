@@ -504,7 +504,7 @@ static napi_module abilityAccessCtrlModule = {
 static void AbilityAccessCtrlJniRegister()
 {
     const char className[] = "ohos.ace.plugin.abilityaccessctrl.AbilityAccessCtrl";
-    ARKUI_X_Plugin_RegisterJavaPlugin(&AbilityAccessCtrlJni::Register, className);
+    KEELS_Plugin_RegisterJavaPlugin(&AbilityAccessCtrlJni::Register, className);
 }
 #endif
 

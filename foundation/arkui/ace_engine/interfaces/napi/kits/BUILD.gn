@@ -61,15 +61,6 @@ foreach(module, common_napi_libs) {
     ace_napi_lib(module) {
       platform = "linux"
     }
-  } else if (!is_arkui_x) {
-    ace_napi_lib(module) {
-      # napi libs remain isolate in libace.z.so and asan version
-      if (is_asan || !ace_engine_feature_enable_libace) {
-        platform = "ohos"
-      } else {
-        platform = "ohos_ng"
-      }
-    }
   }
 
   module_path_names = []

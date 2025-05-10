@@ -103,7 +103,7 @@ void FilePickerJni::onPickerResult(JNIEnv* env, jobject thiz, jobject rst, jint 
 void FilePickerJni::Select(DocumentSelectOptions& options)
 {
     LOGI("FilePicker JNI: Select enter");
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_VOID(env);
     jstring defaultFilePathUri = env->NewStringUTF(options.defaultFilePathUri.c_str());
 
@@ -122,7 +122,7 @@ void FilePickerJni::Select(DocumentSelectOptions& options)
 void FilePickerJni::Save(DocumentSaveOptions& options)
 {
     LOGI("FilePicker JNI: Save enter");
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_VOID(env);
     jstring defaultFilePathUri = env->NewStringUTF(options.defaultFilePathUri.c_str());
     jobjectArray newFileNames =

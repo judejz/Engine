@@ -149,19 +149,13 @@ if (enable_text_gine) {
   ohos_source_set("rosen_text_skia") {
     public_configs = [ ":rosen_text_public_config" ]
 
-    if (!is_arkui_x) {
-      public_external_deps = [ "bounds_checking_function:libsec_shared" ]
-    }
-
     include_dirs = [
       "$rosen_root/modules/render_service_base/include",
       "$rosen_root/modules/2d_engine/rosen_text/skia_txt",
       "$rosen_root/modules/2d_engine/rosen_text/skia_txt/txt/src",
     ]
 
-    if (is_arkui_x) {
-      include_dirs += [ "//third_party/bounds_checking_function/include" ]
-    }
+    include_dirs += [ "//third_party/bounds_checking_function/include" ]
 
     defines += [
       "USE_GRAPHIC_TEXT_GINE",

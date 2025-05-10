@@ -166,18 +166,7 @@ ohos_static_library("pixelconvertadapter_static") {
   sources = [ "//foundation/multimedia/image_framework/frameworks/innerkitsimpl/pixelconverter/src/pixel_convert_adapter.cpp" ]
   public_configs = [ ":pixelconvertadapter_public_config" ]
 
-  if (!is_arkui_x) {
-    sanitize = {
-      cfi = true
-      cfi_cross_dso = true
-      cfi_vcall_icall_only = true
-      debug = false
-    }
-  }
-
-  if (is_arkui_x) {
-    include_dirs = [ "//third_party/ffmpeg" ]
-  }
+  include_dirs = [ "//third_party/ffmpeg" ]
 
   if (use_mingw_win) {
     defines = image_decode_windows_defines

@@ -112,7 +112,7 @@ ArkUI-X项目编译构建提供了一个基于GN和Ninja的编译构建框架。
 2.  编译命令支持选项：
 
     ```
-    --product-name    # 必须  编译的产品名称，如：arkui-x
+    --product-name    # 必须  编译的产品名称，如：keels
     --target-os       # 必须  编译的跨平台目标，如：android或ios
     --build-target    # 可选  指定编译目标，可以指定多个
     --runtime-mode    # 可选  默认release，可选：debug或profile

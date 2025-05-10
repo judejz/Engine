@@ -208,7 +208,7 @@ int32_t NetConnClientJni::RegisterDefaultNetConnCallback(const sptr<NetManagerSt
         NetConnClientJniRegister();
     }
     RegisterCallback(callback);
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, NetManagerStandard::NETMANAGER_ERR_INTERNAL);
     CHECK_NULL_RETURN(g_netconnclientpluginClass.globalRef, NetManagerStandard::NETMANAGER_ERR_INTERNAL);
     CHECK_NULL_RETURN(g_netconnclientpluginClass.registerDefaultNetConnCallback,
@@ -232,7 +232,7 @@ int32_t NetConnClientJni::RegisterNetConnCallback(const sptr<NetManagerStandard:
         NetConnClientJniRegister();
     }
     RegisterCallback(callback);
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, NetManagerStandard::NETMANAGER_ERR_INTERNAL);
     CHECK_NULL_RETURN(g_netconnclientpluginClass.globalRef, NetManagerStandard::NETMANAGER_ERR_INTERNAL);
     CHECK_NULL_RETURN(g_netconnclientpluginClass.registerNetConnCallback, NetManagerStandard::NETMANAGER_ERR_INTERNAL);
@@ -264,7 +264,7 @@ int32_t NetConnClientJni::UnregisterNetConnCallback(const sptr<NetManagerStandar
         NetConnClientJniRegister();
     }
     UnregisterCallback(callback);
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, NetManagerStandard::NETMANAGER_ERR_INTERNAL);
     CHECK_NULL_RETURN(g_netconnclientpluginClass.globalRef, NetManagerStandard::NETMANAGER_ERR_INTERNAL);
     CHECK_NULL_RETURN(g_netconnclientpluginClass.unregisterNetConnCallback,
@@ -287,7 +287,7 @@ int32_t NetConnClientJni::HasDefaultNet(bool &flag)
     if (!hasInit_) {
         NetConnClientJniRegister();
     }
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, NetManagerStandard::NETMANAGER_ERR_INTERNAL);
     CHECK_NULL_RETURN(g_netconnclientpluginClass.globalRef, NetManagerStandard::NETMANAGER_ERR_INTERNAL);
     CHECK_NULL_RETURN(g_netconnclientpluginClass.isDefaultNetworkActive,
@@ -307,6 +307,6 @@ void NetConnClientJni::NetConnClientJniRegister()
 {
     const char className[] = "ohos.ace.plugin.netconnclientplugin.NetConnClientPlugin";
     LOGI("NetConnClientJni::NetConnClientJniRegister!");
-    ARKUI_X_Plugin_RegisterJavaPlugin(&Plugin::NetConnClientJni::Register, className);
+    KEELS_Plugin_RegisterJavaPlugin(&Plugin::NetConnClientJni::Register, className);
 }
 }

@@ -26,12 +26,10 @@ config("render_service_client_config") {
     "$graphic_2d_root/rosen/modules/2d_graphics",
   ]
   defines = rs_common_define
-  if (defined(is_arkui_x) && is_arkui_x) {
-    include_dirs += [
-      "$graphic_2d_root/utils/color_manager/export",
-      "//foundation/multimedia/image_framework/interfaces/innerkits/include",
-    ]
-  }
+  include_dirs += [
+    "$graphic_2d_root/utils/color_manager/export",
+    "//foundation/multimedia/image_framework/interfaces/innerkits/include",
+  ]
 }
 
 template("render_service_client_source_set") {
@@ -63,13 +61,11 @@ template("render_service_client_source_set") {
       "$graphic_2d_root/utils/sandbox",
     ]
 
-    if (defined(is_arkui_x) && is_arkui_x) {
-      include_dirs += [
-        "$graphic_2d_root/utils/color_manager/export",
-        "//foundation/multimedia/image_framework/interfaces/innerkits/include",
-        "//foundation/graphic/graphic_surface/interfaces/inner_api/surface",
-      ]
-    }
+    include_dirs += [
+      "$graphic_2d_root/utils/color_manager/export",
+      "//foundation/multimedia/image_framework/interfaces/innerkits/include",
+      "//foundation/graphic/graphic_surface/interfaces/inner_api/surface",
+    ]
 
     sources = [
       #animation
@@ -150,11 +146,7 @@ template("render_service_client_source_set") {
 
     if (rosen_is_ohos) {
       sources += [ "$rosen_root/modules/frame_report/src/rs_frame_report.cpp" ]
-    } else if (!is_arkui_x) {
-      sources +=
-          [ "$rosen_root/modules/frame_report/src/mingw/rs_frame_report.cpp" ]
     }
-
     cflags = [
       "-Wall",
       "-Wno-pointer-arith",
@@ -192,17 +184,12 @@ template("render_service_client_source_set") {
     if (defined(use_rosen_drawing) && use_rosen_drawing) {
       defines += [ "USE_ROSEN_DRAWING" ]
       deps += [ "$graphic_2d_root/rosen/modules/2d_graphics:2d_graphics" ]
-      if (ace_enable_gpu && !is_arkui_x) {
-        defines += [ "ACE_ENABLE_GPU" ]
-      }
       if (current_os == "mingw") {
         defines += [ "WINDOWS_PLATFORM" ]
       }
     }
 
-    if (is_arkui_x) {
-      defines += [ "ARKUI_X_ENABLE" ]
-    }
+    defines += [ "KEELS_ENABLE" ]
 
     if (rosen_is_ohos) {
       deps += [

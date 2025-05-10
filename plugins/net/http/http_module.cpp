@@ -344,7 +344,7 @@ static napi_module g_httpModule = {
 static void HttpJniRegister()
 {
     const char className[] = "ohos.ace.plugin.httpplugin.HttpPlugin";
-    ARKUI_X_Plugin_RegisterJavaPlugin(&HttpJni::Register, className);
+    KEELS_Plugin_RegisterJavaPlugin(&HttpJni::Register, className);
 }
 #endif
 

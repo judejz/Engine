@@ -255,7 +255,7 @@ void WebviewControllerJni::OnReceiveValue(JNIEnv* env, jclass jcls, jstring jRes
 ErrCode WebviewControllerJni::LoadUrl(int id, const std::string& url,
     const std::map<std::string, std::string>& httpHeaders)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_webWebviewClass.globalRef) || !(g_webWebviewClass.loadUrl)) {
         return INIT_ERROR;
     }
@@ -300,7 +300,7 @@ ErrCode WebviewControllerJni::LoadUrl(int id, const std::string& url,
 ErrCode WebviewControllerJni::LoadData(int id, const std::string& data, const std::string& mimeType,
     const std::string& encoding, const std::string& baseUrl, const std::string& historyUrl)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_webWebviewClass.globalRef) || !(g_webWebviewClass.loadData)) {
         return INIT_ERROR;
     }
@@ -372,7 +372,7 @@ ErrCode WebviewControllerJni::LoadData(int id, const std::string& data, const st
 
 std::string WebviewControllerJni::GetUrl(int id)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_webWebviewClass.globalRef) || !(g_webWebviewClass.getUrl)) {
         return "";
     }
@@ -397,7 +397,7 @@ std::string WebviewControllerJni::GetUrl(int id)
 
 bool WebviewControllerJni::AccessForward(int id)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_webWebviewClass.globalRef) || !(g_webWebviewClass.accessForward)) {
         return false;
     }
@@ -422,7 +422,7 @@ bool WebviewControllerJni::AccessForward(int id)
 
 bool WebviewControllerJni::AccessBackward(int id)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_webWebviewClass.globalRef) || !(g_webWebviewClass.accessBackward)) {
         return false;
     }
@@ -447,7 +447,7 @@ bool WebviewControllerJni::AccessBackward(int id)
 
 void WebviewControllerJni::Forward(int id)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_webWebviewClass.globalRef) || !(g_webWebviewClass.forward)) {
         return;
     }
@@ -456,7 +456,7 @@ void WebviewControllerJni::Forward(int id)
 
 void WebviewControllerJni::Backward(int id)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_webWebviewClass.globalRef) || !(g_webWebviewClass.backward)) {
         return;
     }
@@ -465,7 +465,7 @@ void WebviewControllerJni::Backward(int id)
 
 void WebviewControllerJni::Refresh(int id)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_webWebviewClass.globalRef) || !(g_webWebviewClass.refresh)) {
         return;
     }
@@ -474,7 +474,7 @@ void WebviewControllerJni::Refresh(int id)
 
 void WebviewControllerJni::EvaluateJavaScript(int id, const std::string& script, int32_t asyncCallbackInfoId)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_webWebviewClass.globalRef) || !(g_webWebviewClass.evaluateJavascript)) {
         return;
     }
@@ -488,7 +488,7 @@ void WebviewControllerJni::EvaluateJavaScript(int id, const std::string& script,
 
 bool WebviewControllerJni::AccessStep(int id, int32_t step)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_webWebviewClass.globalRef) || !(g_webWebviewClass.accessStep)) {
         return false;
     }
@@ -513,7 +513,7 @@ bool WebviewControllerJni::AccessStep(int id, int32_t step)
 
 ErrCode WebviewControllerJni::ScrollTo(int id, int x, int y)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, INIT_ERROR);
 
     env->CallVoidMethod(g_webWebviewClass.globalRef, g_webWebviewClass.scrollTo, id, x, y);
@@ -528,7 +528,7 @@ ErrCode WebviewControllerJni::ScrollTo(int id, int x, int y)
 
 ErrCode WebviewControllerJni::ScrollBy(int id, int x, int y)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, INIT_ERROR);
 
     env->CallVoidMethod(g_webWebviewClass.globalRef, g_webWebviewClass.scrollBy, id, x, y);
@@ -543,7 +543,7 @@ ErrCode WebviewControllerJni::ScrollBy(int id, int x, int y)
 
 ErrCode WebviewControllerJni::Zoom(int id, float factor)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, INIT_ERROR);
 
     env->CallVoidMethod(g_webWebviewClass.globalRef, g_webWebviewClass.zoom, id, factor);
@@ -558,7 +558,7 @@ ErrCode WebviewControllerJni::Zoom(int id, float factor)
 
 ErrCode WebviewControllerJni::Stop(int id)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, INIT_ERROR);
 
     env->CallVoidMethod(g_webWebviewClass.globalRef, g_webWebviewClass.stop, id);
@@ -573,7 +573,7 @@ ErrCode WebviewControllerJni::Stop(int id)
 
 ErrCode WebviewControllerJni::ClearHistory(int id)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, INIT_ERROR);
 
     env->CallVoidMethod(g_webWebviewClass.globalRef, g_webWebviewClass.clearHistory, id);
@@ -588,7 +588,7 @@ ErrCode WebviewControllerJni::ClearHistory(int id)
 
 ErrCode WebviewControllerJni::SetCustomUserAgent(int id, const std::string& userAgent)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, INIT_ERROR);
 
     jstring jsUserAgent = env->NewStringUTF(userAgent.c_str());
@@ -605,7 +605,7 @@ ErrCode WebviewControllerJni::SetCustomUserAgent(int id, const std::string& user
 
 std::string WebviewControllerJni::GetCustomUserAgent(int id)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_webWebviewClass.globalRef) || !(g_webWebviewClass.getCustomUserAgent)) {
         return "";
     }
@@ -630,7 +630,7 @@ std::string WebviewControllerJni::GetCustomUserAgent(int id)
 
 std::shared_ptr<WebHistoryList> WebviewControllerJni::GetBackForwardEntries(int id)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_webWebviewClass.globalRef) || !(g_webWebviewClass.getBackForwardEntries)) {
         return nullptr;
     }
@@ -709,7 +709,7 @@ std::shared_ptr<WebHistoryList> WebviewControllerJni::GetBackForwardEntries(int 
 
 void WebviewControllerJni::RemoveCache(int id, bool value)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_webWebviewClass.globalRef) || !(g_webWebviewClass.removeCache)) {
         return;
     }
@@ -718,7 +718,7 @@ void WebviewControllerJni::RemoveCache(int id, bool value)
 
 void WebviewControllerJni::BackOrForward(int id, int32_t step)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_webWebviewClass.globalRef) || !(g_webWebviewClass.backOrForward)) {
         return;
     }
@@ -727,7 +727,7 @@ void WebviewControllerJni::BackOrForward(int id, int32_t step)
 
 std::string WebviewControllerJni::GetTitle(int id)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_webWebviewClass.globalRef) || !(g_webWebviewClass.getTitle)) {
         return "";
     }
@@ -752,7 +752,7 @@ std::string WebviewControllerJni::GetTitle(int id)
 
 int32_t WebviewControllerJni::GetPageHeight(int id)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_webWebviewClass.globalRef) || !(g_webWebviewClass.getPageHeight)) {
         return -1;
     }
@@ -764,7 +764,7 @@ int32_t WebviewControllerJni::GetPageHeight(int id)
 
 void WebviewControllerJni::CreateWebMessagePorts(int id, std::vector<std::string>& ports)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_webWebviewClass.globalRef) || !(g_webWebviewClass.createWebMessagePorts)) {
         return;
     }
@@ -796,7 +796,7 @@ void WebviewControllerJni::CreateWebMessagePorts(int id, std::vector<std::string
 void WebviewControllerJni::PostWebMessage(int id, std::string& message, std::vector<std::string>& ports,
     std::string& targetUrl)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_webWebviewClass.globalRef) || !(g_webWebviewClass.postWebMessage)) {
         return;
     }
@@ -839,7 +839,7 @@ void WebviewControllerJni::PostWebMessage(int id, std::string& message, std::vec
 
 void WebviewControllerJni::CloseWebMessagePort(int id, const std::string& portHandle)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_webWebviewClass.globalRef) || !(g_webWebviewClass.closeWebMessagePort)) {
         return;
     }
@@ -852,7 +852,7 @@ void WebviewControllerJni::CloseWebMessagePort(int id, const std::string& portHa
 ErrCode WebviewControllerJni::PostMessageEvent(int id, const std::string& portHandle,
     const std::string& webMessage)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_webWebviewClass.globalRef) || !(g_webWebviewClass.postMessageEvent)) {
         return CAN_NOT_POST_MESSAGE;
     }
@@ -877,7 +877,7 @@ ErrCode WebviewControllerJni::PostMessageEvent(int id, const std::string& portHa
 
 ErrCode WebviewControllerJni::OnWebMessagePortEvent(int id, const std::string& portHandle)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_webWebviewClass.globalRef) || !(g_webWebviewClass.onWebMessagePortEvent)) {
         return CAN_NOT_REGISTER_MESSAGE_EVENT;
     }

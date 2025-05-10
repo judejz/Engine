@@ -239,7 +239,7 @@ static napi_value Init(napi_env env, napi_value exports)
 static void JSRegisterProgressResult()
 {
     const char className[] = "ohos.ace.plugin.taskmanagerplugin.JavaTaskImpl";
-    ARKUI_X_Plugin_RegisterJavaPlugin(&TaskManagerJni::Register, className);
+    KEELS_Plugin_RegisterJavaPlugin(&TaskManagerJni::Register, className);
 }
 #endif
 

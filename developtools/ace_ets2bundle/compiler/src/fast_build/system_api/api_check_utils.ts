@@ -179,7 +179,7 @@ export function getRealModulePath(apiDirs: string[], moduleName: string, exts: s
 export function moduleRequestCallback(moduleRequest: string, _: string,
   moduleType: string, systemKey: string): string {
   for (const config of extendSdkConfigs.values()) {
-    if (config.prefix === '@arkui-x') {
+    if (config.prefix === '@keels') {
       continue;
     }
     if (moduleRequest.startsWith(config.prefix + '.')) {

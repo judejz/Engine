@@ -12,7 +12,7 @@ ArkUI-X进一步将ArkUI扩展到Android平台，实现对接Android平台的适
 
 ## 目录介绍
 
-ArkUI开发框架的源代码结构参见[代码工程结构及构建说明](https://gitee.com/arkui-x/docs/blob/master/zh-cn/framework-dev/quick-start/project-structure-guide.md)，Android平台的适配代码在/foundation/arkui/ace\_engine/adapter/android下，目录结构如下图所示：
+ArkUI开发框架的源代码结构参见[代码工程结构及构建说明](https://gitee.com/keels/docs/blob/master/zh-cn/framework-dev/quick-start/project-structure-guide.md)，Android平台的适配代码在/foundation/arkui/ace\_engine/adapter/android下，目录结构如下图所示：
 
 ```
 /foundation/arkui/ace_engine/adapter/android
@@ -26,9 +26,9 @@ ArkUI开发框架的源代码结构参见[代码工程结构及构建说明](htt
 ## 使用说明
 
 ### Android 工程创建
-通过ACE Tools或DevEco Studio创建一个ArkUI-X应用工程（示例工程名为HelloWorld），其工程目录下的.arkui-x/android文件代表对应的Android工程。Android应用的入口Application和Activity类，这两个类需要继承自ArkUI提供的基类，Activity继承StageActivity类，Application则会继承StageApplication类，Application也可以通过代理类StageApplicationDelegate使用，详情参见[使用说明](https://gitee.com/arkui-x/docs/tree/master/zh-cn/application-dev/reference/arkui-for-android)。
+通过ACE Tools或DevEco Studio创建一个ArkUI-X应用工程（示例工程名为HelloWorld），其工程目录下的.keels/android文件代表对应的Android工程。Android应用的入口Application和Activity类，这两个类需要继承自ArkUI提供的基类，Activity继承StageActivity类，Application则会继承StageApplication类，Application也可以通过代理类StageApplicationDelegate使用，详情参见[使用说明](https://gitee.com/keels/docs/tree/master/zh-cn/application-dev/reference/arkui-for-android)。
 * Activity类
-该类名通过通过module名和ability名拼接而得，一个ability对应一个Android工程侧的Activity类。详情参见[Ability使用说明](https://gitee.com/arkui-x/docs/blob/master/zh-cn/application-dev/quick-start/start-with-ability-on-android.md):
+该类名通过通过module名和ability名拼接而得，一个ability对应一个Android工程侧的Activity类。详情参见[Ability使用说明](https://gitee.com/keels/docs/blob/master/zh-cn/application-dev/quick-start/start-with-ability-on-android.md):
     ```java
     package com.example.helloworld;
 
@@ -76,10 +76,10 @@ ArkUI开发框架的源代码结构参见[代码工程结构及构建说明](htt
 * 集成ArkUI-X SDK \
     Android工程集成ArkUI-X SDK遵循Android应用工程集成Jar和动态库规则，即SDK组成清单中的arkui_android_adapter.jar包拷贝到libs目录，动态库（libarkui_android.so\libhilog_android.so\libhilog.so\libresourcemanager.so）会自动拷贝到libs/arm64-v8a目录。
 * 集成ArkUI-X应用编译产物 \
-ArkUI-X编译产物生成后，拷贝到Android应用工程assets/arkui-x目录下。这里“arkui-x”目录名称是固定的，不能更改；详情参见[ArkUI-X应用工程结构说明](https://gitee.com/arkui-x/docs/blob/master/zh-cn/application-dev/quick-start/package-structure-guide.md)
+ArkUI-X编译产物生成后，拷贝到Android应用工程assets/arkui-x目录下。这里“keels”目录名称是固定的，不能更改；详情参见[ArkUI-X应用工程结构说明](https://gitee.com/keels/docs/blob/master/zh-cn/application-dev/quick-start/package-structure-guide.md)
 
     ```
-    src/main/assets/arkui-x
+    src/main/assets/keels
         ├── entry
         |   ├── ets
         |   |   ├── modules.abc
@@ -95,4 +95,4 @@ ArkUI-X编译产物生成后，拷贝到Android应用工程assets/arkui-x目录�
 完成上述步骤后即可按照Android应用构建流程，构建ArkUI Android应用，并且可以安装至Android手机后运行。
 ### 参考
 
-【1】[ArkUI-X Samples仓](https://gitee.com/arkui-x/samples)
+【1】[ArkUI-X Samples仓](https://gitee.com/keels/samples)

@@ -40,11 +40,9 @@ template("ace_uicontent_ios_source_set") {
       "//foundation/appframework/arkui/uicontent",
     ]
 
-    if (is_arkui_x) {
-      include_dirs += [
-        "//foundation/graphic/graphic_surface/interfaces/inner_api/surface",
-      ]
-    }
+    include_dirs += [
+      "//foundation/graphic/graphic_surface/interfaces/inner_api/surface",
+    ]
 
     deps = [
       "$ability_runtime_cross_platform_path/interfaces/kits/native/ability:cross_platform_abilitykit_native",

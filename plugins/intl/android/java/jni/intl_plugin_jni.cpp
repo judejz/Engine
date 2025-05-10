@@ -90,7 +90,7 @@ void INTLPluginJni::NativeInit(JNIEnv* env, jobject jobj)
 bool INTLPluginJni::Is24HourClock()
 {
     bool result = true;
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.is24HourClock)) {
         LOGW("INTLPluginJni get none ptr error");
         return result;
@@ -107,7 +107,7 @@ bool INTLPluginJni::Is24HourClock()
 std::string INTLPluginJni::GetSystemLocale()
 {
     jstring result;
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.getSystemLocale)) {
         LOGW("INTLPluginJni get none ptr error");
         return "";
@@ -125,7 +125,7 @@ std::string INTLPluginJni::GetSystemLocale()
 std::string INTLPluginJni::GetSystemTimezone()
 {
     jstring result;
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.getSystemTimezone)) {
         LOGW("INTLPluginJni get none ptr error");
         return "";
@@ -143,7 +143,7 @@ std::string INTLPluginJni::GetSystemTimezone()
 std::string INTLPluginJni::GetDeviceType()
 {
     std::string result = "phones";
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.getDeviceType)) {
         LOGW("INTLPluginJni get none ptr error");
         return "";

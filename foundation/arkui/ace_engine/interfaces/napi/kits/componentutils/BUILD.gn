@@ -29,7 +29,7 @@ template("napi_componentutils_static") {
       sources += [ "$ace_root/frameworks/base/geometry/matrix4.cpp" ]
     }
     deps = []
-    if (platform != "" && is_arkui_x) {
+    if (platform != "") {
       deps += [ "${crossplatform_plugin_root}/libs/napi:napi_$platform" ]
     } else {
       external_deps = [ "napi:ace_napi" ]

@@ -25,7 +25,7 @@ template("napi_device_static") {
     sources = [ "js_device.cpp" ]
     deps = []
     external_deps = []
-    if (platform != "" && is_arkui_x) {
+    if (platform != "") {
       deps += [ "//plugins/libs/napi:napi_$platform" ]
     } else {
       external_deps += [ "napi:ace_napi" ]

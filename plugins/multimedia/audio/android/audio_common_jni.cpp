@@ -232,7 +232,7 @@ AudioEncodingType AudioCommonJni::GetDeviceEncoding(JNIEnv* env, jclass jDeviceI
 DeviceInfo AudioCommonJni::GetDeviceInfo(jobject jDeviceInfo)
 {
     DeviceInfo deviceInfo;
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, deviceInfo);
     CHECK_NULL_RETURN(jDeviceInfo, deviceInfo);
 

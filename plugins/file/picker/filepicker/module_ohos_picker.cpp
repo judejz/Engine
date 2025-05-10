@@ -80,7 +80,7 @@ extern "C" __attribute__((constructor)) void RegisterModule()
     LOGI("ohos.picker RegisterModule enter");
 #ifdef ANDROID_PLATFORM
     const char className[] = "ohos.ace.plugin.file.fs.picker.filepicker.FilePicker";
-    ARKUI_X_Plugin_RegisterJavaPlugin(&FilePickerJni::Register, className);
+    KEELS_Plugin_RegisterJavaPlugin(&FilePickerJni::Register, className);
 #endif
     napi_module_with_js_register(&g_module);
 }

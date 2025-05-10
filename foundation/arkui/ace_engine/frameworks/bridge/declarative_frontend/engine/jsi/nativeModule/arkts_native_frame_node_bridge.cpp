@@ -281,7 +281,7 @@ ArkUINativeModuleValue FrameNodeBridge::CreateTypedFrameNode(ArkUIRuntimeCallInf
         { "Swiper", ARKUI_SWIPER }, { "Progress", ARKUI_PROGRESS }, { "List", ARKUI_LIST },
         { "ListItem", ARKUI_LIST_ITEM }, { "Scroll", ARKUI_SCROLL }, { "RelativeContainer", ARKUI_RELATIVE_CONTAINER },
         { "Divider", ARKUI_DIVIDER }, { "LoadingProgress", ARKUI_LOADING_PROGRESS }, { "TextInput", ARKUI_TEXT_INPUT },
-        { "Search", ARKUI_SEARCH }, { "Button", ARKUI_BUTTON }, { "XComponent", ARKUI_XCOMPONENT },
+        { "Search", ARKUI_SEARCH }, { "Button", ARKUI_BUTTON }, { "XComponent", KEELSCOMPONENT },
         { "ListItemGroup", ARKUI_LIST_ITEM_GROUP }, { "WaterFlow", ARKUI_WATER_FLOW },
         { "FlowItem", ARKUI_FLOW_ITEM} };
     ArkUINodeType nodeType = ARKUI_CUSTOM;
@@ -291,11 +291,11 @@ ArkUINativeModuleValue FrameNodeBridge::CreateTypedFrameNode(ArkUIRuntimeCallInf
     if (iter != typeMap.end()) {
         nodeType = iter->second;
         if (nodeType != ARKUI_CUSTOM) {
-            if (nodeType == ARKUI_XCOMPONENT) {
+            if (nodeType == KEELSCOMPONENT) {
 #ifdef XCOMPONENT_SUPPORTED
                 ArkUI_XComponent_Params params;
                 XComponentBridge::ParseParams(runtimeCallInfo, params);
-                params.nodeType = ARKUI_XCOMPONENT;
+                params.nodeType = KEELSCOMPONENT;
                 nodePtr = GetArkUIFullNodeAPI()->getBasicAPI()->createNodeWithParams(nodeType, nodeId, 0, params);
                 XComponentBridge::SetControllerCallback(runtimeCallInfo, reinterpret_cast<FrameNode*>(nodePtr));
 #else

@@ -342,7 +342,7 @@ declare_args() {
   is_double_framework = false
 
   # build for cross platform
-  is_arkui_x = false
+  is_arkui_x = true
 }
 
 declare_args() {

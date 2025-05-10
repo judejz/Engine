@@ -13,22 +13,22 @@ fi
 
 project_path="C:/Users/JIAYI-~1/AppData/Local/Temp/aceProject/measuretest"
 ohpm_path="D:\OpenHarmony\ohpm-1.2.4\bin\ohpm"
-arkuiXSdkPath="D:\OpenHarmony\DevEco Studio 4.0.0.400 ArkuiX SDK\11\arkui-x"
+arkuiXSdkPath="D:\OpenHarmony\DevEco Studio 4.0.0.400 ArkuiX SDK\11\keels"
 
 # You can change the module name you want to compile.
 moduleLists=entry
 
-# You can change the android arkuix path to the specified path.
-android_arkuix_path="$project_path/.arkui-x/android/app/src/main/assets/arkui-x"
+# You can change the android keels path to the specified path.
+android_arkuix_path="$project_path/.keels/android/app/src/main/assets/keels"
 
 # You can change the android systemRes path to the specified path.
-android_systemRes_path="$project_path/.arkui-x/android/app/src/main/assets/arkui-x/systemres"
+android_systemRes_path="$project_path/.keels/android/app/src/main/assets/keels/systemres"
 
-# You can change the ios arkuix path to the specified path.
-ios_arkuix_path="$project_path/.arkui-x/ios/arkui-x"
+# You can change the ios keels path to the specified path.
+ios_arkuix_path="$project_path/.keels/ios/keels"
 
 # You can change the ios systemRes path to the specified path.
-ios_systemRes_path="$project_path/.arkui-x/ios/arkui-x/systemres"
+ios_systemRes_path="$project_path/.keels/ios/keels/systemres"
 
 cd $project_path
 $ohpm_path update

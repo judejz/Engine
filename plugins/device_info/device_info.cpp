@@ -388,7 +388,7 @@ static void DeviceInfoPluginJniRegister()
 {
     const char className[] = "ohos.ace.plugin.device_infoplugin.DeviceInfoPlugin";
     LOGI("DeviceInfoPluginJniRegister deviceinfo %s.", className);
-    ARKUI_X_Plugin_RegisterJavaPlugin(&DeviceInfoJni::Register, className);
+    KEELS_Plugin_RegisterJavaPlugin(&DeviceInfoJni::Register, className);
 }
 #endif
 /*

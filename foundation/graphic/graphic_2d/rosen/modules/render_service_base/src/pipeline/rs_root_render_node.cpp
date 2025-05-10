@@ -31,7 +31,7 @@ namespace Rosen {
 RSRootRenderNode::RSRootRenderNode(NodeId id, const std::weak_ptr<RSContext>& context, bool isTextureExportNode)
     : RSCanvasRenderNode(id, context, isTextureExportNode), dirtyManager_(std::make_shared<RSDirtyRegionManager>())
 {
-#ifndef ROSEN_ARKUI_X
+#ifndef ROSEN_KEELS
     MemoryInfo info = {sizeof(*this), ExtractPid(id), id, MEMORY_TYPE::MEM_RENDER_NODE};
     MemoryTrack::Instance().AddNodeRecord(id, info);
 #endif
@@ -39,7 +39,7 @@ RSRootRenderNode::RSRootRenderNode(NodeId id, const std::weak_ptr<RSContext>& co
 
 RSRootRenderNode::~RSRootRenderNode()
 {
-#ifndef ROSEN_ARKUI_X
+#ifndef ROSEN_KEELS
     MemoryTrack::Instance().RemoveNodeRecord(GetId());
 #endif
 }

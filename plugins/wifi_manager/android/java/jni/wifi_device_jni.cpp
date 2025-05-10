@@ -128,7 +128,7 @@ static std::string JavaStringToString(JNIEnv* env, jstring str)
 
 ErrCode WiFiDeviceJni::GetLinkedInfo(WifiLinkedInfo& info)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
 
     CHECK_NULL_RETURN(env, ErrCode::WIFI_OPT_FAILED);
     CHECK_NULL_RETURN(g_pluginClass.globalRef, ErrCode::WIFI_OPT_FAILED);
@@ -147,7 +147,7 @@ ErrCode WiFiDeviceJni::GetLinkedInfo(WifiLinkedInfo& info)
 
 ErrCode WiFiDeviceJni::IsWifiActive(bool& bActive)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
 
     CHECK_NULL_RETURN(env, ErrCode::WIFI_OPT_FAILED);
     CHECK_NULL_RETURN(g_pluginClass.globalRef, ErrCode::WIFI_OPT_FAILED);
@@ -166,7 +166,7 @@ ErrCode WiFiDeviceJni::IsWifiActive(bool& bActive)
 
 ErrCode WiFiDeviceJni::IsConnected(bool& isConnected)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
 
     CHECK_NULL_RETURN(env, ErrCode::WIFI_OPT_FAILED);
     CHECK_NULL_RETURN(g_pluginClass.globalRef, ErrCode::WIFI_OPT_FAILED);
@@ -185,7 +185,7 @@ ErrCode WiFiDeviceJni::IsConnected(bool& isConnected)
 
 ErrCode WiFiDeviceJni::On(const std::string& key)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
 
     CHECK_NULL_RETURN(env, ErrCode::WIFI_OPT_FAILED);
     CHECK_NULL_RETURN(g_pluginClass.globalRef, ErrCode::WIFI_OPT_FAILED);
@@ -204,7 +204,7 @@ ErrCode WiFiDeviceJni::On(const std::string& key)
 
 ErrCode WiFiDeviceJni::Off(const std::string& key)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
 
     CHECK_NULL_RETURN(env, ErrCode::WIFI_OPT_FAILED);
     CHECK_NULL_RETURN(g_pluginClass.globalRef, ErrCode::WIFI_OPT_FAILED);

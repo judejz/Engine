@@ -49,23 +49,13 @@ template("ace_core_pipeline_ng_source_set") {
       external_deps += [ "hilog:libhilog" ]
     }
     if (defined(config.enable_rosen_backend) && config.enable_rosen_backend) {
-      if (is_arkui_x) {
-        deps += [ "//foundation/graphic/graphic_2d/rosen/modules/render_service_client:librender_service_client_static" ]
-      } else {
-        external_deps += [ "graphic_2d:librender_service_client" ]
-        if (ace_use_rosen_drawing) {
-          external_deps += [ "graphic_2d:2d_graphics" ]
-        }
-      }
-
+      deps += [ "//foundation/graphic/graphic_2d/rosen/modules/render_service_client:librender_service_client_static" ]
       deps += [ "$ace_root/frameworks/core/components_ng/render:ace_core_components_render_ng_$platform" ]
-      if (is_arkui_x) {
-        include_dirs = [
-          "//foundation/graphic/graphic_2d/utils/color_manager/export",
-          "//foundation/multimedia/image_framework/interfaces/innerkits/include",
-          "//foundation/graphic/graphic_surface/interfaces/inner_api/surface",
-        ]
-      }
+      include_dirs = [
+        "//foundation/graphic/graphic_2d/utils/color_manager/export",
+        "//foundation/multimedia/image_framework/interfaces/innerkits/include",
+        "//foundation/graphic/graphic_surface/interfaces/inner_api/surface",
+      ]
     }
 
     if (platform == "ohos" && defined(config.enable_native_view) &&

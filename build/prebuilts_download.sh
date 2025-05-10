@@ -35,7 +35,7 @@ while [ $# -gt 0 ]; do
     --enable-symlink)     # enable symlink while copying node_modules
     ENABLE_SYMLINK=YES
     ;;
-    --build-arkuix)
+    --build-keels)
     BUILD_ARKUIX=YES
     ;;
     --tool-repo)
@@ -150,7 +150,7 @@ else
 fi
 
 if [ "X${BUILD_ARKUIX}" == "XYES" ];then
-    build_arkuix="--build-arkuix"
+    build_arkuix="--build-keels"
 else
     build_arkuix=''
 fi

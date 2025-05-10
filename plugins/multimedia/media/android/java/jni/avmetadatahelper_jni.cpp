@@ -165,7 +165,7 @@ jint AVMetadataHelperJni::NativeReadAt(
 
 void AVMetadataHelperJni::CreateMetadataRetriever(long key)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_VOID(env);
     CHECK_NULL_VOID(g_avmetadataHelperPluginClass.globalRef);
     CHECK_NULL_VOID(g_avmetadataHelperPluginClass.createMetadataRetriever);
@@ -182,7 +182,7 @@ void AVMetadataHelperJni::CreateMetadataRetriever(long key)
 
 void AVMetadataHelperJni::ReleaseMetadataRetriever(long key)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_VOID(env);
     CHECK_NULL_VOID(g_avmetadataHelperPluginClass.globalRef);
     CHECK_NULL_VOID(g_avmetadataHelperPluginClass.releaseMetadataRetriever);
@@ -213,7 +213,7 @@ int32_t AVMetadataHelperJni::SetHelperCallback(long key, const std::shared_ptr<M
 int32_t AVMetadataHelperJni::SetSource(long key, int32_t fd, int64_t offset, int64_t size, int32_t usage)
 {
     LOGD("AVMetadataHelperJni JNI: SetSource in.");
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_avmetadataHelperPluginClass.globalRef,  Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_avmetadataHelperPluginClass.setDataSourceWithFd,
@@ -245,7 +245,7 @@ int32_t AVMetadataHelperJni::SetSource(long key, const std::shared_ptr<Media::IM
 {
     mediaDataSources_[key] = dataSrc;
 
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_avmetadataHelperPluginClass.globalRef,  Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_avmetadataHelperPluginClass.setDataSourceWithDataSource,
@@ -267,7 +267,7 @@ std::unordered_map<int32_t, std::string> AVMetadataHelperJni::ResolveMetadata(lo
 {
     LOGD("AVMetadataHelperJni JNI: ResolveMetadata in.");
     std::unordered_map<int32_t, std::string> ret;
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, ret);
     CHECK_NULL_RETURN(g_avmetadataHelperPluginClass.globalRef,  ret);
     CHECK_NULL_RETURN(g_avmetadataHelperPluginClass.extractMetadata, ret);
@@ -326,7 +326,7 @@ std::unordered_map<int32_t, std::string> AVMetadataHelperJni::ResolveMetadata(lo
 
 std::shared_ptr<Media::AVSharedMemory> AVMetadataHelperJni::FetchArtPicture(long key)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, nullptr);
     CHECK_NULL_RETURN(g_avmetadataHelperPluginClass.globalRef,  nullptr);
     CHECK_NULL_RETURN(g_avmetadataHelperPluginClass.getEmbeddedPicture, nullptr);
@@ -371,7 +371,7 @@ std::shared_ptr<Media::AVSharedMemory> AVMetadataHelperJni::FetchArtPicture(long
 
 void AVMetadataHelperJni::Release(long key)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_VOID(env);
     CHECK_NULL_VOID(g_avmetadataHelperPluginClass.globalRef);
     CHECK_NULL_VOID(g_avmetadataHelperPluginClass.release);
