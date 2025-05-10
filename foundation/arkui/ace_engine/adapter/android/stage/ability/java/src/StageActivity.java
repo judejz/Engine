@@ -502,7 +502,7 @@ public class StageActivity extends Activity implements KeyboardHeightObserver {
     }
 
     /**
-     * Initialize arkui-x plugins and arkui-x plugins registry.
+     * Initialize keels plugins and keels plugins registry.
      */
     private void initArkUIXPluginRegistry() {
         Trace.beginSection("StageActivity::intitArkUIXPlugins");

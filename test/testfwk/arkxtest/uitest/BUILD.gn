@@ -66,15 +66,11 @@ ohos_source_set("uitest_core_static") {
     ]
   }
 
-  if (is_arkui_x) {
-    include_dirs += [ "$plugins_root/hilog/include" ]
-    if (target_os == "android") {
-      defines = [ "ANDROID_PLATFORM" ]
-    }
-    if (target_os == "ios") {
-      defines = [ "IOS_PLATFORM" ]
-    }
-  } else {
-    deps += [ "$napi_root:ace_napi" ]
+  include_dirs += [ "$plugins_root/hilog/include" ]
+  if (target_os == "android") {
+    defines = [ "ANDROID_PLATFORM" ]
+  }
+  if (target_os == "ios") {
+    defines = [ "IOS_PLATFORM" ]
   }
 }

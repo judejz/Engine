@@ -20,7 +20,7 @@
 #import "EntryEntryAbilityViewController.h"
 #import <libarkui_ios/StageApplication.h>
 
-#define BUNDLE_DIRECTORY @"arkui-x"
+#define BUNDLE_DIRECTORY @"keels"
 #define BUNDLE_NAME @"com.example.uiabilitylifecycle"
 
 @interface AppDelegate ()

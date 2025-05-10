@@ -232,7 +232,7 @@ void BroadcastJni::NativeReceiveBroadcast(JNIEnv* env, jobject jobj, jstring key
 void BroadcastJni::SendBroadcast(std::string action, std::string json, AsyncCallbackInfo* ptr)
 {
     LOGI("Broadcast JNI: SendBroadcast");
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_VOID(env);
     CHECK_NULL_VOID(g_pluginClass.globalRef);
     CHECK_NULL_VOID(g_pluginClass.sendBroadcast);
@@ -254,7 +254,7 @@ void BroadcastJni::SendBroadcast(std::string action, std::string json, AsyncCall
 void BroadcastJni::RegisterBroadcast(std::string key, std::vector<std::string> actions)
 {
     LOGI("Broadcast JNI: RegisterBroadcast");
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
 
     jstring jkey = StringToJavaString(env, key);
     jstring jactions[actions.size()];
@@ -281,7 +281,7 @@ void BroadcastJni::RegisterBroadcast(std::string key, std::vector<std::string> a
 void BroadcastJni::UnRegisterBroadcast(std::string key, AsyncCallbackInfo* ptr)
 {
     LOGI("Broadcast JNI: UnRegisterBroadcast");
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_VOID(env);
     CHECK_NULL_VOID(g_pluginClass.globalRef);
     CHECK_NULL_VOID(g_pluginClass.unRegisterBroadcast);

@@ -2484,7 +2484,7 @@ void RSRenderNode::UpdateShadowRect()
 
 void RSRenderNode::UpdateDisplayList()
 {
-#ifndef ROSEN_ARKUI_X
+#ifndef ROSEN_KEELS
     // Planning: use the mask from DrawableVecStatus in rs_drawable.cpp
     constexpr uint8_t FRAME_NOT_EMPTY = 1 << 4;
     constexpr uint8_t NODE_NOT_EMPTY = 1 << 5;

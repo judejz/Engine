@@ -55,11 +55,9 @@ template("window_manager_napi") {
       "foundation/arkui/napi/interfaces/inner_api/cjffi/native",
     ]
 
-    if (is_arkui_x) {
-      include_dirs += [
-        "//foundation/graphic/graphic_surface/interfaces/inner_api/surface",
-      ]
-    }
+    include_dirs += [
+      "//foundation/graphic/graphic_surface/interfaces/inner_api/surface",
+    ]
 
     if (current_os == "android") {
       include_dirs +=

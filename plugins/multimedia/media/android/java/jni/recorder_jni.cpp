@@ -246,7 +246,7 @@ void RecorderJni::NativeOnInfo(JNIEnv *env, jobject jobj, jlong key, jint what, 
 
 void RecorderJni::CreateMediaRecorder(long key)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_VOID(env);
     CHECK_NULL_VOID(g_recorderPluginClass.globalRef);
     CHECK_NULL_VOID(g_recorderPluginClass.createMediaRecorder);
@@ -263,7 +263,7 @@ void RecorderJni::CreateMediaRecorder(long key)
 
 void RecorderJni::ReleaseMediaRecorder(long key)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_VOID(env);
     CHECK_NULL_VOID(g_recorderPluginClass.globalRef);
     CHECK_NULL_VOID(g_recorderPluginClass.releaseMediaRecorder);
@@ -282,7 +282,7 @@ void RecorderJni::ReleaseMediaRecorder(long key)
 
 int32_t RecorderJni::SetVideoSource(long key, Media::VideoSourceType source)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_recorderPluginClass.globalRef, Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_recorderPluginClass.setVideoSource, Media::MSERR_UNKNOWN);
@@ -300,7 +300,7 @@ int32_t RecorderJni::SetVideoSource(long key, Media::VideoSourceType source)
 
 int32_t RecorderJni::SetVideoEncoder(long key, Media::VideoCodecFormat encoder)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_recorderPluginClass.globalRef, Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_recorderPluginClass.setVideoEncoder, Media::MSERR_UNKNOWN);
@@ -319,7 +319,7 @@ int32_t RecorderJni::SetVideoEncoder(long key, Media::VideoCodecFormat encoder)
 
 int32_t RecorderJni::SetVideoSize(long key, int32_t width, int32_t height)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_recorderPluginClass.globalRef, Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_recorderPluginClass.setVideoSource, Media::MSERR_UNKNOWN);
@@ -338,7 +338,7 @@ int32_t RecorderJni::SetVideoSize(long key, int32_t width, int32_t height)
 
 int32_t RecorderJni::SetVideoFrameRate(long key, int32_t frameRate)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_recorderPluginClass.globalRef, Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_recorderPluginClass.setVideoFrameRate, Media::MSERR_UNKNOWN);
@@ -357,7 +357,7 @@ int32_t RecorderJni::SetVideoFrameRate(long key, int32_t frameRate)
 
 int32_t RecorderJni::SetVideoEncodingBitRate(long key, int32_t rate)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_recorderPluginClass.globalRef, Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_recorderPluginClass.setVideoEncodingBitRate, Media::MSERR_UNKNOWN);
@@ -380,7 +380,7 @@ int32_t RecorderJni::SetVideoIsHdr(long key, bool isHdr)
 
 sptr<OHOS::Surface> RecorderJni::GetSurface(long key)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, nullptr);
     CHECK_NULL_RETURN(g_recorderPluginClass.globalRef, nullptr);
     CHECK_NULL_RETURN(g_recorderPluginClass.getSurface, nullptr);
@@ -398,7 +398,7 @@ sptr<OHOS::Surface> RecorderJni::GetSurface(long key)
 
 int32_t RecorderJni::SetAudioSource(long key, Media::AudioSourceType source)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_recorderPluginClass.globalRef, Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_recorderPluginClass.setAudioSource, Media::MSERR_UNKNOWN);
@@ -417,7 +417,7 @@ int32_t RecorderJni::SetAudioSource(long key, Media::AudioSourceType source)
 
 int32_t RecorderJni::SetAudioEncoder(long key, Media::AudioCodecFormat encoder)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_recorderPluginClass.globalRef, Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_recorderPluginClass.setAudioEncoder, Media::MSERR_UNKNOWN);
@@ -436,7 +436,7 @@ int32_t RecorderJni::SetAudioEncoder(long key, Media::AudioCodecFormat encoder)
 
 int32_t RecorderJni::SetAudioSampleRate(long key, int32_t rate)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_recorderPluginClass.globalRef, Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_recorderPluginClass.setAudioSamplingRate, Media::MSERR_UNKNOWN);
@@ -455,7 +455,7 @@ int32_t RecorderJni::SetAudioSampleRate(long key, int32_t rate)
 
 int32_t RecorderJni::SetAudioChannels(long key, int32_t num)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_recorderPluginClass.globalRef, Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_recorderPluginClass.setAudioChannels, Media::MSERR_UNKNOWN);
@@ -474,7 +474,7 @@ int32_t RecorderJni::SetAudioChannels(long key, int32_t num)
 
 int32_t RecorderJni::SetAudioEncodingBitRate(long key, int32_t bitRate)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_recorderPluginClass.globalRef, Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_recorderPluginClass.setAudioEncodingBitRate, Media::MSERR_UNKNOWN);
@@ -493,7 +493,7 @@ int32_t RecorderJni::SetAudioEncodingBitRate(long key, int32_t bitRate)
 
 int32_t RecorderJni::SetOutputFormat(long key, Media::OutputFormatType format)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_recorderPluginClass.globalRef, Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_recorderPluginClass.setOutputFormat, Media::MSERR_UNKNOWN);
@@ -512,7 +512,7 @@ int32_t RecorderJni::SetOutputFormat(long key, Media::OutputFormatType format)
 
 int32_t RecorderJni::SetOutputFile(long key, int32_t fd)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_recorderPluginClass.globalRef, Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_recorderPluginClass.setOutputFile, Media::MSERR_UNKNOWN);
@@ -537,7 +537,7 @@ int32_t RecorderJni::SetOutputFile(long key, int32_t fd)
 
 void RecorderJni::SetLocation(long key, float latitude, float longitude)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_VOID(env);
     CHECK_NULL_VOID(g_recorderPluginClass.globalRef);
     CHECK_NULL_VOID(g_recorderPluginClass.setLocation);
@@ -555,7 +555,7 @@ void RecorderJni::SetLocation(long key, float latitude, float longitude)
 
 void RecorderJni::SetOrientationHint(long key, int32_t rotation)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_VOID(env);
     CHECK_NULL_VOID(g_recorderPluginClass.globalRef);
     CHECK_NULL_VOID(g_recorderPluginClass.setOrientationHint);
@@ -573,7 +573,7 @@ void RecorderJni::SetOrientationHint(long key, int32_t rotation)
 
 int32_t RecorderJni::Prepare(long key)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_recorderPluginClass.globalRef,  Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_recorderPluginClass.prepare, Media::MSERR_UNKNOWN);
@@ -590,7 +590,7 @@ int32_t RecorderJni::Prepare(long key)
 
 int32_t RecorderJni::Start(long key)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_recorderPluginClass.globalRef,  Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_recorderPluginClass.start, Media::MSERR_UNKNOWN);
@@ -607,7 +607,7 @@ int32_t RecorderJni::Start(long key)
 
 int32_t RecorderJni::Pause(long key)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_recorderPluginClass.globalRef,  Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_recorderPluginClass.pause, Media::MSERR_UNKNOWN);
@@ -624,7 +624,7 @@ int32_t RecorderJni::Pause(long key)
 
 int32_t RecorderJni::Resume(long key)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_recorderPluginClass.globalRef,  Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_recorderPluginClass.resume, Media::MSERR_UNKNOWN);
@@ -641,7 +641,7 @@ int32_t RecorderJni::Resume(long key)
 
 int32_t RecorderJni::Stop(long key)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_recorderPluginClass.globalRef,  Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_recorderPluginClass.stop, Media::MSERR_UNKNOWN);
@@ -658,7 +658,7 @@ int32_t RecorderJni::Stop(long key)
 
 int32_t RecorderJni::Reset(long key)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_recorderPluginClass.globalRef,  Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_recorderPluginClass.reset, Media::MSERR_UNKNOWN);
@@ -675,7 +675,7 @@ int32_t RecorderJni::Reset(long key)
 
 int32_t RecorderJni::Release(long key)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_recorderPluginClass.globalRef,  Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_recorderPluginClass.release, Media::MSERR_UNKNOWN);

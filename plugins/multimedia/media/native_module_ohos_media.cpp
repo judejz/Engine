@@ -68,9 +68,9 @@ static void MediaJniRegister()
     const char player_className[] = "ohos.ace.plugin.playerplugin.PlayerPlugin";
     const char recorder_className[] = "ohos.ace.plugin.recorderplugin.RecorderPlugin";
     const char helper_className[] = "ohos.ace.plugin.avmetadatahelperplugin.AVMetadataHelperPlugin";
-    ARKUI_X_Plugin_RegisterJavaPlugin(&OHOS::Plugin::PlayerJni::Register, player_className);
-    ARKUI_X_Plugin_RegisterJavaPlugin(&OHOS::Plugin::RecorderJni::Register, recorder_className);
-    ARKUI_X_Plugin_RegisterJavaPlugin(&OHOS::Plugin::AVMetadataHelperJni::Register, helper_className);
+    KEELS_Plugin_RegisterJavaPlugin(&OHOS::Plugin::PlayerJni::Register, player_className);
+    KEELS_Plugin_RegisterJavaPlugin(&OHOS::Plugin::RecorderJni::Register, recorder_className);
+    KEELS_Plugin_RegisterJavaPlugin(&OHOS::Plugin::AVMetadataHelperJni::Register, helper_className);
 }
 #endif
 

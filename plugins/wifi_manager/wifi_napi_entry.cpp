@@ -26,7 +26,7 @@ namespace OHOS::Plugin {
 static void WifiManagerPluginJniRegister()
 {
     const char className[] = "ohos.ace.plugin.wifimanager.WifiDevicePlugin";
-    ARKUI_X_Plugin_RegisterJavaPlugin(&WiFiDeviceJni::Register, className);
+    KEELS_Plugin_RegisterJavaPlugin(&WiFiDeviceJni::Register, className);
 }
 #endif
 static napi_value Init(napi_env env, napi_value exports)

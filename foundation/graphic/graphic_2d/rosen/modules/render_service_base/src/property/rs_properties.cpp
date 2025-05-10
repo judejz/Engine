@@ -203,7 +203,7 @@ static_assert(g_propertyResetterLUT.back() != nullptr);
 // Only enable filter cache when uni-render is enabled and filter cache is enabled
 
 #if defined(NEW_SKIA) && (defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK))
-#ifndef ROSEN_ARKUI_X
+#ifndef ROSEN_KEELS
 const bool RSProperties::FilterCacheEnabled =
     RSSystemProperties::GetFilterCacheEnabled() && RSUniRenderJudgement::IsUniRender();
 #else

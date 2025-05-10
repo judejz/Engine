@@ -41,16 +41,9 @@ if (defined(use_rosen_drawing) && use_rosen_drawing) {
     if (platform == "mingw") {
       platform = "windows"
     }
-
-    if (is_arkui_x) {
-      public_deps = [ "//third_party/skia:skia_$platform" ]
-    } else {
-      public_external_deps = [ "skia:skia_canvaskit" ]
-    }
+    public_deps = [ "//third_party/skia:skia_$platform" ]
     deps = []
-    if (is_arkui_x) {
-      deps += [ "//third_party/bounds_checking_function:libsec_static" ]
-    }
+    deps += [ "//third_party/bounds_checking_function:libsec_static" ]
 
     if (defined(use_rosen_drawing) && use_rosen_drawing) {
       defines = [ "USE_ROSEN_DRAWING" ]

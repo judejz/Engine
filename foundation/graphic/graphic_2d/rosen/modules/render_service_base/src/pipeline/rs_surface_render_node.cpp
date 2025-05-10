@@ -108,7 +108,7 @@ RSSurfaceRenderNode::RSSurfaceRenderNode(
       cacheSurfaceDirtyManager_(std::make_shared<RSDirtyRegionManager>()),
       surfaceHandler_(std::make_shared<RSSurfaceHandler>(config.id))
 {
-#ifndef ROSEN_ARKUI_X
+#ifndef ROSEN_KEELS
     MemoryInfo info = {sizeof(*this), ExtractPid(config.id), config.id, MEMORY_TYPE::MEM_RENDER_NODE};
     MemoryTrack::Instance().AddNodeRecord(config.id, info);
 #endif
@@ -124,7 +124,7 @@ RSSurfaceRenderNode::~RSSurfaceRenderNode()
 #ifdef USE_SURFACE_TEXTURE
     SetSurfaceTexture(nullptr);
 #endif
-#ifndef ROSEN_ARKUI_X
+#ifndef ROSEN_KEELS
     MemoryTrack::Instance().RemoveNodeRecord(GetId());
 #endif
 }

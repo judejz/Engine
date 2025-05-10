@@ -39,11 +39,9 @@ template("ace_uicontent_android_source_set") {
       "//third_party/zlib",
     ]
 
-    if (is_arkui_x) {
-      include_dirs += [
-        "//foundation/graphic/graphic_surface/interfaces/inner_api/surface",
-      ]
-    }
+    include_dirs += [
+      "//foundation/graphic/graphic_surface/interfaces/inner_api/surface",
+    ]
 
     deps = [
       "$ability_runtime_cross_platform_path/interfaces/kits/native/ability:cross_platform_abilitykit_native",

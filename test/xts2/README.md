@@ -36,11 +36,11 @@ XTS是为了保证ArkUI-x提供框架能力在不同平台一致性的测试套�
 
 创建跨平台工程
 
-- 通过Ace create命令[创建](https://gitee.com/arkui-x/docs/blob/master/zh-cn/application-dev/quick-start/start-with-ace-tools.md#创建应用)跨平台项目，ACE工具使用方法请参见[ACE工具使用指南](https://gitee.com/arkui-x/docs/blob/master/zh-cn/application-dev/quick-start/start-with-ace-tools.md#使用说明)。
+- 通过Ace create命令[创建](https://gitee.com/keels/docs/blob/master/zh-cn/application-dev/quick-start/start-with-ace-tools.md#创建应用)跨平台项目，ACE工具使用方法请参见[ACE工具使用指南](https://gitee.com/keels/docs/blob/master/zh-cn/application-dev/quick-start/start-with-ace-tools.md#使用说明)。
 
 跨平台工程目录
 
-- 请参见[应用工程结构说明](https://gitee.com/arkui-x/docs/blob/master/zh-cn/application-dev/quick-start/package-structure-guide.md#android应用工程结构说明)
+- 请参见[应用工程结构说明](https://gitee.com/keels/docs/blob/master/zh-cn/application-dev/quick-start/package-structure-guide.md#android应用工程结构说明)
 
 ## 编写测试代码
 

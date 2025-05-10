@@ -270,7 +270,7 @@ std::string StageAssetProvider::GetAppDataModuleDir() const
     NSArray *paths = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES);
     NSString *documentsDirectory = [paths objectAtIndex:0];
     NSString *filesDirectory = [[documentsDirectory stringByAppendingPathComponent:@"files"]
-                                                         stringByAppendingPathComponent:@"arkui-x"];    
+                                                         stringByAppendingPathComponent:@"keels"];    
     std::string stageDynamicDir = [filesDirectory UTF8String];
     return stageDynamicDir;
 }

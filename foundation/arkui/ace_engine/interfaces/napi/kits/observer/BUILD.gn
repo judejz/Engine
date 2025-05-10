@@ -30,7 +30,7 @@ template("napi_observer_static") {
     ]
     deps = []
     external_deps = []
-    if (platform != "" && is_arkui_x) {
+    if (platform != "") {
       deps += [ "${crossplatform_plugin_root}/libs/napi:napi_$platform" ]
     } else {
       external_deps += [ "napi:ace_napi" ]
@@ -43,13 +43,7 @@ template("napi_observer_static") {
     }
 
     deps += [ "../utils:napi_utils_static_${platform}" ]
-
-    if (is_arkui_x) {
-      deps += [ "$ace_napi:ace_container_scope_static" ]
-    } else {
-      external_deps += [ "napi:ace_container_scope" ]
-    }
-
+    deps += [ "$ace_napi:ace_container_scope_static" ]
     subsystem_name = ace_engine_subsystem
     part_name = ace_engine_part
   }

@@ -69,7 +69,7 @@ void HttpJni::NativeInit(JNIEnv* env, jobject jobj)
 
 std::string HttpJni::GetCacheDirJni()
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, ERROR);
     CHECK_NULL_RETURN(g_pluginClass.globalRef_, ERROR);
     CHECK_NULL_RETURN(g_pluginClass.getCacheDir_, ERROR);

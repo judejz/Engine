@@ -127,14 +127,7 @@ template("build_component") {
         if (enable_graphic_text_gine) {
           external_deps += [ "graphic_2d:rosen_text" ]
         }
-        if (is_arkui_x) {
-          deps += [ "//foundation/graphic/graphic_2d/rosen/modules/render_service_client:librender_service_client_static" ]
-        } else {
-          external_deps += [ "graphic_2d:librender_service_client" ]
-          if (ace_use_rosen_drawing) {
-            external_deps += [ "graphic_2d:2d_graphics" ]
-          }
-        }
+        deps += [ "//foundation/graphic/graphic_2d/rosen/modules/render_service_client:librender_service_client_static" ]
       }
       part_name = ace_engine_part
       subsystem_name = ace_engine_subsystem

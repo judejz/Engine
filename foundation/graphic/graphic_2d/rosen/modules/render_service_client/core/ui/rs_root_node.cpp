@@ -47,7 +47,7 @@ bool RegisterTypefaceCallback()
     return true;
 }
 
-#ifndef ARKUI_X_ENABLE
+#ifndef KEELS_ENABLE
 // Prohibiting resigter the callback function in advance when keels use custom's font
 bool g_typefaceAutoRegister = RegisterTypefaceCallback();
 #endif

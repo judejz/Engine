@@ -392,7 +392,7 @@
       "LogPrint(LogLevel, char const*, ...)";
       "LogPrint(LogLevel, char const*, std::__va_list)";
       "LogPrint(LogLevel, char const*, __va_list_tag*)";
-      ARKUI_X_Plugin_*;
+      KEELS_Plugin_*;
       OHOS::Plugin::PluginUtilsInner::*;
 
       "OHOS::Ace::ToRSColor(OHOS::Ace::Color const&)";

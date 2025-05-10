@@ -69,7 +69,7 @@ static napi_value Init(napi_env env, napi_value exports)
 static void NotificationManagerPluginJniRegister()
 {
     const char className[] = "ohos.ace.plugin.notificationmanager.NotificationPlugin";
-    ARKUI_X_Plugin_RegisterJavaPlugin(&OHOS::Notification::NotificationJni::Register, className);
+    KEELS_Plugin_RegisterJavaPlugin(&OHOS::Notification::NotificationJni::Register, className);
 }
 #endif
 

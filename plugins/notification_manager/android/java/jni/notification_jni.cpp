@@ -150,7 +150,7 @@ void NotificationJni::NativeReceiveCallback(JNIEnv* env, jobject jobj, jstring k
 
 ErrorCode NotificationJni::publish(const NotificationRequest& request)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     nlohmann::json jsonParser = nlohmann::json::object();
     request.ToJson(jsonParser);
 
@@ -168,7 +168,7 @@ ErrorCode NotificationJni::publish(const NotificationRequest& request)
 ErrorCode NotificationJni::cancel(int32_t id, std::string label)
 {
     LOGD("NotificationJni JNI: cancel");
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     jint intParam = static_cast<jint>(id);
     jstring stringParam = env->NewStringUTF(label.c_str());
     env->CallVoidMethod(g_pluginClass.globalRef, g_pluginClass.cancel, intParam, stringParam);
@@ -184,7 +184,7 @@ ErrorCode NotificationJni::cancel(int32_t id, std::string label)
 ErrorCode NotificationJni::cancelAll()
 {
     LOGD("NotificationJni JNI: cancelAll");
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     env->CallVoidMethod(g_pluginClass.globalRef, g_pluginClass.cancelAll);
     if (env->ExceptionCheck()) {
         LOGE("NotificationJni JNI: call cancelAll has exception");
@@ -198,7 +198,7 @@ ErrorCode NotificationJni::cancelAll()
 ErrorCode NotificationJni::setBadgeNumber(int32_t number)
 {
     LOGI("NotificationJni JNI: setBadgeNumber");
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     env->CallVoidMethod(g_pluginClass.globalRef, g_pluginClass.setBadgeNumber, number);
     if (env->ExceptionCheck()) {
         LOGE("NotificationJni JNI: call cancel has exception");
@@ -211,7 +211,7 @@ ErrorCode NotificationJni::setBadgeNumber(int32_t number)
 
 ErrorCode NotificationJni::RequestEnableNotification()
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     env->CallVoidMethod(g_pluginClass.globalRef, g_pluginClass.requestEnable);
     if (env->ExceptionCheck()) {
         LOGE("NotificationJni JNI: call request has exception");
@@ -223,13 +223,13 @@ ErrorCode NotificationJni::RequestEnableNotification()
 }
 bool NotificationJni::isHighVersion()
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     jboolean result = env->CallBooleanMethod(g_pluginClass.globalRef, g_pluginClass.isHighVersion);
     return static_cast<bool>(result);
 }
 bool NotificationJni::isGranted()
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     jboolean result = env->CallBooleanMethod(g_pluginClass.globalRef, g_pluginClass.isGranted);
     return static_cast<bool>(result);
 }

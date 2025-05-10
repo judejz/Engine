@@ -119,11 +119,7 @@ template("ace_common_jni_source_set") {
     } else if (target_os == "android") {
       defines += [ "ANDROID_PLATFORM" ]
     }
-
-    if (is_arkui_x) {
-      defines += [ "CROSS_PLATFORM" ]
-    }
-
+    defines += [ "CROSS_PLATFORM" ]
     deps = [
       ":ace_android_jni_$platform",
       "//foundation/appframework/arkui/uicontent:ace_uicontent_interface",
@@ -153,7 +149,7 @@ template("ace_common_jni_source_set") {
 
     if (defined(config.enable_drag_framework) && config.enable_drag_framework) {
       deps += [ "//base/msdp/device_status/services/interaction/drag:interaction_client_crossplatform" ]
-      defines += [ "OHOS_BUILD_ENABLE_ARKUI_X" ]
+      defines += [ "OHOS_BUILD_ENABLE_KEELS" ]
     }
   }
 }

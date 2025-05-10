@@ -86,9 +86,7 @@ template("ability_runtime_jsruntime") {
       "//foundation/arkui/napi:ace_napi",
     ]
 
-    if (is_arkui_x) {
-      defines += [ "CROSS_PLATFORM" ]
-    }
+    defines += [ "CROSS_PLATFORM" ]
 
     if (target_os == "android") {
       defines += [ "ANDROID_PLATFORM" ]

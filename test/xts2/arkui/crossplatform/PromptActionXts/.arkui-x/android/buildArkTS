@@ -13,22 +13,22 @@ fi
 
 project_path="/var/folders/9z/4z7gnkb53r95h8s8rcmhj62c0000gn/T/aceProject/PromptActionXts"
 ohpm_path="/Users/softneu20240529/ohpm/ohpm-1.4.0/bin/ohpm"
-arkuiXSdkPath="/Users/softneu20240529/Desktop/jiayi-liu/ArkUI-X/Sdk/11/arkui-x"
+arkuiXSdkPath="/Users/softneu20240529/Desktop/jiayi-liu/ArkUI-X/Sdk/11/keels"
 
 # You can change the module name you want to compile.
 moduleLists=entry
 
-# You can change the android arkuix path to the specified path.
-android_arkuix_path="$project_path/.arkui-x/android/app/src/main/assets/arkui-x"
+# You can change the android keels path to the specified path.
+android_arkuix_path="$project_path/.keels/android/app/src/main/assets/keels"
 
 # You can change the android systemRes path to the specified path.
-android_systemRes_path="$project_path/.arkui-x/android/app/src/main/assets/arkui-x/systemres"
+android_systemRes_path="$project_path/.keels/android/app/src/main/assets/keels/systemres"
 
-# You can change the ios arkuix path to the specified path.
-ios_arkuix_path="$project_path/.arkui-x/ios/arkui-x"
+# You can change the ios keels path to the specified path.
+ios_arkuix_path="$project_path/.keels/ios/keels"
 
 # You can change the ios systemRes path to the specified path.
-ios_systemRes_path="$project_path/.arkui-x/ios/arkui-x/systemres"
+ios_systemRes_path="$project_path/.keels/ios/keels/systemres"
 
 cd $project_path
 $ohpm_path update

@@ -460,13 +460,11 @@ ohos_source_set("render_service_base_src") {
     "$graphic_2d_root/utils/log",
   ]
 
-  if (is_arkui_x) {
-    include_dirs += [
-      "$graphic_2d_root/utils/color_manager/export",
-      "//foundation/multimedia/image_framework/interfaces/innerkits/include",
-      "//foundation/graphic/graphic_surface/interfaces/inner_api/surface",
-    ]
-  }
+  include_dirs += [
+    "$graphic_2d_root/utils/color_manager/export",
+    "//foundation/multimedia/image_framework/interfaces/innerkits/include",
+    "//foundation/graphic/graphic_surface/interfaces/inner_api/surface",
+  ]
 
   deps = [
     "$graphic_2d_root/utils/sandbox:sandbox_utils",
@@ -664,9 +662,7 @@ ohos_source_set("librender_service_base_static") {
 
   public_configs = [ ":render_service_base_all_deps_config" ]
 
-  if (is_arkui_x) {
-    sources = [ "src/common/rs_common_hook.cpp" ]
-  }
+  sources = [ "src/common/rs_common_hook.cpp" ]
 
   deps = [ "$rosen_root/modules/platform:eventhandler" ]
   public_deps = [
@@ -687,11 +683,7 @@ ohos_source_set("librender_service_base_static") {
   }
 
   if (rs_enable_gpu) {
-    if (is_arkui_x) {
-      public_deps += [ "//third_party/openssl:libcrypto_static" ]
-    } else {
-      public_external_deps += [ "openssl:libcrypto_shared" ]
-    }
+    public_deps += [ "//third_party/openssl:libcrypto_static" ]
   }
 
   part_name = "graphic_2d"
