@@ -120,9 +120,7 @@ template("ace_common_jni_source_set") {
       defines += [ "ANDROID_PLATFORM" ]
     }
 
-    if (is_arkui_x) {
-      defines += [ "CROSS_PLATFORM" ]
-    }
+    defines += [ "CROSS_PLATFORM" ]
 
     deps = [
       ":ace_android_jni_$platform",

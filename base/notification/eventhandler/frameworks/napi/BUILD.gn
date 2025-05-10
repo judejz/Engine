@@ -14,50 +14,15 @@
 import("//build/ohos.gni")
 import("//build/ohos/ace/ace.gni")
 import("../../eventhandler.gni")
-if (is_arkui_x) {
-  import("//plugins/events/eventhandler.gni")
-  ohos_source_set("emitter") {
-    include_dirs = [
-      "include",
-      "//third_party/node/src",
-      "//third_party/libuv/include",
-    ]
-    include_dirs += emitter_include
-    sources = [
-    ]
-  }
-} else {
-  ohos_shared_library("emitter") {
-    sanitize = {
-      integer_overflow = true
-      ubsan = true
-      boundary_sanitize = true
-      cfi = true
-      cfi_cross_dso = true
-      debug = false
-    }
-    branch_protector_ret = "pac_ret"
 
-    include_dirs = [
-      "include",
-      "${inner_api_path}",
-    ]
-
-    sources = [
-      "src/events_emitter.cpp",
-      "src/init.cpp",
-    ]
-
-    deps = [ "${frameworks_path}/eventhandler:libeventhandler" ]
-
-    external_deps = [
-      "c_utils:utils",
-      "hilog:libhilog",
-      "napi:ace_napi",
-    ]
-
-    relative_install_dir = "module/events"
-    subsystem_name = "notification"
-    part_name = "eventhandler"
-  }
+import("//plugins/events/eventhandler.gni")
+ohos_source_set("emitter") {
+  include_dirs = [
+    "include",
+    "//third_party/node/src",
+    "//third_party/libuv/include",
+  ]
+  include_dirs += emitter_include
+  sources = [
+  ]
 }

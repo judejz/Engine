@@ -15,25 +15,4 @@ import("//build/ohos.gni")
 import("//foundation/arkui/ace_engine/build/ace_controller.gni")
 
 platforms = []
-
-is_ohos_standard_system = is_standard_system && !is_arkui_x
-if (is_ohos_standard_system) {
-  ohos_platform = {
-    name = "ohos"
-    config = {
-      import("config.gni")
-    }
-  }
-  ohos_platform_ng = {
-    name = "ohos_ng"
-    config = {
-      import("config_ng.gni")
-    }
-  }
-
-  platforms += [ ohos_platform ]
-
-  if (!is_asan && ace_engine_feature_enable_libace) {
-    platforms += [ ohos_platform_ng ]
-  }
-}
+is_ohos_standard_system = false
