@@ -16,7 +16,6 @@
 #include "init_module.h"
 
 #include "constant.h"
-#include "js_runtime_utils.h"
 #include "log.h"
 #include "napi/native_api.h"
 #include "napi_cancel.h"

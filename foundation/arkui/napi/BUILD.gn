@@ -99,7 +99,7 @@ ohos_source_set("ace_napi_static") {
 
   # Use static libuv and icu for cross build
   if (is_arkui_x) {
-    configs += [ "${ets_runtime_path}:ark_jsruntime_public_config" ]
+    configs += [ "//build/common/secure:secure_public_config" ]
   } else {
     external_deps += [
       "ets_runtime:libark_jsruntime",

@@ -28,7 +28,7 @@
 #include "base/utils/singleton.h"
 #include "frameworks/bridge/codec/standard_function_codec.h"
 #include "frameworks/bridge/js_frontend/engine/common/group_js_bridge.h"
-#include "frameworks/bridge/js_frontend/engine/jsi/js_runtime.h"
+// #include "frameworks/bridge/js_frontend/engine/jsi/js_runtime.h"
 #include "frameworks/bridge/js_frontend/engine/jsi/js_value.h"
 
 namespace OHOS::Ace::Framework {

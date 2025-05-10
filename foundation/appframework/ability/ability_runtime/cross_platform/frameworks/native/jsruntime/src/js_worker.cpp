@@ -31,7 +31,7 @@
 #endif
 #include "hilog.h"
 #include "js_console_log.h"
-#include "js_runtime_utils.h"
+// #include "js_runtime_utils.h"
 #include "native_engine/impl/ark/ark_native_engine.h"
 #ifdef ANDROID_PLATFORM
 #include "stage_asset_provider.h"

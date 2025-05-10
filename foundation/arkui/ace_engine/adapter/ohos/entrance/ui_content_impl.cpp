@@ -22,7 +22,7 @@
 #include "ability_info.h"
 #include "configuration.h"
 #include "ipc_skeleton.h"
-#include "js_runtime_utils.h"
+// #include "js_runtime_utils.h"
 #include "locale_config.h"
 #include "native_reference.h"
 #include "ohos/init_data.h"

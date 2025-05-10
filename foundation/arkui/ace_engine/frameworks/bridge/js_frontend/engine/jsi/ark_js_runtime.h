@@ -26,7 +26,7 @@
 #include "native_engine/native_engine.h"
 
 #include "base/log/log.h"
-#include "frameworks/bridge/js_frontend/engine/jsi/js_runtime.h"
+// #include "frameworks/bridge/js_frontend/engine/jsi/js_runtime.h"
 
 namespace panda::ecmascript {
 class EcmaVM;

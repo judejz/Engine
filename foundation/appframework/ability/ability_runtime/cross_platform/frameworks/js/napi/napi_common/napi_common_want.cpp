@@ -16,7 +16,7 @@
 #include "napi_common_want.h"
 
 #include "hilog.h"
-#include "js_runtime_utils.h"
+// #include "js_runtime_utils.h"
 #include "napi_common_util.h"
 
 namespace OHOS {

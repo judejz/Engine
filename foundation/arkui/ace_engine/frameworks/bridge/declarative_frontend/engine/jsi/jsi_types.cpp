@@ -17,7 +17,7 @@
 
 #include "base/log/ace_performance_monitor.h"
 #include "frameworks/bridge/declarative_frontend/engine/jsi/js_ui_index.h"
-#include "frameworks/bridge/js_frontend/engine/jsi/ark_js_runtime.h"
+// #include "frameworks/bridge/js_frontend/engine/jsi/ark_js_runtime.h"
 #include "frameworks/bridge/declarative_frontend/engine/jsi/jsi_declarative_engine.h"
 
 namespace OHOS::Ace::Framework {

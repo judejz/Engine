@@ -24,7 +24,7 @@
 #include "js_context_utils.h"
 #include "js_data_struct_converter.h"
 #include "js_error_utils.h"
-#include "js_runtime_utils.h"
+// #include "js_runtime_utils.h"
 
 namespace OHOS {
 namespace AbilityRuntime {

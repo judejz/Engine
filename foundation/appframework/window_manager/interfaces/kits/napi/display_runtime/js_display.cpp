@@ -19,7 +19,7 @@
 #include <map>
 
 #include "display.h"
-#include "js_runtime_utils.h"
+// #include "js_runtime_utils.h"
 #include "window_hilog.h"
 
 namespace OHOS {

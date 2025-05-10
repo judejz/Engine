@@ -20,7 +20,7 @@
 #include "hilog/log.h"
 #include "hisysevent_adapter.h"
 #include "hitrace_meter.h"
-#include "js_runtime_utils.h"
+// #include "js_runtime_utils.h"
 
 #include "napi/native_api.h"
 #include "napi/native_common.h"

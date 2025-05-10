@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-#include "js_runtime.h"
+// #include "js_runtime.h"
 
 #include <atomic>
 #include <cerrno>
@@ -36,7 +36,7 @@
 #include "js_aot_reader.h"
 #include "js_console_log.h"
 #include "js_module_reader.h"
-#include "js_runtime_utils.h"
+// #include "js_runtime_utils.h"
 #include "js_timer.h"
 #include "js_worker.h"
 #include "native_engine/impl/ark/ark_native_engine.h"

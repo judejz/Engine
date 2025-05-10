@@ -21,7 +21,7 @@
 #include <unordered_map>
 
 #include "base/utils/noncopyable.h"
-#include "frameworks/bridge/js_frontend/engine/jsi/js_runtime.h"
+// #include "frameworks/bridge/js_frontend/engine/jsi/js_runtime.h"
 #include "frameworks/bridge/js_frontend/engine/jsi/js_value.h"
 
 namespace OHOS::Ace::Framework {

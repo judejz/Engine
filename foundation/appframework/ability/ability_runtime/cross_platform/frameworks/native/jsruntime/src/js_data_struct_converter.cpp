@@ -16,7 +16,7 @@
 #include "js_data_struct_converter.h"
 
 #include "hilog.h"
-#include "js_runtime_utils.h"
+// #include "js_runtime_utils.h"
 #include "resource_manager_addon.h"
 
 namespace OHOS {

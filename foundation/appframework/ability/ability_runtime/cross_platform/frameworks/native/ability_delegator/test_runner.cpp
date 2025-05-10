@@ -17,7 +17,6 @@
 
 #include "hilog.h"
 #include "runtime.h"
-#include "runner_runtime/js_test_runner.h"
 
 namespace OHOS {
 namespace AppExecFwk {

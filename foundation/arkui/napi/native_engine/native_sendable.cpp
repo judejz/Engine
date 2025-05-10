@@ -72,63 +72,14 @@ void NativeSendable::InitSendablePropertiesInfo(napi_env env,
         Local<JSValueRef> localGetter = JSValueRef::Undefined(vm);
         Local<JSValueRef> localSetter = JSValueRef::Undefined(vm);
 
-        if (propertyDescriptor.getter != nullptr) {
-            localGetter =
-                NapiNativeCreateSendableFunction(env, "getter", propertyDescriptor.getter, propertyDescriptor.data);
-        }
-        if (propertyDescriptor.setter != nullptr) {
-            localSetter =
-                NapiNativeCreateSendableFunction(env, "setter", propertyDescriptor.setter, propertyDescriptor.data);
-        }
-
         Local<JSValueRef> val = ObjectRef::CreateSendableAccessorData(vm, localGetter, localSetter);
         info.types.push_back(FunctionRef::SendableType::OBJECT);
         info.attributes.push_back(PropertyAttribute(val, false, enumable, configable));
-    } else if (propertyDescriptor.method != nullptr) {
-        std::string fullName;
-        if (propertyDescriptor.utf8name != nullptr) {
-            fullName += propertyDescriptor.utf8name;
-        } else {
-            fullName += key->IsString(vm) ? Local<StringRef>(key)->ToString(vm)
-                                          : Local<SymbolRef>(key)->GetDescription(vm)->ToString(vm);
-        }
-
-        Local<JSValueRef> func =
-            NapiNativeCreateSendableFunction(env, fullName.c_str(), propertyDescriptor.method, propertyDescriptor.data);
-        info.types.push_back(FunctionRef::SendableType::OBJECT);
-        info.attributes.push_back(PropertyAttribute(func, writable, enumable, configable));
     } else {
         Local<JSValueRef> val = LocalValueFromJsValue(propertyDescriptor.value);
         info.types.push_back(type);
         info.attributes.push_back(PropertyAttribute(val, writable, enumable, configable));
     }
-}
-
-Local<JSValueRef> NativeSendable::NapiNativeCreateSendableFunction(napi_env env,
-                                                                   const char* name,
-                                                                   NapiNativeCallback cb,
-                                                                   void* value)
-{
-    auto engine = reinterpret_cast<NativeEngine*>(env);
-    auto vm = const_cast<EcmaVM*>(engine->GetEcmaVm());
-    NapiFunctionInfo* funcInfo = NapiFunctionInfo::CreateNewInstance();
-    if (funcInfo == nullptr) {
-        HILOG_ERROR("funcInfo is nullptr");
-        return JSValueRef::Undefined(vm);
-    }
-    funcInfo->callback = cb;
-    funcInfo->data = value;
-
-    Local<FunctionRef> fn = FunctionRef::NewSendable(
-        vm, ArkNativeFunctionCallBack,
-        [](void* env, void* externalPointer, void* data) {
-            auto info = reinterpret_cast<NapiFunctionInfo*>(data);
-            if (info != nullptr) {
-                delete info;
-            }
-        },
-        reinterpret_cast<void*>(funcInfo), true);
-    return fn;
 }
 
 void NativeSendable::NapiDefineSendabledProperty(napi_env env,
@@ -147,30 +98,9 @@ void NativeSendable::NapiDefineSendabledProperty(napi_env env,
         Local<JSValueRef> localGetter = JSValueRef::Undefined(vm);
         Local<JSValueRef> localSetter = JSValueRef::Undefined(vm);
 
-        if (propertyDescriptor.getter != nullptr) {
-            localGetter =
-                NapiNativeCreateSendableFunction(env, "getter", propertyDescriptor.getter, propertyDescriptor.data);
-        }
-        if (propertyDescriptor.setter != nullptr) {
-            localSetter =
-                NapiNativeCreateSendableFunction(env, "setter", propertyDescriptor.setter, propertyDescriptor.data);
-        }
-
         PropertyAttribute attr(JSValueRef::Undefined(vm), false, enumable, configable);
         // note(lzl): SetSendableAccessorProperty?
         result = obj->SetAccessorProperty(vm, propertyName, localGetter, localSetter, attr);
-    } else if (propertyDescriptor.method != nullptr) {
-        std::string fullName;
-        if (propertyDescriptor.utf8name != nullptr) {
-            fullName += propertyDescriptor.utf8name;
-        } else {
-            fullName += propertyName->IsString(vm) ? Local<StringRef>(propertyName)->ToString(vm)
-                                                   : Local<SymbolRef>(propertyName)->GetDescription(vm)->ToString(vm);
-        }
-
-        Local<JSValueRef> func =
-            NapiNativeCreateSendableFunction(env, fullName.c_str(), propertyDescriptor.method, propertyDescriptor.data);
-        result = obj->Set(vm, propertyName, func);
     } else {
         Local<JSValueRef> val = LocalValueFromJsValue(propertyDescriptor.value);
         result = obj->Set(vm, propertyName, val);
