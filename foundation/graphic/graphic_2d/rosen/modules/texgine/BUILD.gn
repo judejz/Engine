@@ -33,7 +33,7 @@ config("libtexgine_config") {
   ]
 }
 
-if (defined(is_arkui_x) && is_arkui_x) {
+if (defined(is_arkui_x)) {
   config("libtexgine_public_config") {
     include_dirs = [
       "export",

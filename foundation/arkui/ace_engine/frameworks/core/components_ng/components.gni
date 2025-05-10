@@ -134,14 +134,10 @@ template("build_component_ng") {
           include_dirs += vendor_configs.ace_advance_dirs
         }
       } else {
-        if (!is_arkui_x && defined(use_rosen_drawing) && use_rosen_drawing) {
-          external_deps += [ "graphic_2d:2d_graphics" ]
+        if (enable_graphic_text_gine) {
+          external_deps += [ "graphic_2d:2d_graphics_new" ]
         } else {
-          if (enable_graphic_text_gine) {
-            external_deps += [ "graphic_2d:2d_graphics_new" ]
-          } else {
-            deps += [ "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics:2d_graphics_source_$platform" ]
-          }
+          deps += [ "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics:2d_graphics_source_$platform" ]
         }
       }
       if (defined(config.enable_rosen_backend) && config.enable_rosen_backend &&

@@ -24,7 +24,7 @@ template("napi_focuscontroller_static") {
 
     sources = [ "js_focus_controller.cpp" ]
     deps = []
-    if (platform != "" && is_arkui_x) {
+    if (platform != "") {
       deps += [ "${crossplatform_plugin_root}/libs/napi:napi_$platform" ]
     } else {
       external_deps = [ "napi:ace_napi" ]

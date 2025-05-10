@@ -49,7 +49,7 @@ declare_args() {
   graphic_2d_feature_enable_chipset_vsync = false
   graphic_2d_feature_enable_rspipeline = true
 
-  if (defined(is_arkui_x) && is_arkui_x) {
+  if (defined(is_arkui_x)) {
     use_new_render_context = false
     is_cross_platform = true
   } else {
@@ -364,7 +364,7 @@ _ace_adapter_dir = rebase_path("$ace_root/adapter", root_build_dir)
 _graphic_2d_adapter_dir =
     rebase_path("$graphic_2d_root/adapter", root_build_dir)
 
-if (defined(is_arkui_x) && is_arkui_x) {
+if (defined(is_arkui_x)) {
   # In case of keels compilation, copy android and ios adapters from ace_engine
   exec_script("$graphic_2d_root/utils/build/copy_arkui_adapters.py",
               [

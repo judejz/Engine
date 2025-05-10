@@ -20,7 +20,6 @@ import("//foundation/arkui/ace_engine/build/ace_gen_obj.gni")
 # declarative frontend source
 template("declarative_frontend") {
   forward_variables_from(invoker, "*")
-  platform = invoker.platform
 
   ohos_source_set(target_name) {
     subsystem_name = ace_engine_subsystem
