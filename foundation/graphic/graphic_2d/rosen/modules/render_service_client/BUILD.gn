@@ -201,7 +201,7 @@ template("render_service_client_source_set") {
     }
 
     if (is_arkui_x) {
-      defines += [ "ARKUI_X_ENABLE" ]
+      defines += [ "KEELS_ENABLE" ]
     }
 
     if (rosen_is_ohos) {

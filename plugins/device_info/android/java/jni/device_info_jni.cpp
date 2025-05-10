@@ -96,7 +96,7 @@ std::string DeviceInfoJni::CallMethod(int id, const std::string &defValue)
         return defValue;
     }
     LOGD("DeviceInfoJni JNI: CallMethod %{public}s", METHOD_NAMES[id].methodName);
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, defValue);
     CHECK_NULL_RETURN(g_pluginClass.globalRef, defValue);
     if (g_pluginClass.methodIDs[id] == nullptr) {
@@ -133,7 +133,7 @@ int DeviceInfoJni::CallIntMethod(int id, int defValue)
         return defValue;
     }
     LOGD("DeviceInfoJni JNI: CallMethod %{public}s", METHOD_NAMES[id].methodName);
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, defValue);
     CHECK_NULL_RETURN(g_pluginClass.globalRef, defValue);
     if (g_pluginClass.methodIDs[id] == nullptr) {

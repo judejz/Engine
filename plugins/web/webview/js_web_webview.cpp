@@ -1374,11 +1374,11 @@ static napi_module webWebviewModule = {
 static void WebWebviewJniRegister()
 {
     const char className[] = "ohos.ace.adapter.capability.web.AceWebBase";
-    ARKUI_X_Plugin_RegisterJavaPlugin(&WebviewControllerJni::Register, className);
+    KEELS_Plugin_RegisterJavaPlugin(&WebviewControllerJni::Register, className);
     const char dataBaseClassName[] = "ohos.ace.adapter.capability.web.AceWebBase";
-    ARKUI_X_Plugin_RegisterJavaPlugin(&WebDataBaseJni::Register, dataBaseClassName);
+    KEELS_Plugin_RegisterJavaPlugin(&WebDataBaseJni::Register, dataBaseClassName);
     const char webCookieClassName[] = "ohos.ace.plugin.webviewplugin.webcookie.WebCookiePlugin";
-    ARKUI_X_Plugin_RegisterJavaPlugin(&WebCookieManagerJni::Register, webCookieClassName);
+    KEELS_Plugin_RegisterJavaPlugin(&WebCookieManagerJni::Register, webCookieClassName);
 }
 #endif
 

@@ -1844,7 +1844,7 @@ static napi_module g_intlModule = {
 static void INTLPluginJniRegister()
 {
     const char className[] = "ohos.ace.plugin.intlplugin.INTLPlugin";
-    ARKUI_X_Plugin_RegisterJavaPlugin(&Plugin::INTLPluginJni::Register, className);
+    KEELS_Plugin_RegisterJavaPlugin(&Plugin::INTLPluginJni::Register, className);
 }
 #endif
 

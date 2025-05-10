@@ -116,7 +116,7 @@ static std::vector<std::string> jstringListToStdStringVector(JNIEnv *env, jobjec
 
 void PhotoPluginJni::startPhotoPicker(std::string &type)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.startPhotoPicker)) {
         LOGW("PhotoPluginJni get none ptr error");
         return;
@@ -212,7 +212,7 @@ static jobject getSelectionBundle(JNIEnv* env, const NativeRdb::RdbPredicates &p
 std::shared_ptr<Media::ResultSet> PhotoPluginJni::queryPhoto(const NativeRdb::RdbPredicates &queryArgs,
     std::vector<std::string> &selectionArgs, std::vector<std::string> &projection)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.queryPhoto)) {
         LOGW("queryPhoto get none ptr error");
         return nullptr;
@@ -236,7 +236,7 @@ std::shared_ptr<Media::ResultSet> PhotoPluginJni::queryPhoto(const NativeRdb::Rd
 std::shared_ptr<Media::ResultSet> PhotoPluginJni::queryAlbum(const NativeRdb::RdbPredicates &queryArgs,
     std::vector<std::string> &selectionArgs, std::vector<std::string> &projection)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.queryAlbum)) {
         LOGW("queryAlbum get none ptr error");
         return nullptr;
@@ -258,7 +258,7 @@ std::shared_ptr<Media::ResultSet> PhotoPluginJni::queryAlbum(const NativeRdb::Rd
 
 bool PhotoPluginJni::checkPermission()
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.checkPermission)) {
         LOGW("checkPermission get none ptr error");
         return false;

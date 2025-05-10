@@ -84,7 +84,7 @@ static napi_module testPluginModule = {
 static void TestPluginJniRegister()
 {
     const char className[] = "ohos.ace.plugin.testplugin.TestPlugin";
-    ARKUI_X_Plugin_RegisterJavaPlugin(&TestPluginJni::Register, className);
+    KEELS_Plugin_RegisterJavaPlugin(&TestPluginJni::Register, className);
 }
 #endif
 

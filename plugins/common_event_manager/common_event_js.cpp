@@ -27,7 +27,7 @@ namespace Plugin {
 static void CommonEventPluginJniRegister()
 {
     const char className[] = "ohos.ace.plugin.broadcastplugin.BroadcastPlugin";
-    ARKUI_X_Plugin_RegisterJavaPlugin(&BroadcastJni::Register, className);
+    KEELS_Plugin_RegisterJavaPlugin(&BroadcastJni::Register, className);
 }
 #endif
 

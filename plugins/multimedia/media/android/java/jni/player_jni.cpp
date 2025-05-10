@@ -272,7 +272,7 @@ void PlayerJni::NativeInit(JNIEnv *env, jobject jobj)
 int32_t PlayerJni::CallVoidFunc(long key, std::string funcName)
 {
     MEDIA_LOGD("PlayerJni CallVoidFunc");
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_AND_RETURN_RET(env != nullptr, Media::MSERR_SERVICE_DIED);
     CHECK_AND_RETURN_RET(g_playerpluginClass.globalRef != nullptr, Media::MSERR_SERVICE_DIED);
     jmethodID methodId = nullptr;
@@ -295,7 +295,7 @@ int32_t PlayerJni::CallVoidFunc(long key, std::string funcName)
 int32_t PlayerJni::SetSurface(long key, int32_t instanceId, long id)
 {
     MEDIA_LOGD("PlayerJni SetSurface");
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_AND_RETURN_RET(env != nullptr, Media::MSERR_SERVICE_DIED);
     CHECK_AND_RETURN_RET(g_playerpluginClass.globalRef != nullptr, Media::MSERR_SERVICE_DIED);
     CHECK_AND_RETURN_RET(g_playerpluginClass.setSurface != nullptr, Media::MSERR_SERVICE_DIED);
@@ -315,7 +315,7 @@ int32_t PlayerJni::SetSurface(long key, int32_t instanceId, long id)
 int32_t PlayerJni::GetCurrentPosition(long key, int32_t &value)
 {
     MEDIA_LOGD("PlayerJni GetCurrentPosition");
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_AND_RETURN_RET(env != nullptr, Media::MSERR_SERVICE_DIED);
     CHECK_AND_RETURN_RET(g_playerpluginClass.globalRef != nullptr, Media::MSERR_SERVICE_DIED);
     CHECK_AND_RETURN_RET(g_playerpluginClass.getCurrentPosition != nullptr, Media::MSERR_SERVICE_DIED);
@@ -336,7 +336,7 @@ int32_t PlayerJni::GetCurrentPosition(long key, int32_t &value)
 int32_t PlayerJni::GetDuration(long key, int32_t &value)
 {
     MEDIA_LOGD("PlayerJni GetDuration");
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_AND_RETURN_RET(env != nullptr, Media::MSERR_SERVICE_DIED);
     CHECK_AND_RETURN_RET(g_playerpluginClass.globalRef != nullptr, Media::MSERR_SERVICE_DIED);
     CHECK_AND_RETURN_RET(g_playerpluginClass.getDuration != nullptr, Media::MSERR_SERVICE_DIED);
@@ -357,7 +357,7 @@ int32_t PlayerJni::GetDuration(long key, int32_t &value)
 int32_t PlayerJni::GetVideoWidth(long key)
 {
     MEDIA_LOGD("PlayerJni GetVideoWidth");
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_AND_RETURN_RET(env != nullptr, Media::MSERR_SERVICE_DIED);
     CHECK_AND_RETURN_RET(g_playerpluginClass.globalRef != nullptr, Media::MSERR_SERVICE_DIED);
     CHECK_AND_RETURN_RET(g_playerpluginClass.getVideoWidth != nullptr, Media::MSERR_SERVICE_DIED);
@@ -378,7 +378,7 @@ int32_t PlayerJni::GetVideoWidth(long key)
 int32_t PlayerJni::GetVideoHeight(long key)
 {
     MEDIA_LOGD("PlayerJni GetVideoHeight");
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_AND_RETURN_RET(env != nullptr, Media::MSERR_SERVICE_DIED);
     CHECK_AND_RETURN_RET(g_playerpluginClass.globalRef != nullptr, Media::MSERR_SERVICE_DIED);
     CHECK_AND_RETURN_RET(g_playerpluginClass.getVideoHeight != nullptr, Media::MSERR_SERVICE_DIED);
@@ -399,7 +399,7 @@ int32_t PlayerJni::GetVideoHeight(long key)
 int32_t PlayerJni::Seek(long key, int32_t mSeconds, Media::PlayerSeekMode mode)
 {
     MEDIA_LOGD("PlayerJni Seek");
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_AND_RETURN_RET(env != nullptr, Media::MSERR_SERVICE_DIED);
     CHECK_AND_RETURN_RET(g_playerpluginClass.globalRef != nullptr, Media::MSERR_SERVICE_DIED);
     CHECK_AND_RETURN_RET(g_playerpluginClass.seekTo != nullptr, Media::MSERR_SERVICE_DIED);
@@ -420,7 +420,7 @@ int32_t PlayerJni::Seek(long key, int32_t mSeconds, Media::PlayerSeekMode mode)
 int32_t PlayerJni::SetVolume(long key, float leftVolume, float rightVolume)
 {
     MEDIA_LOGD("PlayerJni SetVolume");
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_AND_RETURN_RET(env != nullptr, Media::MSERR_SERVICE_DIED);
     CHECK_AND_RETURN_RET(g_playerpluginClass.globalRef != nullptr, Media::MSERR_SERVICE_DIED);
     CHECK_AND_RETURN_RET(g_playerpluginClass.setVolume != nullptr, Media::MSERR_SERVICE_DIED);
@@ -441,7 +441,7 @@ int32_t PlayerJni::SetVolume(long key, float leftVolume, float rightVolume)
 int32_t PlayerJni::SetLooping(long key, bool loop)
 {
     MEDIA_LOGD("PlayerJni SetLooping");
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_AND_RETURN_RET(env != nullptr, Media::MSERR_SERVICE_DIED);
     CHECK_AND_RETURN_RET(g_playerpluginClass.globalRef != nullptr, Media::MSERR_SERVICE_DIED);
     CHECK_AND_RETURN_RET(g_playerpluginClass.setLooping != nullptr, Media::MSERR_SERVICE_DIED);
@@ -462,7 +462,7 @@ int32_t PlayerJni::SetLooping(long key, bool loop)
 int32_t PlayerJni::SetVideoScalingMode(long key, int32_t mode)
 {
     MEDIA_LOGD("PlayerJni SetVideoScalingMode");
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_AND_RETURN_RET(env != nullptr, Media::MSERR_SERVICE_DIED);
     CHECK_AND_RETURN_RET(g_playerpluginClass.globalRef != nullptr, Media::MSERR_SERVICE_DIED);
     CHECK_AND_RETURN_RET(g_playerpluginClass.setVideoScalingMode != nullptr, Media::MSERR_SERVICE_DIED);
@@ -482,7 +482,7 @@ int32_t PlayerJni::SetVideoScalingMode(long key, int32_t mode)
 bool PlayerJni::IsLooping(long key)
 {
     MEDIA_LOGD("PlayerJni IsLooping");
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_AND_RETURN_RET(env != nullptr, false);
     CHECK_AND_RETURN_RET(g_playerpluginClass.globalRef != nullptr, false);
     CHECK_AND_RETURN_RET(g_playerpluginClass.isLooping != nullptr, false);
@@ -502,7 +502,7 @@ bool PlayerJni::IsLooping(long key)
 int32_t PlayerJni::SetSpeed(long key, Media::PlaybackRateMode mode)
 {
     MEDIA_LOGD("PlayerJni SetSpeed");
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_AND_RETURN_RET(env != nullptr, Media::MSERR_SERVICE_DIED);
     CHECK_AND_RETURN_RET(g_playerpluginClass.globalRef != nullptr, Media::MSERR_SERVICE_DIED);
     CHECK_AND_RETURN_RET(g_playerpluginClass.setPlaybackParams != nullptr, Media::MSERR_SERVICE_DIED);
@@ -523,7 +523,7 @@ int32_t PlayerJni::SetSpeed(long key, Media::PlaybackRateMode mode)
 int32_t PlayerJni::GetSpeed(long key, Media::PlaybackRateMode &mode)
 {
     MEDIA_LOGD("PlayerJni SetSpeed");
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_AND_RETURN_RET(env != nullptr, Media::MSERR_SERVICE_DIED);
     CHECK_AND_RETURN_RET(g_playerpluginClass.globalRef != nullptr, Media::MSERR_SERVICE_DIED);
     CHECK_AND_RETURN_RET(g_playerpluginClass.getPlaybackParams != nullptr, Media::MSERR_SERVICE_DIED);
@@ -544,7 +544,7 @@ int32_t PlayerJni::GetSpeed(long key, Media::PlaybackRateMode &mode)
 int32_t PlayerJni::SelectBitRate(long key, uint32_t bitRate)
 {
     MEDIA_LOGD("PlayerJni SelectBitRate");
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_AND_RETURN_RET(env != nullptr, Media::MSERR_SERVICE_DIED);
     CHECK_AND_RETURN_RET(g_playerpluginClass.globalRef != nullptr, Media::MSERR_SERVICE_DIED);
     CHECK_AND_RETURN_RET(g_playerpluginClass.selectBitrate != nullptr, Media::MSERR_SERVICE_DIED);
@@ -565,7 +565,7 @@ int32_t PlayerJni::SelectBitRate(long key, uint32_t bitRate)
 int32_t PlayerJni::setDataSource(long key, std::string path)
 {
     MEDIA_LOGD("PlayerJni setDataSource");
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_AND_RETURN_RET(env != nullptr, Media::MSERR_SERVICE_DIED);
     CHECK_AND_RETURN_RET(g_playerpluginClass.globalRef != nullptr, Media::MSERR_SERVICE_DIED);
     CHECK_AND_RETURN_RET(g_playerpluginClass.setDataSourceWithUrl != nullptr, Media::MSERR_SERVICE_DIED);
@@ -586,7 +586,7 @@ int32_t PlayerJni::setDataSource(long key, std::string path)
 int32_t PlayerJni::setDataSource(long key, int32_t fd, int64_t offset, int64_t size)
 {
     MEDIA_LOGD("PlayerJni setDataSource");
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_AND_RETURN_RET(env != nullptr, Media::MSERR_SERVICE_DIED);
     CHECK_AND_RETURN_RET(g_playerpluginClass.globalRef != nullptr, Media::MSERR_SERVICE_DIED);
     CHECK_AND_RETURN_RET(g_playerpluginClass.setDataSourceWithFd != nullptr, Media::MSERR_SERVICE_DIED);
@@ -613,7 +613,7 @@ int32_t PlayerJni::setDataSource(long key, int32_t fd, int64_t offset, int64_t s
 int32_t PlayerJni::setDataSource(long key, const std::shared_ptr<Media::IMediaDataSource> &dataSrc)
 {
     MEDIA_LOGD("PlayerJni setDataSource");
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_AND_RETURN_RET(env != nullptr, Media::MSERR_SERVICE_DIED);
     CHECK_AND_RETURN_RET(g_playerpluginClass.globalRef != nullptr, Media::MSERR_SERVICE_DIED);
     CHECK_AND_RETURN_RET(g_playerpluginClass.setDataSource != nullptr, Media::MSERR_SERVICE_DIED);
@@ -650,7 +650,7 @@ int32_t PlayerJni::GetSubtitleTrackInfo(long key, std::vector<Media::Format> &su
 int32_t PlayerJni::GetTrackInfo(long key, std::vector<Media::Format> &Track, int type)
 {
     MEDIA_LOGD("PlayerJni GetTrackInfo");
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_AND_RETURN_RET(env != nullptr, Media::MSERR_SERVICE_DIED);
     CHECK_AND_RETURN_RET(g_playerpluginClass.globalRef != nullptr, Media::MSERR_SERVICE_DIED);
     CHECK_AND_RETURN_RET(g_playerpluginClass.getTrackInfoString != nullptr, Media::MSERR_SERVICE_DIED);

@@ -109,7 +109,7 @@ void WebCookieManagerJni::OnReceiveClearAllCookiesValue(JNIEnv* env, jobject job
 
 void WebCookieManagerJni::ConfigCookie(const std::string& url, const std::string& value, int32_t asyncCallbackInfoId)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_VOID(env);
     jstring jUrl = env->NewStringUTF(url.c_str());
     CHECK_NULL_VOID(jUrl);
@@ -130,7 +130,7 @@ void WebCookieManagerJni::ConfigCookie(const std::string& url, const std::string
 
 void WebCookieManagerJni::FetchCookie(const std::string& url, int32_t asyncCallbackInfoId)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_webWebviewClass.globalRef) || !(g_webWebviewClass.fetchCookie)) {
         return;
     }
@@ -149,7 +149,7 @@ void WebCookieManagerJni::FetchCookie(const std::string& url, int32_t asyncCallb
 
 void WebCookieManagerJni::ClearAllCookies(int32_t asyncCallbackInfoId)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_webWebviewClass.globalRef) || !(g_webWebviewClass.clearAllCookies)) {
         return;
     }

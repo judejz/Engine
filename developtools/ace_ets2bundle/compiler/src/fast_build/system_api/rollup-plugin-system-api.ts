@@ -18,7 +18,7 @@ import { createFilter } from '@rollup/pluginutils';
 import path from 'path';
 import {
   NATIVE_MODULE,
-  ARKUI_X_PLUGIN,
+  KEELS_PLUGIN,
   GLOBAL_THIS_REQUIRE_NATIVE_MODULE,
   GLOBAL_THIS_REQUIRE_NAPI
 } from '../../pre_define';
@@ -108,7 +108,7 @@ function processSystemApi(content: string, sourcePath: string): string {
     appImportModuleCollection.get(path.join(sourcePath)).add(systemModule);
     checkModuleExist(systemModule, sourcePath);
     const externalModuleParam: string = isExtendModuleType(moduleType) &&
-      moduleType !== ARKUI_X_PLUGIN ? `, false, '', '${moduleType}'` : ``;
+      moduleType !== KEELS_PLUGIN ? `, false, '', '${moduleType}'` : ``;
     if (NATIVE_MODULE.has(systemModule)) {
       item = `var ${systemValue} = ${GLOBAL_THIS_REQUIRE_NATIVE_MODULE}('${moduleType}.${systemKey}')`;
     } else if (checkModuleType(moduleType)) {

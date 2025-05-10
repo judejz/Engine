@@ -95,7 +95,7 @@ static napi_module demoModule = {
 static void PlatformNAPIJniRegister()
 {
     const char className[] = "com.example.filepickerxts.DeviceInfo";
-    ARKUI_X_Plugin_RegisterJavaPlugin(&PlatformNAPIJni::Register, className);
+    KEELS_Plugin_RegisterJavaPlugin(&PlatformNAPIJni::Register, className);
 }
 #endif
 
@@ -103,6 +103,6 @@ extern "C" __attribute__((constructor)) void RegisterEntryModule(void)
 {
     napi_module_register(&demoModule);
 #ifdef ANDROID_PLATFORM
-    ARKUI_X_Plugin_RunAsyncTask(&PlatformNAPIJniRegister, ARKUI_X_Plugin_Thread_Mode::ARKUI_X_PLUGIN_PLATFORM_THREAD);
+    KEELS_Plugin_RunAsyncTask(&PlatformNAPIJniRegister, KEELS_Plugin_Thread_Mode::KEELS_PLUGIN_PLATFORM_THREAD);
 #endif
 }

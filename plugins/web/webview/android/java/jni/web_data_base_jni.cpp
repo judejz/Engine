@@ -88,7 +88,7 @@ void WebDataBaseJni::NativeInit(JNIEnv* env, jobject jobj)
 
 bool WebDataBaseJni::ExistHttpAuthCredentials()
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, INIT_ERROR);
     jboolean isExist = env->CallBooleanMethod(g_webWebviewClass.globalRef, g_webWebviewClass.existHttpAuthCredentials);
     if (env->ExceptionCheck()) {
@@ -102,7 +102,7 @@ bool WebDataBaseJni::ExistHttpAuthCredentials()
 
 ErrCode WebDataBaseJni::DeleteHttpAuthCredentials()
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, INIT_ERROR);
     env->CallVoidMethod(g_webWebviewClass.globalRef, g_webWebviewClass.deleteHttpAuthCredentials);
     if (env->ExceptionCheck()) {
@@ -117,7 +117,7 @@ ErrCode WebDataBaseJni::DeleteHttpAuthCredentials()
 ErrCode WebDataBaseJni::SaveHttpAuthCredentials(const std::string& host, const std::string& realm,
     const std::string& username, const char* password)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, INIT_ERROR);
     jstring jHost = env->NewStringUTF(host.c_str());
     CHECK_NULL_RETURN(jHost, INIT_ERROR);
@@ -141,7 +141,7 @@ ErrCode WebDataBaseJni::SaveHttpAuthCredentials(const std::string& host, const s
 ErrCode WebDataBaseJni::GetHttpAuthCredentials(const std::string& host, const std::string& realm,
     std::string& username, char* password, uint32_t passwordSize)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, INIT_ERROR);
     jstring jHost = env->NewStringUTF(host.c_str());
     CHECK_NULL_RETURN(jHost, INIT_ERROR);

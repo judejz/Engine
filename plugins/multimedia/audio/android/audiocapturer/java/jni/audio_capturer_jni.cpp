@@ -246,7 +246,7 @@ void AudioCapturerJni::NativeOnInfoChanged(JNIEnv* env, jobject jobj, jlong capt
 int32_t AudioCapturerJni::CreateAudioRecord(long capturerPtr, const AudioCapturerOptions& capturerOptions)
 {
     LOGD("AudioCapturerJni::CreateAudioRecord");
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, ERROR);
     CHECK_NULL_RETURN(g_audioCapturerPluginClass.globalRef, ERROR);
     CHECK_NULL_RETURN(g_audioCapturerPluginClass.createAudioRecord, ERROR);
@@ -274,7 +274,7 @@ int32_t AudioCapturerJni::CreateAudioRecord(long capturerPtr, const AudioCapture
 bool AudioCapturerJni::Start(long capturerPtr)
 {
     LOGD("AudioCapturerJni::startRecord");
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, false);
     CHECK_NULL_RETURN(g_audioCapturerPluginClass.globalRef, false);
     CHECK_NULL_RETURN(g_audioCapturerPluginClass.startRecording, false);
@@ -292,7 +292,7 @@ bool AudioCapturerJni::Start(long capturerPtr)
 bool AudioCapturerJni::Stop(long capturerPtr)
 {
     LOGD("AudioCapturerJni::Stop");
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, false);
     CHECK_NULL_RETURN(g_audioCapturerPluginClass.globalRef, false);
     CHECK_NULL_RETURN(g_audioCapturerPluginClass.stop, false);
@@ -310,7 +310,7 @@ bool AudioCapturerJni::Stop(long capturerPtr)
 bool AudioCapturerJni::Release(long capturerPtr)
 {
     LOGD("AudioCapturerJni::Release");
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, false);
     CHECK_NULL_RETURN(g_audioCapturerPluginClass.globalRef, false);
     CHECK_NULL_RETURN(g_audioCapturerPluginClass.release, false);
@@ -329,7 +329,7 @@ int32_t AudioCapturerJni::GetBufferSize(long capturerPtr, const AudioStreamInfo&
 {
     LOGD("AudioCapturerJni::GetBufferSize capturerPtr:%ld, samplingRate:%d, channelLayout:%d, format:%d", capturerPtr,
         streamInfo.samplingRate, streamInfo.channelLayout, streamInfo.format);
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, ERROR);
     CHECK_NULL_RETURN(g_audioCapturerPluginClass.globalRef, ERROR);
     CHECK_NULL_RETURN(g_audioCapturerPluginClass.getMinBufferSize, ERROR);
@@ -360,7 +360,7 @@ int32_t AudioCapturerJni::GetBufferSize(long capturerPtr, const AudioStreamInfo&
 
 int32_t AudioCapturerJni::Read(long capturerPtr, uint8_t* buffer, size_t bufferSize)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, 0);
     CHECK_NULL_RETURN(g_audioCapturerPluginClass.globalRef, 0);
     CHECK_NULL_RETURN(g_audioCapturerPluginClass.read, 0);
@@ -391,7 +391,7 @@ int32_t AudioCapturerJni::Read(long capturerPtr, uint8_t* buffer, size_t bufferS
 int32_t AudioCapturerJni::GetCapturerInfo(long capturerPtr, AudioCapturerInfo& capturerInfo)
 {
     LOGD("AudioCapturerJni::GetCapturerInfo capturerPtr:%ld", capturerPtr);
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, ERROR);
     CHECK_NULL_RETURN(g_audioCapturerPluginClass.globalRef, ERROR);
     CHECK_NULL_RETURN(g_audioCapturerPluginClass.getAudioSource, ERROR);
@@ -417,7 +417,7 @@ int32_t AudioCapturerJni::GetCapturerInfo(long capturerPtr, AudioCapturerInfo& c
 int32_t AudioCapturerJni::SetNotificationMarkerPosition(long capturerPtr, int64_t markPosition)
 {
     LOGD("AudioCapturerJni::SetNotificationMarkerPosition capturerPtr:%ld, markPosition:%d", capturerPtr, markPosition);
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, ERROR);
     CHECK_NULL_RETURN(g_audioCapturerPluginClass.globalRef, ERROR);
     CHECK_NULL_RETURN(g_audioCapturerPluginClass.setNotificationMarkerPosition, ERROR);
@@ -438,7 +438,7 @@ int32_t AudioCapturerJni::SetCapturerPositionUpdateListener(
     long capturerPtr, const std::shared_ptr<CapturerPositionCallback>& callback)
 {
     LOGD("AudioCapturerJni::SetCapturerPositionUpdateListener capturerPtr:%ld", capturerPtr);
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, ERROR);
     CHECK_NULL_RETURN(g_audioCapturerPluginClass.globalRef, ERROR);
     CHECK_NULL_RETURN(g_audioCapturerPluginClass.setRecordPositionUpdateListener, ERROR);
@@ -464,7 +464,7 @@ void AudioCapturerJni::UnsetRecordPositionUpdateListener(long capturerPtr)
         return;
     }
 
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_VOID(env);
     CHECK_NULL_VOID(g_audioCapturerPluginClass.globalRef);
     CHECK_NULL_VOID(g_audioCapturerPluginClass.unsetRecordPositionUpdateListener);
@@ -491,7 +491,7 @@ void AudioCapturerJni::UnsetCapturerPositionUpdateListener(long capturerPtr)
 int32_t AudioCapturerJni::SetPositionNotificationPeriod(long capturerPtr, int64_t frameNumber)
 {
     LOGD("AudioCapturerJni::SetPositionNotificationPeriod capturerPtr:%ld, frameNumber:%d", capturerPtr, frameNumber);
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, ERROR);
     CHECK_NULL_RETURN(g_audioCapturerPluginClass.globalRef, ERROR);
     CHECK_NULL_RETURN(g_audioCapturerPluginClass.setPositionNotificationPeriod, ERROR);
@@ -512,7 +512,7 @@ int32_t AudioCapturerJni::SetPeriodPositionUpdateListener(
     long capturerPtr, const std::shared_ptr<CapturerPeriodPositionCallback>& callback)
 {
     LOGD("AudioCapturerJni::SetPeriodPositionUpdateListener capturerPtr:%ld", capturerPtr);
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, ERROR);
     CHECK_NULL_RETURN(g_audioCapturerPluginClass.globalRef, ERROR);
     CHECK_NULL_RETURN(g_audioCapturerPluginClass.setRecordPositionUpdateListener, ERROR);
@@ -550,7 +550,7 @@ int32_t AudioCapturerJni::RegisterCapturerDeviceChangeListener(
         std::list<std::shared_ptr<AudioCapturerDeviceChangeCallback>> newDeviceChangeCallbackList;
         newDeviceChangeCallbackList.push_back(callback);
         deviceChangeObserver_[capturerPtr] = newDeviceChangeCallbackList;
-        auto env = ARKUI_X_Plugin_GetJniEnv();
+        auto env = KEELS_Plugin_GetJniEnv();
         CHECK_NULL_RETURN(env, ERROR);
         CHECK_NULL_RETURN(g_audioCapturerPluginClass.globalRef, ERROR);
         CHECK_NULL_RETURN(g_audioCapturerPluginClass.addOnRoutingChangedListener, ERROR);
@@ -578,7 +578,7 @@ int32_t AudioCapturerJni::SetAudioCapturerInfoChangeCallback(
         std::list<std::shared_ptr<AudioCapturerInfoChangeCallback>> newInfoChangeCallbackList;
         newInfoChangeCallbackList.push_back(callback);
         capturerInfoChangeObserver_[capturerPtr] = newInfoChangeCallbackList;
-        auto env = ARKUI_X_Plugin_GetJniEnv();
+        auto env = KEELS_Plugin_GetJniEnv();
         CHECK_NULL_RETURN(env, ERROR);
         CHECK_NULL_RETURN(g_audioCapturerPluginClass.globalRef, ERROR);
         CHECK_NULL_RETURN(g_audioCapturerPluginClass.addOnInfoChangedListener, ERROR);
@@ -605,7 +605,7 @@ int32_t AudioCapturerJni::RemoveAudioCapturerDeviceChangeListener(
         if (iter->second.empty()) {
             deviceChangeObserver_.erase(iter);
 
-            auto env = ARKUI_X_Plugin_GetJniEnv();
+            auto env = KEELS_Plugin_GetJniEnv();
             CHECK_NULL_RETURN(env, ERROR);
             CHECK_NULL_RETURN(g_audioCapturerPluginClass.globalRef, ERROR);
             CHECK_NULL_RETURN(g_audioCapturerPluginClass.removeOnRoutingChangedListener, ERROR);
@@ -632,7 +632,7 @@ int32_t AudioCapturerJni::RemoveAudioCapturerInfoChangeCallback(
         (iter->second).remove(callback);
         if (iter->second.empty()) {
             capturerInfoChangeObserver_.erase(iter);
-            auto env = ARKUI_X_Plugin_GetJniEnv();
+            auto env = KEELS_Plugin_GetJniEnv();
             CHECK_NULL_RETURN(env, ERROR);
             CHECK_NULL_RETURN(g_audioCapturerPluginClass.globalRef, ERROR);
             CHECK_NULL_RETURN(g_audioCapturerPluginClass.removeOnInfoChangedListener, ERROR);
@@ -653,7 +653,7 @@ int32_t AudioCapturerJni::RemoveAudioCapturerInfoChangeCallback(
 int32_t AudioCapturerJni::GetStreamInfo(long capturerPtr, AudioStreamInfo& streamInfo)
 {
     LOGD("AudioCapturerJni::GetStreamInfo capturerPtr:%ld", capturerPtr);
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, ERROR);
     CHECK_NULL_RETURN(g_audioCapturerPluginClass.globalRef, ERROR);
     CHECK_NULL_RETURN(g_audioCapturerPluginClass.getFormat, ERROR);
@@ -700,7 +700,7 @@ int32_t AudioCapturerJni::GetStreamInfo(long capturerPtr, AudioStreamInfo& strea
 int32_t AudioCapturerJni::GetAudioSessionId(long capturerPtr, uint32_t& sessionID)
 {
     LOGD("AudioCapturerJni::GetAudioSessionId capturerPtr:%ld", capturerPtr);
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, ERROR);
     CHECK_NULL_RETURN(g_audioCapturerPluginClass.globalRef, ERROR);
     CHECK_NULL_RETURN(g_audioCapturerPluginClass.getAudioSessionId, ERROR);
@@ -725,7 +725,7 @@ int32_t AudioCapturerJni::GetAudioSessionId(long capturerPtr, uint32_t& sessionI
 bool AudioCapturerJni::GetTimestamp(long capturerPtr, Timestamp& timestamp)
 {
     LOGD("AudioCapturerJni::GetTimestamp capturerPtr:%ld", capturerPtr);
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, false);
     CHECK_NULL_RETURN(g_audioCapturerPluginClass.globalRef, false);
     CHECK_NULL_RETURN(g_audioCapturerPluginClass.getTimestamp, false);
@@ -760,7 +760,7 @@ bool AudioCapturerJni::GetTimestamp(long capturerPtr, Timestamp& timestamp)
 int32_t AudioCapturerJni::GetCurrentInputDevices(long capturerPtr, DeviceInfo& deviceInfo)
 {
     LOGD("AudioCapturerJni::GetCurrentInputDevices capturerPtr:%ld", capturerPtr);
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, ERROR);
     CHECK_NULL_RETURN(g_audioCapturerPluginClass.globalRef, ERROR);
     CHECK_NULL_RETURN(g_audioCapturerPluginClass.getRoutedDevice, ERROR);
@@ -826,7 +826,7 @@ void AudioCapturerJni::Finalize(long capturerPtr)
     if (capturerStateIter != capturerStateMap_.end()) {
         capturerStateMap_.erase(capturerStateIter);
     }
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_VOID(env);
     CHECK_NULL_VOID(g_audioCapturerPluginClass.globalRef);
     CHECK_NULL_VOID(g_audioCapturerPluginClass.finalize);

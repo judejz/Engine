@@ -155,7 +155,7 @@ static jstring StringToJavaString(JNIEnv* env, const std::string& string)
 int PhotoCursorJni::GoTo(int offset)
 {
     jboolean result = JNI_FALSE;
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.goTo)) {
         LOGW("PhotoCursorJni get none ptr error");
         return INVILID_CODE;
@@ -173,7 +173,7 @@ int PhotoCursorJni::GoTo(int offset)
 int PhotoCursorJni::GoToFirstRow()
 {
     jboolean result = JNI_FALSE;
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.moveToFirst)) {
         LOGW("PhotoCursorJni get none ptr error");
         return INVILID_CODE;
@@ -191,7 +191,7 @@ int PhotoCursorJni::GoToFirstRow()
 int PhotoCursorJni::GoToLastRow()
 {
     jboolean result = JNI_FALSE;
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.moveToLast)) {
         LOGW("PhotoCursorJni get none ptr error");
         return INVILID_CODE;
@@ -209,7 +209,7 @@ int PhotoCursorJni::GoToLastRow()
 int PhotoCursorJni::GoToNextRow()
 {
     jboolean result = JNI_FALSE;
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.moveToNext)) {
         LOGW("PhotoCursorJni get none ptr error");
         return INVILID_CODE;
@@ -226,7 +226,7 @@ int PhotoCursorJni::GoToNextRow()
 
 int PhotoCursorJni::IsAtLastRow(bool &result)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.isAfterLast) || !(g_pluginClass.isLast)) {
         LOGW("PhotoCursorJni get none ptr error");
         return INVILID_CODE;
@@ -244,7 +244,7 @@ int PhotoCursorJni::IsAtLastRow(bool &result)
 
 int PhotoCursorJni::GetColumnCount(int &count)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.getColumnCount)) {
         LOGW("PhotoCursorJni get none ptr error");
         return INVILID_CODE;
@@ -261,7 +261,7 @@ int PhotoCursorJni::GetColumnCount(int &count)
 
 int PhotoCursorJni::GetRowCount(int &count)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.getCount)) {
         LOGW("PhotoCursorJni get none ptr error");
         return INVILID_CODE;
@@ -279,7 +279,7 @@ int PhotoCursorJni::GetRowCount(int &count)
 int PhotoCursorJni::GoToRow(int position)
 {
     jboolean result = JNI_FALSE;
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.moveToPosition)) {
         LOGW("PhotoCursorJni get none ptr error");
         return INVILID_CODE;
@@ -297,7 +297,7 @@ int PhotoCursorJni::GoToRow(int position)
 
 int PhotoCursorJni::GetAllColumnNames(std::vector<std::string> &columnNames)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.getColumnNames)) {
         LOGW("PhotoCursorJni Jni get none ptr error");
         return INVILID_CODE;
@@ -336,7 +336,7 @@ int PhotoCursorJni::GetAllColumnNames(std::vector<std::string> &columnNames)
 
 int PhotoCursorJni::GetColumnIndex(const std::string &columnName, int &columnIndex)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.getColumnIndex)) {
         LOGW("PhotoCursorJni get none ptr error");
         return INVILID_CODE;
@@ -361,7 +361,7 @@ int PhotoCursorJni::GetColumnIndex(const std::string &columnName, int &columnInd
 
 int PhotoCursorJni::GetColumnName(int columnIndex, std::string &columnName)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.getColumnName)) {
         LOGW("PhotoCursorJni Jni get none ptr error");
         return INVILID_CODE;
@@ -380,7 +380,7 @@ int PhotoCursorJni::GetColumnName(int columnIndex, std::string &columnName)
 
 int PhotoCursorJni::GetBlob(int columnIndex, std::vector<uint8_t> &blob)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.getBlob)) {
         LOGW("PhotoCursorJni Jni get none ptr error");
         return INVILID_CODE;
@@ -403,7 +403,7 @@ int PhotoCursorJni::GetBlob(int columnIndex, std::vector<uint8_t> &blob)
 
 int PhotoCursorJni::GetString(int columnIndex, std::string &value)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.getString)) {
         LOGW("PhotoCursorJni Jni get none ptr error");
         return INVILID_CODE;
@@ -422,7 +422,7 @@ int PhotoCursorJni::GetString(int columnIndex, std::string &value)
 
 int PhotoCursorJni::GetInt(int columnIndex, int &value)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.getInt)) {
         LOGW("PhotoCursorJni Jni get none ptr error");
         return INVILID_CODE;
@@ -441,7 +441,7 @@ int PhotoCursorJni::GetInt(int columnIndex, int &value)
 
 int PhotoCursorJni::GetLong(int columnIndex, int64_t &value)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.getLong)) {
         LOGW("PhotoCursorJni Jni get none ptr error");
         return INVILID_CODE;
@@ -460,7 +460,7 @@ int PhotoCursorJni::GetLong(int columnIndex, int64_t &value)
 
 int PhotoCursorJni::GetDouble(int columnIndex, double &value)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.getDouble)) {
         LOGW("PhotoCursorJni Jni get none ptr error");
         return INVILID_CODE;

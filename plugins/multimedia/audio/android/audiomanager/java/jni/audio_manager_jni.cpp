@@ -209,7 +209,7 @@ void AudioManagerJni::NativeOnAudioRendererChanged(JNIEnv* env, jobject jobj, jo
 
 int32_t AudioManagerJni::GetVolume(AudioVolumeType volumeType)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, ERROR);
     CHECK_NULL_RETURN(g_audioManagerPluginClass.globalRef, ERROR);
     CHECK_NULL_RETURN(g_audioManagerPluginClass.getVolume, ERROR);
@@ -233,7 +233,7 @@ int32_t AudioManagerJni::GetVolume(AudioVolumeType volumeType)
 
 int32_t AudioManagerJni::GetMaxVolume(AudioVolumeType volumeType)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, ERROR);
     CHECK_NULL_RETURN(g_audioManagerPluginClass.globalRef, ERROR);
     CHECK_NULL_RETURN(g_audioManagerPluginClass.getMaxVolume, ERROR);
@@ -257,7 +257,7 @@ int32_t AudioManagerJni::GetMaxVolume(AudioVolumeType volumeType)
 
 int32_t AudioManagerJni::GetMinVolume(AudioVolumeType volumeType)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, ERROR);
     CHECK_NULL_RETURN(g_audioManagerPluginClass.globalRef, ERROR);
     CHECK_NULL_RETURN(g_audioManagerPluginClass.getMinVolume, ERROR);
@@ -284,7 +284,7 @@ int32_t AudioManagerJni::GetMinVolume(AudioVolumeType volumeType)
 
 int32_t AudioManagerJni::IsStreamMute(AudioVolumeType volumeType, bool& isMute)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, ERROR);
     CHECK_NULL_RETURN(g_audioManagerPluginClass.globalRef, ERROR);
     CHECK_NULL_RETURN(g_audioManagerPluginClass.isStreamMute, ERROR);
@@ -310,7 +310,7 @@ int32_t AudioManagerJni::IsStreamMute(AudioVolumeType volumeType, bool& isMute)
 
 AudioRingerMode AudioManagerJni::GetRingerMode()
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, AudioRingerMode::RINGER_MODE_NORMAL);
     CHECK_NULL_RETURN(g_audioManagerPluginClass.globalRef, AudioRingerMode::RINGER_MODE_NORMAL);
     CHECK_NULL_RETURN(g_audioManagerPluginClass.getRingerMode, AudioRingerMode::RINGER_MODE_NORMAL);
@@ -328,7 +328,7 @@ AudioRingerMode AudioManagerJni::GetRingerMode()
 
 bool AudioManagerJni::IsMicrophoneMute()
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, false);
     CHECK_NULL_RETURN(g_audioManagerPluginClass.globalRef, false);
     CHECK_NULL_RETURN(g_audioManagerPluginClass.isMicrophoneMute, false);
@@ -346,7 +346,7 @@ bool AudioManagerJni::IsMicrophoneMute()
 
 bool AudioManagerJni::IsVolumeFixed()
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, false);
     CHECK_NULL_RETURN(g_audioManagerPluginClass.globalRef, false);
     CHECK_NULL_RETURN(g_audioManagerPluginClass.isVolumeFixed, false);
@@ -367,7 +367,7 @@ float AudioManagerJni::GetSystemVolumeInDb(AudioVolumeType volumeType, int32_t v
 {
     LOGD("AudioManagerJni::GetSystemVolumeInDb, volumeType:%{public}d, volumeLevel:%{public}d, deviceType:%{public}d",
         volumeType, volumeLevel, deviceType);
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, 0.0f);
     CHECK_NULL_RETURN(g_audioManagerPluginClass.globalRef, 0.0f);
     CHECK_NULL_RETURN(g_audioManagerPluginClass.getSystemVolumeInDb, 0.0f);
@@ -394,7 +394,7 @@ float AudioManagerJni::GetSystemVolumeInDb(AudioVolumeType volumeType, int32_t v
 
 AudioScene AudioManagerJni::GetAudioScene()
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, AUDIO_SCENE_INVALID);
     CHECK_NULL_RETURN(g_audioManagerPluginClass.globalRef, AUDIO_SCENE_INVALID);
     CHECK_NULL_RETURN(g_audioManagerPluginClass.getAudioScene, AUDIO_SCENE_INVALID);
@@ -414,7 +414,7 @@ AudioScene AudioManagerJni::GetAudioScene()
 
 int32_t AudioManagerJni::GetDevices(DeviceFlag deviceFlag, std::vector<sptr<AudioDeviceDescriptor>>& desc)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, ERROR);
     CHECK_NULL_RETURN(g_audioManagerPluginClass.globalRef, ERROR);
     CHECK_NULL_RETURN(g_audioManagerPluginClass.getDevices, ERROR);
@@ -493,7 +493,7 @@ int32_t AudioManagerJni::RemoveDeviceChangeCallback()
 
 int32_t AudioManagerJni::RegisterAudioDeviceCallback()
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, ERROR);
     CHECK_NULL_RETURN(g_audioManagerPluginClass.globalRef, ERROR);
     CHECK_NULL_RETURN(g_audioManagerPluginClass.registerAudioDeviceCallback, ERROR);
@@ -510,7 +510,7 @@ int32_t AudioManagerJni::RegisterAudioDeviceCallback()
 
 int32_t AudioManagerJni::UnregisterAudioDeviceCallback()
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, ERROR);
     CHECK_NULL_RETURN(g_audioManagerPluginClass.globalRef, ERROR);
     CHECK_NULL_RETURN(g_audioManagerPluginClass.unregisterAudioDeviceCallback, ERROR);
@@ -537,7 +537,7 @@ std::vector<std::unique_ptr<AudioRendererChangeInfo>> AudioManagerJni::GetAudioR
 {
     std::vector<std::unique_ptr<AudioRendererChangeInfo>> infos;
     
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, infos);
 
     jclass jListPlaybackConfigurationCls = env->FindClass("java/util/List");
@@ -594,7 +594,7 @@ std::vector<std::unique_ptr<AudioCapturerChangeInfo>> AudioManagerJni::GetAudioC
 {
     std::vector<std::unique_ptr<AudioCapturerChangeInfo>> infos;
 
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, infos);
 
     jclass jListRecordingConfigurationCls = env->FindClass("java/util/List");
@@ -644,7 +644,7 @@ int32_t AudioManagerJni::RegisterAudioRendererEventListener(
     const std::shared_ptr<AudioRendererStateChangeCallback>& callback)
 {
     audioRendererEventCallback_ = callback;
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, ERROR);
     CHECK_NULL_RETURN(g_audioManagerPluginClass.globalRef, ERROR);
     CHECK_NULL_RETURN(g_audioManagerPluginClass.registerAudioRendererEventListener, ERROR);
@@ -663,7 +663,7 @@ int32_t AudioManagerJni::RegisterAudioRendererEventListener(
 int32_t AudioManagerJni::UnregisterAudioRendererEventListener()
 {
     audioRendererEventCallback_ = nullptr;
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, ERROR);
     CHECK_NULL_RETURN(g_audioManagerPluginClass.globalRef, ERROR);
     CHECK_NULL_RETURN(g_audioManagerPluginClass.unregisterAudioRendererEventListener, ERROR);
@@ -683,7 +683,7 @@ int32_t AudioManagerJni::RegisterAudioCapturerEventListener(
     const std::shared_ptr<AudioCapturerStateChangeCallback>& callback)
 {
     audioCapturerEventCallback_ = callback;
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, ERROR);
     CHECK_NULL_RETURN(g_audioManagerPluginClass.globalRef, ERROR);
     CHECK_NULL_RETURN(g_audioManagerPluginClass.registerAudioCapturerEventListener, ERROR);
@@ -702,7 +702,7 @@ int32_t AudioManagerJni::RegisterAudioCapturerEventListener(
 int32_t AudioManagerJni::UnregisterAudioCapturerEventListener()
 {
     audioCapturerEventCallback_ = nullptr;
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, ERROR);
     CHECK_NULL_RETURN(g_audioManagerPluginClass.globalRef, ERROR);
     CHECK_NULL_RETURN(g_audioManagerPluginClass.unregisterAudioCapturerEventListener, ERROR);
@@ -721,7 +721,7 @@ int32_t AudioManagerJni::UnregisterAudioCapturerEventListener()
 int32_t AudioManagerJni::GetCurrentRendererChangeInfos(
     std::vector<std::unique_ptr<AudioRendererChangeInfo>>& audioRendererChangeInfos)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, ERROR);
     CHECK_NULL_RETURN(g_audioManagerPluginClass.globalRef, ERROR);
     CHECK_NULL_RETURN(g_audioManagerPluginClass.getCurrentAudioRendererInfoArray, ERROR);
@@ -745,7 +745,7 @@ int32_t AudioManagerJni::GetCurrentRendererChangeInfos(
 int32_t AudioManagerJni::GetCurrentCapturerChangeInfos(
     std::vector<std::unique_ptr<AudioCapturerChangeInfo>>& audioCapturerChangeInfos)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, ERROR);
     CHECK_NULL_RETURN(g_audioManagerPluginClass.globalRef, ERROR);
     CHECK_NULL_RETURN(g_audioManagerPluginClass.getCurrentAudioCapturerInfoArray, ERROR);
@@ -810,7 +810,7 @@ bool AudioManagerJni::IsStreamActive(AudioVolumeType volumeType)
 
 int32_t AudioManagerJni::SetDeviceActive(ActiveDeviceType deviceType, bool flag)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, ERROR);
     CHECK_NULL_RETURN(g_audioManagerPluginClass.globalRef, ERROR);
     CHECK_NULL_RETURN(g_audioManagerPluginClass.setDeviceActive, ERROR);
@@ -828,7 +828,7 @@ int32_t AudioManagerJni::SetDeviceActive(ActiveDeviceType deviceType, bool flag)
 
 bool AudioManagerJni::IsDeviceActive(ActiveDeviceType deviceType)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, ERROR);
     CHECK_NULL_RETURN(g_audioManagerPluginClass.globalRef, ERROR);
     CHECK_NULL_RETURN(g_audioManagerPluginClass.isDeviceActive, ERROR);

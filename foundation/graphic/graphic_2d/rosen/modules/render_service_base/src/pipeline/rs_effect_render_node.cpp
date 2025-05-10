@@ -30,7 +30,7 @@ namespace Rosen {
 RSEffectRenderNode::RSEffectRenderNode(NodeId id, const std::weak_ptr<RSContext>& context, bool isTextureExportNode)
     : RSRenderNode(id, context, isTextureExportNode)
 {
-#ifndef ROSEN_ARKUI_X
+#ifndef ROSEN_KEELS
     MemoryInfo info = { sizeof(*this), ExtractPid(id), id, MEMORY_TYPE::MEM_RENDER_NODE };
     MemoryTrack::Instance().AddNodeRecord(id, info);
 #endif
@@ -38,7 +38,7 @@ RSEffectRenderNode::RSEffectRenderNode(NodeId id, const std::weak_ptr<RSContext>
 
 RSEffectRenderNode::~RSEffectRenderNode()
 {
-#ifndef ROSEN_ARKUI_X
+#ifndef ROSEN_KEELS
     MemoryTrack::Instance().RemoveNodeRecord(GetId());
 #endif
 }

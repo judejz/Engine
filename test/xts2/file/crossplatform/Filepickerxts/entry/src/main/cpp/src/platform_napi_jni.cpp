@@ -68,7 +68,7 @@ void PlatformNAPIJni::NativeInit(JNIEnv *env, jobject jobj)
 
 void PlatformNAPIJni::SelectFilePicker(void)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_AND_RETURN_VOID(env, "env=null");
 
     CHECK_AND_RETURN_VOID(g_pluginClass.SelectFilePicker, "g_pluginClass.SelectFilePicker");
@@ -78,7 +78,7 @@ void PlatformNAPIJni::SelectFilePicker(void)
 
 void PlatformNAPIJni::CloseFilePicker(void)
 {
-    auto env = ARKUI_X_Plugin_GetJniEnv();
+    auto env = KEELS_Plugin_GetJniEnv();
     CHECK_AND_RETURN_VOID(env, "env=null");
     CHECK_AND_RETURN_VOID(g_pluginClass.CloseFilePicker, "g_pluginClass.SelectFilePicker");
 

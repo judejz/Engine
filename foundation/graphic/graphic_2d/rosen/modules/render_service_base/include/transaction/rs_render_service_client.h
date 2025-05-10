@@ -169,9 +169,9 @@ public:
 
     int32_t SetScreenChangeCallback(const ScreenChangeCallback& callback);
 
-#ifndef ROSEN_ARKUI_X
+#ifndef ROSEN_KEELS
     void SetScreenActiveMode(ScreenId id, uint32_t modeId);
-#endif // !ROSEN_ARKUI_X
+#endif // !ROSEN_KEELS
     void SetScreenRefreshRate(ScreenId id, int32_t sceneId, int32_t rate);
 
     void SetRefreshRateMode(int32_t refreshRateMode);
@@ -191,7 +191,7 @@ public:
 
     std::string GetRefreshInfo(pid_t pid);
 
-#ifndef ROSEN_ARKUI_X
+#ifndef ROSEN_KEELS
     int32_t SetVirtualScreenResolution(ScreenId id, uint32_t width, uint32_t height);
 
     RSVirtualScreenResolution GetVirtualScreenResolution(ScreenId id);
@@ -215,7 +215,7 @@ public:
     MemoryGraphic GetMemoryGraphic(int pid);
 
     std::vector<MemoryGraphic> GetMemoryGraphics();
-#endif // !ROSEN_ARKUI_X
+#endif // !ROSEN_KEELS
     bool GetTotalAppMemSize(float& cpuMemSize, float& gpuMemSize);
 
     int32_t GetScreenBacklight(ScreenId id);

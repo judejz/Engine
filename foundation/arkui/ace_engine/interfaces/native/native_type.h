@@ -398,11 +398,11 @@ typedef enum {
  */
 typedef enum {
     /** The custom content of EGL/OpenGL ES and media data is displayed individually on the screen. */
-    ARKUI_XCOMPONENT_TYPE_SURFACE = 0,
+    KEELSCOMPONENT_TYPE_SURFACE = 0,
     /** The custom content of EGL/OpenGL ES and media data is grouped and displayed together with content
       * of the component.
       */
-    ARKUI_XCOMPONENT_TYPE_TEXTURE = 2,
+    KEELSCOMPONENT_TYPE_TEXTURE = 2,
 } ArkUI_XComponentType;
 
 /**

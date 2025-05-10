@@ -583,7 +583,7 @@ void* CreateNodeWithParams(ArkUINodeType tag, ArkUI_Int32 nodeId, const ArkUI_Pa
         nodeId = ElementRegister::GetInstance()->MakeUniqueId();
     }
 #ifdef XCOMPONENT_SUPPORTED
-    if (tag == ArkUINodeType::ARKUI_XCOMPONENT) {
+    if (tag == ArkUINodeType::KEELSCOMPONENT) {
         return createXComponentNodeWithParams(nodeId, params);
     }
 #endif

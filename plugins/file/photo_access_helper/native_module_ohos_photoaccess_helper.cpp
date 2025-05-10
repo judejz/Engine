@@ -45,7 +45,7 @@ static napi_value PhotoAccessHelperExport(napi_env env, napi_value exports)
 static void PhotoAccessHelperJniRegister()
 {
     const char photoPluginName[] = "ohos.ace.plugin.photoaccesshelper.PhotoPlugin";
-    ARKUI_X_Plugin_RegisterJavaPlugin(&Plugin::PhotoPluginJni::Register, photoPluginName);
+    KEELS_Plugin_RegisterJavaPlugin(&Plugin::PhotoPluginJni::Register, photoPluginName);
 }
 #endif
 

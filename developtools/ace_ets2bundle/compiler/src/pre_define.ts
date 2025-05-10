@@ -21,7 +21,7 @@ export const VALIDATE_MODULE: string[] = ['application', 'util', 'screen', 'medi
 export const SYSTEM_PLUGIN: string = 'system';
 export const OHOS_PLUGIN: string = 'ohos';
 // 'keels' represents cross platform related APIs, processed as 'ohos'
-export const ARKUI_X_PLUGIN: string = 'keels';
+export const KEELS_PLUGIN: string = 'keels';
 
 export const COMPONENT_DECORATOR_ENTRY: string = '@Entry';
 export const COMPONENT_DECORATOR_PREVIEW: string = '@Preview';
