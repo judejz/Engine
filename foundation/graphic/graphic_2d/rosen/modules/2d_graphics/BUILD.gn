@@ -212,12 +212,7 @@ template("graphics2d_source_set") {
       "$rosen_root/../interfaces/kits/napi/graphic/drawing/common_napi",
     ]
 
-    if (is_arkui_x) {
-      configs = [ "//third_party/jsoncpp:jsoncpp_public_config" ]
-    } else {
-      external_deps += [ "jsoncpp:jsoncpp" ]
-    }
-
+    configs = [ "//third_party/jsoncpp:jsoncpp_public_config" ]
     defines += [ "USE_ACE_SKIA" ]
 
     if (defined(graphic_2d_feature_enable_ddgr) &&
@@ -290,25 +285,15 @@ template("graphics2d_source_set") {
       cflags = [ "-std=c++17" ]
 
       deps += [ "$rosen_root/modules/platform:hilog" ]
-
-      if (is_arkui_x) {
-        deps += [
-          "//third_party/bounds_checking_function:libsec_static",
-          "//third_party/skia:skia_$platform",
-        ]
-      } else {
-        external_deps += [
-          "bounds_checking_function:libsec_static",
-          "skia:skia_canvaskit",
-        ]
-      }
+      deps += [
+        "//third_party/bounds_checking_function:libsec_static",
+        "//third_party/skia:skia_$platform",
+      ]
 
       deps += [ "$graphic_2d_root/utils:sandbox_utils" ]
       defines += [ "MODULE_DRAWING" ]
-      if (is_arkui_x) {
-        defines += [ "CROSS_PLATFORM" ]
-        deps += [ "//foundation/graphic/graphic_2d/rosen/build/icu:rosen_libicu_$platform" ]
-      }
+      defines += [ "CROSS_PLATFORM" ]
+      deps += [ "//foundation/graphic/graphic_2d/rosen/build/icu:rosen_libicu_$platform" ]
 
       defines += [ "USE_GRAPHIC_TEXT_GINE" ]
     }
@@ -365,54 +350,15 @@ foreach(item, ace_platforms) {
   }
 }
 
-if (!is_arkui_x) {
-  ## Build 2d_graphics.so
-  ohos_shared_library("2d_graphics") {
-    sanitize = {
-      cfi = true
-      cfi_cross_dso = true
-      cfi_no_nvcall = true
-      cfi_vcall_icall_only = true
-      debug = false
-    }
-    platform = current_os
-    if (platform == "mingw") {
-      platform = "windows"
-    }
-    if (!(host_os == "linux" && host_cpu == "arm64")) {
-      deps = [ ":2d_graphics_source_$platform" ]
-    }
+ohos_source_set("2d_graphics") {
+  platform = current_os
 
-    external_deps = [
-      "bounds_checking_function:libsec_static",
-      "hilog:libhilog",
-    ]
-
-    public_configs = [ ":export_config" ]
-
-    if (platform == "ohos") {
-      version_script = "2d_graphics.versionscript"
-    }
-
-    part_name = "graphic_2d"
-    subsystem_name = "graphic"
-  }
-} else {
-  ohos_source_set("2d_graphics") {
-    platform = current_os
-
-    deps = [ ":2d_graphics_source_$platform" ]
-
-    if (is_arkui_x) {
-      include_dirs = [ "//third_party/bounds_checking_function/include" ]
-      deps += [ "//third_party/bounds_checking_function:libsec_static" ]
-    } else {
-      external_deps += [ "bounds_checking_function:libsec_static" ]
-    }
-    public_configs = [ ":export_config" ]
-    part_name = "graphic_2d"
-    subsystem_name = "graphic"
-  }
+  deps = [ ":2d_graphics_source_$platform" ]
+  include_dirs = [ "//third_party/bounds_checking_function/include" ]
+  deps += [ "//third_party/bounds_checking_function:libsec_static" ]
+  public_configs = [ ":export_config" ]
+  part_name = "graphic_2d"
+  subsystem_name = "graphic"
 }
 
 if (enable_text_gine) {
@@ -507,13 +453,6 @@ ohos_shared_library("2d_graphics_canvaskit0310") {
     "hilog:libhilog",
     "image_framework:image_native",
   ]
-
-  if (!is_arkui_x) {
-    deps = [
-      # "//third_party/skia_canvaskit0310:skia",
-    ]
-    external_deps += [ "graphic_surface:surface" ]
-  }
 
   if (enable_text_gine) {
     defines += [ "USE_GRAPHIC_TEXT_GINE" ]

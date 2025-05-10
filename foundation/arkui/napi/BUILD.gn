@@ -206,20 +206,3 @@ group("napi_packages") {
   deps = [
   ]
 }
-
-if (!build_ohos_ndk && !is_arkui_x) {
-  group("napi_packages_test") {
-    testonly = true
-
-    deps = [
-      "sample/native_module_calc:calc",
-      "sample/native_module_calc:number",
-      "sample/native_module_callback:callback",
-      "sample/native_module_demo:demo",
-      "sample/native_module_netserver:netserver",
-      "sample/native_module_storage:storage",
-      "test/fuzztest:fuzztest",
-      "test/unittest:unittest",
-    ]
-  }
-}

@@ -23,8 +23,6 @@ ohos_unittest("frame_report_test") {
     sources += [
       "$graphic_2d_root/rosen/modules/frame_report/src/rs_frame_report.cpp",
     ]
-  } else if (!is_arkui_x) {
-    sources += [ "$graphic_2d_root/rosen/modules/frame_report/src/mingw/rs_frame_report.cpp" ]
   }
 
   deps = [ "$graphic_2d_root/utils/test_header:test_header" ]

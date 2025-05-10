@@ -94,9 +94,7 @@ template("drawing_ndk_source_set") {
       "$drawing_utils_root/native_pixel_map_manager.cpp",
     ]
 
-    if (is_arkui_x) {
-      defines += [ "CROSS_PLATFORM" ]
-    }
+    defines += [ "CROSS_PLATFORM" ]
     if (ace_enable_gpu) {
       defines += [ "ACE_ENABLE_GPU" ]
     }
@@ -144,10 +142,6 @@ template("drawing_ndk_source_set") {
       deps = []
       cflags = [ "-std=c++17" ]
 
-      if (!is_arkui_x) {
-        deps += [ "$rosen_root/modules/platform:hilog" ]
-      }
-
       external_deps += [ "bounds_checking_function:libsec_static" ]
       defines += [ "MODULE_DRAWING" ]
 
@@ -192,32 +186,5 @@ foreach(item, ace_platforms) {
     } else {
       cflags_cc = []
     }
-  }
-}
-
-if (!is_arkui_x) {
-  ## Build native_drawing_ndk.so
-  ohos_shared_library("native_drawing_ndk") {
-    sanitize = {
-      cfi = true
-      cfi_cross_dso = true
-      cfi_vcall_icall_only = true
-      debug = false
-    }
-    platform = current_os
-    if (platform == "mingw") {
-      platform = "windows"
-    }
-    public_configs = [ ":export_config" ]
-    deps = [ "$drawing_root/drawing_ndk:drawing_ndk_source_$platform" ]
-
-    if (platform == "ohos") {
-      version_script = "$drawing_root/2d_graphics.versionscript"
-      symlink_target_name = [ "libnative_drawing.so" ]
-      innerapi_tags = [ "platformsdk_indirect" ]
-    }
-
-    part_name = "graphic_2d"
-    subsystem_name = "graphic"
   }
 }

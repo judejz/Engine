@@ -83,17 +83,10 @@ ohos_shared_library("ark_interop") {
     "ENABLE_PROFILE",
   ]
 
-  if (is_arkui_x) {
-    deps += [
-      "//third_party/bounds_checking_function:libsec_static",
-      "//third_party/libuv:uv",
-    ]
-  } else {
-    external_deps += [
-      "bounds_checking_function:libsec_static",
-      "libuv:uv",
-    ]
-  }
+  deps += [
+    "//third_party/bounds_checking_function:libsec_static",
+    "//third_party/libuv:uv",
+  ]
 
   if (build_ohos_sdk) {
     defines += [
