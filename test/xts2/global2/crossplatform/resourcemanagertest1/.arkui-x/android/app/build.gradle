@@ -46,7 +46,7 @@ android {
     }
 
     packagingOptions {
-        pickFirst 'lib/arm64-v8a/libarkui_android.so'
+        pickFirst 'lib/arm64-v8a/libkeels_android.so'
     }
 
     sourceSets {

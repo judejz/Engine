@@ -36,7 +36,7 @@ EntryEntryAbilityViewController.h
     #ifndef EntryEntryAbilityViewController_h
     #define EntryEntryAbilityViewController_h
     #import <UIKit/UIKit.h>
-    #import <libarkui_ios/StageViewController.h>
+    #import <libkeels_ios/StageViewController.h>
     @interface EntryEntryAbilityViewController : StageViewController
 
 
@@ -77,7 +77,7 @@ EntryEntryAbilityViewController.h
     ```objective-c
     #import "AppDelegate.h"
     #import "EntryEntryAbilityViewController.h"
-    #import <libarkui_ios/StageApplication.h>
+    #import <libkeels_ios/StageApplication.h>
 
     #define BUNDLE_DIRECTORY @"keels"
     #define BUNDLE_NAME @"com.example.helloworld"
@@ -123,7 +123,7 @@ EntryEntryAbilityViewController.h
 对iOS工程编译时，ACE Tools或DevEco Studio会完成两个步骤：
 * 集成ArkUI-X SDK
 
-  iOS工程集成ArkUI跨平台SDK遵循iOS应用工程集成Framework规则，SDK中Framework(libarkui_ios.xcframework\libhilog.xcframework\libresourcemanager.xcframework)会自动拷贝到工程目frameworks录下，并引入到工程目录。
+  iOS工程集成ArkUI跨平台SDK遵循iOS应用工程集成Framework规则，SDK中Framework(libkeels_ios.xcframework\libhilog.xcframework\libresourcemanager.xcframework)会自动拷贝到工程目frameworks录下，并引入到工程目录。
 * 集成ArkUI-X应用编译产物
 
   ArkUI-X编译产物生成后，自动拷贝到iOS应用工程arkui-x目录下。这里“keels”目录名称是固定的，不能更改；详情参见[ArkUI-X应用工程结构说明](https://gitee.com/keels/docs/blob/master/zh-cn/application-dev/quick-start/package-structure-guide.md)

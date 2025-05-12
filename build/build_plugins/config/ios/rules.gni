@@ -158,8 +158,8 @@ template("ohos_combine_darwin_framework") {
 
   copy("copy_framework_podspec_${_target_name}") {
     visibility = [ ":*" ]
-    sources = [ "//build/build_plugins/config/ios/framework/libarkui_ios.podspec" ]
-    outputs = [ "$_final_frameworks_path/libarkui_ios.podspec" ]
+    sources = [ "//build/build_plugins/config/ios/framework/libkeels_ios.podspec" ]
+    outputs = [ "$_final_frameworks_path/libkeels_ios.podspec" ]
 
     deps = invoker.deps
   }
