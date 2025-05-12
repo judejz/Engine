@@ -1028,9 +1028,7 @@ config("chromium_code") {
   }
 
   configs = [ ":default_warnings" ]
-  if (is_arkui_x) {
-    configs += [ "//build/build_plugins/config:arkui_x_warning" ]
-  }
+  configs += [ "//build/build_plugins/config:arkui_x_warning" ]
 }
 
 # rtti ------------------------------------------------------------------------
