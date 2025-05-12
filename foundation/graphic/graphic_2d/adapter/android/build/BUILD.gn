@@ -58,7 +58,7 @@ ohos_combine_jars("ace_android_adapter_java") {
 
   part_name = "keels"
   subsystem_name = "arkui"
-  jar_path = "${root_out_dir}/arkui_android_adapter.jar"
+  jar_path = "${root_out_dir}/keels_android_adapter.jar"
 }
 
 common_napi_modules = []
