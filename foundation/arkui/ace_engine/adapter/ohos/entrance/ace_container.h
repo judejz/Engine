@@ -551,7 +551,6 @@ public:
     Rosen::AvoidArea GetAvoidAreaByType(Rosen::AvoidAreaType type);
 
     // ArkTSCard
-    void UpdateFormData(const std::string& data);
     void UpdateFormSharedImage(const std::map<std::string, sptr<OHOS::AppExecFwk::FormAshmem>>& imageDataMap);
     void UpdateResource();
 

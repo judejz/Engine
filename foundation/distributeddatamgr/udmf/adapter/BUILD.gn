@@ -167,7 +167,6 @@ config("arkui_x_udmf_napi_config") {
 
 ohos_source_set("arkui_x_uniformtypedescriptor") {
   include_dirs = [
-    "${ability_runtime_cross_platform_path}/frameworks/js/napi/napi_common",
     "${udmf_framework_path}/innerkitsimpl/data",
     "${udmf_root_path}/adapter/framework/innerkitsimpl/client",
   ]
@@ -197,7 +196,6 @@ ohos_source_set("arkui_x_uniformtypedescriptor") {
 
 ohos_source_set("arkui_x_unifieddatachannel") {
   include_dirs = [
-    "${ability_runtime_cross_platform_path}/frameworks/js/napi/napi_common",
     "${udmf_root_path}/adapter/framework/innerkitsimpl/client",
     "${third_party_path}/bounds_checking_function/include",
   ]
@@ -230,7 +228,6 @@ ohos_source_set("arkui_x_unifieddatachannel") {
 
 ohos_source_set("arkui_x_udmf_data_napi") {
   include_dirs = [
-    "${ability_runtime_cross_platform_path}/frameworks/js/napi/napi_common",
     "${ability_runtime_cross_platform_path}/interfaces/inner_api/want",
   ]
 
@@ -245,7 +242,6 @@ ohos_source_set("arkui_x_udmf_data_napi") {
 
   deps = [
     ":arkui_x_udmf_data_inner",
-    "${ability_runtime_cross_platform_path}/frameworks/js/napi/napi_common:napi_common",
     "${ability_runtime_cross_platform_path}/interfaces/inner_api/want:cross_platform_want_params",
     "${arkui_x_c_utils_path}/base:utilsbase",
   ]

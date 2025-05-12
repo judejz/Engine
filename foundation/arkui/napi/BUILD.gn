@@ -202,7 +202,7 @@ ohos_source_set("ace_container_scope_static") {
   part_name = "napi"
 }
 
-group("napi_packages") {
-  deps = [
-  ]
-}
+# group("napi_packages") {
+#   deps = [
+#   ]
+# }

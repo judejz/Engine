@@ -19,7 +19,6 @@ config("abilitykit_native_config") {
     "//base/global/resource_management/interfaces/inner_api/include",
     "//foundation/appframework/window_manager/interfaces/innerkits/wm",
     "//foundation/appframework/window_manager/interfaces/kits/cj/window_runtime",
-    "//foundation/appframework/window_manager/interfaces/kits/napi/window_runtime/window_stage_napi",
     "//foundation/arkui/napi/interfaces/inner_api/cjffi/native",
     "//foundation/graphic/graphic_2d/interfaces/inner_api/wmclient",
     "${ability_runtime_cross_platform_path}/interfaces/inner_api/ability_manager",
@@ -53,7 +52,6 @@ template("ability_runtime_abilitykit_native") {
       ":abilitykit_native_config",
       "${ability_runtime_cross_platform_path}/interfaces/inner_api/bundle:bundle_parser_config",
       "${ability_runtime_cross_platform_path}/interfaces/inner_api/hilog:ability_cross_platform_hilog_config",
-      "${ability_runtime_cross_platform_path}/frameworks/js/napi/napi_common:napi_common_public_config",
     ]
 
     defines = []
@@ -80,12 +78,9 @@ template("ability_runtime_abilitykit_native") {
 
     deps = [
       "${ability_runtime_cross_platform_path}/cj_environment/frameworks/cj_environment:cj_environment_source_set",
-      "${ability_runtime_cross_platform_path}/frameworks/js/napi/napi_common:napi_common",
       "${ability_runtime_cross_platform_path}/interfaces/inner_api/jsruntime:cross_platform_jsruntime",
       "//foundation/appframework/window_manager/wm:wm",
       "//foundation/arkui/napi:ace_napi",
-      "//foundation/graphic/graphic_2d/interfaces/kits/napi/graphic/color_manager:color_space_object_convertor",
-      "//foundation/graphic/graphic_2d/interfaces/kits/napi/graphic/color_manager:colorspacemanager_napi",
     ]
 
     if (target_os == "android") {
