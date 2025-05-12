@@ -103,7 +103,7 @@
         },
 	    {
             "install_dir": "keels/engine/lib/arkui/arch_type",
-            "module_label": "//foundation/arkui/ace_engine/adapter/android/build:libarkui_android",
+            "module_label": "//foundation/arkui/ace_engine/adapter/android/build:libkeels_android",
             "target_os": [
                 "linux",
                 "windows",
@@ -833,8 +833,8 @@
     ],
     "ios": [
         {
-            "install_dir": "keels/engine/framework/arkui/arch_type/libarkui_ios.framework",
-            "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libarkui_ios",
+            "install_dir": "keels/engine/framework/arkui/arch_type/libkeels_ios.framework",
+            "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libkeels_ios",
             "target_os": [
                 "darwin"
              ]
@@ -847,42 +847,42 @@
             ]
         },
         {
-            "install_dir": "keels/engine/framework/arkui/arch_type/libarkui_ios.framework/Headers/include",
+            "install_dir": "keels/engine/framework/arkui/arch_type/libkeels_ios.framework/Headers/include",
             "module_label": "//interface/sdk:node_header",
             "target_os": [
                 "darwin"
             ]
         },
         {
-            "install_dir": "keels/engine/framework/arkui/arch_type/libarkui_ios.framework/Headers/include",
+            "install_dir": "keels/engine/framework/arkui/arch_type/libkeels_ios.framework/Headers/include",
             "module_label": "//interface/sdk:libuv_header",
             "target_os": [
                 "darwin"
             ]
         },
         {
-            "install_dir": "keels/engine/framework/arkui/arch_type/libarkui_ios.framework/Headers/include/uv",
+            "install_dir": "keels/engine/framework/arkui/arch_type/libkeels_ios.framework/Headers/include/uv",
             "module_label": "//interface/sdk:libuv_uv_header",
             "target_os": [
                 "darwin"
             ]
         },
         {
-            "install_dir": "keels/engine/framework/arkui/arch_type/libarkui_ios.framework/Headers/include/napi",
+            "install_dir": "keels/engine/framework/arkui/arch_type/libkeels_ios.framework/Headers/include/napi",
             "module_label": "//interface/sdk:napi_header",
             "target_os": [
                 "darwin"
             ]
         },
         {
-            "install_dir": "keels/engine/framework/arkui/arch_type/libarkui_ios.framework/Headers/include",
+            "install_dir": "keels/engine/framework/arkui/arch_type/libkeels_ios.framework/Headers/include",
             "module_label": "//interface/sdk:plugin_utils_header",
             "target_os": [
                 "darwin"
             ]
         },
         {
-            "install_dir": "keels/engine/framework/arkui/arch_type/libarkui_ios.framework/Headers/include/ace/xcomponent",
+            "install_dir": "keels/engine/framework/arkui/arch_type/libkeels_ios.framework/Headers/include/ace/xcomponent",
             "module_label": "//interface/sdk:ace_xcomponent_header",
             "target_os": [
                 "darwin"
@@ -896,22 +896,22 @@
              ]
         },
         {
-            "install_dir": "keels/plugins/api/framework/arch_type/libarkui_componentsnapshot.framework",
-            "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libarkui_componentsnapshot",
+            "install_dir": "keels/plugins/api/framework/arch_type/libkeels_componentsnapshot.framework",
+            "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libkeels_componentsnapshot",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "keels/plugins/api/framework/arch_type/libarkui_componentutils.framework",
-            "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libarkui_componentutils",
+            "install_dir": "keels/plugins/api/framework/arch_type/libkeels_componentutils.framework",
+            "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libkeels_componentutils",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "keels/plugins/api/framework/arch_type/libarkui_performancemonitor.framework",
-            "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libarkui_performancemonitor",
+            "install_dir": "keels/plugins/api/framework/arch_type/libkeels_performancemonitor.framework",
+            "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libkeels_performancemonitor",
             "target_os": [
                 "darwin"
              ]
@@ -1099,7 +1099,7 @@
              ]
         },
         {
-            "install_dir": "keels/engine/framework/arkui/arch_type/libarkui_ios.framework/Headers/include/rawfile",
+            "install_dir": "keels/engine/framework/arkui/arch_type/libkeels_ios.framework/Headers/include/rawfile",
             "module_label": "//interface/sdk:plugin_rawfile_header",
             "target_os": [
                 "darwin"
@@ -1113,15 +1113,15 @@
              ]
         },
         {
-            "install_dir": "keels/plugins/api/framework/arch_type/libarkui_node.framework",
-            "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libarkui_node",
+            "install_dir": "keels/plugins/api/framework/arch_type/libkeels_node.framework",
+            "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libkeels_node",
             "target_os": [
                 "darwin"
             ]
         },
         {
-            "install_dir": "keels/plugins/api/framework/arch_type/libarkui_shape.framework",
-            "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libarkui_shape",
+            "install_dir": "keels/plugins/api/framework/arch_type/libkeels_shape.framework",
+            "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libkeels_shape",
             "target_os": [
                 "darwin"
             ]
@@ -1246,8 +1246,8 @@
              ]
         },
         {
-            "install_dir": "keels/plugins/api/framework/arch_type/libarkui_drawabledescriptor.framework",
-            "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libarkui_drawabledescriptor",
+            "install_dir": "keels/plugins/api/framework/arch_type/libkeels_drawabledescriptor.framework",
+            "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libkeels_drawabledescriptor",
             "target_os": [
                 "darwin"
             ]

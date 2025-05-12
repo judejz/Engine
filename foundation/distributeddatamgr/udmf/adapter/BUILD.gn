@@ -110,7 +110,7 @@ ohos_source_set("keels_udmf_data") {
   sources += keels_public_source
 
   deps = [
-    "${arkui_path}/ace_engine/adapter/${target_os}/build:libarkui_${target_os}",
+    "${arkui_path}/ace_engine/adapter/${target_os}/build:libkeels_${target_os}",
     "${keels_c_utils_path}/base:utilsbase",
     "${keels_hilog_path}/interfaces/native/innerkits:libhilog_${target_os}",
     "${third_party_path}/cJSON:cjson_static",

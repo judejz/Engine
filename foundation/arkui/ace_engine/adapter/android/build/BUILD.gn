@@ -23,7 +23,7 @@ import("//plugins/plugin_lib.gni")
 import("config.gni")
 
 # libace target
-ohos_shared_library("libarkui_android") {
+ohos_shared_library("libkeels_android") {
   deps = [
     "$ace_root/build:libace_static_android",
     "$ace_root/frameworks/bridge/cj_frontend:cj_frontend_source_set_android",
@@ -34,7 +34,7 @@ ohos_shared_library("libarkui_android") {
   ]
   public_configs = [ "//foundation/arkui/napi:ace_napi_config" ]
 
-  version_script = "libarkui_android.map"
+  version_script = "libkeels_android.map"
   part_name = "keels"
   subsystem_name = "arkui"
 }
@@ -120,7 +120,7 @@ foreach(module, keels_components) {
 group("ace_packages") {
   deps = [
     ":ace_android_adapter_java",
-    ":libarkui_android",
+    ":libkeels_android",
   ]
 
   # include ark_js debugger shared library
