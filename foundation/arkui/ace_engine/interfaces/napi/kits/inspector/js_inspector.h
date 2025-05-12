@@ -20,7 +20,6 @@
 #include "napi/native_node_api.h"
 
 #include "bridge/common/utils/engine_helper.h"
-#include "bridge/js_frontend/engine/common/js_engine.h"
 
 namespace OHOS::Ace::Napi { // namespace
 using namespace OHOS::Ace::Framework;
@@ -51,15 +50,10 @@ public:
     std::string componentId_;
     std::list<napi_ref> cbLayoutList_;
     std::list<napi_ref> cbDrawList_;
-    void SetEngine(const RefPtr<Framework::JsEngine>& engine)
-    {
-        weakEngine_ = engine;
-    }
 
 private:
     void FunctionOn(napi_env& env, napi_value result, const char* funName);
     void FunctionOff(napi_env& env, napi_value result, const char* funName);
-    WeakPtr<Framework::JsEngine> weakEngine_;
 };
 } // namespace OHOS::Ace::Napi
 #endif

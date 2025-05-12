@@ -21,7 +21,6 @@
 
 #include "base/utils/macros.h"
 #include "base/utils/singleton.h"
-#include "bridge/js_frontend/engine/common/js_engine_loader.h"
 #include "core/common/plugin_utils.h"
 #include "core/components/plugin/plugin_sub_container.h"
 namespace OHOS::Ace {
@@ -40,15 +39,6 @@ public:
     RefPtr<PluginSubContainer> MatchPluginSubContainerWithPluginId(int64_t pluginId, const std::string& pluginKey);
     int64_t GetPluginSubContainerId();
     int32_t GetPluginParentContainerId(int64_t pluginId);
-    void SetJsEngineLoader(Framework::JsEngineLoader* jsEngineLoader)
-    {
-        jsEngineLoader_ = jsEngineLoader;
-    }
-
-    Framework::JsEngineLoader* GetJsEngineLoader()
-    {
-        return jsEngineLoader_;
-    }
 
     void SetAceAbility(void* aceAbility, const std::shared_ptr<PluginUtils>& pluginUtils)
     {
@@ -72,7 +62,6 @@ private:
     std::unordered_map<std::string, RefPtr<PluginSubContainer>> nonmatchedContainerMap_;
     std::mutex parentContainerMutex_;
     std::unordered_map<int64_t, int32_t> parentContainerMap_;
-    Framework::JsEngineLoader* jsEngineLoader_ = nullptr;
     void* aceAbility_ = nullptr;
     std::shared_ptr<PluginUtils> pluginUtils_;
 };

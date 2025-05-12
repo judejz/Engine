@@ -32,11 +32,6 @@
 #include "core/components_ng/event/gesture_event_hub.h"
 #include "core/event/touch_event.h"
 #include "core/pipeline_ng/pipeline_context.h"
-#ifdef NG_BUILD
-#include "bridge/declarative_frontend/ng/declarative_frontend_ng.h"
-#else
-#include "bridge/declarative_frontend/declarative_frontend.h"
-#endif
 #include "platformview_event_hub.h"
 
 namespace OHOS::Ace::NG {
@@ -399,15 +394,6 @@ void PlatformViewPattern::PlatformViewDispatchTouchEvent(const TouchLocationInfo
 void PlatformViewPattern::FireExternalEvent(
     RefPtr<NG::PipelineContext> context, const std::string& componentId, const uint32_t nodeId, const bool isDestroy)
 {
-    CHECK_NULL_VOID(context);
-#ifdef NG_BUILD
-    auto frontEnd = AceType::DynamicCast<DeclarativeFrontendNG>(context->GetFrontend());
-#else
-    auto frontEnd = AceType::DynamicCast<DeclarativeFrontend>(context->GetFrontend());
-#endif
-    CHECK_NULL_VOID(frontEnd);
-    auto jsEngine = frontEnd->GetJsEngine();
-    jsEngine->FireExternalEvent(componentId, nodeId, isDestroy);
 }
 
 ExternalEvent PlatformViewPattern::CreateExternalEvent()

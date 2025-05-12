@@ -29,7 +29,6 @@
 #include "core/components_ng/base/frame_node.h"
 #include "frameworks/bridge/common/manifest/manifest_parser.h"
 #include "interfaces/inner_api/ace/constants.h"
-#include "bridge/js_frontend/frontend_delegate.h"
 
 namespace OHOS::Ace::NG {
 

@@ -1196,31 +1196,17 @@ void SubwindowOhos::ShowToastForAbility(const NG::ToastInfo& toastInfo)
     TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "show toast for ability enter, containerId : %{public}d", childContainerId_);
     SetIsToastWindow(
         toastInfo.showMode == NG::ToastShowMode::TOP_MOST || toastInfo.showMode == NG::ToastShowMode::SYSTEM_TOP_MOST);
-    auto aceContainer = Platform::AceContainer::GetContainer(childContainerId_);
-    if (!aceContainer) {
-        TAG_LOGE(AceLogTag::ACE_SUB_WINDOW, "get container failed, child containerId : %{public}d", childContainerId_);
+
+    RefPtr<Framework::FrontendDelegate> delegate;
+    auto frontend = AceType::DynamicCast<DeclarativeFrontend>(aceContainer->GetFrontend());
+    CHECK_NULL_VOID(frontend);
+    delegate = frontend->GetDelegate();
+    if (!delegate) {
+        TAG_LOGE(AceLogTag::ACE_SUB_WINDOW, "get engine failed, containerId : %{public}d",
+            aceContainer->GetInstanceId());
         return;
     }
 
-    auto engine = EngineHelper::GetEngine(aceContainer->GetInstanceId());
-    RefPtr<Framework::FrontendDelegate> delegate;
-    if (!engine) {
-        auto frontend = AceType::DynamicCast<DeclarativeFrontend>(aceContainer->GetFrontend());
-        CHECK_NULL_VOID(frontend);
-        delegate = frontend->GetDelegate();
-        if (!delegate) {
-            TAG_LOGE(AceLogTag::ACE_SUB_WINDOW, "get engine failed, containerId : %{public}d",
-                aceContainer->GetInstanceId());
-            return;
-        }
-    } else {
-        delegate = engine->GetFrontend();
-        if (!delegate) {
-            TAG_LOGE(AceLogTag::ACE_SUB_WINDOW, "get frontend failed, child containerId : %{public}d",
-                childContainerId_);
-            return;
-        }
-    }
     ContainerScope scope(childContainerId_);
     auto parentContainer = Platform::AceContainer::GetContainer(parentContainerId_);
     CHECK_NULL_VOID(parentContainer);
@@ -1316,14 +1302,6 @@ void SubwindowOhos::ShowDialogForAbility(const std::string& title, const std::st
         TAG_LOGW(AceLogTag::ACE_SUB_WINDOW, "get container failed, child containerId : %{public}d", childContainerId_);
         return;
     }
-
-    auto engine = EngineHelper::GetEngine(aceContainer->GetInstanceId());
-    auto delegate = engine->GetFrontend();
-    if (!delegate) {
-        TAG_LOGW(AceLogTag::ACE_SUB_WINDOW, "get frontend failed, child containerId : %{public}d", childContainerId_);
-        return;
-    }
-    delegate->ShowDialog(title, message, buttons, autoCancel, std::move(callback), callbacks);
 }
 
 void SubwindowOhos::ShowDialogForService(const std::string& title, const std::string& message,
@@ -1384,14 +1362,6 @@ void SubwindowOhos::ShowDialogForAbility(const PromptDialogAttr& dialogAttr, con
         TAG_LOGW(AceLogTag::ACE_SUB_WINDOW, "get ace container failed");
         return;
     }
-
-    auto engine = EngineHelper::GetEngine(aceContainer->GetInstanceId());
-    auto delegate = engine->GetFrontend();
-    if (!delegate) {
-        TAG_LOGW(AceLogTag::ACE_SUB_WINDOW, "get frontend failed");
-        return;
-    }
-    delegate->ShowDialog(dialogAttr, buttons, std::move(callback), callbacks);
 }
 
 void SubwindowOhos::ShowDialogForService(const PromptDialogAttr& dialogAttr, const std::vector<ButtonInfo>& buttons,
@@ -1464,20 +1434,6 @@ void SubwindowOhos::OpenCustomDialogForAbility(
     const PromptDialogAttr& dialogAttr, std::function<void(int32_t)>&& callback)
 {
     SubwindowManager::GetInstance()->SetCurrentSubwindow(AceType::Claim(this));
-
-    auto aceContainer = Platform::AceContainer::GetContainer(childContainerId_);
-    if (!aceContainer) {
-        TAG_LOGW(
-            AceLogTag::ACE_SUB_WINDOW, "open dialog fail, the container %{public}d can not find", childContainerId_);
-        return;
-    }
-
-    auto engine = EngineHelper::GetEngine(aceContainer->GetInstanceId());
-    auto delegate = engine->GetFrontend();
-    if (!delegate) {
-        return;
-    }
-    delegate->OpenCustomDialog(dialogAttr, std::move(callback));
 }
 
 void SubwindowOhos::OpenCustomDialogForService(
@@ -1526,20 +1482,6 @@ void SubwindowOhos::ShowActionMenuForAbility(
 {
     TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "show action menu for ability enter");
     SubwindowManager::GetInstance()->SetCurrentSubwindow(AceType::Claim(this));
-
-    auto aceContainer = Platform::AceContainer::GetContainer(childContainerId_);
-    if (!aceContainer) {
-        TAG_LOGW(AceLogTag::ACE_SUB_WINDOW, "get container failed");
-        return;
-    }
-
-    auto engine = EngineHelper::GetEngine(aceContainer->GetInstanceId());
-    auto delegate = engine->GetFrontend();
-    if (!delegate) {
-        TAG_LOGW(AceLogTag::ACE_SUB_WINDOW, "get frontend failed");
-        return;
-    }
-    delegate->ShowActionMenu(title, button, std::move(callback));
 }
 
 void SubwindowOhos::ShowActionMenuForService(

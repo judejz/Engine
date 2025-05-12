@@ -55,13 +55,10 @@
 #include "core/pipeline/base/element.h"
 #include "core/pipeline_ng/pipeline_context.h"
 #ifdef NG_BUILD
-#include "frameworks/bridge/declarative_frontend/ng/declarative_frontend_ng.h"
 #else
 #include "frameworks/bridge/declarative_frontend/declarative_frontend.h"
 #endif
 #include "frameworks/bridge/common/utils/engine_helper.h"
-#include "frameworks/bridge/js_frontend/engine/common/js_engine_loader.h"
-#include "frameworks/bridge/js_frontend/js_frontend.h"
 
 namespace OHOS::Ace::Platform {
 namespace {
@@ -120,11 +117,7 @@ AceContainerSG::AceContainerSG(int32_t instanceId, FrontendType type,
     if (!isSubContainer_) {
         auto taskExecutorImpl = Referenced::MakeRefPtr<TaskExecutorImpl>();
         taskExecutorImpl->InitPlatformThread(useCurrentEventRunner_, useStageModel_);
-        if (type_ == FrontendType::DECLARATIVE_JS) {
-            GetSettings().useUIAsJSThread = true;
-        } else {
-            taskExecutorImpl->InitJsThread();
-        }
+        taskExecutorImpl->InitJsThread();
         taskExecutor_ = taskExecutorImpl;
     }
     platformEventCallback_ = std::move(callback);
@@ -180,8 +173,6 @@ void AceContainerSG::Destroy()
         if (GetSettings().usePlatformAsUIThread && GetSettings().useUIAsJSThread) {
             jsTask();
             LOGI("AceContainerSG::Destroy frontend end");
-        } else {
-            taskExecutor_->PostTask(jsTask, TaskExecutor::TaskType::JS, "ArkUI-XAceContainerSGDestroyFrontend");
         }
     }
     // Clear the data of this container
@@ -194,25 +185,7 @@ void AceContainerSG::Destroy()
 
 void AceContainerSG::InitializeFrontend()
 {
-    if (type_ == FrontendType::DECLARATIVE_JS) {
-        if (isSubContainer_) {
-            auto container = GetContainer(parentId_);
-            CHECK_NULL_VOID(container);
-            frontend_ = container->GetFrontend();
-            return;
-        }
-
-#ifdef NG_BUILD
-        frontend_ = AceType::MakeRefPtr<DeclarativeFrontendNG>();
-        auto declarativeFrontend = AceType::DynamicCast<DeclarativeFrontendNG>(frontend_);
-#else
-        frontend_ = AceType::MakeRefPtr<DeclarativeFrontend>();
-        auto declarativeFrontend = AceType::DynamicCast<DeclarativeFrontend>(frontend_);
-#endif
-        declarativeFrontend->SetPageProfile(pageProfile_);
-        declarativeFrontend->SetNeedDebugBreakPoint(AceApplicationInfo::GetInstance().IsNeedDebugBreakPoint());
-        declarativeFrontend->SetDebugVersion(AceApplicationInfo::GetInstance().IsDebugVersion());
-    } else if (type_ == FrontendType::DECLARATIVE_CJ) {
+    if (type_ == FrontendType::DECLARATIVE_CJ) {
         LOGI("Initialize cj Frontend");
         if (!isSubContainer_) {
             auto cjFrontend = CJUtils::LoadCjFrontend(useNewPipeline_, useStageModel_);
@@ -616,14 +589,6 @@ void AceContainerSG::AttachView(
         InitializeFrontend();
         auto front = GetFrontend();
         if (front) {
-#ifdef NG_BUILD
-            auto jsFront = AceType::DynamicCast<DeclarativeFrontendNG>(front);
-#else
-            auto jsFront = AceType::DynamicCast<DeclarativeFrontend>(front);
-#endif
-            if (type_ == FrontendType::DECLARATIVE_JS) {
-                jsFront->SetInstanceName(GetInstanceName());
-            }
             front->UpdateState(Frontend::State::ON_CREATE);
             front->SetJsMessageDispatcher(AceType::Claim(this));
         }
@@ -650,11 +615,6 @@ void AceContainerSG::AttachView(
     aceView_->Launch();
     if (!isSubContainer_) {
         frontend_->AttachPipelineContext(pipelineContext_);
-    } else {
-        auto declarativeFrontend = AceType::DynamicCast<DeclarativeFrontendNG>(frontend_);
-        if (declarativeFrontend) {
-            declarativeFrontend->AttachSubPipelineContext(pipelineContext_);
-        }
     }
 }
 
@@ -843,15 +803,6 @@ void AceContainerSG::TriggerGarbageCollection()
     ContainerScope scope(instanceId_);
     taskExecutor_->PostTask(
         [] { PurgeMallocCache(); }, TaskExecutor::TaskType::UI, "ArkUI-XAceContainerSGTriggerGarbageCollectionUI");
-    taskExecutor_->PostTask(
-        [frontend = WeakPtr<Frontend>(frontend_)]() {
-            auto frontendRef = frontend.Upgrade();
-            if (frontendRef) {
-                frontendRef->TriggerGarbageCollection();
-            }
-            PurgeMallocCache();
-        },
-        TaskExecutor::TaskType::JS, "ArkUI-XAceContainerSGTriggerGarbageCollectionJS");
 }
 
 void AceContainerSG::NotifyFontNodes()
@@ -1059,14 +1010,11 @@ void AceContainerSG::DestroyContainer(int32_t instanceId, const std::function<vo
     if (taskExecutor) {
         taskExecutor->PostSyncTask([] { LOGI("Wait UI thread..."); }, TaskExecutor::TaskType::UI,
             "ArkUI-XAceContainerSGDestroyContainerWaitUI");
-        taskExecutor->PostSyncTask([] { LOGI("Wait JS thread..."); }, TaskExecutor::TaskType::JS,
-            "ArkUI-XAceContainerSGDestroyContainerWaitJS");
     }
     container->DestroyView(); // Stop all threads(ui,gpu,io) for current ability.
     auto removeContainerTask = [instanceId, destroyCallback] {
         LOGI("Remove on Platform thread...");
         JniRegistry::ReleaseInstance(instanceId);
-        EngineHelper::RemoveEngine(instanceId);
         AceEngine::Get().RemoveContainer(instanceId);
         if (destroyCallback) {
             destroyCallback();

@@ -31,7 +31,6 @@
 #include "base/utils/utils.h"
 #include "bridge/common/utils/engine_helper.h"
 #include "bridge/common/utils/utils.h"
-#include "bridge/js_frontend/engine/common/js_engine.h"
 #include "core/common/udmf/unified_data.h"
 
 const std::string UNIFIED_KEY_SCHEMA = "udmf://";

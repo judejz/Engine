@@ -46,7 +46,6 @@
 #include "core/common/container_scope.h"
 #include "core/event/touch_event.h"
 #include "core/image/image_file_cache.h"
-#include "frameworks/bridge/declarative_frontend/ng/declarative_frontend_ng.h"
 
 namespace OHOS::Ace::Platform {
 namespace {
@@ -220,11 +219,6 @@ napi_value UIContentImpl::GetUINapiContext()
     ContainerScope scope(instanceId_);
     auto frontend = container->GetFrontend();
     CHECK_NULL_RETURN(frontend, nullptr);
-    if (frontend->GetType() == FrontendType::DECLARATIVE_JS) {
-        auto declarativeFrontend = AceType::DynamicCast<DeclarativeFrontendNG>(frontend);
-        CHECK_NULL_RETURN(declarativeFrontend, nullptr);
-        return declarativeFrontend->GetContextValue();
-    }
 
     return nullptr;
 }

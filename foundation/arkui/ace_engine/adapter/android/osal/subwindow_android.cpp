@@ -612,10 +612,6 @@ void SubwindowAndroid::ShowToast(const NG::ToastInfo& toastInfo)
 
     auto aceContainer = Platform::AceContainerSG::GetContainer(parentContainerId_);
     CHECK_NULL_VOID(aceContainer);
-    auto engine = EngineHelper::GetEngine(aceContainer->GetInstanceId());
-    CHECK_NULL_VOID(engine);
-    auto delegate = engine->GetFrontend();
-    CHECK_NULL_VOID(delegate);
 
     ContainerScope scope(childContainerId_);
     auto parentContainer = Platform::AceContainerSG::GetContainer(parentContainerId_);
@@ -626,7 +622,6 @@ void SubwindowAndroid::ShowToast(const NG::ToastInfo& toastInfo)
         window_->SetTouchable(false);
         window_->SetFullScreen(true);
     }
-    delegate->ShowToast(toastInfo);
 }
 
 void SubwindowAndroid::ClearToast()

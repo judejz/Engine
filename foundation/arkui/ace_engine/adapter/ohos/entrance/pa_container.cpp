@@ -18,7 +18,6 @@
 #include "adapter/ohos/entrance/ace_application_info.h"
 #include "adapter/ohos/entrance/file_asset_provider_impl.h"
 #include "adapter/ohos/entrance/hap_asset_provider_impl.h"
-#include "adapter/ohos/entrance/pa_engine/engine/common/js_backend_engine_loader.h"
 #include "adapter/ohos/entrance/pa_engine/pa_backend.h"
 #include "base/log/ace_trace.h"
 #include "base/log/event_report.h"
@@ -52,29 +51,7 @@ PaContainer::PaContainer(int32_t instanceId, void* paAbility, const PaContainerO
     type_ = options.type;
     hapPath_ = options.hapPath;
     workerPath_ =  options.workerPath;
-    InitializeBackend(options.language);
     platformEventCallback_ = std::move(callback);
-}
-
-void PaContainer::InitializeBackend(SrcLanguage language)
-{
-    // create backend
-    backend_ = Backend::Create();
-    auto paBackend = AceType::DynamicCast<PaBackend>(backend_);
-    CHECK_NULL_VOID(paBackend);
-
-    // set JS engine, init in JS thread
-    auto& loader = JsBackendEngineLoader::Get(GetPaEngineSharedLibrary());
-    auto jsEngine = loader.CreateJsBackendEngine(instanceId_);
-    jsEngine->AddExtraNativeObject("ability", paAbility_);
-    jsEngine->SetNeedDebugBreakPoint(AceApplicationInfo::GetInstance().IsNeedDebugBreakPoint());
-    jsEngine->SetDebugVersion(AceApplicationInfo::GetInstance().IsDebugVersion());
-    jsEngine->SetHapPath(hapPath_);
-    jsEngine->SetWorkerPath(workerPath_);
-    paBackend->SetJsEngine(jsEngine);
-
-    ACE_DCHECK(backend_);
-    backend_->Initialize(type_, language);
 }
 
 RefPtr<PaContainer> PaContainer::GetContainer(int32_t instanceId)

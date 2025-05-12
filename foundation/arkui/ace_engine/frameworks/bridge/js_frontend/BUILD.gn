@@ -24,21 +24,10 @@ template("js_frontend") {
     configs = [ "$ace_root:ace_config" ]
 
     sources = [
-      "engine/common/base_animation_bridge.cpp",
-      "engine/common/js_api_perf.cpp",
       "engine/common/js_constants.cpp",
       "frontend_delegate.cpp",
       "frontend_delegate_impl.cpp",
-      "js_ace_page.cpp",
-      "js_command.cpp",
-      "js_frontend.cpp",
     ]
-
-    # if not build-in js engine, should use engine loader to load so
-    if (!defined(config.use_build_in_js_engine) ||
-        !config.use_build_in_js_engine) {
-      sources += [ "engine/common/js_engine_loader.cpp" ]
-    }
 
     deps = [ "$ace_root/frameworks/core/components/theme:build_theme_code" ]
     if (use_hilog) {

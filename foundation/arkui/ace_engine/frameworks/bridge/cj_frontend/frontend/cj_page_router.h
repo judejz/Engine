@@ -19,7 +19,7 @@
 #include <mutex>
 
 #include "base/utils/base_id.h"
-#include "bridge/js_frontend/js_ace_page.h"
+#include "bridge/js_frontend/frontend_delegate.h"
 #include "bridge/cj_frontend/frontend/cj_page_router_abstract.h"
 
 namespace OHOS::Ace::Framework {
@@ -37,10 +37,6 @@ public:
     void GetState(int32_t& index, std::string& name, std::string& path) override;
     std::string GetParams() const override;
     std::string GetCurrentPageUrl() override;
-    RefPtr<JsAcePage> GetLoadingPage()
-    {
-        return loadingPage_;
-    }
     void FlushReload() override
     {
         LOGE("not support in old pipeline");
@@ -57,9 +53,6 @@ protected:
     void PopPage(const std::string& params, bool needShowNext, bool needTransition) override;
     void PopPageToIndex(int32_t index, const std::string& params, bool needShowNext, bool needTransition) override;
 
-    void FlushPage(const RefPtr<JsAcePage>& page, const std::string& url);
-    void OnPageReady(const RefPtr<JsAcePage>& page, const std::string& url, bool needHideLast);
-    void OnPageUpdate(const RefPtr<JsAcePage>& page, bool directExecute);
     bool OnPopPage(bool needShowNext, bool needTransition);
     void OnPopSuccess();
     void SetCurrentPage();
@@ -67,22 +60,9 @@ protected:
     bool OnCleanPageStack();
 
 private:
-    void PushLoadingPage(const RefPtr<JsAcePage>& page);
-    RefPtr<JsAcePage> GetTopPage() const
-    {
-        if (pageRouterStack_.empty()) {
-            LOGE("fail to get current page node due to page is null");
-            return nullptr;
-        }
-        return pageRouterStack_.back();
-    }
-
     void PostTask(std::function<void()> callback, bool isUI = true);
-    void OnPrePageChange(const RefPtr<JsAcePage>&);
 
     BaseId::IdType lastTransitionListener_ = 0;
-    std::list<RefPtr<JsAcePage>> pageRouterStack_;
-    RefPtr<JsAcePage> loadingPage_;
 
     ACE_DISALLOW_COPY_AND_MOVE(CJPageRouter);
 };

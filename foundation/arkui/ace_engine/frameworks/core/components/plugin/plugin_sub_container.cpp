@@ -17,7 +17,6 @@
 
 #include "adapter/ohos/entrance/ace_application_info.h"
 #include "bridge/common/utils/engine_helper.h"
-#include "bridge/js_frontend/engine/common/js_engine_loader.h"
 #include "core/common/ace_engine.h"
 #include "core/common/asset_manager_impl.h"
 #include "core/common/container_scope.h"
@@ -67,33 +66,6 @@ void PluginSubContainer::Initialize()
     if (!container) {
         return;
     }
-
-    // set JS engine，init in JS thread
-    auto loader = PluginManager::GetInstance().GetJsEngineLoader();
-    if (!loader) {
-        loader = &Framework::JsEngineLoader::GetDeclarative(GetDeclarativeSharedLibrary());
-        PluginManager::GetInstance().SetJsEngineLoader(loader);
-    }
-
-    RefPtr<Framework::JsEngine> jsEngine;
-    if (container->GetSettings().usingSharedRuntime) {
-        jsEngine = loader->CreateJsEngineUsingSharedRuntime(instanceId_, container->GetSharedRuntime());
-    } else {
-        jsEngine = loader->CreateJsEngine(instanceId_);
-    }
-    if (!jsEngine) {
-        return;
-    }
-    if (!PluginManager::GetInstance().GetAceAbility()) {
-        jsEngine->AddExtraNativeObject("ability", PluginManager::GetInstance().GetAceAbility());
-    }
-
-    frontend_->SetNeedDebugBreakPoint(AceApplicationInfo::GetInstance().IsNeedDebugBreakPoint());
-    frontend_->SetDebugVersion(AceApplicationInfo::GetInstance().IsDebugVersion());
-    jsEngine->SetForceUpdate(true);
-    EngineHelper::AddEngine(instanceId_, jsEngine);
-    frontend_->SetJsEngine(jsEngine);
-    frontend_->Initialize(FrontendType::JS_PLUGIN, taskExecutor_);
 }
 
 void PluginSubContainer::Destroy()

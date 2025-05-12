@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-#include "bridge/plugin_frontend/plugin_frontend_delegate.h"
+// #include "bridge/plugin_frontend/plugin_frontend_delegate.h"
 
 namespace OHOS::Ace::Framework {
 PluginFrontendDelegate::PluginFrontendDelegate(const RefPtr<TaskExecutor>& taskExecutor,
@@ -98,10 +98,6 @@ void PluginFrontendDelegate::TransferJsEventData(int32_t callbackId, int32_t cod
 void PluginFrontendDelegate::LoadPluginJsCode(std::string&& jsCode) const {}
 
 void PluginFrontendDelegate::LoadPluginJsByteCode(std::vector<uint8_t>&& jsCode, std::vector<int32_t>&& jsCodeLen) const
-{}
-
-void PluginFrontendDelegate::NotifyAppStorage(
-    const WeakPtr<Framework::JsEngine>& jsEngineWeak, const std::string& key, const std::string& value)
 {}
 
 void PluginFrontendDelegate::OnSuspended() {}

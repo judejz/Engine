@@ -24,7 +24,7 @@
 #include "base/utils/macros.h"
 #include "core/pipeline/base/composed_element.h"
 #include "core/pipeline/pipeline_base.h"
-#include "frameworks/bridge/js_frontend/js_ace_page.h"
+#include "frameworks/bridge/js_frontend/engine/common/js_constants.h"
 
 namespace OHOS::Ace::Framework {
 
@@ -53,7 +53,6 @@ public:
     virtual void RegisterSubWindowInteractionOperation(int windowId);
     virtual void SetPipelineContext(const RefPtr<PipelineBase>& context);
     void AddSubPipelineContext(const RefPtr<PipelineBase>& context);
-    void SetRunningPage(const RefPtr<JsAcePage>& page);
     std::string GetNodeChildIds(const RefPtr<AccessibilityNode>& node);
     void AddNodeWithId(const std::string& key, const RefPtr<AccessibilityNode>& node);
     void AddNodeWithTarget(const std::string& key, const RefPtr<AccessibilityNode>& node);
@@ -170,7 +169,6 @@ protected:
     std::unordered_map<NodeId, std::list<VisibleCallbackInfo>> visibleChangeNodes_;
     WeakPtr<PipelineBase> context_;
     std::list<WeakPtr<PipelineBase>> subContexts_;
-    WeakPtr<JsAcePage> indexPage_;
     int32_t rootNodeId_ = -1;
     Offset cardOffset_;
     int32_t cardId_ = 0;

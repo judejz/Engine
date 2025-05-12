@@ -22,7 +22,6 @@
 #include "base/memory/referenced.h"
 #include "frameworks/bridge/common/media_query/media_queryer.h"
 #include "frameworks/bridge/js_frontend/frontend_delegate_impl.h"
-#include "frameworks/bridge/js_frontend/js_command.h"
 
 namespace OHOS::Ace::Framework {
 
