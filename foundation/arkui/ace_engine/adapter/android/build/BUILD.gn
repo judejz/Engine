@@ -105,11 +105,11 @@ foreach(module, common_plugin_libs) {
 
 components_modules = []
 
-foreach(module, arkui_x_components) {
+foreach(module, keels_components) {
   sub_name = string_replace(module, "_", "")
   module_name = "$sub_name"
   ohos_shared_library(module_name) {
-    deps = [ "//plugins/component/${module}:arkui_x_components_${module}_source_android" ]
+    deps = [ "//plugins/component/${module}:keels_components_${module}_source_android" ]
     part_name = "arkui_components"
     subsystem_name = "arkui"
   }

@@ -13,7 +13,7 @@
 
 import("//build/ohos/app/app.gni")
 
-template("arkui_x_app") {
+template("keels_app") {
   forward_variables_from(invoker, [ "testonly" ])
 
   _sdk_home = "//out/sdk"
@@ -27,8 +27,8 @@ template("arkui_x_app") {
   }
 
   _project_root_dir = get_path_info("./", "abspath")
-  _arkui_x_app_root = "${_project_root_dir}/.keels"
-  _hap_out_dir = "//${root_build_dir}/arkui_x_app"
+  _keels_app_root = "${_project_root_dir}/.keels"
+  _hap_out_dir = "//${root_build_dir}/keels_app"
 
   _build_ohos_app = "ohos_${target_name}"
 
@@ -48,7 +48,7 @@ template("arkui_x_app") {
     outputs = [ "${target_out_dir}/${target_name}.stamp" ]
     args = [
       "--root-dir",
-      rebase_path(_arkui_x_app_root, root_build_dir),
+      rebase_path(_keels_app_root, root_build_dir),
       "--output-dir",
       rebase_path(_hap_out_dir, root_build_dir),
       "--app-name",
