@@ -27,7 +27,6 @@
 #include "base/geometry/dimension.h"
 #include "base/geometry/size.h"
 #include "bridge/common/utils/engine_helper.h"
-#include "bridge/js_frontend/engine/common/js_engine.h"
 #include "core/components/common/layout/constants.h"
 #include "core/components/common/properties/text_style.h"
 #include "frameworks/base/utils/measure_util.h"

@@ -27,7 +27,6 @@
 #include "core/common/ace_engine.h"
 #include "frameworks/base/log/log.h"
 #include "frameworks/bridge/common/utils/engine_helper.h"
-#include "frameworks/bridge/js_frontend/engine/common/js_engine.h"
 
 namespace OHOS::Ace::Napi {
 const char EN_ALERT_APPROVE[] = "enableAlertBeforeBackPage:ok";

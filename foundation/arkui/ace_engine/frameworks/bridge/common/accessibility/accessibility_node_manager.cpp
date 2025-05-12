@@ -20,6 +20,7 @@
 #include "base/geometry/dimension_offset.h"
 #include "base/log/dump_log.h"
 #include "base/log/event_report.h"
+#include "bridge/common/dom/dom_type.h"
 #include "core/accessibility/js_inspector/inspect_badge.h"
 #include "core/accessibility/js_inspector/inspect_button.h"
 #include "core/accessibility/js_inspector/inspect_camera.h"
@@ -71,6 +72,7 @@
 #include "core/accessibility/js_inspector/inspect_toolbar_item.h"
 #include "core/accessibility/js_inspector/inspect_video.h"
 #include "core/components_v2/inspector/inspector_composed_element.h"
+#include "core/common/container.h"
 
 namespace OHOS::Ace::Framework {
 namespace {
@@ -163,17 +165,6 @@ std::string ConvertStrToPropertyType(const std::string& typeValue)
     return dstStr;
 }
 
-inline int32_t GetRootNodeIdFromPage(const RefPtr<JsAcePage>& page)
-{
-#ifndef NG_BUILD
-    auto domDocument = page ? page->GetDomDocument() : nullptr;
-    if (domDocument) {
-        return domDocument->GetRootNodeId();
-    }
-#endif
-    return -1;
-}
-
 int32_t ConvertToNodeId(int32_t cardAccessibilityId)
 {
     // cardAccessibilityId is integer total ten digits, top five for agp virtualViewId, end five for ace nodeId,
@@ -218,23 +209,6 @@ void AccessibilityNodeManager::SetPipelineContext(const RefPtr<PipelineBase>& co
 void AccessibilityNodeManager::AddSubPipelineContext(const RefPtr<PipelineBase>& context)
 {
     subContexts_.emplace_back(WeakPtr<PipelineBase>(context));
-}
-
-void AccessibilityNodeManager::SetRunningPage(const RefPtr<JsAcePage>& page)
-{
-    indexPage_ = page;
-    // send page change event to barrier free when page change.
-    AccessibilityEvent accessibilityEvent;
-    accessibilityEvent.eventType = PAGE_CHANGE_EVENT;
-    SendAccessibilityAsyncEvent(accessibilityEvent);
-#ifndef NG_BUILD
-    if (GetVersion() == AccessibilityVersion::JS_DECLARATIVE_VERSION) {
-        auto domDocument = page ? page->GetDomDocument() : nullptr;
-        if (domDocument) {
-            SetRootNodeId(domDocument->GetRootNodeId());
-        }
-    }
-#endif
 }
 
 std::string AccessibilityNodeManager::GetNodeChildIds(const RefPtr<AccessibilityNode>& node)
@@ -293,14 +267,6 @@ WeakPtr<ComposedElement> AccessibilityNodeManager::GetComposedElementFromPage(No
     if (isOhosHostCard_) {
         nodeId = ConvertToNodeId(nodeId);
     }
-    auto indexPage = indexPage_.Upgrade();
-    if (nodeId == 0 && indexPage) {
-        auto rootNode = GetRootNodeIdFromPage(indexPage);
-        if (rootNode < 0) {
-            return nullptr;
-        }
-        nodeId = rootNode + ROOT_STACK_BASE;
-    }
 
     const auto itNode = composedElementIdMap_.find(std::to_string(nodeId));
     if (itNode == composedElementIdMap_.end()) {
@@ -313,14 +279,6 @@ RefPtr<AccessibilityNode> AccessibilityNodeManager::GetAccessibilityNodeFromPage
 {
     if (isOhosHostCard_) {
         nodeId = ConvertToNodeId(nodeId);
-    }
-    auto indexPage = indexPage_.Upgrade();
-    if (nodeId == 0 && indexPage) {
-        auto rootNode = GetRootNodeIdFromPage(indexPage);
-        if (rootNode < 0) {
-            return nullptr;
-        }
-        nodeId = rootNode + ROOT_STACK_BASE;
     }
 
     return GetAccessibilityNodeById(nodeId);

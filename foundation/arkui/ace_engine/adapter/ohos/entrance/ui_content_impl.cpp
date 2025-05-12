@@ -97,9 +97,6 @@
 #ifdef PLUGIN_COMPONENT_SUPPORTED
 #include "core/common/plugin_manager.h"
 #endif
-#ifdef NG_BUILD
-#include "frameworks/bridge/declarative_frontend/ng/declarative_frontend_ng.h"
-#endif
 #include "pipeline/rs_node_map.h"
 #include "transaction/rs_transaction_data.h"
 #include "ui/rs_node.h"
@@ -910,15 +907,6 @@ napi_value UIContentImpl::GetUINapiContext()
     napi_value result = nullptr;
     auto frontend = container->GetFrontend();
     CHECK_NULL_RETURN(frontend, result);
-    if (frontend->GetType() == FrontendType::DECLARATIVE_JS) {
-#ifdef NG_BUILD
-        auto declarativeFrontend = AceType::DynamicCast<DeclarativeFrontendNG>(frontend);
-#else
-        auto declarativeFrontend = AceType::DynamicCast<DeclarativeFrontend>(frontend);
-#endif
-        CHECK_NULL_RETURN(declarativeFrontend, result);
-        return declarativeFrontend->GetContextValue();
-    }
 
     return result;
 }

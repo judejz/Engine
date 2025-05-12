@@ -31,7 +31,6 @@ template("declarative_frontend") {
     include_dirs =
         [ "$ace_napi_frameworks/bridge/declarative_frontend/engine/jsi" ]
     sources = [
-      "ng/declarative_frontend_ng.cpp",
       "ng/frontend_delegate_declarative_ng.cpp",
       "ng/page_router_manager.cpp",
     ]

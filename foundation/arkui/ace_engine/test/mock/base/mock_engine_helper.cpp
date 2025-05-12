@@ -16,8 +16,6 @@
 #include "bridge/common/utils/engine_helper.h"
 
 namespace OHOS::Ace {
-std::shared_mutex EngineHelper::mutex_;
-std::unordered_map<int32_t, WeakPtr<Framework::JsEngine>> EngineHelper::engineWeakMap_;
 
 ScopedDelegate::ScopedDelegate(const RefPtr<Framework::FrontendDelegate>& delegate, int32_t id)
     : delegate_(delegate), scope_(new ContainerScope(id))
@@ -27,31 +25,6 @@ ScopedDelegate::~ScopedDelegate()
 {
     delete scope_;
     scope_ = nullptr;
-}
-
-void EngineHelper::AddEngine(int32_t id, WeakPtr<Framework::JsEngine> engine)
-{
-    engineWeakMap_.emplace(id, engine);
-}
-
-RefPtr<Framework::JsEngine> EngineHelper::GetEngine(int32_t id)
-{
-    return nullptr;
-}
-
-void EngineHelper::RemoveEngine(int32_t id)
-{
-    engineWeakMap_.erase(id);
-}
-
-RefPtr<Framework::JsEngine> EngineHelper::GetCurrentEngine()
-{
-    return nullptr;
-}
-
-RefPtr<Framework::JsEngine> EngineHelper::GetCurrentEngineSafely()
-{
-    return nullptr;
 }
 
 ScopedDelegate EngineHelper::GetCurrentDelegate()

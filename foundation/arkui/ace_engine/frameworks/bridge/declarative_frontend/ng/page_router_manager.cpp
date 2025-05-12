@@ -28,7 +28,6 @@
 #include "bridge/common/utils/source_map.h"
 #include "bridge/common/utils/utils.h"
 #include "bridge/declarative_frontend/ng/entry_page_info.h"
-#include "bridge/js_frontend/frontend_delegate.h"
 #include "core/common/container.h"
 #include "core/common/recorder/node_data_cache.h"
 #include "core/common/thread_checker.h"

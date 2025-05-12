@@ -24,8 +24,7 @@ template("plugin_frontend") {
     configs = [ "$ace_root:ace_config" ]
 
     sources = [
-      "plugin_frontend.cpp",
-      "plugin_frontend_delegate.cpp",
+      # "plugin_frontend.cpp",
     ]
 
     deps = [ "$ace_root/frameworks/core/components/theme:build_theme_code" ]

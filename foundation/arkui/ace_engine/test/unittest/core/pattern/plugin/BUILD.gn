@@ -111,9 +111,6 @@ ohos_unittest("plugin_pattern_test_ng") {
     "$ace_root/test/mock/core/render/mock_render_context_creator.cpp",
     "$ace_root/test/mock/core/render/mock_render_surface_creator.cpp",
     "$ace_root/test/unittest/core/pattern/plugin/mock/mock_plugin_component_manager.cpp",
-    "$ace_root/test/unittest/core/pattern/plugin/mock/mock_plugin_frontend.cpp",
-    "$ace_root/test/unittest/core/pattern/plugin/mock/mock_plugin_frontend_delegate.cpp",
-    "$ace_root/test/unittest/core/pattern/plugin/mock/mock_plugin_sub_container.cpp",
     "plugin_node_test_ng.cpp",
     "plugin_pattern_test_ng.cpp",
   ]

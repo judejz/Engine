@@ -26,6 +26,7 @@
 #include "core/common/ace_application_info.h"
 #include "core/common/container.h"
 #include "core/common/thread_checker.h"
+#include "core/components/page/page_target.h"
 #include "core/components_ng/base/view_stack_model.h"
 #include "core/components_ng/pattern/overlay/overlay_manager.h"
 #include "core/components_ng/pattern/stage/page_pattern.h"
@@ -40,6 +41,7 @@ namespace {
 
 const char MANIFEST_JSON[] = "manifest.json";
 const char PAGES_JSON[] = "main_pages.json";
+const char MERGE_SOURCEMAPS_PATH[] = "sourceMaps.map";
 constexpr int32_t TOAST_TIME_MAX = 10000;    // ms
 constexpr int32_t TOAST_TIME_DEFAULT = 1500; // ms
 constexpr int32_t CALLBACK_ERRORCODE_CANCEL = 1;
@@ -169,56 +171,11 @@ void FrontendDelegateDeclarativeNG::AttachSubPipelineContext(const RefPtr<Pipeli
 void FrontendDelegateDeclarativeNG::RunPage(
     const std::string& url, const std::string& params, const std::string& profile, bool isNamedRouter)
 {
-    ACE_SCOPED_TRACE("FrontendDelegateDeclarativeNG::RunPage");
-
-    LOGI("Frontend delegate declarative run page, url=%{public}s", url.c_str());
-    std::string jsonContent;
-    if (GetAssetContent(MANIFEST_JSON, jsonContent)) {
-        manifestParser_->Parse(jsonContent);
-        manifestParser_->Printer();
-    } else if (!profile.empty() && GetAssetContent(profile, jsonContent)) {
-        manifestParser_->Parse(jsonContent);
-    } else if (GetAssetContent(PAGES_JSON, jsonContent)) {
-        manifestParser_->Parse(jsonContent);
-    }
-    std::string mainPagePath;
-    if (!url.empty()) {
-        mainPagePath = manifestParser_->GetRouter()->GetPagePath(url);
-    } else {
-        mainPagePath = manifestParser_->GetRouter()->GetEntry();
-    }
-    taskExecutor_->PostTask(
-        [manifestParser = manifestParser_, delegate = Claim(this),
-            weakPtr = WeakPtr<NG::PageRouterManager>(pageRouterManager_), url, params, isNamedRouter]() {
-            auto pageRouterManager = weakPtr.Upgrade();
-            CHECK_NULL_VOID(pageRouterManager);
-            pageRouterManager->SetManifestParser(manifestParser);
-            if (isNamedRouter) {
-                pageRouterManager->RunPageByNamedRouter(url, params);
-            } else {
-                pageRouterManager->RunPage(url, params);
-            }
-            auto pipeline = delegate->GetPipelineContext();
-            // TODO: get platform version from context, and should stored in AceApplicationInfo.
-            if (manifestParser->GetMinPlatformVersion() > 0) {
-                pipeline->SetMinPlatformVersion(manifestParser->GetMinPlatformVersion());
-            }
-        },
-        TaskExecutor::TaskType::JS, "ArkUIRunPageUrl");
 }
 
 void FrontendDelegateDeclarativeNG::RunPage(
     const std::shared_ptr<std::vector<uint8_t>>& content, const std::string& params, const std::string& profile)
 {
-    ACE_SCOPED_TRACE("FrontendDelegateDeclarativeNG::RunPage %zu", content->size());
-    taskExecutor_->PostTask(
-        [delegate = Claim(this), weakPtr = WeakPtr<NG::PageRouterManager>(pageRouterManager_), content, params]() {
-            auto pageRouterManager = weakPtr.Upgrade();
-            CHECK_NULL_VOID(pageRouterManager);
-            pageRouterManager->RunPage(content, params);
-            auto pipeline = delegate->GetPipelineContext();
-        },
-        TaskExecutor::TaskType::JS, "ArkUIRunPageContent");
 }
 
 void FrontendDelegateDeclarativeNG::OnConfigurationUpdated(const std::string& data)
@@ -229,104 +186,36 @@ void FrontendDelegateDeclarativeNG::OnConfigurationUpdated(const std::string& da
 
 bool FrontendDelegateDeclarativeNG::OnStartContinuation()
 {
-    bool ret = false;
-    taskExecutor_->PostSyncTask(
-        [weak = AceType::WeakClaim(this), &ret] {
-            auto delegate = weak.Upgrade();
-            if (delegate && delegate->onStartContinuationCallBack_) {
-                ret = delegate->onStartContinuationCallBack_();
-            }
-        },
-        TaskExecutor::TaskType::JS, "ArkUIStartContinuation");
-    return ret;
+    return true;
 }
 
 void FrontendDelegateDeclarativeNG::OnCompleteContinuation(int32_t code)
 {
-    taskExecutor_->PostSyncTask(
-        [weak = AceType::WeakClaim(this), code] {
-            auto delegate = weak.Upgrade();
-            if (delegate && delegate->onCompleteContinuationCallBack_) {
-                delegate->onCompleteContinuationCallBack_(code);
-            }
-        },
-        TaskExecutor::TaskType::JS, "ArkUICompleteContinuation");
 }
 
 void FrontendDelegateDeclarativeNG::OnRemoteTerminated()
 {
-    taskExecutor_->PostSyncTask(
-        [weak = AceType::WeakClaim(this)] {
-            auto delegate = weak.Upgrade();
-            if (delegate && delegate->onRemoteTerminatedCallBack_) {
-                delegate->onRemoteTerminatedCallBack_();
-            }
-        },
-        TaskExecutor::TaskType::JS, "ArkUIRemoteTerminated");
 }
 
 void FrontendDelegateDeclarativeNG::OnSaveData(std::string& data)
 {
-    std::string savedData;
-    taskExecutor_->PostSyncTask(
-        [weak = AceType::WeakClaim(this), &savedData] {
-            auto delegate = weak.Upgrade();
-            if (delegate && delegate->onSaveDataCallBack_) {
-                delegate->onSaveDataCallBack_(savedData);
-            }
-        },
-        TaskExecutor::TaskType::JS, "ArkUISaveData");
-    std::string pageUri = GetCurrentPageUrl();
-    data = std::string("{\"url\":\"").append(pageUri).append("\",\"__remoteData\":").append(savedData).append("}");
 }
 
 bool FrontendDelegateDeclarativeNG::OnRestoreData(const std::string& data)
 {
-    bool ret = false;
-    taskExecutor_->PostSyncTask(
-        [weak = AceType::WeakClaim(this), &data, &ret] {
-            auto delegate = weak.Upgrade();
-            if (delegate && delegate->onRestoreDataCallBack_) {
-                ret = delegate->onRestoreDataCallBack_(data);
-            }
-        },
-        TaskExecutor::TaskType::JS, "ArkUIRestoreData");
-    return ret;
+    return false;
 }
 
 void FrontendDelegateDeclarativeNG::OnApplicationDestroy(const std::string& packageName)
 {
-    taskExecutor_->PostSyncTask(
-        [destroyApplication = destroyApplication_, packageName] { destroyApplication(packageName); },
-        TaskExecutor::TaskType::JS, "ArkUIApplicationDestroy");
 }
 
 void FrontendDelegateDeclarativeNG::UpdateApplicationState(const std::string& packageName, Frontend::State state)
 {
-    taskExecutor_->PostTask([updateApplicationState = updateApplicationState_, packageName,
-                                state] { updateApplicationState(packageName, state); },
-        TaskExecutor::TaskType::JS, "ArkUIUpdateApplicationState");
 }
 
 void FrontendDelegateDeclarativeNG::OnWindowDisplayModeChanged(bool isShownInMultiWindow, const std::string& data)
 {
-    taskExecutor_->PostTask([onWindowDisplayModeChanged = onWindowDisplayModeChanged_, isShownInMultiWindow,
-                                data] { onWindowDisplayModeChanged(isShownInMultiWindow, data); },
-        TaskExecutor::TaskType::JS, "ArkUIWindowDisplayModeChanged");
-}
-
-void FrontendDelegateDeclarativeNG::NotifyAppStorage(
-    const WeakPtr<Framework::JsEngine>& jsEngineWeak, const std::string& key, const std::string& value)
-{
-    taskExecutor_->PostTask(
-        [jsEngineWeak, key, value] {
-            auto jsEngine = jsEngineWeak.Upgrade();
-            if (!jsEngine) {
-                return;
-            }
-            jsEngine->NotifyAppStorage(key, value);
-        },
-        TaskExecutor::TaskType::JS, "ArkUINotifyAppStorage");
 }
 
 void FrontendDelegateDeclarativeNG::FireAccessibilityEvent(const AccessibilityEvent& accessibilityEvent)
@@ -342,14 +231,6 @@ void FrontendDelegateDeclarativeNG::InitializeAccessibilityCallback()
 void FrontendDelegateDeclarativeNG::FireExternalEvent(
     const std::string& /* eventId */, const std::string& componentId, const uint32_t nodeId, const bool isDestroy)
 {
-    taskExecutor_->PostSyncTask(
-        [weak = AceType::WeakClaim(this), componentId, nodeId, isDestroy] {
-            auto delegate = weak.Upgrade();
-            if (delegate) {
-                delegate->externalEvent_(componentId, nodeId, isDestroy);
-            }
-        },
-        TaskExecutor::TaskType::JS, "ArkUIFireExternalEvent");
 }
 
 void FrontendDelegateDeclarativeNG::WaitTimer(
@@ -364,7 +245,6 @@ void FrontendDelegateDeclarativeNG::WaitTimer(
         }
     }
 
-    int32_t delayTime = StringToInt(delay);
     // CancelableCallback class can only be executed once.
     CancelableCallback<void()> cancelableTimer;
     cancelableTimer.Reset([callbackId, delay, isInterval, call = timer_] { call(callbackId, delay, isInterval); });
@@ -372,7 +252,6 @@ void FrontendDelegateDeclarativeNG::WaitTimer(
     if (!result.second) {
         result.first->second = cancelableTimer;
     }
-    taskExecutor_->PostDelayedTask(cancelableTimer, TaskExecutor::TaskType::JS, delayTime, "ArkUIWaitTimer");
 }
 
 void FrontendDelegateDeclarativeNG::ClearTimer(const std::string& callbackId)
@@ -510,7 +389,6 @@ void FrontendDelegateDeclarativeNG::NavigatePage(uint8_t type, const PageTarget&
 
 void FrontendDelegateDeclarativeNG::PostJsTask(std::function<void()>&& task, const std::string& name)
 {
-    taskExecutor_->PostTask(task, TaskExecutor::TaskType::JS, name);
 }
 
 const std::string& FrontendDelegateDeclarativeNG::GetAppID() const
@@ -602,7 +480,6 @@ Size FrontendDelegateDeclarativeNG::MeasureTextSize(MeasureContext context)
 
 SingleTaskExecutor FrontendDelegateDeclarativeNG::GetAnimationJsTask()
 {
-    return SingleTaskExecutor::Make(taskExecutor_, TaskExecutor::TaskType::JS);
 }
 
 SingleTaskExecutor FrontendDelegateDeclarativeNG::GetUiTask()
@@ -887,61 +764,14 @@ void FrontendDelegateDeclarativeNG::ShowActionMenu(const std::string& title, con
 
 void FrontendDelegateDeclarativeNG::OnMediaQueryUpdate(bool isSynchronous)
 {
-    auto containerId = Container::CurrentId();
-    if (containerId < 0) {
-        auto container = Container::GetActive();
-        if (container) {
-            containerId = container->GetInstanceId();
-        }
-    }
-    bool isInSubwindow = containerId >= 1000000;
-    if (isInSubwindow) {
-        return;
-    }
-    if (mediaQueryInfo_->GetIsInit()) {
-        return;
-    }
-
-    taskExecutor_->PostTask(
-        [weak = AceType::WeakClaim(this)] {
-            auto delegate = weak.Upgrade();
-            if (!delegate) {
-                return;
-            }
-            const auto& info = delegate->mediaQueryInfo_->GetMediaQueryInfo();
-
-            // request js media query
-            const auto& listenerId = delegate->mediaQueryInfo_->GetListenerId();
-            delegate->mediaQueryCallback_(listenerId, info);
-            delegate->mediaQueryInfo_->ResetListenerId();
-        },
-        TaskExecutor::TaskType::JS, "ArkUIMediaQueryUpdate");
 }
 
 void FrontendDelegateDeclarativeNG::OnLayoutCompleted(const std::string& componentId)
 {
-    taskExecutor_->PostTask(
-        [weak = AceType::WeakClaim(this), componentId] {
-            auto delegate = weak.Upgrade();
-            if (!delegate) {
-                return;
-            }
-            delegate->layoutInspectorCallback_(componentId);
-        },
-        TaskExecutor::TaskType::JS, "ArkUILayoutCompleted");
 }
 
 void FrontendDelegateDeclarativeNG::OnDrawCompleted(const std::string& componentId)
 {
-    taskExecutor_->PostTask(
-        [weak = AceType::WeakClaim(this), componentId] {
-            auto delegate = weak.Upgrade();
-            if (!delegate) {
-                return;
-            }
-            delegate->drawInspectorCallback_(componentId);
-        },
-        TaskExecutor::TaskType::JS, "ArkUIDrawCompleted");
 }
 
 void FrontendDelegateDeclarativeNG::SetColorMode(ColorMode colorMode)
@@ -1055,11 +885,6 @@ void FrontendDelegateDeclarativeNG::ShowDialogInner(DialogProperties& dialogProp
 {
     TAG_LOGD(AceLogTag::ACE_OVERLAY, "show dialog inner enter");
     dialogProperties.onSuccess = std::move(callback);
-    dialogProperties.onCancel = [callback, taskExecutor = taskExecutor_] {
-        taskExecutor->PostTask(
-            [callback]() { callback(CALLBACK_ERRORCODE_CANCEL, CALLBACK_DATACODE_ZERO); },
-            TaskExecutor::TaskType::JS, "ArkUIOverlayShowDialogCancel");
-    };
     auto task = [dialogProperties](const RefPtr<NG::OverlayManager>& overlayManager) {
         LOGI("Begin to show dialog ");
         CHECK_NULL_VOID(overlayManager);
@@ -1097,11 +922,6 @@ void FrontendDelegateDeclarativeNG::ShowActionMenuInner(DialogProperties& dialog
 {
     TAG_LOGD(AceLogTag::ACE_OVERLAY, "show action menu inner enter");
     dialogProperties.onSuccess = std::move(callback);
-    dialogProperties.onCancel = [callback, taskExecutor = taskExecutor_] {
-        taskExecutor->PostTask(
-            [callback]() { callback(CALLBACK_ERRORCODE_CANCEL, CALLBACK_DATACODE_ZERO); },
-            TaskExecutor::TaskType::JS, "ArkUIOverlayShowActionMenuCancel");
-    };
     auto context = DynamicCast<NG::PipelineContext>(pipelineContextHolder_.Get());
     auto overlayManager = context ? context->GetOverlayManager() : nullptr;
     taskExecutor_->PostTask(

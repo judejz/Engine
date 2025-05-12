@@ -21,7 +21,6 @@ build_component("plugin") {
     "plugin_component.cpp",
     "plugin_component_manager.cpp",
     "plugin_element.cpp",
-    "plugin_sub_container.cpp",
     "plugin_window.cpp",
     "render_plugin.cpp",
     "render_plugin_creator.cpp",

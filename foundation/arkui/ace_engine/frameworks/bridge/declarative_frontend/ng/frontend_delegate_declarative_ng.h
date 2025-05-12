@@ -24,11 +24,10 @@
 #include "frameworks/bridge/common/manifest/manifest_parser.h"
 #include "frameworks/bridge/common/utils/pipeline_context_holder.h"
 #include "frameworks/bridge/declarative_frontend/ng/page_router_manager.h"
-#include "frameworks/bridge/js_frontend/engine/common/group_js_bridge.h"
-#include "frameworks/bridge/js_frontend/engine/common/js_engine.h"
+// #include "frameworks/bridge/js_frontend/engine/common/group_js_bridge.h"
 #include "frameworks/bridge/js_frontend/frontend_delegate.h"
 #include "frameworks/bridge/js_frontend/frontend_delegate_impl.h"
-#include "frameworks/bridge/js_frontend/js_ace_page.h"
+// #include "frameworks/bridge/js_frontend/js_ace_page.h"
 
 namespace OHOS::Ace::Framework {
 
@@ -63,8 +62,6 @@ public:
     void OnApplicationDestroy(const std::string& packageName);
     void UpdateApplicationState(const std::string& packageName, Frontend::State state);
     void OnWindowDisplayModeChanged(bool isShownInMultiWindow, const std::string& data);
-    void NotifyAppStorage(
-        const WeakPtr<Framework::JsEngine>& jsEngineWeak, const std::string& key, const std::string& value);
 
     // set callback
     void SetMediaQueryCallback(MediaQueryCallback&& mediaQueryCallback);
@@ -117,10 +114,10 @@ public:
     void GetState(int32_t& index, std::string& name, std::string& path) override;
     void GetRouterStateByIndex(int32_t& index, std::string& name, std::string& path, std::string& params) override;
     void GetRouterStateByUrl(std::string& url, std::vector<StateInfo>& stateArray) override;
-    RefPtr<JsAcePage> GetPage(int32_t pageId) const override
-    {
-        return nullptr;
-    }
+    // RefPtr<JsAcePage> GetPage(int32_t pageId) const override
+    // {
+    //     return nullptr;
+    // }
     size_t GetComponentsCount() override;
     std::string GetParams() override;
     void NavigatePage(uint8_t type, const PageTarget& target, const std::string& params);
@@ -244,15 +241,6 @@ public:
         return mediaQueryInfo_;
     }
 
-    void SetGroupJsBridge(const RefPtr<GroupJsBridge>& groupJsBridge)
-    {
-        groupJsBridge_ = groupJsBridge;
-    }
-    const RefPtr<GroupJsBridge>& GetGroupJsBridge() override
-    {
-        return groupJsBridge_;
-    }
-
     RefPtr<PipelineBase> GetPipelineContext() override;
 
     void SetPageRouterManager(const RefPtr<NG::PageRouterManager>& routerMgr)
@@ -308,7 +296,6 @@ private:
     RefPtr<NG::PageRouterManager> pageRouterManager_;
     RefPtr<Framework::ManifestParser> manifestParser_;
     RefPtr<MediaQueryInfo> mediaQueryInfo_;
-    RefPtr<GroupJsBridge> groupJsBridge_;
 
     RefPtr<Framework::AccessibilityNodeManager> jsAccessibilityManager_;
     RefPtr<RevSourceMap> appSourceMap_;

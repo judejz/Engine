@@ -64,8 +64,6 @@
 #include "bridge/common/utils/engine_helper.h"
 #include "bridge/declarative_frontend/declarative_frontend.h"
 #include "bridge/declarative_frontend/engine/jsi/jsi_declarative_engine.h"
-#include "bridge/js_frontend/engine/common/js_engine_loader.h"
-#include "bridge/js_frontend/js_frontend.h"
 #include "core/common/ace_application_info.h"
 #include "core/common/ace_engine.h"
 #include "core/common/asset_manager_impl.h"
@@ -372,72 +370,7 @@ void AceContainer::DestroyView()
 void AceContainer::InitializeFrontend()
 {
     auto aceAbility = aceAbility_.lock();
-    if (type_ == FrontendType::JS) {
-#ifndef NG_BUILD
-        frontend_ = Frontend::Create();
-        auto jsFrontend = AceType::DynamicCast<JsFrontend>(frontend_);
-        auto& loader = Framework::JsEngineLoader::Get(GetEngineSharedLibrary());
-        auto jsEngine = loader.CreateJsEngine(instanceId_);
-        jsEngine->AddExtraNativeObject("ability", aceAbility.get());
-        EngineHelper::AddEngine(instanceId_, jsEngine);
-        jsFrontend->SetJsEngine(jsEngine);
-        jsFrontend->SetNeedDebugBreakPoint(AceApplicationInfo::GetInstance().IsNeedDebugBreakPoint());
-        jsFrontend->SetDebugVersion(AceApplicationInfo::GetInstance().IsDebugVersion());
-#endif
-    } else if (type_ == FrontendType::JS_CARD) {
-#ifndef NG_BUILD
-        AceApplicationInfo::GetInstance().SetCardType();
-        frontend_ = AceType::MakeRefPtr<CardFrontend>();
-#endif
-    } else if (type_ == FrontendType::DECLARATIVE_JS) {
-        if (isFormRender_) {
-#ifdef FORM_SUPPORTED
-            LOGI("Init Form Frontend");
-            frontend_ = AceType::MakeRefPtr<FormFrontendDeclarative>();
-            auto cardFrontend = AceType::DynamicCast<FormFrontendDeclarative>(frontend_);
-            auto& loader = Framework::JsEngineLoader::GetDeclarative(GetDeclarativeSharedLibrary());
-            RefPtr<Framework::JsEngine> jsEngine;
-            if (GetSettings().usingSharedRuntime) {
-                jsEngine = loader.CreateJsEngineUsingSharedRuntime(instanceId_, sharedRuntime_);
-            } else {
-                jsEngine = loader.CreateJsEngine(instanceId_);
-            }
-            jsEngine->AddExtraNativeObject("ability", aceAbility.get());
-            EngineHelper::AddEngine(instanceId_, jsEngine);
-            cardFrontend->SetJsEngine(jsEngine);
-            cardFrontend->SetPageProfile(pageProfile_);
-            cardFrontend->SetNeedDebugBreakPoint(AceApplicationInfo::GetInstance().IsNeedDebugBreakPoint());
-            cardFrontend->SetDebugVersion(AceApplicationInfo::GetInstance().IsDebugVersion());
-            // Card front
-            cardFrontend->SetRunningCardId(0); // ArkTsCard : nodeId, Host->FMS->FRS->innersdk
-            cardFrontend->SetIsFormRender(true);
-#endif
-        } else if (!isSubContainer_) {
-#ifdef NG_BUILD
-            frontend_ = AceType::MakeRefPtr<DeclarativeFrontendNG>();
-            auto declarativeFrontend = AceType::DynamicCast<DeclarativeFrontendNG>(frontend_);
-#else
-            frontend_ = AceType::MakeRefPtr<DeclarativeFrontend>();
-            auto declarativeFrontend = AceType::DynamicCast<DeclarativeFrontend>(frontend_);
-#endif
-            auto& loader = Framework::JsEngineLoader::GetDeclarative(GetDeclarativeSharedLibrary());
-            RefPtr<Framework::JsEngine> jsEngine;
-            if (GetSettings().usingSharedRuntime) {
-                jsEngine = loader.CreateJsEngineUsingSharedRuntime(instanceId_, sharedRuntime_);
-            } else {
-                jsEngine = loader.CreateJsEngine(instanceId_);
-            }
-            jsEngine->AddExtraNativeObject("ability", aceAbility.get());
-            EngineHelper::AddEngine(instanceId_, jsEngine);
-            declarativeFrontend->SetJsEngine(jsEngine);
-            declarativeFrontend->SetPageProfile(pageProfile_);
-            declarativeFrontend->SetNeedDebugBreakPoint(AceApplicationInfo::GetInstance().IsNeedDebugBreakPoint());
-            declarativeFrontend->SetDebugVersion(AceApplicationInfo::GetInstance().IsDebugVersion());
-        } else {
-            frontend_ = OHOS::Ace::Platform::AceContainer::GetContainer(parentId_)->GetFrontend();
-            return;
-        }
-    } else if (type_ == FrontendType::DECLARATIVE_CJ) {
+    if (type_ == FrontendType::DECLARATIVE_CJ) {
         LOGD("cj Frontend");
         if (!isSubContainer_) {
             auto cjFrontend = CJUtils::LoadCjFrontend(useNewPipeline_, useStageModel_);
@@ -1791,39 +1724,6 @@ void AceContainer::ForceFullGC()
 void AceContainer::SetLocalStorage(
     NativeReference* storage, const std::shared_ptr<OHOS::AbilityRuntime::Context>& context)
 {
-    ContainerScope scope(instanceId_);
-    taskExecutor_->PostSyncTask(
-        [frontend = WeakPtr<Frontend>(frontend_), storage,
-            contextWeak = std::weak_ptr<OHOS::AbilityRuntime::Context>(context), id = instanceId_,
-            sharedRuntime = sharedRuntime_] {
-            auto sp = frontend.Upgrade();
-            auto contextRef = contextWeak.lock();
-            if (!sp || !contextRef) {
-                ReleaseStorageReference(sharedRuntime, storage);
-                return;
-            }
-#ifdef NG_BUILD
-            auto declarativeFrontend = AceType::DynamicCast<DeclarativeFrontendNG>(sp);
-#else
-            auto declarativeFrontend = AceType::DynamicCast<DeclarativeFrontend>(sp);
-#endif
-            if (!declarativeFrontend) {
-                ReleaseStorageReference(sharedRuntime, storage);
-                return;
-            }
-            auto jsEngine = declarativeFrontend->GetJsEngine();
-            if (!jsEngine) {
-                ReleaseStorageReference(sharedRuntime, storage);
-                return;
-            }
-            if (contextRef->GetBindingObject() && contextRef->GetBindingObject()->Get<NativeReference>()) {
-                jsEngine->SetContext(id, contextRef->GetBindingObject()->Get<NativeReference>());
-            }
-            if (storage) {
-                jsEngine->SetLocalStorage(id, storage);
-            }
-        },
-        TaskExecutor::TaskType::JS, "ArkUISetLocalStorage");
 }
 
 void AceContainer::AddAssetPath(int32_t instanceId, const std::string& packagePath, const std::string& hapPath,
@@ -2056,30 +1956,12 @@ void AceContainer::AttachView(std::shared_ptr<Window> window, const RefPtr<AceVi
 
     aceView_->Launch();
 
-#ifdef NG_BUILD
-    auto declarativeFrontend = AceType::DynamicCast<DeclarativeFrontendNG>(frontend_);
-#else
-    auto declarativeFrontend = AceType::DynamicCast<DeclarativeFrontend>(frontend_);
-#endif
-    if (declarativeFrontend) {
-        auto jsEngine = AceType::DynamicCast<Framework::JsiDeclarativeEngine>(declarativeFrontend->GetJsEngine());
-        if (jsEngine && !isFormRender_) {
-            // register state profiler callback
-            jsEngine->JsStateProfilerResgiter();
-        }
-    }
-
     if (!isSubContainer_) {
         // Only MainWindow instance in FA model will be registered to watch dog.
         if (!GetSettings().usingSharedRuntime && !AceApplicationInfo::GetInstance().IsNeedDebugBreakPoint()) {
             AceEngine::Get().RegisterToWatchDog(instanceId, taskExecutor_, GetSettings().useUIAsJSThread);
         }
         frontend_->AttachPipelineContext(pipelineContext_);
-    } else if (frontend_->GetType() == FrontendType::DECLARATIVE_JS) {
-        if (declarativeFrontend) {
-            declarativeFrontend->AttachSubPipelineContext(pipelineContext_);
-        }
-        return;
     }
 
     auto dataAbilityHelperImpl = [ability = GetAbilityInner(), runtimeContext = runtimeContext_,

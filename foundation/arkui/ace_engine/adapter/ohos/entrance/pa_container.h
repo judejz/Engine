@@ -190,7 +190,6 @@ public:
         const std::string& method, const std::string& arg, const AppExecFwk::PacMap& pacMap);
 
 private:
-    void InitializeBackend(SrcLanguage language);
     void InitializeCallback();
 
     RefPtr<AssetManager> assetManager_;
