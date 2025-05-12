@@ -64,7 +64,7 @@ declare_args() {
 }
 
 enable_dump_drawcmd = false
-is_ohos_standard_system = is_standard_system && !is_arkui_x
+is_ohos_standard_system = false
 use_mingw_win = "${current_os}_${current_cpu}" == "mingw_x86_64"
 use_mac = "${current_os}_${current_cpu}" == "mac_x64" ||
           "${current_os}_${current_cpu}" == "mac_arm64"
@@ -219,12 +219,8 @@ if (defined(global_parts_info.multimedia_camera_framework)) {
   enable_camera_framework = false
 }
 
-if (defined(global_parts_info.multimedia_player_framework) || is_arkui_x) {
-  enable_player_framework = true
-  ace_common_defines += [ "PLAYER_FRAMEWORK_EXISTS" ]
-} else {
-  enable_player_framework = false
-}
+enable_player_framework = true
+ace_common_defines += [ "PLAYER_FRAMEWORK_EXISTS" ]
 
 if (defined(global_parts_info.multimedia_audio_framework)) {
   enable_audio_framework = true
@@ -276,8 +272,7 @@ foreach(item, _adapters) {
 
   if (defined(import_var.platforms)) {
     foreach(platform, import_var.platforms) {
-      if (!is_arkui_x ||
-          (is_arkui_x && defined(platform.cross_platform_support) &&
+      if ((defined(platform.cross_platform_support) &&
            platform.cross_platform_support)) {
         if (defined(platform.name)) {
           ace_platforms += [ platform ]

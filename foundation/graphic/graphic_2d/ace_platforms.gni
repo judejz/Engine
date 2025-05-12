@@ -27,9 +27,8 @@ foreach(item, adapters) {
 
   if (defined(import_var.platforms)) {
     foreach(platform, import_var.platforms) {
-      if (!is_arkui_x ||
-          (is_arkui_x && defined(platform.cross_platform_support) &&
-           platform.cross_platform_support)) {
+      if (defined(platform.cross_platform_support) &&
+           platform.cross_platform_support) {
         if (defined(platform.name)) {
           ace_platforms += [ platform ]
         }
