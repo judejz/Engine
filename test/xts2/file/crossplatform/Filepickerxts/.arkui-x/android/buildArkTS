@@ -19,13 +19,13 @@ arkuiXSdkPath="D:\tool\ArkuiX_SDK\11\keels"
 moduleLists=entry
 
 # You can change the android keels path to the specified path.
-android_arkuix_path="$project_path/.keels/android/app/src/main/assets/keels"
+android_keels_path="$project_path/.keels/android/app/src/main/assets/keels"
 
 # You can change the android systemRes path to the specified path.
 android_systemRes_path="$project_path/.keels/android/app/src/main/assets/keels/systemres"
 
 # You can change the ios keels path to the specified path.
-ios_arkuix_path="$project_path/.keels/ios/keels"
+ios_keels_path="$project_path/.keels/ios/keels"
 
 # You can change the ios systemRes path to the specified path.
 ios_systemRes_path="$project_path/.keels/ios/keels/systemres"
@@ -37,8 +37,8 @@ $ohpm_path update
 IFS=',' read -ra folders <<< "$moduleLists"
 
 copyStageBundleToAndroidAndIOS() {
-    deleteFile "$ios_arkuix_path"
-    deleteFile "$android_arkuix_path"
+    deleteFile "$ios_keels_path"
+    deleteFile "$android_keels_path"
     copyStageBundleToAndroidAndIOSByTarget "default" ""
     systemResPath="$arkuiXSdkPath/engine/systemres"
     copy "$systemResPath" "$ios_systemRes_path" 
@@ -63,14 +63,14 @@ copyStageBundleToAndroidAndIOSByTarget() {
         local resPath="$project_path/$folder/build/default/intermediates/res/$1/resources"
         local moduleJsonPath="$project_path/$folder/build/default/intermediates/res/$1/module.json"
         local destClassName="$folder$2"
-        local distAndroid="$android_arkuix_path/$destClassName/ets"
-        local distIOS="$ios_arkuix_path/$destClassName/ets"
-        local resindexAndroid="$android_arkuix_path/$destClassName/resources.index"
-        local resPathAndroid="$android_arkuix_path/$destClassName/resources"
-        local moduleJsonPathAndroid="$android_arkuix_path/$destClassName/module.json"
-        local resindexIOS="$ios_arkuix_path/$destClassName/resources.index"
-        local resPathIOS="$ios_arkuix_path/$destClassName/resources"
-        local moduleJsonPathIOS="$ios_arkuix_path/$destClassName/module.json"
+        local distAndroid="$android_keels_path/$destClassName/ets"
+        local distIOS="$ios_keels_path/$destClassName/ets"
+        local resindexAndroid="$android_keels_path/$destClassName/resources.index"
+        local resPathAndroid="$android_keels_path/$destClassName/resources"
+        local moduleJsonPathAndroid="$android_keels_path/$destClassName/module.json"
+        local resindexIOS="$ios_keels_path/$destClassName/resources.index"
+        local resPathIOS="$ios_keels_path/$destClassName/resources"
+        local moduleJsonPathIOS="$ios_keels_path/$destClassName/module.json"
         mkdir -p "$distAndroid"
         copy "$src" "$distAndroid"
         copy "$resPath" "$resPathAndroid"

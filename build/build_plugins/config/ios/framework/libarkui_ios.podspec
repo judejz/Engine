@@ -3,7 +3,7 @@
 #
 
 Pod::Spec.new do |s|
-  s.name             = 'libarkui_ios'
+  s.name             = 'libkeels_ios'
   s.version          = '1.0.0'
   s.summary          = 'The ArkUI-X project extends the ArkUI framework to multiple OS platforms.'
   s.description      = <<-DESC
@@ -15,5 +15,5 @@ Pod::Spec.new do |s|
   s.author           = { 'ArkUI Dev Team' => 'contact@mail.keels.cn' }
   s.source           = { :git => 'https://gitee.com/keels', :tag => s.version.to_s }
   s.ios.deployment_target = '8.0'
-  s.vendored_frameworks = 'libarkui_ios.framework'
+  s.vendored_frameworks = 'libkeels_ios.framework'
 end

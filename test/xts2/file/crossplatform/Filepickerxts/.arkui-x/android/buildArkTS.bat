@@ -19,13 +19,13 @@ set arkuiXSdkPath=D:\tool\ArkuiX_SDK\11\keels
 set moduleLists=entry
 
 @REM You can change the android keels path to the specified path.
-set android_arkuix_path=%project_path%\.keels\android\app\src\main\assets\keels
+set android_keels_path=%project_path%\.keels\android\app\src\main\assets\keels
 
 @REM You can change the android systemRes path to the specified path.
 set android_systemRes_path=%project_path%\.keels\android\app\src\main\assets\keels\systemres
 
 @REM You can change the ios keels path to the specified path.
-set ios_arkuix_path=%project_path%\.keels\ios\keels
+set ios_keels_path=%project_path%\.keels\ios\keels
 
 @REM You can change the ios systemRes path to the specified path.
 set ios_systemRes_path=%project_path%\.keels\ios\keels\systemres
@@ -36,8 +36,8 @@ call %ohpm_path% update
 call ./hvigorw default@CompileArkTS -p module=%moduleLists%
 
 :copyStageBundleToAndroidAndIOS
-    call :deleteFile %ios_arkuix_path%
-    call :deleteFile %android_arkuix_path%
+    call :deleteFile %ios_keels_path%
+    call :deleteFile %android_keels_path%
     call :copyStageBundleToAndroidAndIOSByTarget default
     set "systemResPath=%arkuiXSdkPath%\engine\systemres"
     xcopy "!systemResPath!" "%ios_systemRes_path%" /s /e /i /y >nul
@@ -65,14 +65,14 @@ for %%i in (%folders%) do (
     set "resPath=%project_path%\%%i\build\default\intermediates\res\%~1\resources"
     set "moduleJsonPath=%project_path%\%%i\build\default\intermediates\res\%~1\module.json"
     set "destClassName=%%i%~2"
-    set "distAndroid=%android_arkuix_path%\!destClassName!\ets"
-    set "distIOS=%ios_arkuix_path%\!destClassName!\ets"
-    set "resindexAndroid=%android_arkuix_path%\!destClassName!\resources.index"
-    set "resPathAndroid=%android_arkuix_path%\!destClassName!\resources"
-    set "moduleJsonPathAndroid=%android_arkuix_path%\!destClassName!\module.json"
-    set "resindexIOS=%ios_arkuix_path%\!destClassName!\resources.index"
-    set "resPathIOS=%ios_arkuix_path%\!destClassName!\resources"
-    set "moduleJsonPathIOS=%ios_arkuix_path%\!destClassName!\module.json"
+    set "distAndroid=%android_keels_path%\!destClassName!\ets"
+    set "distIOS=%ios_keels_path%\!destClassName!\ets"
+    set "resindexAndroid=%android_keels_path%\!destClassName!\resources.index"
+    set "resPathAndroid=%android_keels_path%\!destClassName!\resources"
+    set "moduleJsonPathAndroid=%android_keels_path%\!destClassName!\module.json"
+    set "resindexIOS=%ios_keels_path%\!destClassName!\resources.index"
+    set "resPathIOS=%ios_keels_path%\!destClassName!\resources"
+    set "moduleJsonPathIOS=%ios_keels_path%\!destClassName!\module.json"
     md "!distAndroid!" 2>nul
     xcopy "!src!" "!distAndroid!" /s /e /i /y >nul
     xcopy "!resPath!" "!resPathAndroid!" /s /e /i /y >nul

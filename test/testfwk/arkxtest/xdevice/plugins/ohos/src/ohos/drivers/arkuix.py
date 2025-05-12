@@ -54,7 +54,7 @@ LOG = platform_logger("ARKUIX")
 TIME_OUT = 300 * 1000
 
 
-@Plugin(type=Plugin.DRIVER, id=DeviceTestType.arkuix_jsunit_test)
+@Plugin(type=Plugin.DRIVER, id=DeviceTestType.keels_jsunit_test)
 class ARKUIXJSUnitTestDriver(IDriver):
     """
        ARKUIXJSUnitTestDriver is a Test that runs a native test package on
@@ -113,7 +113,7 @@ class ARKUIXJSUnitTestDriver(IDriver):
                 with os.fdopen(device_log_open, "a") as device_log_file_pipe:
                     self.log_proc = self.config.device.device_log_collector.start_catch_device_log(
                         log_file_pipe=device_log_file_pipe)
-                    self._run_arkuix_jsunit(config_file, request)
+                    self._run_keels_jsunit(config_file, request)
             else:
                 self.hi_log = get_device_log_file(request.config.report_path,
                                                   request.config.device.__get_serial__(),
@@ -128,7 +128,7 @@ class ARKUIXJSUnitTestDriver(IDriver):
                     self.log_proc, self.hilog_proc = self.config.device.device_log_collector. \
                         start_catch_device_log(device_log_file_pipe, hilog_file_pipe, log_level=log_level)
                     self.config.device.device_log_collector.add_log_address(self.device_log, self.hi_log)
-                    self._run_arkuix_jsunit(config_file, request)
+                    self._run_keels_jsunit(config_file, request)
         except Exception as exception:
             self.error_message = exception
             if not getattr(exception, "error_no", ""):
@@ -142,7 +142,7 @@ class ARKUIXJSUnitTestDriver(IDriver):
                 self.result = check_result_report(
                     request.config.report_path, self.result, self.error_message)
 
-    def _run_arkuix_jsunit(self, config_file, request):
+    def _run_keels_jsunit(self, config_file, request):
         try:
             if not os.path.exists(config_file):
                 LOG.error("Error: Test cases don't exist {}.".format(config_file))
@@ -254,11 +254,11 @@ class ARKUIXJSUnitTestRunner:
     def run(self, listener, path):
         handler = self._get_shell_handler(listener)
         command = self._get_run_command(self.config.device)
-        self.execute_arkuix_command(self.config.device, command, timeout=self.config.timeout, receiver=handler, retry=0,
+        self.execute_keels_command(self.config.device, command, timeout=self.config.timeout, receiver=handler, retry=0,
                                     path=path)
 
     @staticmethod
-    def execute_arkuix_command(device, command, timeout=TIME_OUT, receiver=None, **kwargs):
+    def execute_keels_command(device, command, timeout=TIME_OUT, receiver=None, **kwargs):
         if not shutil.which("ace"):
             raise HdcError(error_msg="Can not find acetools, please check.")
         stop_event = threading.Event()
@@ -300,10 +300,10 @@ class ARKUIXJSUnitTestRunner:
                 LOG.exception("execute timeout!", exc_info=False)
                 raise ShellCommandUnresponsiveException(error_msg="execute timeout!")
         except Exception as error:
-            device.log.error("execute_arkuix_command exception: {} command {}".format(
+            device.log.error("execute_keels_command exception: {} command {}".format(
                 convert_serial(device.device_sn), run_command))
             LOG.exception(error, exc_info=False)
-            raise ExecuteTerminate(error_msg="execute_arkuix_command exception, reason: {}".format(error)) from error
+            raise ExecuteTerminate(error_msg="execute_keels_command exception, reason: {}".format(error)) from error
         finally:
             stop_event.set()
             if receiver:
