@@ -36,7 +36,7 @@ while [ $# -gt 0 ]; do
     ENABLE_SYMLINK=YES
     ;;
     --build-keels)
-    BUILD_ARKUIX=YES
+    BUILD_KEELS=YES
     ;;
     --tool-repo)
     TOOL_REPO="$2"
@@ -149,10 +149,10 @@ else
     npm_para='--unsafe-perm'
 fi
 
-if [ "X${BUILD_ARKUIX}" == "XYES" ];then
-    build_arkuix="--build-keels"
+if [ "X${BUILD_KEELS}" == "XYES" ];then
+    build_keels="--build-keels"
 else
-    build_arkuix=''
+    build_keels=''
 fi
 
 if [ "X${DISABLE_RICH}" == "XYES" ];then
@@ -178,7 +178,7 @@ if [ -d "${code_dir}/prebuilts/build-tools/common/nodejs" ];then
     rm -rf "${code_dir}/prebuilts/build-tools/common/nodejs"
     echo "remove nodejs"
 fi
-python3 "${code_dir}/build/prebuilts_download.py" $wget_ssl_check $tool_repo $npm_registry $help $cpu $platform $npm_para $disable_rich $enable_symlink $build_arkuix $host_os_version
+python3 "${code_dir}/build/prebuilts_download.py" $wget_ssl_check $tool_repo $npm_registry $help $cpu $platform $npm_para $disable_rich $enable_symlink $build_keels $host_os_version
 if [ -f "${code_dir}/prebuilts/cmake/linux-x86/bin/ninja" ];then
     rm -rf "${code_dir}/prebuilts/cmake/linux-x86/bin/ninja"
 fi
@@ -235,7 +235,7 @@ cp -af "${llvm_dir}/llvm/include" "${llvm_dir}/llvm_ndk"
 cp -rfp "${llvm_dir}/libcxx-ndk/include" "${llvm_dir}/llvm_ndk"
 }
 
-if [[ "${BUILD_ARKUIX}" != "YES" ]]; then
+if [[ "${BUILD_KEELS}" != "YES" ]]; then
     copy_inside_cxx
     echo "======copy inside cxx finished!======"
     if [[ "${host_platform}" == "linux" ]]; then
