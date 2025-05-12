@@ -809,7 +809,7 @@ void Window::RequestNextVsync(std::function<void(int64_t, void*)> callback)
 
 void Window::CreateSurfaceNode(void* nativeWindow)
 {
-    struct Rosen::RSSurfaceNodeConfig rsSurfaceNodeConfig = { .SurfaceNodeName = "arkui-x_surface",
+    struct Rosen::RSSurfaceNodeConfig rsSurfaceNodeConfig = { .SurfaceNodeName = "keels_surface",
         .additionalData = nativeWindow };
     surfaceNode_ = Rosen::RSSurfaceNode::Create(rsSurfaceNodeConfig);
 
