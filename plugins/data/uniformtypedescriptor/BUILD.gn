@@ -21,7 +21,7 @@ template("plugin_data_uniformtypedescriptor_static") {
     defines += invoker.defines
     cflags_cc += invoker.cflags_cc
 
-    deps = [ "//foundation/distributeddatamgr/udmf/adapter:arkui_x_uniformtypedescriptor" ]
+    deps = [ "//foundation/distributeddatamgr/udmf/adapter:keels_uniformtypedescriptor" ]
 
     if (target_os == "ios") {
       ldflags = [

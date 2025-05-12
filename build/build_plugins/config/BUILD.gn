@@ -13,7 +13,7 @@
 
 import("//build/toolchain/toolchain.gni")
 
-config("arkui_x_warning") {
+config("keels_warning") {
   cflags = [
     "-Wno-error=implicit-int-float-conversion",
     "-Wno-error=implicit-fallthrough",

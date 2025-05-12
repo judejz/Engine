@@ -15,6 +15,6 @@
 
 import("//build/build_plugins/app/app.gni")
 
-arkui_x_app("hello") {
+keels_app("hello") {
   certificate_profile = "./signature/hello.p7b"
 }

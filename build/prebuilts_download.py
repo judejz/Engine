@@ -345,7 +345,7 @@ def main():
     parser.add_argument('--unsafe-perm', action='store_true', help='add "--unsafe-perm" for npm install')
     parser.add_argument('--disable-rich', action='store_true', help='disable the rich module')
     parser.add_argument('--enable-symlink', action='store_true', help='enable symlink while copying node_modules')
-    parser.add_argument('--build-keels', action='store_true', help='build ArkUI-X SDK')
+    parser.add_argument('--build-keels', action='store_true', help='build KEELS SDK')
     parser.add_argument('--tool-repo', default='https://repo.huaweicloud.com', help='prebuilt file download source')
     parser.add_argument('--npm-registry', default='https://repo.huaweicloud.com/repository/npm/',
                         help='npm download source')
@@ -362,7 +362,7 @@ def main():
     host_cpu = args.host_cpu
     host_os_version = args.host_os_version
     tool_repo = args.tool_repo
-    if args.build_arkuix:
+    if args.build_keels:
         config_file = os.path.join(args.code_dir, 'build/build_plugins/prebuilts_download_config.json')
     elif args.config_file:
         config_file = args.config_file

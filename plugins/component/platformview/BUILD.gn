@@ -14,7 +14,7 @@
 import("//foundation/arkui/ace_engine/ace_config.gni")
 import("//plugins/component/components.gni")
 
-build_arkui_x_component("platformview_source") {
+build_keels_component("platformview_source") {
   js_source = "platformview"
   sources = [
     "platform_view_impl.cpp",

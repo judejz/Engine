@@ -136,7 +136,7 @@ template("ohos_combine_darwin_framework") {
       "--identifier",
       identifier_name,
       "--sdkversion",
-      arkuix_sdk_version,
+      keels_sdk_version,
       "--hostcpu",
       host_cpu,
     ]

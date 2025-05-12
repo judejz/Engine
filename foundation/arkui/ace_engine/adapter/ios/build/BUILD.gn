@@ -200,7 +200,7 @@ foreach(module, common_plugin_libs) {
 
 components_modules = []
 
-foreach(module, arkui_x_components) {
+foreach(module, keels_components) {
   sub_name = string_replace(module, "_", "")
   module_name = "$sub_name"
   lib_name = "lib" + module_name
@@ -211,7 +211,7 @@ foreach(module, arkui_x_components) {
       "@rpath/${lib_name}.framework/$lib_name",
     ]
     deps = [
-      "//plugins/component/${module}:arkui_x_components_${module}_source_ios",
+      "//plugins/component/${module}:keels_components_${module}_source_ios",
     ]
     deps += [ ":arkui_ios" ]
     frameworks = [
