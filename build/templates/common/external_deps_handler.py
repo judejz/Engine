@@ -218,7 +218,7 @@ def main():
         is_external_part_valid = external_part_name in parts_src_flag \
             or external_part_name in auto_install_parts
 
-        if not is_external_part_valid and args.is_arkui_x:
+        if not is_external_part_valid:
             continue
 
         if not use_sdk and is_external_part_valid:
