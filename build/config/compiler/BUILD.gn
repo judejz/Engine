@@ -981,14 +981,6 @@ config("chromium_code") {
     }
   } else {
     cflags = [ "-Wall" ]
-    if (treat_warnings_as_errors && !is_arkui_x) {
-      cflags += [ "-Werror" ]
-
-      # The compiler driver can sometimes (rarely) emit warnings before calling
-      # the actual linker.  Make sure these warnings are treated as errors as
-      # well.
-      ldflags = [ "-Werror" ]
-    }
     if (is_clang) {
       # Enable extra warnings for chromium_code when we control the compiler.
       cflags += [ "-Wextra" ]
@@ -1036,9 +1028,7 @@ config("chromium_code") {
   }
 
   configs = [ ":default_warnings" ]
-  if (is_arkui_x) {
-    configs += [ "//build/build_plugins/config:arkui_x_warning" ]
-  }
+  configs += [ "//build/build_plugins/config:arkui_x_warning" ]
 }
 
 # rtti ------------------------------------------------------------------------
