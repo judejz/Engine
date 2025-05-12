@@ -71,10 +71,10 @@ import("{{ generated_sdk_modules_gni }}")
       sdk_modules = {{ _sdk_type }}s.{{ os }}
       {% if release_type != "" %}
       zipfile_name =
-          "${sdk_type}-${{ "{" }}sdk_system_{{ os }}{{ "}" }}-${arch}-${arkuix_current_sdk_version}-${arkuix_release_type}.zip"
+          "${sdk_type}-${{ "{" }}sdk_system_{{ os }}{{ "}" }}-${arch}-${keels_current_sdk_version}-${keels_release_type}.zip"
       {% else %}
       zipfile_name =
-          "${sdk_type}-${{ "{" }}sdk_system_{{ os }}{{ "}" }}-${arch}-${arkuix_current_sdk_version}.zip"
+          "${sdk_type}-${{ "{" }}sdk_system_{{ os }}{{ "}" }}-${arch}-${keels_current_sdk_version}.zip"
       {% endif %}
     }
     {% endfor %}
@@ -94,7 +94,7 @@ foreach(os, sdk_systems) {
     package_info = {
       path = "{{ sdk_type }}"
       displayName = "{{ _display_name }}"
-      version = arkuix_current_sdk_version
+      version = keels_current_sdk_version
       apiVersion = "{{ api_version }}"
 
       {% if release_type != "" %}

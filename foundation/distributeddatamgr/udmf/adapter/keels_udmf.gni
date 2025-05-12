@@ -14,18 +14,18 @@
 ability_runtime_cross_platform_path =
     "//foundation/appframework/ability/ability_runtime/cross_platform"
 
-arkui_x_c_utils_path = "//commonlibrary/c_utils"
+keels_c_utils_path = "//commonlibrary/c_utils"
 
-arkui_x_hilog_path = "//base/hiviewdfx/hilog"
+keels_hilog_path = "//base/hiviewdfx/hilog"
 
-arkui_x_plugin_path = "//plugins"
+keels_plugin_path = "//plugins"
 
-arkui_x_multimedia_path = "//foundation/multimedia"
+keels_multimedia_path = "//foundation/multimedia"
 
-arkui_x_image_framework_path = "${arkui_x_multimedia_path}/image_framework"
+keels_image_framework_path = "${keels_multimedia_path}/image_framework"
 
-arkui_x_graphic_root_path = "//foundation/graphic"
+keels_graphic_root_path = "//foundation/graphic"
 
-arkui_x_graphic_2d_path = "${arkui_x_graphic_root_path}/graphic_2d"
+keels_graphic_2d_path = "${keels_graphic_root_path}/graphic_2d"
 
-arkui_x_graphic_surface_path = "${arkui_x_graphic_root_path}/graphic_surface"
+keels_graphic_surface_path = "${keels_graphic_root_path}/graphic_surface"

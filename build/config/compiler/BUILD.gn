@@ -1028,7 +1028,7 @@ config("chromium_code") {
   }
 
   configs = [ ":default_warnings" ]
-  configs += [ "//build/build_plugins/config:arkui_x_warning" ]
+  configs += [ "//build/build_plugins/config:keels_warning" ]
 }
 
 # rtti ------------------------------------------------------------------------

@@ -15,9 +15,9 @@
 import("//foundation/arkui/ace_engine/ace_config.gni")
 import("//foundation/arkui/ace_engine/build/ace_gen_obj.gni")
 
-arkui_x_components = [ "platformview" ]
+keels_components = [ "platformview" ]
 
-template("build_arkui_x_component") {
+template("build_keels_component") {
   forward_variables_from(invoker, "*")
 
   component_name = target_name
@@ -56,7 +56,7 @@ template("build_arkui_x_component") {
     #   snapshot_dep = [ ":gen_${js_source}_abc_$platform" ]
     # }
 
-    ohos_source_set("arkui_x_components_${component_name}_${platform}") {
+    ohos_source_set("keels_components_${component_name}_${platform}") {
       defines += invoker.defines
 
       sources = []

@@ -85,7 +85,7 @@ def extract_file(filename):
         os.remove(os.path.join(target_dir, "manifest_tag.xml"))
 
 
-def build_arkuix_sdk():
+def build_keels_sdk():
     src_root = find_top()
     build_android = ['{}/build.sh'.format(src_root), '--product-name', 'keels',
                      '--target-os', 'android', '--gn-args', 'enable_auto_pack=true', 'runtime_mode=release']
@@ -103,10 +103,10 @@ def build_arkuix_sdk():
 
 def merge_sdk(sdk_home):
     host_os = sys.platform
-    arkuix_sdk_save_path = os.path.join(sdk_home, 'keels-sdk')
-    arkuix_sdk_path = os.path.join(find_top(), 'out/keels/packages/keels')
-    if os.path.exists(arkuix_sdk_path):
-        shutil.copytree(arkuix_sdk_path, arkuix_sdk_save_path, dirs_exist_ok=True)
+    keels_sdk_save_path = os.path.join(sdk_home, 'keels-sdk')
+    keels_sdk_path = os.path.join(find_top(), 'out/keels/packages/keels')
+    if os.path.exists(keels_sdk_path):
+        shutil.copytree(keels_sdk_path, keels_sdk_save_path, dirs_exist_ok=True)
     sdk_dirs = []
     if host_os == 'linux':
         sdk_dirs.append(os.path.join(sdk_home, "ohos-sdk/linux"))
@@ -163,8 +163,8 @@ def main():
         os.makedirs(sdk_home)
     print(sdk_home)
 
-    # Build ArkUI-X SDK
-    build_arkuix_sdk()
+    # Build KEELS SDK
+    build_keels_sdk()
 
     # Download OHOS SDK
     try:
