@@ -1,4 +1,4 @@
-framework module libarkui_ios {
+framework module libkeels_ios {
   umbrella header "Ace.h"
 
   export *

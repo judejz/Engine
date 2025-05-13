@@ -13,21 +13,21 @@
 
 # ArkUI-X version
 declare_args() {
-  arkuix_sdk_version = "5.0.1.113"
-  arkuix_api_version = "14"
+  keels_sdk_version = "5.0.1.113"
+  keels_api_version = "14"
 
   # Release type, optional values: Betax, RCx...
-  arkuix_release_type = "Release"
-  arkuix_meta_version = "1.0.0"
-  arkuix_platform_version = "4.0.0"
+  keels_release_type = "Release"
+  keels_meta_version = "1.0.0"
+  keels_platform_version = "4.0.0"
 }
 
 # ArkUI-X SDK version
 declare_args() {
-  arkuix_current_sdk_version = arkuix_sdk_version
+  keels_current_sdk_version = keels_sdk_version
 }
 
 # ArkUI-X NDK version
 declare_args() {
-  arkuix_current_ndk_version = arkuix_current_sdk_version
+  keels_current_ndk_version = keels_current_sdk_version
 }

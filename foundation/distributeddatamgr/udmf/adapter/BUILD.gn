@@ -11,7 +11,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 import("//build/ohos.gni")
-import("//foundation/distributeddatamgr/udmf/adapter/arkui_x_udmf.gni")
+import("//foundation/distributeddatamgr/udmf/adapter/keels_udmf.gni")
 import("//foundation/distributeddatamgr/udmf/udmf.gni")
 
 config("udmf_client_config") {
@@ -57,22 +57,22 @@ config("udmf_napi_config") {
   ]
 }
 
-config("arkui_x_udmf_config") {
+config("keels_udmf_config") {
   include_dirs = [
-    "${arkui_x_image_framework_path}/interfaces/innerkits/include",
-    "${arkui_x_image_framework_path}/interfaces/kits/js/common/include",
-    "${arkui_x_image_framework_path}/frameworks/innerkitsimpl/receiver/include",
-    "${arkui_x_image_framework_path}/frameworks/innerkitsimpl/utils/include",
-    "${arkui_x_graphic_2d_path}/rosen/modules/platform/ipc_core",
-    "${arkui_x_graphic_2d_path}/utils/color_manager/export",
-    "${arkui_x_graphic_surface_path}/interfaces/inner_api/common",
-    "${arkui_x_graphic_surface_path}/interfaces/inner_api/surface",
-    "${arkui_x_graphic_surface_path}/interfaces/inner_api/utils",
+    "${keels_image_framework_path}/interfaces/innerkits/include",
+    "${keels_image_framework_path}/interfaces/kits/js/common/include",
+    "${keels_image_framework_path}/frameworks/innerkitsimpl/receiver/include",
+    "${keels_image_framework_path}/frameworks/innerkitsimpl/utils/include",
+    "${keels_graphic_2d_path}/rosen/modules/platform/ipc_core",
+    "${keels_graphic_2d_path}/utils/color_manager/export",
+    "${keels_graphic_surface_path}/interfaces/inner_api/common",
+    "${keels_graphic_surface_path}/interfaces/inner_api/surface",
+    "${keels_graphic_surface_path}/interfaces/inner_api/utils",
     "${third_party_path}/skia",
   ]
 }
 
-arkui_x_public_source = [
+keels_public_source = [
   "${udmf_framework_path}/innerkitsimpl/common/unified_key.cpp",
   "${udmf_framework_path}/innerkitsimpl/common/unified_meta.cpp",
   "${udmf_framework_path}/innerkitsimpl/data/application_defined_record.cpp",
@@ -96,7 +96,7 @@ arkui_x_public_source = [
   "${udmf_framework_path}/innerkitsimpl/data/video.cpp",
 ]
 
-ohos_source_set("arkui_x_udmf_data") {
+ohos_source_set("keels_udmf_data") {
   sources = [
     "${udmf_framework_path}/common/base32_utils.cpp",
     "${udmf_framework_path}/common/custom_utd_json_parser.cpp",
@@ -107,17 +107,17 @@ ohos_source_set("arkui_x_udmf_data") {
     "${udmf_framework_path}/common/utd_graph.cpp",
   ]
 
-  sources += arkui_x_public_source
+  sources += keels_public_source
 
   deps = [
-    "${arkui_path}/ace_engine/adapter/${target_os}/build:libarkui_${target_os}",
-    "${arkui_x_c_utils_path}/base:utilsbase",
-    "${arkui_x_hilog_path}/interfaces/native/innerkits:libhilog_${target_os}",
+    "${arkui_path}/ace_engine/adapter/${target_os}/build:libkeels_${target_os}",
+    "${keels_c_utils_path}/base:utilsbase",
+    "${keels_hilog_path}/interfaces/native/innerkits:libhilog_${target_os}",
     "${third_party_path}/cJSON:cjson_static",
   ]
 
   configs = [
-    ":arkui_x_udmf_config",
+    ":keels_udmf_config",
     ":udmf_client_config",
     "${ability_runtime_cross_platform_path}/interfaces/inner_api/want:want_params_config",
   ]
@@ -126,19 +126,19 @@ ohos_source_set("arkui_x_udmf_data") {
   part_name = "udmf"
 }
 
-ohos_source_set("arkui_x_udmf_data_inner") {
-  sources = arkui_x_public_source
+ohos_source_set("keels_udmf_data_inner") {
+  sources = keels_public_source
 
-  include_dirs = [ "${arkui_x_hilog_path}/interfaces/native/innerkits/include" ]
+  include_dirs = [ "${keels_hilog_path}/interfaces/native/innerkits/include" ]
 
   deps = [
     "${arkui_path}/napi/:ace_napi",
-    "${arkui_x_c_utils_path}/base:utilsbase",
-    "${arkui_x_hilog_path}/interfaces/native/innerkits:libhilog_${target_os}",
+    "${keels_c_utils_path}/base:utilsbase",
+    "${keels_hilog_path}/interfaces/native/innerkits:libhilog_${target_os}",
   ]
 
   configs = [
-    ":arkui_x_udmf_config",
+    ":keels_udmf_config",
     ":udmf_client_config",
     "${ability_runtime_cross_platform_path}/interfaces/inner_api/want:want_params_config",
   ]
@@ -147,25 +147,25 @@ ohos_source_set("arkui_x_udmf_data_inner") {
   part_name = "udmf"
 }
 
-config("arkui_x_udmf_napi_config") {
+config("keels_udmf_napi_config") {
   include_dirs = [
     "${arkui_path}/napi/interfaces/kits",
     "${arkui_path}/napi/interfaces/inner_api",
-    "${arkui_x_hilog_path}/interfaces/native/innerkits/include",
-    "${arkui_x_image_framework_path}/interfaces/kits/js/common/include",
-    "${arkui_x_image_framework_path}/frameworks/innerkitsimpl/receiver/include",
-    "${arkui_x_image_framework_path}/frameworks/innerkitsimpl/utils/include",
-    "${arkui_x_image_framework_path}/interfaces/innerkits/include",
-    "${arkui_x_graphic_surface_path}/interfaces/inner_api/common",
-    "${arkui_x_graphic_surface_path}/interfaces/inner_api/surface",
-    "${arkui_x_graphic_surface_path}/interfaces/inner_api/utils",
-    "${arkui_x_graphic_2d_path}/utils/color_manager/export",
-    "${arkui_x_graphic_2d_path}/rosen/modules/platform/ipc_core",
+    "${keels_hilog_path}/interfaces/native/innerkits/include",
+    "${keels_image_framework_path}/interfaces/kits/js/common/include",
+    "${keels_image_framework_path}/frameworks/innerkitsimpl/receiver/include",
+    "${keels_image_framework_path}/frameworks/innerkitsimpl/utils/include",
+    "${keels_image_framework_path}/interfaces/innerkits/include",
+    "${keels_graphic_surface_path}/interfaces/inner_api/common",
+    "${keels_graphic_surface_path}/interfaces/inner_api/surface",
+    "${keels_graphic_surface_path}/interfaces/inner_api/utils",
+    "${keels_graphic_2d_path}/utils/color_manager/export",
+    "${keels_graphic_2d_path}/rosen/modules/platform/ipc_core",
     "${third_party_path}/skia",
   ]
 }
 
-ohos_source_set("arkui_x_uniformtypedescriptor") {
+ohos_source_set("keels_uniformtypedescriptor") {
   include_dirs = [
     "${udmf_framework_path}/innerkitsimpl/data",
     "${udmf_root_path}/adapter/framework/innerkitsimpl/client",
@@ -176,15 +176,15 @@ ohos_source_set("arkui_x_uniformtypedescriptor") {
     "${udmf_root_path}/adapter/framework/innerkitsimpl/client/utd_client.cpp",
   ]
   deps = [
-    ":arkui_x_udmf_data",
-    "${arkui_x_c_utils_path}/base:utilsbase",
-    "${arkui_x_hilog_path}/interfaces/native/innerkits:libhilog_${target_os}",
-    "${arkui_x_plugin_path}/libs/napi:napi_${target_os}",
+    ":keels_udmf_data",
+    "${keels_c_utils_path}/base:utilsbase",
+    "${keels_hilog_path}/interfaces/native/innerkits:libhilog_${target_os}",
+    "${keels_plugin_path}/libs/napi:napi_${target_os}",
   ]
 
   public_configs = [
     ":udmf_napi_config",
-    ":arkui_x_udmf_napi_config",
+    ":keels_udmf_napi_config",
     "${ability_runtime_cross_platform_path}/interfaces/inner_api/jsruntime:jsruntime_config",
     "${ability_runtime_cross_platform_path}/interfaces/inner_api/hilog:ability_cross_platform_hilog_config",
     "${ability_runtime_cross_platform_path}/interfaces/inner_api/want:want_params_config",
@@ -194,7 +194,7 @@ ohos_source_set("arkui_x_uniformtypedescriptor") {
   part_name = "udmf"
 }
 
-ohos_source_set("arkui_x_unifieddatachannel") {
+ohos_source_set("keels_unifieddatachannel") {
   include_dirs = [
     "${udmf_root_path}/adapter/framework/innerkitsimpl/client",
     "${third_party_path}/bounds_checking_function/include",
@@ -208,25 +208,25 @@ ohos_source_set("arkui_x_unifieddatachannel") {
 
   public_configs = [
     ":udmf_napi_config",
-    ":arkui_x_udmf_napi_config",
+    ":keels_udmf_napi_config",
     "${ability_runtime_cross_platform_path}/interfaces/inner_api/jsruntime:jsruntime_config",
     "${ability_runtime_cross_platform_path}/interfaces/inner_api/hilog:ability_cross_platform_hilog_config",
     "${ability_runtime_cross_platform_path}/interfaces/inner_api/want:want_params_config",
   ]
 
   deps = [
-    ":arkui_x_udmf_data",
+    ":keels_udmf_data",
     "${ability_runtime_cross_platform_path}/interfaces/inner_api/want:cross_platform_want_params",
-    "${arkui_x_c_utils_path}/base:utilsbase",
-    "${arkui_x_hilog_path}/interfaces/native/innerkits:libhilog_${target_os}",
-    "${arkui_x_plugin_path}/libs/napi:napi_${target_os}",
+    "${keels_c_utils_path}/base:utilsbase",
+    "${keels_hilog_path}/interfaces/native/innerkits:libhilog_${target_os}",
+    "${keels_plugin_path}/libs/napi:napi_${target_os}",
   ]
 
   subsystem_name = "distributeddatamgr"
   part_name = "udmf"
 }
 
-ohos_source_set("arkui_x_udmf_data_napi") {
+ohos_source_set("keels_udmf_data_napi") {
   include_dirs = [
     "${ability_runtime_cross_platform_path}/interfaces/inner_api/want",
   ]
@@ -236,14 +236,14 @@ ohos_source_set("arkui_x_udmf_data_napi") {
 
   public_configs = [
     ":udmf_napi_config",
-    ":arkui_x_udmf_napi_config",
+    ":keels_udmf_napi_config",
     "${ability_runtime_cross_platform_path}/interfaces/inner_api/want:want_params_config",
   ]
 
   deps = [
-    ":arkui_x_udmf_data_inner",
+    ":keels_udmf_data_inner",
     "${ability_runtime_cross_platform_path}/interfaces/inner_api/want:cross_platform_want_params",
-    "${arkui_x_c_utils_path}/base:utilsbase",
+    "${keels_c_utils_path}/base:utilsbase",
   ]
 
   subsystem_name = "distributeddatamgr"

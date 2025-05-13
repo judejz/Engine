@@ -271,6 +271,3 @@ image_native_android_deps = [
 
 image_native_android_deps += skia_skcms
 image_native_android_deps += skia_platform
-if (!defined(is_arkui_x) || !is_arkui_x) {
-  image_native_android_deps += [ "//third_party/ffmpeg:libohosffmpeg" ]
-}

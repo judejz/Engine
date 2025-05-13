@@ -3836,14 +3836,7 @@ NAPI_EXTERN napi_status napi_get_stack_trace(napi_env env, std::string& stack)
 NAPI_EXTERN napi_status napi_get_hybrid_stack_trace(napi_env env, std::string& stack)
 {
     CHECK_ENV(env);
-
-#if defined(OHOS_PLATFORM) && !defined(is_arkui_x)
-    auto engine = reinterpret_cast<NativeEngine*>(env);
-    auto vm = engine->GetEcmaVm();
-    stack = DumpHybridStack(vm);
-#else
     HILOG_WARN("GetHybridStacktrace env get hybrid stack failed");
-#endif
     return napi_clear_last_error(env);
 }
 
