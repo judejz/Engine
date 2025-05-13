@@ -51,7 +51,29 @@ PaContainer::PaContainer(int32_t instanceId, void* paAbility, const PaContainerO
     type_ = options.type;
     hapPath_ = options.hapPath;
     workerPath_ =  options.workerPath;
+    InitializeBackend(options.language);
     platformEventCallback_ = std::move(callback);
+}
+
+void PaContainer::InitializeBackend(SrcLanguage language)
+{
+    // create backend
+    backend_ = Backend::Create();
+    auto paBackend = AceType::DynamicCast<PaBackend>(backend_);
+    CHECK_NULL_VOID(paBackend);
+
+    // set JS engine, init in JS thread
+    auto& loader = JsBackendEngineLoader::Get(GetPaEngineSharedLibrary());
+    auto jsEngine = loader.CreateJsBackendEngine(instanceId_);
+    jsEngine->AddExtraNativeObject("ability", paAbility_);
+    jsEngine->SetNeedDebugBreakPoint(AceApplicationInfo::GetInstance().IsNeedDebugBreakPoint());
+    jsEngine->SetDebugVersion(AceApplicationInfo::GetInstance().IsDebugVersion());
+    jsEngine->SetHapPath(hapPath_);
+    jsEngine->SetWorkerPath(workerPath_);
+    paBackend->SetJsEngine(jsEngine);
+
+    ACE_DCHECK(backend_);
+    backend_->Initialize(type_, language);
 }
 
 RefPtr<PaContainer> PaContainer::GetContainer(int32_t instanceId)
