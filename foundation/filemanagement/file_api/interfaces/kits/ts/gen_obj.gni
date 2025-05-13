@@ -15,7 +15,7 @@ import("//build/config/clang/clang.gni")
 import("//build/ohos.gni")
 
 ace_root = "//foundation/arkui/ace_engine"
-is_ohos_standard_system = is_standard_system && !is_arkui_x
+is_ohos_standard_system = false
 use_mingw_win = "${current_os}_${current_cpu}" == "mingw_x86_64"
 use_mac = "${current_os}_${current_cpu}" == "mac_x64" ||
           "${current_os}_${current_cpu}" == "mac_arm64"

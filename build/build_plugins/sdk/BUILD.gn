@@ -77,11 +77,11 @@ generate_args = [
   "--type2displayname",
   rebase_path("./type_to_display_name.json", root_build_dir),
   "--api-version",
-  arkuix_api_version,
+  keels_api_version,
   "--release-type",
-  arkuix_release_type,
+  keels_release_type,
   "--meta-version",
-  arkuix_meta_version,
+  keels_meta_version,
 ]
 
 foreach(os, sdk_systems) {
@@ -198,9 +198,9 @@ action_with_pydeps("arkui_cross_sdk_post") {
     "--arch",
     arch,
     "--sdk-version",
-    arkuix_current_sdk_version,
+    keels_current_sdk_version,
     "--release-type",
-    arkuix_release_type,
+    keels_release_type,
   ]
   outputs = [ _output ]
 }
@@ -208,7 +208,7 @@ action_with_pydeps("arkui_cross_sdk_post") {
 action("archive_unstripped_lib") {
   deps = [ "${generated_files_dir}:generated_arkui_cross_sdk" ]
   script = "//build/build_plugins/sdk/archive_unstripped_lib.py"
-  _output = "$arkui_cross_sdk_out_dir/keels-$arch-$arkuix_current_sdk_version-$arkuix_release_type-unstripped.zip"
+  _output = "$arkui_cross_sdk_out_dir/keels-$arch-$keels_current_sdk_version-$keels_release_type-unstripped.zip"
   args = [
     "--output-file",
     rebase_path(_output, root_build_dir),

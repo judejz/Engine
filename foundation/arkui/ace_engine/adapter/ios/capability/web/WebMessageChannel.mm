@@ -15,7 +15,7 @@
 
 #import "WebMessageChannel.h"
 
-#define WEBVIEW_MESSAGE_CHANNELS_VARIABLE_NAME @"arkuix_webView_MessageChannel"
+#define WEBVIEW_MESSAGE_CHANNELS_VARIABLE_NAME @"keels_webView_MessageChannel"
 @interface WebMessageChannel()
 @property (nonatomic, weak) WKWebView *webView;
 @property (nonatomic, strong) NSArray* allPorts;

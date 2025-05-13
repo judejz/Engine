@@ -91,7 +91,7 @@ public class StageApplicationDelegate {
 
     private static final String ARKUIX_LIBS = "/keels/libs/";
 
-    private static final String ARKUIX_LIB_NAME = "/libarkui_android.so";
+    private static final String ARKUIX_LIB_NAME = "/libkeels_android.so";
 
     private static final String ARCH_ARM64 = "arm64-v8a";
 

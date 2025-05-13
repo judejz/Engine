@@ -84,7 +84,7 @@ class ApkInstallKit(ITestKit):
                     (app_file, device.__get_serial__(), result))
             self.installed_app.add(app_file)
         # arkuix跨平台测试需要一个入口文件来启动，通过查找app包名获取文件路径
-        if request.root.source.test_type == DeviceTestType.arkuix_jsunit_test:
+        if request.root.source.test_type == DeviceTestType.keels_jsunit_test:
             for app in self.installed_app:
                 app_name = get_app_name_by_tool(app, [get_aapt_path()])
                 if app_name == request.config.bundle_name:

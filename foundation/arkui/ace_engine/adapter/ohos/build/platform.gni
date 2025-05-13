@@ -16,7 +16,7 @@ import("//foundation/arkui/ace_engine/build/ace_controller.gni")
 
 platforms = []
 
-is_ohos_standard_system = is_standard_system && !is_arkui_x
+is_ohos_standard_system = false
 if (is_ohos_standard_system) {
   ohos_platform = {
     name = "ohos"

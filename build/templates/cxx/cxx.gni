@@ -69,7 +69,7 @@ template("ohos_executable") {
   assert(subsystem_name != "")
   assert(part_name != "")
 
-  if (defined(is_arkui_x) && is_arkui_x && defined(invoker.external_deps)) {
+  if (defined(invoker.external_deps)) {
     invoker.external_deps = []
   }
 
@@ -550,7 +550,7 @@ template("ohos_shared_library") {
   assert(subsystem_name != "")
   assert(part_name != "")
 
-  if (defined(is_arkui_x) && is_arkui_x && defined(invoker.external_deps)) {
+  if (defined(invoker.external_deps)) {
     invoker.external_deps = []
   }
 
@@ -1244,7 +1244,7 @@ template("ohos_static_library") {
   assert(subsystem_name != "")
   assert(part_name != "")
 
-  if (defined(is_arkui_x) && is_arkui_x && defined(invoker.external_deps)) {
+  if (defined(invoker.external_deps)) {
     invoker.external_deps = []
   }
 
@@ -1517,7 +1517,7 @@ template("ohos_source_set") {
   assert(subsystem_name != "")
   assert(part_name != "")
 
-  if (defined(is_arkui_x) && is_arkui_x && defined(invoker.external_deps)) {
+  if (defined(invoker.external_deps)) {
     invoker.external_deps = []
   }
 

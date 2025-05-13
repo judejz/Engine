@@ -127,7 +127,7 @@ class DeviceTestType(object):
     oh_rust_test = "OHRustTest"
     oh_yara_test = "OHYaraTest"
     validator_test = "ValidatorTest"
-    arkuix_jsunit_test = "ARKUIXJSUnitTest"
+    keels_jsunit_test = "ARKUIXJSUnitTest"
 
 
 @dataclass
