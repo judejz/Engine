@@ -20,11 +20,6 @@
       "use_symlink": "True"
     },
     {
-      "src": "arkcompiler/ets_frontend/legacy_bin/api8/node_modules",
-      "dest": "prebuilts/build-tools/common/ts2abc/node_modules",
-      "use_symlink": "True"
-    },
-    {
       "src": "test/testfwk/arkxtest/jsunit",
       "dest": "developtools/ace_ets2bundle/compiler/node_modules/@ohos/hypium",
       "use_symlink": "False"
