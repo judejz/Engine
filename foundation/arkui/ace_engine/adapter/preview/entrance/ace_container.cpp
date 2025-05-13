@@ -42,7 +42,6 @@
 #include "bridge/card_frontend/card_frontend.h"
 #include "bridge/card_frontend/card_frontend_declarative.h"
 #include "bridge/card_frontend/form_frontend_declarative.h"
-#include "bridge/common/utils/engine_helper.h"
 #include "bridge/declarative_frontend/declarative_frontend.h"
 #include "bridge/declarative_frontend/engine/jsi/jsi_declarative_engine.h"
 #include "core/common/ace_engine.h"
@@ -167,6 +166,8 @@ void AceContainer::InitializeFrontend()
 
 void AceContainer::RunNativeEngineLoop()
 {
+    taskExecutor_->PostTask([frontend = frontend_]() { frontend->RunNativeEngineLoop(); }, TaskExecutor::TaskType::JS,
+        "ArkUIRunNativeEngineLoop");
     // After the JS thread executes frontend ->RunNativeEngineLoop(),
     // it is thrown back into the Platform thread queue to form a loop.
     taskExecutor_->PostTask([this]() { RunNativeEngineLoop(); },

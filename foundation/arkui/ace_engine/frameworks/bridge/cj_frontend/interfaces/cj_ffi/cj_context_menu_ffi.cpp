@@ -17,7 +17,6 @@
 
 #include "base/subwindow/subwindow.h"
 #include "base/subwindow/subwindow_manager.h"
-#include "bridge/common/utils/engine_helper.h"
 #include "core/common/container.h"
 
 using namespace OHOS::Ace;

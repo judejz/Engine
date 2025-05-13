@@ -19,7 +19,6 @@
 #include <mutex>
 
 #include "base/utils/base_id.h"
-#include "bridge/js_frontend/frontend_delegate.h"
 #include "bridge/cj_frontend/frontend/cj_page_router_abstract.h"
 
 namespace OHOS::Ace::Framework {

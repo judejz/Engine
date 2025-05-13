@@ -61,7 +61,6 @@
 #include "base/utils/utils.h"
 #include "bridge/card_frontend/card_frontend.h"
 #include "bridge/card_frontend/form_frontend_declarative.h"
-#include "bridge/common/utils/engine_helper.h"
 #include "bridge/declarative_frontend/declarative_frontend.h"
 #include "bridge/declarative_frontend/engine/jsi/jsi_declarative_engine.h"
 #include "core/common/ace_application_info.h"
@@ -1724,6 +1723,20 @@ void AceContainer::ForceFullGC()
 void AceContainer::SetLocalStorage(
     NativeReference* storage, const std::shared_ptr<OHOS::AbilityRuntime::Context>& context)
 {
+    ContainerScope scope(instanceId_);
+    taskExecutor_->PostSyncTask(
+        [frontend = WeakPtr<Frontend>(frontend_), storage,
+            contextWeak = std::weak_ptr<OHOS::AbilityRuntime::Context>(context), id = instanceId_,
+            sharedRuntime = sharedRuntime_] {
+            auto sp = frontend.Upgrade();
+            auto contextRef = contextWeak.lock();
+            if (!sp || !contextRef) {
+                ReleaseStorageReference(sharedRuntime, storage);
+                return;
+            }
+            ReleaseStorageReference(sharedRuntime, storage);
+        },
+        TaskExecutor::TaskType::JS, "ArkUISetLocalStorage");
 }
 
 void AceContainer::AddAssetPath(int32_t instanceId, const std::string& packagePath, const std::string& hapPath,

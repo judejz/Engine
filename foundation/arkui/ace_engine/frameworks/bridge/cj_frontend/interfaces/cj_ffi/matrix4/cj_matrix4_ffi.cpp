@@ -16,7 +16,6 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/matrix4/cj_matrix4_ffi.h"
 
 #include "base/utils/utils.h"
-#include "bridge/common/utils/engine_helper.h"
 
 namespace OHOS::Matrix4 {
 

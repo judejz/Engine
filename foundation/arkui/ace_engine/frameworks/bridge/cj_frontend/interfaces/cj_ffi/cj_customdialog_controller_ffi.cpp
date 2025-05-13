@@ -22,7 +22,6 @@
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/pipeline_ng/pipeline_context.h"
 #include "frameworks/base/memory/referenced.h"
-#include "frameworks/bridge/common/utils/engine_helper.h"
 
 using namespace OHOS::Ace;
 using namespace OHOS::FFI;

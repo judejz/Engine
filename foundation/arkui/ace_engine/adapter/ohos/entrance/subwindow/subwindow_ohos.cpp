@@ -53,7 +53,6 @@
 #include "core/components_ng/pattern/overlay/overlay_manager.h"
 #include "core/components_ng/render/adapter/rosen_render_context.h"
 #include "core/components_ng/render/adapter/rosen_window.h"
-#include "frameworks/bridge/common/utils/engine_helper.h"
 #include "frameworks/bridge/declarative_frontend/declarative_frontend.h"
 
 namespace OHOS::Ace {
@@ -1196,31 +1195,6 @@ void SubwindowOhos::ShowToastForAbility(const NG::ToastInfo& toastInfo)
     TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "show toast for ability enter, containerId : %{public}d", childContainerId_);
     SetIsToastWindow(
         toastInfo.showMode == NG::ToastShowMode::TOP_MOST || toastInfo.showMode == NG::ToastShowMode::SYSTEM_TOP_MOST);
-
-    RefPtr<Framework::FrontendDelegate> delegate;
-    auto frontend = AceType::DynamicCast<DeclarativeFrontend>(aceContainer->GetFrontend());
-    CHECK_NULL_VOID(frontend);
-    delegate = frontend->GetDelegate();
-    if (!delegate) {
-        TAG_LOGE(AceLogTag::ACE_SUB_WINDOW, "get engine failed, containerId : %{public}d",
-            aceContainer->GetInstanceId());
-        return;
-    }
-
-    ContainerScope scope(childContainerId_);
-    auto parentContainer = Platform::AceContainer::GetContainer(parentContainerId_);
-    CHECK_NULL_VOID(parentContainer);
-    if (parentContainer->IsScenceBoardWindow() || toastInfo.showMode == NG::ToastShowMode::TOP_MOST ||
-        toastInfo.showMode == NG::ToastShowMode::SYSTEM_TOP_MOST) {
-        ResizeWindow();
-        // Recover current subwindow in subwindow manager to ensure popup/menu can close the right subwindow
-        auto currentWindow = SubwindowManager::GetInstance()->GetCurrentWindow();
-        ShowWindow(false);
-        SubwindowManager::GetInstance()->SetCurrentSubwindow(currentWindow);
-        CHECK_NULL_VOID(window_);
-        window_->SetTouchable(false);
-    }
-    delegate->ShowToast(toastInfo);
 }
 
 void SubwindowOhos::ShowToastForService(const NG::ToastInfo& toastInfo)

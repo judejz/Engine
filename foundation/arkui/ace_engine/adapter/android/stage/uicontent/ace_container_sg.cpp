@@ -58,7 +58,6 @@
 #else
 #include "frameworks/bridge/declarative_frontend/declarative_frontend.h"
 #endif
-#include "frameworks/bridge/common/utils/engine_helper.h"
 
 namespace OHOS::Ace::Platform {
 namespace {
@@ -125,11 +124,6 @@ AceContainerSG::AceContainerSG(int32_t instanceId, FrontendType type,
 
 void AceContainerSG::Initialize()
 {
-    // For Declarative_js frontend use UI as JS thread, so initializeFrontend after UI thread's creation
-    ContainerScope scope(instanceId_);
-    if (type_ != FrontendType::DECLARATIVE_JS && type_ != FrontendType::DECLARATIVE_CJ) {
-        InitializeFrontend();
-    }
 }
 
 void AceContainerSG::Destroy()
@@ -173,6 +167,8 @@ void AceContainerSG::Destroy()
         if (GetSettings().usePlatformAsUIThread && GetSettings().useUIAsJSThread) {
             jsTask();
             LOGI("AceContainerSG::Destroy frontend end");
+	} else {
+            taskExecutor_->PostTask(jsTask, TaskExecutor::TaskType::JS, "ArkUI-XAceContainerSGDestroyFrontend");
         }
     }
     // Clear the data of this container
@@ -803,6 +799,15 @@ void AceContainerSG::TriggerGarbageCollection()
     ContainerScope scope(instanceId_);
     taskExecutor_->PostTask(
         [] { PurgeMallocCache(); }, TaskExecutor::TaskType::UI, "ArkUI-XAceContainerSGTriggerGarbageCollectionUI");
+    taskExecutor_->PostTask(
+        [frontend = WeakPtr<Frontend>(frontend_)]() {
+            auto frontendRef = frontend.Upgrade();
+            if (frontendRef) {
+                frontendRef->TriggerGarbageCollection();
+            }
+            PurgeMallocCache();
+        },
+        TaskExecutor::TaskType::JS, "ArkUI-XAceContainerSGTriggerGarbageCollectionJS");
 }
 
 void AceContainerSG::NotifyFontNodes()
@@ -1011,6 +1016,8 @@ void AceContainerSG::DestroyContainer(int32_t instanceId, const std::function<vo
         taskExecutor->PostSyncTask([] { LOGI("Wait UI thread..."); }, TaskExecutor::TaskType::UI,
             "ArkUI-XAceContainerSGDestroyContainerWaitUI");
     }
+    taskExecutor->PostSyncTask([] { LOGI("Wait JS thread..."); }, TaskExecutor::TaskType::JS,
+            "ArkUI-XAceContainerSGDestroyContainerWaitJS");
     container->DestroyView(); // Stop all threads(ui,gpu,io) for current ability.
     auto removeContainerTask = [instanceId, destroyCallback] {
         LOGI("Remove on Platform thread...");

@@ -18,7 +18,6 @@
 #include "base/utils/utils.h"
 #include "core/components_ng/base/inspector_filter.h"
 #include "core/pipeline/pipeline_base.h"
-#include "frameworks/bridge/common/utils/engine_helper.h"
 #include "frameworks/core/pipeline_ng/pipeline_context.h"
 #include "core/common/recorder/event_recorder.h"
 #include "core/components_ng/base/frame_node.h"
@@ -39,22 +38,6 @@ void NavigatorEventHub::NavigatePage()
             .SetExtra(Recorder::KEY_NAV_PAGE_PARAM, params_)
             .SetExtra(Recorder::KEY_NAV_PAGE_TYPE, GetNavigatorType());
         Recorder::EventRecorder::Get().OnEvent(std::move(builder));
-    }
-
-    auto delegate = EngineHelper::GetCurrentDelegate();
-    CHECK_NULL_VOID(delegate);
-    switch (type_) {
-        case NavigatorType::PUSH:
-            delegate->Push(url_, params_);
-            break;
-        case NavigatorType::REPLACE:
-            delegate->Replace(url_, params_);
-            break;
-        case NavigatorType::BACK:
-            delegate->Back(url_, params_);
-            break;
-        default:
-            break;
     }
 }
 

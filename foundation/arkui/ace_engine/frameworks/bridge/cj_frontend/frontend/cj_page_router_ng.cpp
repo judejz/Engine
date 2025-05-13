@@ -20,8 +20,9 @@
 #include "bridge/cj_frontend/frontend/cj_frontend_abstract.h"
 #include "bridge/cj_frontend/frontend/cj_page_loader.h"
 #include "bridge/declarative_frontend/ng/entry_page_info.h"
-#include "bridge/js_frontend/frontend_delegate.h"
+#include "bridge/js_frontend/frontend_delegate_impl.h"
 #include "core/common/container.h"
+#include "core/components_ng/pattern/stage/page_info.h"
 #include "core/components_ng/pattern/stage/page_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline_ng/pipeline_context.h"
@@ -238,7 +239,7 @@ void CJPageRouterNG::DisableAlertBeforeBackPage()
     pageInfo->SetAlertCallback(nullptr);
 }
 
-void CJPageRouterNG::ClearAlertCallback(const RefPtr<PageInfo>& pageInfo)
+void CJPageRouterNG::ClearAlertCallback(const RefPtr<NG::PageInfo>& pageInfo)
 {
     if (pageInfo->GetAlertCallback()) {
         // notify to clear js reference

@@ -27,7 +27,6 @@
 #include "base/thread/background_task_executor.h"
 #include "base/thread/task_executor.h"
 #include "base/utils/utils.h"
-#include "bridge/common/utils/engine_helper.h"
 #include "core/common/ace_application_info.h"
 #include "core/common/ace_engine.h"
 #include "core/common/anr_thread.h"
