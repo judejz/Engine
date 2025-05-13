@@ -12,129 +12,9 @@
 # limitations under the License.
 
 import("//build/ohos.gni")
-# import("//build/templates/abc/ohos_abc.gni")
 import("//foundation/arkui/ace_engine/ace_config.gni")
 import("//foundation/arkui/ace_engine/build/ace_ext.gni")
 import("//foundation/arkui/ace_engine/build/ace_gen_obj.gni")
-
-# declarative frontend source
-template("declarative_frontend") {
-  forward_variables_from(invoker, "*")
-
-  ohos_source_set(target_name) {
-    subsystem_name = ace_engine_subsystem
-    part_name = ace_engine_part
-    defines += invoker.defines
-    defines += [ "USE_ARK_ENGINE" ]
-    configs = [ "$ace_root:ace_config" ]
-
-    include_dirs =
-        [ "$ace_napi_frameworks/bridge/declarative_frontend/engine/jsi" ]
-    sources = [
-      "ng/frontend_delegate_declarative_ng.cpp",
-      "ng/page_router_manager.cpp",
-    ]
-    if (ace_engine_feature_enable_split_mode &&
-        defined(vendor_configs.ace_engine_advanced_split_mode_dirs)) {
-      include_dirs += vendor_configs.ace_engine_advanced_split_mode_dirs
-    }
-
-    if (ace_engine_feature_enable_split_mode &&
-        defined(vendor_configs.ace_engine_advanced_split_mode_bridge)) {
-      sources += vendor_configs.ace_engine_advanced_split_mode_bridge
-    } else {
-      sources += [ "ng/page_router_manager_factory.cpp" ]
-    }
-
-    deps = [ "$ace_root/frameworks/core/components/theme:build_theme_code" ]
-    all_dependent_configs = [
-      "//build/common/secure:secure_public_config"
-    ]
-    public_configs = [
-      "//build/common/secure:secure_public_config"
-    ]
-    deps += [
-      "//foundation/arkui/napi:ace_napi",
-    ]
-    external_deps = [
-      "napi:ace_napi",
-    ]
-    if (use_hilog) {
-      external_deps += [ "hilog:libhilog" ]
-    }
-  }
-}
-
-foreach(item, ace_platforms) {
-  platform = item.name
-  declarative_frontend("declarative_frontend_" + item.name) {
-    defines = []
-    config = {
-    }
-
-    if (defined(item.config)) {
-      config = item.config
-    }
-
-    if (defined(config.defines)) {
-      defines = config.defines
-    }
-  }
-}
-
-# js resources objects
-base_output_path = get_label_info(":gen_js_proxyclass", "target_out_dir")
-jsproxyclass_obj_path = base_output_path + "/js_proxy_class.o"
-jsenumstyle_obj_path = base_output_path + "/js_enum_style.o"
-jsmocksystemplugin_obj_path = base_output_path + "/js_mock_system_plugin.o"
-ark_theme_obj_path = base_output_path + "/arkTheme.o"
-jsuicontext_obj_path = base_output_path + "/jsUIContext.o"
-arkcomponent_obj_path = base_output_path + "/arkComponent.o"
-
-gen_obj("js_proxyclass") {
-  input = "engine/stateMgmt.js"
-  if (use_mac || use_mingw_win || use_linux || target_os == "ios") {
-    jsproxyclass_obj_path = base_output_path + "/js_proxy_class.c"
-  }
-  output = jsproxyclass_obj_path
-  snapshot_dep = []
-}
-
-gen_obj("js_enum_style") {
-  input = "engine/jsEnumStyle.js"
-  if (use_mac || use_mingw_win || use_linux || target_os == "ios") {
-    jsenumstyle_obj_path = base_output_path + "/js_enum_style.c"
-  }
-  output = jsenumstyle_obj_path
-  snapshot_dep = []
-}
-
-gen_obj("ark_theme") {
-  input = "engine/arkTheme.js"
-  if (use_mac || use_mingw_win || use_linux || target_os == "ios") {
-    ark_theme_obj_path = base_output_path + "/ark_theme.c"
-  }
-  output = ark_theme_obj_path
-  snapshot_dep = []
-}
-
-gen_obj("ark_component") {
-  input = "engine/arkComponent.js"
-  if (use_mac || use_mingw_win || use_linux || target_os == "ios") {
-    arkcomponent_obj_path = base_output_path + "/ark_component.c"
-  }
-  output = arkcomponent_obj_path
-  snapshot_dep = []
-}
-
-gen_obj("js_uicontext") {
-  input = "engine/jsUIContext.js"
-  if (use_mac || use_mingw_win || use_linux || target_os == "ios") {
-    jsuicontext_obj_path = base_output_path + "/jsUIContext.c"
-  }
-  output = jsuicontext_obj_path
-  snapshot_dep = []
-}
 
 # build declarative javascript engine source
 template("declarative_js_engine") {
@@ -153,20 +33,7 @@ template("declarative_js_engine") {
       defines += [ "SIMULATOR_64" ]
     }
 
-    deps = [
-      # ":ark_modifier",
-      # ":ark_theme_control",
-      # ":gen_obj_src_ark_component",
-      # ":gen_obj_src_ark_theme",
-      # ":gen_obj_src_js_enum_style",
-      # ":gen_obj_src_js_proxyclass",
-      # ":mock",
-      # ":prefetcher",
-      # ":statemanagement",
-      # ":x_node",
-    ]
-
-    deps += [ ":gen_obj_src_js_uicontext" ]
+    deps = [ ]
 
     configs = [ "$ace_root:ace_config" ]
     if (ace_engine_feature_enable_point_light) {
@@ -174,7 +41,6 @@ template("declarative_js_engine") {
     }
 
     sources = [
-      "interfaces/profiler/js_profiler.cpp",
       "view_stack_processor.cpp",
 
       # ark_theme
@@ -211,10 +77,6 @@ template("declarative_js_engine") {
         config.use_build_in_js_engine) {
     } else {
       deps += [ "$ace_root/build:libace_compatible" ]
-      if (defined(config.build_container_scope_lib) &&
-          config.build_container_scope_lib) {
-        deps += [ "$ace_napi:ace_container_scope_static" ]
-      }
     }
 
     deps += [ ":shape" ]
@@ -226,7 +88,7 @@ template("declarative_js_engine") {
     }
 
     if (platform == "windows" || platform == "mac" || platform == "linux") {
-      deps += [ ":gen_obj_src_js_mock_system_plugin" ]
+      # deps += [ ":gen_obj_src_js_mock_system_plugin" ]
     } else {
       if (defined(config.plugin_components_support) &&
           config.plugin_components_support) {
@@ -245,88 +107,3 @@ template("declarative_js_engine") {
     }
   }
 }
-
-# ohos_abc("statemanagement") {
-#   sources = [ "engine/jsStateManagement.js" ]
-#   output_name = "statemanagement"
-#   install_images = [ "system" ]
-#   module_install_dir = "etc/abc/arkui"
-#   subsystem_name = ace_engine_subsystem
-#   part_name = ace_engine_part
-# }
-# 
-# ohos_abc("mock") {
-#   sources = [ "engine/jsMock.js" ]
-#   output_name = "mock"
-#   install_images = [ "system" ]
-#   module_install_dir = "etc/abc/arkui"
-#   subsystem_name = ace_engine_subsystem
-#   part_name = ace_engine_part
-# }
-# 
-# ohos_abc("x_node") {
-#   sources = [ "engine/jsXNode.js" ]
-#   output_name = "node"
-#   install_images = [ "system" ]
-#   module_install_dir = "etc/abc/arkui"
-#   subsystem_name = ace_engine_subsystem
-#   part_name = ace_engine_part
-# }
-# 
-# ohos_abc("prefetcher") {
-#   sources = [ "engine/jsPrefetcher.js" ]
-#   output_name = "prefetcher"
-#   install_images = [ "system" ]
-#   module_install_dir = "etc/abc/arkui"
-#   subsystem_name = ace_engine_subsystem
-#   part_name = ace_engine_part
-# }
-
-action("gen_uicontext_ohos") {
-  script = "$ace_root/build/tools/gen_uicontext_ohos.py"
-  inputs = [
-    "$ace_root/frameworks/bridge/declarative_frontend/engine/jsUIContext.js",
-  ]
-  outputs = [ "$base_output_path/jsUIContext_ohos.js" ]
-  args = [
-    rebase_path(inputs[0]),
-    rebase_path(outputs[0]),
-  ]
-}
-
-# ohos_abc("uicontext") {
-#   sources = [ "$base_output_path/jsUIContext_ohos.js" ]
-#   output_name = "uicontext"
-#   deps = [ ":gen_uicontext_ohos" ]
-#   install_images = [ "system" ]
-#   module_install_dir = "etc/abc/arkui"
-#   subsystem_name = ace_engine_subsystem
-#   part_name = ace_engine_part
-# }
-# 
-# ohos_abc("ark_theme_control") {
-#   sources = [ "engine/arkThemeControl.js" ]
-#   output_name = "theme"
-#   install_images = [ "system" ]
-#   module_install_dir = "etc/abc/arkui"
-#   subsystem_name = ace_engine_subsystem
-#   part_name = ace_engine_part
-# }
-# 
-# ohos_abc("ark_modifier") {
-#   sources = [ "engine/arkModifier.js" ]
-#   output_name = "modifier"
-#   install_images = [ "system" ]
-#   module_install_dir = "etc/abc/arkui"
-#   subsystem_name = ace_engine_subsystem
-#   part_name = ace_engine_part
-# }
-# 
-# ohos_abc("shape") {
-#   sources = [ "engine/jsShape.js" ]
-#   output_name = "shape"
-#   install_images = [ "system" ]
-#   module_install_dir = "etc/abc/arkui"
-#   subsystem_name = ace_engine_subsystem
-#   part_name = ace_engine_part
-# }

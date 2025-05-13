@@ -11105,9 +11105,6 @@
         "//foundation/window/window_manager/interfaces/kits/napi/common:dm_napi_common": [
             "//third_party/node/src/"
         ],
-        "//foundation/window/window_manager/interfaces/kits/napi/display_runtime:display_napi": [
-            "//foundation/multimedia/image_framework/interfaces/innerkits/include/"
-        ],
         "//foundation/window/window_manager/interfaces/kits/napi/picture_in_picture_napi:pipwindow_napi": [
             "//foundation/arkui/ace_engine/interface/inner_api/ace/"
         ],

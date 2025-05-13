@@ -19,7 +19,6 @@ config("display_manager_config") {
     "${app_framework_window_manager_path}/dm/include",
     "${app_framework_window_manager_path}/utils/include",
     "${window_manager_napi_path}/innerkits/dm",
-    "${window_manager_napi_path}/kits/kits/napi/display_runtime",
   ]
 }
 
@@ -45,7 +44,6 @@ template("display_manager") {
     include_dirs = [
       "${app_framework_window_manager_path}/dm/include",
       "${display_manager_napi_path}/innerkits/dm",
-      "${display_manager_napi_path}/kits/kits/napi/display_runtime",
       "//commonlibrary/c_utils/base/include",
       "//foundation/appframework/window_manager/utils/include",
     ]
@@ -56,7 +54,7 @@ template("display_manager") {
     ]
 
     deps = [
-      "${display_manager_napi_path}/kits/napi/display_runtime:dm_napi",
+      "//foundation/appframework/window_manager/utils:wm_utils",
       "//foundation/appframework/arkui/uicontent:ace_uicontent_interface",
     ]
 

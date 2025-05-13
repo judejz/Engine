@@ -180,12 +180,6 @@ void AceContainer::InitializeAppConfig(const std::string& assetPath, const std::
     auto declarativeFrontend = AceType::DynamicCast<DeclarativeFrontend>(frontend_);
     CHECK_NULL_VOID(declarativeFrontend);
     declarativeFrontend->InitializeModuleSearcher(bundleName, moduleName, assetPath, isBundle);
-
-    auto formFrontend = AceType::DynamicCast<FormFrontendDeclarative>(frontend_);
-    CHECK_NULL_VOID(formFrontend);
-    formFrontend->SetBundleName(bundleName);
-    formFrontend->SetModuleName(moduleName);
-    formFrontend->SetIsBundle(isBundle);
 }
 
 void AceContainer::SetHspBufferTrackerCallback()

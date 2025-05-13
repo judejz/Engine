@@ -16,7 +16,6 @@ import("//foundation/graphic/graphic_2d/graphic_config.gni")
 
 group("color_manager") {
   public_deps = [
-    "$graphic_2d_root/interfaces/kits/napi/graphic/color_manager:color_space_object_convertor",
     "color_manager:color_manager",
   ]
 }
