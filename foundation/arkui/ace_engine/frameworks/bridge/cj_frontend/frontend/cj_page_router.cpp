@@ -120,7 +120,7 @@ void CJPageRouter::LoadPage(int32_t pageId, const OHOS::Ace::CJPageRouterAbstrac
 {
     LOGI("LoadPage[%{public}d]: %{public}s.", pageId, target.url.c_str());
     if (pageId < 0) {
-        LOGE("FrontendDelegateDeclarative, invalid page id");
+        LOGE("CJ LoadPage, invalid page id");
         return;
     }
     auto document = AceType::MakeRefPtr<DOMDocument>(pageId);

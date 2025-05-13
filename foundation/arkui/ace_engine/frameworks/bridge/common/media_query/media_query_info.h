@@ -33,9 +33,6 @@ public:
     MediaQueryInfo() = default;
     ~MediaQueryInfo() override = default;
 
-    static std::unique_ptr<JsonValue> GetMediaQueryJsonInfo();
-    std::string GetMediaQueryInfo() const;
-
     static std::string GetDeviceType();
 
     static std::string GetOrientation();

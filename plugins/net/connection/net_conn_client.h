@@ -18,7 +18,7 @@
 
 #include "i_net_conn_callback.h"
 #include "net_specifier.h"
-#include "net_conn_callback_observer.h"
+// #include "net_conn_callback_observer.h"
 #include "http_proxy.h"
 #include "net_supplier_callback_base.h"
 #include "net_supplier_info.h"

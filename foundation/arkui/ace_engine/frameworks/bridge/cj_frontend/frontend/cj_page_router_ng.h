@@ -18,7 +18,8 @@
 
 #include "core/components_ng/base/frame_node.h"
 #include "bridge/cj_frontend/frontend/cj_page_router_abstract.h"
-#include "bridge/declarative_frontend/ng/page_router_manager.h"
+// #include "bridge/declarative_frontend/ng/page_router_manager.h"
+#include "bridge/declarative_frontend/ng/entry_page_info.h"
 
 #include <string>
 

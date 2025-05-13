@@ -23,7 +23,6 @@ template("plugin_notification_manager_static") {
     include_dirs = [
       "//base/notification/distributed_notification_service/frameworks/core/include",
       "//plugins/interfaces/native",
-      "//foundation/appframework/ability/ability_runtime/cross_platform/frameworks/js/napi/napi_common",
       "//plugins/notification_manager",
       "//third_party/json/include",
     ]

@@ -1820,17 +1820,6 @@ void AceContainer::AttachView(std::shared_ptr<Window> window, const RefPtr<AceVi
     pipelineContext_->SetTextFieldManager(AceType::MakeRefPtr<NG::TextFieldManagerNG>());
 #endif
 
-#ifdef FORM_SUPPORTED
-    if (isFormRender_) {
-        pipelineContext_->SetIsFormRender(isFormRender_);
-        auto cardFrontend = AceType::DynamicCast<FormFrontendDeclarative>(frontend_);
-        if (cardFrontend) {
-            cardFrontend->SetTaskExecutor(taskExecutor_);
-            cardFrontend->SetLoadCardCallBack(WeakPtr<PipelineBase>(pipelineContext_));
-        }
-    }
-#endif
-
     pipelineContext_->SetRootSize(density, width, height);
     if (isFormRender_) {
         pipelineContext_->OnSurfaceDensityChanged(density);
@@ -2571,15 +2560,6 @@ std::shared_ptr<Rosen::RSSurfaceNode> AceContainer::GetFormSurfaceNode(int32_t i
     auto window = static_cast<FormRenderWindow*>(context->GetWindow());
     CHECK_NULL_RETURN(window, nullptr);
     return window->GetRSSurfaceNode();
-}
-
-void AceContainer::UpdateFormData(const std::string& data)
-{
-#ifdef FORM_SUPPORTED
-    auto frontend = AceType::DynamicCast<FormFrontendDeclarative>(frontend_);
-    CHECK_NULL_VOID(frontend);
-    frontend->UpdateData(data);
-#endif
 }
 
 void AceContainer::UpdateFormSharedImage(const std::map<std::string, sptr<AppExecFwk::FormAshmem>>& imageDataMap)

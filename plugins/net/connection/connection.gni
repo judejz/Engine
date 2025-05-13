@@ -67,5 +67,5 @@ connection_sources = [
   "$NETCONNMANAGER_INNERKITS_SOURCE_DIR/src/route.cpp",
   "$NETMANAGER_BASE_ROOT/frameworks/native/netconnclient/src/proxy/net_conn_callback_stub.cpp",
   "net_handle.cpp",
-  "net_handle_interface.cpp",
+  # "net_handle_interface.cpp",
 ]

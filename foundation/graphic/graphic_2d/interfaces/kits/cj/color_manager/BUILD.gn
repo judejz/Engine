@@ -31,7 +31,6 @@ ohos_shared_library("cj_color_manager_ffi") {
 
   include_dirs = [
     "$graphic_2d_root/interfaces/inner_api/color_manager",
-    "$graphic_2d_root/interfaces/kits/napi/graphic/color_manager/color_space_object_convertor",
     "$graphic_2d_root/utils/color_manager/export",
   ]
 

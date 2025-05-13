@@ -21,7 +21,7 @@
 #include <map>
 
 #include "plugins/net/connection/net_conn_client.h"
-#include "net_conn_callback_observer.h"
+// #include "net_conn_callback_observer.h"
 
 namespace OHOS::Plugin {
 class NetConnClientJni final {

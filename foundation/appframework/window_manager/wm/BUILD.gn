@@ -18,7 +18,6 @@ config("window_manager_config") {
   include_dirs = [
     "${app_framework_window_manager_path}/wm/include",
     "${window_manager_napi_path}/innerkits/wm",
-    "${window_manager_napi_path}/kits/kits/napi/window_runtime",
   ]
 }
 
@@ -44,7 +43,6 @@ template("window_manager") {
     include_dirs = [
       "${app_framework_window_manager_path}/wm/include",
       "${window_manager_napi_path}/innerkits/wm",
-      "${window_manager_napi_path}/kits/kits/napi/window_runtime",
       "//commonlibrary/c_utils/base/include",
       "../utils/include",
     ]

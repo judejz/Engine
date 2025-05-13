@@ -108,7 +108,6 @@ template("bridge_common") {
 
       # media query
       "media_query/media_query_info.cpp",
-      "media_query/media_queryer.cpp",
 
       # plugin adapter
       "plugin_adapter/plugin_bridge.cpp",
@@ -175,14 +174,12 @@ template("bridge_common_ng") {
 
       # media query
       "media_query/media_query_info.cpp",
-      "media_query/media_queryer.cpp",
 
       # plugin adapter
       "plugin_adapter/plugin_bridge.cpp",
 
       # utils
       "../js_frontend/engine/common/js_constants.cpp",
-      # "../js_frontend/frontend_delegate.cpp",
       "utils/engine_helper.cpp",
       "utils/source_map.cpp",
       "utils/utils.cpp",

@@ -27,6 +27,7 @@
 #include "core/pipeline_ng/pipeline_context.h"
 #include "core/components_ng/base/observer_handler.h"
 #include "bridge/common/utils/engine_helper.h"
+#include "bridge/declarative_frontend/ng/entry_page_info.h"
 
 namespace OHOS::Ace::NG {
 

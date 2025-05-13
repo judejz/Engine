@@ -18,7 +18,7 @@
 
 #include <map>
 #include <vector>
-#include "net_conn_callback_observer.h"
+// #include "net_conn_callback_observer.h"
 #include "net_all_capabilities.h"
 #import "net_status_listen.h"
 
