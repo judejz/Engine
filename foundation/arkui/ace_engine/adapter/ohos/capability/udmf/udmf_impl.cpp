@@ -34,7 +34,6 @@
 #include "unified_types.h"
 #include "video.h"
 #include "native_engine/native_engine.h"
-#include "frameworks/bridge/common/utils/engine_helper.h"
 #include "frameworks/bridge/common/utils/utils.h"
 #include "js_native_api_types.h"
 

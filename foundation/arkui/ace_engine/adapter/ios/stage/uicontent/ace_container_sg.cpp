@@ -55,8 +55,6 @@
 #endif
 #include "native_engine/impl/ark/ark_native_engine.h"
 
-#include "frameworks/bridge/common/utils/engine_helper.h"
-
 namespace OHOS::Ace::Platform {
 namespace {
 const std::string ORI_MODE_KEY { "orientation" };

@@ -27,7 +27,6 @@
 #include "base/log/log_wrapper.h"
 #include "base/utils/utils.h"
 #include "core/interfaces/arkoala/arkoala_api.h"
-#include "frameworks/bridge/common/utils/engine_helper.h"
 #include "frameworks/core/common/ace_engine.h"
 #include "frameworks/core/common/container.h"
 #include "frameworks/core/interfaces/native/node/node_api.h"

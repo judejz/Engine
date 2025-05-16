@@ -50,9 +50,6 @@ public:
         propAnimationMap_.clear();
     }
 
-    void ParseAnimationStyle(const std::vector<std::unordered_map<std::string, std::string>>& animationKeyframes,
-        const RefPtr<Declaration>& declaration, const RefPtr<ThemeConstants> themeConstants);
-
     static AnimationOption CreateKeyboardAnimationOption(const KeyboardAnimationConfig& config, float keyboardHeight);
 
 private:

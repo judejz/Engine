@@ -20,7 +20,6 @@
 #include "core/components_ng/pattern/menu/menu_view.h"
 #include "core/components_ng/pattern/menu/wrapper/menu_wrapper_pattern.h"
 #include "display_manager.h"
-#include "frameworks/bridge/common/utils/engine_helper.h"
 #include "interfaces/inner_api/ace/viewport_config.h"
 
 namespace OHOS::Ace {
@@ -609,19 +608,6 @@ void SubwindowAndroid::ShowToast(const NG::ToastInfo& toastInfo)
     CHECK_NULL_VOID(window_);
     SubwindowManager::GetInstance()->SetCurrentSubwindow(AceType::Claim(this));
     SetIsToastWindow(toastInfo.showMode == NG::ToastShowMode::TOP_MOST);
-
-    auto aceContainer = Platform::AceContainerSG::GetContainer(parentContainerId_);
-    CHECK_NULL_VOID(aceContainer);
-
-    ContainerScope scope(childContainerId_);
-    auto parentContainer = Platform::AceContainerSG::GetContainer(parentContainerId_);
-    CHECK_NULL_VOID(parentContainer);
-    if (parentContainer->IsScenceBoardWindow() || toastInfo.showMode == NG::ToastShowMode::TOP_MOST) {
-        ShowWindow(false);
-        ResizeWindow();
-        window_->SetTouchable(false);
-        window_->SetFullScreen(true);
-    }
 }
 
 void SubwindowAndroid::ClearToast()

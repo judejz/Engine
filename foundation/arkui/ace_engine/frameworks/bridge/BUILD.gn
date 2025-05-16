@@ -38,7 +38,6 @@ template("framework_bridge") {
       "codec:data_codec",
       "common:bridge_common_$platform",
       "common/accessibility:bridge_accessibility_$platform",
-      "js_frontend:js_frontend_$platform",
       "plugin_frontend:plugin_frontend_$platform",
     ]
 

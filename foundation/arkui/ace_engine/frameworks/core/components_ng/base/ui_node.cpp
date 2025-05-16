@@ -24,7 +24,6 @@
 #include "base/memory/referenced.h"
 #include "base/utils/system_properties.h"
 #include "base/utils/utils.h"
-#include "bridge/common/utils/engine_helper.h"
 #include "core/common/container.h"
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/text/text_layout_property.h"
@@ -40,12 +39,6 @@ thread_local int64_t currentAccessibilityId_ = 0;
 UINode::UINode(const std::string& tag, int32_t nodeId, bool isRoot)
     : tag_(tag), nodeId_(nodeId), accessibilityId_(currentAccessibilityId_++), isRoot_(isRoot)
 {
-    if (AceChecker::IsPerformanceCheckEnabled()) {
-        auto pos = EngineHelper::GetPositionOnJsCode();
-        nodeInfo_ = std::make_unique<PerformanceCheckNode>();
-        nodeInfo_->codeRow = pos.first;
-        nodeInfo_->codeCol = pos.second;
-    }
 #ifdef UICAST_COMPONENT_SUPPORTED
     do {
         auto container = Container::Current();
@@ -293,7 +286,6 @@ void UINode::ReplaceChild(const RefPtr<UINode>& oldNode, const RefPtr<UINode>& n
 
 void UINode::Clean(bool cleanDirectly, bool allowTransition, int32_t branchId)
 {
-    bool needSyncRenderTree = false;
     int32_t index = 0;
 
     auto children = GetChildren();
@@ -309,7 +301,6 @@ void UINode::Clean(bool cleanDirectly, bool allowTransition, int32_t branchId)
         if (child->OnRemoveFromParent(allowTransition)) {
             // OnRemoveFromParent returns true means the child can be removed from tree immediately.
             RemoveDisappearingChild(child);
-            needSyncRenderTree = true;
         } else {
             // else move child into disappearing children, skip syncing render tree
             AddDisappearingChild(child, index, branchId);
