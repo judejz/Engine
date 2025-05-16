@@ -22,9 +22,9 @@
 
 #include "base/memory/ace_type.h"
 #include "base/utils/macros.h"
+#include "bridge/common/dom/dom_type.h"
 #include "core/pipeline/base/composed_element.h"
 #include "core/pipeline/pipeline_base.h"
-#include "frameworks/bridge/js_frontend/engine/common/js_constants.h"
 
 namespace OHOS::Ace::Framework {
 

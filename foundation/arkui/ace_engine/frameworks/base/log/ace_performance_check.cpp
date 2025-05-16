@@ -34,7 +34,6 @@
 #include "base/log/event_report.h"
 #include "base/utils/time_util.h"
 #include "base/utils/utils.h"
-#include "bridge/common/utils/engine_helper.h"
 #include "bridge/common/utils/utils.h"
 #include "core/common/container.h"
 

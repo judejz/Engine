@@ -30,9 +30,10 @@
 #include "frameworks/bridge/common/accessibility/accessibility_node_manager.h"
 #include "frameworks/bridge/common/manifest/manifest_parser.h"
 #include "frameworks/bridge/common/utils/pipeline_context_holder.h"
-#include "frameworks/bridge/js_frontend/frontend_delegate.h"
 
 namespace OHOS::Ace::Framework {
+
+enum class AlertState { USER_CANCEL = 0, USER_CONFIRM, RECOVERY };
 
 using EventCallback = std::function<void(const std::string&, const std::string&)>;
 using ExternalEventCallback = std::function<void(const std::string&, const uint32_t&, const bool&)>;

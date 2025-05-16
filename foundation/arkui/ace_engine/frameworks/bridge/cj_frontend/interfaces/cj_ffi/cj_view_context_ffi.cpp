@@ -23,7 +23,6 @@
 #include "base/utils/system_properties.h"
 #include "base/utils/utils.h"
 #include "base/log/jank_frame_report.h"
-#include "bridge/common/utils/engine_helper.h"
 #include "bridge/common/utils/utils.h"
 #include "core/common/ace_engine.h"
 #include "core/components/common/properties/animation_option.h"

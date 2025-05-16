@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-#include "bridge/common/utils/engine_helper.h"
 #include "core/common/ai/image_analyzer_adapter_impl.h"
 #include "core/common/ai/image_analyzer_mgr.h"
 #if defined(PIXEL_MAP_SUPPORTED)

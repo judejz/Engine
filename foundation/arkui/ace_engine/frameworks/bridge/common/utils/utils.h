@@ -224,88 +224,6 @@ inline FontWeight ConvertStrToFontWeight(const std::string& weight, FontWeight d
     return StringUtils::StringToFontWeight(weight, defaultFontWeight);
 }
 
-inline TextDecoration ConvertStrToTextDecoration(const std::string& textDecoration)
-{
-    // this map should be sorted by key.
-    static const LinearMapNode<TextDecoration> textDecorationTable[] = {
-        { DOM_TEXT_DECORATION_INHERIT, TextDecoration::INHERIT },
-        { DOM_TEXT_DECORATION_LINETHROUGH, TextDecoration::LINE_THROUGH },
-        { DOM_TEXT_DECORATION_NONE, TextDecoration::NONE },
-        { DOM_TEXT_DECORATION_OVERLINE, TextDecoration::OVERLINE },
-        { DOM_TEXT_DECORATION_UNDERLINE, TextDecoration::UNDERLINE },
-    };
-
-    auto index = BinarySearchFindIndex(textDecorationTable, ArraySize(textDecorationTable), textDecoration.c_str());
-    return index < 0 ? TextDecoration::NONE : textDecorationTable[index].value;
-}
-
-inline TextDecorationStyle ConvertStrToTextDecorationStyle(const std::string& textDecorationStyle)
-{
-    // this map should be sorted by key.
-    static const LinearMapNode<TextDecorationStyle> textDecorationStyleTable[] = {
-        { DOM_TEXT_DECORATION_STYLE_DASHED, TextDecorationStyle::DASHED },
-        { DOM_TEXT_DECORATION_STYLE_DOTTED, TextDecorationStyle::DOTTED },
-        { DOM_TEXT_DECORATION_STYLE_DOUBLE, TextDecorationStyle::DOUBLE },
-        { DOM_TEXT_DECORATION_STYLE_SOLID, TextDecorationStyle::SOLID },
-        { DOM_TEXT_DECORATION_STYLE_WAVY, TextDecorationStyle::WAVY },
-    };
-
-    auto index = BinarySearchFindIndex(
-        textDecorationStyleTable, ArraySize(textDecorationStyleTable), textDecorationStyle.c_str());
-    return index < 0 ? TextDecorationStyle::SOLID : textDecorationStyleTable[index].value;
-}
-
-inline WhiteSpace ConvertStrToWhiteSpace(const std::string& whiteSpace)
-{
-    // this map should be sorted by key.
-    static const LinearMapNode<WhiteSpace> whiteSpaceTable[] = {
-        { DOM_WHITE_SPACE_INHERIT, WhiteSpace::INHERIT },
-        { DOM_WHITE_SPACE_NORMAL, WhiteSpace::NORMAL },
-        { DOM_WHITE_SPACE_NOWRAP, WhiteSpace::NOWRAP },
-        { DOM_WHITE_SPACE_PRE, WhiteSpace::PRE },
-        { DOM_WHITE_SPACE_PRELINE, WhiteSpace::PRE_LINE },
-        { DOM_WHITE_SPACE_PREWRAP, WhiteSpace::PRE_WRAP },
-    };
-
-    auto index = BinarySearchFindIndex(whiteSpaceTable, ArraySize(whiteSpaceTable), whiteSpace.c_str());
-    return index < 0 ? WhiteSpace::NORMAL : whiteSpaceTable[index].value;
-}
-
-inline VerticalAlign ConvertStrToTextVerticalAlign(const std::string& align)
-{
-    static const LinearMapNode<VerticalAlign> textVerticalAlignTable[] = {
-        { DOM_BOTTOM, VerticalAlign::BOTTOM },
-        { DOM_MIDDLE, VerticalAlign::CENTER },
-        { DOM_TOP, VerticalAlign::TOP },
-    };
-    auto index = BinarySearchFindIndex(textVerticalAlignTable, ArraySize(textVerticalAlignTable), align.c_str());
-    return index < 0 ? VerticalAlign::NONE : textVerticalAlignTable[index].value;
-}
-
-inline FontStyle ConvertStrToFontStyle(const std::string& fontStyle)
-{
-    return fontStyle == DOM_TEXT_FONT_STYLE_ITALIC ? FontStyle::ITALIC : FontStyle::NORMAL;
-}
-
-inline TextAlign ConvertStrToTextAlign(const std::string& align)
-{
-    static const LinearMapNode<TextAlign> textAlignTable[] = {
-        { DOM_CENTER, TextAlign::CENTER },
-        { DOM_END, TextAlign::END },
-        { DOM_LEFT, TextAlign::LEFT },
-        { DOM_RIGHT, TextAlign::RIGHT },
-        { DOM_START, TextAlign::START },
-    };
-
-    auto index = BinarySearchFindIndex(textAlignTable, ArraySize(textAlignTable), align.c_str());
-    return index < 0 ? TextAlign::CENTER : textAlignTable[index].value;
-}
-
-inline TextOverflow ConvertStrToTextOverflow(const std::string& overflow)
-{
-    return overflow == DOM_ELLIPSIS ? TextOverflow::ELLIPSIS : TextOverflow::CLIP;
-}
-
 inline Overflow ConvertStrToOverflow(const std::string& val)
 {
     const LinearMapNode<Overflow> overflowTable[] = {
@@ -338,27 +256,6 @@ inline std::vector<std::string> ConvertStrToFontFamilies(const std::string& fami
         fontFamilies.emplace_back(fontFamily);
     }
     return fontFamilies;
-}
-
-inline FlexDirection ConvertStrToFlexDirection(const std::string& flexKey)
-{
-    return flexKey == DOM_FLEX_COLUMN ? FlexDirection::COLUMN : FlexDirection::ROW;
-}
-
-inline FlexAlign ConvertStrToFlexAlign(const std::string& flexKey)
-{
-    static const LinearMapNode<FlexAlign> flexMap[] = {
-        { DOM_ALIGN_ITEMS_BASELINE, FlexAlign::BASELINE },
-        { DOM_JUSTIFY_CONTENT_CENTER, FlexAlign::CENTER },
-        { DOM_JUSTIFY_CONTENT_END, FlexAlign::FLEX_END },
-        { DOM_JUSTIFY_CONTENT_START, FlexAlign::FLEX_START },
-        { DOM_JUSTIFY_CONTENT_AROUND, FlexAlign::SPACE_AROUND },
-        { DOM_JUSTIFY_CONTENT_BETWEEN, FlexAlign::SPACE_BETWEEN },
-        { DOM_JUSTIFY_CONTENT_EVENLY, FlexAlign::SPACE_EVENLY },
-        { DOM_ALIGN_ITEMS_STRETCH, FlexAlign::STRETCH },
-    };
-    auto index = BinarySearchFindIndex(flexMap, ArraySize(flexMap), flexKey.c_str());
-    return index < 0 ? FlexAlign::FLEX_START : flexMap[index].value;
 }
 
 inline Offset ConvertStrToOffset(const std::string& value)
@@ -406,23 +303,6 @@ inline TextInputAction ConvertStrToTextInputAction(const std::string& action)
     return inputAction;
 }
 
-inline TextInputType ConvertStrToTextInputType(const std::string& type)
-{
-    TextInputType inputType;
-    if (type == DOM_INPUT_TYPE_NUMBER) {
-        inputType = TextInputType::NUMBER;
-    } else if (type == DOM_INPUT_TYPE_DATE || type == DOM_INPUT_TYPE_TIME) {
-        inputType = TextInputType::DATETIME;
-    } else if (type == DOM_INPUT_TYPE_EMAIL) {
-        inputType = TextInputType::EMAIL_ADDRESS;
-    } else if (type == DOM_INPUT_TYPE_PASSWORD) {
-        inputType = TextInputType::VISIBLE_PASSWORD;
-    } else {
-        inputType = TextInputType::TEXT;
-    }
-    return inputType;
-}
-
 inline TabBarMode ConvertStrToTabBarMode(const std::string& value)
 {
     std::string temp = value;
@@ -434,60 +314,10 @@ ACE_FORCE_EXPORT RefPtr<Curve> CreateBuiltinCurve(const std::string& aniTimFunc)
 
 ACE_FORCE_EXPORT RefPtr<Curve> CreateCustomCurve(const std::string& aniTimFunc);
 
-ACE_FORCE_EXPORT RefPtr<Curve> CreateCurve(const std::function<float(float)>& jsFunc);
-
 ACE_FORCE_EXPORT RefPtr<Curve> CreateCurve(const std::string& aniTimFunc, bool useDefault = true);
 
 ACE_FORCE_EXPORT bool ParseCurveParam(
     const std::string& aniTimFunc, std::string& curveName, std::vector<std::string>& paramsVector);
-
-ACE_FORCE_EXPORT RefPtr<Curve> CreateCurveExceptSpring(
-    const std::string& aniTimFunc, const std::function<float(float)>& jsFunc = nullptr);
-
-ACE_EXPORT TransitionType ParseTransitionType(const std::string& transitionType);
-
-ACE_EXPORT RefPtr<ClipPath> CreateClipPath(const std::string& value);
-
-inline FillMode StringToFillMode(const std::string& fillMode)
-{
-    if (fillMode == DOM_ANIMATION_FILL_MODE_FORWARDS) {
-        return FillMode::FORWARDS;
-    } else if (fillMode == DOM_ANIMATION_FILL_MODE_BACKWARDS) {
-        return FillMode::BACKWARDS;
-    } else if (fillMode == DOM_ANIMATION_FILL_MODE_BOTH) {
-        return FillMode::BOTH;
-    } else {
-        return FillMode::NONE;
-    }
-}
-
-inline AnimationDirection StringToAnimationDirection(const std::string& direction)
-{
-    if (direction == DOM_ANIMATION_DIRECTION_ALTERNATE) {
-        return AnimationDirection::ALTERNATE;
-    } else if (direction == DOM_ANIMATION_DIRECTION_REVERSE) {
-        return AnimationDirection::REVERSE;
-    } else if (direction == DOM_ANIMATION_DIRECTION_ALTERNATE_REVERSE) {
-        return AnimationDirection::ALTERNATE_REVERSE;
-    } else {
-        return AnimationDirection::NORMAL;
-    }
-}
-
-inline AnimationOperation StringToAnimationOperation(const std::string& direction)
-{
-    if (direction == DOM_ANIMATION_PLAY_STATE_IDLE) {
-        return AnimationOperation::CANCEL;
-    } else if (direction == DOM_ANIMATION_PLAY_STATE_RUNNING) {
-        return AnimationOperation::RUNNING;
-    } else if (direction == DOM_ANIMATION_PLAY_STATE_PAUSED) {
-        return AnimationOperation::PAUSE;
-    } else if (direction == DOM_ANIMATION_PLAY_STATE_FINISHED) {
-        return AnimationOperation::FINISH;
-    } else {
-        return AnimationOperation::NONE;
-    }
-}
 
 inline void RemoveHeadTailSpace(std::string& value)
 {
@@ -501,28 +331,9 @@ inline void RemoveHeadTailSpace(std::string& value)
     }
 }
 
-inline GradientDirection StrToGradientDirection(const std::string& direction)
-{
-    static const LinearMapNode<GradientDirection> gradientDirectionTable[] = {
-        { DOM_GRADIENT_DIRECTION_LEFT, GradientDirection::LEFT },
-        { DOM_GRADIENT_DIRECTION_RIGHT, GradientDirection::RIGHT },
-        { DOM_GRADIENT_DIRECTION_TOP, GradientDirection::TOP },
-        { DOM_GRADIENT_DIRECTION_BOTTOM, GradientDirection::BOTTOM },
-    };
-
-    auto index = BinarySearchFindIndex(gradientDirectionTable, ArraySize(gradientDirectionTable), direction.c_str());
-    return index < 0 ? GradientDirection::BOTTOM : gradientDirectionTable[index].value;
-}
-
 std::string CurveIntToString(int curve);
 
 bool ParseBackgroundImagePosition(const std::string& value, BackgroundImagePosition& backgroundImagePosition);
-
-bool ParseBackgroundImageSize(const std::string& value, BackgroundImageSize& backgroundImageSize);
-
-ImageObjectPosition ParseImageObjectPosition(const std::string& value);
-
-std::optional<RadialSizeType> ParseRadialGradientSize(const std::string& value);
 
 inline bool StartWith(const std::string& dst, const std::string& prefix)
 {

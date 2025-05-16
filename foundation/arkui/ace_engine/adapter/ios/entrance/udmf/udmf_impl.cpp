@@ -29,7 +29,6 @@
 #include "unified_data_napi.h"
 
 #include "base/utils/utils.h"
-#include "bridge/common/utils/engine_helper.h"
 #include "bridge/common/utils/utils.h"
 #include "core/common/udmf/unified_data.h"
 

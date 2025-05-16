@@ -68,7 +68,6 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline/base/element_register.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
-#include "frameworks/bridge/common/utils/engine_helper.h"
 
 namespace OHOS::Ace::NG {
 namespace {
@@ -1061,12 +1060,7 @@ void NavigationModelNG::SetTitleMode(NG::NavigationTitleMode mode)
     auto clickCallback = [weakContext = WeakPtr<PipelineContext>(context)](GestureEvent& /* info */) {
         auto context = weakContext.Upgrade();
         CHECK_NULL_VOID(context);
-        bool result = context->OnBackPressed();
-        if (!result) {
-            auto delegate = EngineHelper::GetCurrentDelegate();
-            CHECK_NULL_VOID(delegate);
-            delegate->Back("");
-        }
+        (void) context->OnBackPressed();
     };
     gestureEventHub->AddClickEvent(AceType::MakeRefPtr<ClickEvent>(clickCallback));
     auto buttonPattern = backButtonNode->GetPattern<ButtonPattern>();
@@ -1841,12 +1835,7 @@ void NavigationModelNG::SetTitleMode(FrameNode* frameNode, NG::NavigationTitleMo
     auto clickCallback = [weakContext = WeakPtr<PipelineContext>(context)](GestureEvent& /* info */) {
         auto context = weakContext.Upgrade();
         CHECK_NULL_VOID(context);
-        bool result = context->OnBackPressed();
-        if (!result) {
-            auto delegate = EngineHelper::GetCurrentDelegate();
-            CHECK_NULL_VOID(delegate);
-            delegate->Back("");
-        }
+        (void) context->OnBackPressed();
     };
     gestureEventHub->AddClickEvent(AceType::MakeRefPtr<ClickEvent>(clickCallback));
     auto buttonPattern = backButtonNode->GetPattern<ButtonPattern>();

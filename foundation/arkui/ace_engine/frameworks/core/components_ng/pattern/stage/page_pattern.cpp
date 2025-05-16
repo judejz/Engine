@@ -26,7 +26,6 @@
 #include "core/components/common/properties/alignment.h"
 #include "core/pipeline_ng/pipeline_context.h"
 #include "core/components_ng/base/observer_handler.h"
-#include "bridge/common/utils/engine_helper.h"
 #include "bridge/declarative_frontend/ng/entry_page_info.h"
 
 namespace OHOS::Ace::NG {
@@ -192,12 +191,6 @@ void PagePattern::OnAttachToMainTree()
         return;
     }
 #endif
-    int32_t index = INVALID_PAGE_INDEX;
-    auto delegate = EngineHelper::GetCurrentDelegate();
-    if (delegate) {
-        index = delegate->GetStackSize();
-        GetPageInfo()->SetPageIndex(index);
-    }
     state_ = RouterPageState::ABOUT_TO_APPEAR;
     UIObserverHandler::GetInstance().NotifyRouterPageStateChange(GetPageInfo(), state_);
 }

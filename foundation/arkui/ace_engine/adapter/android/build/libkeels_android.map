@@ -3,7 +3,6 @@
     extern "C++" {
       construction?vtable?for?OHOS::Ace::AceType-in-OHOS::Ace::Animator;
       construction?vtable?for?OHOS::Ace::AceType-in-OHOS::Ace::Container;
-      construction?vtable?for?OHOS::Ace::AceType-in-OHOS::Ace::Framework::MediaQueryInfo;
       construction?vtable?for?OHOS::Ace::AceType-in-OHOS::Ace::Scheduler;
       construction?vtable?for?OHOS::Ace::AceType-in-OHOS::Ace::ThemeConstants;
       construction?vtable?for?OHOS::Ace::Container-in-OHOS::Ace::Platform::AceContainer;
@@ -12,7 +11,6 @@
 
       guard?variable?for?OHOS::Ace::Animator::TypeId??::myTypeId;
       guard?variable?for?OHOS::Ace::Container::TypeId??::myTypeId;
-      guard?variable?for?OHOS::Ace::Framework::MediaQueryInfo::TypeId??::myTypeId;
       guard?variable?for?OHOS::Ace::LogWrapper::GetBriefFileName?char?const*?::separator;
       guard?variable?for?OHOS::Ace::Scheduler::TypeId??::myTypeId;
       guard?variable?for?OHOS::Ace::ThemeConstants::TypeId??::myTypeId;
@@ -81,7 +79,6 @@
       vtable?for?OHOS::Ace::Animator;
       vtable?for?OHOS::Ace::BaseId;
       vtable?for?OHOS::Ace::Container;
-      vtable?for?OHOS::Ace::Framework::MediaQueryInfo;
       vtable?for?OHOS::Ace::Framework::RevSourceMap;
       vtable?for?OHOS::Ace::Framework::StandardFunctionCodec;
       vtable?for?OHOS::Ace::Localization;
@@ -96,7 +93,6 @@
 
       VTT?for?OHOS::Ace::Animator;
       VTT?for?OHOS::Ace::Container;
-      VTT?for?OHOS::Ace::Framework::MediaQueryInfo;
       VTT?for?OHOS::Ace::Scheduler;
       VTT?for?OHOS::Ace::ThemeConstants;
 
