@@ -18,7 +18,10 @@
 
 #include <cstdint>
 
+#include "bundle_manager_convert.h"
+#include "cj_bundle_info.h"
 #include "cj_common_ffi.h"
+#include "cj_utils_ffi.h"
 #include "ffi_remote_data.h"
 #include "hap_module_info.h"
 
@@ -34,6 +37,8 @@ public:
         :abilityStageContext_(std::move(abilityStageContext)){};
 
     std::shared_ptr<AppExecFwk::HapModuleInfo> GetHapModuleInfo();
+    RetHapModuleInfoV2 GetRetHapModuleInfo();
+    CConfiguration GetConfiguration();
     std::shared_ptr<Context> GetContext()
     {
         return abilityStageContext_.lock();
@@ -42,6 +47,8 @@ public:
 private:
     std::weak_ptr<Context> abilityStageContext_;
 };
+
+CConfiguration CallConvertConfig(std::shared_ptr<Configuration> configuration);
 } // namespace Platform
 } // namespace AbilityRuntime
 } // namespace OHOS

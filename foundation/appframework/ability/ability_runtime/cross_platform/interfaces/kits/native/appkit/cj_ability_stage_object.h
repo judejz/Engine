@@ -18,6 +18,7 @@
 
 #include <memory>
 
+#include "cj_utils_ffi.h"
 #include "configuration.h"
 #include "want.h"
 
@@ -47,6 +48,10 @@ struct CJAbilityStageFuncs {
     void (*AbilityStageOnConfigurationUpdated)(int64_t id, CJConfiguration configuration);
     void (*AbilityStageOnMemoryLevel)(int64_t id, int32_t level);
     void (*AbilityStageInit)(int64_t id, void* abilityStage);
+    void (*AbilityStageOnConfigurationUpdated2)(
+        int64_t id, OHOS::AbilityRuntime::Platform::CConfiguration configuration);
+    void (*AbilityStageOnDestroy)(int64_t id);
+    char* (*AbilityStageOnNewProcessRequest)(int64_t id, OHOS::AAFwk::Want* want);
 };
 
 CJ_EXPORT void RegisterCJAbilityStageFuncs(void (*registerFunc)(CJAbilityStageFuncs* result));
@@ -54,6 +59,7 @@ CJ_EXPORT void RegisterCJAbilityStageFuncs(void (*registerFunc)(CJAbilityStageFu
 
 namespace OHOS {
 namespace AbilityRuntime {
+namespace Platform {
 class CJAbilityStageObject {
 public:
     static std::shared_ptr<CJAbilityStageObject> LoadModule(const std::string& moduleName);
@@ -63,13 +69,17 @@ public:
 
     void Init(AbilityStageHandle abilityStage) const;
     void OnCreate() const;
+    void OnDestroy() const;
     std::string OnAcceptWant(const AAFwk::Want& want) const;
+    std::string OnNewProcessRequest(const AAFwk::Want& want) const;
     void OnConfigurationUpdated(const std::shared_ptr<AbilityRuntime::Platform::Configuration>& configuration) const;
     void OnMemoryLevel(int32_t level) const;
+    int64_t GetId() const { return id_; }
 
 private:
     int64_t id_;
 };
+} // namespace Platform
 } // namespace AbilityRuntime
 } // namespace OHOS
 

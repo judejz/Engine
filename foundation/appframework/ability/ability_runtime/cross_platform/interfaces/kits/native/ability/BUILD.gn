@@ -19,8 +19,10 @@ config("abilitykit_native_config") {
     "//base/global/resource_management/interfaces/inner_api/include",
     "//foundation/appframework/window_manager/interfaces/innerkits/wm",
     "//foundation/appframework/window_manager/interfaces/kits/cj/window_runtime",
+    "//foundation/arkui/napi/interfaces/inner_api/cjffi/cj_ffi",
     "//foundation/arkui/napi/interfaces/inner_api/cjffi/native",
     "//foundation/graphic/graphic_2d/interfaces/inner_api/wmclient",
+    "${ability_runtime_cross_platform_path}/frameworks/cj/ffi/application_context/include",
     "${ability_runtime_cross_platform_path}/interfaces/inner_api/ability_manager",
     "${ability_runtime_cross_platform_path}/interfaces/inner_api/app_manager",
     "${ability_runtime_cross_platform_path}/interfaces/inner_api/configuration",
@@ -71,8 +73,11 @@ template("ability_runtime_abilitykit_native") {
       "${ability_runtime_cross_platform_path}/frameworks/native/ability/ability.cpp",
       "${ability_runtime_cross_platform_path}/frameworks/native/ability/ability_context_impl.cpp",
       "${ability_runtime_cross_platform_path}/frameworks/native/ability/ability_lifecycle_executor.cpp",
+
+      # cj ability
       "${ability_runtime_cross_platform_path}/frameworks/native/ability/cj_ability.cpp",
       "${ability_runtime_cross_platform_path}/frameworks/native/ability/cj_ability_context.cpp",
+      "${ability_runtime_cross_platform_path}/frameworks/native/ability/cj_ability_ffi.cpp",
       "${ability_runtime_cross_platform_path}/frameworks/native/ability/cj_ability_object.cpp",
     ]
 

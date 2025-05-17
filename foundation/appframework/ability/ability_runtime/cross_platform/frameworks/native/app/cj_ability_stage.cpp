@@ -20,33 +20,32 @@
 #include "hilog.h"
 #include "securec.h"
 
-using namespace OHOS::AbilityRuntime::Platform;
-
-namespace {
-char* CreateCStringFromString(const std::string& source)
-{
-    if (source.size() == 0) {
-        return nullptr;
-    }
-    size_t length = source.size() + 1;
-    auto res = static_cast<char*>(malloc(length));
-    if (res == nullptr) {
-        HILOG_ERROR("fail to mallc string.");
-        return nullptr;
-    }
-    if (strcpy_s(res, length, source.c_str()) != 0) {
-        free(res);
-        HILOG_ERROR("fail to strcpy source.");
-        return nullptr;
-    }
-    return res;
-}
-}
+// namespace {
+// [TODO] duplicates with definition in 'cj_utils_ffi.cpp'
+// char* CreateCStringFromString(const std::string& source)
+// {
+//     if (source.size() == 0) {
+//         return nullptr;
+//     }
+//     size_t length = source.size() + 1;
+//     auto res = static_cast<char*>(malloc(length));
+//     if (res == nullptr) {
+//         HILOG_ERROR("fail to mallc string.");
+//         return nullptr;
+//     }
+//     if (strcpy_s(res, length, source.c_str()) != 0) {
+//         free(res);
+//         HILOG_ERROR("fail to strcpy source.");
+//         return nullptr;
+//     }
+//     return res;
+// }
+// }
 
 extern "C" {
 CJ_EXPORT CurrentHapModuleInfo* FFICJCurrentHapModuleInfo(int64_t id)
 {
-    auto abilityStageContext = OHOS::FFI::FFIData::GetData<CJAbilityStageContext>(id);
+    auto abilityStageContext = OHOS::FFI::FFIData::GetData<OHOS::AbilityRuntime::Platform::CJAbilityStageContext>(id);
     if (abilityStageContext == nullptr) {
         HILOG_ERROR("Get abilityStageContext failed. ");
         return nullptr;
@@ -79,15 +78,37 @@ CJ_EXPORT CurrentHapModuleInfo* FFICJCurrentHapModuleInfo(int64_t id)
     return buffer;
 }
 
+CJ_EXPORT OHOS::AbilityRuntime::Platform::RetHapModuleInfoV2 FFICJGetHapModuleInfo(int64_t id)
+{
+    auto abilityStageContext = OHOS::FFI::FFIData::GetData<OHOS::AbilityRuntime::Platform::CJAbilityStageContext>(id);
+    if (abilityStageContext == nullptr) {
+        HILOG_ERROR("get abilityStageContext failed");
+        return OHOS::AbilityRuntime::Platform::RetHapModuleInfoV2();
+    }
+
+    return abilityStageContext->GetRetHapModuleInfo();
+}
+
+CJ_EXPORT OHOS::AbilityRuntime::Platform::CConfiguration FFICJGetConfiguration(int64_t id)
+{
+    auto abilityStageContext = OHOS::FFI::FFIData::GetData<OHOS::AbilityRuntime::Platform::CJAbilityStageContext>(id);
+    if (abilityStageContext == nullptr) {
+        HILOG_ERROR("Get abilityStageContext failed. ");
+        return OHOS::AbilityRuntime::Platform::CConfiguration();
+    }
+
+    return abilityStageContext->GetConfiguration();
+}
+
 CJ_EXPORT int64_t FFIAbilityGetAbilityStageContext(AbilityStageHandle abilityStageHandle)
 {
-    auto ability = static_cast<CJAbilityStage*>(abilityStageHandle);
+    auto ability = static_cast<OHOS::AbilityRuntime::Platform::CJAbilityStage*>(abilityStageHandle);
     auto context = ability->GetContext();
     if (context == nullptr) {
         HILOG_ERROR("GetAbilityStageContext failed, abilityContext is nullptr.");
         return ERR_INVALID_INSTANCE_CODE;
     }
-    auto cjStageContext = OHOS::FFI::FFIData::Create<CJAbilityStageContext>(context);
+    auto cjStageContext = OHOS::FFI::FFIData::Create<OHOS::AbilityRuntime::Platform::CJAbilityStageContext>(context);
     if (cjStageContext == nullptr) {
         HILOG_ERROR("GetAbilityStageContext failed, abilityContext is nullptr.");
         return ERR_INVALID_INSTANCE_CODE;
@@ -96,6 +117,9 @@ CJ_EXPORT int64_t FFIAbilityGetAbilityStageContext(AbilityStageHandle abilitySta
 }
 }
 
+namespace OHOS {
+namespace AbilityRuntime {
+namespace Platform {
 std::shared_ptr<CJAbilityStage> CJAbilityStage::Create(
     const std::unique_ptr<Runtime>& runtime, const AppExecFwk::HapModuleInfo& hapModuleInfo)
 {
@@ -151,6 +175,16 @@ void CJAbilityStage::OnCreate() const
 //     return cjAbilityStageObject_->OnAcceptWant(want);
 // }
 
+// std::string CJAbilityStage::OnNewProcessRequest(const AAFwk::Want& want)
+// {
+//     AbilityStage::OnNewProcessRequest(want);
+//     if (!cjAbilityStageObject_) {
+//         TAG_LOGE(AAFwkTag::APPKIT, "CJAbilityStage is not loaded.");
+//         return "";
+//     }
+//     return cjAbilityStageObject_->OnNewProcessRequest(want);
+// }
+
 void CJAbilityStage::OnConfigurationUpdate(const Configuration& configuration)
 {
     AbilityStage::OnConfigurationUpdate(configuration);
@@ -176,3 +210,35 @@ void CJAbilityStage::OnConfigurationUpdate(const Configuration& configuration)
 //     }
 //     cjAbilityStageObject_->OnMemoryLevel(level);
 // }
+
+void CJAbilityStage::OnDestroy() const
+{
+    AbilityStage::OnDestroy();
+    if (!cjAbilityStageObject_) {
+        HILOG_ERROR("CJAbilityStage is not loaded.");
+        return;
+    }
+    cjAbilityStageObject_->OnDestroy();
+}
+
+// std::shared_ptr<OHOS::AppExecFwk::CJDelegatorAbilityStageProperty> CJAbilityStage::CreateStageProperty() const
+// {
+//     auto property = std::make_shared<OHOS::AppExecFwk::CJDelegatorAbilityStageProperty>();
+//     auto context = GetContext();
+//     if (!context) {
+//         TAG_LOGE(AAFwkTag::APPKIT, "Failed to get context");
+//         return nullptr;
+//     }
+//     auto hapModuleInfo = context->GetHapModuleInfo();
+//     if (!hapModuleInfo) {
+//         TAG_LOGE(AAFwkTag::APPKIT, "Failed to get hapModuleInfo");
+//         return nullptr;
+//     }
+//     property->moduleName_ = hapModuleInfo->name;
+//     property->srcEntrance_ = hapModuleInfo->srcEntrance;
+//     property->cjStageObject_ = cjAbilityStageObject_->GetId();
+//     return property;
+// }
+} // namespace Platform
+} // namespace AbilityRuntime
+} // namespace OHOS
