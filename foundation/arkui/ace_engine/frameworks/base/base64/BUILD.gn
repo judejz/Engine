@@ -16,14 +16,14 @@ import("//foundation/arkui/ace_engine/ace_config.gni")
 
 template("ace_base_base64") {
   forward_variables_from(invoker, "*")
-  source_set(target_name) {
+  ohos_source_set(target_name) {
     defines += invoker.defines
     cflags_cc += invoker.cflags_cc
     deps = [ "//third_party/skia:skia_canvaskit_static" ]
     # add base source file here
     sources = [ "base64_util.cpp" ]
 
-    configs += [ "$ace_root:ace_config" ]
+    configs = [ "$ace_root:ace_config" ]
   }
 }
 
