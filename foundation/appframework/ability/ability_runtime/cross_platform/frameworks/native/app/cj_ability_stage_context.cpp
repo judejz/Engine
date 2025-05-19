@@ -18,10 +18,59 @@
 #include "hap_module_info.h"
 #include "context.h"
 #include "hilog.h"
+#include <dlfcn.h>
+
+// namespace {
+// const char* CJ_ABILITY_LIBNAME = "libcj_ability_ffi.z.so";
+// const char* FUNC_CONVERT_CONFIGURATION = "OHOS_ConvertConfiguration";
+// const char* CJ_BUNDLE_MGR_LIBNAME = "libcj_bundle_manager_ffi.z.so";
+// const char* FUNC_CONVERT_HAP_INFO = "OHOS_ConvertHapInfoV2";
+// }
 
 namespace OHOS {
 namespace AbilityRuntime {
 namespace Platform {
+CConfiguration CallConvertConfig(std::shared_ptr<Configuration> configuration)
+{
+    return OHOS_ConvertConfiguration(configuration.get());
+    // CConfiguration cCfg = {};
+    // void* handle = dlopen(CJ_ABILITY_LIBNAME, RTLD_LAZY);
+    // if (handle == nullptr) {
+    //     TAG_LOGE(AAFwkTag::CONTEXT, "null handle");
+    //     return cCfg;
+    // }
+    // using ConvertConfigFunc = CConfiguration (*)(void*);
+    // auto func = reinterpret_cast<ConvertConfigFunc>(dlsym(handle, FUNC_CONVERT_CONFIGURATION));
+    // if (func == nullptr) {
+    //     TAG_LOGE(AAFwkTag::CONTEXT, "null func");
+    //     dlclose(handle);
+    //     return cCfg;
+    // }
+    // cCfg = func(configuration.get());
+    // dlclose(handle);
+    // return cCfg;
+}
+
+RetHapModuleInfoV2 CallConvertHapInfo(std::shared_ptr<AppExecFwk::HapModuleInfo> hapInfo)
+{
+    return OHOS_ConvertHapInfoV2(hapInfo.get());
+    // RetHapModuleInfoV2 retInfo = {};
+    // void* handle = dlopen(CJ_BUNDLE_MGR_LIBNAME, RTLD_LAZY);
+    // if (handle == nullptr) {
+    //     TAG_LOGE(AAFwkTag::CONTEXT, "null handle");
+    //     return retInfo;
+    // }
+    // using ConvertHapInfoFunc = RetHapModuleInfoV2 (*)(void*);
+    // auto func = reinterpret_cast<ConvertHapInfoFunc>(dlsym(handle, FUNC_CONVERT_HAP_INFO));
+    // if (func == nullptr) {
+    //     TAG_LOGE(AAFwkTag::CONTEXT, "null func");
+    //     dlclose(handle);
+    //     return retInfo;
+    // }
+    // retInfo = func(hapInfo.get());
+    // dlclose(handle);
+    // return retInfo;
+}
 
 std::shared_ptr<AppExecFwk::HapModuleInfo> CJAbilityStageContext::GetHapModuleInfo()
 {
@@ -33,6 +82,39 @@ std::shared_ptr<AppExecFwk::HapModuleInfo> CJAbilityStageContext::GetHapModuleIn
     return context->GetHapModuleInfo();
 }
 
+RetHapModuleInfoV2 CJAbilityStageContext::GetRetHapModuleInfo()
+{
+    auto context = GetContext();
+    if (context == nullptr) {
+        HILOG_ERROR("context is null, getHapModuleInfo failed. ");
+        return RetHapModuleInfoV2();
+    }
+
+    auto hapInfo = context->GetHapModuleInfo();
+    if (hapInfo == nullptr) {
+        HILOG_ERROR("CurrentHapMoudleInfo is nullptr.");
+        return RetHapModuleInfoV2();
+    }
+
+    return CallConvertHapInfo(hapInfo);
+}
+
+CConfiguration CJAbilityStageContext::GetConfiguration()
+{
+    auto context = GetContext();
+    if (context == nullptr) {
+        HILOG_ERROR("context is null, getConfiguration failed. ");
+        return CConfiguration();
+    }
+
+    auto configuration = context->GetConfiguration();
+    if (configuration == nullptr) {
+        HILOG_ERROR("CurrentConfiguration is nullptr.");
+        return CConfiguration();
+    }
+
+    return CallConvertConfig(configuration);
+}
 } // namespace Platform
 } // namespace AbilityRuntime
 } // namespace OHOS
