@@ -1256,28 +1256,11 @@ config("optimize") {
   }
 
   # remove eh_frame section for code size optimization
-  if (defined(cflags_cc)) {
-    cflags_cc += [
-      "-fno-unwind-tables",
-      "-fno-asynchronous-unwind-tables",
-    ]
-  } else {
-    cflags_cc = [
-      "-fno-unwind-tables",
-      "-fno-asynchronous-unwind-tables",
-    ]
-  }
-  if (defined(cflags)) {
-    cflags += [
-      "-fno-unwind-tables",
-      "-fno-asynchronous-unwind-tables",
-    ]
-  } else {
-    cflags = [
-      "-fno-unwind-tables",
-      "-fno-asynchronous-unwind-tables",
-    ]
-  }
+  cflags += [
+    "-fno-unwind-tables",
+    "-fno-asynchronous-unwind-tables",
+    "-flto=thin",
+  ]
 
   ldflags = common_optimize_on_ldflags
 }
