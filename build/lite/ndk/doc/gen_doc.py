@@ -64,7 +64,7 @@ def gen_doc(args):
                 return
             os.chdir(args.working_dir)
 
-            doxygen_path = distutils.spawn.find_executable('doxygen')
+            doxygen_path = shutil.which('doxygen')
             if doxygen_path is None:
                 print(
                     "Warning: Failed to find doxygen, please install doxygen "

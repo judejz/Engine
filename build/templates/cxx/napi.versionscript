@@ -13,8 +13,6 @@
 
 1.0 {
   global:
-    _init;
-    _fini;
     NAPI_*_GetABCCode;
     NAPI_*_GetJSCode;
 
@@ -24,12 +22,6 @@
 
     *_NewInstance;
     *_GetNativeObject;
-    StartDragService;
-    OHOS_MEDIA_GetPixelMap;
-    OHOS_MEDIA_NativeGetThumbnail;
-    CallOnAbilityResult;
-    CallOnRequestPermissionsFromUserResult;
-    Hint2Type;
 
   local:
     *;

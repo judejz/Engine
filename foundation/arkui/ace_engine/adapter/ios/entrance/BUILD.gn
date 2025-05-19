@@ -144,10 +144,10 @@ template("ace_ios_standard_source_set") {
     deps += [ "//foundation/multimodalinput/input/frameworks/proxy:libmmi-client-crossplatform" ]
 
     #add drag
-    if (defined(config.enable_drag_framework) && config.enable_drag_framework) {
-      defines += [ "OHOS_BUILD_ENABLE_KEELS" ]
-      deps += [ "//base/msdp/device_status/services/interaction/drag:interaction_client_crossplatform" ]
-    }
+    #if (defined(config.enable_drag_framework) && config.enable_drag_framework) {
+    #  defines += [ "OHOS_BUILD_ENABLE_KEELS" ]
+    #  deps += [ "//base/msdp/device_status/services/interaction/drag:interaction_client_crossplatform" ]
+    #}
   }
 }
 

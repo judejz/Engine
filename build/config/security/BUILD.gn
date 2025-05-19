@@ -41,8 +41,8 @@ config("auto_var_pattern_init_config") {
 # the config of pattern.
 config("auto_var_zero_init_config") {
   cflags = [
-    "-ftrivial-auto-var-init=zero",
-    "-enable-trivial-auto-var-init-zero-knowing-it-will-be-removed-from-clang",
+    #"-ftrivial-auto-var-init=zero",
+    #"-enable-trivial-auto-var-init-zero-knowing-it-will-be-removed-from-clang",
   ]
 }
 
