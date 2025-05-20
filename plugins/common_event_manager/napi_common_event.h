@@ -67,7 +67,7 @@ public:
     explicit SubscriberInstance(const CommonEventSubscribeInfo& subscribeInfo);
     ~SubscriberInstance() override;
 
-    void OnReceiveEvent(const CommonEventData& data) override;
+    void OnReceiveEvent(const CommonEventData& data) override {} // [TODO] useless
 
     void SetEnv(const napi_env& env);
     void SetCallbackRef(const napi_ref& ref);
@@ -86,14 +86,14 @@ private:
     std::shared_ptr<SubscriberInstance> subscriber = nullptr;
 };
 
-napi_value CommonEventInit(napi_env env, napi_value exports);
-napi_value CommonEventSubscriberInit(napi_env env, napi_value exports);
-napi_value GetSubscribeInfo(napi_env env, napi_callback_info info);
-napi_value CommonEventSubscriberConstructor(napi_env env, napi_callback_info info);
-napi_value CreateSubscriber(napi_env env, napi_callback_info info);
-napi_value PublishCommonEvent(napi_env env, napi_callback_info info);
-napi_value SubscribeCommonEvent(napi_env env, napi_callback_info info);
-napi_value UnSubscribeCommonEvent(napi_env env, napi_callback_info info);
+napi_value CommonEventInit(napi_env env, napi_value exports) { return nullptr; } // [TODO] useless
+napi_value CommonEventSubscriberInit(napi_env env, napi_value exports) { return nullptr; } // [TODO] useless
+napi_value GetSubscribeInfo(napi_env env, napi_callback_info info) { return nullptr; } // [TODO] useless
+napi_value CommonEventSubscriberConstructor(napi_env env, napi_callback_info info) { return nullptr; } // [TODO] useless
+napi_value CreateSubscriber(napi_env env, napi_callback_info info) { return nullptr; } // [TODO] useless
+napi_value PublishCommonEvent(napi_env env, napi_callback_info info) { return nullptr; } // [TODO] useless
+napi_value SubscribeCommonEvent(napi_env env, napi_callback_info info) { return nullptr; } // [TODO] useless
+napi_value UnSubscribeCommonEvent(napi_env env, napi_callback_info info) { return nullptr; } // [TODO] useless
 } // namespace Plugin
 } // namespace OHOS
 #endif // PLUGINS_COMMON_EVENT_MANAGER_NAPI_COMMON_EVENT_H

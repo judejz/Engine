@@ -196,33 +196,34 @@ public:
 
     virtual bool AdjustExternalMemory(int64_t ChangeInBytes, int64_t* AdjustedValue) = 0;
 
-    void MarkWorkerThread()
-    {
-    }
-    void MarkRestrictedWorkerThread()
-    {
-    }
-    void MarkTaskPoolThread()
-    {
-    }
-    void MarkNativeThread()
-    {
-    }
-    bool IsWorkerThread() const
-    {
-    }
-    bool IsRestrictedWorkerThread() const
-    {
-    }
-    bool IsTaskPoolThread() const
-    {
-    }
-    bool IsMainThread() const
-    {
-    }
-    bool IsNativeThread() const
-    {
-    }
+    // [TODO] useless
+    // void MarkWorkerThread()
+    // {
+    // }
+    // void MarkRestrictedWorkerThread()
+    // {
+    // }
+    // void MarkTaskPoolThread()
+    // {
+    // }
+    // void MarkNativeThread()
+    // {
+    // }
+    // bool IsWorkerThread() const
+    // {
+    // }
+    // bool IsRestrictedWorkerThread() const
+    // {
+    // }
+    // bool IsTaskPoolThread() const
+    // {
+    // }
+    // bool IsMainThread() const
+    // {
+    // }
+    // bool IsNativeThread() const
+    // {
+    // }
 
     bool CheckAndSetWorkerVersion(WorkerVersion expected, WorkerVersion desired)
     {

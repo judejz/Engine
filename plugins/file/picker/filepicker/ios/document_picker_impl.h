@@ -28,8 +28,8 @@ namespace OHOS::Plugin {
         DocumentFilePickerImpl() {};
         virtual ~DocumentFilePickerImpl() {};
 
-        napi_value select(napi_env env, DocumentSelectOptions&);
-        napi_value save(napi_env env, DocumentSaveOptions&);
+        napi_value select(napi_env env, DocumentSelectOptions&) { return nullptr; } // [TODO] useless
+        napi_value save(napi_env env, DocumentSaveOptions&) { return nullptr; }  // [TODO] useless
     };
 } // namespace OHOS::Plugin
 

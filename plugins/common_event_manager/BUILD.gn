@@ -30,7 +30,7 @@ template("plugin_common_event_manager_plugin_static") {
       "common_event_subscriber.cpp",
       "common_event_support.cpp",
       "napi_common_event.cpp",
-      "support.cpp",
+      # "support.cpp", // [TODO] useless
     ]
 
     deps = [
