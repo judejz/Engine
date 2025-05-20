@@ -21,12 +21,15 @@ def GetClangVersion(bitcode, hostcpu) :
   return version.splitlines()[0]
 
 def GetAceEngineVersion() :
-  with open(os.path.join("..", "..", ".repo", "manifests","openharmony.xml"), 'r') as file:
-    xml_content = file.read()
-  target_path = "foundation/arkui/ace_engine"
-  pattern = f'<project path="{target_path}"[^>]*revision="([^"]+)"'
-  match = re.search(pattern, xml_content)
-  return match.group(1)
+  # No "ace_engine" repository in Keels
+  # with open(os.path.join("..", "..", "..", ".repo", "manifests","openharmony.xml"), 'r') as file:
+  #   xml_content = file.read()
+  # target_path = "foundation/arkui/ace_engine"
+  # pattern = f'<project path="{target_path}"[^>]*revision="([^"]+)"'
+  # match = re.search(pattern, xml_content)
+  # return match.group(1)
+  print("当前目录：", os.getcwd())
+  return ""
 
 def main():
 

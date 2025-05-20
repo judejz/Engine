@@ -23,7 +23,7 @@ import("//plugins/plugin_lib.gni")
 import("config.gni")
 
 # combine framework and xcframework
-ohos_combine_darwin_framework("libkeels_ios") {
+ohos_combine_darwin_framework("libarkui_ios") {
   deps = [ ":arkui_ios" ]
 
   _export_framework_headers = [
@@ -50,7 +50,7 @@ ohos_shared_library("arkui_ios") {
   ldflags = [
     "-Wl",
     "-install_name",
-    "@rpath/libkeels_ios.framework/libkeels_ios",
+    "@rpath/libarkui_ios.framework/libarkui_ios",
   ]
 
   deps = [
@@ -60,21 +60,21 @@ ohos_shared_library("arkui_ios") {
     "//foundation/appframework/icu_data:static_icudata",
     "//plugins/interfaces/native:ace_plugin_util_inner_ios",
   ]
-  if (defined(ark_engine)) {
-    deps += [
-      "//arkcompiler/runtime_core/libpandabase:libarkbase_static",
-      "//arkcompiler/runtime_core/libpandafile:libarkfile_static",
-    ]
+  # if (defined(ark_engine)) {
+  #   deps += [
+  #     "//arkcompiler/runtime_core/libpandabase:libarkbase_static",
+  #     "//arkcompiler/runtime_core/libpandafile:libarkfile_static",
+  #   ]
 
-    if (runtime_mode != "release") {
-      deps += [
-        # for enable debugger
-        "//arkcompiler/toolchain/inspector:ark_debugger_static",
-        "//arkcompiler/toolchain/inspector:connectserver_debugger_static",
-        "//arkcompiler/toolchain/tooling:libark_ecma_debugger_set",
-      ]
-    }
-  }
+  #   if (runtime_mode != "release") {
+  #     deps += [
+  #       # for enable debugger
+  #       "//arkcompiler/toolchain/inspector:ark_debugger_static",
+  #       "//arkcompiler/toolchain/inspector:connectserver_debugger_static",
+  #       "//arkcompiler/toolchain/tooling:libark_ecma_debugger_set",
+  #     ]
+  #   }
+  # }
 
   deps +=
       [ "//foundation/appframework/arkui/uicontent:ace_uicontent_interface" ]
@@ -84,7 +84,7 @@ ohos_shared_library("arkui_ios") {
     "-frtti",
   ]
 
-  exported_symbols_list = "libkeels_ios.txt"
+  exported_symbols_list = "libarkui_ios.txt"
   part_name = "keels"
   subsystem_name = "arkui"
 }
@@ -236,7 +236,7 @@ foreach(module, keels_components) {
 
 # Install packages
 group("ace_packages") {
-  deps = [ ":libkeels_ios" ]
+  deps = [ ":libarkui_ios" ]
   deps += common_napi_modules
   deps += common_plugin_modules
   deps += components_modules
