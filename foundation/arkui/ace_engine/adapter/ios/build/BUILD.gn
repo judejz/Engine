@@ -62,8 +62,8 @@ ohos_shared_library("arkui_ios") {
   ]
   if (defined(ark_engine)) {
     deps += [
-      "//arkcompiler/runtime_core/libpandabase:libarkbase_static",
-      "//arkcompiler/runtime_core/libpandafile:libarkfile_static",
+      # "//arkcompiler/runtime_core/libpandabase:libarkbase_static",
+      # "//arkcompiler/runtime_core/libpandafile:libarkfile_static",
     ]
 
     if (runtime_mode != "release") {
