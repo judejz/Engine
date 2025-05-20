@@ -120,7 +120,8 @@ public:
 
     InnerError(int code)
     {
-        auto errorMsg = GetJsErrorCode(code);
+        // auto errorMsg = GetJsErrorCode(code); [TODO] useless
+        const std::optional<JsErrorCode> errorMsg = std::nullopt;
         if (errorMsg.has_value()) {
             auto napiError = errorMsg.value();
             code_ = napiError.jsCode;

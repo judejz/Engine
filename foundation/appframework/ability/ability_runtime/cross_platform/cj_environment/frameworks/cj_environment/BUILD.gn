@@ -45,6 +45,8 @@ ohos_source_set("cj_environment_source_set") {
     sources += [ "src/dynamic_loader_win.cpp" ]
   } else if (current_os == "android") {
     sources += [ "src/dynamic_loader_linux.cpp" ]
+  } else if (current_os == "ios") {
+    sources += [ "src/dynamic_loader_linux.cpp" ]
   } else {
     # assert("unsupport platform: ${current_os}")
   }

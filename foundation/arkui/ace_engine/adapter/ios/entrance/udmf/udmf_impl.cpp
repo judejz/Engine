@@ -47,18 +47,20 @@ UdmfClient* UdmfClient::GetInstance()
 
 RefPtr<UnifiedData> UdmfClientImpl::TransformUnifiedData(napi_value napiValue)
 {
-    auto engine = EngineHelper::GetCurrentEngine();
-    CHECK_NULL_RETURN(engine, nullptr);
-    NativeEngine* nativeEngine = engine->GetNativeEngine();
-    napi_env env = reinterpret_cast<napi_env>(nativeEngine);
-    void* native = nullptr;
-    napi_unwrap(env, napiValue, &native);
-    auto* unifiedData = reinterpret_cast<UDMF::UnifiedDataNapi*>(native);
-    CHECK_NULL_RETURN(unifiedData, nullptr);
-    CHECK_NULL_RETURN(unifiedData->value_, nullptr);
-    auto udData = AceType::MakeRefPtr<UnifiedDataImpl>();
-    udData->SetUnifiedData(unifiedData->value_);
-    return udData;
+    // [TODO] useless
+    // auto engine = EngineHelper::GetCurrentEngine();
+    // CHECK_NULL_RETURN(engine, nullptr);
+    // NativeEngine* nativeEngine = engine->GetNativeEngine();
+    // napi_env env = reinterpret_cast<napi_env>(nativeEngine);
+    // void* native = nullptr;
+    // napi_unwrap(env, napiValue, &native);
+    // auto* unifiedData = reinterpret_cast<UDMF::UnifiedDataNapi*>(native);
+    // CHECK_NULL_RETURN(unifiedData, nullptr);
+    // CHECK_NULL_RETURN(unifiedData->value_, nullptr);
+    // auto udData = AceType::MakeRefPtr<UnifiedDataImpl>();
+    // udData->SetUnifiedData(unifiedData->value_);
+    // return udData;
+    return nullptr;
 }
 
 RefPtr<UnifiedData> UdmfClientImpl::TransformUnifiedDataForNative(void* rawData)
