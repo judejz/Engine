@@ -144,6 +144,20 @@ class Main():
             ohos_set_module = OHOSSetModule(set_args_dict, set_args_resolver, "")
             ohos_set_module.set_product()
 
+        gn_args=['skia_enable_xps=false',
+                 'skia_enable_pdf=false',
+                 'skia_use_vulkan=false',
+                 'skia_use_vma=false',
+                 'skia_use_icu=true',
+                 'skia_gl_standard=gles',
+                 'skia_use_fontconfig=false',
+                 'skia_use_x11=false',
+                 'skia_use_dng_sdk=false',
+                 'skia_use_gl=true']
+
+        if len(args_dict.get("gn_args").arg_value) == 0:
+            args_dict["gn_args"].arg_value = gn_args
+
         preloader = OHOSPreloader()
         loader = OHOSLoader()
         generate_ninja = Gn()
