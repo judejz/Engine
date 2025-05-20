@@ -36,6 +36,7 @@
 #include "base/log/log.h"
 #include "base/perfmonitor/perf_monitor.h"
 #include "base/subwindow/subwindow_manager.h"
+#include "cj_utils/cj_utils.h"
 #include "core/common/ace_engine.h"
 #include "core/common/ace_view.h"
 #include "core/common/asset_manager_impl.h"
@@ -120,7 +121,7 @@ public:
     explicit TouchOutsideListener(int32_t instanceId) : instanceId_(instanceId) {}
     ~TouchOutsideListener() = default;
 
-    void OnTouchOutside() const
+    void OnTouchOutside() override
     {
         LOGI("window is touching outside. instance id is %{public}d", instanceId_);
         auto container = Platform::AceContainerSG::GetContainer(instanceId_);
@@ -192,13 +193,12 @@ UIContentImpl::UIContentImpl(OHOS::AbilityRuntime::Platform::Context* context, N
     : runtime_(reinterpret_cast<void*>(runtime))
 {
     CHECK_NULL_VOID(context);
-    const auto& obj = context->GetBindingObject();
-    auto ref = obj->Get<NativeReference>();
-    void* result = nullptr;
-    napi_unwrap(reinterpret_cast<napi_env>(runtime), ref->GetNapiValue(), &result);
-    auto weak = static_cast<std::weak_ptr<AbilityRuntime::Platform::Context>*>(result);
-    context_ = *weak;
-    LOGI("Create UIContentImpl successfully.");
+    if (CJUtils::IsCJFrontendContext(context)) {
+        LOGD("UIContentImpl cj");
+        context_ = context->weak_from_this();
+    } else {
+        LOGE("Unsupported Frontend Context.");
+    }
 }
 
 void UIContentImpl::DestroyCallback() const
@@ -324,8 +324,9 @@ void UIContentImpl::CommonInitialize(OHOS::Rosen::Window* window, const std::str
         Ace::Platform::UIContent::AddUIContent(instanceId_, this);
     }
 
-    auto container = AceType::MakeRefPtr<Platform::AceContainerSG>(instanceId_, FrontendType::DECLARATIVE_JS, context_,
-        info,
+    bool isCJFrontend = CJUtils::IsCJFrontendContext(context.get());
+    auto frontendType = isCJFrontend ? FrontendType::DECLARATIVE_CJ : FrontendType::DECLARATIVE_JS;
+    auto container = AceType::MakeRefPtr<Platform::AceContainerSG>(instanceId_, frontendType, context_, info,
         std::make_unique<ContentEventCallback>(
             [context = context_] {
                 auto sharedContext = context.lock();
@@ -354,6 +355,9 @@ void UIContentImpl::CommonInitialize(OHOS::Rosen::Window* window, const std::str
         LOGI("settings:setUsingSharedRuntime.");
         container->GetSettings().SetUsingSharedRuntime(true);
         container->SetSharedRuntime(runtime_);
+    } else if (isCJFrontend) {
+        LOGI("settings:cj frontend set UsingSharedRuntime.");
+        container->GetSettings().SetUsingSharedRuntime(true);
     } else {
         LOGI("settings:set not UsingSharedRuntime.");
         container->GetSettings().SetUsingSharedRuntime(false);
@@ -380,7 +384,9 @@ void UIContentImpl::CommonInitialize(OHOS::Rosen::Window* window, const std::str
     container->SetFilesDataPath(context->GetFilesDir());
     container->SetModuleName(moduleName);
     container->SetIsModule(info->compileMode == AppExecFwk::CompileMode::ES_MODULE);
-    container->SetPageUrlChecker(AceType::MakeRefPtr<PageUrlCheckerIos>());
+    if (!isCJFrontend) {
+        container->SetPageUrlChecker(AceType::MakeRefPtr<PageUrlCheckerIos>());
+    }
 
     std::vector<std::string> resourcePaths;
     std::string sysResPath { "" };
@@ -412,18 +418,19 @@ void UIContentImpl::CommonInitialize(OHOS::Rosen::Window* window, const std::str
         }
     }
 
-    if (runtime_) {
-        auto nativeEngine = reinterpret_cast<NativeEngine*>(runtime_);
-        if (!storage) {
-            container->SetLocalStorage(nullptr, context->GetBindingObject()->Get<NativeReference>());
-        } else {
-            auto env = reinterpret_cast<napi_env>(nativeEngine);
-            napi_ref ref = nullptr;
-            napi_create_reference(env, storage, 1, &ref);
-            container->SetLocalStorage(
-                reinterpret_cast<NativeReference*>(ref), context->GetBindingObject()->Get<NativeReference>());
-        }
-    }
+    // [TODO] useless
+    // if (runtime_) {
+    //     auto nativeEngine = reinterpret_cast<NativeEngine*>(runtime_);
+    //     if (!storage) {
+    //         container->SetLocalStorage(nullptr, context->GetBindingObject()->Get<NativeReference>());
+    //     } else {
+    //         auto env = reinterpret_cast<napi_env>(nativeEngine);
+    //         napi_ref ref = nullptr;
+    //         napi_create_reference(env, storage, 1, &ref);
+    //         container->SetLocalStorage(
+    //             reinterpret_cast<NativeReference*>(ref), context->GetBindingObject()->Get<NativeReference>());
+    //     }
+    // }
 
     InitializeSafeArea(container);
 }
@@ -851,7 +858,10 @@ void UIContentImpl::InitializeSubWindow()
     std::weak_ptr<OHOS::AppExecFwk::AbilityInfo> abilityInfo;
     std::weak_ptr<OHOS::AbilityRuntime::Platform::Context> runtimeContext;
 
-    auto container = AceType::MakeRefPtr<Platform::AceContainerSG>(instanceId_, FrontendType::DECLARATIVE_JS,
+    auto frontendType = CJUtils::IsCJFrontendContext(context_.lock().get())
+        ? FrontendType::DECLARATIVE_CJ
+        : FrontendType::DECLARATIVE_JS;
+    auto container = AceType::MakeRefPtr<Platform::AceContainerSG>(instanceId_, frontendType,
         runtimeContext, abilityInfo, std::make_unique<ContentEventCallback>([] {
             // Sub-window ,just return.
             LOGI("Content event callback");

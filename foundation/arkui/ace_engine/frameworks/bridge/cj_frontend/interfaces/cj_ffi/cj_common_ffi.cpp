@@ -14,8 +14,12 @@
  */
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_common_ffi.h"
-
+ 
+#ifdef IOS_PLATFORM
+#include <stdlib.h>
+#else
 #include <malloc.h>
+#endif
 
 #include "bridge/cj_frontend/runtime/cj_runtime_delegate.h"
 
