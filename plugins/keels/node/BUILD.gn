@@ -40,7 +40,7 @@ import("//foundation/arkui/ace_engine/build/ace_gen_obj.gni")
 #   }
 # }
 
-template("arkui_node_static") {
+template("keels_node_static") {
   forward_variables_from(invoker, "*")
 
   ohos_source_set(target_name) {
@@ -64,7 +64,7 @@ template("arkui_node_static") {
 }
 
 foreach(item, ace_platforms) {
-  arkui_node_static("arkui_node_static_" + item.name) {
+  keels_node_static("keels_node_static_" + item.name) {
     defines = []
     cflags_cc = []
     config = {

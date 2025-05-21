@@ -24,7 +24,7 @@ import("config.gni")
 
 # combine framework and xcframework
 ohos_combine_darwin_framework("libkeels_ios") {
-  deps = [ ":arkui_ios" ]
+  deps = [ ":keels_ios" ]
 
   _export_framework_headers = [
     "$ace_root/adapter/ios/capability/bridge/BridgePlugin.h",
@@ -46,7 +46,7 @@ ohos_combine_darwin_framework("libkeels_ios") {
 }
 
 # libace target
-ohos_shared_library("arkui_ios") {
+ohos_shared_library("keels_ios") {
   ldflags = [
     "-Wl",
     "-install_name",
@@ -61,10 +61,10 @@ ohos_shared_library("arkui_ios") {
     "//plugins/interfaces/native:ace_plugin_util_inner_ios",
   ]
   if (defined(ark_engine)) {
-    deps += [
-      "//arkcompiler/runtime_core/libpandabase:libarkbase_static",
-      "//arkcompiler/runtime_core/libpandafile:libarkfile_static",
-    ]
+    # deps += [
+    #   "//arkcompiler/runtime_core/libpandabase:libarkbase_static",
+    #   "//arkcompiler/runtime_core/libpandafile:libarkfile_static",
+    # ]
 
     if (runtime_mode != "release") {
       deps += [
@@ -106,6 +106,7 @@ foreach(module, common_napi_libs) {
   module_name = string_replace(module, "_", "")
   module_name = string_replace(module_name, "/", "_")
   lib_name = "lib" + module_name
+  # print("@@@@@module_name: ", module_name)
   ohos_shared_library(module_name) {
     ldflags = [
       "-Wl",
@@ -113,7 +114,7 @@ foreach(module, common_napi_libs) {
       "@rpath/${lib_name}.framework/$lib_name",
     ]
     deps = [ "$ace_root/interfaces/napi/kits/${module_path}:${module_name_ext}_static_ios" ]
-    deps += [ ":arkui_ios" ]
+    deps += [ ":keels_ios" ]
     subsystem_name = "arkui"
     part_name = "keels"
   }
@@ -142,7 +143,8 @@ foreach(module, common_plugin_libs) {
       "@rpath/${lib_name}.framework/$lib_name",
     ]
     deps = [ "//plugins/$module:${plugin_name_ext}_static_ios" ]
-    deps += [ ":arkui_ios" ]
+    deps += [ ":keels_ios" ]
+    print("%%%%% plugin_name_ext: ", plugin_name_ext, "module: ", module)
 
     frameworks = [
       "AVFoundation.framework",
@@ -177,7 +179,7 @@ foreach(module, common_plugin_libs) {
 #       "@rpath/${lib_name}.framework/$lib_name",
 #     ]
 #     deps = [ "$ace_root/frameworks/core/components_ng/pattern/${module}:components_plugins_${module}_source_ios" ]
-#     deps += [ ":arkui_ios" ]
+#     deps += [ ":keels_ios" ]
 #     frameworks = [
 #       "AVFoundation.framework",
 #       "Foundation.framework",
@@ -213,7 +215,7 @@ foreach(module, keels_components) {
     deps = [
       "//plugins/component/${module}:keels_components_${module}_source_ios",
     ]
-    deps += [ ":arkui_ios" ]
+    deps += [ ":keels_ios" ]
     frameworks = [
       "AVFoundation.framework",
       "Foundation.framework",
