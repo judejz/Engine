@@ -146,7 +146,7 @@ template("ace_ios_standard_source_set") {
     #add drag
     if (defined(config.enable_drag_framework) && config.enable_drag_framework) {
       defines += [ "OHOS_BUILD_ENABLE_KEELS" ]
-      deps += [ "//base/msdp/device_status/services/interaction/drag:interaction_client_crossplatform" ]
+      # deps += [ "//base/msdp/device_status/services/interaction/drag:interaction_client_crossplatform" ]
     }
   }
 }

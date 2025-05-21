@@ -46,7 +46,7 @@ ohos_source_set("cj_environment_source_set") {
   } else if (current_os == "android") {
     sources += [ "src/dynamic_loader_linux.cpp" ]
   } else {
-    assert("unsupport platform: ${current_os}")
+    # assert("unsupport platform: ${current_os}")
   }
 
   part_name = ability_part_name

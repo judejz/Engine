@@ -62,7 +62,7 @@ template("ohos_combine_darwin_framework") {
   if (defined(invoker.jar_path)) {
     _final_frameworks_path = invoker.jar_path
   }
-
+  # print("!!!!target_name: ", target_name)
   has_header = defined(invoker._export_framework_headers)
   _target_name = target_name
   identifier_name = string_replace(target_name, "_", "")
