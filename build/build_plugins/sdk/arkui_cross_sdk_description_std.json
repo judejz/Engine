@@ -211,7 +211,7 @@
         },
         {
             "install_dir": "keels/plugins/api/lib/arkui/arch_type",
-            "module_label": "//foundation/arkui/ace_engine/adapter/android/build:arkui_componentsnapshot",
+            "module_label": "//foundation/arkui/ace_engine/adapter/android/build:keels_componentsnapshot",
             "target_os": [
                 "linux",
                 "windows",
@@ -220,7 +220,7 @@
         },
         {
             "install_dir": "keels/plugins/api/lib/arkui/arch_type",
-            "module_label": "//foundation/arkui/ace_engine/adapter/android/build:arkui_componentutils",
+            "module_label": "//foundation/arkui/ace_engine/adapter/android/build:keels_componentutils",
             "target_os": [
                 "linux",
                 "windows",
@@ -229,7 +229,7 @@
         },
         {
             "install_dir": "keels/plugins/api/lib/arkui/arch_type",
-            "module_label": "//foundation/arkui/ace_engine/adapter/android/build:arkui_performancemonitor",
+            "module_label": "//foundation/arkui/ace_engine/adapter/android/build:keels_performancemonitor",
             "target_os": [
                 "linux",
                 "windows",
@@ -409,7 +409,7 @@
         },
         {
             "install_dir": "keels/plugins/api/lib/arkui_node/arch_type",
-            "module_label": "//foundation/arkui/ace_engine/adapter/android/build:arkui_node",
+            "module_label": "//foundation/arkui/ace_engine/adapter/android/build:keels_node",
             "target_os": [
                 "linux",
                 "windows",
@@ -418,7 +418,7 @@
         },
         {
             "install_dir": "keels/plugins/api/lib/arkui_shape/arch_type",
-            "module_label": "//foundation/arkui/ace_engine/adapter/android/build:arkui_shape",
+            "module_label": "//foundation/arkui/ace_engine/adapter/android/build:keels_shape",
             "target_os": [
                 "linux",
                 "windows",
@@ -814,7 +814,7 @@
         },
         {
             "install_dir": "keels/plugins/api/lib/arkui/arch_type",
-            "module_label": "//foundation/arkui/ace_engine/adapter/android/build:arkui_drawabledescriptor",
+            "module_label": "//foundation/arkui/ace_engine/adapter/android/build:keels_drawabledescriptor",
             "target_os": [
                 "linux",
                 "windows",
