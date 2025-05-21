@@ -48,8 +48,8 @@ common_plugin_libs = [
   "events/emitter",
   "wifi_manager",
   "notification_manager",
-  "arkui/node",
-  "arkui/shape",
+  "keels/node",
+  "keels/shape",
 ]
 
 template("plugin_lib") {
